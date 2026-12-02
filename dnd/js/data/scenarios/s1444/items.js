@@ -297,5 +297,50 @@ export const ITEMS = {
     "casting"
    ]
   }
+ },
+ "accord_copy": {
+  "id": "accord_copy",
+  "name": "共约的抄本",
+  "quest": true,
+  "value": 0,
+  "desc": "卡斯托纳斯共约的抄本，一共五条，是在门板桌上誊出来的。正本按着二十七个手印，这一份只有你自己的。"
+ },
+ "gurzan_axe": {
+  "id": "gurzan_axe",
+  "name": "古尔赞的斧",
+  "relic": true,
+  "value": 0,
+  "desc": "古尔赞·熊心用了二十七年的单手大斧，斧背上有九道刻痕，一道是一场夺斗。他输给你以后没有把它拿回去，说输了的人不拿斧子。命中和伤害 +2。",
+  "weapon": {
+   "dmg": "1d12",
+   "type": "slashing",
+   "props": [
+    "two_handed"
+   ],
+   "bonus": 2
+  }
+ },
+ "whole_scepter": {
+  "id": "whole_scepter",
+  "name": "合上了宝石的权杖",
+  "relic": true,
+  "value": 0,
+  "desc": "诸神之王卡斯特洛斯的白石权杖，六尺长。杖头的宝石碎了一千四百多年，在你手里合上了。可以当施法的法器用，命中和伤害 +2。",
+  "weapon": {
+   "dmg": "1d8",
+   "type": "bludgeoning",
+   "props": [
+    "versatile",
+    "casting"
+   ],
+   "bonus": 2
+  }
+ },
+ "maker_mold": {
+  "id": "maker_mold",
+  "name": "作坊里的半块陶范",
+  "quest": true,
+  "value": 0,
+  "desc": "从胡尔-乔卡德最底层带上来的半块陶范，内壁上留着一只手的形状，指节很粗。先驱精灵的主将杜卡涅尔就是用这样的东西造出了兽人。"
  }
 };

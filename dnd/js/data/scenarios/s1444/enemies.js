@@ -1341,5 +1341,245 @@ export const ENEMIES = {
     "recharge": 5
    }
   ]
+ },
+ "dush": {
+  "id": "dush",
+  "name": "食狗者的杜什",
+  "type": "humanoid",
+  "level": 10,
+  "desc": "食狗者氏族的酋长，五十出头，骑一头灰背座狼。他不要地，也不要约，只想看东西烧起来。座狼一倒，他就少了一半本事。",
+  "hp": 400,
+  "ac": 17,
+  "init": 3,
+  "saves": {
+   "str": 5,
+   "dex": 4,
+   "con": 5,
+   "int": 0,
+   "wis": 2,
+   "cha": 2
+  },
+  "xp": 3600,
+  "ai": "cunning",
+  "traits": {
+   "boss": true
+  },
+  "condImmune": [
+   "frightened"
+  ],
+  "attacks": [
+   {
+    "name": "钩矛",
+    "hit": 11,
+    "dmg": "2d10+6",
+    "type": "piercing",
+    "multi": 2,
+    "weight": 3
+   },
+   {
+    "name": "座狼扑咬",
+    "hit": 11,
+    "dmg": "3d8+5",
+    "type": "piercing",
+    "apply": {
+     "cond": "prone",
+     "turns": 1,
+     "save": {
+      "abil": "str",
+      "dc": 17
+     }
+    },
+    "recharge": 4,
+    "weight": 4,
+    "text": "{name}一夹腿，座狼贴着地扑了过来，咬住就往后拖。"
+   },
+   {
+    "name": "扔火把",
+    "dmg": "4d8",
+    "type": "fire",
+    "aoe": {
+     "save": {
+      "abil": "dex",
+      "dc": 17,
+      "half": true
+     }
+    },
+    "recharge": 5,
+    "minRound": 2,
+    "weight": 6,
+    "text": "{name}把浸了油的火把一支接一支往板车这边扔。"
+   }
+  ]
+ },
+ "dogeater_rider": {
+  "id": "dogeater_rider",
+  "name": "食狗者的座狼骑手",
+  "type": "humanoid",
+  "level": 8,
+  "desc": "食狗者氏族的兽人，从小和座狼睡在一个窝里。他们不结阵，绕着圈跑，专找落单的人下手。",
+  "hp": 115,
+  "ac": 16,
+  "init": 3,
+  "saves": {
+   "str": 4,
+   "dex": 3,
+   "con": 4,
+   "int": 0,
+   "wis": 1,
+   "cha": 0
+  },
+  "xp": 700,
+  "ai": "cunning",
+  "attacks": [
+   {
+    "name": "骑矛",
+    "hit": 9,
+    "dmg": "2d8+5",
+    "type": "piercing",
+    "multi": 2,
+    "weight": 3
+   },
+   {
+    "name": "座狼撕咬",
+    "hit": 9,
+    "dmg": "2d10+4",
+    "type": "piercing",
+    "apply": {
+     "cond": "prone",
+     "turns": 1,
+     "save": {
+      "abil": "str",
+      "dc": 15
+     }
+    },
+    "recharge": 5,
+    "text": "{name}的座狼从侧面撞上来，一口咬在腿上。"
+   }
+  ]
+ },
+ "deadfang_elder": {
+  "id": "deadfang_elder",
+  "name": "死齿的老死语者",
+  "type": "humanoid",
+  "level": 9,
+  "desc": "死齿氏族剩下的萨满里辈分最老的一个，脸上的白灰已经洗不掉了。他腰上的罐子里装着审了二十年的鬼魂，打起来会放出来替他挡刀。",
+  "hp": 130,
+  "ac": 15,
+  "init": 1,
+  "saves": {
+   "str": 0,
+   "dex": 1,
+   "con": 3,
+   "int": 2,
+   "wis": 5,
+   "cha": 3
+  },
+  "xp": 900,
+  "ai": "caster",
+  "resist": [
+   "necrotic"
+  ],
+  "attacks": [
+   {
+    "name": "骨杖",
+    "hit": 9,
+    "dmg": "2d8+4",
+    "type": "bludgeoning",
+    "weight": 1
+   },
+   {
+    "name": "问话",
+    "hit": 10,
+    "dmg": "3d8+4",
+    "type": "psychic",
+    "apply": {
+     "cond": "frightened",
+     "turns": 2,
+     "save": {
+      "abil": "wis",
+      "dc": 16
+     }
+    },
+    "weight": 3,
+    "text": "{name}凑近了，用一个死人的嗓音问你埋过的人里有没有他。"
+   },
+   {
+    "name": "起来",
+    "heal": "4d8+8",
+    "uses": 1,
+    "text": "{name}拍开一只罐子的蜡封，刚倒下的那个又撑着地爬了起来。"
+   }
+  ]
+ },
+ "greymuzzle_guard": {
+  "id": "greymuzzle_guard",
+  "name": "灰吻亲卫",
+  "type": "humanoid",
+  "level": 9,
+  "desc": "古尔赞身边的亲卫，一共十二个，都跟他去猎过熊。古尔赞认了输，他们就照他的话办，哪怕是和人类站在同一边。",
+  "hp": 140,
+  "ac": 17,
+  "init": 1,
+  "saves": {
+   "str": 5,
+   "dex": 1,
+   "con": 5,
+   "int": 0,
+   "wis": 2,
+   "cha": 0
+  },
+  "xp": 900,
+  "ai": "brute",
+  "condImmune": [
+   "frightened"
+  ],
+  "attacks": [
+   {
+    "name": "劈斧",
+    "hit": 10,
+    "dmg": "2d8+6",
+    "type": "slashing",
+    "multi": 2,
+    "weight": 3
+   },
+   {
+    "name": "熊扑",
+    "hit": 10,
+    "dmg": "3d8+6",
+    "type": "bludgeoning",
+    "recharge": 5,
+    "text": "{name}扔了斧子，整个人撞了上去。"
+   }
+  ]
+ },
+ "accord_spear": {
+  "id": "accord_spear",
+  "name": "约上各家的矛手",
+  "type": "humanoid",
+  "level": 7,
+  "desc": "从墙上下来帮忙的人，有钴蓝兵团的长矛手，也有边区的老兵。他们这辈子第一次和兽人站在同一排。",
+  "hp": 90,
+  "ac": 16,
+  "init": 1,
+  "saves": {
+   "str": 3,
+   "dex": 1,
+   "con": 3,
+   "int": 0,
+   "wis": 1,
+   "cha": 0
+  },
+  "xp": 550,
+  "ai": "brute",
+  "attacks": [
+   {
+    "name": "长矛",
+    "hit": 8,
+    "dmg": "2d6+4",
+    "type": "piercing",
+    "multi": 2,
+    "weight": 3
+   }
+  ]
  }
 };

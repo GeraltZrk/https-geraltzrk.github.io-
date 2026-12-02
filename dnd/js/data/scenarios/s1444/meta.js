@@ -1612,6 +1612,390 @@ export const META = {
      ]
     }
    ]
+  },
+  {
+   "title": "改写线 · 共约",
+   "note": "10 级，四个同伴都在队。1472 年奈拉月 2 日，卡斯托纳斯的门板桌边。古尔赞带着十四个氏族，六日到南门。你不守门，要在他到之前立一纸共约，再自己出门去见他。",
+   "scene": "rw_01",
+   "effects": [
+    "level 2",
+    "companion +ushka",
+    "flag p_truth",
+    "quest q_cart start",
+    "quest q_dragon start",
+    "codex greentide",
+    "codex corin",
+    "codex agrados",
+    "codex standing_order",
+    "codex truce_table",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar start"
+     ]
+    },
+    {
+     "if": "origin == 'sons'",
+     "then": [
+      "quest q_o_sons start",
+      {
+       "if": "item.sergeant_urn < 1",
+       "then": [
+        "item +sergeant_urn"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "quest q_o_wex start"
+     ]
+    },
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge start",
+      "flag body_verified"
+     ]
+    },
+    {
+     "if": "origin == 'tide'",
+     "then": [
+      "quest q_o_tide start"
+     ]
+    },
+    "level 4",
+    "companion +tan",
+    "companion +nixee",
+    "flag goblins_hidden",
+    "flag korgus_lake",
+    "flag roll_seen",
+    "flag spirits_heard",
+    "flag testimony_host",
+    "flag compact_none",
+    "quest q_korgus start",
+    "quest q_korgus done",
+    "quest q_sightings start",
+    "quest q_sightings done",
+    "quest q_compact start",
+    "quest q_compact done",
+    "quest q_debt start",
+    "quest q_ushka start",
+    "quest q_cart stage 2",
+    "quest q_dragon stage 2",
+    "codex castonath",
+    "codex korgus",
+    "codex khak_bazi",
+    "codex castellos",
+    "codex dawn_office",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'tide'",
+     "then": [
+      "flag road_ghurad",
+      "quest q_o_tide stage 2"
+     ]
+    },
+    "level 6",
+    "companion +garaele",
+    "flag parents_buried_deep",
+    "flag castellar_seen",
+    "flag dookanil_known",
+    "flag belgrak_lost",
+    "flag notebook_kept",
+    "quest q_parents start",
+    "quest q_parents done",
+    "quest q_list start",
+    "quest q_list fail",
+    "quest q_cart stage 3",
+    "quest q_dragon stage 3",
+    "quest q_ushka stage 2",
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge stage 3"
+     ]
+    },
+    "level 8",
+    "flag log_read",
+    "flag bearing_known",
+    "flag wound_seen",
+    "flag proof_kept",
+    "flag tilda_true",
+    "flag adenn_damesear",
+    "flag door_letter_sent",
+    "world peace -1",
+    "quest q_duke start",
+    "quest q_duke done",
+    "quest q_door start",
+    "quest q_cart stage 4",
+    "quest q_dragon stage 4",
+    "quest q_ushka stage 3",
+    {
+     "if": "origin == 'sons'",
+     "then": [
+      "quest q_o_sons stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "quest q_o_wex stage 2"
+     ]
+    },
+    "level 10",
+    "flag toll_years",
+    "flag contract_staff",
+    "flag staff_seen",
+    "flag war_of_two_seen",
+    "flag tan_read_it",
+    "flag rite_done",
+    "flag wall_sealed",
+    "flag staff_returned",
+    "var rites =3",
+    "quest q_door stage 2",
+    "quest q_door done",
+    "quest q_ushka done",
+    "quest q_wall start",
+    "quest q_wall done",
+    "quest q_cart stage 5",
+    "quest q_dragon stage 5",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar stage 3"
+     ]
+    },
+    "flag pixiebury_warned",
+    "flag groundhawk_deed",
+    "flag dookanil_told",
+    "flag wall_rubbed",
+    "flag tan_told",
+    "flag rw_table_marks",
+    "flag rw_gurzan_word",
+    "flag rw_deep_marker",
+    {
+     "if": "item.mural_rubbing < 1",
+     "then": [
+      "item +mural_rubbing"
+     ]
+    },
+    "world room =6",
+    "world unburied =2",
+    "world embers =6",
+    "world word =5",
+    "rep clans +2",
+    "rep corintar +2",
+    "rep companies +2",
+    "var rites =5",
+    "date 1472年奈拉月2日",
+    "loc 下城 · 旧集市旁边的空地"
+   ]
+  },
+  {
+   "title": "改写线 · 诸神之王",
+   "note": "先在作弊菜单里升神，再跳到这里。1472 年奈拉月，古尔赞兵临城下，天上那把椅子空了一千四百多年。你一个人去把两件事都了结。",
+   "scene": "gd_01",
+   "effects": [
+    "level 2",
+    "companion +ushka",
+    "flag p_truth",
+    "quest q_cart start",
+    "quest q_dragon start",
+    "codex greentide",
+    "codex corin",
+    "codex agrados",
+    "codex standing_order",
+    "codex truce_table",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar start"
+     ]
+    },
+    {
+     "if": "origin == 'sons'",
+     "then": [
+      "quest q_o_sons start",
+      {
+       "if": "item.sergeant_urn < 1",
+       "then": [
+        "item +sergeant_urn"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "quest q_o_wex start"
+     ]
+    },
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge start",
+      "flag body_verified"
+     ]
+    },
+    {
+     "if": "origin == 'tide'",
+     "then": [
+      "quest q_o_tide start"
+     ]
+    },
+    "level 4",
+    "companion +tan",
+    "companion +nixee",
+    "flag goblins_hidden",
+    "flag korgus_lake",
+    "flag roll_seen",
+    "flag spirits_heard",
+    "flag testimony_host",
+    "flag compact_none",
+    "quest q_korgus start",
+    "quest q_korgus done",
+    "quest q_sightings start",
+    "quest q_sightings done",
+    "quest q_compact start",
+    "quest q_compact done",
+    "quest q_debt start",
+    "quest q_ushka start",
+    "quest q_cart stage 2",
+    "quest q_dragon stage 2",
+    "codex castonath",
+    "codex korgus",
+    "codex khak_bazi",
+    "codex castellos",
+    "codex dawn_office",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'tide'",
+     "then": [
+      "flag road_ghurad",
+      "quest q_o_tide stage 2"
+     ]
+    },
+    "level 6",
+    "companion +garaele",
+    "flag parents_buried_deep",
+    "flag castellar_seen",
+    "flag dookanil_known",
+    "flag belgrak_lost",
+    "flag notebook_kept",
+    "quest q_parents start",
+    "quest q_parents done",
+    "quest q_list start",
+    "quest q_list fail",
+    "quest q_cart stage 3",
+    "quest q_dragon stage 3",
+    "quest q_ushka stage 2",
+    {
+     "if": "origin == 'grudge'",
+     "then": [
+      "quest q_o_grudge stage 3"
+     ]
+    },
+    "level 8",
+    "flag log_read",
+    "flag bearing_known",
+    "flag wound_seen",
+    "flag proof_kept",
+    "flag tilda_true",
+    "flag adenn_damesear",
+    "flag door_letter_sent",
+    "world peace -1",
+    "quest q_duke start",
+    "quest q_duke done",
+    "quest q_door start",
+    "quest q_cart stage 4",
+    "quest q_dragon stage 4",
+    "quest q_ushka stage 3",
+    {
+     "if": "origin == 'sons'",
+     "then": [
+      "quest q_o_sons stage 2"
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "quest q_o_wex stage 2"
+     ]
+    },
+    "level 10",
+    "flag toll_years",
+    "flag contract_staff",
+    "flag staff_seen",
+    "flag war_of_two_seen",
+    "flag tan_read_it",
+    "flag rite_done",
+    "flag wall_sealed",
+    "flag staff_returned",
+    "var rites =3",
+    "quest q_door stage 2",
+    "quest q_door done",
+    "quest q_ushka done",
+    "quest q_wall start",
+    "quest q_wall done",
+    "quest q_cart stage 5",
+    "quest q_dragon stage 5",
+    {
+     "if": "origin == 'corintar'",
+     "then": [
+      "quest q_o_corintar stage 3"
+     ]
+    },
+    "flag pixiebury_warned",
+    "flag groundhawk_deed",
+    "flag dookanil_told",
+    "flag wall_rubbed",
+    "flag tan_told",
+    "flag rw_table_marks",
+    "flag rw_gurzan_word",
+    "flag rw_deep_marker",
+    {
+     "if": "item.mural_rubbing < 1",
+     "then": [
+      "item +mural_rubbing"
+     ]
+    },
+    "world room =6",
+    "world unburied =2",
+    "world embers =6",
+    "world word =5",
+    "rep clans +2",
+    "rep corintar +2",
+    "rep companies +2",
+    "var rites =5",
+    "date 1472年奈拉月2日",
+    "loc 下城 · 旧集市旁边的空地",
+    "flag gd_late",
+    "flag god_revealed"
+   ]
   }
  ],
  "flagNotes": {
@@ -1803,7 +2187,68 @@ export const META = {
   "fourth_offered": "会上把那把椅子摆到了你面前",
   "fourth_sat": "你在那把椅子上坐下了",
   "fourth_declined": "你说那把椅子不归你让，也不归你坐",
-  "fourth_undertaker": "你说你是来收尸的"
+  "fourth_undertaker": "你说你是来收尸的",
+  "rw_table_marks": "各家在门板上刻过记号：门板桌有事，各家来人",
+  "rw_gurzan_word": "古尔赞答应过：再去卡斯托纳斯，先到门板桌坐一坐",
+  "rw_deep_marker": "贾尔蒙在章程上添过一条：门板桌有事，山里来人",
+  "rw_line": "走上了凡人改写线：不守门，立共约",
+  "rw_late": "是六日天亮前在南门才决定不落闸的",
+  "rw_read_gurzan": "看出了古尔赞不想再埋人",
+  "rw_won_duel": "按夺斗的规矩亲手赢了古尔赞",
+  "rw_won_word": "念名册、说出山里那句话，让古尔赞认了输",
+  "rw_won_pair": "和同伴一起进圈，替死人讨到了那句话",
+  "rw_scarred": "夺斗里挨了古尔赞一肘，留了伤",
+  "rw_dush_dead": "夜袭板车的食狗者酋长杜什被放倒了",
+  "rw_dush_taken": "杜什被活捉了",
+  "rw_plank_burned": "记名字的门板被烧焦了一个角",
+  "rw_jars_broken": "洛朗的魂罐当众开了封",
+  "rw_jars_sealed": "洛朗的旧罐子封存了，不许再添",
+  "rw_seat_self": "你自己在誓石前立了誓，做了卡斯托纳斯的主人",
+  "rw_seat_kalista": "你扶立了卡莉斯塔·黑塔",
+  "rw_seat_arosha": "你扶立了阿罗莎·伐橡者",
+  "rw_seat_table": "城归门板桌，你是第一任执约人",
+  "rw_heaven_adean": "会上定了：阿德安继天位，科琳为王庭之剑",
+  "rw_heaven_corin": "会上定了：科琳继天位，阿德安主祭",
+  "rw_heaven_empty": "会上定了：那把椅子立作先王的灵座，永不继位",
+  "rw_proof_shared": "证物交给了两殿合管的库房",
+  "rw_signed": "共约立成了，二十七个手印",
+  "rw_day_shared": "约上写了：奈拉月十一日三个名字是同一天",
+  "rw_korgus_read": "古尔赞当众念了名册上他父亲的那一行",
+  "rw_burial_law": "乌什卡的葬律写进了共约",
+  "rw_order_closed": "各家在军令下面写了“事毕”",
+  "rw_order_kept": "军令没有撤，往后约地的无主尸首还归这辆车",
+  "gd_line": "走上了神的改写线：一个人去把事情了结",
+  "gd_from_a1": "是 1445 年在古尔赞的火边动身的",
+  "gd_from_a2": "是 1450 年出山以后动身的",
+  "gd_from_a3": "是 1452 年没等妖精回信就动身的",
+  "gd_from_a4": "是在壁画前面动身的，没有走妖精的路",
+  "gd_late": "是 1472 年古尔赞兵临城下以后才出手的",
+  "gd_retake": "出手的时候城已经破了",
+  "gd_after": "出手的时候南门的仗已经打完了",
+  "gd_cart": "是推着板车去的",
+  "gd_gurzan_stands": "古尔赞是站着立的誓",
+  "gd_gurzan_knelt": "古尔赞跪了，说是替他父亲补的",
+  "gd_gurzan_chief": "古尔赞坐上了他父亲留下的首位，向你低了头",
+  "gd_city_kalista": "卡斯托纳斯交给了卡莉斯塔·黑塔",
+  "gd_city_arosha": "卡斯托纳斯交给了阿罗莎·伐橡者",
+  "gd_city_table": "卡斯托纳斯交给了门板桌，各家轮流坐",
+  "gd_staff": "断权杖的宝石在你手里合上了",
+  "gd_wall_signed": "在壁画的“终”字下面刻了一行：丧事已办",
+  "gd_dragon": "让全城抬头看见了银龙",
+  "gd_seated": "给先王主了丧，坐上了他的位子",
+  "god_healed_street": "序章里把一条街的伤兵都治好了",
+  "god_sergeant_lives": "军士长被你治好了，没有死",
+  "god_sealed_corin": "替全军问过：她走了，谁也不能再把她拉起来",
+  "god_spared_row": "墙根下那三十一个俘虏归了收尸队",
+  "god_healed_watcher": "治好了蓝宝石望的老太太，陪她下了塔",
+  "god_claimed_body": "让四家都把手从杜坎森的遗体上拿开了",
+  "god_no_avatar": "当众说了你不是谁的化身",
+  "god_moon_shaft": "把山挪开一道缝，让月光照进了泵房",
+  "god_walked_list": "陪贝尔格拉克把三百一十二条走完了",
+  "a3_daras_spared": "达拉斯没有交给卫兵，跟着车走了",
+  "toll_waived": "在愚者宫的矮凳上坐了一夜，过路费免了",
+  "god_broke_morningstar": "当众喊出了元老的席次，晨星会散了",
+  "god_opened_jars": "洛朗的魂罐在你面前自己开了封"
  },
  "endings": {
   "funeral": {
@@ -1868,44 +2313,21 @@ export const META = {
     "接下来几年，氏族在卡斯托纳斯定居。下城的地精工匠第一次按自己的个头装门把手，回家终于够得着了。"
    ]
   },
+  "accord": {
+   "title": "共约",
+   "subtitle": "卡斯托纳斯，1472 年奈拉月十一日",
+   "art": "ev_the_covenant",
+   "text": [
+    "（待写）"
+   ]
+  },
   "fourth": {
-   "title": "第四个人选",
-   "subtitle": "血统，功劳，空着，还有一个是活的",
+   "title": "诸神之王",
+   "subtitle": "“摄政”二字，从这一年起废止",
+   "art": "ev_dragon_fly",
    "divine": true,
    "text": [
-    {
-     "if": "flag.fourth_sat",
-     "text": "王庭第一次有了住在人间的主人。“摄政”两字从此废止。往后君王加冕，都得你点头。东坎诺一夜间有了自己的秩序，西边的帝国再也管不到这里。"
-    },
-    {
-     "if": "flag.fourth_sat",
-     "text": "科琳的信徒从此不走万神道。古时的诏令禁止神住在人间，西边的神殿一半称你为僭主，另一半已经动手修订经文。这支收尸队二十八年里安葬的每一位，都是为一把椅子送的命，如今坐在这把椅子上的是你。"
-    },
-    {
-     "if": "flag.fourth_declined && world.scale >= 3",
-     "text": "会议照凡人的办法接着开。到开春，支持多米尼克的人多了一倍，照这个势头，继任神王的很可能是科琳。"
-    },
-    {
-     "if": "flag.fourth_declined && world.scale <= -3",
-     "text": "会议照凡人的办法接着开。各殿主祭当晚就关起门来商量，提的都是同一个人选：阿德安。"
-    },
-    {
-     "if": "flag.fourth_declined && world.scale > -3 && world.scale < 3",
-     "text": "会议照凡人的办法接着开。他们争到开春，神王的座位依旧空着，两边都说是自己主动退让。"
-    },
-    {
-     "if": "flag.fourth_declined",
-     "text": "虽然你从未应允，万神道上终究还是有人给你立了一座神龛。"
-    },
-    {
-     "if": "flag.fourth_undertaker",
-     "text": "王庭原有一位殓神者。瓦伊洛科尔替死神奈拉特守着入殓的神，一千年来无人问起他们的姓名。如今这差事多了一个人分担。往后你抬走的每一位，你都曾认识。"
-    },
-    {
-     "if": "!flag.fourth_sat && !flag.fourth_declined && !flag.fourth_undertaker",
-     "text": "帐里的人等了一整夜。你守在那把空椅子旁，没有坐下，也没有离开。"
-    },
-    "你的军令上写着“事毕为止”。对一个不会死的人来说，这句话定不下归期。"
+    "（待写）"
    ]
   }
  },
@@ -1916,7 +2338,8 @@ export const META = {
   "standing": "end_standing",
   "mantle": "end_mantle",
   "dookansday": "end_dookansday",
-  "fourth": "end_fourth"
+  "accord": "rw_end",
+  "fourth": "gd_end"
  },
  "epilogues": [
   {

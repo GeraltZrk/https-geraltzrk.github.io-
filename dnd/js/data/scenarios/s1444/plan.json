@@ -120,7 +120,23 @@
     "end_standing",
     "end_mantle",
     "end_dookansday",
-    "end_fourth"
+    "rw_01",
+    "rw_02",
+    "rw_03",
+    "rw_04",
+    "rw_05",
+    "rw_05b",
+    "rw_06",
+    "rw_07",
+    "rw_08",
+    "rw_09",
+    "rw_end",
+    "gd_01",
+    "gd_02",
+    "gd_03",
+    "gd_04",
+    "gd_05",
+    "gd_end"
   ],
   "parts": {
     "prologues_a.js": [
@@ -255,8 +271,28 @@
       "end_eldest",
       "end_standing",
       "end_mantle",
-      "end_dookansday",
-      "end_fourth"
+      "end_dookansday"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01",
+      "rw_02",
+      "rw_03",
+      "rw_04",
+      "rw_05",
+      "rw_05b",
+      "rw_06",
+      "rw_07",
+      "rw_08",
+      "rw_09",
+      "rw_end"
+    ],
+    "rewrite_god.js": [
+      "gd_01",
+      "gd_02",
+      "gd_03",
+      "gd_04",
+      "gd_05",
+      "gd_end"
     ]
   },
   "entry": {
@@ -283,6 +319,12 @@
     ],
     "finale.js": [
       "f_01"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01"
+    ],
+    "rewrite_god.js": [
+      "gd_01"
     ]
   },
   "levels": {
@@ -292,7 +334,9 @@
     "act2.js": 4,
     "act3.js": 6,
     "act4.js": 8,
-    "finale.js": 10
+    "finale.js": 10,
+    "rewrite_mortal.js": 10,
+    "rewrite_god.js": 3
   },
   "flags": [
     "p_truth",
@@ -483,6 +527,67 @@
     "fourth_offered",
     "fourth_sat",
     "fourth_declined",
-    "fourth_undertaker"
+    "fourth_undertaker",
+    "rw_table_marks",
+    "rw_gurzan_word",
+    "rw_deep_marker",
+    "rw_line",
+    "rw_late",
+    "rw_read_gurzan",
+    "rw_won_duel",
+    "rw_won_word",
+    "rw_won_pair",
+    "rw_scarred",
+    "rw_dush_dead",
+    "rw_dush_taken",
+    "rw_plank_burned",
+    "rw_jars_broken",
+    "rw_jars_sealed",
+    "rw_seat_self",
+    "rw_seat_kalista",
+    "rw_seat_arosha",
+    "rw_seat_table",
+    "rw_heaven_adean",
+    "rw_heaven_corin",
+    "rw_heaven_empty",
+    "rw_proof_shared",
+    "rw_signed",
+    "rw_day_shared",
+    "rw_korgus_read",
+    "rw_burial_law",
+    "rw_order_closed",
+    "rw_order_kept",
+    "gd_line",
+    "gd_from_a1",
+    "gd_from_a2",
+    "gd_from_a3",
+    "gd_from_a4",
+    "gd_late",
+    "gd_retake",
+    "gd_after",
+    "gd_cart",
+    "gd_gurzan_stands",
+    "gd_gurzan_knelt",
+    "gd_gurzan_chief",
+    "gd_city_kalista",
+    "gd_city_arosha",
+    "gd_city_table",
+    "gd_staff",
+    "gd_wall_signed",
+    "gd_dragon",
+    "gd_seated",
+    "god_healed_street",
+    "god_sergeant_lives",
+    "god_sealed_corin",
+    "god_spared_row",
+    "god_healed_watcher",
+    "god_claimed_body",
+    "god_no_avatar",
+    "god_moon_shaft",
+    "god_walked_list",
+    "a3_daras_spared",
+    "toll_waived",
+    "god_broke_morningstar",
+    "god_opened_jars"
   ]
 }

@@ -1,292 +1,1677 @@
-// s1687《八席》/ act2.js：第二幕《并国》。
-// 现在是骨架：每一场只有标题、去向和占位选项。写手照 BIBLE.md 第 11 节（场景表）、第 15 节（交接要点）、第 16 节（神格钩子）把正文、检定、战斗和选项写全。
-// 占位选项只保证主线标记、同伴、等级和任务能走通，文字和分支都要重写。场景 id 以 plan.json 为准，一个不能少。
+// s1687《八席》/ act2.js：第二幕《并国》（4 级到 6 级，1688年花始月2日至奈拉月20日）。
+//
+// 提纲（对照 BIBLE.md 11.3、15、16.2）：
+// a2_01  春天的地图   地图室。五处使命去得了三处。莉丝班（met_lisban），问国王怎样待里奥内，[廷臣] 茜比拉说漏（heard_nudge）。→ 02
+// a2_02  送玛丽尔德   东门。扎斯拉补入。insight 13 觉出“八个”不对（marilde_doubt）。→ 03
+// a2_03  劫狱的人     焦塔下。战斗：特里斯坦和两名龙骑兵，或者喊话劝降。设 jail_attempt。→ 03b
+// a2_03b 审他         收押（loyalist_spared）或绞死（loyalist_hanged）。→ 04
+// a2_04  五处使命     枢纽：五选三（var season），四个同伴各谈一次，长休，随军商贩。→ 04b / 05 07 09 11 13 / 15
+// a2_04b 军械商       锤之家的矮人军械商。→ 04
+// a2_05  军官议会     阔野。斗殴（战斗，可摇铃收场）。→ 05b
+// a2_05b 发言         persuasion 14 或 [联络官] 免检，设 anc_floor_won。[神] 报名入伍。→ 06
+// a2_06  军校的条件   结盟、留议会、强并三选一，[乡土] 加“连心契不得加于安卡迪亚军人”。→ 04
+// a2_07  刀锋堡       答女王的问（blade_respect），[精灵] 摸剑鞘，守刃会试手（战斗）。→ 08
+// a2_08  卡林达尔     订约、开战、同盲师交易三选一。→ 04
+// a2_09  黄丘         林中遇伏（战斗，可喊夺斗），[兽人] 自己喊。→ 09b
+// a2_09b 格鲁克       嗜血者头领讲他为什么不出兵。→ 10
+// a2_10  名分         字据、口头、强征三选一。→ 04
+// a2_11  昂特拉斯     三拨人。→ 11b
+// a2_11b 验一验       夜里火把派上门（战斗，可背经文）。→ 12
+// a2_12  盔与杖       国王兼盔首、盔环自立、公断庭三选一。[神] 教会的事教会管。→ 04
+// a2_13  孤门         狮鹫骑士的比试（战斗），[矮人] 读门上的石刻。→ 14
+// a2_14  狮鹫不低头   订约（可加放还林墙奴隶）、开战、扶王子三选一。→ 04
+// a2_15  秋天的账     没去的两处由别人办成。伊迪丝的去留。[一统] 作保。→ 16
+// a2_16  死人修的路   乡下教士求你放下他父亲。战斗：亡灵工队，可找领工。→ 17
+// a2_17  黑塔         玛丽尔德讲道理。persuasion 15 设 marilde_parley。[神] 受她一跪。→ 18
+// a2_18  黑塔之野     会战，守接缝。[神] 叫死人躺下。→ 18b
+// a2_18b 第九团       少尉贝尔纳垮了。接连心、打倒他、放这个团垮掉，三选一。→ 18c
+// a2_18c 骨头压上来   战斗（神叫死人躺下以后跳过）。→ 19
+// a2_19  王帐         玛丽尔德公开审还是关门处置。设 marilde_dead。→ 19b
+// a2_19b 路上的死人   亡灵留着修路还是烧掉。→ 19c
+// a2_19c 第五席       劝特里安坐还是不坐。→ 20
+// a2_20  约章的草稿   四条各找署名（var clauses），查实婚籍补页（register_truth）。→ 21
+// a2_21  飞龙心的消息 少年国王死了（rione_dead）。三个阵营各进一言。→ 22
+// a2_22  塔里的人     摄政只问一个问题。四种回答设其一。6 级。→ a3_01
+//
+// 本文件自设自读的标记：a2_asked_rione、a2_zathra_late、a2_thal_spoke、a2_promised_visit、a2_jail_lost、a2_tristan_yielded、
+// a2_talk_edith、a2_talk_zathra、a2_talk_tryan、a2_talk_tilda、a2_brawl_won、a2_carried_out、a2_gruk_lost、a2_gruk_heard、
+// a2_clan_clause、a2_met_constance、a2_met_borian、a2_borian_saved、a2_road_lost、a2_asked_farmer、a2_seam_held、
+// a2_field_lost、a2_asked_grave。
 // 自检：node tools/check-part.mjs s1687 act2.js
 export const SCENES = {
   a2_01: {
     id: 'a2_01',
-    title: "春天的地图",
-    chapter: "第二幕 · 并国",
-    date: "1688年花始月2日",
-    // 地点·日期：王宫·地图室·1688年花始月2日
-    text: ['（待写）'],
-    first: ["var season =3", "quest q_main stage 3"],
+    title: '春天的地图',
+    chapter: '第二幕 · 并国',
+    loc: '王宫 · 地图室',
+    date: '1688年花始月2日',
+    text: [
+      '冬天过去了。王宫的地图室里，一张东坎诺全图铺满了长桌。东坎诺是坎诺大陆的东部，两百多年前毁于兽人的绿潮，后来被各路冒险团重新占下，分成了十几个国家。努尔塞斯提尔是其中最强的一个，它的国王卡米尔打算在今年把其余的都并进来。',
+      '最难对付的敌人已经不在战场上。飞龙心王国的摄政是全坎诺最强的战斗法师，一月里在白墙下被擒，如今关在王宫的焦塔。西边的飞龙心由贵族们辅佐着十五岁的国王里奥内，不敢向东看。地图上用红墨圈了五处：安卡迪亚，刀锋边区，林木之墙，昂特拉斯的教会，马尔霍德。',
+      { speaker: '卡米尔', text: '五处地方，一个春天加一个夏天，你去得了三处。你去的地方，订约还是开战，照你的回报办。剩下两处我交给克雷戈尔、埃米尔和长者郡，他们会把事情办成，办法你大致猜得到。' },
+      '克雷戈尔和埃米尔是王家巫师的席主，一个管放火，一个管架桥。长者郡是宫务总管，宫里人都这样称呼他。他不会法术，办事靠的是座次和名单。',
+      '第六席阿莉亚站在窗边，身旁跟着一个十二岁的女孩。女孩叫莉丝班，是洪裔，也就是东坎诺那场二十年血雨之后出生的法师，天分极高，小时候都要熬过肺里凭空灌水的“溺亡”。王家巫师一共八席，一位席主只带一个徒弟，团里有了空席才许行拜师礼。阿莉亚在等这样一个空席。',
+      { if: 'flag.c_saw_order', text: '老国王去世的那个雨夜，你记下了进出寝殿的次序和时刻。那张纸还夹在你的文书里，至今没有人向你要过。' },
+      { if: 'flag.god_clean_vote', text: '推举那天你站在老伯爵身边，三十二个人弃了权。地图室里的书记至今不敢同你对视，国王倒是照常向你问话。' },
+      { if: 'is.god', text: '国王照常把差事派给了你。一位神肯领一张差遣状，这件事他一直没有问过缘故，只在你接过文书的时候多看了你一眼。' },
+    ],
+    first: ['var season =3', 'quest q_main stage 3'],
     choices: [
-      { text: "（待写）同莉丝班说话", once: true, effects: ["flag met_lisban"] },
-      { text: "（待写）听茜比拉说漏了一句", if: "origin == 'court'", tag: "廷臣", once: true, effects: ["flag heard_nudge"] },
-      { text: "（待写）看完地图", goto: 'a2_02' },
+      {
+        text: '同莉丝班说话，问她看得见什么',
+        once: true,
+        effects: ['flag met_lisban'],
+        result: '莉丝班先看了看师父，才走过来。她说她看不见以后的事，只看得见东西从哪里来。她伸手摸了一下你的差遣状，说这张纸是写的人很累的时候写的，写到第三行停过笔，墨干了才接着写。阿莉亚把她领了回去，说孩子的话不必往外传。',
+      },
+      {
+        text: '询问国王：打算怎样对待飞龙心的少年国王',
+        once: true,
+        effects: ['flag a2_asked_rione'],
+        result: '卡米尔从地图上抬起头。他说摄政被擒那天，他当着两军许过诺，不动那个孩子。“答应过的事我记得。飞龙心的贵族想要什么，是他们的事。我不动他。”说完，他把话头转回了地图。',
+      },
+      {
+        text: '在走廊里同女伯爵茜比拉寒暄几句',
+        if: "origin == 'court'",
+        tag: '廷臣',
+        once: true,
+        effects: ['flag heard_nudge'],
+        result: '茜比拉是华庭里天分最高的贵族法师，三十岁。她抱怨今年的差事都派给了外人，贵族出了推举的票，却连一张地图也摸不到。说到推举，她随口加了一句：那天老伯爵阿德马尔第一个开口，可他是“被人扶了一把”才站起来的。她察觉自己说多了，行了个礼就走了。{?flag.c_saw_nudge:这同你那天在老伯爵身后看见的对上了。|}',
+      },
+      {
+        text: '见一见候在门外的老伯爵阿德马尔',
+        if: 'flag.c_woke_count',
+        once: true,
+        effects: ['rep nobles +1'],
+        result: '雨夜是你去叫醒的老伯爵，他一直记得。推举那天第一个说出“我推举卡米尔”的人就是他。他把你拉到廊柱后面，说这半年他没有睡过一个整觉，一合眼就听见自己那天的声音，却想不起来自己是怎样拿定主意的。他不求你做什么，只想找一个那天夜里醒着的人说一说。',
+      },
+      {
+        text: '收起地图的抄本，回去准备行装',
+        effects: ['xp 40'],
+        result: '书记替你把五处的道路和驿站抄成了一张小图。出门时你听见克雷戈尔在问炮队几时能动身，他问的是长者郡，长者郡答得很快。',
+        goto: 'a2_02',
+      },
     ],
   },
+
   a2_02: {
     id: 'a2_02',
-    title: "送玛丽尔德",
-    // 地点·日期：卡斯托纳斯·东门·花始月5日
-    text: ['（待写）'],
-    first: [{if: "!party.zathra && !flag.zathra_left", then: ["companion +zathra", "quest q_zathra start", "codex zathra"]}],
+    title: '送玛丽尔德',
+    loc: '卡斯托纳斯 · 东门',
+    date: '1688年花始月5日',
+    text: [
+      '三天后的清晨，你到东门替一位席主送行。第五席玛丽尔德要回东境去。她四十八岁，坐的是死灵席，镇守着东边的黑塔旧地。那里从前是死灵法师的国家埃斯蒂尔，用亡灵打仗，二十五年前才被努尔塞斯提尔攻灭。',
+      '她带的东西不多：四车书，一个弟子。弟子叫塔尔，二十二岁，一直守在第一辆车旁，替她核对书箱上的封条。玛丽尔德同每个来送行的人都说了几句话。轮到你时，她请你有空去东边看看她修的路。',
+      { speaker: '玛丽尔德', text: '东境的路以前一到雨季就断，今年不会了。你来看看，再回去告诉他们八个，一条修好的路是什么样子。' },
+      '她说“八个”的时候，望的是城里王宫的方向。王家巫师连国王在内正好八席，她自己就是其中之一。',
+      { if: 'party.tryan', speaker: '特里安', text: '她教过我一年。席主里数她最有耐心，一个手势做错了，她肯陪你重做四十遍。我一直想不通，这样的人为什么去学死灵术。' },
+      { if: 'party.tilda', text: '蒂尔达没有看人，她在看车。{?flag.type_matched:第三辆车上有一只扁木箱，箱角包着铜。她低声告诉你，那是装铅字的箱子。军营里那种带注释的《黑色教义》小册子，字模出自东境，这件事你们去年查到过。|她数了数书箱，说四车书走官道要缴一笔桥税，这位席主却连一张免税的文书也没有申请过。}' },
+      { if: 'flag.a2_zathra_late', text: '城门下还有一个人在等你。扎斯拉·碎剑者是林木之墙的兽人，林墙辅兵的火兵队长，在西线替努尔塞斯提尔打了八年仗。公爵把他和他的队拨给了你，文书是昨天到的。他向你行了军礼，说他只有一个要求：他的族人死在哪里，要有人记下来。' },
+    ],
+    first: [{ if: '!party.zathra && !flag.zathra_left', then: ['companion +zathra', 'quest q_zathra start', 'codex zathra', 'flag a2_zathra_late'] }],
     choices: [
-      { text: "（待写）觉出她说的“八个”不是指席位", effects: ["flag marilde_doubt"], goto: 'a2_03' },
-      { text: "（待写）送她出城", goto: 'a2_03' },
+      {
+        text: '询问塔尔：车上装的是什么书',
+        once: true,
+        effects: ['flag a2_thal_spoke'],
+        result: '塔尔答得很恭敬。车上是埃斯蒂尔留下的档案，老师花了二十年整理，如今印成了书。他说埃斯蒂尔错在让一个巫妖独断，书里的道理本身没有错，老师常讲这句话。说到这里，他看了玛丽尔德一眼，把后半句咽了回去，低头去系车上的绳子。',
+      },
+      {
+        text: '留意她说“八个”时的神情',
+        check: {
+          skill: 'insight', dc: 13, party: true,
+          mods: [
+            { if: "origin == 'wand'", n: 1, why: '你在席主身边长大' },
+            { if: 'flag.a2_thal_spoke', n: 2, why: '塔尔说漏了半句' },
+          ],
+        },
+        ok: {
+          text: '她说的不像是席位。说到席位的人会想到椅子，会算谁坐在哪一把上。她说“八个”的口气，是在念一本书里的称呼，那本书你一时想不起来。车队出了城门，你还在想这件事。',
+          effects: ['flag marilde_doubt', 'xp 60'],
+          goto: 'a2_03',
+        },
+        fail: {
+          text: '你没有看出什么。她同往常一样和气，上车前还替塔尔理了理衣领。车队出了城门，沿着官道往东去了。',
+          effects: ['xp 30'],
+          goto: 'a2_03',
+        },
+      },
+      {
+        text: '答应她，入秋以前去东境看那条路',
+        effects: ['flag a2_promised_visit', 'rep wizards +1'],
+        result: '玛丽尔德笑了，说她会让人把驿站的床铺晒好。她上车以前握了握你的手，手很暖。车队出了城门，沿着官道往东去了。',
+        goto: 'a2_03',
+      },
     ],
   },
+
   a2_03: {
     id: 'a2_03',
-    title: "劫狱的人",
-    // 地点·日期：王宫·焦塔下
-    // 战斗待写：tristan×1 + wyv_dragoon×2，友军 royal_fusilier×1。胜败他都被擒。
-    text: ['（待写）'],
-    first: ["flag jail_attempt"],
+    title: '劫狱的人',
+    loc: '王宫 · 焦塔下',
+    text: [
+      '当天夜里，王宫西北角响起了警钟。焦塔是旧皇宫的一座石塔，两百多年前被黑龙的火熏黑，法术在塔里会走样，摄政就关在塔顶。你赶到塔下时，哨兵已经倒了两个。',
+      '来的是七个飞龙心人，都穿着弗恩式的短甲。他们是摄政旧部里的飞龙骑手，今夜没有带坐骑。领头的人三十出头，一手骑枪一手短铳，正让部下往塔门上装火药。他报了自己的名字：心岭的特里斯坦。西边的贵族都弃了摄政，这几个人没有。',
+      { speaker: '特里斯坦', text: '让开。我们只带走一个人，不伤别的。你们的国王把他关在什么样的地方，这笔账我今夜不同你算。' },
+      '塔上轮值的席主还没有下来。塔门前只剩一个王军的火枪兵和你们。四个飞龙心人散进了暗处，跟着特里斯坦冲上来的是两名龙骑兵。',
+    ],
+    first: ['flag jail_attempt'],
     choices: [
-      { text: "（待写）关起来，战后放还", effects: ["flag loyalist_spared", "approval tryan +1"], goto: 'a2_04' },
-      { text: "（待写）照劫狱的罪绞死", effects: ["flag loyalist_hanged", "rep royal +1"], goto: 'a2_04' },
+      {
+        text: '向他喊话：塔上的席主已经醒了，退吧',
+        once: true,
+        check: {
+          skill: 'persuasion', dc: 15, alt: ['deception', 'intimidation'],
+          mods: [
+            { if: 'flag.regent_weakness', n: 2, why: '你知道他们不肯让同袍白死' },
+            { if: 'flag.regent_kindness', n: 1, why: '押送路上你善待过摄政' },
+          ],
+        },
+        ok: {
+          text: '特里斯坦抬头看了看塔顶亮起来的灯，又看了看身后的六个人。他把骑枪插在地上，让部下退后。他说他是来救人的，不想让六个人替一扇炸不开的门送命。',
+          effects: ['flag a2_tristan_yielded', 'xp 120'],
+          goto: 'a2_03b',
+        },
+        fail: {
+          text: '回答你的是一声短铳。弹丸擦着你的肩膀打在塔门上，特里斯坦已经压低了骑枪。',
+          effects: ['hp -5'],
+        },
+      },
+      {
+        text: '堵住塔门，同他们交手',
+        combat: {
+          title: '焦塔下',
+          intro: '火药的引线已经点着了。特里斯坦压低骑枪，两名龙骑兵从左右包了上来。',
+          enemies: [{ id: 'tristan' }, { id: 'wyv_dragoon', n: 2 }],
+          allies: [{ id: 'royal_fusilier', n: 1 }],
+          specials: [
+            { id: 'wall', name: '把他们逼到塔墙下', desc: '焦塔旁边火器和法术都会走样，让他们的短铳失手',
+              check: { skill: 'athletics', dc: 13, alt: ['intimidation'] },
+              success: { text: '你们一步一步把三个人挤到了熏黑的塔墙下。一支短铳炸了膛，火星溅了他们一身。', dmgAll: '2d6', type: 'fire', applyAll: { cond: 'dazed', turns: 1 } },
+              fail: { text: '你冲得太靠前，一名龙骑兵的马刀从侧面砍了过来。', selfDmg: '1d8', type: 'slashing' } },
+          ],
+          win: { effects: ['xp 150'], goto: 'a2_03b' },
+          lose: { effects: ['hp 1', 'flag a2_jail_lost'], goto: 'a2_03b' },
+          reward: ['gold +40'],
+        },
+      },
     ],
   },
+
+  a2_03b: {
+    id: 'a2_03b',
+    title: '审他',
+    loc: '王宫 · 焦塔下的哨房',
+    text: [
+      { if: 'flag.a2_jail_lost', text: '你倒在了塔门前的石阶上。压住那几个人的是塔上下来的席主：一道护盾横在门前，短铳的弹丸全停在了半空。你醒过来时，特里斯坦已经被按在地上，引线被人踩灭了。' },
+      { if: '!flag.a2_jail_lost && !flag.a2_tristan_yielded', text: '火药没有炸响。特里斯坦的骑枪断在塔墙下，他的两个部下一个中了枪，一个被枪托砸倒。散在暗处的四个人见塔上亮了灯，没有再冲上来。' },
+      { if: 'flag.a2_tristan_yielded', text: '七个飞龙心人都交出了兵器。塔上下来的席主看过塔门上的火药，说分量够把门炸开，也够把动手的人埋在门下。' },
+      '审他的地方就在塔下的哨房。特里斯坦没有隐瞒什么。去年冬天摄政东进，本国的贵族断了粮道，六千人困在白墙和艾伦河之间。摄政把三个团一个一个送过了河，自己最后一个过。',
+      { speaker: '特里斯坦', text: '我当了十四年兵，见过的主帅不少。肯走在最后的，我只见过这一个。你们要绞死我，这句话我也照样说。' },
+      '照王军的军法，劫狱是绞罪。值夜的军官在等你的话，差遣状让你有权处置。',
+      { if: 'party.edith', speaker: '伊迪丝', text: '他带来的六个人，没有一个扔下他跑。这样的队长我会留着，将来换俘用得上。可这里行的是你们的军法，轮不到我说话。' },
+    ],
+    choices: [
+      {
+        text: '下令收押，战事了结后放他回国',
+        effects: ['flag loyalist_spared', 'approval tryan +1'],
+        result: '特里斯坦被押进了军团广场的营牢。{?party.tryan:特里安一路送到门口，回来说他想不通，一个人人都怕的法师，怎么会有人肯替他来送死。|}被押走以前，他朝塔顶喊了一声，喊的是飞龙心骑手集合的口令。塔上没有回音。',
+        goto: 'a2_04',
+      },
+      {
+        text: '照军法办：以劫狱之罪绞死他',
+        effects: ['flag loyalist_hanged', 'rep royal +1', 'approval tryan -1'],
+        result: '天亮时，特里斯坦被绞死在军团广场。上绞架以前，他朝焦塔的方向喊了一声，喊的是飞龙心骑手集合的口令。值夜的军官把这件事报了上去，国王批了两个字：知道。此后西边没有人再来劫狱。',
+        goto: 'a2_04',
+      },
+    ],
+  },
+
   a2_04: {
     id: 'a2_04',
-    title: "五处使命",
+    title: '五处使命',
     art: 'ev_anb_global_trade',
-    // 地点·日期：王宫的签押房，或者王军大营·花始月至伊什达月
-    // 枢纽。五处使命只去得了三处。圣经列了两家店，一个场景只能有一个 shop：这里先放随军商贩，锤之家的军械商由写手并进来或者另开小场景。
-    text: ['（待写）'],
-    shop: { name: "随军商贩", blurb: "（待写）", stock: ['healing_potion', 'greater_healing_potion', 'bandage', 'antidote', 'lung_draught', 'alchemist_fire', { id: 'otash_flask', if: "party.zathra" }] },
+    text: [
+      '你的签押房在廷臣寓所二楼，墙上钉着地图室那张图的抄本。五处地方，路程都在十天以上，一来一回再加上谈判，到秋天你办得完三处。每一处怎样并进来，订约、开战，还是换一个肯低头的人上去，由你回报，国王照办。',
+      '安卡迪亚在西边，是当过兵的人才有票的士兵共和国。刀锋边区在南边，谁拔得出圣剑谁当王。林木之墙是兽人的公国，都城叫黄丘，国王要向它再征三千兵。昂特拉斯是科琳教的圣地，教会正在那里开会。马尔霍德在东南的山里，两百年没有理会过山外的事。',
+      { if: 'var.season >= 3', text: '窗外御苑的树刚发芽。楼下有随军商贩支了摊子，军团广场那边还来了一位锤之家的矮人军械商。' },
+      { if: 'var.season == 2', text: '御苑里的花开过了。克雷戈尔的炮队在军团广场装车，没有人告诉你炮口朝哪一边。' },
+      { if: 'var.season == 1', text: '夏天过了一半。埃米尔的工兵从城里征走了全部的长木料。你还来得及再去一处。' },
+      { if: 'var.season <= 0', text: '伊什达月快过完了。你去过的三处都有了回报，另外两处的消息正在路上。' },
+    ],
+    enter: ['loc 王宫 · 签押房'],
+    shop: {
+      name: '随军商贩',
+      blurb: '跟着王军走了半个东坎诺的行商，药水和绷带都是军中的价钱。定肺剂是给洪裔预备的。',
+      stock: ['healing_potion', 'greater_healing_potion', 'bandage', 'antidote', 'lung_draught', 'alchemist_fire', { id: 'otash_flask', if: 'party.zathra' }],
+    },
     choices: [
-      { text: "（待写）使命：安卡迪亚", if: "var.season >= 1", once: true, goto: 'a2_05' },
-      { text: "（待写）使命：刀锋边区", if: "var.season >= 1", once: true, goto: 'a2_07' },
-      { text: "（待写）使命：林木之墙", if: "var.season >= 1", once: true, goto: 'a2_09' },
-      { text: "（待写）使命：教会", if: "var.season >= 1", once: true, goto: 'a2_11' },
-      { text: "（待写）使命：马尔霍德", if: "var.season >= 1", once: true, goto: 'a2_13' },
-      { text: "（待写）歇一夜", once: true, effects: ["rest long"] },
-      { text: "（待写）秋天了", if: "var.season <= 0", goto: 'a2_15' },
+      { text: '去安卡迪亚：军官议会正在辩论归附', if: 'var.season >= 1', once: true, goto: 'a2_05' },
+      { text: '去刀锋边区：面见拔出圣剑的女王', if: 'var.season >= 1', once: true, goto: 'a2_07' },
+      { text: '去林木之墙：同兽人公爵谈三千兵', if: 'var.season >= 1', once: true, goto: 'a2_09' },
+      { text: '去昂特拉斯：听教会怎样给法师的国定规矩', if: 'var.season >= 1', once: true, goto: 'a2_11' },
+      { text: '去马尔霍德：敲那座两百年不开的山门', if: 'var.season >= 1', once: true, goto: 'a2_13' },
+      {
+        text: '询问伊迪丝：她想让你先去哪里',
+        if: 'party.edith',
+        once: true,
+        effects: ['flag a2_talk_edith'],
+        result: '伊迪丝说得很直接：去阔野。安卡迪亚的议会正在争吵，吵的就是她的国要不要并进来。她说议会里说话有规矩，先举手，报出自己服役的团，再开口，不照这个来，说得再好也没有人听。她不求你替安卡迪亚说话，只求这件事由一个肯听完的人去办。',
+      },
+      {
+        text: '询问扎斯拉：他想让你先去哪里',
+        if: 'party.zathra',
+        once: true,
+        effects: ['flag a2_talk_zathra'],
+        result: '扎斯拉说黄丘。国王要三千兵，公爵要三样东西，这两件事迟早得有人坐下来谈。他告诉你，林墙人议事时让年长的先开口，客人最后说，抢话的人会被当成心虚。他说他不替公爵传话，只是不想让这件事落到一个带着炮去谈的人手里。',
+      },
+      {
+        text: '询问特里安：他想让你先去哪里',
+        if: 'party.tryan',
+        once: true,
+        effects: ['flag a2_talk_tryan'],
+        result: '特里安想去昂特拉斯。那里的教士一百年前烧过女巫，被烧的多半是洪灾年间生下来的孩子，同他一样的人。如今国王自己就是法师，他想亲耳听听教会打算怎样说。他提醒你，教士辩论只认经文，引一句《科琳的授命》比讲十句道理管用。',
+      },
+      {
+        text: '询问蒂尔达：她想让你先去哪里',
+        if: 'party.tilda',
+        once: true,
+        effects: ['flag a2_talk_tilda'],
+        result: '蒂尔达翻过了档案。五处地方里，同努尔塞斯提尔订过成文旧约的只有刀锋边区和马尔霍德。她的意思是先去有纸的地方，旧约上写过什么，对方就赖不掉什么。她抄了一份马尔霍德早年的边界文书给你，里面有一条谁都忘了的条款，讲的是掳来的人口怎样赎还。',
+      },
+      {
+        text: '锁上签押房，好好歇一夜',
+        once: true,
+        effects: ['rest long'],
+        result: '你把文书锁进柜子，睡了一个整觉。醒来时炉子已经有人生好，桌上多了两封催问行期的短笺。',
+      },
+      { text: '去军团广场，找锤之家的矮人军械商', goto: 'a2_04b' },
+      {
+        text: '交回地图的抄本：秋天了',
+        if: 'var.season <= 0',
+        result: '你把三处的回报誊清，连同地图的抄本一起送进了地图室。书记说另外两处的人昨天也回来了。他说这句话的时候没有抬头。',
+        goto: 'a2_15',
+      },
     ],
   },
+
+  a2_04b: {
+    id: 'a2_04b',
+    title: '矮人军械商',
+    loc: '军团广场 · 军械商的货车',
+    text: [
+      '锤之家是东坎诺南边的矮人小邦，六十年前请来了巴尔加匠团的高炉，出的枪管和甲片比王军的制式货厚一分。今年春天，他们的一位军械商赶着三辆货车进了卡斯托纳斯，停在军团广场的校场旁。',
+      '货主是个铁矮人，胡子编成两股，塞在皮围裙里。他不问买主替谁打仗，只认现钱。他说今年的生意好做，东坎诺每一家都在买枪，买来对着谁，他不打听。',
+    ],
+    shop: {
+      name: '锤之家的军械商',
+      blurb: '高炉钢打的枪械和甲胄，价钱不让，货也不掺假。',
+      stock: ['musket', 'ancardi_rifle', 'halberd', 'breastplate', 'half_plate', 'hold_chain', 'hold_shield'],
+    },
+    choices: [
+      { text: '回签押房', goto: 'a2_04' },
+    ],
+  },
+
   a2_05: {
     id: 'a2_05',
-    title: "军官议会",
-    // 地点·日期：安卡迪亚·阔野·军官议会
-    // 战斗待写（议会斗殴）：thug×2 + marcher_veteran×1。
-    text: ['（待写）'],
-    first: ["var season -1"],
+    title: '军官议会',
+    loc: '安卡迪亚 · 阔野 · 军官议会',
+    text: [
+      '安卡迪亚的全名是自由士兵共和国。这里只有替国家服过役的人才有票，军官由兵选出来，选上的军官进议会。议会设在首府阔野的一座旧谷仓里，长凳是从各团的饭堂搬来的，今天坐得满满当当。',
+      '他们辩论的是卡米尔的提议：安卡迪亚并入努尔塞斯提尔。总队长亨里克是共和国的元首，他那一派主张只结盟，出兵不出地。少校佩特兰一派主张并进去，理由是进去了才分得到东西。还有一派要封住边境，谁也不理。',
+      '你在来宾席上听了一个上午。午后，佩特兰说封境派是“等着别人替自己打仗的人”，对面飞过来一把椅子。议会吵到动手，在这里是常事，可今天来宾席离议场中间只有三步，三个封境派的老兵已经认出了你胸前努尔塞斯提尔的徽记。',
+      { if: 'party.edith', text: '伊迪丝在这里有一票。椅子飞起来的时候她没有躲，只把你往身后挡了半步，告诉你议会的老规矩：动手不动刀。谁先动的手，明天自己站出来认。' },
+    ],
+    first: ['var season -1'],
     choices: [
-      { text: "（待写）在议会占了上风", effects: ["flag anc_floor_won"], goto: 'a2_06' },
-      { text: "（待写）没占到上风", goto: 'a2_06' },
-      { text: "（待写）当场报名入伍", if: "is.god", tag: "神", effects: ["flag god_revealed", "flag god_enlisted", "flag anc_floor_won", "rep ancardia +2", "rep royal -2", "world unity -1"], goto: 'a2_06' },
+      {
+        text: '卷起袖子，在这场斗殴里站稳脚跟',
+        combat: {
+          title: '议会斗殴',
+          intro: '长凳翻了一地。三个封境派的老兵朝来宾席挤过来，拳头已经攥紧了。照这里的规矩，谁也不许动刀。',
+          enemies: [{ id: 'thug', n: 2, name: '封境派的军士' }, { id: 'marcher_veteran', name: '封境派的老上尉' }],
+          specials: [
+            { id: 'bell', name: '抢过总队长的铃来摇', desc: '议会的规矩是铃响停手，摇响它，这一架就算打完',
+              check: { skill: 'performance', dc: 12, alt: ['athletics', 'acrobatics'] },
+              success: { text: '你踩着长凳抢到了桌上的铜铃，使劲摇了三下。全场的拳头都停在了半空。', end: 'win' },
+              fail: { text: '你刚够到铃柄，就被人拦腰抱住，摔在了桌子上。', selfDmg: '1d4' } },
+          ],
+          win: { effects: ['flag a2_brawl_won', 'xp 120'], goto: 'a2_05b' },
+          lose: { effects: ['hp 1', 'flag a2_carried_out'], goto: 'a2_05b' },
+        },
+      },
+      {
+        text: '退到墙边，等他们自己打完',
+        effects: ['rep ancardia -1'],
+        result: '你贴着谷仓的木墙站了一刻钟。没有人为难一个来宾，只是有人朝你这边喊了一句：努尔塞斯提尔的人只会看。',
+        goto: 'a2_05b',
+      },
     ],
   },
+
+  a2_05b: {
+    id: 'a2_05b',
+    title: '发言',
+    text: [
+      { if: 'flag.a2_brawl_won', text: '铃响以后，谷仓里慢慢安静下来。几个鼻青脸肿的军官替你扶起了长凳，其中一个刚才还朝你挥过拳。在安卡迪亚，打过一架还站着的人，说话有人听。' },
+      { if: 'flag.a2_carried_out', text: '你是被人抬出谷仓的。军医往你鼻子里塞了两团麻絮。等你走回去，斗殴已经停了，议会照常往下开，没有人觉得刚才的事有什么失礼。' },
+      { if: '!flag.a2_brawl_won && !flag.a2_carried_out', text: '斗殴停下来用了一刻钟。打完的人各自回到长凳上，有人还在擦鼻血，议会照常往下开。' },
+      '总队长亨里克摇了铃，宣布来宾可以陈述。他六十一岁，选了四次才选上。他提醒你，这里的人听过太多好话，他们要听的是条件：兵归谁带，税缴给谁，议会还开不开。',
+      { if: 'party.edith', text: '伊迪丝举了手，等总队长点到她才站起来。她报了自己的团和年资，只说了一句：这位使者在西线同兵吃一样的饭，她亲眼见过。说完她坐下了。' },
+      { if: 'is.god', text: '议程临时加了一项表决：神有没有票。辩论只用了半刻钟，结果是没有，理由写进了会议录：没有在安卡迪亚服过役的，一律没有。提议的少校向你敬了个礼，说规矩对谁都一样，请你不要见怪。' },
+    ],
+    choices: [
+      {
+        text: '凭联络官的委任状登台，用你的一票发言',
+        if: "origin == 'musket'",
+        tag: '联络官',
+        effects: ['flag anc_floor_won', 'rep ancardia +1', 'xp 100'],
+        result: '你是这个议会派出去的人，有发言权，也有一票。你报了团名，把在卡斯托纳斯看见的照实讲了：军饷足数，法师军官同兵连着心神，一个法师杀了人，眼下没有成文的法可审。三派都有人点头，各自点的是不同的那一句。',
+        goto: 'a2_06',
+      },
+      {
+        text: '登台陈述：讲清并与不并各是什么条件',
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.a2_brawl_won', n: 1, why: '你在斗殴里站住了' },
+            { if: 'flag.a2_talk_edith', n: 1, why: '伊迪丝教过你议会的规矩' },
+            { if: 'flag.m_floor_respect', n: 1, why: '议会里有人记得你' },
+            { if: 'flag.anc_crossing_closed', n: 1, why: '去年封渡口的约两边都守了' },
+            { if: 'flag.old_treaties', n: 1, why: '你带着共和国时代的旧约' },
+            { if: 'flag.m_report_alarm', n: -1, why: '你的报告让封境派占了理' },
+          ],
+        },
+        ok: {
+          text: '你先举手，报了来历，然后一条一条讲条件：兵由自己选出来的军官带，税分两份，议会开不开要看订的是哪一种约。你没有替国王说一句好话。散会时三派都来找你要条款的抄本。',
+          effects: ['flag anc_floor_won', 'rep ancardia +1', 'xp 100'],
+          goto: 'a2_06',
+        },
+        fail: {
+          text: '你讲的是道理，他们要听的是条件。有人问并进去以后军官还选不选，你答得慢了。佩特兰少校替你接过了话，接得很漂亮，此后议场听的是他。',
+          effects: ['rep ancardia -1', 'xp 50'],
+          goto: 'a2_06',
+        },
+      },
+      {
+        text: '走到征兵桌前，报名当一名二等兵',
+        if: 'is.god',
+        tag: '神',
+        effects: ['flag god_revealed', 'flag god_enlisted', 'flag anc_floor_won', 'rep ancardia +2', 'rep royal -2', 'world unity -1'],
+        result: '征兵的军士问了你的姓名、籍贯和年龄。年龄那一栏他犹豫了一下，照你说的填了。你领到一套灰呢军服和一支步枪，成了安卡迪亚的二等兵，议会准你旁听。当天夜里消息就传回了卡斯托纳斯：一位神穿上了别国的军服。此后再没有人敢提夜里占议会的事。',
+        goto: 'a2_06',
+      },
+    ],
+  },
+
   a2_06: {
     id: 'a2_06',
-    title: "军校的条件",
-    // 地点·日期：阔野·安卡德军校
-    text: ['（待写）'],
-    first: ["quest q_edith stage 3"],
+    title: '军校的条件',
+    loc: '阔野 · 安卡德军校',
+    text: [
+      '散会以后，总队长在安卡德军校的沙盘旁见你。这所学校办了快六十年，教兵打仗，也教兵开会。墙上挂着历届学员的名牌，军官和军士混在一起，按入学的年份排。',
+      '亨里克把话摊开了。卡米尔的军队他研究过：军饷足，军纪严，法师军官肯替兵挡子弹。他担心的是另一件事。',
+      { speaker: '亨里克', text: '我不问他是不是好人。我问的是，他要是变坏了，谁有票。在我们这里，我干得不好，明年兵就把我选下去。你们那里，谁来把他选下去？' },
+      '摆在桌上的路有两条。结盟：安卡迪亚出兵，不出地，议会照常开。并入：安卡迪亚成为王国的一个省，议会留下来管省内的事，军校改归王家。{?flag.god_enlisted:|第三条路不在桌上。佩特兰少校托人带了话：只要卡斯托纳斯点头，他的人可以在夜里占住议会，第二天“请求并入”。}',
+      { if: '!flag.anc_floor_won', text: '你在议会没有占到上风，留着议会并入的方案眼下凑不够票。亨里克说得很客气：这个提议得由议会信得过的人来提。' },
+      { if: 'party.edith', speaker: '伊迪丝', text: '我带过的兵有一半在这所学校里念过书。他们学的第一课是：命令可以问为什么，问完了照样执行。你们的连心契用不着问。我睡不踏实，就是因为这个。' },
+    ],
+    first: ['quest q_edith stage 3'],
     choices: [
-      { text: "（待写）把“连心契不得加于安卡迪亚军人”写进约里", if: "faction == 'home'", tag: "乡土", once: true, effects: ["flag anc_no_link"] },
-      { text: "（待写）结盟，安卡迪亚出兵不出地", effects: ["flag anc_ally", "flag anc_done", "world unity +1", "world consent +1", "rep ancardia +2", "rep royal -1"], goto: 'a2_04' },
-      { text: "（待写）并进来，议会留着管省内的事", req: "flag.anc_floor_won", reqText: "需要先在军官议会占上风", effects: ["flag anc_parliament", "flag anc_done", "world unity +2", "rep ancardia +1"], goto: 'a2_04' },
-      { text: "（待写）支持佩特兰少校夜里占住议会", if: "!flag.god_enlisted", effects: ["flag anc_forced", "flag anc_done", "world unity +2", "world ruin +1", "world consent -1", "rep ancardia -3", "rep royal +1"], goto: 'a2_04' },
+      {
+        text: '订盟约：安卡迪亚出兵不出地，议会照常',
+        effects: ['flag anc_ally', 'flag anc_done', 'world unity +1', 'world consent +1', 'rep ancardia +2', 'rep royal -1', 'approval edith +1', 'xp 150'],
+        result: '盟约写了四页，议会表决时只有封境派投了反对票。亨里克在约上签了名，又让书记把赞成和反对的票数抄在约的背面。他说这样卡斯托纳斯的人会知道，这张纸是数出来的。',
+        goto: 'a2_04',
+      },
+      {
+        text: '订盟约，并写明连心契不得加于安卡迪亚军人',
+        if: "faction == 'home'",
+        tag: '乡土',
+        effects: ['flag anc_ally', 'flag anc_no_link', 'flag anc_done', 'world unity +1', 'world consent +1', 'rep ancardia +3', 'rep royal -1', 'approval edith +2', 'xp 150'],
+        result: '你自己提出加上这一条：安卡迪亚的兵同王军并肩作战时，由本国选出的军官带，法师军官不得同他们连心。亨里克看了你很久，把这一条抄在了第一页。{?party.edith:伊迪丝把那一页读了两遍，折好还给书记，向你行了一个军礼。|}',
+        goto: 'a2_04',
+      },
+      {
+        text: '并入：议会留着管省内的事，军校改归王家',
+        req: 'flag.anc_floor_won',
+        reqText: '需要先在军官议会占上风',
+        effects: ['flag anc_parliament', 'flag anc_done', 'world unity +2', 'rep ancardia +1', 'xp 150'],
+        result: '表决开了两天。并入的方案以十一票的多数通过，条件是议会、选举和《军户法》原样留着。亨里克投了反对票，然后照表决的结果在文书上签了名。他说在这里，输了的人也得签。',
+        goto: 'a2_04',
+      },
+      {
+        text: '并入并留下议会，写明连心契不加于本省军人',
+        if: "faction == 'home'",
+        tag: '乡土',
+        req: 'flag.anc_floor_won',
+        reqText: '需要先在军官议会占上风',
+        effects: ['flag anc_parliament', 'flag anc_no_link', 'flag anc_done', 'world unity +2', 'rep ancardia +2', 'approval edith +1', 'xp 150'],
+        result: '加了这一条以后，并入的方案多得了二十票。安卡迪亚成了王国的一个省，议会和选举原样留着，本省的兵由自己选的军官带，法师军官不得同他们连心。亨里克说，这一条比王号值钱。',
+        goto: 'a2_04',
+      },
+      {
+        text: '回报国王：支持佩特兰少校夜里占住议会',
+        if: '!flag.god_enlisted',
+        effects: ['flag anc_forced', 'flag anc_done', 'world unity +2', 'world ruin +1', 'world consent -1', 'rep ancardia -3', 'rep royal +1', 'xp 100'],
+        result: '三天后的夜里，佩特兰的两个营占住了谷仓和军校。总队长被关在自己家里，封境派的两个连在城外抵抗了半夜，被打散了。第二天议会“请求并入”，到场的人只有一半。{?party.edith:伊迪丝是从街上的兵嘴里听说的。她回到住处，把步枪拆开擦了一遍，装好，一直没有看你。|}',
+        goto: 'a2_04',
+      },
     ],
   },
+
   a2_07: {
     id: 'a2_07',
-    title: "刀锋堡",
+    title: '刀锋堡',
     art: 'ev_excalibur',
-    // 地点·日期：刀锋边区·刀锋堡
-    // 战斗待写（守刃会的试手）：blind_master×1 + knight×1。
-    text: ['（待写）'],
-    first: ["var season -1", "codex blademarches", {if: "party.zathra", then: ["approval zathra +1"]}],
+    loc: '刀锋边区 · 刀锋堡',
+    text: [
+      '刀锋边区在卡斯托纳斯以南。这里最出名的规矩只有一条：谁拔得出圣剑卡林达尔，谁当王。那把剑出鞘时会发光，配不上它的人会被照瞎。守着剑的修会叫守刃会，被照瞎的人并不离开，留在会里教剑，人称盲师。',
+      '蕾茵女王四十岁，骑兵出身，十九年前在守刃会的见证下拔出了这把剑。她的官员照《唯才法》选拔，只考本事，不问出身。她在刀锋堡的剑厅里接见你，圣剑横在膝上，没有出鞘。',
+      { speaker: '蕾茵', text: '我的王位是一把剑给的，它哪天不认我，我就下来。你们的国王是什么给的？他敢不敢来拔这把剑？' },
+      { if: 'party.zathra', text: '守刃会的盲师阿尔克雷斯点了扎斯拉的名，要他站到剑前去。两百多年前的绿潮里，正是碎剑者氏族的先祖把卡林达尔砸成了碎片，这把剑后来才重铸。扎斯拉走过去，在离剑三步的地方站定。' },
+      { if: 'party.zathra', speaker: '扎斯拉', text: '我的先祖砸了你们的剑。你们的先祖把林墙人拴在犁上。这笔账今天算不清，我是来谈明天的。' },
+      '剑厅里的人都在等你回答女王。阿尔克雷斯另外带了话：照守刃会的规矩，远来的使者可以下场试一次手，不出人命，输赢都算礼数。',
+    ],
+    first: ['var season -1', 'codex blademarches', { if: 'party.zathra', then: ['approval zathra +1'] }],
     choices: [
-      { text: "（待写）答对了礼数", effects: ["flag blade_respect"], goto: 'a2_08' },
-      { text: "（待写）没答对", goto: 'a2_08' },
+      {
+        text: '回答女王：卡米尔的王位是推举给的，有旧例',
+        once: true,
+        check: {
+          skill: 'history', dc: 13, alt: ['religion'],
+          mods: [
+            { if: 'flag.old_treaties', n: 1, why: '你抄过共和国时代的旧约' },
+            { if: 'flag.a2_talk_tilda', n: 1, why: '蒂尔达替你查过两国的旧档' },
+          ],
+        },
+        ok: {
+          text: '你没有绕开这个问题。卡米尔的王位是华庭的贵族逐一唱名推举的，推举有努尔塞斯提尔旧议会的先例，剑选有刀锋边区复国时的先例，两样都是规矩，都不靠血统。女王听完，说你至少没有拿天命来搪塞她。盲师们朝你的方向侧了侧头。',
+          effects: ['flag blade_respect', 'rep realms +1', 'xp 80'],
+        },
+        fail: {
+          text: '你讲了卡米尔的战功和血统。女王打断了你：战功她也有，血统在这里不值钱。阿尔克雷斯说，使者答的是另一个问题。',
+          effects: ['rep realms -1', 'xp 40'],
+        },
+      },
+      {
+        text: '请盲师准你把手放在剑鞘上',
+        if: 'is.elf || is.halfelf',
+        tag: '精灵血脉',
+        once: true,
+        effects: ['flag blade_respect', 'xp 60'],
+        result: '卡林达尔是先驱精灵铸的咒刃，守刃会代代都这样讲。阿尔克雷斯听出了你的来历，许你摸一下剑鞘。鞘是凉的，鞘里的东西是醒着的。你收回手，照精灵的礼数向剑行了礼。盲师说，上一个这样行礼的人是一百年前来的。',
+      },
+      {
+        text: '接受守刃会的试手',
+        combat: {
+          title: '守刃会的试手',
+          intro: '盲师阿尔克雷斯解下外袍，一名守剑的骑士站到了他身侧。女王把圣剑抽出了一寸，剑厅里亮得刺眼。',
+          enemies: [{ id: 'blind_master', name: '盲师阿尔克雷斯' }, { id: 'knight', name: '守刃会骑士' }],
+          specials: [
+            { id: 'eyes', name: '闭上眼睛打', desc: '剑光刺眼，闭上眼靠听声出手，抢在他们落脚以前',
+              check: { abil: 'wis', dc: 12, save: true },
+              success: { text: '你闭上了眼睛。盲师的脚步声反而清楚了，你抢在他落脚以前出了手。', applyAll: { cond: 'exposed', turns: 2 } },
+              fail: { text: '你闭眼闭得太早，骑士的盾撞在了你的胸口。', selfDmg: '1d6' } },
+          ],
+          win: { effects: ['flag blade_respect', 'xp 150'], goto: 'a2_08' },
+          lose: { effects: ['hp 1'], goto: 'a2_08' },
+        },
+      },
+      {
+        text: '谢绝试手，请女王直接开条件',
+        effects: ['rep realms -1'],
+        result: '女王没有勉强。她说谈条件用不着剑，只是守刃会的人会记得，卡斯托纳斯的使者没有下场。',
+        goto: 'a2_08',
+      },
     ],
   },
+
   a2_08: {
     id: 'a2_08',
-    title: "卡林达尔",
-    // 地点·日期：刀锋堡·守刃会的院子
-    text: ['（待写）'],
+    title: '卡林达尔',
+    loc: '刀锋堡 · 守刃会的院子',
+    text: [
+      '第二天，女王在守刃会的院子里开出了条件。院子正中是一方石台，卡林达尔平日就供在台上，四周坐着十几位盲师，眼上蒙着白布。',
+      '她的条件是：她留着王号和这把剑，刀锋边区照常凭《唯才法》取士。她向卡米尔称臣，战时出三千耀骑兵，那是刀锋边区最好的轻骑。国王在差遣状里要的比这多：取消王号，官员由卡斯托纳斯委派。',
+      '散会以后，盲师阿尔克雷斯单独来找你。守刃会里有人不服女王，嫌她让平民出身的人当了将军。他可以当众宣布圣剑不再认她。剑认不认谁，外人看不见，全凭盲师的一句话。换上来的人会答应国王的全部条件。',
+      { if: 'flag.blade_respect', text: '守刃会的书记另外带了话：你在剑厅里守了礼数，若是订约，他们许你抄一份《唯才法》带回去。' },
+      { if: 'party.zathra', speaker: '扎斯拉', text: '剑认谁，由一个瞎子说了算。我们公爵的王号，由人类的国王说了算。这两件事我看是一回事。' },
+    ],
     choices: [
-      { text: "（待写）订约", effects: ["flag blade_compact", "flag blade_done", "world unity +1", "rep realms +2", {if: "flag.blade_respect", then: ["flag merit_act_copied"]}], goto: 'a2_04' },
-      { text: "（待写）回报谈不拢", effects: ["flag blade_war", "flag blade_done", "world unity +2", "world ruin +2", "rep realms -2"], goto: 'a2_04' },
-      { text: "（待写）同盲师做交易", effects: ["flag blade_coup", "flag blade_done", "world unity +2", "rep nobles +1", "rep realms -1", "approval zathra -1"], goto: 'a2_04' },
+      {
+        text: '订约：女王称臣出兵，王号和圣剑都留着',
+        effects: ['flag blade_compact', 'flag blade_done', 'world unity +1', 'rep realms +2', { if: 'flag.blade_respect', then: ['flag merit_act_copied'] }, 'xp 150'],
+        result: '约是在石台前订的。女王把手按在剑鞘上起了誓，盲师们作见证。{?flag.blade_respect:守刃会的书记花了一夜替你抄好了《唯才法》，一共十九条，第一条是“考官不得询问应考者父亲的姓名”。|}你带回去的条件比国王要的少，可这三千骑兵是自己愿意来的。',
+        goto: 'a2_04',
+      },
+      {
+        text: '订约，并写明剑选之法不受王命更改',
+        if: "faction == 'home'",
+        tag: '乡土',
+        effects: ['flag blade_compact', 'flag blade_done', 'world unity +1', 'rep realms +3', { if: 'flag.blade_respect', then: ['flag merit_act_copied'] }, 'xp 150'],
+        result: '你提出加一条：刀锋边区的王由剑选出，这个办法不受王命更改。女王抬头看了你一眼，她没有料到这一条会由卡斯托纳斯的使者提出来。{?flag.blade_respect:守刃会连夜替你抄好了《唯才法》，一共十九条。|}盲师们起誓作了见证。',
+        goto: 'a2_04',
+      },
+      {
+        text: '回报国王：条件谈不拢',
+        effects: ['flag blade_war', 'flag blade_done', 'world unity +2', 'world ruin +2', 'rep realms -2', 'xp 100'],
+        result: '你的回报送到卡斯托纳斯的第九天，克雷戈尔带着炮队出了南门。刀锋堡守了二十天。耀骑兵在城外冲了三次炮阵，第三次以后，女王开了城门。王号取消了。圣剑仍旧供在石台上，没有人敢去动它。',
+        goto: 'a2_04',
+      },
+      {
+        text: '同阿尔克雷斯交易：让圣剑“不再认她”',
+        effects: ['flag blade_coup', 'flag blade_done', 'world unity +2', 'rep nobles +1', 'rep realms -1', 'approval zathra -1', 'xp 100'],
+        result: '阿尔克雷斯在石台前宣布了这件事。蕾茵女王当着所有人把剑放回台上，解下王冠，没有争辩一句。她走出院子时，有一半盲师站了起来，朝她离开的方向行礼。新的剑选之王是个世家子弟，他拔剑那天，院门是关着的。',
+        goto: 'a2_04',
+      },
     ],
   },
+
   a2_09: {
     id: 'a2_09',
-    title: "黄丘",
+    title: '黄丘',
     art: 'ev_multi_racial_merc',
-    // 地点·日期：林木之墙·黄丘
-    // 战斗待写：shadowshot×2 + orc_berserker×1 + orc_shaman×1。
-    text: ['（待写）'],
-    first: ["var season -1", "quest q_zathra stage 2"],
-    next: 'a2_10',
+    loc: '林木之墙 · 黄丘以北的林道',
+    text: [
+      '林木之墙是兽人的国。绿潮退去以后，几个留在东坎诺的兽人氏族凑在一起建了它，如今只剩都城黄丘周围的一片林地，君主也从国王降成了努尔塞斯提尔的属国公爵。碎剑者和混眼两个氏族改信了科琳，嗜血者和食狗者还信兽人的旧神大杜坎。',
+      '国王要向这里再征三千兵。去黄丘的路穿过一片老林，你的车队走到一半，前面的树被人放倒了。嗜血者氏族的头领格鲁克不肯替人类的巫师打仗，他的人这个月一直在这条路上拦车。',
+      '林子里很静。林墙兽人的伏击射手叫影射手，绿皮肤在树荫里很难分辨。第一枪打在了头车的车辕上，这是警告。接着，一个赤着上身的狂战士从倒木后面站了起来。',
+      { if: 'party.zathra', speaker: '扎斯拉', text: '他们会先问你是谁的人。照林墙的规矩，你可以喊夺斗，两边各出一人比试，定输赢。阿罗莎女王在位时把它改成了不出人命的比法。喊了，他们就得停手。' },
+    ],
+    first: ['var season -1', 'quest q_zathra stage 2'],
+    choices: [
+      {
+        text: '用林墙话喊夺斗，自己下场比试',
+        if: 'is.orc || is.halforc',
+        tag: '兽人',
+        effects: ['hp -4', 'rep realms +1', 'xp 150'],
+        result: '你喊出了那个词。影射手从树后走了出来，枪口朝下。同你比试的是那个狂战士，用的是包了皮的木斧。你挨了两下，把他放倒了。嗜血者的人替你搬开倒木。照规矩，赢的人可以去见头领。',
+        goto: 'a2_09b',
+      },
+      {
+        text: '举起差遣状，要求见他们的头领',
+        check: {
+          skill: 'persuasion', dc: 14, alt: ['intimidation'],
+          mods: [
+            { if: 'party.zathra', n: 2, why: '扎斯拉用林墙话替你报了名号' },
+            { if: 'flag.a2_talk_zathra', n: 1, why: '你知道林墙人议事的规矩' },
+          ],
+        },
+        ok: {
+          text: '你站到路中间，报了自己的名字和来意，然后等着。过了很久，那个狂战士把斧子插回了腰间。他说头领愿意见一个肯站在枪口下面说话的人。',
+          effects: ['xp 120'],
+          goto: 'a2_09b',
+        },
+        fail: {
+          text: '第二枪打穿了你举着文书的那只袖子，擦掉了小臂上的一块皮。他们把你的兵器收走了，说头领要见的是客人，带着刀的不算客人。',
+          effects: ['hp -6', 'flag a2_gruk_lost', 'xp 60'],
+          goto: 'a2_09b',
+        },
+      },
+      {
+        text: '下车应战',
+        combat: {
+          title: '林道遇伏',
+          intro: '倒木后面又站起来一个披着兽骨的萨满。两支火枪从你看不见的地方瞄着车队。',
+          enemies: [{ id: 'shadowshot', n: 2 }, { id: 'orc_berserker', name: '嗜血者狂战士' }, { id: 'orc_shaman', name: '大杜坎的萨满' }],
+          specials: [
+            { id: 'duel', name: '照林墙的规矩喊夺斗', desc: '逼他们停手，改成一对一的比试',
+              check: { skill: 'intimidation', dc: 13, alt: ['persuasion'] },
+              success: { text: '你吼出了那个词。狂战士的斧子停在半空，影射手从树后走了出来，枪口朝下。照规矩，这一仗改成比试。', end: 'win' },
+              fail: { text: '你喊的词没有错，口气却像在求饶。回答你的是一声冷枪。', selfDmg: '1d8', type: 'piercing' } },
+          ],
+          win: { effects: ['xp 150'], goto: 'a2_09b' },
+          lose: { effects: ['hp 1', 'flag a2_gruk_lost'], goto: 'a2_09b' },
+        },
+      },
+    ],
   },
+
+  a2_09b: {
+    id: 'a2_09b',
+    title: '格鲁克',
+    loc: '林木之墙 · 嗜血者的营地',
+    text: [
+      '{?flag.a2_gruk_lost:你被缴了兵器，押进了林子深处的一片营地。|嗜血者的人领着你进了林子深处的一片营地。}格鲁克·嗜血者坐在一截树桩上，五十来岁，左边的獠牙断了半截。营地里晾着兽皮，几个孩子蹲在火堆旁看你。',
+      '{?flag.a2_gruk_lost:他让人把兵器还给了你。照林墙的规矩，输了的客人照样是客人，只是得听主人把话说完。|}他没有绕弯子。八年里嗜血者替努尔塞斯提尔出过四百个兵，回来的不到一半。带他们打仗的是人类的法师军官，夜里要同兵连上心神，王军管这个叫连心契。',
+      { speaker: '格鲁克', text: '我的人回来以后，夜里还会照着别人的念头醒过来。大杜坎给了兽人自己的怒气，那是我们的东西。你们的巫师把手伸进去，拿它当柴烧。要我再出三百个，公爵得亲口告诉我，这次换回来的是什么。' },
+      { if: 'is.god', text: '营地的另一头，几个年轻的嗜血者一直盯着你。信大杜坎的兽人认为，是诸神合伙把他们的神关了起来。其中一个已经把那个词喊出了口：夺斗。格鲁克抬手让他坐下，说今天不行，客人是照规矩进来的。' },
+      '他放你过去。黄丘在南边半天的路程，公爵在那里等你。',
+    ],
+    choices: [
+      {
+        text: '询问格鲁克：公爵要到什么，他才肯出兵',
+        effects: ['flag a2_gruk_heard', 'xp 40'],
+        result: '格鲁克竖起三根指头。王号，因为向一个公爵纳兵是纳贡，替自己的王出兵才是打仗。名册，因为死了的人要有名字。还有被掳走的族人，东边人类的庄园里至今拴着林墙人。他说这三样公爵都会向你开口，他只想看看公爵敢不敢要一张写了日期的纸。',
+        goto: 'a2_10',
+      },
+      {
+        text: '答应把他的话原样带给公爵',
+        effects: ['rep realms +1'],
+        result: '格鲁克点了头。他说带话的人他见得多了，原样带到的没有几个。他让那个狂战士送你到林子尽头，一路上再没有人拦车。',
+        goto: 'a2_10',
+      },
+      {
+        text: '警告他：拦路抗命，国王不会不追究',
+        effects: ['rep royal +1', 'rep realms -1'],
+        result: '格鲁克笑了一声，露出那半截断牙。他说国王要追究，得先派兵进这片林子，派进来的多半还是林墙兵。他让人把你送到了林子尽头。',
+        goto: 'a2_10',
+      },
+    ],
+  },
+
   a2_10: {
     id: 'a2_10',
-    title: "名分",
-    // 地点·日期：黄丘·公爵的大厅
-    text: ['（待写）'],
+    title: '名分',
+    loc: '黄丘 · 公爵的大厅',
+    text: [
+      '黄丘是一座建在土丘上的木城，城墙外面抹着黄泥。公爵斯拉克二世在长厅里见你。他四十五岁，穿努尔塞斯提尔式的呢外套，胸前挂着氏族的骨牌。他的祖上是王。七十年前的背信战争里，三个人类王国瓜分了林木之墙，把掳来的兽人拴在庄园里干活，王号也是那以后丢的。',
+      '三千兵他肯出。他要三样东西：恢复王号，一份阵亡和被掳族人的名册，还有一张写着日期的纸。',
+      { speaker: '斯拉克二世', text: '我的祖父向你们的国王下过跪，换来这块地。我可以再跪一次，换一个王号。我不白跪。口头的话我听了八年，今天我要看见墨。' },
+      '你的差遣状只写了“议定条件”，没有写明你能替国王立字据。公爵身后坐着四个氏族的长老，他们要看的是你手里那枚印管不管用。',
+      { if: 'flag.ungul_levy_fair', text: '去年秋天你应下的名册和抚恤是写成了文书的，那份文书如今就压在公爵手边。他提起它的时候，口气比对别的使者客气。' },
+      { if: 'flag.ungul_levy_hard', text: '去年秋天你拿属国的本分压过这位公爵。长老们没有忘，你进门时没有一个人起身。' },
+      { if: 'party.zathra', speaker: '扎斯拉', text: '八年里我们替陛下死了一千一百人。我不要抚恤，我要一张纸，上面写着这一千一百人是哪国的兵。' },
+    ],
     choices: [
-      { text: "（待写）替国王立下字据", effects: ["flag ungul_writ", "flag ungul_done", {if: "item.ungul_writ < 1", then: ["item +ungul_writ"]}, "world unity +2", "rep realms +2", "rep royal -1"], goto: 'a2_04' },
-      { text: "（待写）只带回一句口头的话", effects: ["flag ungul_word", "flag ungul_done", "world unity +1"], goto: 'a2_04' },
-      { text: "（待写）以属国之义强征", effects: ["flag ungul_pressed", "flag ungul_done", "world unity +1", "world ruin +1", "world consent -1", "rep realms -2", "approval zathra -2"], goto: 'a2_04' },
+      {
+        text: '提议加一条：王命只下到公爵，氏族的事氏族议',
+        if: "faction == 'home'",
+        tag: '乡土',
+        once: true,
+        effects: ['flag a2_clan_clause', 'rep realms +1'],
+        result: '长老们互相看了一眼。这一条不在公爵的三样要求里，却是四个氏族最想听的：征兵的数目由王命定，哪个氏族出多少人，由他们自己照老规矩议。最年长的那位长老请你把这句话再说一遍，让他听清每一个词。',
+      },
+      {
+        text: '说服公爵和长老：你盖的印，国王会认',
+        if: 'rep.royal < 3',
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.ungul_levy_fair', n: 2, why: '去年的文书你兑现了' },
+            { if: 'party.zathra', n: 1, why: '扎斯拉替你的为人作证' },
+            { if: 'flag.a2_gruk_heard', n: 1, why: '你知道长老们在等什么' },
+            { if: 'flag.a2_talk_zathra', n: 1, why: '你让年长的先开了口' },
+            { if: 'flag.a2_clan_clause', n: 1, why: '你提的那一条合长老的心意' },
+            { if: 'flag.ungul_levy_hard', n: -2, why: '你拿属国的本分压过他' },
+          ],
+        },
+        ok: {
+          text: '你当着四位长老写下了字据：战事了结之日，复林木之墙君主的王号。被掳的族人由王家造册，逐一赎还。末尾写了今天的日期，盖了差遣状的印。公爵读了两遍，递给长老们传看。{?party.zathra:扎斯拉等纸传回来，才伸手摸了一下那枚印。|}这张纸国王认不认，要等你回去才知道，可它已经写下了。',
+          effects: ['flag ungul_writ', 'flag ungul_done', { if: 'item.ungul_writ < 1', then: ['item +ungul_writ'] }, 'world unity +2', 'rep realms +2', 'rep royal -1', 'approval zathra +2', 'xp 150'],
+          goto: 'a2_04',
+        },
+        fail: {
+          text: '长老们商量了很久。最年长的那一位说，使者的印只管得了使者，国王的话要国王自己来写。公爵答应出兵，条件是你把他的三样要求一字不差地带回去。你带回卡斯托纳斯的只有一句口头的话。',
+          effects: ['flag ungul_word', 'flag ungul_done', 'world unity +1', 'xp 80'],
+          goto: 'a2_04',
+        },
+      },
+      {
+        text: '凭国王给你的信任，当场立下字据',
+        if: 'rep.royal >= 3',
+        effects: ['flag ungul_writ', 'flag ungul_done', { if: 'item.ungul_writ < 1', then: ['item +ungul_writ'] }, 'world unity +2', 'rep realms +2', 'rep royal -1', 'approval zathra +2', 'xp 150'],
+        result: '你在朝廷里说话有分量，这件事黄丘也听说过。你当着四位长老写下了字据：战事了结之日，复林木之墙君主的王号。被掳的族人由王家造册，逐一赎还。末尾写了今天的日期。{?party.zathra:扎斯拉等纸在长老手里传完一圈，才伸手摸了一下那枚印。|}公爵把纸收进了挂骨牌的皮袋里。',
+        goto: 'a2_04',
+      },
+      {
+        text: '只带回一句口头的话：国王会考虑',
+        effects: ['flag ungul_word', 'flag ungul_done', 'world unity +1', 'xp 80'],
+        result: '公爵听完，把手从桌上收了回去。他说他会出兵，属国的条约上写着，他不毁约。他又说，“会考虑”这三个字他的父亲听过，他自己听了八年，他的儿子大概还要接着听。{?party.zathra:扎斯拉送你出城，一路上只谈了行军的事。|}',
+        goto: 'a2_04',
+      },
+      {
+        text: '宣读属国条约，强征三千兵',
+        effects: ['flag ungul_pressed', 'flag ungul_done', 'world unity +1', 'world ruin +1', 'world consent -1', 'rep realms -2', 'approval zathra -2', 'xp 80'],
+        result: '你宣读了属国条约里出兵的一款。公爵照条约下了征兵令，别的一个字也没有多说。十天后，嗜血者在北边的林子里起事，杀了征兵的书记。去弹压的是王军的两个连和碎剑者的辅兵，格鲁克的营地烧了三天。{?party.zathra:扎斯拉带着他的队去了。回来以后他对你说，命令他执行了，这件事他会记着。|}',
+        goto: 'a2_04',
+      },
     ],
   },
+
   a2_11: {
     id: 'a2_11',
-    title: "昂特拉斯",
+    title: '昂特拉斯',
     art: 'ev_piety',
-    // 地点·日期：昂特拉斯·科琳塔尔旧殿
-    // 战斗待写：witch_hunter×1 + war_priest×1 + thug×1。
-    text: ['（待写）'],
-    first: ["var season -1", "codex corinite", "codex ravelian"],
-    next: 'a2_12',
+    loc: '昂特拉斯 · 科琳塔尔旧殿',
+    text: [
+      '东坎诺人信科琳。她是两百多年前在卡斯托纳斯战死的女英雄，替别人挡下了兽人大酋长的一击，死后被奉为战神。昂特拉斯是科琳教发布立教宣言的地方，旧殿的墙上至今挂着当年骑士团的盾。',
+      '一百年前洪灾闹得最凶的时候，这里的教士烧过女巫，被烧的多半是洪裔的孩子，也就是血雨年间生下来、天生会法术的人。如今国王自己就是洪裔。教会在这里开会，要定一件事：法师的国怎样对待神职，教士犯了法归谁审。',
+      '来了三拨人。盔首康丝坦斯是国教会之首，七十岁。科琳教的教职以甲胄命名，最高一级叫盔。她要国王兼任盔首，从此教会和王权是一家。十字军里举火把的一派要国王发誓，法师永远不得审判教士。第三拨只有几个人，领头的是揭秘教会的博里安院长。揭秘教会是五十年前兴起的新教会，信奉唯一之神，在各地办医院和公断庭。',
+      { if: 'flag.m_helped_refugees', text: '人群里有几张你认得的脸。去年你在艾伦河的渡口替一批科琳教难民出过头，他们如今在旧殿的伙房里帮工。领头的妇人隔着院子向你行了礼，转身去同火把派的人说了些什么。' },
+    ],
+    first: ['var season -1', 'codex corinite', 'codex ravelian'],
+    choices: [
+      {
+        text: '拜会盔首康丝坦斯：她为何要把盔交给国王',
+        once: true,
+        effects: ['flag a2_met_constance'],
+        result: '康丝坦斯在偏殿里见你，膝上盖着毯子。她年轻时的老师就是烧过女巫的那一代人。她说她想了一辈子那些火，想出来的道理只有一条：教会手里不能有自己的刀。把盔交给国王，教士就再也烧不了谁。这样一来国王想烧谁也没有人拦，这一点她明白。两样坏事里，她挑了自己亲眼见过的那一样来防。',
+      },
+      {
+        text: '拜会博里安院长：公断庭到底管什么',
+        once: true,
+        effects: ['flag a2_met_borian'],
+        result: '博里安五十岁，说话很慢。他的公断庭设在卡斯托纳斯下城的医院旁边，替街坊调解欠债和斗殴。近几年来的人里，多了被法师伤着的。他说帝国那边正在抓揭秘教徒，努尔塞斯提尔是少数容得下他们的地方，所以他不想惹事。他要的只是一条：平民同法师起了纠纷，许他们先到公断庭把事情说清，记下来。',
+      },
+      {
+        text: '回朝圣客舍过夜，明天进会议厅',
+        goto: 'a2_11b',
+      },
+    ],
   },
+
+  a2_11b: {
+    id: 'a2_11b',
+    title: '验一验',
+    loc: '昂特拉斯 · 朝圣客舍',
+    text: [
+      '半夜，客舍的院门被人拍响了。来的是火把派的人，一共十来个，站在最前面的三个带着家伙：一个随军祭司，一个打手，还有一个瘦得见骨的老人，腰里挂着铁钩和一串小铃。',
+      '老人是猎巫人。一百年前，这一行在昂特拉斯是正经差事，如今只剩下几个。',
+      { if: 'party.tryan', text: '他们点名要“验一验”你队里的法师。特里安站在楼梯口，脸白了，手却没有抖。他低声问你，一百年前被验的孩子有没有哪一个验过了关。' },
+      { if: '!party.tryan && is.caster', text: '他们点名要“验一验”你。火把照着你的脸，祭司手里的经书翻在讲巫术的那一页。' },
+      { if: '!party.tryan && !is.caster', text: '他们说国王的差遣状出自法师之手，带着这张纸进圣地的人，也得“验一验”。' },
+      { speaker: '猎巫人', text: '用不着怕。清白的人，铃不会响。铃要是响了，那是科琳的意思，怪不到我头上。' },
+    ],
+    choices: [
+      {
+        text: '背出《科琳的授命》里讲盾的经文，叫他们退下',
+        if: 'is.divine || is.faithful',
+        tag: '信徒',
+        effects: ['rep folk +1', 'xp 150'],
+        result: '你把那一段从头背到了尾：科琳的盾是替站不住的人举的，举盾的人不问盾后是谁。随军祭司听到一半就合上了经书。他对猎巫人说，今夜谁动手，谁就是冲着这段经文动手。火把一支一支退出了院子，那串小铃一声也没有响。',
+        goto: 'a2_12',
+      },
+      {
+        text: '喝令他们退下：差遣状上盖的是国王的印',
+        once: true,
+        check: {
+          skill: 'intimidation', dc: 14, alt: ['persuasion'],
+          mods: [
+            { if: 'flag.m_helped_refugees', n: 2, why: '渡口的难民替你说过话' },
+            { if: 'flag.a2_met_constance', n: 1, why: '你提了盔首的名字' },
+          ],
+        },
+        ok: {
+          text: '你没有让开门口，也没有拔武器。你告诉他们，明天会议厅里三派都在，谁在今夜动了国王的使者，谁那一派明天就不必开口了。祭司先退了一步，打手跟着退了。猎巫人摇了摇铃，铃没有响，他像是有些失望。',
+          effects: ['xp 150'],
+          goto: 'a2_12',
+        },
+        fail: {
+          text: '打手的棍子先到了，砸在你的肩上。猎巫人说，喊得响的人，多半心里有鬼。',
+          effects: ['hp -4'],
+        },
+      },
+      {
+        text: '挡在门口，同他们动手',
+        combat: {
+          title: '客舍的院子',
+          intro: '铁钩从火把的光里伸了过来。随军祭司举起了圣徽，嘴里念的是驱邪的经文。',
+          enemies: [{ id: 'witch_hunter', name: '老猎巫人' }, { id: 'war_priest', name: '火把派的随军祭司' }, { id: 'thug', name: '举火把的打手' }],
+          specials: [
+            { id: 'mandate', name: '背出《授命》里讲盾的一段', desc: '科琳的盾是替弱者举的，让他们想起自己起过的誓',
+              check: { skill: 'religion', dc: 13, alt: ['history', 'performance'] },
+              success: { text: '你一句不差地背出了那一段。随军祭司的经文念不下去了，举着圣徽的手垂了下来。', applyAll: { cond: 'weakened', turns: 2 } },
+              fail: { text: '你背错了一句。猎巫人笑了，说连经文都念不对的人更该验。' } },
+          ],
+          win: { effects: ['xp 150'], goto: 'a2_12' },
+          lose: { effects: ['hp 1', 'flag a2_borian_saved'], goto: 'a2_12' },
+        },
+      },
+    ],
+  },
+
   a2_12: {
     id: 'a2_12',
-    title: "盔与杖",
-    // 地点·日期：昂特拉斯·会议厅
-    text: ['（待写）'],
+    title: '盔与杖',
+    loc: '昂特拉斯 · 会议厅',
+    text: [
+      '{?flag.a2_borian_saved:昨夜把你从院子里抬出来的是博里安的人，他们的医院就在客舍隔壁。你缠着绷带进了会议厅。|}会议厅是旧殿的饭堂改的，三派各占一面墙。争的是同一件事：在法师当国王的国里，教士归谁管，法师伤了人又归谁管。',
+      '康丝坦斯要国王兼任盔首。火把派要国王发誓法师不得审判教士，昨夜的事他们一个字也不提。博里安最后发言，只讲了他的公断庭。',
+      { speaker: '博里安', text: '公断庭不审法师。只是有人被法师伤了，来我这里说一说，我记下来。记下来的东西多了，总会有人想看。' },
+      { if: 'party.tryan', text: '休会时，特里安找到了博里安。他问，揭秘教会里专收法师的分形修会，收不收不想再当法师的人。博里安说收，进去的人终身不许再施法。特里安道了谢，没有再往下问。' },
+      { if: 'party.tilda', speaker: '蒂尔达', text: '院长，请问公断庭的案卷存在哪里，抄几份，谁拿钥匙？这三样不写明，记下来的东西同没记是一样的。' },
+      { if: 'is.god', text: '你一进门，三派的规矩全乱了。康丝坦斯撑着手杖站起来，问你同科琳是什么关系，是她的同袍，还是她的后来者。火把派在院子里架起了柴，他们想知道一位神烧不烧得死。博里安摊开一本册子，说按教义你或者是一位天赋异禀的法师，或者是唯一之神的一个面相，两样他都得记录在案，请你配合查验。' },
+      '你是国王的使者，三派都在等你表态。你带回去的方案，国王会照着颁布。',
+    ],
     choices: [
-      { text: "（待写）国王兼任盔首", effects: ["flag church_helm_king", "flag church_done", "world unity +1", "world wand +1", "rep royal +1", "rep folk -1"], goto: 'a2_04' },
-      { text: "（待写）盔环自立，各审各的", effects: ["flag church_circle", "flag church_done", "world consent +1", "rep folk +1"], goto: 'a2_04' },
-      { text: "（待写）认下公断庭", effects: ["flag church_courts", "flag church_done", "world consent +2", "world wand -1", "rep wizards -1", "rep royal -1"], goto: 'a2_04' },
-      { text: "（待写）教会的事教会管", if: "is.god", tag: "神", effects: ["flag god_revealed", "flag god_ruled_synod", "flag church_circle", "flag church_done", "rep folk +1", "rep royal -1", "world consent -1"], goto: 'a2_04' },
+      {
+        text: '主张国王兼任盔首，教会与王权合一',
+        effects: ['flag church_helm_king', 'flag church_done', 'world unity +1', 'world wand +1', 'rep royal +1', 'rep folk -1', 'xp 120'],
+        result: '康丝坦斯当场摘下了自己的盔形冠，放在桌上。她说这顶冠她戴了十九年，交出去比戴着轻松。火把派没有得到他们要的誓言，可国王成了他们的盔首，他们一时找不出话来反对。博里安合上册子，向你欠了欠身。',
+        goto: 'a2_04',
+      },
+      {
+        text: '主张盔环自立，同王室订约，各审各的',
+        effects: ['flag church_circle', 'flag church_done', 'world consent +1', 'rep folk +1', 'xp 120'],
+        result: '盔环是各地盔首合议的会议。照你的方案，它同王室订一份约：教士犯了法归教会审，法师犯了教规归八席审。康丝坦斯说这是把两把刀分开放，她年轻时没有人肯这样办。约文当天就写成了，三派都在上面签了名。',
+        goto: 'a2_04',
+      },
+      {
+        text: '主张盔环自立，昂特拉斯照常自己选盔首',
+        if: "faction == 'home'",
+        tag: '乡土',
+        effects: ['flag church_circle', 'flag church_done', 'world consent +1', 'rep folk +2', 'xp 120'],
+        result: '你多加了一条：昂特拉斯的盔首照两百年的老办法由本地教士推选，不由王都委派。盔环同王室订了约，教士犯法归教会审，法师犯教规归八席审。旧殿的老教士们散会后排着队来同你握手，其中几个昨夜举过火把。',
+        goto: 'a2_04',
+      },
+      {
+        text: '力主认下公断庭：平民可以先去那里记案',
+        check: {
+          skill: 'religion', dc: 14, alt: ['persuasion'],
+          mods: [
+            { if: 'flag.m_helped_refugees', n: 1, why: '渡口的难民替你作证' },
+            { if: 'flag.a2_met_borian', n: 1, why: '你听博里安讲过细节' },
+            { if: 'flag.a2_met_constance', n: 1, why: '你知道盔首怕的是什么' },
+            { if: 'flag.a2_talk_tryan', n: 1, why: '特里安提醒你引经文' },
+            { if: 'flag.a2_borian_saved', n: 1, why: '火把派昨夜的事人人都听说了' },
+          ],
+        },
+        ok: {
+          text: '你引了《科琳的授命》里的一句：举盾的人不问盾后是谁。平民被法师伤了，总得有一面盾可以站到后面去。康丝坦斯想了很久，说记案不等于审判，她不反对。表决通过了：平民同法师的纠纷，可以先到公断庭记案，案卷抄三份，一份送八席。',
+          effects: ['flag church_courts', 'flag church_done', 'world consent +2', 'world wand -1', 'rep wizards -1', 'rep royal -1', 'xp 150'],
+          goto: 'a2_04',
+        },
+        fail: {
+          text: '火把派和盔首难得站到了一起：让一个才五十年的新教会替科琳的信徒记案，他们都不答应。表决通过的是康丝坦斯的方案，国王兼任盔首。博里安合上册子，说他的门照常开着，有没有名分都一样。',
+          effects: ['flag church_helm_king', 'flag church_done', 'world unity +1', 'world wand +1', 'rep folk -1', 'xp 80'],
+          goto: 'a2_04',
+        },
+      },
+      {
+        text: '只说一句：教会的事教会管',
+        if: 'is.god',
+        tag: '神',
+        effects: ['flag god_revealed', 'flag god_ruled_synod', 'flag church_circle', 'flag church_done', 'rep folk +1', 'rep royal -1', 'world consent -1', 'xp 120'],
+        result: '你只说了这一句，没有解释。三派都把它当成了神谕，各自去解。康丝坦斯说，神的意思是盔环自立。博里安把这句话原样记了下来。火把派说，神准了他们清算死灵席，当晚就有人举着火把往东去了。盔环同王室订了约，各审各的，约里没有一条出自国王的意思。',
+        goto: 'a2_04',
+      },
     ],
   },
+
   a2_13: {
     id: 'a2_13',
-    title: "孤门",
+    title: '孤门',
     art: 'ev_wex_precipice',
-    // 地点·日期：马尔霍德·马尔谷
-    // 战斗待写（不出人命）：griffon_knight×1 + archer×2。
-    text: ['（待写）'],
-    first: ["var season -1", "codex marrhold"],
+    loc: '马尔霍德 · 马尔谷',
+    text: [
+      '马尔霍德是绿潮以前留下来的唯一王国。两百多年前兽人毁掉了整个东坎诺，只有这里的人躲进一座矮人废弃的山堡，守住了。他们骑狮鹫，对山外的事两百年来只有一句话：不关我的事。',
+      '进山的路只有一条，沿着马尔谷往上走。两侧的山头上是一圈堡垒，互相望得见烽火，人称马尔谷死环。老王霍格三世不见客。他的儿子乌尔里克王子带着一队狮鹫骑士在山门前迎你，三十多岁，说话很客气。',
+      { speaker: '乌尔里克', text: '家父的话我替他说：马尔霍德不欠山外什么，也不要山外什么。不过照我们的规矩，客人到了门前，先比一场。赢了输了门都会开，只是开法不一样。' },
+      '山门是矮人凿的，有三丈高，门楣上刻着一行矮人文。一头狮鹫已经从崖上落到了你面前的空地上。',
+      { if: 'party.zathra', text: '扎斯拉在离山门一百步的地方停下了。七十年前的背信战争里，马尔霍德是瓜分林木之墙的三国之一，山里的庄园至今有林墙人的后代在干活。他说他不进这道门，就在这里等，等你出来告诉他里面的人怎么说。' },
+    ],
+    first: ['var season -1', 'codex marrhold'],
     choices: [
-      { text: "（待写）赢得了马尔霍德人的敬重", effects: ["flag marr_respect"], goto: 'a2_14' },
-      { text: "（待写）输了这一场", goto: 'a2_14' },
+      {
+        text: '念出门楣上那行矮人文',
+        if: 'is.dwarf',
+        tag: '矮人',
+        once: true,
+        effects: ['flag marr_respect', 'xp 60'],
+        result: '那行字你读得懂：“孤门。门内的人守门，门外的事不问。”这座山堡的矮人名字就叫孤门。马尔霍德人在里面住了两百年，把后半句当成了祖训，却早就没有人认得这些字。王子请你再念一遍，让他身后的骑士都听见。',
+      },
+      {
+        text: '接受比试',
+        combat: {
+          title: '山门前的比试',
+          intro: '狮鹫张开翅膀，背上的骑士放平了包着布头的骑枪。崖上有两名弓手搭上了钝头箭。照规矩，这一场不出人命。',
+          enemies: [{ id: 'griffon_knight' }, { id: 'archer', n: 2, name: '崖上的弓手' }],
+          specials: [
+            { id: 'ground', name: '逼狮鹫落地', desc: '认准它俯冲的路线迎上去，惊它一下，打乱他们的阵脚',
+              check: { skill: 'animal', dc: 13, alt: ['nature', 'athletics'] },
+              success: { text: '狮鹫俯冲到一半，你迎着它张开了双臂。它猛地收翅，在空地上打了个滚，崖上的弓手怕伤着自己人，停了弦。', dmgAll: '1d8', applyAll: { cond: 'dazed', turns: 2 } },
+              fail: { text: '你算错了它的路线，鹫爪从你的背上扫了过去。', selfDmg: '1d8', type: 'slashing' } },
+          ],
+          win: { effects: ['flag marr_respect', 'xp 180'], goto: 'a2_14' },
+          lose: { effects: ['hp 1'], goto: 'a2_14' },
+        },
+      },
+      {
+        text: '谢绝比试：你是来订约的，不为比武',
+        effects: ['rep realms -1'],
+        result: '王子点了头，让人开了侧门。他说正门只给比过的人开，这是规矩，请你不要见怪。',
+        goto: 'a2_14',
+      },
     ],
   },
+
   a2_14: {
     id: 'a2_14',
-    title: "狮鹫不低头",
-    // 地点·日期：马尔霍德·山堡大厅
-    text: ['（待写）'],
+    title: '狮鹫不低头',
+    loc: '马尔霍德 · 山堡大厅',
+    text: [
+      '山堡的大厅是矮人留下的，柱子要四个人才合抱得过来，马尔霍德人在柱间挂了自己的旗。老王霍格三世没有露面，王座空着，乌尔里克王子坐在王座下首替父亲谈。{?flag.marr_respect:你是从正门进来的，两旁的骑士向你举了枪。|}',
+      '他们的条件很简单：不并入任何人的国，也不想打仗。王子愿意订一份互不侵犯的约，每年向卡斯托纳斯缴羊毛和矿石，条件是王军不进马尔谷。国王要的是并入。',
+      '谈到一半，王子让侍从都退下了。他说父亲七十六岁，三年没有出过寝殿，死环的守将只认老王的印。他自己想让马尔霍德下山。{?flag.marr_respect:他看着你说，一位让骑士们服气的使者若肯在厅上替他说一句话，守将们会听。|这话他只说到这里，没有往下讲。}',
+      '还有一件事不在任何一方的条件里。背信战争里掳来的林墙兽人，后代至今在山里的庄园干活，有四百多人。{?party.zathra:扎斯拉还在山门外等着。|}',
+      { if: 'flag.a2_talk_tilda', text: '蒂尔达抄给你的那份旧边界文书里有一条：战时掳掠的人口，许其本国以矿石赎还。文书的末尾是马尔霍德人自己的签名。' },
+    ],
     choices: [
-      { text: "（待写）订互不侵犯之约", effects: ["flag marr_pact", "flag marr_done", "world unity +1", "rep realms +1", {if: "party.zathra", then: ["approval zathra -1"]}], goto: 'a2_04' },
-      { text: "（待写）订约，并写明放还山里的林墙奴隶", effects: ["flag marr_pact", "flag marr_freed_orcs", "flag marr_done", "world unity +1", "rep realms +1", "approval zathra +2"], goto: 'a2_04' },
-      { text: "（待写）回报“劝不动”", effects: ["flag marr_war", "flag marr_done", "world unity +2", "world ruin +2"], goto: 'a2_04' },
-      { text: "（待写）扶王子逼老王退位", req: "flag.marr_respect", reqText: "需要先赢得马尔霍德人的敬重", effects: ["flag marr_coup", "flag marr_done", "world unity +2", "rep realms -1"], goto: 'a2_04' },
+      {
+        text: '订互不侵犯之约：岁贡羊毛矿石，王军不入谷',
+        effects: ['flag marr_pact', 'flag marr_done', 'world unity +1', 'rep realms +1', { if: 'party.zathra', then: ['approval zathra -1'] }, 'xp 120'],
+        result: '约订得很快，王子盖的是父亲的印。马尔霍德每年缴三百车羊毛和矿石，王军不进马尔谷，死环的烽火照常由他们自己点。{?party.zathra:你出来时，扎斯拉问约里有没有写山里的林墙人。你说没有。他点了一下头，转身去牵马。|}',
+        goto: 'a2_04',
+      },
+      {
+        text: '订约，并力争写明放还山里的林墙奴隶',
+        if: "faction != 'home'",
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.marr_respect', n: 1, why: '骑士们敬重你' },
+            { if: 'flag.a2_talk_tilda', n: 2, why: '你拿出了他们自己签过的旧约' },
+          ],
+        },
+        ok: {
+          text: '王子起初说庄园是贵族的私产。你没有同他争私产，只问他这四百人算门内的人，还是门外的人。他想了很久。约里添了一条：山里的林墙人造册，三年内分批放还，卡斯托纳斯以矿石的减免作抵。{?party.zathra:扎斯拉把那一条读了三遍，问你名册由谁来造。你说由他来造。|}',
+          effects: ['flag marr_pact', 'flag marr_freed_orcs', 'flag marr_done', 'world unity +1', 'rep realms +1', 'approval zathra +2', 'xp 180'],
+          goto: 'a2_04',
+        },
+        fail: {
+          text: '王子说庄园是贵族的私产，他眼下还不是王，动不了。互不侵犯的约订了，这一条没有写进去。{?party.zathra:扎斯拉听你讲完经过，说你开过口，这他记下了。|}',
+          effects: ['flag marr_pact', 'flag marr_done', 'world unity +1', 'rep realms +1', 'xp 100'],
+          goto: 'a2_04',
+        },
+      },
+      {
+        text: '订约，并照山里的祖训写明放还林墙奴隶',
+        if: "faction == 'home'",
+        tag: '乡土',
+        effects: ['flag marr_pact', 'flag marr_freed_orcs', 'flag marr_done', 'world unity +1', 'rep realms +2', 'approval zathra +2', 'xp 180'],
+        result: '你没有拿王命压他们，你讲的是他们自己的规矩。马尔霍德两百年的祖训是门外的事不问。掳来的人本是门外的事，留在门里七十年，不合祖训。大厅里年长的骑士先点了头。约里添了一条：山里的林墙人造册，三年内分批放还。{?party.zathra:扎斯拉问名册由谁来造。你说由他来造。|}',
+        goto: 'a2_04',
+      },
+      {
+        text: '回报国王：劝不动',
+        effects: ['flag marr_war', 'flag marr_done', 'world unity +2', 'world ruin +2', 'xp 80'],
+        result: '来的是埃米尔，管架桥的那位席主。他带着工兵，在马尔谷的深涧上用法术和木料一夜架起了三座桥，绕过了死环正面的堡垒。狮鹫骑士打得很好，可堡垒一座接一座从背后被拿下。入秋以前山门开了。老王霍格三世到最后也没有走出寝殿。',
+        goto: 'a2_04',
+      },
+      {
+        text: '在厅上替王子说话，扶他逼老王退位',
+        req: 'flag.marr_respect',
+        reqText: '需要先赢得马尔霍德人的敬重',
+        effects: ['flag marr_coup', 'flag marr_done', 'world unity +2', 'rep realms -1', 'xp 100'],
+        result: '你当着守将们说，卡斯托纳斯只同管事的人订约。王子拿出了一份早就写好的退位文书。三天后老王的印盖了上去，没有人说得清是谁的手按的。乌尔里克加冕当天宣布马尔霍德并入努尔塞斯提尔，死环的烽火台从此交给王军的一个营看管。',
+        goto: 'a2_04',
+      },
     ],
   },
+
   a2_15: {
     id: 'a2_15',
-    title: "秋天的账",
-    date: "1688年花终月10日",
-    // 地点·日期：王宫·地图室·1688年花终月10日
-    text: ['（待写）'],
-    first: [{if: "!flag.anc_done", then: ["flag anc_forced", "world unity +2", "world ruin +1", "world consent -1"]}, {if: "!flag.blade_done", then: ["flag blade_war", "world unity +2", "world ruin +2", "codex blademarches"]}, {if: "!flag.ungul_done", then: ["flag ungul_word", "world unity +1"]}, {if: "!flag.church_done", then: ["flag church_helm_king", "world unity +1", "world wand +1"]}, {if: "!flag.marr_done", then: ["flag marr_war", "world unity +2", "world ruin +2", "codex marrhold"]}, {if: "flag.anc_forced && party.edith", then: [{if: "approval.edith <= 1", then: ["companion -edith", "flag edith_left", "quest q_edith fail"], else: ["approval edith -2"]}]}],
+    title: '秋天的账',
+    loc: '王宫 · 地图室',
+    date: '1688年花终月10日',
+    text: [
+      '秋天，各路人马回到卡斯托纳斯交差。地图室的长桌上，五处红圈都被涂实了。你去的三处，办法是你的。没去的两处也办完了，办法是别人的。',
+      { if: '!flag.anc_done', text: '安卡迪亚是长者郡总管办的。他没有离开过卡斯托纳斯，只往阔野写了几封信。佩特兰少校的两个营在一个夜里占住了议会和军校，总队长被关在自己家里。第二天议会“请求并入”，到场的议员只有一半。' },
+      { if: '!flag.blade_done', text: '刀锋边区是克雷戈尔办的。他带着炮队围了刀锋堡二十天，那里的骑兵冲了三次炮阵。女王开了城门，王号取消了。圣剑还供在原处，没有人敢动。' },
+      { if: '!flag.ungul_done', text: '林木之墙没有人专程去。一名书记带回了兽人公爵的回话：三千兵他照条约出，他的几样要求请国王“斟酌”。国王回了一句口头的话，说他会斟酌。' },
+      { if: '!flag.church_done', text: '昂特拉斯的教会会议是长者郡总管派人去办的，带去的是一份排好的发言次序。盔首康丝坦斯第一个开口，提议国王兼任盔首，也就是教会之首。后面没有人说别的。' },
+      { if: '!flag.marr_done', text: '马尔霍德是埃米尔办的。他在马尔谷的深涧上一夜架起三座桥，绕过了那一圈叫死环的堡垒。狮鹫骑士打得很好，山门还是在入秋以前开了。' },
+      { if: 'flag.edith_left && flag.anc_done', text: '伊迪丝当晚来找你。她只问了一句：你为什么选了佩特兰。听完你的回答，她把使团借给她的那支步枪留在你的桌上，说议会没有了，她的团还在，她得回去。第二天清晨她出了西门。' },
+      { if: 'flag.edith_left && !flag.anc_done', text: '伊迪丝当晚来找你。她说你有三个地方可以去，你没有选她的国。她没有责怪你，只把使团借给她的那支步枪留在你的桌上，说她得回去看看她的团还剩多少人肯站着。第二天清晨她出了西门。' },
+      { if: 'flag.anc_forced && party.edith && flag.anc_done', speaker: '伊迪丝', text: '是你选的。我想了一个夏天，没有想通你为什么这样选。我留下，是因为议会交给我的差事还没有办完，该看的东西我得看到底。往后你的事，我不再替你说话。' },
+      { if: 'flag.anc_forced && party.edith && !flag.anc_done', speaker: '伊迪丝', text: '你有三个地方可以去，没有选我们那里。那天夜里被关在家里的总队长，是我当新兵时的连长。我留下，把差事办完。别的话，等我想清楚了再同你说。' },
+      { if: '!flag.anc_forced && party.edith', speaker: '伊迪丝', text: '我的国还在，议会还开着。这一条我会写在报告的第一行。' },
+      '最后一份急报是从东边来的。东境镇守玛丽尔德已经三个月没有送来报告。东边回来的商人说，黑塔旧地的路修得飞快，夜里也不停工，修路的都是死人。国王读完，让维林迪尔和弗雷德里克去点兵。',
+    ],
+    first: [
+      { if: '!flag.anc_done', then: ['flag anc_forced', 'world unity +2', 'world ruin +1', 'world consent -1'] },
+      { if: '!flag.blade_done', then: ['flag blade_war', 'world unity +2', 'world ruin +2', 'codex blademarches'] },
+      { if: '!flag.ungul_done', then: ['flag ungul_word', 'world unity +1'] },
+      { if: '!flag.church_done', then: ['flag church_helm_king', 'world unity +1', 'world wand +1'] },
+      { if: '!flag.marr_done', then: ['flag marr_war', 'world unity +2', 'world ruin +2', 'codex marrhold'] },
+      { if: 'flag.anc_forced && party.edith', then: [{ if: 'approval.edith <= 1', then: ['companion -edith', 'flag edith_left', 'quest q_edith fail'], else: ['approval edith -2'] }] },
+    ],
     choices: [
-      { text: "（待写）在御前替这些硬办法作保", if: "faction == 'crown'", tag: "一统", effects: ["rep royal +1", "rep wizards +1"], goto: 'a2_16' },
-      { text: "（待写）听完最后一份急报", goto: 'a2_16' },
+      {
+        text: '在御前替这些硬办法作保：统一不能再拖',
+        if: "faction == 'crown'",
+        tag: '一统',
+        effects: ['rep royal +1', 'rep wizards +1'],
+        result: '你说，东坎诺打了几十年，每拖一年都要死人，今年办完比明年办完少死一年的人。克雷戈尔朝你点了头。维林迪尔等你说完，问了你一句：这两处一共死了多少人，你知不知道数目。你答不上来，他也没有替你答。',
+        goto: 'a2_16',
+      },
+      {
+        text: '请国王给今年新并入的各处减一年贡赋',
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [{ if: 'rep.royal >= 3', n: 2, why: '国王看重你的回报' }],
+        },
+        ok: {
+          text: '卡米尔听你讲完，问埃米尔国库撑不撑得住。埃米尔算了一会儿，说撑得住，明年的炮少铸十二门就行。国王说那就少铸十二门。减赋的诏令三天后发了出去，上面没有提是谁的主意。',
+          effects: ['world consent +1', 'rep realms +1', 'xp 100'],
+          goto: 'a2_16',
+        },
+        fail: {
+          text: '卡米尔听你讲完，说道理他同意，时候不对。东边要是出了事，军费今年就得翻一倍。他说这句话讲到第二遍，你就知道不必再讲第三遍了。',
+          effects: ['rep royal -1', 'xp 50'],
+          goto: 'a2_16',
+        },
+      },
+      {
+        text: '读完急报，回去收拾行装',
+        effects: ['xp 60'],
+        result: '你把急报读了两遍。玛丽尔德春天在东门请你去看她修的路，如今你要去了，同行的是一万四千人。',
+        goto: 'a2_16',
+      },
     ],
   },
+
   a2_16: {
     id: 'a2_16',
-    title: "死人修的路",
+    title: '死人修的路',
     art: 'ev_undead_army',
-    date: "1688年花终月20日",
-    // 地点·日期：东境·通往特敏滩的大路·花终月20日
-    // 战斗待写：skeleton_legionary×3 + ghoul×1 + wight×1。神格线读 god_ruled_synod。
-    text: ['（待写）'],
-    first: ["codex esthil"],
-    next: 'a2_17',
+    loc: '东境 · 通往特敏滩的大路',
+    date: '1688年花终月20日',
+    text: [
+      '你跟着维林迪尔和弗雷德里克的前队往东走。东境从前是死灵法师之国埃斯蒂尔，它的旧都黑塔就在特敏滩。这条大路是新铺的，平得能跑炮车，排水沟挖得笔直。',
+      '夜里你看见了修路的。成队的白骨在月光下夯土，木夯起落得很齐，听不到号子，也看不到监工。沿路的村子今年没有一个人被征去服徭役。村民替玛丽尔德说话：往年修路要去四十天，误了秋收，今年去的是坟里的人。',
+      '一个乡下的科琳教教士在路旁拦住了你的马。{?flag.god_ruled_synod:他带着二十多个举火把的人。昂特拉斯传来的话说，神准了他们清算死灵席。|}他指着工队里的一具白骨，那具白骨左腿短一截，走起来一顿一顿。那是他父亲，前年下葬，葬礼是他亲手主持的。他求你把父亲放下来。',
+      { if: 'party.zathra', speaker: '扎斯拉', text: '兽人的烂刀氏族从前把死者拆骨、焚烧，再磨成粉。人类笑话了他们两百年，说那是野蛮。他们防的就是今天这样的事。' },
+      { if: 'party.edith', speaker: '伊迪丝', text: '黑塔战争最后三年，我打的就是这种东西。它们不怕，不退，中了枪也不倒。你的兵得自己站得住，因为对面没有哪一个会先垮。' },
+    ],
+    first: ['codex esthil'],
+    choices: [
+      {
+        text: '替教士把他父亲从工队里放下来',
+        once: true,
+        check: { skill: 'religion', dc: 12, alt: ['arcana'], party: true },
+        ok: {
+          text: '你找到了牵着那具白骨的咒，细得像一圈线，缠在颈骨上。线一断，白骨原地散成了一堆。教士跪下去，一块一块拣进自己的外袍里。他没有道谢，只问你，路上剩下的那几千具怎么办。',
+          effects: ['rep folk +1', 'xp 80'],
+        },
+        fail: {
+          text: '你扯断了咒，可是手法太粗。白骨向前栽倒，压在木夯下面碎了。教士拣了很久，也没有拣全。{?flag.god_ruled_synod:他身后举火把的人骂了起来。|}',
+          effects: ['rep folk -1', 'xp 40'],
+        },
+      },
+      {
+        text: '询问村民：愿不愿意让祖辈替自己修路',
+        once: true,
+        effects: ['flag a2_asked_farmer'],
+        result: '你问了三户人家。第一户说愿意，死人不吃粮，活人能收麦子。第二户的老妇人说她丈夫就在工队里，她每晚隔着窗看一眼，不知道该不该高兴。第三户不肯回答，只问你是不是来征徭役的。',
+      },
+      {
+        text: '趁夜继续向特敏滩赶路',
+        combat: {
+          title: '夜路上的工队',
+          intro: '前面一段路上的白骨停了夯，一齐转过身来。它们把你们当成了闯进工地的人。',
+          enemies: [{ id: 'skeleton_legionary', n: 3, name: '修路的白骨' }, { id: 'ghoul' }, { id: 'wight', name: '领工的尸妖' }],
+          specials: [
+            { id: 'foreman', name: '找出这一段的领工', desc: '打断牵着这队白骨的那一个，其余的会全部停下',
+              check: { skill: 'arcana', dc: 13, alt: ['perception', 'investigation'] },
+              success: { text: '白骨的动作都慢半拍，只有队尾那一具是先动的。你打断了它手里的骨杖，整段路上的白骨齐齐垂下了手。', end: 'win' },
+              fail: { text: '你认错了，那一具只是走在最前面。真正的领工还在队伍里。' } },
+          ],
+          win: { effects: ['xp 180'], goto: 'a2_17' },
+          lose: { effects: ['hp 1', 'flag a2_road_lost'], goto: 'a2_17' },
+        },
+      },
+    ],
   },
+
   a2_17: {
     id: 'a2_17',
-    title: "黑塔",
+    title: '黑塔',
     art: 'load_9',
-    // 地点·日期：特敏滩·黑塔
-    text: ['（待写）'],
-    first: ["codex marilde"],
+    loc: '特敏滩 · 黑塔',
+    text: [
+      '{?flag.a2_road_lost:昨夜是维林迪尔出手，才压住了那一段路上的白骨。|}特敏滩是一片灰白的河滩，黑塔立在河湾里，埃斯蒂尔的女巫王曾经在这里号令亡灵。王军在十里外扎了营。国王派你先进塔，听玛丽尔德怎么说。',
+      '她在塔底的书房里见你，什么都没有藏。小册子是她印的，路是死人修的，她的十几个弟子互称“侍从”。这是《黑色教义》里的称呼。那本书是一百年前一个法师的设想：不拜任何神，由最强的法师称王，八位侍从辅佐，亡灵替活人打仗和服役，不会法术的人低法师一等。',
+      { speaker: '玛丽尔德', text: '你去问问我治下的人，是愿意自己上路服役四十天，还是让三年前埋掉的祖父替他去。你先问，再来同我讲亵渎。我没有逼过一个活人。卡米尔的兵呢？有哪一个是自己点了头，才让军官走进他梦里的？' },
+      { speaker: '玛丽尔德', text: '埃斯蒂尔错在让一个巫妖独断。我读完了它的全部档案，教义本身挑不出错。法师和不会法术的人，在魔法面前本来就不一样。我只是不肯装作一样。' },
+      '她给国王开了条件：东境照《黑色教义》自治，她照常坐她的第五席。不然，她有四千个活人，还有九千个不用吃饭的兵。',
+      { if: "origin == 'wand'", text: '她待你同待自己人一样，亲手给你倒了茶。{?flag.w_marilde_noted:她翻开手边的一本册子，上面抄着这些年她看中的候补，你的名字在第二页。|}' },
+      { if: 'flag.w_told_marilde', speaker: '玛丽尔德', text: '雨夜的事你告诉过我，其实我早就知道了。他连自己的老师都不肯伸手去拉，你指望他对你守什么规矩？' },
+      { if: 'flag.press_seized', text: '去年你封过翻印小册子的印坊。她提起这件事，说封印坊的人没有资格同她谈公开，她的书一页也没有藏过。' },
+      { if: 'party.tryan', text: '她转向特里安，劝他留下。她说弗雷德里克三年不肯收他，是因为怕他，在这里没有人会怕一个天分高的孩子。特里安没有答应，也没有马上回绝。他看了你一眼，然后说，他得先回去问一个人。' },
+      { if: 'party.tilda', text: '蒂尔达在书房隔壁找到了印机。字盘里有一枚缺了角的铅字，军营里搜出来的小册子，每一页上都有这个缺角。{?flag.type_matched:去年你们只查到字模出自东境，现在找到了字模本身。|}她把那枚铅字放回了原处。' },
+      { if: 'is.god', text: '你走进书房时，玛丽尔德跪下了。她是真心的，膝盖落地时没有一点犹豫。她说骷髅王座是给你留的。《黑色教义》管那位最强的存在叫飞升之龙，她原以为要等很多年，这些年她只是替你看着。塔尔和别的弟子跟着跪了一地。' },
+    ],
+    first: ['codex marilde'],
     choices: [
-      { text: "（待写）劝动她阵前先谈", effects: ["flag marilde_parley"], goto: 'a2_18' },
-      { text: "（待写）她送客", goto: 'a2_18' },
-      { text: "（待写）受她一跪，命她放下亡灵", if: "is.god", tag: "神", effects: ["flag god_revealed", "flag god_marilde_knelt", "flag marilde_parley", "world wand +1", "rep royal -1"], goto: 'a2_18' },
+      {
+        text: '劝她：开战以前，先在阵前同国王谈一次',
+        check: {
+          skill: 'persuasion', dc: 15,
+          mods: [
+            { if: 'flag.marilde_doubt', n: 1, why: '你早听出“八个”指的是侍从' },
+            { if: 'flag.type_matched', n: 1, why: '你查到过她的字模' },
+            { if: 'flag.a2_asked_farmer', n: 1, why: '你问过她治下的人' },
+            { if: 'flag.a2_promised_visit', n: 1, why: '你守了春天的约' },
+            { if: "origin == 'wand'", n: 1, why: '她拿你当自己人' },
+            { if: 'flag.press_seized', n: -1, why: '你封过印坊' },
+          ],
+        },
+        ok: {
+          text: '你没有同她辩教义。你只说，她的四千活人里，有不少是今年才免了徭役的农民，他们跟着她是为了秋收，没有人是为了骷髅王座来的。开战以前谈一次，谈不成，这些人至少清楚自己为什么站在那里。她想了很久，答应了。当天夜里，她营中的活人有一半接到命令，留在营里不出阵。',
+          effects: ['flag marilde_parley', 'xp 180'],
+          goto: 'a2_18',
+        },
+        fail: {
+          text: '她听完了，说你的话有道理，只是晚了三个月。国王的一万四千人已经在十里以外，这时候再谈，是谈给兵看的。她让塔尔送客。塔尔一直把你送到河滩上，一路没有回头。',
+          effects: ['xp 80'],
+          goto: 'a2_18',
+        },
+      },
+      {
+        text: '照实转达国王的答复：东境不许自治',
+        effects: ['rep royal +1', 'xp 60'],
+        result: '国王临行前交代的话，你一字不差地讲了：第五席是王国的席位，东境是王国的土地，两样都没有条件可讲。玛丽尔德说她料到了。她亲自把你送到塔门，说春天在东门请你来看路，路你看到了，她没有食言。',
+        goto: 'a2_18',
+      },
+      {
+        text: '受她一跪，命她放下亡灵',
+        if: 'is.god',
+        tag: '神',
+        effects: ['flag god_revealed', 'flag god_marilde_knelt', 'flag marilde_parley', 'world wand +1', 'rep royal -1', 'xp 120'],
+        result: '她照办了一半。活人当夜就回了营。亡灵她不肯放，她说要等你坐上王座的那一天，亲手把九千具白骨交到你手里。第二天她在阵前宣布，她奉的是你的名。国王听完回报，很久没有开口，后来问身边的人，对面喊的那个神号是什么意思。',
+        goto: 'a2_18',
+      },
     ],
   },
+
   a2_18: {
     id: 'a2_18',
-    title: "黑塔之野",
+    title: '黑塔之野',
     art: 'ev_undead_army',
-    date: "1688年泪落月8日",
-    // 地点·日期：特敏滩以西·1688年泪落月8日
-    // 战斗待写：necromancer×1 + wight×2 + skeleton_legionary×2，友军 royal_fusilier×2。
-    text: ['（待写）'],
-    first: ["world ruin +1"],
+    loc: '特敏滩以西 · 黑塔之野',
+    date: '1688年泪落月8日',
+    text: [
+      '泪落月八日，两军在特敏滩以西的荒野上列阵。王军一万四千人，由维林迪尔指挥，国王和克雷戈尔在阵中。对面是玛丽尔德和她的十几个弟子，活人{?flag.marilde_parley:两千|四千}，亡灵九千。{?flag.marilde_parley:阵前那次谈判没有谈成，可她守了约，另一半活人留在营里没有出阵。|}',
+      '王军照卡米尔军法作战。法师军官夜里同部下连上心神，这叫连心契，上了阵，一个团六百人装弹、后退、再装弹，整齐得像一个人。法师的护盾只在弹丸或法术到面前的那一下才张开，这叫瞬盾。瞬盾挡得住火球，却挡不住一层一层压上来的骨头。',
+      '第九团和第十团的接缝上放了一个没有连心的连，{?party.edith:归伊迪丝带|带队的是王军的一个老军士}。{?flag.anc_no_link:你在阔野订的约起了作用，站在这里的是一整营安卡迪亚的志愿兵，照约不同任何法师连心。|}第九团的法师军官是个十九岁的少尉，名叫贝尔纳。开战前他到接缝上来看过，同你说了一句话。',
+      { speaker: '贝尔纳', text: '我连着六百个人。今天早上他们都吃过饭了，我一个一个问过的。' },
+      '午前，亡灵的第一波压到了接缝上。白骨踩着倒下的白骨往上走，不喊，也不停。',
+      { if: 'flag.god_marilde_knelt', text: '对面阵里在喊一个名号，是你的神号。玛丽尔德说过，她奉的是你的名。' },
+      { if: 'is.god', text: '你看得见牵着那九千具亡灵的咒，它们全都系在玛丽尔德一个人身上。你说一句话，它们就会躺下。两边几万双眼睛都会看见死人听了你的话，而这正是《黑色教义》里最要紧的一条。' },
+    ],
+    first: ['world ruin +1', 'rest short'],
     choices: [
-      { text: "（待写）叫死人躺下", if: "is.god", tag: "神", once: true, effects: ["flag god_revealed", "flag god_dead_obey", "world wand +2"] },
-      { text: "（待写）接过少尉的连心", effects: ["flag link_taken", "rep wizards +1"], goto: 'a2_19' },
-      { text: "（待写）下令把少尉打倒，断开连心", effects: ["flag officer_shot", "rep wizards -2", "approval edith -1"], goto: 'a2_19' },
-      { text: "（待写）放这个团垮掉，用预备队补", effects: ["flag regiment_lost", "flag edith_saw_break", "world ruin +1", "world consent -1"], goto: 'a2_19' },
+      {
+        text: '守住接缝：稳住这个没有连心的连',
+        check: {
+          skill: 'athletics', dc: 13, alt: ['persuasion'],
+          mods: [
+            { if: 'party.edith', n: 2, why: '兵听伊迪丝的口令' },
+            { if: 'is.soldier', n: 1, why: '你当过兵' },
+            { if: 'flag.anc_no_link', n: 1, why: '安卡迪亚的志愿兵自己站得住' },
+          ],
+        },
+        ok: {
+          text: '第一波退下去了。这个连没有人替他们稳住心神，靠的是口令、左右的肩膀和各人自己的两条腿。{?party.edith:伊迪丝从头到尾只喊了三种口令。她说够了，再多兵记不住。|}两侧连着心的团齐得吓人，接缝上的人喘得很响，可他们一步也没有让。',
+          effects: ['flag a2_seam_held', { if: 'party.edith', then: ['approval edith +1'] }, 'xp 150'],
+          goto: 'a2_18b',
+        },
+        fail: {
+          text: '接缝被压进去二十步。一具白骨的断矛划开了你的肋下，是身后的兵把你拖回了队列。第二排补了上来，缺口堵住了，阵前留下了十几个没能退回来的人。',
+          effects: ['hp -6', 'xp 80'],
+          goto: 'a2_18b',
+        },
+      },
+      {
+        text: '说一句话，叫死人躺下',
+        if: 'is.god',
+        tag: '神',
+        effects: ['flag god_revealed', 'flag god_dead_obey', 'world wand +2', 'xp 150'],
+        result: '你说了一句话。九千具亡灵同时倒了下去，从接缝一直倒到黑塔脚下，声音像一整片林子被伐倒。两军都没有人动。接着，对面的活人开始下跪，王军这边也有人跪了。{?party.zathra:扎斯拉没有跪。他看着你说：科琳成神以前，先替别人挡了一刀。你呢。|}',
+        goto: 'a2_18b',
+      },
     ],
   },
+
+  a2_18b: {
+    id: 'a2_18b',
+    title: '第九团',
+    text: [
+      '{?flag.god_dead_obey:亡灵倒下去的时候，第九团出了事。少尉贝尔纳离你最近，他是被你那句话吓垮的。|午后，对面的弟子合力放出一道惧咒，压在了第九团头上。少尉贝尔纳用瞬盾挡了三次，第四次没有挡住。}他跪在队列后面，两只手抠进了土里。',
+      '连心契是双向的。军官稳，六百人跟着稳。军官怕，他的怕就顺着连心契往六百个人心里走。第九团的前排已经有人扔下了枪，扔枪的人自己都说不出为什么要扔。再过一会儿这个团就会垮，它左右的两个团同它连着同一位上校，也会跟着垮。',
+      '贝尔纳抬头看见了你。他想说话，嘴里出来的只有牙齿相碰的声音。{?flag.a2_seam_held:接缝上那个没有连心的连还站着，全场只有他们没有受影响。|}维林迪尔在三百步以外，赶不过来。眼下能拿主意的只有你。',
+      { if: 'party.edith', speaker: '伊迪丝', text: '他的兵没有做错任何事。是那根线把他们拴在了一个吓坏的孩子身上。你要怎么办，快定。' },
+      { if: 'party.tryan && !is.caster', text: '特里安站到了你身边。他说他接得住，他学过。说这句话的时候，他看着的是自己的手。' },
+    ],
+    choices: [
+      {
+        text: '亲手接过少尉的连心，替他稳住六百人',
+        if: 'is.caster',
+        tag: '施法者',
+        check: {
+          abil: 'wis', dc: 14, save: true,
+          mods: [
+            { if: 'flag.w_war_link', n: 2, why: '你在西线接过一次' },
+            { if: 'flag.linked_once', n: 1, why: '你亲身连过心' },
+          ],
+        },
+        ok: {
+          text: '你把手按在贝尔纳的后颈上，接了过来。六百个人的怕同时涌进来：有人在想家里的母亲，有人只想跑，有人在数自己还剩几发弹。你一个一个按住了。第九团重新端起了枪。贝尔纳被抬了下去。他活了下来，军医说他此后不能再连心。',
+          effects: ['flag link_taken', 'rep wizards +1', 'xp 200'],
+          goto: 'a2_18c',
+        },
+        fail: {
+          text: '你接了过来，六百个人的怕一下子全压在你身上。你撑到第九团退出半里、重新站住，然后眼前一黑。醒来时你躺在辎重车上，鼻子里全是血。团保住了，阵线向后弯了一块。贝尔纳躺在旁边的另一辆车上，还活着。',
+          effects: ['flag link_taken', 'hp 1', 'xp 100'],
+          goto: 'a2_18c',
+        },
+      },
+      {
+        text: '让特里安去接少尉的连心',
+        if: '!is.caster && party.tryan',
+        tag: '武人',
+        effects: ['flag link_taken', 'approval tryan -1', 'xp 150'],
+        result: '特里安跪到贝尔纳身后，把手按了上去。他的肩膀猛地一沉，然后慢慢挺直了。第九团重新端起了枪。仗打完以后，特里安三天没有同任何人说话。第四天他告诉你，六百个人里有一个一直在想怎样从背后给军官一枪。他把那个人按住了，按得很容易，这让他害怕。',
+        goto: 'a2_18c',
+      },
+      {
+        text: '下令接缝上的兵开枪打倒少尉，断开连心',
+        effects: ['flag officer_shot', 'rep wizards -2', 'approval edith -1', 'xp 150'],
+        result: '{?party.edith:伊迪丝看了你一眼，把命令传了下去。|老军士把命令传了下去。}开枪的是接缝上的一个下士，打得很准。贝尔纳向前扑倒。第九团六百个人同时晃了一下，像是被人从梦里推醒，然后各自端稳了枪。团保住了。这个十九岁的少尉早上还一个一个问过他的兵吃没吃饭，他是被自己人打死的。',
+        goto: 'a2_18c',
+      },
+      {
+        text: '放第九团垮掉，调预备队上来补缺口',
+        effects: ['flag regiment_lost', 'flag edith_saw_break', 'world ruin +1', 'world consent -1', 'xp 100'],
+        result: '你没有碰贝尔纳。第九团在一刻钟里垮了，六百个人扔下枪往后跑，互相踩踏，脸上是同一种神情。预备队顶上来，堵住了缺口。{?party.edith:伊迪丝从头看到了尾。她说她现在知道报告该怎么写了：他们的纪律是借来的。|接缝上的老军士从头看到了尾。他把自己的兵往一起拢了拢，骂了一句：把人拴成一串，倒一个就倒一串。}战后清点，没有人找到贝尔纳。',
+        goto: 'a2_18c',
+      },
+    ],
+  },
+
+  a2_18c: {
+    id: 'a2_18c',
+    title: '骨头压上来',
+    text: [
+      { if: '!flag.god_dead_obey', text: '黄昏以前，玛丽尔德把最后的力气都押了上来。她的一个弟子带着尸妖和白骨冲到了你所在的这一段，王军的两个火枪兵还守在你左右。' },
+      { if: '!flag.god_dead_obey', text: '维林迪尔的命令顺着连心契传遍了全线：瞬盾留到最后一下再开，省下的力气用来还手。远处，克雷戈尔的火已经烧到了对面的左翼。' },
+      { if: 'flag.god_dead_obey', text: '战场上已经没有站着的亡灵。玛丽尔德独自坐在黑塔下的石阶上，等王军的人过去。她的弟子有的跪着，有的跑了。' },
+      { if: 'flag.god_dead_obey', text: '国王骑马从你身边经过。他没有看倒了一地的白骨，他看的是那些下跪的兵。他勒住马，对你说了一句：这一仗算谁打赢的，回去以后得有个说法。然后他让传令兵去告诉各团：起立，整队。' },
+    ],
+    choices: [
+      {
+        text: '迎上去，守住这一段阵线',
+        if: '!flag.god_dead_obey',
+        combat: {
+          title: '黑塔之野',
+          intro: '尸妖走在最前面，白骨跟在后面。那个弟子的咒已经念到了一半。',
+          enemies: [{ id: 'necromancer', name: '玛丽尔德的弟子' }, { id: 'wight', n: 2 }, { id: 'skeleton_legionary', n: 2, name: '黑军的白骨' }],
+          allies: [{ id: 'royal_fusilier', n: 2 }],
+          specials: [
+            { id: 'barrier', name: '等那一下再开盾', desc: '让身旁的法师军官等咒到面前才张盾，省下的力气用来还击',
+              check: { skill: 'arcana', dc: 13, alt: ['insight', 'perception'] },
+              success: { text: '那道枯萎的咒到了面前才撞上瞬盾，散了。身旁的法师军官腾出手来，一道白光横着扫过了骨头的队列。', dmgAll: '3d6', type: 'force' },
+              fail: { text: '你喊早了，盾也开早了。咒绕过它落在你们中间，你的半边身子一阵发麻。', selfDmg: '1d8', type: 'necrotic' } },
+          ],
+          win: { effects: ['xp 250'], goto: 'a2_19' },
+          lose: { effects: ['hp 1', 'flag a2_field_lost'], goto: 'a2_19' },
+          reward: ['gold +60'],
+        },
+      },
+      {
+        text: '{?flag.god_dead_obey:跟着国王，到黑塔下去|把这一段交给预备队，退下去裹伤}',
+        effects: [{ if: '!flag.god_dead_obey', then: ['rep wizards -1', 'flag a2_field_lost'] }, 'xp 60'],
+        result: '{?flag.god_dead_obey:你跟在国王的马后，从倒了一地的白骨中间走了过去。沿路的兵有的看他，有的看你。|你退到了第二线。预备队的一个连顶上了你的位置，带队的法师军官看了你一眼，来不及多说。这一段后来是克雷戈尔用火清出来的。}',
+        goto: 'a2_19',
+      },
+    ],
+  },
+
   a2_19: {
     id: 'a2_19',
-    title: "第五席",
-    // 地点·日期：黑塔下的王帐，然后回卡斯托纳斯·泪落月12日至奈拉月2日
-    // 三组选择各设其一。占位写法是留在本场的选项加一个要三组都选过才出现的出口，写手可以改成三个小场景。
-    text: ['（待写）'],
-    first: ["flag marilde_dead", "quest q_tryan stage 3"],
+    title: '王帐',
+    loc: '黑塔下 · 王帐',
+    date: '1688年泪落月12日',
+    text: [
+      { if: '!flag.god_dead_obey', text: '玛丽尔德力竭的时候，九千具亡灵一齐倒了下去，从阵前一直倒到黑塔脚下。{?flag.a2_field_lost:你守的那一段是克雷戈尔用火清出来的，有人把你从烧焦的骨头堆里拖了出来。|}' },
+      '四天后，她被押进了黑塔下的王帐。她瘦了一圈，手上戴着压制法术的铁环，神色同春天在东门时一样和气。照努尔塞斯提尔的法，席主割地自立是死罪，她活不过今年。怎么死，国王问在场的人。',
+      '克雷戈尔说，席主的事由席主了结，关起门来办，不必让兵和百姓看见王家巫师受审。维林迪尔说应当公开审，罪状一条一条写出来念，她印的书、驱使的死人、对农民许过的话，都让人听见。国王看向你。',
+      { speaker: '玛丽尔德', text: '怎么办都可以。我只请诸位记住一件事：我治下三年，没有一个活人被征去修路。这句话写不写进罪状，随你们。' },
+      { if: 'flag.god_marilde_knelt', text: '她进帐时先向你行了礼，然后才看国王。帐里的人都看见了。' },
+    ],
+    first: ['flag marilde_dead', 'quest q_tryan stage 3'],
     choices: [
-      { text: "（待写）玛丽尔德：公开审", if: "!flag.marilde_tried && !flag.marilde_quiet", once: true, effects: ["flag marilde_tried", "world wand -1", "world consent +1", "rep wizards -1"] },
-      { text: "（待写）玛丽尔德：由席主们关起门来处置", if: "!flag.marilde_tried && !flag.marilde_quiet", once: true, effects: ["flag marilde_quiet", "rep wizards +1"] },
-      { text: "（待写）亡灵：留着把路修完", if: "!flag.dead_roads_kept && !flag.dead_roads_burned", once: true, effects: ["flag dead_roads_kept", "world wand +1", "world consent +1", "rep folk -2"] },
-      { text: "（待写）亡灵：全烧掉", if: "!flag.dead_roads_kept && !flag.dead_roads_burned", once: true, effects: ["flag dead_roads_burned", "world consent -1", "rep folk +1"] },
-      { text: "（待写）第五席：劝特里安坐", if: "!flag.tryan_seated && !flag.cibilla_seated", once: true, effects: ["flag tryan_seated", "rep wizards +1", "rep nobles -1"] },
-      { text: "（待写）第五席：劝特里安不坐", if: "!flag.tryan_seated && !flag.cibilla_seated", once: true, effects: ["flag cibilla_seated", "flag tryan_apprenticed", "world wand +1", "rep nobles +1", "approval tryan +1"] },
-      { text: "（待写）回卡斯托纳斯", if: "(flag.marilde_tried || flag.marilde_quiet) && (flag.dead_roads_kept || flag.dead_roads_burned) && (flag.tryan_seated || flag.cibilla_seated)", goto: 'a2_20' },
+      {
+        text: '坚持公开审：法师犯了法，罪状要当众念',
+        if: "faction == 'law'",
+        tag: '法度',
+        effects: ['flag marilde_tried', 'world wand -1', 'world consent +1', 'rep wizards -1', 'xp 120'],
+        result: '审判在特敏滩的集市上开了三天。罪状有十一条，由维林迪尔亲自念。来听的农民比兵多。念到“驱使亡者服役”那一条时，人群里有人喊：那我们明年是不是又要去修路。台上没有人答得出来。玛丽尔德被判了死罪。行刑前她望着王帐的方向，说了最后一句话：八个，同书上写的一样。{?flag.marilde_doubt:春天你在东门听出的不对劲，到这里对上了。书上写的八个是侍从，辅佐骷髅王座的那八个。|}',
+        goto: 'a2_19b',
+      },
+      {
+        text: '主张公开审：让兵和百姓都听见罪状',
+        if: "faction != 'law' && rep.royal >= 2",
+        effects: ['flag marilde_tried', 'world wand -1', 'world consent +1', 'rep wizards -1', 'xp 120'],
+        result: '国王采纳了你的话。审判在特敏滩的集市上开了三天，罪状有十一条，由维林迪尔亲自念。念到“驱使亡者服役”那一条时，人群里有人喊：那我们明年是不是又要去修路。台上没有人答得出来。玛丽尔德被判了死罪。行刑前她望着王帐的方向，说了最后一句话：八个，同书上写的一样。{?flag.marilde_doubt:春天你在东门听出的不对劲，到这里对上了。书上写的八个是侍从，辅佐骷髅王座的那八个。|}',
+        goto: 'a2_19b',
+      },
+      {
+        text: '力争公开审：说服国王让百姓听见罪状',
+        if: "faction != 'law' && rep.royal < 2",
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.marilde_parley', n: 1, why: '她守过阵前的约' },
+            { if: 'flag.a2_asked_farmer', n: 1, why: '你知道东境的农民怎么想' },
+          ],
+        },
+        ok: {
+          text: '你说，东境的农民信她，是因为她把话讲在明处。关起门来杀她，他们只会记得她免过徭役。国王想了一会儿，点了头。审判在特敏滩的集市上开了三天，罪状有十一条。行刑前她望着王帐的方向，说了最后一句话：八个，同书上写的一样。{?flag.marilde_doubt:书上写的八个是侍从，辅佐骷髅王座的那八个。春天你在东门听出的不对劲，到这里对上了。|}',
+          effects: ['flag marilde_tried', 'world wand -1', 'world consent +1', 'rep wizards -1', 'xp 150'],
+          goto: 'a2_19b',
+        },
+        fail: {
+          text: '国王听你讲完，说道理他听见了，可是你的话在这顶帐子里还不够分量。当夜，六位席主进了关她的帐子，天亮以前出来了。军中只传了一句话：第五席空了。看守说，她最后一句话是对着帐顶说的：八个，同书上写的一样。',
+          effects: ['flag marilde_quiet', 'rep royal -1', 'xp 80'],
+          goto: 'a2_19b',
+        },
+      },
+      {
+        text: '赞成由席主们关起门来处置',
+        effects: ['flag marilde_quiet', 'rep wizards +1', 'xp 100'],
+        result: '当夜，六位席主进了关她的帐子，天亮以前出来了。没有罪状，也没有判词，军中只传了一句话：第五席空了。国王的徒弟埃蕾洛娜拟了告示，说东境镇守“病故于任上”。看守说，她最后一句话是对着帐顶说的：八个，同书上写的一样。{?flag.marilde_doubt:书上写的八个是侍从，辅佐骷髅王座的那八个。春天你在东门听出的不对劲，到这里对上了。|}',
+        goto: 'a2_19b',
+      },
     ],
   },
+
+  a2_19b: {
+    id: 'a2_19b',
+    title: '路上的死人',
+    loc: '东境 · 通往特敏滩的大路',
+    text: [
+      '她死后留下了两件事。第一件就站在路上。亡灵里有三千多具是修路的工队，牵着它们的咒另外系在路旁的界石上。玛丽尔德一死，它们停了手，却没有倒。通往特敏滩的大路还差最后四十里。',
+      '管粮道和架桥的席主埃米尔算过一笔账。把亡灵交给王家工部，入冬以前路能修完，东境明年照常免徭役。全烧掉，路就停在这里，明年要补征两万个民夫。',
+      '路旁站着来认尸骨的村民。他们分成了两堆：一堆想把自家的人领回去重新下葬，另一堆在打听明年的徭役会不会又摊到自己头上。',
+      { speaker: '维林迪尔', text: '我在写一份东西，里面有一条：不得驱使亡灵服役作战。今天要是留下它们，这一条就不必写了。可我也答不出那些农民的话。你来定。' },
+    ],
+    choices: [
+      {
+        text: '留下亡灵，交王家工部把路修完',
+        effects: ['flag dead_roads_kept', 'world wand +1', 'world consent +1', 'rep folk -2', 'xp 100'],
+        result: '工部的书记给每一具白骨编了号。入冬以前路修完了，东境明年不征徭役，消息传开，别处的村子也来打听。那位乡下教士带着人在路旁站了一个月，白骨每天从他们面前走过去上工。',
+        goto: 'a2_19c',
+      },
+      {
+        text: '下令全部烧掉，明年补征徭役',
+        effects: ['flag dead_roads_burned', 'world consent -1', 'rep folk +1', 'xp 100'],
+        result: '火烧了两天。认得出的尸骨由各家领回去，认不出的合葬在路旁，科琳教的教士轮流念经。路停在了离特敏滩四十里的地方。明年开春的徭役册子已经在编，东境的人来领尸骨的时候就听说了。',
+        goto: 'a2_19c',
+      },
+    ],
+  },
+
+  a2_19c: {
+    id: 'a2_19c',
+    title: '第五席',
+    loc: '王宫 · 八席厅外',
+    date: '1688年奈拉月2日',
+    text: [
+      '回到卡斯托纳斯已是奈拉月初。第二件事是那把空出来的椅子。王家巫师的八席不能缺人，国王要在入冬以前补上第五席。坐上去的人就是席主，有镇守一方的权，战时要站在阵线的最前面。',
+      '国王点了特里安，那个十七岁的洪裔候补：年轻，天分高，兵喜欢他。华庭的贵族推的是女伯爵茜比拉，三十岁，贵族法师里天分最高的一个。他们的理由是，贵族出了推举国王的票，就该有一个席位。带了特里安三年的席主弗雷德里克只说了一句话。',
+      { speaker: '弗雷德里克', text: '太早了。我说的不是他的本事。' },
+      { if: 'flag.m_demanded_tribunal', text: '茜比拉在走廊里向你点了点头。你为下士托曼的死告过她弟弟，她记得。她说这件事她不怪你，换了她也会告。' },
+      { if: 'flag.m_took_weregild', text: '茜比拉在走廊里向你点了点头。下士托曼死后，你收过她家出的那笔钱，她记得。她说收了钱的人，她一向信得过。' },
+      { if: 'party.tryan', text: '特里安在八席厅外的走廊里等你，手里攥着国王的手谕。' },
+      { if: 'party.tryan', speaker: '特里安', text: '陛下点了我的名。我想坐。坐上去就有人管着我了，八个人互相看着，谁也出不了事。可师父说太早。我分不清他是说我不行，还是在说别的。你告诉我，我坐不坐。' },
+      { if: '!party.tryan', text: '特里安托人送来一张字条，上面只有一行：陛下点了我的名，弗雷德里克阁下说太早，请你替我拿个主意。' },
+    ],
+    first: ['rest long'],
+    choices: [
+      {
+        text: '劝他入席：有了这一票，他能替兵和平民说话',
+        effects: ['flag tryan_seated', 'rep wizards +1', 'rep nobles -1', 'xp 120'],
+        result: '特里安听完，把背挺直了。入席礼在三天以后。他穿上了秘银胸甲，那是王家巫师的标志，甲是照他的身量新打的，肩上还留着余量，匠人说他还会长个子。弗雷德里克站在第四席的椅子后面看完了全程，礼毕后替他正了正肩带。茜比拉当天就离了宫。',
+        goto: 'a2_20',
+      },
+      {
+        text: '劝他不坐：先拜弗雷德里克为师，席位以后再说',
+        effects: ['flag cibilla_seated', 'flag tryan_apprenticed', 'world wand +1', 'rep nobles +1', 'approval tryan +1', 'xp 120'],
+        result: '特里安松了一口气，随后又有些难过，他自己也说不清缘故。第五席给了茜比拉，华庭为此办了三天宴会。弗雷德里克当天就在八席厅行了拜师礼，正式收特里安为徒。礼很短，他只问了一句：怕不怕。特里安说怕。弗雷德里克说，那就好。',
+        goto: 'a2_20',
+      },
+    ],
+  },
+
   a2_20: {
     id: 'a2_20',
-    title: "约章的草稿",
+    title: '约章的草稿',
     art: 'ev_magic_study_and_relax',
-    date: "1688年奈拉月6日",
-    // 地点·日期：卡斯托纳斯·维林迪尔的营房·奈拉月6日
-    text: ['（待写）'],
-    first: ["quest q_charter start", "codex charter"],
+    loc: '卡斯托纳斯 · 维林迪尔的营房',
+    date: '1688年奈拉月6日',
+    text: [
+      '维林迪尔请你到他的营房去。他是第八席，东坎诺的精灵，带着一个团打了几十年仗。桌上摊着一叠改过很多遍的纸，他写了两年，题目叫《法师约章》。',
+      '一共四条。法师伤了平民，由席主、教士、平民各一人组成的法庭来审。连心契要兵自己愿意，军官失态时兵可以断开。席位不得父子相传，补席凭本事。不得驱使亡灵服役作战。',
+      { speaker: '维林迪尔', text: '陛下是个好人。法不是为好人写的。这四条眼下只是我一个人的字，拿到御前没有分量。入冬以前，你替我给它们找到肯署名的人，找到几条算几条。' },
+      { if: 'flag.w_told_verindir', text: '他提起了老国王去世的那个雨夜，那是你告诉他的。他说他是从那天起动的笔：该不该伸手去救，不能只由一个人站在床边自己算。' },
+      { if: 'flag.officer_shot', text: '第二条旁边新添了一行小字，写的是一个名字和一个日期：贝尔纳，泪落月八日。' },
+      { if: 'party.tilda', speaker: '蒂尔达', text: '草稿我看过了，四条的措辞都立得住。阁下，我只提醒一句：署名要写全名、身份和日期。只写“某席主附议”的纸，五十年后没有人认。' },
+    ],
+    first: ['quest q_charter start', 'codex charter'],
     choices: [
-      { text: "（待写）法庭一条有人署名", once: true, effects: ["flag clause_tribunal", "var clauses +1"] },
-      { text: "（待写）连心一条有人署名", once: true, effects: ["flag clause_link", "var clauses +1"] },
-      { text: "（待写）席位一条有人署名", once: true, effects: ["flag clause_seat", "var clauses +1"] },
-      { text: "（待写）亡灵一条有人署名", once: true, effects: ["flag clause_dead", "var clauses +1"] },
-      { text: "（待写）查实婚籍那一页是谁补的", once: true, effects: ["flag register_truth", "quest q_tilda stage 2"] },
-      { text: "（待写）入冬了", goto: 'a2_21' },
+      {
+        text: '为法庭一条找署名：去见博里安院长和教士',
+        once: true,
+        check: {
+          skill: 'religion', dc: 13, alt: ['persuasion'],
+          mods: [
+            { if: 'flag.church_courts || flag.church_circle', n: 2, why: '教会刚订过分审的约' },
+            { if: 'flag.m_justice', n: 1, why: '托曼一案有过公道' },
+            { if: 'flag.m_no_justice', n: -1, why: '托曼一案不了了之' },
+            { if: 'item.tribunal_record >= 1', n: 1, why: '你手里有八席裁断录' },
+          ],
+        },
+        ok: {
+          text: '揭秘教会的博里安院长读了两遍，签了。他又领你去见下城的一位科琳教老教士。老教士说，法庭上有教士的一把椅子，他没有理由不签。两个名字并排写在第一条下面，一个揭秘教，一个科琳教，这在卡斯托纳斯是少见的事。',
+          effects: ['flag clause_tribunal', 'var clauses +1', 'xp 100'],
+        },
+        fail: {
+          text: '博里安说他签了也没有用，揭秘教会的名字写在上面，科琳教的人就不肯签了。科琳教的教士说要先问盔首。这一条下面还是空的。',
+          effects: ['rep folk -1', 'xp 40'],
+        },
+      },
+      {
+        text: '为连心一条找署名：去军团广场问军官和军士',
+        once: true,
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.officer_shot', n: 2, why: '第九团的事人人都记得' },
+            { if: 'flag.anc_no_link', n: 2, why: '安卡迪亚的约已有先例' },
+            { if: 'party.edith', n: 1, why: '伊迪丝陪你去的' },
+          ],
+        },
+        ok: {
+          text: '肯签的有三个上尉和十一个军士长，都是在黑塔之野站过前排的。一个军士长按手印的时候说，他不识字，可那天第九团的事他看见了。他请你把这一条念给他全连的人听。',
+          effects: ['flag clause_link', 'var clauses +1', 'xp 100'],
+        },
+        fail: {
+          text: '军官们说连心契是军法的根基，兵能自己断开，仗就没法打了。军士们不敢越过军官署名。有个上尉私下对你说，这一条他赞成，可他的名字不能第一个出现。',
+          effects: ['rep wizards -1', 'xp 40'],
+        },
+      },
+      {
+        text: '为席位一条找署名：去见几位席主',
+        once: true,
+        check: {
+          skill: 'persuasion', dc: 14,
+          mods: [
+            { if: 'flag.merit_act_copied', n: 2, why: '你带回了刀锋边区的《唯才法》' },
+            { if: 'flag.tryan_seated', n: 1, why: '特里安有了一票' },
+            { if: 'flag.cibilla_seated', n: -1, why: '茜比拉不愿堵死家族的路' },
+          ],
+        },
+        ok: {
+          text: '弗雷德里克第一个签。他说他的席位本来就没打算传给儿子，他没有儿子。预言席的阿莉亚第二个签。{?flag.tryan_seated:特里安签在第三个，字写得很用力。|}克雷戈尔把纸推了回来，说他不签，也不拦。',
+          effects: ['flag clause_seat', 'var clauses +1', 'xp 100'],
+        },
+        fail: {
+          text: '弗雷德里克说他赞成，可眼下署名，会被看成冲着新入席的人去的。阿莉亚说再等等。克雷戈尔把纸推了回来。这一条下面还是空的。',
+          effects: ['rep wizards -1', 'xp 40'],
+        },
+      },
+      {
+        text: '为亡灵一条找署名：去万神道找科琳教的教士',
+        once: true,
+        check: {
+          skill: 'religion', dc: 13, alt: ['persuasion'],
+          mods: [
+            { if: 'flag.dead_roads_burned', n: 2, why: '东境的亡灵是你下令烧的' },
+            { if: 'flag.dead_roads_kept', n: -2, why: '王家工部还在用亡灵修路' },
+          ],
+        },
+        ok: {
+          text: '万神道上几座科琳教堂的教士都签了，签得很快。东境那位乡下教士托人带来了自己的名字，写在一块包过尸骨的粗布上。你把它原样钉在了这一页的背面。',
+          effects: ['flag clause_dead', 'var clauses +1', 'xp 100'],
+        },
+        fail: {
+          text: '教士们赞成，却都不肯第一个署名。他们说盔首还没有表态，一张由法师起草的纸，教士抢在前面签，不合规矩。{?flag.dead_roads_kept:有人低声问了一句，王家工部眼下用什么在修路。|}这一条下面还是空的。',
+          effects: ['rep folk -1', 'xp 40'],
+        },
+      },
+      {
+        text: '去档案库，查实婚籍上墨色不对的那一页',
+        if: '!flag.met_lisban',
+        once: true,
+        check: {
+          skill: 'investigation', dc: 13, party: true,
+          mods: [
+            { if: 'flag.register_oddity', n: 2, why: '你早就注意到墨色不对' },
+            { if: 'party.tilda', n: 1, why: '蒂尔达熟悉每一个柜子' },
+          ],
+        },
+        ok: {
+          text: '卡米尔称王的名分里有一条血统：他出自罗吉尔利亚的旧王族西尔穆纳，凭据是旧议会户籍档里的几页婚籍。{?party.tilda:蒂尔达|你}对了宫务司三年的领墨账。记着他祖母的那一页，原件烧在了黑塔战争里，现在这一页是长者郡总管三年前让人补写的。血统多半不假，“档案齐全”却是假的。{?flag.register_oddity:|墨色不对这件事，去年就有人看出来了，只是没有凭据，谁也不肯说。}',
+          effects: ['flag register_truth', 'quest q_tilda stage 2', { if: 'party.tilda', then: ['approval tilda +1'] }, 'xp 120'],
+        },
+        fail: {
+          text: '宫务司三年前的领墨账被人抽走了两页。{?party.tilda:蒂尔达说，抽账的人比写账的人仔细。|}那一页婚籍是谁动过的，眼下查不下去了。',
+          effects: ['xp 40'],
+        },
+      },
+      {
+        text: '请莉丝班摸一摸婚籍上的那一页',
+        if: 'flag.met_lisban',
+        once: true,
+        effects: ['flag register_truth', 'quest q_tilda stage 2', { if: 'party.tilda', then: ['approval tilda +1'] }, 'xp 120'],
+        result: '卡米尔称王的名分里有一条血统：他出自罗吉尔利亚的旧王族西尔穆纳，凭据是旧议会户籍档里的几页婚籍。莉丝班把手放在记着他祖母的那一页上，说这页纸比旁边的年轻，写它的人照着另一张纸抄，抄的时候有个老人站在身后看。你们顺着查了宫务司的领墨账：原件烧在了黑塔战争里，这一页是长者郡总管三年前让人补写的。血统多半不假，“档案齐全”却是假的。',
+      },
+      {
+        text: '把署了名的几页交还维林迪尔：入冬了',
+        result: '维林迪尔把四页纸一页一页看完，在有名字的地方停得久一些。{?flag.clause_link:他说连心那一条，他原以为一个名字也不会有。|}他把草稿锁进了行军箱，说等西边的事了结，他会把它拿到御前去。',
+        goto: 'a2_21',
+      },
     ],
   },
+
   a2_21: {
     id: 'a2_21',
-    title: "飞龙心的消息",
-    // 地点·日期：王宫·地图室·奈拉月15日
-    text: ['（待写）'],
-    first: ["flag rione_dead"],
+    title: '飞龙心的消息',
+    loc: '王宫 · 地图室',
+    date: '1688年奈拉月15日',
+    text: [
+      '奈拉月十五日，西边来了使者。飞龙心是白墙以西的王国，守着艾伦河。它的摄政去年冬天被擒以后，国事由贵族会议辅佐着少年国王里奥内。使者是来报丧的：里奥内坠马身亡，十五岁。',
+      '领头的卡拉斯伯爵在地图室里行了全礼。他说飞龙心的王室绝了嗣，贵族会议愿意把整个王国献给卡米尔。地图室里没有一个人相信坠马。那个孩子是摄政的外甥，也是他唯一的亲人。',
+      '国王的徒弟埃蕾洛娜说收下，不费一兵。维林迪尔说，陛下许过诺。',
+      { speaker: '卡米尔', text: '我许的是我不动那个孩子。我没有动。' },
+      '他没有说收，也没有说不收，只让长者郡把使者安排进廷臣寓所过冬。',
+      { if: 'flag.a2_asked_rione', text: '春天你在这间屋子里问过他打算怎样对待那个孩子。他当时的回答，同今天这一句几乎一字不差。' },
+      { if: 'flag.wyv_pact_written', text: '卡拉斯伯爵把一年前那份密约的抄本当作归顺的凭据呈了上来。纸上写着贵族们断摄政的粮道，朝廷日后承认他们的特权。末尾有你的画押。' },
+      { if: 'flag.calas_read', text: '一年前在上城区的客厅里，你就听出这位伯爵对少年国王另有打算。当时那只是口气，如今是一口棺材。' },
+      { if: 'party.tryan', speaker: '特里安', text: '塔里的人知道了没有？' },
+      { if: 'party.zathra', speaker: '扎斯拉', text: '替别人把仗打完，再被自己人卖掉，这种事林墙人见过。这次被卖的是个十五岁的孩子。' },
+      { speaker: '卡米尔', text: '总得有人上塔去。他的饭一向由轮值的人送，这几天换你送。他问什么，你自己斟酌。' },
+    ],
+    first: ['flag rione_dead'],
     choices: [
-      { text: "（待写）进言：收", if: "faction == 'crown'", tag: "一统", effects: ["rep royal +1"], goto: 'a2_22' },
-      { text: "（待写）进言：让他们把动手的人交出来审", if: "faction == 'law'", tag: "法度", effects: ["rep folk +1"], goto: 'a2_22' },
-      { text: "（待写）进言：让飞龙心自己推一个王", if: "faction == 'home'", tag: "乡土", effects: ["rep realms +1"], goto: 'a2_22' },
-      { text: "（待写）不进言", goto: 'a2_22' },
+      {
+        text: '进言：收下飞龙心，少打一仗就少死一批人',
+        if: "faction == 'crown'",
+        tag: '一统',
+        effects: ['rep royal +1'],
+        result: '国王说他明白。他又说，这笔账里有一个孩子，今天谁也不要把“少死人”三个字说得太响。埃蕾洛娜替你把话接了过去，转头同长者郡商量使者的座次。',
+        goto: 'a2_22',
+      },
+      {
+        text: '进言：让他们先把动手的人交出来受审',
+        if: "faction == 'law'",
+        tag: '法度',
+        effects: ['rep folk +1'],
+        result: '卡拉斯伯爵的脸色变了。国王说，等飞龙心成了王国的土地，这个案子自然归王国的法庭。他说“等”字的时候，看着的是伯爵。这句话当天就从地图室传到了下城。',
+        goto: 'a2_22',
+      },
+      {
+        text: '进言：让飞龙心自己推一个王，不由外人来收',
+        if: "faction == 'home'",
+        tag: '乡土',
+        effects: ['rep realms +1'],
+        result: '国王问你，飞龙心的贵族眼下推得出来的王，除了卡拉斯伯爵还有谁。你答不上来，可是你的话被在场的几位外邦使节听见了，他们散会后都来同你打了招呼。',
+        goto: 'a2_22',
+      },
+      {
+        text: '不进言，只问使者：那个孩子葬在哪里',
+        effects: ['flag a2_asked_grave'],
+        result: '使者说葬在阿森弗罗尔的王家墓地，那是飞龙心的王都。棺木是白橡木的，葬礼很体面，贵族会议全体到场。卡拉斯伯爵补了一句，说墓碑朝东。',
+        goto: 'a2_22',
+      },
     ],
   },
+
   a2_22: {
     id: 'a2_22',
-    title: "塔里的人",
+    title: '塔里的人',
     art: 'ev_the_covenant',
-    // 地点·日期：王宫·焦塔·奈拉月20日
-    text: ['（待写）'],
-    first: ["level 6", "quest q_main stage 4", {if: "!flag.marilde_dead", then: ["flag marilde_dead"]}, {if: "!flag.rione_dead", then: ["flag rione_dead"]}],
+    loc: '王宫 · 焦塔',
+    date: '1688年奈拉月20日',
+    text: [
+      '焦塔是旧皇宫西北角的石塔，两百多年前被黑龙的火熏黑，法术在塔里会走样，所以拿来关法师。你端着一碗饭上了塔顶。',
+      { if: 'flag.tryan_seated', text: '今天在门外轮值的是特里安。他入席还不满一个月，秘银胸甲没有穿出折痕。他替你开门时手很稳，只低声说了一句：他今天一直在等送饭的人。' },
+      { if: '!flag.tryan_seated', text: '门外轮值的席主朝牢里张着护盾。他看见来的是你，让开了半步。' },
+      '飞龙心的摄政在这里关了十个月。他是全坎诺最强的战斗法师，也是那个死去的少年国王的舅舅。他瘦了很多，头发全白了，坐在石床上，背挺得很直。{?flag.cell_cistern:牢顶是蓄水池，水一滴一滴落下来，他肩上那一块衣服从来没有干过。洪裔的肺经不起潮气，他每天得花大半力气不让自己淹死。|}',
+      { if: 'flag.regent_kindness', text: '他认出了你。去年押送的路上你给过他一条干毯子，那条毯子叠在床头。' },
+      { if: 'flag.jail_attempt', text: '他先开了口，说春天塔下有人喊过骑手集合的口令，他听见了。那个人后来怎样，他没有问。他只说，他知道外面还有人记得他。' },
+      { if: 'is.god', text: '全坎诺只有这个人见了你不改脸色。他打量你，同打量一个新来的看守没有分别。' },
+      '你把饭放在地上。他没有看饭，他看的是你。送饭的人换了，他已经从这件事里猜到了一些。',
+      { speaker: '摄政', text: '我问你一件事，你照实说。里奥内还下棋吗。' },
+    ],
+    first: ['level 6', 'quest q_main stage 4', { if: '!flag.marilde_dead', then: ['flag marilde_dead'] }, { if: '!flag.rione_dead', then: ['flag rione_dead'] }],
     choices: [
-      { text: "（待写）照实说", effects: ["flag told_regent_truth", {if: "item.throwstone < 1", then: ["item +throwstone"]}], goto: 'a3_01' },
-      { text: "（待写）说国王安好，骗过了他", effects: ["flag lied_to_regent"], goto: 'a3_01' },
-      { text: "（待写）说国王安好，被他看穿", effects: ["flag regent_knows"], goto: 'a3_01' },
-      { text: "（待写）放下饭就走", effects: ["flag kept_silent"], goto: 'a3_01' },
+      {
+        text: '照实告诉他：里奥内死了，贵族说是坠马',
+        effects: ['flag told_regent_truth', { if: 'item.throwstone < 1', then: ['item +throwstone'] }, 'xp 150'],
+        result: '他很久没有动。水滴在他肩上，他没有去擦。后来他弯下腰，端起那碗饭，一口一口吃完，把碗放回了原处。他从枕下摸出一枚石子，一面磨得很光，是卡斯托纳斯的孩子玩掷石用的那种。他说里奥内小时候他教过这个，那孩子总是接不住。“你拿着。以后别站在我和门中间。”{?flag.a2_asked_grave:你告诉他，孩子葬在阿森弗罗尔的王家墓地，墓碑朝东。他点了一下头。|}{?is.god:你接过石子时，他问你能不能把里奥内带回来。你说不能，死了的人回不来。他说神也不行，那你同他只差力气大小。此后他看你，是看一个同行。|}',
+        goto: 'a3_01',
+      },
+      {
+        text: '骗他：国王安好，上个月还赢了一盘',
+        check: {
+          skill: 'deception', dc: 16,
+          mods: [
+            { if: "origin == 'court'", n: 1, why: '华庭教过你怎样说话' },
+            { if: 'flag.regent_kindness', n: 1, why: '他对你少一分戒心' },
+          ],
+        },
+        ok: {
+          text: '你说得很稳。他看了你很久，点了头，说里奥内开局总爱先动马，劝过多少次也不改。他端起饭吃了。下塔的时候你的腿是软的。西边来的人迟早会有一个把话带进这座塔，这个谎撑不了一辈子。',
+          effects: ['flag lied_to_regent', 'xp 150'],
+          goto: 'a3_01',
+        },
+        fail: {
+          text: '你的话说到一半，他就把目光移开了。“你不会撒谎。这是好事。”他没有再问，也没有碰那碗饭。你退到门口时，他还坐在原处，水滴在他肩上，他没有去擦。{?is.god:他最后问了一句：你能不能把那孩子带回来。你说不能。他说神也不行，那你同他只差力气大小。|}',
+          effects: ['flag regent_knows', 'xp 100'],
+          goto: 'a3_01',
+        },
+      },
+      {
+        text: '放下饭，不回答，转身下塔',
+        effects: ['flag kept_silent', 'xp 100'],
+        result: '你没有回答。走到门口时，他在你背后说了一句：走路的样子变了的人，用不着开口。门在你身后关上，席主重新张开了护盾。塔里很久没有声音，后来传出了碗被端起来的轻响。',
+        goto: 'a3_01',
+      },
     ],
   },
 };

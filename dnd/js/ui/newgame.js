@@ -1,6 +1,6 @@
 // New-game wizard: 剧本 → 国家/出身 → 阵营 → 人物 → 确认.
 import { h, button, icon, toast, field } from './dom.js';
-import { paint, paintFlag, paintPortrait, portraitsFor, setBackdrop } from './art.js';
+import { paint, paintFlag, paintPortrait, portraitsFor, setBackdrop, flag as flagSrc, portrait as portraitSrc } from './art.js';
 import * as R from '../core/rules.js';
 import { buildCharacter, defaultCheats } from '../core/state.js';
 
@@ -49,6 +49,16 @@ function stepScenario(app, p, go) {
   return cards;
 }
 
+// The square on an origin card: the origin's flag if it has one; otherwise the portrait of a pre-made character
+// of that origin (many origins - a sect, an order, a deserter - have no flag of their own).
+function originBadge(o, sc) {
+  if (o.flag && flagSrc(o.flag)) return paintFlag(h('div', { class: 'flag' }), o.flag);
+  const pre = (sc.premades || []).find((x) => (!x.origins || x.origins.includes(o.id)) && portraitSrc(x.portrait));
+  const key = (o.portrait && portraitSrc(o.portrait)) ? o.portrait : pre ? pre.portrait : null;
+  if (key) return paintPortrait(h('div', { class: 'flag' }), key);
+  return paintFlag(h('div', { class: 'flag' }), o.flag);
+}
+
 function stepOrigin(app, p, sc, go) {
   const box = h('div', { style: { display: 'grid', gap: '14px' } });
   if (sc.intro) box.appendChild(h('div', { class: 'parch event-body', style: { margin: 0 } }, sc.intro.map((t) => h('p', null, t))));
@@ -56,7 +66,7 @@ function stepOrigin(app, p, sc, go) {
   for (const o of sc.origins) {
     cards.appendChild(h('button', { class: 'frame card compact' + (p.originId === o.id ? ' sel' : ''), type: 'button', onclick: () => go(2, { originId: o.id, factionId: null, premadeId: null }) },
       h('div', { class: 'card-body' },
-        h('div', { class: 'head' }, paintFlag(h('div', { class: 'flag' }), o.flag), h('div', null, h('h3', null, o.name), h('div', { class: 'muted small' }, o.region || ''))),
+        h('div', { class: 'head' }, originBadge(o, sc), h('div', null, h('h3', null, o.name), h('div', { class: 'muted small' }, o.region || ''))),
         h('p', null, o.blurb), h('div', { class: 'tags' }, (o.tags || []).map((t) => h('span', { class: 'tag' }, t))))));
   }
   box.appendChild(cards);

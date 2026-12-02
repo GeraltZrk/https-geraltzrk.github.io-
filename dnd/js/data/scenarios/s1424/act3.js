@@ -1,11 +1,11 @@
 // s1424《潮信》/ act3.js：第三幕《西行》（1424年泰苏伦月4日至泪落月12日，6 级进，8 级出）。
 //
 // 提纲（对照 BIBLE.md 11.4）
-// a3_01   纵队。没有人任命你，人人来问你。车给谁：伤员／粮／带出来的东西（carts_*）。设 var food。→ 02
-// a3_02   罗希本的村庄锁了谷仓。强征／买／劝他们一起走／[神] 现身讨粮（god_tithe）。→ 03
+// a3_01   纵队。没有人任命你，人人来问你。车给谁：伤员／粮／带出来的东西（carts_*）。设 var food。→ 02。[神] 回头收复王都 → gd_01
+// a3_02   罗希本的村庄锁了谷仓。强征／买／劝他们一起走／[神] 现身，整村带粮同行（god_tithe）。→ 03
 // a3_03   磨坊，热病。医术检定（a3_fever_held）→ 03b：留下垂死的人（left_dying）／全带上（slow_column）／[护民] 守一夜。→ 04
 // a3_04   疾驰道夜里，座狼咬队尾。察觉检定 → 04b 车阵之战（按 slow_column、有没有兵分四种）。→ 05
-// a3_05   逃来的洞穴地精。收下（goblins_taken）／给粮（goblins_fed）／赶走（乌霍离队）／[神] 下令收留。→ 06
+// a3_05   逃来的洞穴地精。收下（goblins_taken）／给粮（goblins_fed）／赶走（乌霍离队）／[神] 坐到地精中间分饼。→ 06
 // a3_06   塔兰顿不开门。说服总管立文书（adenica_passage）→ 06b：兵留不留在阿德尼卡。→ 07
 // a3_07   古溪东岸营地（枢纽、商店、长休）。level 7，讲清夺斗（learned_duel_law）。→ 08
 // a3_08   谁在后面。四条路查追兵的底细（knows_khaara）→ 08b 盖林：来不及。→ 09
@@ -15,13 +15,13 @@
 //         胜（duel_won，杀或放）／负（duel_lost；凯罗上场时救他会坏规矩，不救他战死）。→ 12
 // a3_12   盖林要设伏。准（ambush_done、law_broken，凯罗可能离队）／不准（ambush_forbidden，盖林可能回山）。→ 13
 // a3_13   过河之后。一个月的丧事，弗雷德里克和孩子，粮的结算，图样匣减重。短休。→ 14
-// a3_14   守夜堡前的最后一仗（按 law_broken、god_duel、有没有兵分六种）。败则 rear_lost。→ 15
+// a3_14   守夜堡前的最后一仗（按 law_broken、有没有兵分四种，[神] 走到队尾，追兵自退）。败则 rear_lost。→ 15
 // a3_15   边境。里卡德和达利昂：无兵可派。洞察检定（a3_read_ricard）。→ 16
-// a3_16   条件：身份（terms_*）→ 16b 兵器（arms_*）→ 16c 落脚（settle_*）→ 16d 路引（imperial_writ）。[神] 命令开门。→ 17
+// a3_16   条件：身份（terms_*）→ 16b 兵器（arms_*）→ 16c 落脚（settle_*）→ 16d 路引（imperial_writ）。[神] 替里卡德守边，他自己开门（god_gate_opened）。→ 17
 // a3_17   进门。弗雷德里克带孩子西去。地精进不进得了门（goblins_in／乌霍离队）。→ 18
 // a3_18   帝国境内的第一夜。level 8，长休。→ f_01
 //
-// 本文件自设自读的标记：a3_fever_held、a3_ford、a3_bridgehead、a3_seen_fighter、a3_gerin_tip、a3_read_ricard；计数器 a3_wins。
+// 本文件自设自读的标记：a3_goblins_named（神让书记照地精自己的名字登册）、a3_fever_held、a3_ford、a3_bridgehead、a3_seen_fighter、a3_gerin_tip、a3_read_ricard；计数器 a3_wins。
 export const SCENES = {
   a3_01: {
     id: 'a3_01',
@@ -36,6 +36,7 @@ export const SCENES = {
       { if: 'party.gerin', speaker: '盖林', text: '夜哨我排好了，两个时辰一换，队尾放双岗。座狼骑手不碰车队的正面，他们等的是掉队的人。你要是想让我省点心，就别让队伍拉得太长。' },
       { if: 'flag.blade_open', text: '在第一个路口，有两三百人拐上了往南的岔道。南面的刀锋边区答应过收留卡斯泰利尔人，他们宁愿去投一座有城墙的城。你没有拦。' },
       '眼下最先要定的是车。全队能套牲口的车不到两百辆，装了铺盖和锅灶以后，腾得出来的只有几十辆。伤员、粮食、从城里带出来的东西，三样都在等这几十辆车。',
+      { if: 'is.god', text: '往东的路你一夜就走得完。走不走，你自己定。' },
     ],
     first: [
       'var food =3',
@@ -45,6 +46,8 @@ export const SCENES = {
       'quest q_main stage 6',
     ],
     choices: [
+      { text: '让纵队原地扎营：你一个人回头，去把卡斯托纳斯拿回来', if: 'is.god', tag: '神',
+        effects: ['flag gd_late', 'flag god_revealed'], goto: 'gd_01' },
       { text: '把车让给伤员和走不动的人', goto: 'a3_02',
         effects: ['flag carts_wounded', 'rep folk +1', 'approval caero +1'],
         result: '伤员和走不动的老人上了车。粮袋分到了各家的肩上，每人多背几斤，队伍比昨天慢了一些。有个断了腿的长矛手被抬上车时，一直攥着抬他那人的袖子不放。' },
@@ -91,9 +94,14 @@ export const SCENES = {
           effects: ['flag village_joined', 'world exodus +1', 'world warning +1', 'var food -1'], goto: 'a3_03' },
         fail: { text: '长者摇了头。他说地里的活还没有干完，国王和骑士老爷们也没有说过要走。纵队白等了一天，什么也没有换到，队伍里有人骂你耽误了路程。',
           effects: ['rep folk -1'], goto: 'a3_03' } },
-      { text: '现身：让他们看清向他们讨粮的是谁', tag: '神', if: 'is.god', goto: 'a3_03',
-        effects: ['flag god_tithe', 'var food +3', 'world exodus +1'],
-        result: '你没有再开口。村民一个接一个地跪了下去，然后站起来，把谷仓全打开了。他们把粮装上纵队的车，自己空着手跟在你后面，过冬的被褥和麦种一样没带。长者问你要把他们带到哪里去，你答不上来。' },
+      { text: '现身：告诉村民兽人还有几天到，叫他们带上粮和麦种一起走', tag: '神', if: 'is.god', goto: 'a3_03',
+        effects: ['flag god_tithe', 'flag village_joined', 'var food +3', 'world exodus +2', 'world warning +1', 'rep folk +1'],
+        result: [
+          '长者还在讲过冬的粮。他身后的男人把草叉握得很紧，有人朝纵队喊，说东边的事是外乡人编出来讨饭的，国王的骑士还在，轮不到逃难的人来吓唬他们。你等他喊完了。',
+          '你没有讨粮。你只告诉他们，座狼骑手离这里只有一天半的路，大队的步兵跟在后面，走的就是这条大道。你说话的时候，路边的人看清了站在面前的是谁。草叉一把接一把放到了地上，村民跪了下去。',
+          '他们没有跪多久。长者第一个站起来，回头叫人开仓，喊话的那个男人跑得比谁都快，去牵自家的牛了。到傍晚，罗希本的三个村子把粮、被褥和麦种都装上了车，连鸡笼也绑在了车尾，整村整村地接在纵队后面。纵队里的人看着一车一车的麦子从身边赶过去，有个抱孩子的女人问旁边的人，这是不是说今晚能吃饱。',
+          '长者问你要把他们带到哪里去。你说帝国的边境，到了那里，这些麦种还种得下去。他点了头，回去把谷仓的锁也带上了。',
+        ] },
     ],
   },
 
@@ -294,9 +302,14 @@ export const SCENES = {
           '巡夜人举着草叉把地精赶下了河滩。他们没有反抗，蹚过河往北去了。捡石头的人把石头扔进了水里。',
           { if: 'flag.uho_left && !party.uho && !flag.uho_refused', text: '乌霍把你发给她的毯子叠好，放在车辕上，跟着他们过了河。她走之前说，你们往西，兽人在东，她原先以为跟着你们走，有这一条就够了。' },
         ] },
-      { text: '下令：这些地精归纵队，谁也不许动', tag: '神', if: 'is.god', goto: 'a3_06',
-        effects: ['flag goblins_taken', 'var food -1', 'approval uho -1'],
-        result: '没有人敢违抗。石头放下了，地精进了队尾。当天夜里你去队首查看水源，回来时队尾少了两个地精。他们是被人用背带勒死的，尸首扔在河滩上，没有人承认，也没有人指认。他们听你的，只在你看着的时候。' },
+      { text: '走到地精中间坐下，掰开一块面饼分给他们', tag: '神', if: 'is.god', goto: 'a3_06',
+        effects: ['flag goblins_taken', 'flag god_revealed', 'var food +1', 'rep folk +1', 'approval uho +3'],
+        result: [
+          '捡石头的人越来越多。一个男人站到了最前面，他的儿子死在愚猎谷，他朝人群喊绿皮都一样，今天放过六十个，明天夜里就有六十把刀摸进车阵。没有人反驳他。地精把头埋在膝盖中间，等着石头落下来。',
+          '你从他身边走过去，在地精中间的卵石滩上坐下，从怀里拿出一块面饼，掰开，分给离你最近的三个。他们看了你很久才伸手。',
+          '河滩上没有人说话。石头一块接一块放回了地上。喊话的男人站了一会儿，转身回了自家的车，再过来的时候肩上扛着半袋燕麦。他把袋子放在你脚边，没有看地精，也没有走开。{?party.gerin:盖林把弓背回了肩上。他说他杀了半辈子绿皮，这件事他一向不发表意见，今天发表一句：行。|}',
+          '地精进了队伍，走在中段。当天傍晚扎营，他们从河岸上挖回来六筐野菜和块根，一样一样摆在分粮的车前面，哪些能吃，哪些要煮过才能吃，分得清清楚楚。排队领粮的人家看了一会儿，把筐接了过去。',
+        ] },
     ],
   },
 
@@ -309,7 +322,7 @@ export const SCENES = {
       '塔兰顿是阿德尼卡的都城，骑士的故乡，城墙的每一座塔楼上都挂着比武赢来的盾徽。纵队走到城下那天，城门没有开。吊桥放下来一半，出来的只有一个人和四名卫兵。',
       '来人是王国的总管奥托马尔，五十来岁，说话客气，没有一句多余的。他带来了国王的意思：纵队可以走王国的大道，可以在指定的集市买粮，不能进城，在城外停留不得超过三天。',
       { speaker: '奥托马尔', text: '阁下，请不要把这看作无情。陛下正在召集全国的骑士，城里的粮要留给守城的人。还有一件事：贵部能拿兵器的人，陛下愿意出饷留用。' },
-      { if: 'flag.god_tithe', speaker: '奥托马尔', text: '罗希本的三个村子空了，村民说是跟着一位神走的。那是陛下的村子，麦种还在仓里。明年开春谁来种，我想听阁下一句话。' },
+      { if: 'flag.god_tithe', speaker: '奥托马尔', text: '罗希本的三个村子是整村走的，粮、牲口和麦种都带上了，村长说是一位神叫他们走的。陛下原本要派兵去催这三个村子，这一趟省了。' },
       { if: 'party.caero', speaker: '凯罗', text: '总管大人，斗枪郡的凯罗向您致意。陛下在征召骑士，我听见了。请转告陛下：我答应过把这些人送到帝国的边境，送到了，我就回来应召。' },
       '大道和买粮的许可是口头给的，没有文书。要让沿途的关卡不拦车、集市不抬价，得请奥托马尔把话写下来，盖上总管的印。',
     ],
@@ -321,7 +334,7 @@ export const SCENES = {
             { if: 'flag.e_verdict_adenica', n: 2, why: '界桥的裁决你判给了阿德尼卡' },
             { if: 'party.caero', n: 1, why: '凯罗是阿德尼卡的骑士' },
             { if: 'flag.village_robbed', n: -2, why: '你强征过他们村子的粮' },
-            { if: 'flag.god_tithe', n: -2, why: '你带走了三个村子' },
+            { if: 'flag.god_tithe', n: 2, why: '你替他撤空了三个村子' },
           ] },
         ok: { text: '奥托马尔让书记当场写了文书，盖了印：持此文书者，沿途关卡不得留难，各集市照本地价卖粮。他还做主从城外的官仓里拨了四十车麦子，说这是陛下给邻人的，不记账。',
           effects: ['flag adenica_passage', 'var food +2', 'rep neighbors +1'], goto: 'a3_06b' },
@@ -453,7 +466,7 @@ export const SCENES = {
     text: [
       '界桥是一座三孔的石桥，桥面只容一辆车通过，两侧的石栏不到膝盖高。{?origin == \'eye\':东岸的草地上还立着比武场的木栏。四个月前你在这里验过骑枪，那场骑士裁决被兽人的运尸车打断了。|东岸的草地上立着一圈旧木栏，是两国的骑士比武用的场子。}',
       { if: "origin == 'eye' && flag.e_verdict_shared && !flag.god_ruled_trial", text: '上游那座磨坊的水轮还在转。你当初判它由两国共管，如今两国的磨坊主都跑了。' },
-      { if: 'flag.god_ruled_trial', text: '岸边的木桩上钉着一块牌子，写着磨坊由两国共管，落款是你的神号。四个月来没有人敢动它，这一带也没有人再请骑士团来断过别的案子。' },
+      { if: 'flag.god_ruled_trial', text: '岸边的木桩上钉着一块牌子，写着磨坊由两国共管，落款是你的神号。水轮还在转。两家的磨坊主是结伴逃走的，临走给轮轴上了油。' },
       '天刚亮，纵队的队首已经挤在了桥头。上万人，几百辆车，一辆一辆地过，要一天半。追兵中午就到。',
       '桥只有这一座。下游的水深得没顶。上游据说有一处能过车的浅滩，纵队里没有人说得清它在哪里。',
     ],
@@ -605,8 +618,10 @@ export const SCENES = {
       { text: '走上前去，照规矩报上自己的名字', if: '!flag.duel_champion_caero', goto: 'a3_11a' },
       { text: '朝凯罗点头：开始', if: 'flag.duel_champion_caero', goto: 'a3_11a' },
       { text: '替所有人上桥：这一场由你亲自来打', tag: '神', if: 'is.god', goto: 'a3_11g',
-        effects: ['flag god_duel', 'flag duel_won', 'flag khaara_dead', 'world exodus +2', 'world tide +1', 'approval caero -1'],
-        result: '{?flag.duel_champion_caero:你把手按在凯罗肩上，让他退到了桥栏旁。|}你走上桥面。坡上有人认出了你，一个词从四百张嘴里依次传了过去。那是兽人话里的“神”。' },
+        effects: ['flag god_duel', 'flag duel_won', 'unflag duel_lost', 'flag khaara_spared', 'unflag khaara_dead', 'flag duel_terms_good',
+          { if: "flag.coralinde_alive || origin == 'eye'", then: ['flag last_trial_written'] },
+          'world exodus +3', 'world tide -2', 'approval caero +1'],
+        result: '{?flag.duel_champion_caero:你把手按在凯罗肩上，请他退到桥栏旁。他看了你一眼，把盾放低，让开了路。|}你空着手走上桥面。坡上有人认出了你，一个词从四百张嘴里依次传了过去。那是兽人话里的“神”。' },
     ],
   },
 
@@ -759,13 +774,15 @@ export const SCENES = {
 
   a3_11g: {
     id: 'a3_11g',
-    title: '桥上三天',
+    title: '桥上',
     text: [
-      '卡拉看见走上桥的是你，笑了。她回头朝战帮喊了一句话，四百人用兵器敲着地，一下一下地应和。兽人相信死在打斗里的灵魂会转世。死在一位神的手里，是他们想得出的最好的死法。',
-      '她打得很好，比你这一路上见过的任何人都好。你没有受伤。她死的时候还在笑。',
-      '她的战帮没有走。一个年轻的兽人放下座狼的缰绳，走上桥，报了名字。他死了以后是下一个。他们一个接一个地上来，不抢，不乱，夜里点着火把排队。你在桥上站了三天。纵队从你身后全数过了河，没有一个兽人去拦。',
-      { if: 'flag.coralinde_alive', speaker: '科拉琳德', text: '我不会为这三天写见证书。裁决要双方的勇士相当，输赢才算是人自己了断的。这里没有裁决，只有一位神，和一队排着领死的人。' },
-      { if: 'party.uho', speaker: '乌霍', text: '消息今晚就会传回去。有一座桥，桥上有神，上去就能死得好。别的战帮会来的，来得比追粮的还快。' },
+      '卡拉·碎蹄的名号是打出来的。她带着这四百骑打垮过一队阿德尼卡的骑兵，冲锋的骑士被长杆钩锤成排地钩下了马，“碎蹄”这个名号就是这样得来的。她提着那柄钩锤走到桥心，看见上来的是你，笑了，回头朝坡上喊了一句话。四百人用兵器敲着地，一下一下地应和。西岸桥头的难民里，有人捂住了孩子的眼睛。',
+      '她没有试探，第一下就抡圆了，锤头朝你的头顶砸下来。你抬手接住了。她双手压着杆子往下加力，脚下的石板裂了一道缝，锤头一寸也没有再往下走。你把杆子从中间折断，两截都递还给了她。',
+      '坡上敲地的声音停了。卡拉低头看着手里的两截木头，站了很久。然后她抬起头，照规矩把那句话说完：输的人走，或者死。这条路上的东西是杜坎森许给她的，现在她许给你。她转身走下桥，上了座狼，四百骑跟着她往东去了，没有一个人回头。',
+      '西岸先是没有声音，后来有人哭了出来，再后来整个桥头都在喊。车夫回到了车辕上，第一辆车重新上了桥。到明天日出，所有的人和车都能过河。',
+      { if: 'flag.coralinde_alive', speaker: '科拉琳德', text: '裁决要双方的勇士相当，今天不相当。我照实写：一方是神，另一方认输，双方守约。' },
+      { if: 'party.caero', speaker: '凯罗', text: '她应了战，认了输，守了约。我哥哥当初想要的就是这三样。谢谢您让我亲眼看见了一次。' },
+      { if: 'party.uho', speaker: '乌霍', text: '她把两截钩锤带回去了。别的头领看见那两截木头，就知道这条路是谁的。' },
     ],
     next: 'a3_12',
   },
@@ -775,29 +792,31 @@ export const SCENES = {
     title: '盖林要设伏',
     loc: '界桥西岸',
     text: [
-      { if: 'flag.god_duel', text: '第三天黄昏，最后一批人过了河。东岸的草地上还坐着一百多个兽人，守着火堆，等天亮再上桥。桥面上的血已经干成了黑色。' },
-      { if: '!flag.god_duel && flag.duel_won', text: '黄昏时，桥上的车还在一辆接一辆地过。卡拉的战帮照约定离开了东岸，往东撤回前一夜的营地，路上要穿过一条两人深的干沟。{?flag.khaara_dead:他们用四杆长矛抬着她的尸首，走得很慢。|卡拉走在最后，没有骑座狼。}' },
-      { if: '!flag.god_duel && !flag.duel_won', text: '{?flag.duel_terms_good:黄昏时，桥上的人还在往西岸挤。约定的时辰是明天日出。|太阳挨着了西面的树梢，桥上的人还在往西岸挤。约定的时辰是今天日落。}卡拉的战帮在东岸的坡下扎了营，卸了鞍，生起了火，没有设哨。' },
+      { if: 'flag.duel_won', text: '黄昏时，桥上的车还在一辆接一辆地过。卡拉的战帮照约定离开了东岸，往东撤回前一夜的营地，路上要穿过一条两人深的干沟。{?flag.khaara_dead:他们用四杆长矛抬着她的尸首，走得很慢。|卡拉走在最后，没有骑座狼。}' },
+      { if: '!flag.duel_won', text: '{?flag.duel_terms_good:黄昏时，桥上的人还在往西岸挤。约定的时辰是明天日出。|太阳挨着了西面的树梢，桥上的人还在往西岸挤。约定的时辰是今天日落。}卡拉的战帮在东岸的坡下扎了营，卸了鞍，生起了火，没有设哨。' },
       '盖林把你叫到桥栏旁，避开了旁人。他在山里杀了半辈子兽人，靠的从来是绳套、陷坑和落石，兽人管他叫“耍诈的”。',
-      { if: 'party.gerin && flag.god_duel', speaker: '盖林', text: '东岸那一百多个是坐着等死的。等他们一个个上桥，你还得再站一天。我今晚带人摸过去，一把火的事。他们求的是死在神手里，我偏不给。' },
-      { if: 'party.gerin && !flag.god_duel && flag.duel_won', speaker: '盖林', text: '打输了的战帮当晚不设哨，这是他们的脸面。那条沟我下午看过，两头一堵，坡上推石头，再放火。四百人我能埋掉一半。少两百骑，后面的路上就少两百张咬队尾的嘴。' },
-      { if: 'party.gerin && !flag.god_duel && !flag.duel_won', speaker: '盖林', text: '他们以为赢定了，今晚不设哨。营地在坡下，上风口全是干草。我带五十个人摸过去放火，赶在约定的时辰之前。能烧掉他们一半的座狼。' },
-      { if: 'party.caero && !flag.god_duel', speaker: '凯罗', text: '她应了战书，说定的事一件没有赖。我们今天过得了这座桥，靠的是他们守约。要是我们转过身就从背后下手，下一次就不会再有人应我们的战书了。' },
-      { if: 'party.caero && flag.god_duel', speaker: '凯罗', text: '我想问的是另一件事。这座桥是神替我们拿下的。我哥哥下战书，是拿自己的命去守一个约。这三天没有人守约，只有人看着。这样赢来的，算不算数。' },
-      { if: 'party.gerin && party.caero && flag.god_duel', speaker: '盖林', text: '算数。人过了河，这就是数。你哥哥守了约，他躺在哪里。' },
+      { if: 'party.gerin && flag.duel_won', speaker: '盖林', text: '打输了的战帮当晚不设哨，这是他们的脸面。那条沟我下午看过，两头一堵，坡上推石头，再放火。四百人我能埋掉一半。少两百骑，后面的路上就少两百张咬队尾的嘴。' },
+      { if: 'party.gerin && !flag.duel_won', speaker: '盖林', text: '他们以为赢定了，今晚不设哨。营地在坡下，上风口全是干草。我带五十个人摸过去放火，赶在约定的时辰之前。能烧掉他们一半的座狼。' },
+      { if: 'party.caero', speaker: '凯罗', text: '她应了战书，说定的事一件没有赖。我们今天过得了这座桥，靠的是他们守约。要是我们转过身就从背后下手，下一次就不会再有人应我们的战书了。' },
       { if: 'party.uho', speaker: '乌霍', text: '兽人管这个叫耍诈。他们信的造物主叫杜坎。耍诈的人，灵魂会被杜坎抹掉，他们真信这个。这件事传出去，往后没有哪个头领再应你们的战书。他们还会专门来找这支队伍，找到为止。' },
       '盖林等着你点头。他要五十个人，天一黑就动身。',
     ],
     first: ['quest q_gerin stage 3'],
     choices: [
+      { text: '不必设伏：她把那两截木头带回去，比埋掉她有用', if: 'flag.god_duel', goto: 'a3_13',
+        effects: ['flag ambush_forbidden', 'unflag ambush_done', { if: 'party.gerin', then: ['approval gerin +1'] }, { if: 'party.caero', then: ['approval caero +1'] }],
+        result: [
+          '你告诉他不必去。卡拉带着两截断杆回营，沿路每一个战帮都会看见，这比一把火传得远。',
+          { if: 'party.gerin', speaker: '盖林', text: '我原本想在沟里埋他们一半。不埋了。那两截木头走到哪里，哪里就少一个来追我们的战帮。' },
+          { if: 'party.gerin', text: '他把盘好的绳子挂回了车上，去排今晚的夜哨。排到队尾那一岗的时候，他第一次只放了一个人。' },
+        ] },
       { text: '准他去：少一批追兵，后面的路好走得多', goto: 'a3_13',
         effects: ['flag ambush_done', 'unflag ambush_forbidden', 'flag law_broken', 'world tide -1', 'approval gerin +2', 'approval uho -1', 'approval caero -3',
           { if: 'party.caero && approval.caero < 3', then: ['companion -caero', 'flag caero_left', 'quest q_caero fail'] }],
         result: [
           '半夜，东面的天红了一片，风里有烧焦皮毛的气味。盖林天亮前回来，带去的五十个人没有全回来。他先把没回来的人的名字报给了你，然后才说那边的事。',
-          { if: 'flag.god_duel', text: '东岸那一百多个等着上桥的兽人，没有一个活到天亮。盖林说他们到死都在朝桥这边喊，喊的还是那个词。' },
-          { if: '!flag.god_duel && flag.duel_won', text: '干沟的两头都堵死了。战帮有一半埋在了石头和火里，座狼烧死一多半，剩下的往东散了。盖林说完就去洗手，洗了很久。' },
-          { if: '!flag.god_duel && !flag.duel_won', text: '坡下的营地烧光了。座狼烧死一多半，兽人死了不少，剩下的往东散了。盖林说完就去洗手，洗了很久。' },
+          { if: 'flag.duel_won', text: '干沟的两头都堵死了。战帮有一半埋在了石头和火里，座狼烧死一多半，剩下的往东散了。盖林说完就去洗手，洗了很久。' },
+          { if: '!flag.duel_won', text: '坡下的营地烧光了。座狼烧死一多半，兽人死了不少，剩下的往东散了。盖林说完就去洗手，洗了很久。' },
           { if: 'flag.caero_left && !party.caero && !flag.caero_dead', text: '凯罗当夜收拾了行装。他把纵队发的口粮袋留在车上，只带走了自己的马和哥哥的马刺。他向你行了礼，说他送这一程，是以为这支队伍守的是同一种规矩。他往东回阿德尼卡去了，他的国王在征召骑士。' },
           { if: 'party.caero', text: '凯罗一夜没有进帐。天亮后他照常去队尾当值，同盖林错身而过时，两个人都把脸转向了别处。' },
         ] },
@@ -820,7 +839,7 @@ export const SCENES = {
     text: [
       '过了古溪就出了阿德尼卡。往西是艾伦边疆，夹在东坎诺和帝国之间的一片荒地，路越走越窄，村子越走越少。纵队在这条路上走了一个多月。{?var.food <= 0:粮在第二个星期见了底。人们挖野菜，杀拉车的牲口，每天早上都有起不来的人。|粮是算着吃的，每人每天两把燕麦，勉强够。}',
       '这一个月里办了很多场丧事：老人，吃奶的孩子，伤没有好透的兵。{?flag.carts_grain:当初装粮的那几十辆车，如今空了大半，改成了拉病人。|}',
-      { if: 'flag.god_tithe', text: '罗希本的村民是空着手跟你来的，口粮全靠纵队匀。入秋以后，最先冻病的也是他们。' },
+      { if: 'flag.god_tithe', text: '罗希本的村民带着自己的牛和麦种，夜里把牛借给别的人家拉车。' },
       { if: 'flag.village_joined && !flag.god_tithe', text: '罗希本的村民走在队伍中段。他们的牛还剩一半，夜里借给别的人家拉车。' },
       '帝国来的游侠骑士弗雷德里克一直跟着纵队走，带着他从东墙的火场里带出来的那个红头发的孩子。东墙是纵队出城后路过的一座农镇，被座狼骑手烧了。他给孩子剪短了头发，换了一身男孩的衣服，说路上这样省事。孩子还是不说话。',
       { if: 'flag.saved_corina', text: '她认得你。扎营的时候她会走过来，在你旁边站一会儿，又走回去。' },
@@ -834,7 +853,6 @@ export const SCENES = {
     first: [
       { if: 'party.bronis', then: ['quest q_bronis stage 3'] },
       'quest q_legacy stage 2',
-      { if: 'flag.god_tithe', then: ['var food -1'] },
       { if: 'var.food <= 0', then: ['world exodus -1'] },
       'rest short',
     ],
@@ -863,13 +881,13 @@ export const SCENES = {
     text: [
       '泪落月的第九天，走在队首的人看见了西面山口上的一座灰色要塞。那是守夜堡，安本纳尔帝国东北边境的关口，过了它，就是兽人至今没有踏进过的地方。纵队里有人跪下来亲了地，更多的人加快了脚步。',
       '最后一批追兵就是这时候扑上来的。这次来的有步兵：一个前锋头领带着座狼骑手，后面是举着长杆钩锤的兽人，那种长杆专把人从马上、车上钩下来。他们要赶在纵队进门之前，把队尾切下来。',
-      { if: 'flag.khaara_spared && !flag.law_broken', text: '追兵的旗上没有那只裂开的蹄子。卡拉·碎蹄的战帮没有来，这是另一个头领的人。' },
-      { if: 'flag.law_broken && !flag.god_duel', text: '冲在最前面的骑手举着一截烧黑的座狼鞍。他们是专门来找这支纵队的，来找在界桥坏了规矩的人。' },
-      { if: 'flag.god_duel', text: '步兵的前排有几个兽人没有带盾，也没有穿甲。他们一边跑一边喊着同一个词，是兽人话里的“神”。他们从界桥一路追到这里，求的是死在你手里。' },
+      { if: 'flag.khaara_spared && !flag.law_broken && !flag.god_duel', text: '追兵的旗上没有那只裂开的蹄子。卡拉·碎蹄的战帮没有来，这是另一个头领的人。' },
+      { if: 'flag.law_broken', text: '冲在最前面的骑手举着一截烧黑的座狼鞍。他们是专门来找这支纵队的，来找在界桥坏了规矩的人。' },
+      { if: 'flag.god_duel && !flag.law_broken', text: '追兵的旗上没有那只裂开的蹄子。卡拉的战帮没有来，来的是另一个头领的前锋。界桥的事传到过他们营里，他们不信。' },
       '队尾离堡门还有两里路，中间是没有遮挡的荒原。{?flag.soldiers_west || flag.soldiers_split:长矛手在最后几辆车的后面列了阵。|}堡墙上有人影在走动，门没有开。',
     ],
     choices: [
-      { text: '挡在队尾和追兵之间', if: '!flag.law_broken && !flag.god_duel && !(flag.soldiers_west || flag.soldiers_split)',
+      { text: '挡在队尾和追兵之间', if: '!flag.law_broken && !(flag.soldiers_west || flag.soldiers_split)',
         combat: {
           title: '守夜堡前',
           intro: '前锋头领两手各提一柄斧子，低着肩膀朝队尾的车撞了过来。',
@@ -887,7 +905,7 @@ export const SCENES = {
           win: { goto: 'a3_15' },
           lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
         } },
-      { text: '同长矛手一起挡在队尾和追兵之间', if: '!flag.law_broken && !flag.god_duel && (flag.soldiers_west || flag.soldiers_split)',
+      { text: '同长矛手一起挡在队尾和追兵之间', if: '!flag.law_broken && (flag.soldiers_west || flag.soldiers_split)',
         combat: {
           title: '守夜堡前',
           intro: '前锋头领两手各提一柄斧子，低着肩膀朝矛阵撞了过来。',
@@ -906,7 +924,7 @@ export const SCENES = {
           win: { goto: 'a3_15' },
           lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
         } },
-      { text: '挡在队尾和追兵之间', if: 'flag.law_broken && !flag.god_duel && !(flag.soldiers_west || flag.soldiers_split)',
+      { text: '挡在队尾和追兵之间', if: 'flag.law_broken && !(flag.soldiers_west || flag.soldiers_split)',
         combat: {
           title: '守夜堡前',
           intro: '前锋头领两手各提一柄斧子，低着肩膀朝队尾的车撞了过来。举着焦鞍的骑手直奔你而来。',
@@ -924,7 +942,7 @@ export const SCENES = {
           win: { goto: 'a3_15' },
           lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
         } },
-      { text: '同长矛手一起挡在队尾和追兵之间', if: 'flag.law_broken && !flag.god_duel && (flag.soldiers_west || flag.soldiers_split)',
+      { text: '同长矛手一起挡在队尾和追兵之间', if: 'flag.law_broken && (flag.soldiers_west || flag.soldiers_split)',
         combat: {
           title: '守夜堡前',
           intro: '前锋头领两手各提一柄斧子，低着肩膀朝矛阵撞了过来。举着焦鞍的骑手直奔你而来。',
@@ -943,45 +961,14 @@ export const SCENES = {
           win: { goto: 'a3_15' },
           lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
         } },
-      { text: '挡在队尾和追兵之间', if: 'flag.god_duel && !(flag.soldiers_west || flag.soldiers_split)',
-        combat: {
-          title: '守夜堡前',
-          noAwe: true,
-          intro: '前锋头领朝队尾的车撞了过来。没穿甲的那几个兽人绕开了所有人，直奔你而来。',
-          enemies: [{ id: 'vanguard_chief' }, { id: 'warg_rider', n: 2 }, { id: 'hookpole_orc', n: 2 }, { id: 'dookan_zealot', n: 2 }],
-          specials: [
-            { id: 'cuthook', name: '砍断钩锤的长杆', desc: '让全部敌人两轮内攻击不利',
-              check: { skill: 'athletics', dc: 16, mods: [{ if: 'flag.knows_hookpole', n: 4, why: '你知道杆子哪一段没有包铁' }] },
-              success: { text: '杆子在离锤头两尺的地方没有包铁。你一下砍断了一根，另一个钩锤手慌忙往回收杆，撞乱了身边的人。', applyAll: { cond: 'dazed', turns: 2 } },
-              fail: { text: '你砍在了包铁的那一段上，震得虎口发麻，弯刃趁势钩住了你的肩。', selfDmg: '1d8' } },
-            { id: 'bolts', name: '把追兵引进堡墙的射程', desc: '堡上的弩手会朝全部敌人放一排箭',
-              check: { skill: 'survival', dc: 14, alt: ['perception'] },
-              success: { text: '你带着人且战且退，退过了荒原上一排刷白的石头。堡墙上响起了一片弩机声。', dmgAll: '2d8', type: 'piercing' },
-              fail: { text: '你估错了距离。弩箭落在你们和追兵之间的空地上，一支也没有射中。' } },
-          ],
-          win: { goto: 'a3_15' },
-          lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
-        } },
-      { text: '同长矛手一起挡在队尾和追兵之间', if: 'flag.god_duel && (flag.soldiers_west || flag.soldiers_split)',
-        combat: {
-          title: '守夜堡前',
-          noAwe: true,
-          intro: '前锋头领朝矛阵撞了过来。没穿甲的那几个兽人绕开了所有人，直奔你而来。',
-          enemies: [{ id: 'vanguard_chief' }, { id: 'warg_rider', n: 2 }, { id: 'hookpole_orc', n: 2 }, { id: 'dookan_zealot', n: 2 }],
-          allies: [{ id: 'levy_pikeman', n: 2 }],
-          specials: [
-            { id: 'cuthook', name: '砍断钩锤的长杆', desc: '让全部敌人两轮内攻击不利',
-              check: { skill: 'athletics', dc: 16, mods: [{ if: 'flag.knows_hookpole', n: 4, why: '你知道杆子哪一段没有包铁' }] },
-              success: { text: '杆子在离锤头两尺的地方没有包铁。你一下砍断了一根，另一个钩锤手慌忙往回收杆，撞乱了身边的人。', applyAll: { cond: 'dazed', turns: 2 } },
-              fail: { text: '你砍在了包铁的那一段上，震得虎口发麻，弯刃趁势钩住了你的肩。', selfDmg: '1d8' } },
-            { id: 'bolts', name: '把追兵引进堡墙的射程', desc: '堡上的弩手会朝全部敌人放一排箭',
-              check: { skill: 'survival', dc: 14, alt: ['perception'] },
-              success: { text: '你带着人且战且退，退过了荒原上一排刷白的石头。堡墙上响起了一片弩机声。', dmgAll: '2d8', type: 'piercing' },
-              fail: { text: '你估错了距离。弩箭落在你们和追兵之间的空地上，一支也没有射中。' } },
-          ],
-          win: { goto: 'a3_15' },
-          lose: { effects: ['flag rear_lost', 'world exodus -1', 'hp 1'], goto: 'a3_15' },
-        } },
+      { text: '走到队尾，让追兵看清楚来的是谁', tag: '神', if: 'is.god', goto: 'a3_15',
+        effects: ['world exodus +1', 'world tide -1'],
+        result: [
+          '队尾的车夫在抽牲口，抱孩子的人在跑。堡墙上的弩手没有放箭，两里路太远，他们只是看着。前锋头领比身边的兽人高出一头，两手各提一柄斧子，冲在所有人前面，身后的钩锤手已经把长杆放平了。',
+          '你从最后一辆车旁边走出去，一个人站到了荒原中间。',
+          '头领冲到离你十步的地方，认出了你。他收住了脚，斧子还举在半空，靴底在硬土上犁出两道沟。他没有再往前迈一步，也没有喊话。他身后的钩锤手已经在往回跑，座狼不等骑手勒缰就掉了头。头领倒退着走了二十几步，然后转过身，跟上了他的人。',
+          '队尾一个人也没有丢，一辆车也没有丢。最后一辆车的车夫勒住牲口，回头看了很久，才想起来该接着赶路。堡墙上的人影全停在了垛口后面。',
+        ] },
     ],
   },
 
@@ -1054,9 +1041,14 @@ export const SCENES = {
       { text: '两样都拒绝：他们是逃难的人，不立约，也不押钱', if: "faction != 'shelter'", goto: 'a3_16b',
         effects: ['flag terms_split', 'world exodus -1', 'rep neighbors -1'],
         result: '里卡德合上了手里的册子。他说那就照边区收容流民的旧例办：按人头分给各庄园做工，管饭，不立约，哪个庄子缺人就分到哪个庄子。达利昂提醒你，这样分，一家人多半分不到一处。' },
-      { text: '命令他开门：这些人今天就进去，不立约，不缴械', tag: '神', if: 'is.god', goto: 'a3_17',
-        effects: ['flag god_gate_opened', 'flag terms_free', 'flag arms_kept', 'flag settle_marsh', 'rep neighbors -2'],
-        result: '里卡德站了起来，脸色发白，没有争。堡门当天就开了。达利昂收起了纸笔，他说没有文书的事他无从担保，这件事他会照实报给宫廷。难民被指到了艾伦河边的一片荒地上。第二天，里卡德的人开始在那片荒地外面修墙。' },
+      { text: '告诉里卡德：他缺的兵，你替他补上', tag: '神', if: 'is.god', goto: 'a3_17',
+        effects: ['flag god_gate_opened', 'flag terms_free', 'flag arms_kept', 'flag settle_marsh', 'flag imperial_writ', 'world exodus +2', 'rep neighbors +2'],
+        result: [
+          '里卡德把不能开门的理由一条一条说完了。堡里的粮不够一万张嘴吃。纵队里有人发着热病。他的兵被皇帝调走了大半，墙上的弩手隔很远才站一个。一万个外乡人进来以后出了事，账要算在他父亲的爵位上。达利昂补了一句：没有文书的事，他无从担保。你等他们都说完了。',
+          '你说，他缺的兵你替他补上，从今天起，界河这一段由你来守。然后你出了税务厅，走到堡外艾伦河边那片荒地上。那片地常年泡在水里，谁也没有把它排干过。你用脚在泥里划了一道沟，从地头一直划到河岸。',
+          '当天夜里水退了。第二天清早，露出来的是能种麦子的黑土，里卡德的管事蹲在地头抓了一把，在手里捻了很久。里卡德没有派人，他自己走下城楼开了堡门，站在门洞里对你说，自从替父亲守这一段边境，昨晚是他第一次睡到天亮。',
+          '达利昂连夜把契写好了：纵队的人是自由垦户，兵器自留，艾伦河边这片地归他们。担保人那一栏，他写的是你的神号。他把笔搁下，又添了一张去宫廷陈情的路引，说这张纸他原本以为要磨三天才给得出去。',
+        ] },
     ],
   },
 
@@ -1149,7 +1141,7 @@ export const SCENES = {
     loc: '守夜堡的门洞',
     date: '1424年泪落月11日',
     text: [
-      '堡门开了一扇。纵队排成单行，一个一个从门洞里走过去。{?flag.god_gate_opened:门洞里没有书记，守兵贴着墙站着，没有人点数，也没有人敢问名字。|门洞里坐着两名书记，一个点数，一个问名字和原籍。}队伍从早上排到了天黑，还有一半人在堡外。',
+      '堡门开了一扇。纵队排成单行，一个一个从门洞里走过去。{?flag.god_gate_opened:门洞里坐着两名书记，里卡德亲自站在门口，一家一家地点头。|门洞里坐着两名书记，一个点数，一个问名字和原籍。}队伍从早上排到了天黑，还有一半人在堡外。',
       { if: 'flag.arms_surrendered', text: '兵器在门边堆成了一堆：矛，斧，猎弓，还有几把从愚猎谷带回来的骑士剑。交了兵器的人走过去以后，总要回头再看一眼。' },
       { if: 'flag.left_dying || !flag.a3_fever_held', text: '发着烧的人不许进门。堡外搭了一排隔离棚，医官带着他们住在那里，要等十天不死人才放行。' },
       '弗雷德里克是帝国的贵族，本农公爵家的人。他在门洞里亮了自己的纹章，替同他一路走来的四十几户人家作了保。然后他上了马，往西回本农去。那个红头发的孩子坐在他的鞍前，裹着那件烧剩的披风，回头往东看了一眼。',
@@ -1174,9 +1166,17 @@ export const SCENES = {
             { if: 'flag.uho_left && !party.uho', text: '乌霍跟着走了。她说你替他们开过口，这一条她记着。' },
           ],
           effects: ['rep neighbors -1', { if: 'party.uho', then: ['companion -uho', 'flag uho_left', 'quest q_uho fail'] }], goto: 'a3_18' } },
-      { text: '带着地精走进门洞，看谁敢拦', tag: '神', if: 'is.god && flag.god_gate_opened && (flag.goblins_taken || party.uho)', goto: 'a3_18',
-        effects: ['flag goblins_in', 'rep neighbors -1'],
-        result: '矛抬了起来。地精跟在你身后走过门洞，守兵把脸转向了墙。当天夜里，堡里的军士给侯爵府写了一封急信，说边境的禁令被一位神当面废了。' },
+      { text: '带着地精走到书记面前：写他们自己的名字', tag: '神', if: 'is.god && (flag.goblins_taken || party.uho)', goto: 'a3_18',
+        effects: ['flag goblins_in', 'flag a3_goblins_named', 'approval uho +2'],
+        result: [
+          '军士把禁令又念了一遍：帝国的边境不放绿皮进来，这是侯爵府的规矩，他没有见它破过一次。他问你，就算放进来，这些该登在哪一本册子上，牲口册还是货物册。守兵的矛还横着。',
+          '你带着{?flag.goblins_taken:地精|乌霍}走到书记的桌子前面，说：写他们自己的名字。',
+          '书记抬头去看里卡德。{?flag.god_gate_opened:里卡德站在门口，看了看你，又看了看门外那片一夜之间排干了水的地，点了头。|里卡德被人从城楼上请了下来。他看了你很久，点了头。}军士把矛收了回去，退到墙边，给队伍让出了路。书记翻到人口册新的一页，蘸了墨。',
+          { if: 'flag.goblins_taken && party.uho', text: '几十个名字，书记写错了一半。乌霍站在桌边，一个一个替他纠正，哪个音该长，哪个音要顿一下。写到最后一个，书记甩了甩手腕，问还有没有。' },
+          { if: 'flag.goblins_taken && !party.uho', text: '几十个名字，书记写错了一半。地精们凑到桌边，把自己的名字一遍一遍念给他听。写到最后一个，书记甩了甩手腕，问还有没有。' },
+          { if: '!flag.goblins_taken', text: '书记把乌霍的名字写错了两次。她站在桌边，一个音一个音地替他纠正。' },
+          '他们从门洞里走了过去，走在路中间，没有贴墙。',
+        ] },
       { text: '不替他们开口：边境有边境的规矩', if: 'flag.goblins_taken || party.uho', goto: 'a3_18',
         effects: ['rep neighbors +1', { if: 'party.uho', then: ['companion -uho', 'flag uho_left', 'quest q_uho fail'] }],
         result: [
@@ -1199,8 +1199,9 @@ export const SCENES = {
       { if: 'party.gerin', speaker: '盖林', text: '人送到了。山里的事还等着我。过几天再说这个，今晚先睡觉。' },
       { if: 'party.bronis', speaker: '布罗妮丝', text: '铁砧得有个地方放。有了铁砧，匠团才算落了脚，带出来的东西才有用处。明天我去看地方。' },
       { if: 'party.caero && !is.god', speaker: '凯罗', text: '这一程送到了。我的国王在征召骑士，这里的人也还没有安顿下来，两头我都放不下。请容我想几天。' },
-      { if: 'party.caero && is.god', speaker: '凯罗', text: '这一路要是没有您，他们走不到这里，这我清楚。可是我一路上都没有弄明白一件事：有您在，人该做的那一份还剩多少。' },
-      { if: 'party.uho', speaker: '乌霍', text: '我进来了，名义是仆役。名义我不在乎。链子上还有人，这件事我过几天再同你说。' },
+      { if: 'party.caero && is.god', speaker: '凯罗', text: '这一程送到了。路上我数过，您出手的地方有四处，剩下的每一天都是他们自己走的。后面这一份，我替他们守好。' },
+      { if: 'party.uho && flag.a3_goblins_named', speaker: '乌霍', text: '我进来了，册子上写的是我自己的名字。帝国的册子上有地精的名字，这是第一次。链子上还有人，这件事我过几天再同你说。' },
+      { if: 'party.uho && !flag.a3_goblins_named', speaker: '乌霍', text: '我进来了，名义是仆役。名义我不在乎。链子上还有人，这件事我过几天再同你说。' },
       '营火一堆一堆地暗了下去。东边还在打仗，西边不会有兵来。明天要开始搭过冬的棚子。',
     ],
     first: ['level 8', 'rest long', 'quest q_main stage 7'],

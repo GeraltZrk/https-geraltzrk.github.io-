@@ -6,7 +6,7 @@ export const SCENES = {
   a1_01: {
     id: 'a1_01',
     title: '三处来报',
-    chapter: '第一幕·九槽',
+    chapter: '第一幕 · 九槽',
     art: 'load_12',
     loc: '天楼港与高庙外殿', date: '1750年12月20日',
     text: ['（待写）一句话提要：主角带着序章见闻到高庙外殿，看九槽，听说三庙已黑、第四座鳝鱼田仍亮，决定先把见闻交给谁。按 p_keeper_god_shelter、p_wuhyun_god_healing 等神迹标记承认获救者已康复。'],
@@ -28,9 +28,11 @@ export const SCENES = {
     first: ['codex high_philosophy'],
     choices: [
       // 检定：investigation DC11。可选查阅仅一次，先于同行决定。
-      { text: '（待写·检定成功）先查旧图，认出一页曾被重新装订', if: '!flag.a1_archive_checked', once: true, effects: ['flag a1_archive_checked', 'approval shenyan +1'] },
+      // 成功只设 a1_archive_found：引擎不给还没入队的同伴加好感，这份好感在沈砚入队以后结算（二-19）。
+      // 当场同行或以后任何一处补邀都结算，a1_archive_credited 防重，只给一次。
+      { text: '（待写·检定成功）先查旧图，认出一页曾被重新装订', if: '!flag.a1_archive_checked', once: true, effects: ['flag a1_archive_checked', 'flag a1_archive_found'] },
       { text: '（待写·检定失败）先查旧图，没有读出改动', if: '!flag.a1_archive_checked', once: true, effects: ['flag a1_archive_checked'] },
-      { text: '（待写）请他带着抄本同行', effects: ['flag met_shenyan', 'companion +shenyan', 'quest q_shenyan start'], goto: 'a1_03' },
+      { text: '（待写）请他带着抄本同行', effects: ['flag met_shenyan', 'companion +shenyan', 'quest q_shenyan start', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }], goto: 'a1_03' },
       { text: '（待写）请他留在书房等补到的原册', effects: ['flag met_shenyan'], goto: 'a1_03' },
     ],
   },
@@ -50,7 +52,7 @@ export const SCENES = {
       { text: '（待写）在公厅歇好并补充用品（长休）', if: '!flag.a1_rest_used', once: true, effects: ['flag a1_rest_used'] },
       // 休整：短休 rest short。与长休共用一次。
       { text: '（待写）在公厅歇好并补充用品（短休）', if: '!flag.a1_rest_used', once: true, effects: ['flag a1_rest_used'] },
-      { text: '（待写）请认识的同伴在此会合', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start'] },
+      { text: '（待写）请认识的同伴在此会合', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
       { text: '（待写）带着巡查安排去河边', goto: 'a1_04' },
     ],
   },
@@ -59,7 +61,7 @@ export const SCENES = {
     id: 'a1_04',
     title: '狐祠的守夜人',
     loc: '天楼河边临时狐祠', date: '1750年12月24日',
-    text: ['（待写）一句话提要：白苇在河边狐祠外头痛，一团小灵被残留结界夹住。主角决定请她同行，还是替她补屋檐后各走各路。猎灵出身可引坚墙的小灵，读 p_hunter_god_grain 写那户的冬米。'],
+    text: ['（待写）一句话提要：白苇在河边狐祠门口犯头痛，一团小灵被残留结界夹住。主角决定请她同行，还是替她补屋檐后各走各路。猎灵出身可引坚墙的小灵，读 p_hunter_god_grain 写那户的冬米。'],
     first: ['codex yinquan', 'codex holi'],
     choices: [
       { text: '（待写·神）给整条狐祠街留下不受压的路', tag: '神', if: 'is.god && !flag.a1_god_shrine_open', once: true, effects: ['flag a1_god_shrine_open', 'world tide -2', 'rep spirits +1'] },
@@ -91,7 +93,7 @@ export const SCENES = {
     loc: '蓝巾府庙外旧排气房', date: '1751年1月5日',
     text: ['（待写）一句话提要：搬废料时一具半边身躯的损坏机关抬起石臂，吐出的灵气裹起一团小灵。按蓝巾府 damaged、secured、reinforced 写工人此前成果。主角决定守住出口还是带工人后撤。'],
     choices: [
-      // 战斗：s1751_ward_echo×1、s1751_mistling×1（二级）。special「封住漏气孔」arcana DC12，成功全敌晕眩1回合，失败自身1d4力场。
+      // 战斗：s1751_ward_echo×3、s1751_mistling×2（二级，§16.3）。special「封住漏气孔」arcana DC12，成功全敌晕眩1回合，失败自身1d4力场。
       { text: '（待写·战斗胜）守住工人撤走的出口', goto: 'a1_07' },
       { text: '（待写·战斗败）守住工人撤走的出口，被工人拖出排气房', effects: ['world folk -1'], goto: 'a1_07' },
       { text: '（待写）让工人丢下废料一同后撤', effects: ['world folk -1'], goto: 'a1_07' },
@@ -151,9 +153,9 @@ export const SCENES = {
     id: 'a1_10',
     title: '未装货的车',
     loc: '天楼城外货栈', date: '1751年1月23日',
-    text: ['（待写）一句话提要：货栈里一辆空车，两名持撬棍的雇工堵门要货牌。韩肃在队先指出他们不是龙令军。主角守牌还是交出抄号退走。货牌只是查验记录，不给物品，不设 raider_route_known。'],
+    text: ['（待写）一句话提要：货栈里一辆空车，四名持撬棍的雇工堵门要货牌。韩肃在队先指出他们不是龙令军。主角守牌还是交出抄号退走。货牌只是查验记录，不给物品，不设 raider_route_known。'],
     choices: [
-      // 战斗：s1751_drill_hireling×2（三级）。special「推翻空货架」athletics DC12，成功全敌2d6钝击，失败自己受1d4钝击。
+      // 战斗：s1751_drill_hireling×4（三级，§16.3）。special「推翻空货架」athletics DC12，成功全敌2d6钝击，失败自己受1d4钝击。
       { text: '（待写·战斗胜）守住货牌，让掌柜看清发生的事', goto: 'a1_11' },
       // 战败：先扣15钱，钱不够则 hp-3（骨架不写 hp）。
       { text: '（待写·战斗败）守住货牌，没能守住，掌柜另写编号', effects: [{ if: 'gold >= 15', then: ['gold -15'] }], goto: 'a1_11' },
@@ -167,7 +169,7 @@ export const SCENES = {
     title: '书里的取物法',
     loc: '天楼旧书摊与公证所', date: '1751年2月1日',
     text: ['（待写）一句话提要：货牌编号指向卖探庙器具的店，架上有琼森的书。公证所只肯凭具体采购号查单据。主角决定怎样拿到罗邑的线索。'],
-    // 执行与进入：大纲写“推进 q_temples 的调查说明”，未给阶段号，骨架不写效果。
+    // 本场不推进任务，q_temples 此时没有可推的阶段（二-19）。
     choices: [
       { text: '（待写）交采购号，申请核对成套器具', effects: ['gold -5', 'rep tianlou +1'], goto: 'a1_12' },
       { text: '（待写）让书商说明夹页是谁的要求', effects: ['rep cannorians -1'], goto: 'a1_12' },
@@ -226,8 +228,7 @@ export const SCENES = {
     title: '卖方怎样写用途',
     loc: '戈莫驻天楼办事处', date: '1751年3月15日',
     text: ['（待写）一句话提要：欧德里区分普通抽水器械与寇拉希钻，承认陶景昀付过设备款。另册寇拉希用量与序章缺额互证。读 a1_tao_intermediary 追问付款与改期。'],
-    // korashi、devouring_path 的首解锁点见 §15.2（§11.4 本场未写）。
-    first: ['codex korashi', 'codex devouring_path'],
+    // korashi、devouring_path 已在三个序章庙祝登场时解锁（§15.2），本场不再解锁。
     choices: [
       { text: '（待写）只要求封存涉案钻具的维修记录', effects: ['rep cannorians +1'], goto: 'a1_16' },
       { text: '（待写）把额外用料当众记入投诉', effects: ['rep tianlou +1', 'rep cannorians -1'], goto: 'a1_16' },
@@ -253,14 +254,16 @@ export const SCENES = {
     id: 'a1_17',
     title: '龙像下面的回答',
     loc: '天楼高庙外殿', date: '1751年4月10日夜',
-    text: ['（待写）一句话提要：石龙脚下搏动更重，水盆起逆纹，烟河的大灵隔着结界问是谁准人在它身上接管子。主角报名回话、先读旧碑，或退到殿外。'],
+    text: ['（待写）一句话提要：石龙脚下搏动更重，水盆起逆纹，烟河的大灵隔着结界问是谁准人在它身上接管子。主角答应把它的话带到和谈桌上、先读旧碑，或退到殿外。'],
     first: ['codex yanhe'],
     choices: [
-      { text: '（待写）报上姓名，把沿河人的事说完', effects: ['flag yanhe_heard', 'rep spirits +1'], goto: 'a1_18' },
+      // 回话的代价（裁定 7）：设 yanhe_heard，诸灵声望 +1，天楼声望 -1。a2_16 的补做是同一个代价。
+      { text: '（待写）答应把它的话带到和谈桌上', effects: ['flag yanhe_heard', 'rep spirits +1', 'rep tianlou -1'], goto: 'a1_18' },
       // 检定：history DC12。旧碑仅一次。失败原文 hp-2，骨架不写 hp。
       { text: '（待写·检定成功）先读清旧碑，再决定如何回话', if: '!flag.a1_yanhe_inscription_read', once: true, effects: ['flag a1_yanhe_inscription_read', 'rep tianlou +1'] },
       { text: '（待写·检定失败）先读清旧碑，触碑被震', if: '!flag.a1_yanhe_inscription_read', once: true, effects: ['flag a1_yanhe_inscription_read'] },
-      { text: '（待写）承认自己还不敢答，退到殿门外', effects: ['rep tianlou +1'], goto: 'a1_18' },
+      // 不回话不改声望，a2_16 可补做，代价相同。
+      { text: '（待写）承认自己还不敢答，退到殿门外', goto: 'a1_18' },
     ],
   },
 
@@ -268,9 +271,9 @@ export const SCENES = {
     id: 'a1_18',
     title: '路边留下的残轴',
     loc: '通往鳝鱼田的旧检修站', date: '1751年4月14日',
-    text: ['（待写）一句话提要：废检修站里两具残缺机关一起转动，挡住追查者，运料车已进龙令辖区。主角拆停残件，或拉警铃带行人走侧栅。没有第四庙腐化效果。'],
+    text: ['（待写）一句话提要：废检修站里四具残缺机关一起转动，挡住追查者，运料车已进龙令辖区。主角拆停残件，或拉警铃带行人走侧栅。没有第四庙腐化效果。'],
     choices: [
-      // 战斗：s1751_chamber_guard×1、s1751_ward_echo×1（三级）。special「扳住残轴」investigation DC13，成功 end:win，失败自身1d6钝击。
+      // 战斗：s1751_chamber_guard×3、s1751_ward_echo×1（三级，§16.3，关键战斗）。special「扳住残轴」investigation DC13，成功 end:win，失败自身1d6钝击。
       { text: '（待写·战斗胜）拆停残件，保住路上的行人', goto: 'a1_19' },
       // 战败原文 hp-4，骨架不写 hp。
       { text: '（待写·战斗败）拆停残件不成，村人开侧栅带主角出去', goto: 'a1_19' },
@@ -286,7 +289,7 @@ export const SCENES = {
     text: ['（待写）一句话提要：行会准备去鳝鱼田的见证人。按 a1_god_water_rescued、a1_god_bridge_rescued、a1_god_shrine_open 回读神迹成果。主角补邀同伴、给见证人抄录费，然后出发。不是第二次休整店。'],
     choices: [
       // 补邀：按 flag.met_* && !party.* && !flag.*_left 列名，逐个入队。
-      { text: '（待写）补邀已经答应可以再找的人：沈砚', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start'] },
+      { text: '（待写）补邀已经答应可以再找的人：沈砚', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
       { text: '（待写）补邀已经答应可以再找的人：白苇', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei', 'quest q_baiwei start'] },
       { text: '（待写）补邀已经答应可以再找的人：韩肃', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu', 'quest q_hansu start'] },
       { text: '（待写）补邀已经答应可以再找的人：贝兰', if: 'flag.met_belan && !party.belan && !flag.belan_left', once: true, effects: ['companion +belan', 'quest q_belan start'] },
@@ -299,14 +302,15 @@ export const SCENES = {
     id: 'a1_20',
     title: '第四颗还亮着',
     loc: '天楼高庙龙像前', date: '1751年4月18日清晨',
-    text: ['（待写）一句话提要：出城前再看九槽，鳝鱼田的宝石有裂纹、会闪，尚未熄灭。普通主角受军方封门所限，赶去外哨。神可以现在独自下庙。非神由 gd_01 退回时，第四庙仍未灭，普通出口照旧。'],
+    text: ['（待写）一句话提要：出城前再看九槽，鳝鱼田的宝石有裂纹、会闪，尚未熄灭。普通主角受军方封门所限，赶去外哨。神可以独自去鳝鱼田，赶在试钻以前了结这场祸事。非神由 gd_01 退回时，第四庙仍未灭，普通出口保留。'],
     first: ['codex temple_shanyutian'],
     choices: [
       { text: '（待写）带见证人按军哨的路赶过去', effects: ['rep tianlou +1'], goto: 'a1_21' },
       { text: '（待写）先通知沿途村人备好空屋和水', effects: ['rep commons +1'], goto: 'a1_21' },
-      // 神线入口（§13.1）。到场 tide-2 由 gd_01 结算，不在这里扣。不得先腐化鳝鱼田。
-      { text: '（待写·神）独自下庙，把这场祸事在今晚了结', tag: '神', if: 'is.god',
-        effects: ['flag gd_early', 'flag gd_from_a1', 'unflag gd_mid', 'unflag gd_late', 'unflag gd_from_a2', 'unflag gd_from_a3', 'unflag gd_from_f', 'unflag fourth_temple_corrupted', 'level 3'],
+      // 神线入口（§13.1、裁定 1）：只设一个时期标记和一个来源标记，清同组其余标记，不动局势，不设 once，不写 reqText。
+      // 灵潮 -2 只在 gd_01 出手时结算一次。fourth_temple_corrupted 此时仍为假，入口不改写它。
+      { text: '（待写·神）独自去鳝鱼田，赶在试钻以前了结这场祸事', tag: '神', if: 'is.god',
+        effects: ['flag gd_early', 'flag gd_from_a1', 'unflag gd_mid', 'unflag gd_late', 'unflag gd_from_a2', 'unflag gd_from_a3', 'unflag gd_from_f'],
         goto: 'gd_01' },
     ],
   },
@@ -315,7 +319,7 @@ export const SCENES = {
     id: 'a1_21',
     title: '隔着军士的人',
     loc: '鳝鱼田高庙外哨', date: '1751年4月18日傍晚',
-    text: ['（待写）一句话提要：蓝雾漫过水田，寇拉希钻已停转，玄仲折起沾红的手套，龙令军士横矛拦住主角。第四颗宝石熄灭，半个县的稻子枯死。主角写指控救人，还是当面去抓他。读 a1_patrol_protocol、a1_god_bridge_rescued 写军士态度。'],
+    text: ['（待写）一句话提要：蓝雾漫过水田，寇拉希钻已停转，希纳加折起沾红的手套，龙令军士横矛拦住主角。第四颗宝石熄灭，半个县的稻子枯死。主角写指控救人，还是当面去抓他。读 a1_patrol_protocol、a1_god_bridge_rescued 写军士态度。'],
     first: ['flag fourth_temple_corrupted', 'flag gem_shanyutian_out', 'world wards -1', 'world tide +1', 'world folk -1'],
     choices: [
       { text: '（待写）把指控写给值哨军官，先救田边的人', effects: ['rep commons +1'], goto: 'a1_22' },

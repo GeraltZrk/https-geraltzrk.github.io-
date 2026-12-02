@@ -84,7 +84,7 @@ export const META = {
   intro: [
     '1750 年冬，烟河入海口的港城天楼。码头上还在卸冬粮，城门口已经换上了停火的告示。龙令，也就是命令秩序在东部的令军，驻在城外，正同天楼讲和。学士坊每天都在改会谈名单，谁也不愿在这个时候添一桩案子。',
     '天楼城中心的高庙里镇着烟河的大灵。高庙地下有一条石龙，它身上的九颗宝石各对应一座远近不一的卫星高庙，如今只剩六颗还亮着。负责巡庙的人已经把消息送上去三次，回话始终是等和谈结束再说。',
-    '龙令的使团里来了一个三米高的随员，是鬼居派来看庙的有角食人魔。他站在高庙外门，报出自己的名字：狭间玄仲。他看不见地下的石龙，却说得出灭掉的是哪三颗。',
+    '龙令的使团里来了一个三米高的随员，是鬼居派来看庙的有角食人魔。他站在高庙外门，报出自己的名字：希纳加·卡西拉。他看不见地下的石龙，却说得出灭掉的是哪三颗。',
   ],
 
   // §4.1 四条局势
@@ -152,11 +152,12 @@ export const META = {
     },
   ],
 
-  // §7 预设人物，六维是已含种族加值的最终值
+  // §7 预设人物，六维是已含种族加值的最终值（§7.1）。预设的头像和六维不和任何同伴相同（§7.3）。
+  // 英文名（§3.2 第139至144条）：Gu Qinghe、Tobin Whistlewheel、Kamala Whitestripe、Aru Quickclaw、Zheng Yan、Naron Dragonborn。
   premades: [
     {
       id: 'pre_qinghe', name: '顾清禾', gender: 'f', race: 'human', subrace: 'yan', cls: 'wizard', subclass: 'wizard_council', background: 'acolyte',
-      abil: { str: 8, dex: 14, con: 14, int: 16, wis: 13, cha: 10 },
+      abil: { str: 8, dex: 15, con: 13, int: 16, wis: 13, cha: 10 },
       profs: ['arcana', 'history', 'religion', 'insight'],
       portrait: 'gen_human_mage_f',
       blurb: '她每天巡视的庙，开始向她隐瞒事情。',
@@ -166,7 +167,7 @@ export const META = {
     },
     {
       id: 'pre_tobin', name: '托宾·哨轮', gender: 'm', race: 'gnome', subrace: 'cliff_gnome', cls: 'artificer', subclass: 'artificer_inventor', background: 'artisan',
-      abil: { str: 8, dex: 15, con: 13, int: 17, wis: 12, cha: 10 },
+      abil: { str: 8, dex: 14, con: 14, int: 17, wis: 12, cha: 10 },
       profs: ['arcana', 'nature', 'sleight', 'investigation'],
       portrait: 'gnome_natural_scientist',
       blurb: '他修得好水车，却不肯再替人遮住地下的异响。',
@@ -196,7 +197,7 @@ export const META = {
     },
     {
       id: 'pre_zhengyan', name: '郑衍', gender: 'm', race: 'human', subrace: 'yan', cls: 'fighter', subclass: 'fighter_company', background: 'soldier',
-      abil: { str: 15, dex: 14, con: 14, int: 9, wis: 13, cha: 10 },
+      abil: { str: 15, dex: 15, con: 13, int: 9, wis: 13, cha: 10 },
       profs: ['perception', 'insight', 'athletics', 'intimidation'],
       portrait: 'gen_human_knight_m',
       blurb: '他替龙令守过停火线，现在要弄清被押运的东西用在了谁身上。',
@@ -205,6 +206,7 @@ export const META = {
       origins: ['wuhyun'],
     },
     {
+      // 纳隆·龙裔，英文 Naron Dragonborn（大地精名表里没有字母 l）。id 不改。
       id: 'pre_nalon', name: '纳隆·龙裔', gender: 'm', race: 'hobgoblin', cls: 'fighter', subclass: 'fighter_knight', background: 'soldier',
       abil: { str: 15, dex: 13, con: 16, int: 8, wis: 13, cha: 10 },
       profs: ['history', 'survival', 'athletics', 'intimidation'],
@@ -216,7 +218,7 @@ export const META = {
     },
   ],
 
-  // §8.1 四个同伴
+  // §8.1 四个同伴。白苇、韩肃、贝兰的头像已和预设错开（裁定 4）。
   companions: {
     shenyan: {
       id: 'shenyan', name: '沈砚', gender: 'm', race: 'human', subrace: 'yan', cls: 'wizard', subclass: 'wizard_council',
@@ -231,7 +233,7 @@ export const META = {
       abil: { str: 8, dex: 15, con: 13, int: 11, wis: 13, cha: 15 },
       profs: ['arcana', 'nature', 'religion', 'deception'],
       equip: { weapon: 'dagger', armor: 'leather', offhand: null, trinket: null },
-      portrait: 'gen_human_mage_f',
+      portrait: 'halessi_court_mage_f',
       blurb: '从木林狐祠出走的守夜人，看上去二十五岁上下，自称守过四十多年的夜。她是一片能维持人形的狐灵，懂得怎样同灵说话。结界一加强她就头痛。她想让自己的声音继续属于自己。',
     },
     hansu: {
@@ -239,7 +241,7 @@ export const META = {
       abil: { str: 15, dex: 14, con: 14, int: 9, wis: 13, cha: 10 },
       profs: ['athletics', 'intimidation', 'perception', 'survival'],
       equip: { weapon: 'longsword', armor: 'chain_mail', offhand: 'shield', trinket: null },
-      portrait: 'gen_human_knight_m',
+      portrait: 'gen_human_rogue_m',
       blurb: '从天楼之门一路打下来的武勋老兵，四十四岁。他认得龙令每一种传令声，答应送到停火线的人一定送到。他随队是为了查清寇拉希交接里被人借走的军名。',
     },
     belan: {
@@ -247,7 +249,7 @@ export const META = {
       abil: { str: 8, dex: 15, con: 13, int: 17, wis: 12, cha: 10 },
       profs: ['arcana', 'investigation', 'sleight', 'nature'],
       equip: { weapon: 'wand', armor: 'scale', offhand: 'shield', trinket: 'gnomish_spectacles' },
-      portrait: 'gnome_natural_scientist',
+      portrait: 'gnome_trader',
       blurb: '八十八岁的山崖侏儒，给戈莫的承包队修过钻机，也跟盗庙的人下过高庙。他知道早年试钻留下的旧道，其中一条洞口就在天楼城里。他想把自己当年帮着破坏的东西讲清楚。',
     },
   },
@@ -331,29 +333,29 @@ export const META = {
     },
   },
 
-  // 作弊菜单“跳到章节”。章节名取各段第一个场景 first 里的 chapter，大纲没写的取该节标题。
+  // 作弊菜单“跳到章节”。章节名和各段第一个场景的 chapter 一致（大纲各段首场“执行与进入”的写法）。
   chapters: [
-    { title: '序章·守庙人', note: '1 级，一个人。你在天楼高庙巡夜，石龙上第三颗宝石刚刚黑下去，你得先把殿里的人清出去。', scene: 'p_keeper_01', if: "origin == 'keeper'" },
-    { title: '序章·猎灵人', note: '1 级，一个人。坚墙高庙附近的村子请你来，查清稻子为什么一夜枯死。', scene: 'p_hunter_01', if: "origin == 'hunter'" },
-    { title: '序章·武勋兵', note: '1 级，一个人。你押最后一车寇拉希去剑虚寺，卸货以前要把每一件货点清。', scene: 'p_wuhyun_01', if: "origin == 'wuhyun'" },
+    { title: '序章 · 守庙人', note: '1 级，一个人。你在天楼高庙巡夜，石龙上第三颗宝石刚刚黑下去，你得先把殿里的人清出去。', scene: 'p_keeper_01', if: "origin == 'keeper'" },
+    { title: '序章 · 猎灵人', note: '1 级，一个人。坚墙高庙附近的村子请你来，查清稻子为什么一夜枯死。', scene: 'p_hunter_01', if: "origin == 'hunter'" },
+    { title: '序章 · 武勋兵', note: '1 级，一个人。你押最后一车寇拉希去剑虚寺，卸货以前要把每一件货点清。', scene: 'p_wuhyun_01', if: "origin == 'wuhyun'" },
     {
-      title: '第一幕·九槽', note: '2 级。1750 年 12 月 20 日，你到了天楼，要查清九颗宝石为什么接连变暗，并安排巡修五座够得着的庙。', scene: 'a1_01',
+      title: '第一幕 · 九槽', note: '2 级。1750 年 12 月 20 日，你到了天楼，要查清九颗宝石为什么接连变暗，并安排巡修五座够得着的庙。', scene: 'a1_01',
       effects: ['level 2', 'quest q_main start'],
     },
     {
-      title: '第二幕·圣岛', note: '4 级，四个同伴都在队。1751 年 5 月，鳝鱼田的稻子已经枯死，你随和谈的人往返天楼和圣岛，查赌债、盗庙团和进庙的路。', scene: 'a2_01',
+      title: '第二幕 · 圣岛', note: '4 级，四个同伴都在队。1751 年 5 月，鳝鱼田的稻子已经枯死，你随和谈的人往返天楼和圣岛，查赌债、盗庙团和进庙的路。', scene: 'a2_01',
       effects: [...ACT1_END],
     },
     {
-      title: '第三幕·十二年', note: '6 级。1751 年 6 月，庙心被盗，结界网垮了，圣岛遭了突袭。你要在往后十二年的灵乱里护住还护得住的地方。', scene: 'a3_01',
+      title: '第三幕 · 十二年', note: '6 级。1751 年 6 月，庙心被盗，结界网垮了，圣岛遭了突袭。你要在往后十二年的灵乱里护住还护得住的地方。', scene: 'a3_01',
       effects: [...ACT2_CANON_END],
     },
     {
-      title: '终章·烟门', note: '8 级。1762 年秋，你在汊津。庙祝要回天楼的空座上第三次套烟河，你得让三家放行，赶回去截住他。', scene: 'f_01',
+      title: '终章 · 烟门', note: '8 级。1762 年秋，你在汊津。庙祝要回天楼的空座上第三次套烟河，你得让三家放行，赶回去截住他。', scene: 'f_01',
       effects: [...ACT3_END],
     },
     {
-      title: '改写线·不等命令', note: '5 级，四个同伴都在队。1751 年 6 月 18 日夜，三道门槛都已备齐，你不等命令，直接下庙。', scene: 'rw_01',
+      title: '改写线 · 不等命令', note: '5 级，四个同伴都在队。1751 年 6 月 18 日夜，三道门槛都已备齐，你不等命令，直接下庙。', scene: 'rw_01',
       effects: [
         ...ACT2_TO_A18,
         'flag temple_lanjincun_reinforced', 'flag temple_yanzhong_reinforced',
@@ -362,7 +364,7 @@ export const META = {
       ],
     },
     {
-      title: '改写线·神到场', note: '先在作弊菜单里升神，再跳到这里。3 级，1751 年春，你独自走进鳝鱼田高庙，赶在第四座庙被套锁以前。', scene: 'gd_01',
+      title: '改写线 · 止水', note: '先在作弊菜单里升神，再跳到这里。3 级，1751 年春，你独自走进鳝鱼田高庙，赶在第四座庙被套锁以前。', scene: 'gd_01',
       effects: [...ACT1_TO_A20, 'flag gd_early', 'flag gd_from_a1'],
     },
   ],
@@ -372,7 +374,7 @@ export const META = {
     p_keeper_seal_saved: '保住了外库被补封过的旧封泥',
     p_hunter_blue_trace: '确认蓝雾是从坚墙高庙里流出来的',
     p_wuhyun_shortfall: '军用寇拉希少交的数目有双方签名的记录',
-    yanhe_heard: '隔着结界同烟河的大灵说过话，它认得你的声音',
+    yanhe_heard: '隔着结界答应过烟河，把它的话带到和谈桌上。它认得你的声音',
     fourth_temple_corrupted: '鳝鱼田高庙被庙祝套上了血锁，半个县的稻子枯了',
     chain_lead: '带走了一段血锁残件',
     raider_name_lead: '记下了盗庙团头领马蒂斯·维尔的名字',
@@ -471,6 +473,12 @@ export const META = {
     // ep_canon_trial
     { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '三个口供',
       text: ['（待写）你在天楼空座前夺回死庙心，账册、钻头和血锁互相印证，鬼居的看庙总管不能再拿看庙的差事推脱责任。'] },
+    // ep_canon_relief
+    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '两家议会',
+      text: ['（待写）1762 年以后的几年里侏儒议会和三元议会出手，灵域后撤，天楼的围城到这时才解，龙令从汊津往回收复失地，到同灵域议和时收回大半。只写先后，不编年份和战役，不说是你促成的。'] },
+    // ep_canon_azjakuma
+    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '一千颗首级',
+      text: ['（待写）1768 年命令秩序中央派亲军进鬼居的山地，只等回一千颗首级和鬼居的独立宣言，中央只能承认。庙祝受审也没有改变这件事。'] },
     // ep_canon_heart_mason
     { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_mason', title: '证物室',
       text: ['（待写）死庙心封在林垣作教具，每个新学徒先学它为什么不再跳。'] },
@@ -494,20 +502,26 @@ export const META = {
     // ep_rw_promise
     { if: 'flag.rw_won', title: '烟河答应过',
       text: ['（待写）按选中的那一项承诺（守夜人不再头痛、灌渠稳定、巡河队问路）写兑现的地方、对象和持续了多久。'] },
+    // ep_rw_map
+    { if: 'flag.rw_won', title: '地图上的东洲',
+      text: ['（待写）一张后人看得懂的地图：隐泉仍是共和国，梨花巫女没有夺权，没有灵域。龙令和天楼守着圣岛和约不再开战，洛伦特东洲公司在部缚乌离没有等到机会，巨港城仍归部缚乌离，天楼没有被围，仍是东洲第一大港。不写成编年表。'] },
     // ep_rw_witness
     { if: 'flag.rw_won', title: '龙探头',
       text: ['（待写）天楼见过那一夜的人把事讲给子女听。故事的核心是你亲手捧心、不肯下跪、把它按回座上，没有别人代劳。'] },
 
     // 神的改写线（读完成标记，不读 is.god）
     // ep_gd_map
-    { if: 'flag.gd_won', title: '誓言的地方',
-      text: ['（待写）三位大灵守着誓，东洲各方的军队不再借灵潮推进。早期没有灵域立国，中晚期灵域还在，但不再征伐。'] },
+    { if: 'flag.gd_won && flag.gd_early', title: '誓言的地方',
+      text: ['（待写）三位大灵守着誓，各方军队不再借灵潮推进。地图同凡人改写线：隐泉仍是共和国，巫女没有夺权，没有灵域，龙令和天楼守约不再开战，洛伦特东洲公司在部缚乌离没有等到机会，天楼仍是东洲第一大港。'] },
+    // ep_gd_map_after
+    { if: 'flag.gd_won && (flag.gd_mid || flag.gd_late)', title: '誓言以后的地图',
+      text: ['（待写）三位大灵守着誓，各方军队不再借灵潮推进。灵域已经立国，仍在，但不再征伐。洛伦特东洲公司吞并部缚乌离已经发生，誓言不把它改回来。天楼被围过、欠过债，债在止水那年还清，仍是东洲大港。'] },
     // ep_gd_survivors
     { if: 'flag.gd_won', title: '回到家的人',
-      text: ['（待写）早期写本来就没被俘的人照常回家，中晚期只写圣岛被俘者里还活着的人获释，死去的人不会复生。'] },
+      text: ['（待写）早期点名获救的人：陆承礼、冷狐狸和各方随员签约后照常回城，诺里科带亲卫回营，没有一个人被俘，从 a1_20 来的写鳝鱼田半个县的稻子没有枯，从 a2_18 来的写那半个县当年补种。中晚期只写圣岛被俘者里还活着的人获释，死去的人不会复生。'] },
     // ep_gd_no_repeat
     { if: 'flag.gd_won', title: '没有下一次',
-      text: ['（待写）庙祝和钻机没了用处，鬼居套灵和往后的大灾都被拦下，已经发生的苦难仍然有人记得。'] },
+      text: ['（待写）庙祝和钻机没了用处，鬼居套灵被拦下，已经发生的苦难仍有人记得。没有发生的事按时期分段，每段条件同时读 gd_won：早期写灵乱、圣岛突袭、狐仙重聚和灵域立国、四母夺权、围城欠债、1759 年大水、1768 年鬼居独立、1783 年龙令脱离命令秩序都没有发生，中期写 1759 年的大水和饥荒、1762 年退守汊津、灵乱后面的二十四年没有发生，晚期写灵乱后面的二十一年、1768 年鬼居独立、天楼的债拖到下个世纪、1783 年龙令脱离命令秩序没有发生。'] },
     // ep_gd_name
     { if: 'flag.gd_won', title: '止水',
       text: ['（待写）后人按 1751、1759、1762 三个时点，把你到场的那一天叫作止水，称你为万灵之主。这些称呼来自被救的人和签约的人。'] },
@@ -543,7 +557,7 @@ export const META = {
     // §10.6 固定最后一张，五张互斥
     // ep_1783_canon
     { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '1783 年',
-      text: ['（待写）灵乱在这一年平息。按救援标记写东堤、青浦、柳埠各自还在的人和新盖的屋。龙令独立，诺里科已经病逝，天楼还欠着余额对应的债，你留下的办法仍有人在用。'] },
+      text: ['（待写）灵乱在这一年平息。按救援标记写东堤、青浦、柳埠各自还在的人和新盖的屋。龙令独立，诺里科已经病逝，天楼还欠着余额对应的债。部缚乌离已经归了洛伦特东洲公司，巨港城一带由公司治理。你留下的办法仍有人在用。'] },
     // ep_1783_heart
     { if: 'flag.rw_won && !flag.gd_won', title: '1783 年',
       text: ['（待写）没有灵乱的东洲。你照阵营履行第三十二年的职责，河岸的人还记得 1751 年那个捧心的人。'] },

@@ -6,11 +6,13 @@ export const SCENES = {
   a3_01: {
     id: 'a3_01',
     title: '木林重聚的声音',
+    chapter: '第三幕 · 十二年',
     loc: '天楼临时收容院', date: '1751年6月',
-    text: ['（待写）一句话提要：逃出木林的人带来消息，狐灵汇回狐仙，隐泉改称灵域，冷狐狸成了其中一个声音。原来的整张网已断，和议改为衡量天楼与龙令还肯不肯一起护粮、护庙、抵御灵域。白苇在队时先说她想保留自己的声音。'],
+    text: ['（待写）一句话提要：逃出木林的人带来消息，狐灵汇回狐仙，冷狐狸成了其中一个声音（隐泉改称灵域是第二年的事，本场不写）。原来的整张网已断，和议改为衡量天楼与龙令还肯不肯一起护粮、护庙、抵御灵域。白苇在队时先说她想保留自己的声音。'],
     // §4.4：顺序执行。结界准确设1，灵潮只设下限7，和议减2。和议换含义要在第一段交代。
+    // 只设 huszien_reunited，lingyuk_founded 挪到 a3_02（1752 年，二-9）。
     first: ['world wards =1', { if: 'world.tide < 7', then: ['world tide =7'] }, 'world truce -2',
-      'flag huszien_reunited', 'flag lingyuk_founded', 'codex huszien', 'codex rending', 'quest q_main stage 5'],
+      'flag huszien_reunited', 'codex huszien', 'codex rending', 'quest q_main stage 5'],
     choices: [
       // 白苇在队时的去留，两项互斥。正文应让玩家先作这个决定再离开。
       { text: '（待写）尊重她，让她继续用自己的名字同行', if: 'party.baiwei && !flag.baiwei_kept_self && !flag.baiwei_left', once: true,
@@ -26,8 +28,9 @@ export const SCENES = {
     id: 'a3_02',
     title: '自由以后的供奉',
     loc: '烟河东堤河岸', date: '1752年',
-    text: ['（待写）一句话提要：一年过去，自由的烟河要岸上人奉粮下跪，十七条粮货船被小灵扣在河心。主角替船户谈清数目期限，或先把病人孩子转运上岸再议供奉。沈砚在队写下被减免的供奉，韩肃旧伤在阴天发作。'],
-    first: ['codex spirit_hunters'],
+    text: ['（待写）一句话提要：一年过去，隐泉在这一年改称灵域。自由的烟河要岸上人奉粮下跪，十七条粮货船被小灵扣在河心。主角替船户谈清数目期限，或先把病人孩子转运上岸再议供奉。沈砚在队写下被减免的供奉，韩肃旧伤在阴天发作。'],
+    // 灵域立国定在 1752 年（§1.8、二-9）。
+    first: ['flag lingyuk_founded', 'codex spirit_hunters'],
     choices: [
       // 检定：insight DC14，party:true。有 yanhe_heard +2“它认得你的声音”。两种谈法写进按钮，结算相同。
       { text: '（待写·检定成功）认出小灵把大灵的要求夸大了', effects: ['rep spirits +1'], goto: 'a3_03' },
@@ -54,7 +57,7 @@ export const SCENES = {
       { text: '（待写）细读这张借据和总账', once: true },
       { text: '（待写）请同伴说说这两年', once: true },
       // 重邀未永久离队者。任务此前已开始的不要再 start，以免把阶段重置。
-      { text: '（待写）重新邀请沈砚同行', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan'] },
+      { text: '（待写）重新邀请沈砚同行', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
       { text: '（待写）重新邀请白苇同行', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei'] },
       { text: '（待写）重新邀请韩肃同行', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu'] },
       { text: '（待写）重新邀请贝兰同行', if: 'flag.met_belan && !party.belan && !flag.belan_left', once: true, effects: ['companion +belan'] },
@@ -68,10 +71,10 @@ export const SCENES = {
     id: 'a3_04',
     title: '粮先上岸',
     loc: '天楼港外侧堤', date: '1753年',
-    text: ['（待写）一句话提要：灵域两名护阵兵带小队截住卸粮路。主角先决定是否承担整批粮的接岸护送，再迎战。承担护送的减债不须检定，败仗只决定主角丢多少私人物资。结果点明城账余额是80还是100。白苇在队只看人是否被放行、旗帜是否退走。'],
+    text: ['（待写）一句话提要：灵域四名护阵兵截住卸粮路。主角先决定是否承担整批粮的接岸护送，再迎战。承担护送的减债不须检定，败仗只决定主角丢多少私人物资。结果点明城账余额是80还是100。白苇在队只看人是否被放行、旗帜是否退走。'],
     choices: [
       // 写正文时：先选“承担护送”或“保全装备”，各自带一场同样的 combat。承担即减债，胜负都不收回。
-      // 战斗：6级，s1751_liho_guard×2，special 拉开码头吊网，athletics DC14，成功敌方 3d6 bludgeoning。不改 tide。
+      // 战斗：6级，s1751_liho_guard×4（§16.3），special 拉开码头吊网，athletics DC14，成功敌方 3d6 bludgeoning。不改 tide。
       { text: '（待写·战斗胜）承担接岸护送，护阵兵退走', effects: ['flag debt_convoy_saved', 'var debt -20', 'var debt_saved +20', 'rep commons +1'], goto: 'a3_05' },
       { text: '（待写·战斗败）承担接岸护送，丢下私人物资腾出小艇', effects: ['flag debt_convoy_saved', 'var debt -20', 'var debt_saved +20', 'gold -25'], goto: 'a3_05' },
       // 战斗同上。商行照昂贵的原方案卸货，不减债。
@@ -84,7 +87,7 @@ export const SCENES = {
     id: 'a3_05',
     title: '还在跳的林垣',
     loc: '林垣高庙', date: '1754年',
-    text: ['（待写）一句话提要：主角回到暗墙旁，庙心还在座上。读 temple_lamwun_secured：旧班仍在、坏的是地面设施，或只有新看守守着最深处、暗室积水更重。主角决定把完好的盗庙钻头改作泵具修庙、卖给明知要盗庙的人，还是封存不修。不改 temples_saved。'],
+    text: ['（待写）一句话提要：主角回到暗墙旁，庙心还在座上。读 temple_lamwun_secured：旧班仍在、坏的是地面设施，或只有新看守守着最深处、暗室积水更重。主角决定把完好的寇拉希钻头改作泵具修庙、卖给明知要盗庙的人，还是封存不修。不改 temples_saved。'],
     choices: [
       { text: '（待写）读旧构件上同行留下的刻记', tag: '侏儒', if: 'is.gnome', once: true, effects: ['rep cannorians +1'] },
       // 检定：arcana DC14，party:true，有 temple_lamwun_secured +2。成功省出一套民用零件，失败耗掉备用件，修理照样完成。
@@ -92,7 +95,7 @@ export const SCENES = {
         { if: 'party.belan', then: ['flag belan_task_done', 'quest q_belan done'] }], goto: 'a3_06' },
       { text: '（待写·检定失败）拒卖钻头，耗掉备用件仍修好林垣', effects: ['flag lamwun_restored', 'world wards +1',
         { if: 'party.belan', then: ['flag belan_task_done', 'quest q_belan done'] }], goto: 'a3_06' },
-      { text: '（待写）把破界钻头卖给明知要盗庙的人', effects: ['gold +30',
+      { text: '（待写）把寇拉希钻头卖给明知要盗庙的人', effects: ['gold +30',
         { if: 'party.belan', then: ['flag belan_left', 'companion -belan', 'quest q_belan fail'] }], goto: 'a3_06' },
       { text: '（待写）封存钻头，暂不修理', goto: 'a3_06' },
     ],
@@ -160,7 +163,7 @@ export const SCENES = {
       // 检定：survival DC15，party:true，猎灵出身 +2。成功先放走搬运者再开战，失败惊动祭司直接开战。
       { text: '（待写·检定成功）沿异常足迹找到关人的地方，先放人', once: true, effects: ['rep commons +1'] },
       { text: '（待写·检定失败）惊动了祭司', once: true },
-      // 战斗：7级，s1751_blood_priest×1、s1751_chain_acolyte×1，special 踢翻存气盏，acrobatics DC15，成功敌方 3d6 force。
+      // 战斗：7级，s1751_blood_priest×1、s1751_chain_acolyte×3（§16.3），special 踢翻存气盏，acrobatics DC15，成功敌方 3d6 force。
       { text: '（待写·战斗胜）救出搬运者，记下死心的去向', effects: ['flag deadheart_tracks'], goto: 'a3_10' },
       // 败或逃：另有主角 hp -5 且保1，由正文作者补。
       { text: '（待写·战斗败）带一名逃出的工人撤到路边', effects: ['world folk -1', 'flag deadheart_tracks'], goto: 'a3_10' },
@@ -176,7 +179,7 @@ export const SCENES = {
       // 地方供给无骰减债。检定：nature DC14，party:true，有 lamwun_restored +2“有能用的泵具”，成功另得余粮。
       { text: '（待写·检定成功）组织地方供给，安排田块轮流引水', effects: ['flag debt_local_saved', 'var debt -15', 'var debt_saved +15', 'rep cannorians -1', 'world folk +1'], goto: 'a3_11' },
       { text: '（待写·检定失败）组织地方供给，余粮少一些', effects: ['flag debt_local_saved', 'var debt -15', 'var debt_saved +15', 'rep cannorians -1'], goto: 'a3_11' },
-      // 与地方供给收益相同且互斥。大纲没写代价是否相同，暂按相同处理。
+      // 与地方供给收益相同且互斥，代价也相同，同样坎诺人声望 -1（二-19）。
       { text: '（待写）请愿意守约的渠灵参与分水', tag: '共约', if: "faction == 'accord'", effects: ['flag debt_local_saved', 'var debt -15', 'var debt_saved +15', 'rep cannorians -1'], goto: 'a3_11' },
       { text: '（待写）把这一季用在追踪庙祝', effects: ['rep dragon +1'], goto: 'a3_11' },
       // §17 钩子：同时完成地方供给减债，只减一次15。
@@ -189,7 +192,7 @@ export const SCENES = {
     id: 'a3_11',
     title: '锁链接不到的地方',
     loc: '鳝鱼田外堤', date: '1759年',
-    text: ['（待写）一句话提要：主角追上沿河铺设的红索，玄仲拿死庙心当锁头连起夺到的卫星高庙，要第二次对烟河动手。逐一读五庙 secured，守住的没落进链网。主角在堤上同他照面，安排救援。不设洪灾，不预扣死亡。'],
+    text: ['（待写）一句话提要：主角追上沿河铺设的红索，希纳加拿死庙心当锁头连起夺到的卫星高庙，要第二次对烟河动手。逐一读五庙 secured，守住的没落进链网。主角在堤上同他照面，安排救援。不设洪灾，不预扣死亡。'],
     choices: [
       // 检定：insight DC15，party:true，有 deadheart_tracks +2。失败仍由村民报出低地居民位置。
       { text: '（待写·检定成功）看出他害怕大灵挣脱，指出最先受冲击的支堤', if: '!flag.flood_staging_ready', once: true, effects: ['flag flood_staging_ready'] },
@@ -209,7 +212,8 @@ export const SCENES = {
     choices: [
       { text: '（待写）去守已经安排的退路：上堤顶指挥', effects: ['flag rescue_dyke'], goto: 'a3_13' },
       { text: '（待写）去守已经安排的退路：去渡口抬伤者', effects: ['flag rescue_boats'], goto: 'a3_13' },
-      // 神线入口（§13.1）。只留 gd_mid 与 gd_from_a3。到场 tide-2 由 gd_01 结算。非神由 gd_01 退回本场。
+      // 神线入口（§13.1、裁定 1）：只设 gd_mid 与 gd_from_a3，清同组其余标记，不动局势，不设 once，不写 reqText。
+      // 灵潮 -2 只在 gd_01 出手时结算一次。非神由 gd_01 退回本场。
       { text: '（待写·神）独自上堤，让烟河和锁它的人一起停手', tag: '神', if: 'is.god',
         effects: ['flag gd_mid', 'flag gd_from_a3', 'unflag gd_early', 'unflag gd_late', 'unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_f'],
         goto: 'gd_01' },
@@ -220,12 +224,13 @@ export const SCENES = {
     id: 'a3_13',
     title: '河挣开的那一下',
     loc: '东堤与青浦', date: '1759年',
-    text: ['（待写）一句话提要：烟河自己挣开，玄仲没能驾驭它，水越过广域河岸。按 rescue_dyke 或 rescue_boats 写主角指挥已安排的人。救援档只读冻结的 temples_saved，有 yanhe_heard 则柳埠的人先走了。收尾直说洪水和饥荒造成四百多万人死亡。'],
+    text: ['（待写）一句话提要：烟河自己挣开，希纳加没能驾驭它，水越过广域河岸。按 rescue_dyke 或 rescue_boats 写主角指挥已安排的人。救援档只读冻结的 temples_saved，有 yanhe_heard 则柳埠的人先走了。收尾直说洪水和饥荒造成四百多万人死亡。'],
     // 救援档：0—2 只保东堤，3—5 另保青浦（§4.4）。
     first: ['flag flood_happened', 'flag flood_cause_known', 'world folk -2', 'world tide +2', 'codex flood_1759', 'quest q_main stage 6',
       'flag flood_dongdi_saved',
       { if: 'var.temples_saved >= 3', then: ['flag flood_qingpu_saved'] },
       { if: 'flag.yanhe_heard', then: ['flag liubu_evacuated'] }],
+    // 本场不再让玩家重选救援船还是守堤口，直接读 a3_12 设的 rescue_boats 或 rescue_dyke（二-19）。
     choices: [
       // 检定：athletics DC16，party:true，有 flood_staging_ready +2。
       { text: '（待写·检定成功）救出最后一根屋梁上的八个人', effects: ['flag flood_eight_saved', 'rep commons +1'], goto: 'a3_14' },
@@ -253,9 +258,9 @@ export const SCENES = {
     id: 'a3_15',
     title: '别让活人替旗子死',
     loc: '天楼外安置道路', date: '1760年',
-    text: ['（待写）一句话提要：灵域的两具起兵亡灵守着弃置军旗，把过路者都当成截粮的人。主角先把难民引到挡矢的土坎，或把亡灵引离运粮车，再割断引灵旗绳。韩肃在队连起旧日伤俘交接，白苇在队指出旗上附着的小灵。'],
+    text: ['（待写）一句话提要：灵域的四具起兵亡灵守着弃置军旗，把过路者都当成截粮的人。主角先把难民引到挡矢的土坎，或把亡灵引离运粮车，再割断引灵旗绳。韩肃在队连起旧日伤俘交接，白苇在队指出旗上附着的小灵。'],
     choices: [
-      // 战斗：7级，s1751_risen×2，special 割断引灵旗绳，sleight DC15，成功 end:win。
+      // 战斗：7级，s1751_risen×4（§16.3），special 割断引灵旗绳，sleight DC15，成功 end:win。
       { text: '（待写·战斗胜）割断旗绳，队伍通行', effects: ['rep commons +1'], goto: 'a3_16' },
       // 败或逃：另有主角 hp -5 且保1，由正文作者补。一车个人补给留在路上。
       { text: '（待写·战斗败）掩护难民沿土沟撤开', goto: 'a3_16' },
@@ -287,7 +292,7 @@ export const SCENES = {
     id: 'a3_17',
     title: '往汊津的三条路',
     loc: '烟河西段道路', date: '1762年秋',
-    text: ['（待写）一句话提要：又过一年，按 faction 互斥交代来汊津的理由：铁律随龙令退队或持天楼城防联络委任，护庙追玄仲的补给痕迹，共约随灵域大军处理军队与祠民的冲突。同行同伴通过职责表现变化，离队者只写去向。'],
+    text: ['（待写）一句话提要：又过一年，按 faction 互斥交代来汊津的理由：铁律随龙令退队或持天楼城防联络委任，护庙追希纳加的补给痕迹，共约随灵域大军处理军队与祠民的冲突。同行同伴通过职责表现变化，离队者只写去向。'],
     choices: [
       // 两项互斥，只决定到营时谁先来道谢。
       { text: '（待写）先送本方的伤者进营', effects: ['world folk +1'], goto: 'a3_18' },

@@ -8,7 +8,7 @@ export const SCENES = {
   p_keeper_01: {
     id: 'p_keeper_01',
     title: '第三颗黑下去',
-    chapter: '序章·守庙人',
+    chapter: '序章 · 守庙人',
     loc: '天楼高庙外殿', date: '1750年12月12日夜',
     text: ['（待写）一句话提要：石龙右爪九槽只剩六点亮光，殿外人群以为龙像要倒。书记请主角在仍写七颗的旧巡查表上签名，主角要决定先改数字还是先清殿门。'],
     first: ['quest q_main start', 'codex tianlou', 'codex high_temples', 'codex temple_heart'],
@@ -65,7 +65,7 @@ export const SCENES = {
     loc: '天楼高庙灰房', date: '1750年12月16日',
     text: ['（待写）一句话提要：缠着蓝雾的小灵在灰房扑向灯火，工人急着封门，主角还在门内。主角决定护灯驱灵，还是掀帘随工人退出。本场只到灰房，未抵达封着庙心的内室。'],
     choices: [
-      // 战斗：s1751_mistling×1，一级。special「掀开排水盖」athletics DC10，成功积水带小灵退出、end:win，失败自身受1d4钝击
+      // 战斗：s1751_mistling×1（§16.3），一级。special「掀开排水盖」athletics DC10，成功积水带小灵退出、end:win，失败自身受1d4钝击
       { text: '（待写·战斗胜）护住灯，赶它离开灰房', effects: ['rep commons +1'], goto: 'p_keeper_06' },
       // 败或逃：损失绷带1份，没有绷带则 hp-2（hp 正文补上）
       { text: '（待写·战斗败）护住灯，赶它离开灰房', effects: [{ if: 'item.bandage >= 1', then: ['item -bandage'] }], goto: 'p_keeper_06' },
@@ -78,7 +78,7 @@ export const SCENES = {
     id: 'p_keeper_06',
     title: '来送寇拉希的人',
     loc: '天楼高庙外院', date: '1750年12月17日',
-    text: ['（待写）一句话提要：鬼居庙祝狭间玄仲送来龙令的供货文书，问天楼缺不缺寇拉希、灰房小灵伤了几人，不交龙令治下的庙钥匙。主角决定先问供货与看庙的责任，还是先报伤工的事。神迹线读 flag.p_keeper_god_shelter，原伤者走来收碗。'],
+    text: ['（待写）一句话提要：鬼居庙祝希纳加·卡西拉送来龙令的供货文书，问天楼缺不缺寇拉希、灰房小灵伤了几人，不交龙令治下的庙钥匙。主角决定先问供货与看庙的责任，还是先报伤工的事。神迹线读 flag.p_keeper_god_shelter，原伤者走来收碗。'],
     first: ['codex azjakuma', 'codex devouring_path', 'codex genchu', 'codex korashi'],
     choices: [
       { text: '（待写）请他说明供货和看庙谁先负责', effects: ['rep tianlou +1'], goto: 'p_keeper_07' },
@@ -116,7 +116,7 @@ export const SCENES = {
   p_hunter_01: {
     id: 'p_hunter_01',
     title: '霜下的稻茬',
-    chapter: '序章·猎灵人',
+    chapter: '序章 · 猎灵人',
     loc: '坚墙高庙附近村舍', date: '1750年12月12日',
     text: ['（待写）一句话提要：雇主摊开一捏就碎的稻茬，约定完工付十二钱（本场不发）。田沟结着蓝雾，孩子说碗底有人说话。主角先讲清能做到什么，再决定先查田仓还是先问屋里的小灵。'],
     first: ['quest q_main start', 'codex spirit_hunters'],
@@ -171,7 +171,7 @@ export const SCENES = {
     loc: '坚墙庙外村仓后墙', date: '1750年12月16日',
     text: ['（待写）一句话提要：缠着蓝雾的小灵从仓后扑来，雇主来不及撤走。主角决定守住后门让雇主撤出，还是背起雇主翻墙。战斗与退避都不改变蓝痕标记。'],
     choices: [
-      // 战斗：s1751_mistling×1，一级。special「撒开香灰」religion DC10，成功全敌1d6光耀，失败自身1d4寒冷
+      // 战斗：s1751_mistling×1（§16.3），一级。special「撒开香灰」religion DC10，成功全敌1d6光耀，失败自身1d4寒冷
       { text: '（待写·战斗胜）守住后门，给雇主撤出去', effects: ['rep commons +1'], goto: 'p_hunter_06' },
       // 败或逃：村民帮着关门，从本次报酬扣10钱补粮
       { text: '（待写·战斗败）守住后门，给雇主撤出去', effects: ['flag p_hunter_pay_reduced'], goto: 'p_hunter_06' },
@@ -184,7 +184,7 @@ export const SCENES = {
     id: 'p_hunter_06',
     title: '封门外的庙祝',
     loc: '坚墙高庙军哨', date: '1750年12月17日',
-    text: ['（待写）一句话提要：狭间玄仲请军士安置伤者，自称经手寇拉希交接与看庙，递出军书却不开主庙。主角有蓝痕时可具体追问（读 flag.p_hunter_blue_trace），他只答已派人察看。主角决定让他当众承认蓝雾害田，还是先请借出的军士修村仓。'],
+    text: ['（待写）一句话提要：希纳加·卡西拉请军士安置伤者，自称经手寇拉希交接与看庙，递出军书却不开主庙。主角有蓝痕时可具体追问（读 flag.p_hunter_blue_trace），他只答已派人察看。主角决定让他当众承认蓝雾害田，还是先请借出的军士修村仓。'],
     first: ['codex genchu', 'codex azjakuma', 'codex devouring_path', 'codex korashi'],
     choices: [
       { text: '（待写）让他当众承认蓝雾已害到田里', effects: ['rep tianlou +1'], goto: 'p_hunter_07' },
@@ -201,7 +201,7 @@ export const SCENES = {
       // 检定：persuasion DC10。扣补粮款时毛额12钱实际到账2钱
       { text: '（待写·检定成功）照约收足，再教他们避开雾沟', effects: [{ if: 'flag.p_hunter_pay_reduced', then: ['gold +2'], else: ['gold +12'] }, 'flag p_hunter_villagers_paid', 'rep commons +1'], goto: 'p_hunter_08' },
       { text: '（待写·检定失败）照约收足，再教他们避开雾沟', effects: [{ if: 'flag.p_hunter_pay_reduced', then: ['gold +2'], else: ['gold +12'] }, 'flag p_hunter_villagers_paid', 'rep commons -1'], goto: 'p_hunter_08' },
-      // 扣补粮款时6钱全用于补粮，实际到账0钱
+      // 扣补粮款时6钱全用于补粮，实际到账0钱。不足的4钱不记欠款，以后也不追（二-19）
       { text: '（待写）只收六钱，余下留作看沟的灯油', effects: [{ if: '!flag.p_hunter_pay_reduced', then: ['gold +6'] }, 'rep commons +1'], goto: 'p_hunter_08' },
     ],
   },

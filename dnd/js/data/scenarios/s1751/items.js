@@ -23,7 +23,7 @@ export const ITEMS = {
     desc: '陆承礼以天楼首席代表的身份签发的手令，准你进高庙的检修廊。它管不到龙令。',
   },
   noriko_writ: {
-    id: 'noriko_writ', name: '龙裔手令', en: "Noriko's Writ", value: 0, quest: true,
+    id: 'noriko_writ', name: '诺里科手令', en: "Noriko's Writ", value: 0, quest: true,
     desc: '诺里科签了名的手令，要鬼居的随员配合核查。庙祝得听它，天楼的便门却不认它。',
   },
   tunnel_sketch: {
@@ -39,7 +39,7 @@ export const ITEMS = {
     desc: '那一夜缴下的手持钻机，要紧的部件贴了封签。它要拿到圣岛当众展示。',
   },
   genchu_ledger: {
-    id: 'genchu_ledger', name: '庙祝账册', en: "Genchu's Ledger", value: 0, quest: true,
+    id: 'genchu_ledger', name: '庙祝账册', en: "Shinaga's Ledger", value: 0, quest: true,
     desc: '庙祝随身的账册，记着他看管哪几座庙，在哪里用过锁。',
   },
   yanhe_token: {

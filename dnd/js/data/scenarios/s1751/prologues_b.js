@@ -1,11 +1,11 @@
 // 这是骨架。带“（待写”的文字都要换成正文，检定和战斗的占位要换成真正的 check 和 combat。
 // 骨架和大纲不一致的地方以大纲为准，并写进交付说明。
-// 本文件：BIBLE.md §11.3 武勋兵序章 p_wuhyun_01—08（大纲 993—1085 行）。
+// 本文件：BIBLE.md §11.3 武勋兵序章 p_wuhyun_01—08。
 export const SCENES = {
   p_wuhyun_01: {
     id: 'p_wuhyun_01',
     title: '最后一车货',
-    chapter: '序章·武勋兵',
+    chapter: '序章 · 武勋兵',
     loc: '通往剑虚寺的军道', date: '1750年12月12日',
     text: ['（待写）一句话提要：车队在结霜的军道上停下，卸货前须按军需册点清寇拉希。民夫想离开带金属粉末的车去睡，两匹马不肯靠近末箱，主角决定先顾人还是先顾账。'],
     first: ['quest q_main start', 'codex dragon_command', 'codex wuhyun', 'codex korashi'],
@@ -59,7 +59,7 @@ export const SCENES = {
     loc: '剑虚寺外卸货棚', date: '1750年12月16日',
     text: ['（待写）一句话提要：蓝雾小灵从棚底冲出撞歪卸货板，两名民夫挂在倾斜的车沿上。主角守着车沿把人拉上来，或割断货绳把末箱丢进干沟压住闸板。两份短缺记录仍在各自保管者手里。'],
     choices: [
-      // 战斗：s1751_mistling×1，special 拉开卸货闸（athletics DC10，成功 end:win，失败自己受 1d4 钝击）
+      // 战斗：s1751_mistling×1（§16.3），special 拉开卸货闸（athletics DC10，成功 end:win，失败自己受 1d4 钝击）
       { text: '（待写·战斗胜）守着车沿把人拉上来', goto: 'p_wuhyun_06' },
       // 败或逃：另有 hp -2，由正文作者补
       { text: '（待写·战斗败）守着车沿把人拉上来', goto: 'p_wuhyun_06' },
@@ -72,7 +72,7 @@ export const SCENES = {
     id: 'p_wuhyun_06',
     title: '交出来的锁链',
     loc: '剑虚寺前院', date: '1750年12月17日',
-    text: ['（待写）一句话提要：剑虚寺门上两条直线相交，院墙有黑剑浮雕。狭间玄仲接待主角，交出领用数和牵车的锁链，指着主庙封令说深处的供气装置归看守负责。内庙不开放，宝石仍灭。'],
+    text: ['（待写）一句话提要：剑虚寺门上两条直线相交，院墙有黑剑浮雕。希纳加·卡西拉接待主角，交出领用数和牵车的锁链，指着主庙封令说深处的供气装置归看守负责。内庙不开放，宝石仍灭。'],
     first: ['codex temple_jianxusi', 'codex genchu', 'codex azjakuma', 'codex devouring_path'],
     choices: [
       { text: '（待写）逐项记录他说已经交出的东西', effects: ['rep tianlou +1'], goto: 'p_wuhyun_07' },
@@ -84,7 +84,8 @@ export const SCENES = {
     id: 'p_wuhyun_07',
     title: '缺额由谁签',
     loc: '剑虚寺外军需棚', date: '1750年12月19日',
-    text: ['（待写）一句话提要：玄仲的领用单和军需官的运货册加起来对不上数，有人提议把差额记作受潮损耗。主角查领用时刻，或拒签损耗并把两份记录送往天楼。主角知道寇拉希在库账外被另行调动。'],
+    text: ['（待写）一句话提要：希纳加的领用单和军需官的运货册加起来对不上数，有人提议把差额记作受潮损耗。主角查领用时刻，或拒签损耗并把两份记录送往天楼。主角知道寇拉希在库账外被另行调动。'],
+    // 本场不推进 q_main，序章停在第 1 阶段，到 a1_01 再推进（二-19）。
     choices: [
       // 检定：insight DC11
       { text: '（待写·检定成功）对照三人的领用时刻', effects: ['rep dragon +1'], goto: 'p_wuhyun_08' },

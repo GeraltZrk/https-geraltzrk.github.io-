@@ -3016,7 +3016,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "王庭",
    "text": [
     "此后五十年，坎诺的君王加冕都到卡斯托纳斯来，等你点头。帝国的皇帝来过，洛伦特的国王也来过，没有一位带着兵。",
@@ -3025,7 +3025,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "断链日",
    "text": [
     "你话音落下的时候，从白墙到维特斯克的码头，东坎诺的链子都开了。正史里，维特斯克的码头到 1520 年代会明码标价卖兽人。这座码头后来一个人也没有卖过，卖的是长者郡的牲口和艾伦河两岸的麦子。",
@@ -3034,7 +3034,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "一季",
    "text": [
     "第二年，东坎诺收了二十年来的第一季麦子，卡斯托纳斯在南门外盖了三座新仓，氏族的车和人类的车排在同一条队里。十年后，这座城的人口翻了五倍。",
@@ -3043,7 +3043,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "没有打起来的仗",
    "text": [
     "1519 年，昂特拉斯没有人写宣言。1520 年不用再开会，那次会早就开过了。1572 年没有十字军。1620 年和 1675 年的两场科琳战争没有打，本该死在那两场仗里的人，各自过完了一辈子。1560 年起本该下二十年的红雨，一滴也没有落。",
@@ -3051,7 +3051,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line && !flag.gurzan_soul_taken && !flag.gurzan_buried && !flag.gurzan_returned",
+   "if": "flag.gd_line && !flag.gurzan_soul_taken && !flag.gurzan_buried && !flag.gurzan_returned",
    "title": "熊心",
    "text": [
     "古尔赞活到了 1491 年，死在长者郡，受的是归尘礼。正史里他会在 1472 年被人砍掉剩下的那只手，魂被收进罐子。他那只手一直在，嗜血者氏族也没有散，每年银现月 4 日的氏族聚会成了东坎诺最大的牲口集。",
@@ -3070,7 +3070,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "躺下的",
    "text": [
     "从那一天起，东坎诺再没有一具白骨站起来过。正史里，死灵法师瓦丽娜会拿死人建起埃斯蒂尔王国，法师骑士洛朗会成为东坎诺的第一个巫师王。这两件事都没有发生。洛朗腰上的皮扣一直空着，他晚年在科琳塔尔教年轻人用剑。",
@@ -3078,7 +3078,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "晨祷",
    "text": [
     "{?met.tan:阿坦活到了九十多岁。他每天清晨念四十一句，一句不少，每天都有人应。|万神道的祭司每天清晨念四十一句，一句不少，每天都有人应。}五十年后，各殿新入门的小祭司已经不知道这篇祷词曾经只念到四十句。",

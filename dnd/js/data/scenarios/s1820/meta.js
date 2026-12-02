@@ -2839,7 +2839,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "椅子",
    "text": [
     {
@@ -2858,7 +2858,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "吩咐",
    "text": [
     "天使办完了你吩咐的两件事，拆了帐篷，排好了队，然后回来问第三件。你说没有了。他们商量了一夜，决定把“没有了”也当成一件吩咐来办：从此浅滩上不扎帐篷，墙外不留人{?flag.serian_porter:，门口只留一个扶门的|}。",
@@ -2867,7 +2867,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "十二比零",
    "text": [
     "第十二次泛神会议的公文只有五个字：“升格者，在世”。在这以前，从凡人升上去的神全是死后追认的，会议的档案里从来没有“在世”这个词，这两个铅字是书记官现刻的。",
@@ -2876,7 +2876,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line && !flag.partner_dead",
+   "if": "flag.gd_line && !flag.partner_dead",
    "title": "龙",
    "text": [
     "青铜龙阿赫特回了阿拉莫莱。{?flag.gd_dragon_mount:他把你一直送到铸炉街口才走，落地时压坏了一盏路灯，第二天派人送来了赔款，一枚钱也不少。|}哈赫普拉的祭司从前要点两盏灯，一盏点给从不露面的神，一盏点给坐在将军们中间的那个人。如今他们只点一盏，他天天自己去看。",
@@ -2885,7 +2885,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "进项",
    "text": [
     "共和国的预算里从前有一行“神迹，杂项”，哪个部门都不肯认领。如今它是一个正经科目，排在关税前面。公司的账由埃塔来记，那一年的年终结算她只写了三行：“资产：神一位。折旧：无。进项：见全表。”",
@@ -2894,7 +2894,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line && met.middlesday",
+   "if": "flag.gd_line && met.middlesday",
    "title": "不是这一位",
    "text": [
     "世上的芯核是同一夜醒的。醒来的机器问的第一件事都一样：是谁造了我们。七号线的机器来问礼拜三，因为它醒得最早。",
@@ -2903,7 +2903,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "五十年",
    "text": [
     "五十年后，卡斯托纳斯塔顶的八个席位重新坐满了，梨林不施术也有收成。妖精界那片海归平潮庭，没有一条抽气船到过那里。位面没有标价，魂炉和血税只在课本的注释里出现。",

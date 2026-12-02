@@ -57,18 +57,18 @@ for (const k of Object.keys(byKind)) p(`- **${k}**：${byKind[k].map((i) => `\`$
 p();
 const ports = Object.entries(ART.portraits).filter(([, v]) => !v.npc);
 const sets = {};
-for (const [key, v] of ports) {
-  const race = v.race || key.split('_')[0];
-  const role = key.startsWith(race + '_') ? key.slice(race.length + 1) : key;
-  (sets[race] ||= new Set()).add(role.replace(/_f$/, '') + (role.endsWith('_f') ? '（有女）' : ''));
-}
+for (const [key, v] of ports) (sets[v.race || key.split('_')[0]] ||= []).push(key);
 p(`## 头像（${ports.length} 张）`);
 p();
-p('头像 key 的写法是 `<图集>_<角色>`，女性在后面加 `_f`，例如 `sun_elf_court_mage_f`。下表每个图集列出有哪些角色，标“有女”的另有 `_f` 版本。准确的清单在 `dnd/js/data/art.js` 的 `ART.portraits`。');
+p('多数头像的 key 是 `<图集>_<角色>`，女性在后面加 `_f`，例如 `sun_elf_court_mage` 和 `sun_elf_court_mage_f`。下表每个图集列出有哪些角色，标“有女”的另有 `_f` 版本。有的图集不照这个规则，表里直接给出完整的 key，照抄就行。准确的清单在 `dnd/js/data/art.js` 的 `ART.portraits`。');
 p();
-for (const [race, roles] of Object.entries(sets)) {
+for (const [race, keys] of Object.entries(sets)) {
+  if (!keys.every((k) => k.startsWith(race + '_'))) {
+    p(`- \`${race}\`（不照规则，下面是完整的 key）：${keys.map((k) => '`' + k + '`').join('、')}`);
+    continue;
+  }
   const merged = {};
-  for (const r of roles) { const base = r.replace('（有女）', ''); merged[base] = merged[base] || r.includes('有女'); }
+  for (const k of keys) { const role = k.slice(race.length + 1); const base = role.replace(/_f$/, ''); merged[base] = merged[base] || role.endsWith('_f'); }
   p(`- \`${race}\`：${Object.entries(merged).map(([r, f]) => r + (f ? '（有女）' : '')).join('、')}`);
 }
 console.log(out.join('\n'));

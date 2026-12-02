@@ -78,7 +78,7 @@ export const SCENES = {
       {
         text: '拐进镣棚，把里面的寇拉希镣一副一副掰开',
         once: true,
-        effects: ['flag gd_chains_broken', 'flag god_broke_chain', 'world folk +1', { if: 'party.kazu', then: ['approval kazu +2'] }],
+        effects: ['flag gd_shed_freed', 'flag god_broke_chain', 'world folk +1', { if: 'party.kazu', then: ['approval kazu +2'] }],
         result: [
           '镣棚里锁着二十一个会法术的大地精。寇拉希是黑魔晶打的镣，锁得住法术，也锁得住侠客外放的气，钥匙只在管镣的军官手里。你没有去找钥匙。你把镣一副一副掰开，在地上摆成了一排。',
           '看守不敢离岗，站在门口看你掰完了二十一副。最里面的老法师揉着手腕，问现在他们该去哪里。你说想去哪里都行。他想了很久，说这句话他有四十年没有听过了，得先坐一会儿。',

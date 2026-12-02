@@ -491,7 +491,7 @@
   "gd_early",
   "gd_siege",
   "gd_late",
-  "gd_chains_broken",
+  "gd_chains_broken", "gd_shed_freed",
   "gd_bloodsong_free",
   "gd_sir_free",
   "gd_moguwon_axe",

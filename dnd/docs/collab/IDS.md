@@ -78,7 +78,7 @@
 
 ## 头像（828 张）
 
-头像 key 的写法是 `<图集>_<角色>`，女性在后面加 `_f`，例如 `sun_elf_court_mage_f`。下表每个图集列出有哪些角色，标“有女”的另有 `_f` 版本。准确的清单在 `dnd/js/data/art.js` 的 `ART.portraits`。
+多数头像的 key 是 `<图集>_<角色>`，女性在后面加 `_f`，例如 `sun_elf_court_mage` 和 `sun_elf_court_mage_f`。下表每个图集列出有哪些角色，标“有女”的另有 `_f` 版本。有的图集不照这个规则，表里直接给出完整的 key，照抄就行。准确的清单在 `dnd/js/data/art.js` 的 `ART.portraits`。
 
 - `ashhana_lizardfolk`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
 - `black_orc`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
@@ -88,7 +88,7 @@
 - `caamas`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
 - `dwarven`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
 - `exodus_goblin`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
-- `human`：gen_human_knight（有女）、gen_human_knight_m、gen_human_mage（有女）、gen_human_mage_m、gen_human_rogue（有女）、gen_human_rogue_m
+- `human`（不照规则，下面是完整的 key）：`gen_human_knight_f`、`gen_human_knight_m`、`gen_human_mage_f`、`gen_human_mage_m`、`gen_human_rogue_f`、`gen_human_rogue_m`
 - `giantkind`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
 - `gnoll`：army_reformer（有女）、artist（有女）、commandant（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）
 - `gnome`：army_reformer（有女）、artist（有女）、commandant（有女）、court_mage（有女）、diplomat（有女）、grand_captain（有女）、inquisitor（有女）、natural_scientist（有女）、navigator（有女）、philosopher（有女）、spymaster（有女）、statesman（有女）、theologian（有女）、trader（有女）

@@ -3089,7 +3089,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "主位",
    "text": [
     {
@@ -3107,7 +3107,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line && !flag.gd_late",
+   "if": "flag.gd_line && !flag.gd_late",
    "title": "没有来的那一年",
    "text": [
     "1040 年卡斯坦月 3 日，渡鸦山那座坟当天填了土。守墓人的女儿阿德蕾西娅接了父亲的差事，没有当扈从，没有带十字军，一辈子没有拿过剑，活到了七十九岁。",
@@ -3115,7 +3115,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line && flag.gd_late",
+   "if": "flag.gd_line && flag.gd_late",
    "title": "最短的一夜",
    "text": [
     {
@@ -3134,7 +3134,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "神号",
    "text": [
     "泛神会议承认你的那一次，会议记录只有一页，是历次会议里最短的。书记官在页边注了一句：无人弃权，无人要求再议。",
@@ -3142,7 +3142,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "开箱",
    "text": [
     "伊贝瓦尔的亲王伊贝尼昂说过，上一次有神在场，精灵丢了一块大陆。这一次他把十一口箱子全开了。月火号的排钟挂进了拉尔桑的钟楼，拉尔桑的城墙没有再砌高。",
@@ -3150,7 +3150,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "不带缰绳的山",
    "text": [
     "每一代都有人去爬试炼山。走完十道试炼的人在干净的石头上立誓，没有谁牵得动。那个字还有人记得，念出来只是一个字，烛火不动。",
@@ -3162,7 +3162,7 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && flag.gd_line",
+   "if": "flag.gd_line",
    "title": "活着的神怎么过日子",
    "text": [
     "头几年，每天都有人来求你办事：断田界，治牙疼，给孩子起名。你办了一些。后来各国商量出一个规矩：凡是五条约文管得了的事，不许拿去烦神。这条规矩没有写进约里，可是人人都守。",

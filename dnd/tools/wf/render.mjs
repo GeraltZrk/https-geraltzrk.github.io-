@@ -1,7 +1,7 @@
 // Render each part of a scenario as plain reading text, and lint every string against the v3 rules.
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { HARD, SOFT, TEMPL, hits, strip, choppy, runon } from './lint-v3.mjs';
-const [id, outDir] = process.argv.slice(2); const dir = path.resolve('js/data/scenarios', id);
+const [id, outDir] = process.argv.slice(2); fs.mkdirSync(outDir, { recursive: true }); const dir = path.resolve('js/data/scenarios', id);
 const plan = JSON.parse(fs.readFileSync(path.join(dir, 'plan.json'), 'utf8'));
 const CJK = /[一-鿿]/; const SKIPK = new Set(['id', 'if', 'goto', 'next', 'art', 'skill', 'alt', 'portrait', 'ending', 'enemies', 'allies', 'effects', 'first', 'then', 'else', 'tag', 'flag']);
 const label = (p) => { const s = p.join('.'); let m;

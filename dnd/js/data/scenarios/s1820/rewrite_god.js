@@ -170,7 +170,7 @@ export const SCENES = {
       { speaker: '塞瑞安', text: '再过几十年，外面用光了，世上就只剩我这一口井。到那时我把门开一条缝，按我的价钱放。你来早了。坡下那些长翅膀的，外面让人拜了三千年的那头龙，加在一起也经不起我握一下手。请把门带上。' },
       '他在椅子上握了一下手。浅滩暗了。四十一个天使齐齐跪倒，这一次不是自愿的。{?flag.gd_dragon_mount:坡下的阿赫特张开嘴，连一个火星也没有吐出来，三千岁的龙往后退了一步。|}别摇身上的光灭了，她从你肩上滑下来，你伸手接住了她。水、白沙、长墙，一样接一样没了颜色。这是他每天在做的事，一千八百年来没有停过，今天做在了你眼前。',
     ],
-    first: ['level 10', 'codex c_gate'],
+    first: ['codex c_serian', 'codex c_black_bar', 'level 10', 'codex c_gate'],
     choices: [
       { text: '站在门槛上不动，让他收', goto: 'gd_04b',
         result: [
@@ -200,6 +200,7 @@ export const SCENES = {
       { speaker: '塞瑞安', text: '总账不平。我做了一千八百年司库，这是第一次。我这一户，你打算怎么销？' },
     ],
     first: [
+      'codex c_forty',
       'quest q_knock done',
       { if: 'met.narwen && !flag.narwen_dead', then: ['quest q_narwen done'] },
     ],
@@ -256,6 +257,7 @@ export const SCENES = {
       '然后女王用她自己的嗓子补了一句，很短，从头到尾是她一个人说完的：我也附议。',
     ],
     first: [
+      'codex c_three_lines', 'codex c_second_age',
       'world press =10', 'world chains =0', 'world dove +3', 'quest q_summit done',
       { if: 'flag.gd_a1', then: ['date 1820年泪落月'] },
       { if: 'flag.gd_a2', then: ['date 1823年泪落月'] },

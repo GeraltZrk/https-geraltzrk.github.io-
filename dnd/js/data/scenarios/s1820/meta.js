@@ -1522,7 +1522,7 @@ export const META = {
   "soil_mended": "〔神〕把一个区的土永久治好了",
   "box_turned_blue": "〔神〕把一盒破魔弹变回了蓝的",
   "square_miracle": "〔神〕让排枪的子弹停在半空",
-  "fragment_hushed": "〔神〕碎片在你面前停过声",
+  "fragment_hushed": "〔神〕碎片当着你的面把那句话说全了",
   "tears_called": "〔神〕让流星多落过一回",
   "retainer_taken": "三年的预付款怎么花的：公司收下",
   "retainer_split": "三年的预付款怎么花的：按人头分了",
@@ -1724,10 +1724,7 @@ export const META = {
   "partner_signed": "阿赫特签了约",
   "keeper_narwen": "留在门前的是谁：娜尔雯",
   "keeper_self": "留在门前的是谁：主角自己",
-  "doors_flung": "〔神〕主角没用音叉走进漩涡，门从此合不上",
-  "seat_sat": "〔神〕神对那把椅子做了什么：坐下",
-  "seat_locked": "〔神〕神对那把椅子做了什么：进去，从里面锁上门",
-  "seat_carried": "〔神〕神对那把椅子做了什么：把椅子搬了出来",
+  "seat_sat": "〔神〕神在那把椅子上坐下，又站了起来",
   "rw_line": "走上了凡人改写线：公司要去把魔力讨回来",
   "rw_late": "是在天门前才决定拔闩的（晚入口）",
   "rw_tally_printed": "每年的流星数由史家会刊在历书上，署公司的名",
@@ -1780,10 +1777,10 @@ export const META = {
      "if": "!flag.article_heads",
      "text": "机械人算不算人，第七款只留了“另议”二字，交给新设的委员会处理。"
     },
-    "魔法成了人人可以申请的公用事业，余量足够用到本世纪结束，只是得排队。签约那天没有人举杯。条款究竟怎么解释，各国后来打了四十年官司。",
+    "魔法成了人人可以申请的公用事业，余量足够用到本世纪结束，只是得排队。签约那天没有人举杯，可那一年冬天，圣阿拉莉亚医院没有一个病区熄灯。配给的第一条是照公司那份汇总表写的。各国后来打了四十年官司，打的都是你们定下的条文。",
     {
      "if": "is.god",
-     "text": "配给局每年都在表上给你留一行。你一次也没去领，那一栏的数目始终空着。"
+     "text": "配给局每年都在表上给你留一行。那一行填的不是数目，是“不限”两个字。"
     }
    ]
   },
@@ -1803,8 +1800,20 @@ export const META = {
      "text": "1851 年，《泰卢姆传声报》采访了一位退役将军。记者问起那片海，他说：“那不过是一笔小投资。”"
     },
     {
+     "if": "flag.article_heads",
+     "text": "条约里有一条人头条款，是公司争来的：机械人按人头算，不按货算。"
+    },
+    {
+     "if": "flag.fx_pumps_paused || flag.siphon_taken",
+     "text": "抽气船上的抽工每天只干六个小时。这是那三天停泵谈下来的。"
+    },
+    {
+     "if": "!flag.article_heads && !flag.fx_pumps_paused && !flag.siphon_taken",
+     "text": "史家会的档案里存着公司十八年的全部报告。1871 年，有人照着这些报告重开了调查。"
+    },
+    {
      "if": "is.god",
-     "text": "卡拉桑尼给你的特许状编了零号。你没去领，这张纸便被装进镜框，挂上了董事会的墙。"
+     "text": "卡拉桑尼给你的特许状编了零号。行情牌第一行的价钱，是你那年让流星多落以后的价，后来再没有涨回去。"
     }
    ]
   },
@@ -1815,6 +1824,7 @@ export const META = {
    "text": [
     "门在你身后关上。此后四十年，无人再来敲门。",
     "各国仍握着破魔弹，去彼岸补充魔力的路却断了。到了 1870 年代，最后一点魔法耗尽。巫师王从此绝迹，面包师的儿子也能当面拒绝任何人。老海堤的结界陆续失效，石匠接手了修堤的活。",
+    "音叉是你亲手沉进海里的。妖精界那片海因此没有成为第二个巨魔湾，彼岸把这件事记在了公司名下。",
     "洛伦特王冠里的伊奥瑞尔话说到一半，没了声音。女王卡斯蒂娜等了一会儿，用自己的声音把后半句接了下去。",
     {
      "if": "world.chains <= 3",
@@ -1826,7 +1836,7 @@ export const META = {
     },
     {
      "if": "is.god",
-     "text": "有人上门求你让魔法再延续几年，你拒绝了。此后几十年，谁家的灯熄了，谁就来你门口留一根蜡烛。"
+     "text": "有个水手问你能不能把音叉捞回来。你捞了，放在他的枕边，用不用由他们自己定。"
     }
    ]
   },
@@ -1847,7 +1857,7 @@ export const META = {
     "和平维持了很久，掌权的家族代代相传。法师和他们认可的人大多过得安稳。机械人的法定身份是“魔杖的被监护人”。",
     {
      "if": "is.god",
-     "text": "托管会一直给你留着座位。你从未去过。每年都有人来擦那块写着“阁下”的名牌。"
+     "text": "托管会章程的第一条是你添的：法师不得凭法术治人。每年开会，这一条都要先念一遍。"
     }
    ]
   },
@@ -1857,14 +1867,14 @@ export const META = {
    "art": "ev_aakhet_dragon_smug",
    "text": [
     "青铜龙阿赫特签了条约，回到阿拉莫莱。哈赫普拉人等了四十五年，终于等到自己的神归来。",
-    "天下魔力都进了他的私藏。他爱听好话，也记仇。好在如今报上可以指名骂他，他还会给骂他的读者逐一回信。哈赫普拉的人再也不用等他回家了。",
+    "天下魔力都进了他的私藏。约上有一条是公司添的：他不得从人身上取魔力。这一条他一直守着，因为签字的时候你在场。他爱听好话，也记仇。好在如今报上可以指名骂他，他还会给骂他的读者逐一回信。哈赫普拉的人再也不用等他回家了。",
     {
      "if": "flag.struck_own_name",
      "text": "埃塔在章程上把你的名字划掉，却没涂去。按她记账的规矩，后来的人得看得见原来写了什么。"
     },
     {
      "if": "is.god",
-     "text": "他每年写信，都问你当年究竟怎么做到的。你回过许多种答案，他一个也不信。第二年，信照来。"
+     "text": "他写来的第一封信是道谢的。后来他每年写信，都问你当年究竟怎么做到的。你回过许多种答案，他一个也不信。"
     }
    ]
   },
@@ -1884,7 +1894,7 @@ export const META = {
     "你们这一敲，机械人的大觉醒提前了五十年。教会分裂了。一派说祂终于回家，另一派坚持那里从来只有一道门。",
     {
      "if": "is.god",
-     "text": "门始终敞着，你留在门外。每年都有人问你什么时候进去。你的回答年年不同。"
+     "text": "门始终敞着。排队的人问你门那边是什么，你带着排在第一个的人进去看了一回。"
     }
    ]
   },
@@ -1894,7 +1904,7 @@ export const META = {
    "art": "ev_priest_phantom",
    "text": [
     "两边隔着钥匙孔立约，门永远关闭。崩塌之城的长队一百多年来第一次往前挪动。活人宣誓不再点燃魂炉，条约也承认芯核具有人格。",
-    "按照约定，每年可用的魔法都会少一些。教会发表的训示也渐渐少了。",
+    "按照约定，每年可用的魔法都会少一些。教会发表的训示也渐渐少了。可是魂炉熄了，崩塌之城的队伍也动了，这两件事都是你隔着钥匙孔谈下来的。",
     {
      "if": "flag.angels_follow",
      "text": "随船回来的天使在新港租下一栋楼。房东问他们打算做什么生意。他们答了一个字：“等。”"
@@ -1909,7 +1919,7 @@ export const META = {
     },
     {
      "if": "is.god",
-     "text": "门后的声音记得你。它们开口时，总还先唤一声你的神号。"
+     "text": "门后的声音记得你。它们每天向你报一次数，开口时总先唤一声你的神号。"
     }
    ]
   },
@@ -1918,7 +1928,38 @@ export const META = {
    "subtitle": "第二魔法时代，元年",
    "art": "ev_big_star_in_sky",
    "text": [
-    "（待写）"
+    "魔法没有枯竭。1838 年，迟到者公司的队长走进天国的门，把先驱精灵的司库塞瑞安闩了一千八百年的那根黑闩亲手拔了出来，扛出了门外。两扇门全开了。被他收走的魔力回到人间，从此同天气一样归所有人，不归任何一家。",
+    "1834 年的大峰会没有分成赃。配给、禁令、特许三份草约，{?flag.rw_late:有一份执行了三年，在你返港的那个月作废了|没有一份付过表决}。通往别的位面的门没有按吨标价，魔法没有在 1870 年代熄掉。破魔弹用不着哪一国来禁：黑闩过门槛的那个晚上，它们自己全哑了，各国库里没打出去的那些，如今只是铅。",
+    "九方在阿兰蒂尔塔签的是公司的《三行约》。第一行，人不是货：机械人是人，追奴合同作废，谁也不得再从人身上取魔力。第二行，破魔弹禁绝。第三行，门归所有人。最后一栏签的是“队长”。巨魔湾联盟次年以四十一票对三十九票加入，一百万人在那一年走出了庄园。",
+    {
+     "if": "flag.serian_reaped",
+     "text": "塞瑞安跟着红衣的办事员去了崩塌之城。他那一笔销掉以后，停了一百多年的队伍开始往前挪。"
+    },
+    {
+     "if": "flag.serian_porter",
+     "text": "塞瑞安还在门口，一只手扶着左边那扇门。门没有再关过。"
+    },
+    {
+     "if": "flag.serian_judged",
+     "text": "塞瑞安的名字再没有人叫过。门里出来的人说起那一千八百年，只说“闩着的时候”。"
+    },
+    {
+     "if": "flag.rw_cost_arm",
+     "text": "你的右手从那天起握不紧东西，在约上签字用的是左手。这个价是你在门里自己认的，没有同谁讲过价。"
+    },
+    {
+     "if": "flag.rw_cost_year",
+     "text": "你的记忆里少了整整一年，补进了那本账。是哪一年，公司的出勤簿上查得到，你自己再也没有想起来。这个价是你当着司库的面自己认的。"
+    },
+    {
+     "if": "flag.rw_cost_wounded",
+     "text": "路上的硬仗里有人替公司受了重伤。公司把他们一个一个送回了家，药费记在公司账上，记到他们用不着为止。"
+    },
+    "后人把 1838 年叫作开闩之年，历书上是第二魔法时代的元年。你在历书里是“拔闩的人”，在铸炉街还是“队长”。公司叫了三百九十二年的“迟到者”，从这一年起有了下半句：迟到，可是到了。",
+    {
+     "if": "is.god",
+     "text": "这一路是你自己走去的。门后那把椅子你看过一眼，没有坐。魔力回到人间，没有经过哪一位神的手，连你的也没有。"
+    }
    ]
   },
   "seat": {
@@ -1927,31 +1968,17 @@ export const META = {
    "art": "load_17",
    "divine": true,
    "text": [
+    "魔法没有枯竭。{?flag.gd_a1:1820 年，|}{?flag.gd_a2:1823 年，|}{?flag.gd_a3:1828 年，|}{?flag.gd_a4:1834 年，|}{?flag.gd_f:1835 年，|}迟到者公司的队长独自走到天国的门前，把收了一千八百年魔力的司库塞瑞安请下了椅子，用两根手指拔掉了黑闩。世上少掉的魔力从此从你这里流出去，取之不尽，同天气一样归所有人。你没有变成困在屋里的一口井：你照样出门买烟，路灯一盏也不暗。",
     {
-     "if": "flag.seat_sat",
-     "text": "你坐上了神座。天使重新有了主人。人们对{god}的信仰再次化为魔力，任凭取用也不会枯竭。"
+     "if": "flag.gd_early",
+     "text": "1834 年那场分剩余魔力的大峰会没有开成，配给、禁令、特许三份草约从来没有人起草。卡拉桑尼的三条抽气船没有下过水，妖精界那片海没有被按吨标价。{?flag.gd_a1:康威尔广场上的那一排枪成了最后一次，此后再没有人为配给挨枪。|}{?flag.gd_a2:卡斯托纳斯塔下的四百一十箱窖藏一箱也没有磨成子弹。|}{?flag.gd_a3:文森顿的魂炉只烧过那一夜，炉里的十二颗芯核后来各自有了身子。|}后来那些年里本来要死的人，都活了下来。"
     },
     {
-     "if": "flag.seat_sat",
-     "text": "从前每一口让人抽取魔力的井，里面都困着一个人。如今你就是那口井。你一离开房间，天便暗下来。配给局只好替你排班。卡拉桑尼要求平等使用魔力，公司也修改章程，添了一位没有薪水的合伙人。"
+     "if": "flag.gd_late",
+     "text": "摆上桌的三份草约进了阿兰蒂尔塔档案柜最下面的一格{?flag.gd_f:，执行了一年的那一份就此作废|}。卡拉桑尼的三条抽气船被潮水原样送回了港，一个抽工也没有少。魔法没有在 1870 年代熄掉，位面没有被标价。机械人醒来的时候，法律已经写明他们是人。"
     },
-    {
-     "if": "flag.seat_locked",
-     "text": "你走进门内，亲手闩上了门。外侧的钥匙孔消失，碎片彻底熄灭。魔法在《静世纪》预言的时刻耗尽。门里的居民终于安全了，再没人能把他们当矿开采。"
-    },
-    {
-     "if": "flag.seat_locked",
-     "text": "公司的人在门外守了三天。最后，埃塔翻到名册上你的那一行，只写了四个字：“外勤，未归。”"
-    },
-    {
-     "if": "flag.seat_carried",
-     "text": "你从门里搬出那把椅子，放进旧斗兽场。门一直开着，门缝正好容得下一把椅子。"
-    },
-    {
-     "if": "flag.seat_carried",
-     "text": "共和国按财产分配选票，如今却要靠选举产生一位神。摄政王庭、科琳教和揭秘教都声称只有自己可以提名。你仍是神，可那把椅子已经不归你坐了。"
-    },
-    "第十二次泛神会议通过传音石投票，表决是否承认你的神格。双方只差几票。公文最后写道：“升格者，待其身故后追认。”"
+    "九方在你放到桌上的那一页纸上签了字。那是公司的《三行约》：人不是货，破魔弹禁绝，门归所有人。破魔弹用不着谁去查禁，黑闩一过门槛，世上的黑魔晶就全成了灰石头。天使照你的吩咐回了家。{?flag.gd_dragon_mount:三千岁的青铜龙阿赫特向你低了头，驮着你走完了最后一段路。|}{?flag.gd_dragon_home:三千岁的青铜龙阿赫特向你低了头，回阿拉莫莱看他那一万盏灯去了。|}第十二次泛神会议以十二票对零票承认了{god}，公文只有五个字：“升格者，在世”。没有一个人说僭主。",
+    "{?flag.gd_seat_gate:那把椅子留在门里，门开着，谁都可以去看。|}{?flag.gd_seat_shallows:那把椅子摆在天界的浅滩上，天使在那里换岗。|}{?flag.gd_seat_forgeway:那把椅子在铸炉街蜡烛铺的楼上，是公司的第五把椅子。|}{?flag.serian_reaped:塞瑞安在崩塌之城排队，那条队如今每天都往前走。|}{?flag.serian_porter:塞瑞安在门口扶着门，那扇门再也没有关过。|}{?flag.serian_judged:塞瑞安的名字从此没有人再叫。|}后人把这一年叫开闩之年，历书上是第二魔法时代的元年。公司叫了几百年的“迟到者”，从此有了下半句：迟到，可是到了。"
    ]
   }
  },
@@ -1968,6 +1995,7 @@ export const META = {
  },
  "epilogues": [
   {
+   "if": "!flag.rw_line && !flag.gd_line",
    "title": "流星",
    "text": [
     {
@@ -1976,7 +2004,7 @@ export const META = {
     },
     {
      "if": "world.tears <= 2",
-     "text": "最后一位在编的法师领了退休金，在铸炉街口支了个修钟的摊子。他说这是他这辈子第一件不靠咒语办成的事，经他手修好的钟倒是走得很准。"
+     "text": "最后一位在编的法师领了退休金，在铸炉街口支了个修钟的摊子。他说这是他这辈子第一件不靠咒语办成的事，经他手修好的钟倒是走得很准。摊子上的招牌是公司替他写的，只有三个字：“修得好”。"
     },
     {
      "if": "world.tears >= 3 && world.tears <= 5",
@@ -1997,6 +2025,7 @@ export const META = {
    ]
   },
   {
+   "if": "!flag.rw_line && !flag.gd_line",
    "title": "门",
    "text": [
     {
@@ -2038,7 +2067,7 @@ export const META = {
    ]
   },
   {
-   "if": "world.dove <= 3",
+   "if": "world.dove <= 3 && !flag.rw_line && !flag.gd_line",
    "title": "鸽子",
    "text": [
     {
@@ -2060,7 +2089,7 @@ export const META = {
    ]
   },
   {
-   "if": "world.dove >= 4",
+   "if": "world.dove >= 4 && !flag.rw_line && !flag.gd_line",
    "title": "鸽子",
    "text": [
     {
@@ -2082,6 +2111,7 @@ export const META = {
    ]
   },
   {
+   "if": "!flag.rw_line && !flag.gd_line",
    "title": "货与人",
    "text": [
     {
@@ -2103,6 +2133,7 @@ export const META = {
    ]
   },
   {
+   "if": "!flag.rw_line && !flag.gd_line",
    "title": "铅字",
    "text": [
     {
@@ -2111,7 +2142,7 @@ export const META = {
     },
     {
      "if": "world.press <= 3",
-     "text": "读到这篇论文的人不多，读了又肯信的更少。"
+     "text": "读到这篇论文的人不多。可论文的第一条脚注引的是迟到者公司的报告，后来的人都是顺着那条脚注找来的。"
     },
     {
      "if": "world.press >= 4 && world.press <= 6",
@@ -2124,7 +2155,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.line_castonath || flag.line_ancardia || flag.line_none",
+   "if": "(flag.line_castonath || flag.line_ancardia || flag.line_none) && !flag.rw_line && !flag.gd_line",
    "title": "东坎诺",
    "text": [
     {
@@ -2137,7 +2168,7 @@ export const META = {
     },
     {
      "if": "flag.line_none",
-     "text": "阿斯拉银行倒了。银行团的股东名册上，迟到者公司那一栏写着“勘测未签”，同行们拿这件事笑话了好几年。"
+     "text": "阿斯拉银行倒了。银行团的股东名册上，迟到者公司那一栏写着“勘测未签”，同行们为这件事笑了几年。卡斯托纳斯的第三席和第四席之间至今没有铁轨，城里人管那块空地叫“迟到者的路权”。"
     },
     {
      "if": "flag.hoard_sealed",
@@ -2158,7 +2189,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.crown_castine || flag.crown_ioriel || flag.crown_off",
+   "if": "(flag.crown_castine || flag.crown_ioriel || flag.crown_off) && !flag.rw_line && !flag.gd_line",
    "title": "洛伦特",
    "text": [
     {
@@ -2176,7 +2207,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.rector_erudite || flag.rector_zealot",
+   "if": "(flag.rector_erudite || flag.rector_zealot) && !flag.rw_line && !flag.gd_line",
    "title": "教廷",
    "text": [
     {
@@ -2194,7 +2225,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.ruling_cores || flag.ruling_both || flag.engine_licensed",
+   "if": "(flag.ruling_cores || flag.ruling_both || flag.engine_licensed) && !flag.rw_line && !flag.gd_line",
    "title": "巨魔湾",
    "text": [
     {
@@ -2212,7 +2243,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.spires_told || flag.spires_sold || flag.spires_kept",
+   "if": "(flag.spires_told || flag.spires_sold || flag.spires_kept) && !flag.rw_line && !flag.gd_line",
    "title": "南岸",
    "text": [
     {
@@ -2238,7 +2269,7 @@ export const META = {
    ]
   },
   {
-   "if": "flag.partner_known && !flag.sign_dragon",
+   "if": "flag.partner_known && !flag.sign_dragon && !flag.rw_line && !flag.gd_line",
    "title": "五成一",
    "text": [
     {
@@ -2264,6 +2295,7 @@ export const META = {
    ]
   },
   {
+   "if": "!flag.rw_line && !flag.gd_line",
    "title": "七号线",
    "text": [
     {
@@ -2277,7 +2309,7 @@ export const META = {
    ]
   },
   {
-   "if": "met.bura && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "met.bura && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "布拉",
    "text": [
     {
@@ -2323,15 +2355,11 @@ export const META = {
     {
      "if": "party.bura && flag.sign_keeper",
      "text": "每年一到泪落月，布拉就拎上一瓶酒到码头去，朝南边放一枪。"
-    },
-    {
-     "if": "party.bura && (flag.seat_sat || flag.seat_locked || flag.seat_carried)",
-     "text": "布拉每年给你写一封信，抬头写的是你的名字，从来不写神号。信里只说一件事：今年还有谁的饷欠着没发。"
     }
    ]
   },
   {
-   "if": "met.middlesday && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "met.middlesday && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "礼拜三",
    "text": [
     {
@@ -2344,7 +2372,7 @@ export const META = {
     },
     {
      "if": "flag.m_dormant && !flag.m_rewoken",
-     "text": "礼拜三还在公司的名单上。它的箱子放在埃塔办公室的角落里，上面盖着一块帆布，每到礼拜三，总有人去掸一回灰。"
+     "text": "礼拜三还在公司的名单上。它的箱子放在埃塔办公室的角落里，上面盖着一块帆布，每到礼拜三，总有人去掸一回灰。法庭的裁定里有它的名字，后来醒着的机器都是拿着那一页去登记的。"
     },
     {
      "if": "flag.m_rewoken && party.middlesday",
@@ -2385,15 +2413,11 @@ export const META = {
     {
      "if": "party.middlesday && flag.sign_keeper",
      "text": "礼拜三听得懂那扇门说的话。门前的轮值表上也有它的名字，排在每个礼拜三。"
-    },
-    {
-     "if": "party.middlesday && (flag.seat_sat || flag.seat_locked || flag.seat_carried)",
-     "text": "礼拜三告诉了那些醒过来的机器，造它们的到底是谁。它没有提你的名字。"
     }
    ]
   },
   {
-   "if": "met.guilhem && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "met.guilhem && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "吉列姆",
    "text": [
     {
@@ -2431,15 +2455,11 @@ export const META = {
     {
      "if": "party.guilhem && flag.sign_keeper",
      "text": "魔法照着计划一年比一年少。吉列姆索性把《催生术要则》改成了一本农书，第一章讲的是怎么看天。"
-    },
-    {
-     "if": "party.guilhem && (flag.seat_sat || flag.seat_locked || flag.seat_carried)",
-     "text": "吉列姆算过，你一共让多少个法师丢了饭碗。他把那个数抄在本子的第一页上，又在下面添了一句：“我也是其中之一。”"
     }
    ]
   },
   {
-   "if": "met.narwen && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "met.narwen && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "娜尔雯",
    "text": [
     {
@@ -2489,15 +2509,11 @@ export const META = {
     {
      "if": "flag.narwen_custodian && !party.narwen && !flag.keeper_narwen && !flag.narwen_dead",
      "text": "娜尔雯以保管人的身份，把碎片一路押回了阿兰蒂尔塔。她在交接单上签了字，又翻到背面添了一行：“途中鸣声，另册。”"
-    },
-    {
-     "if": "party.narwen && (flag.seat_sat || flag.seat_locked || flag.seat_carried)",
-     "text": "娜尔雯数到了零。她把本子合上，说她等的原来是另一个声音。说完她问你，今天想吃点什么。"
     }
    ]
   },
   {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "埃塔",
    "text": [
     {
@@ -2506,7 +2522,7 @@ export const META = {
     },
     {
      "if": "!flag.etta_left",
-     "text": "在账本的最后一页上，埃塔写下了公司的年龄：三百九十二年。下面一行是留给下一任秘书的话：“别信准时付款的人。”"
+     "text": "在账本的最后一页上，埃塔写下了公司的年龄：三百九十二年。下面一行写着：“本任队长经手的单子，没有一张是白跑的。明细见各卷。”再下面是留给下一任秘书的话：“别信准时付款的人。”"
     },
     {
      "if": "!flag.etta_left && flag.report4_lie",
@@ -2515,7 +2531,7 @@ export const META = {
    ]
   },
   {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "别摇",
    "text": [
     {
@@ -2537,7 +2553,7 @@ export const META = {
    ]
   },
   {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "老家",
    "text": [
     {
@@ -2603,7 +2619,7 @@ export const META = {
    ]
   },
   {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper || (flag.seat_sat || flag.seat_locked || flag.seat_carried))",
+   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
    "title": "章程",
    "text": [
     {
@@ -2633,34 +2649,14 @@ export const META = {
    ]
   },
   {
-   "if": "is.god",
-   "title": "票数",
-   "text": [
-    "第十二次泛神会议的票数是七比五。教廷连续写了三卷鉴定，末尾仍是这一句：“某一面相，待复核”。",
-    "东坎诺的胫甲们另投了一回，把你定成“科琳的同路人”，也是七比五。",
-    {
-     "if": "flag.council_called",
-     "text": "会议纪要的最后一句写的是：“升格者，待其身故后追认。”有人在页旁边问了一句：要是这人一直不死怎么办。这一条至今没人回答。"
-    }
-   ]
-  },
-  {
-   "if": "is.god",
+   "if": "is.god && !flag.rw_line && !flag.gd_line",
    "title": "果酱罐",
    "text": [
     "舱底区的摊子开始卖号称你亲手摸过的果酱罐，一金冠三个。小人国则把你的脸印在烟草罐上，可惜鼻子印大了。"
    ]
   },
   {
-   "if": "is.god",
-   "title": "杂项",
-   "text": [
-    "翻开共和国次年的预算表，能看到一个新增的支出项目，名称叫“神迹，杂项”。",
-    "埃塔的账上是这么记的：“资产，神一位。折旧，无。另见：排队、楼梯、投诉。”"
-   ]
-  },
-  {
-   "if": "is.god && met.middlesday",
+   "if": "is.god && met.middlesday && !flag.rw_line && !flag.gd_line",
    "title": "不是这一位",
    "text": [
     "新醒来的机器向礼拜三打听自己的创造者。它只答了一句：“不是这一位。”",
@@ -2675,15 +2671,292 @@ export const META = {
    ]
   },
   {
-   "if": "is.god && (flag.throne_sat || var.cult >= 4)",
-   "title": "两盏灯",
+   "if": "flag.rw_line",
+   "title": "数不过来",
+   "art": "ev_big_star_in_sky",
    "text": [
-    "阿拉莫莱的祭司在大殿门口争论了三年。“一盏灯派”坚持灯只能为龙点，“两盏灯派”认为也该为你点上一盏。",
-    "一位退了役的将军跟《泰卢姆传声报》谈了谈他对外行的看法。记者问他说的到底是谁，他说：你知道是谁？"
+    "1841 年起，史家会的历书不再印泪落月的流星数。天文台的值夜员在那一栏里改写两个字：照常。",
+    {
+     "if": "flag.rw_tally_printed",
+     "text": "那一栏是 1820 年有人掏钱请史家会加印的。史家会一直没有把它撤掉，栏头上到今天还印着加印人的名字：迟到者公司。"
+    },
+    "1921 年，照推算，神谕之眼彗星该回来了。它没有来。那一年的那一栏写的还是“照常”，没有一个读者写信去问。"
    ]
   },
   {
-   "if": "is.immortal",
+   "if": "flag.rw_line",
+   "title": "灰石头",
+   "text": [
+    "拉姆斯盖特库里的四百万发破魔弹按铅价卖了。他的工厂从 1840 年起改造普通步枪和魔晶灯具。{?flag.rw_ramsgate_hat:第一批灯他送了一盏到铸炉街，附的字条上写着：货到付款，不赊。|灯卖得比子弹好，这句话他到死也没有承认。}",
+    {
+     "if": "!flag.rw_late && (flag.lianne_freed || flag.lianne_supplied)",
+     "text": "莉安娜请大夫把肩里的三粒寇拉希取了出来。三粒灰石子，她拿来压信纸。"
+    },
+    "1848 年，康威尔选出的议员是一个面包师的儿子。他对巫师说过不，对将军也说过不，手里没有一颗破魔弹。门开以后，巫师能用的魔力并不比他炉子里的多。"
+   ]
+  },
+  {
+   "if": "flag.rw_line",
+   "title": "人头",
+   "text": [
+    "1839 年，巨魔湾联盟以四十一票对三十九票加入《三行约》，一百万人获释。文森顿的魂炉拆了，炉里的十二颗芯核各自有了身子。当年有个崖下的兽人在投票站外排了一上午的队，没有投成。这一次他投了。",
+    "世上的芯核是在开闩那一夜同时醒的。它们醒来的时候，法律已经写明它们是人。七号线的七八三抬起头，问今天礼拜几。领班答了，然后拿出登记簿，问它想叫什么名字。",
+    "共和国在同一年办了拖了二十九年的公投。魔晶压不住选票了，陆军部那份“暂缓名单”成了废纸，没有哪一支行刑队在清晨列过队。"
+   ]
+  },
+  {
+   "if": "flag.rw_line",
+   "title": "门里出来的人",
+   "art": "load_3",
+   "text": [
+    "四十个守门人出了门，各走各的路。他们的名字回到了自己手里，没有一个人把名字告诉报馆。托丽丝回了教廷的塔，带出来两本东西：一本是司库的账，一本是她在门里一天一道刻下的日子，一百六十九年没有漏过一天。",
+    "天使都回了家，浅滩上的帐篷一顶也没有剩。崩塌之城的队伍在 1851 年排空了，红衣的审计合上簿子，据说休了一天假。",
+    {
+     "if": "flag.serian_reaped",
+     "text": "塞瑞安排在那条队的最后一个。办事员说他的手续最长，一千八百年的利息得一年一年算。"
+    },
+    {
+     "if": "flag.serian_porter",
+     "text": "塞瑞安还扶着左边那扇门。朝圣的人从他面前经过，有人问他后不后悔。他说他只是算错了一笔。门没有再关过。"
+    },
+    {
+     "if": "flag.serian_judged",
+     "text": "塞瑞安后来去了哪里，没有人记下来。门里出来的人提起那些年，只说“闩着的时候”，从不提人。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line",
+   "title": "没有标价的海",
+   "art": "load_20",
+   "text": [
+    "卡拉桑尼的三条抽气船拆了卖废铁。抽工们领到了赔偿，按人头，按年数。蓝肺这个病名在 1850 年以后的医书里只剩一条脚注。",
+    "妖精界那片海归平潮庭，同人间往来照合同办，账目年年公开。别的位面也是一样。没有哪一片海成了第二个巨魔湾。",
+    "领航员诺罗家的账上记着那片海“欠七条船”，那是他们家几代领航人折在漩涡里的。平潮庭认这笔账，一年还一条，1845 年划掉了最后一行。"
+   ]
+  },
+  {
+   "if": "flag.rw_line && !flag.rw_late && flag.partner_goes_home",
+   "title": "他说了输",
+   "art": "ev_dragon_fly",
+   "text": [
+    "阿赫特回了阿拉莫莱。哈赫普拉人为他点着的一万盏灯，终于有人看了。他进宫那天走了一圈，嫌宫殿修得小。",
+    "他还是公司的大股东，分红照收，对钱守信。1851 年，《泰卢姆传声报》的记者问他这辈子输过没有。他说泽拉特是平手，别的也都是平手，只有 1838 年门前那一次不是。"
+   ]
+  },
+  {
+   "if": "flag.rw_line",
+   "title": "五十年",
+   "text": [
+    "1888 年，学校的课本把 1838 年以前的那些年叫作“泪尽年代”，把那一年的事叫作“开闩”。卡斯托纳斯的八个王家巫师席位重新坐满了。梨林不施术也有收成。揭秘教把“天国上了锁”那条教义改成了四个字：天国开着。",
+    "铸炉街蜡烛铺楼下的铜招牌，上半截磨得发亮，下半截是 1838 年补刻的，新旧到今天还分得出来。孩子们路过，都会念下半句。",
+    {
+     "if": "var.rw_fleet >= 4",
+     "text": "当年跟船的人每年泪落月回铸炉街聚一次，屋顶坐不下，就坐到街上。来的老人一年比一年少，他们带来的孙辈一年比一年多。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line && met.bura",
+   "title": "布拉",
+   "text": [
+    {
+     "if": "party.bura",
+     "text": "补发的十一个月军饷，布拉一枚也没有花在自己身上。她拿这笔钱在铸炉街口盘下一间假肢铺，兽人、人类、机械人的活都接，一个价。共和国后来在军饷条例里添了一句话，是她说了二十八年的那一句：人人一样。"
+    },
+    {
+     "if": "!party.bura",
+     "text": "布拉不在船上。补发的十一个月军饷寄到了她留下的地址，信封上写的还是 1810 年的番号。她回了一张收条，背面有一行字：听说了。干得不坏。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line && met.middlesday",
+   "title": "礼拜三",
+   "text": [
+    {
+     "if": "party.middlesday",
+     "text": "礼拜三是共和国第一个按“人”登记的机械人。登记员问它姓名，它报了很久：除了“礼拜三”，它把自己从出厂起用过的每一个编号都报上了，说那些也是它。那一栏写出了格子，登记员没有让它删。"
+    },
+    {
+     "if": "!party.middlesday",
+     "text": "礼拜三没有上船。开闩那一夜，它在别处同世上所有的芯核一起听见了。后来它给公司寄来一张登记证的抄件，种类一栏写的是“人”，姓名一栏很长，末尾添了五个字：迟到者公司。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line && met.guilhem",
+   "title": "吉列姆",
+   "text": [
+    {
+     "if": "party.guilhem",
+     "text": "吉列姆回了梨林，看了一季不靠咒语的收成，比往年少了一成半。他在林子旁边盖了一座塔，收学生不问出身，第一届有一半是做工人家的孩子。第一堂课他说：理论上谁都学得会。实际上也是。"
+    },
+    {
+     "if": "!party.guilhem",
+     "text": "吉列姆没有上船。门开的那天他在梨林施了一道催熟的咒，施完才发现一粒魔晶也没有用掉。后来他在林子旁边盖了一座塔，收学生不问出身。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line && met.narwen",
+   "title": "娜尔雯",
+   "text": [
+    {
+     "if": "party.narwen",
+     "text": "托丽丝回塔的那天，娜尔雯合上了她记了一百七十二年的那个本子。最后一行只有三个字：有人接。第二天她开了第二本，第一页记的是今年的事。"
+    },
+    {
+     "if": "!party.narwen && !flag.narwen_dead",
+     "text": "娜尔雯不在船上。托丽丝回塔的那天，她在塔门口等着，手里举着一盏灯。两个人在门口站了很久，后来是托丽丝先开的口，报的是日期。"
+    },
+    {
+     "if": "!party.narwen && flag.narwen_dead",
+     "text": "娜尔雯没有等到这一天。托丽丝回塔以后，找出她留下的那个本子，在最后一页替她添了一行：有人接。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line",
+   "title": "埃塔",
+   "text": [
+    {
+     "if": "!flag.etta_left",
+     "text": "埃塔在总账上给《三行约》单开了一页。应收那一栏，她写了一个字：无。她当了九十四年秘书，这个字是第一次写，写完看了很久，没有涂掉。"
+    },
+    {
+     "if": "flag.etta_left",
+     "text": "埃塔离开公司以后，总账换了人记。《三行约》那一页的应收栏里写着一个“无”字，笔迹学的是她的。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line && !flag.jar_sold",
+   "title": "别摇",
+   "text": [
+    "别摇每年泪落月回一次铸炉街，在那只空罐子里住一夜，盖子由她自己从里面拧上。她说她是来还那个“谢”字的。",
+    "还了五十年，照她的算法才还了一半。公司的人问过剩下的一半怎么办。她说：记总账上。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line",
+   "title": "椅子",
+   "text": [
+    {
+     "if": "flag.gd_seat_gate",
+     "text": "那把椅子留在天门里。门开着，没有闩，常有天使进去掸灰。最初几年去看它的人很多，托拉普里亚卡的领航员为此专门排了船期。看过的人回来都说同一句话：木头的，漆掉了一块，坐上去什么事也没有。五十年后去的人少了，课本上有它的一幅插图，画得比真的气派。"
+    },
+    {
+     "if": "flag.gd_seat_shallows",
+     "text": "那把椅子摆在天界的浅滩上，成了天使换岗的地方。十年里它往白沙里陷了一寸，天使给它垫了一块石板。断过翅膀的那位定了一条规矩：站岗的可以靠着它，不可以坐。五十年里这条规矩只破过一次，破例的是他自己，挑的是没有人看见的时候。"
+    },
+    {
+     "if": "flag.gd_seat_forgeway",
+     "text": "那把椅子在铸炉街蜡烛铺的楼上。埃塔把它记在器材账上：十五号，木椅一把，不折旧。十年里来公司谈事的客人坐过它的不下千人，其中有三位大使、一位女王和一个送煤的。五十年后公司换过两次地板，五把椅子一把也没有换，还是没有两把一样高。"
+    },
+    "{god}自己很少坐它。魔力照流，同椅子上有没有人没有关系，这一点如今印在每一本入门课本的第一页。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line",
+   "title": "吩咐",
+   "text": [
+    "天使办完了你吩咐的两件事，拆了帐篷，排好了队，然后回来问第三件。你说没有了。他们商量了一夜，决定把“没有了”也当成一件吩咐来办：从此浅滩上不扎帐篷，墙外不留人{?flag.serian_porter:，门口只留一个扶门的|}。",
+    "崩塌之城的队伍三年就排空了。那排一百多年没有人坐的桌子后面，如今天天有办事员当班。红衣的审计把簿子的第一页裁了下来，连同“代收”两个字和你的正楷签名一起装进框里，挂在城门口那四条规矩旁边。{?flag.serian_reaped:塞瑞安的号码是第三年叫到的。他交上去的那张纸条捏得很平整。|}",
+    "五十年后，死者到归寂领不用排队，当天到，当天办。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line",
+   "title": "十二比零",
+   "text": [
+    "第十二次泛神会议的公文只有五个字：“升格者，在世”。在这以前，从凡人升上去的神全是死后追认的，会议的档案里从来没有“在世”这个词，这两个铅字是书记官现刻的。",
+    "揭秘教廷为你写过三卷鉴定，每一卷的末句都是“某一面相，待复核”。第四卷只有一页，末句是：“本人，已见。”十年以后，教廷把“天国上了锁”那一条教义改成了“天国开着”，表决只用了一个上午。",
+    "舱底区的摊子上卖你摸过的果酱罐，一金冠三个。从前这种罐子全是假的。如今你每个月路过一次，顺手摸一排，摊主照章纳税。五十年后摊子传到了孙辈手里，价钱没有涨。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line && !flag.partner_dead",
+   "title": "龙",
+   "text": [
+    "青铜龙阿赫特回了阿拉莫莱。{?flag.gd_dragon_mount:他把你一直送到铸炉街口才走，落地时压坏了一盏路灯，第二天派人送来了赔款，一枚钱也不少。|}哈赫普拉的祭司从前要点两盏灯，一盏点给从不露面的神，一盏点给坐在将军们中间的那个人。如今他们只点一盏，他天天自己去看。",
+    "他每年来一封信。最初十年，信里问的是你当初怎么办到的。后来他不问了，信里只剩一句：今年泪落月来不来他那里看流星，他那里地势高。",
+    "有一年，《泰卢姆传声报》的记者问他这辈子输过没有。他说输过一次，对方连手都没有抬。记者又问其余的那些仗。他说其余的都是平手。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line",
+   "title": "进项",
+   "text": [
+    "共和国的预算里从前有一行“神迹，杂项”，哪个部门都不肯认领。如今它是一个正经科目，排在关税前面。公司的账由埃塔来记，那一年的年终结算她只写了三行：“资产：神一位。折旧：无。进项：见全表。”",
+    "第二年，巨魔湾联盟以四十一票对三十九票加入了《三行约》，一百万奴隶获释。共和国办成了拖欠多年的公投，魔晶从此压不住选票。安卡迪亚再也没有抽过法师的血。",
+    "十年以后，魔晶灯点到了穷人街上，炉膛里不烧芯核。拉姆斯盖特的厂子改造灯具和普通步枪，他逢人就说灯的利润薄，订单却没有断过。面包师的儿子照样敢对巫师说不：魔力人人用得上，法师同别人一样受《三行约》第一行的约束。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line && met.middlesday",
+   "title": "不是这一位",
+   "text": [
+    "世上的芯核是同一夜醒的。醒来的机器问的第一件事都一样：是谁造了我们。七号线的机器来问礼拜三，因为它醒得最早。",
+    "礼拜三的回答后来被抄在了工会的墙上：“（陈述。）不是这一位。这一位是把门打开的。（不确定。）造我们的是谁，我还在数。”",
+    "十年以后，机械人工会有四万名会员，会员证上的姓名栏比别的栏都长。五十年后，新醒来的机器在学校里读到这一段，课文的题目用的就是它那句回答。"
+   ]
+  },
+  {
+   "if": "is.god && flag.gd_line",
+   "title": "五十年",
+   "text": [
+    "五十年后，卡斯托纳斯塔顶的八个席位重新坐满了，梨林不施术也有收成。妖精界那片海归平潮庭，没有一条抽气船到过那里。位面没有标价，魂炉和血税只在课本的注释里出现。",
+    "课本把你动身以前的那些年叫“泪尽年代”，把你回来的那一年叫开闩之年，第二魔法时代从这一年算起。写你的那一节很短，因为事情前后只用了一趟外勤的时间。考试常考的一道题是：魔力为什么没有用完。标准答案只有一行。",
+    "铸炉街的人还是叫你队长。公司门口的铜牌磨掉的那一半，有人照原样补刻上了，下面多了一行小字：迟到，可是到了。"
+   ]
+  },
+  {
+   "if": "flag.rw_line || flag.gd_line",
+   "title": "老家",
+   "text": [
+    {
+     "if": "origin == 'anbennar'",
+     "text": "陆军部把十一个月的军饷足额补到了你名下，信封上写的还是 1810 年的番号。这次信封里多了一张纸，是公投的选票。"
+    },
+    {
+     "if": "origin == 'lorent'",
+     "text": "洛伦特女王给你写来一封信。从抬头到落款，是同一个人的笔迹，同一个人的口气。"
+    },
+    {
+     "if": "origin == 'concord'",
+     "text": "老家的镇议会为你开了第二十一次表决，把你欠的那四百金冠记成了：清讫，另欠人情一份。欠人情的是镇上。"
+    },
+    {
+     "if": "origin == 'unowned'",
+     "text": "厂里的器材账上，十四号和十五号那两行被划掉了。这两行改记在另一本簿子上，栏头是“成员”。"
+    },
+    {
+     "if": "origin == 'karshyr'",
+     "text": "老家的港口立了一块牌子，用四种文字写着同一句话：先问，再进。托拉普里亚卡的码头也把名字改回了本地的叫法。"
+    }
+   ]
+  },
+  {
+   "if": "flag.rw_line || flag.gd_line",
+   "title": "章程",
+   "text": [
+    {
+     "if": "faction == 'shield'",
+     "text": "公司的楼梯口挂了一块匾，上面只有三个字：先护人。写字的是那个第一次投上票的崖下兽人，他练了一个月。"
+    },
+    {
+     "if": "faction == 'seal'",
+     "text": "公司三百九十二年没有毁过约。九方商量《三行约》的正本交给谁保管，只商量了一刻钟。保管人一栏写的是：迟到者公司。"
+    },
+    {
+     "if": "faction == 'lantern'",
+     "text": "史家会把公司十八年的报告合订成了一册，编作第十四卷，署的是公司的名字。书名是《去看，回来说》。"
+    }
+   ]
+  },
+  {
+   "if": "is.immortal && !flag.rw_line && !flag.gd_line",
    "title": "1921 年",
    "text": [
     "泪落月又到了。按推算，彗星该在这一年重现。你带了一把椅子和一只空罐，独自上屋顶等。心里还记着四个名字。",
@@ -2691,7 +2964,16 @@ export const META = {
    ]
   },
   {
-   "if": "is.immortal && !is.god",
+   "if": "is.immortal && (flag.gd_line || flag.rw_line)",
+   "title": "1921 年",
+   "text": [
+    "1921 年泪落月。照推算，神谕之眼彗星该在这一年回来。你带了一把椅子和一只空果酱罐上屋顶，心里还记着四个名字。",
+    "流星还是数不过来。彗星没有来。天文台第二天发了一则三行的简讯，排在报纸第六版，没有一个读者写信去问。",
+    "屋顶上坐满了人，都带着毯子和野餐篮，没有一个认识你。有个孩子嫌你的椅子挡了视线，你往旁边挪了挪。"
+   ]
+  },
+  {
+   "if": "is.immortal && !is.god && !flag.rw_line && !flag.gd_line",
    "title": "名片",
    "text": [
     "那张没有地址的名片，每隔三十年又会寄来一次。纸倒一次比一次新，印的始终是那四个字：“幸会，同道”。",

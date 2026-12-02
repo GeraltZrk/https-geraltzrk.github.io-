@@ -115,7 +115,7 @@ export const SCENES = {
       { if: 'party.bura', speaker: '布拉', text: '那个卖子弹的说得在理。现在轮到我们说得在理了。' },
       { if: 'party.guilhem', speaker: '吉列姆', text: '授权书我替你起了个头：“兹授权迟到者公司代九方出海，追讨”。理论上，“追讨”后面该写欠账人的名字。我们先空着，回来再填。' },
     ],
-    first: ['flag rw_line', 'level 9', 'item +three_lines_draft'],
+    first: ['codex c_three_lines', 'flag rw_line', 'level 9', 'item +three_lines_draft'],
     choices: [
       {
         text: '把二十五年的账一笔一笔念给九方听',
@@ -206,6 +206,7 @@ export const SCENES = {
       { if: 'is.god', text: '码头上的人给你让出一条路。有人跪下，被旁边的人拉了起来：筑路工们说，队长不兴这个。' },
     ],
     first: [
+      'codex c_latecomer_fleet',
       'date 1835年卡斯坦月1日', 'loc 托拉普里亚卡港',
       'var rw_fleet +1',
       { if: G_STRIKE, then: ['var rw_fleet +1'] },
@@ -747,6 +748,7 @@ export const SCENES = {
       { if: 'is.god', text: '天使在门槛上等你吩咐，红衣的办事员捧着簿子等你过目{?!flag.rw_late && flag.partner_draw:，青铜龙走之前也问了一句往后听谁的|}。你说：回家。' },
     ],
     first: [
+      'codex c_black_bar', 'codex c_serian', 'codex c_forty',
       'loc 天门前', 'flag rw_gate_wide', 'flag mass_awakening', 'world tears =10', 'world doors =10',
       'item +black_bar_shard', 'xp 3000', 'hp full',
       { if: DRAGON, then: ['flag partner_goes_home', 'rep partner +2'] },
@@ -789,7 +791,7 @@ export const SCENES = {
       { cls: 'letter', text: '第三行，求真：门归所有人。魔力不归任何一家，不设特许，不设托管。彼岸的事照平潮庭的约办，账目年年公开。' },
       '九方的代表都把这一页看完了。有三方要求发言。',
     ],
-    first: ['date 1838年泪落月', 'loc 阿兰蒂尔塔 · 大厅', 'world press =10', 'world chains =1', 'world dove +2'],
+    first: ['codex c_second_age', 'date 1838年泪落月', 'loc 阿兰蒂尔塔 · 大厅', 'world press =10', 'world chains =1', 'world dove +2'],
     next: 'rw_09b',
   },
 

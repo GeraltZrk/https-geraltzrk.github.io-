@@ -10,7 +10,7 @@ export const ENEMIES = {
     hp: 10, ac: 11, init: 2, saves: S(-1, 2, 0, -2, 1, 0), xp: 25, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '冷雾触碰', hit: 3, dmg: '1d4+1', type: 'cold', multi: 1, weight: 3, text: '{name}贴着地面卷了过来。' },
+      { name: '冷雾触碰', hit: 3, dmg: '1d4', type: 'cold', multi: 1, weight: 3, text: '{name}贴着地面卷了过来。' },
     ],
   },
   s1751_ward_echo: {

@@ -9,9 +9,10 @@
 | 0 | 开场白发给 Neon 和 Astra，问清它们能不能克隆仓库、运行 Node.js、联网 | 项目主人 | 完成。Astra 按方式 A（能克隆，Node.js 24）。Neon 按方式 B（本地有 Node.js 18，不能联网克隆，读不到模组仓库），每步附资料包 |
 | 1 | 资料档案 `dnd/docs/research/17_rending_of_realms.md` | Neon | 完成。Claude 对照原始资料核查了 279 条，更正 25 处（第 13 节），又从模组和维基原文补了一节（第 14 节） |
 | 2 | 创作方向 `dnd/docs/design/s1751/design.md` | Claude | 完成。经过五轮审稿和核对，最后一轮把三种出身乘三个阵营的九条路线逐条走过，结论是可以写大纲 |
-| 3 | 大纲 `dnd/js/data/scenarios/s1751/BIBLE.md` | Astra | 等项目主人把 `PILOT.md` 第 3 步的话发给 Astra |
-| 4 | 审大纲，搭骨架 | Claude | 等第 3 步 |
-| 5 | 八个场景文件和图鉴 | Astra、Neon | 等第 4 步 |
+| 3 | 大纲 `dnd/js/data/scenarios/s1751/BIBLE.md` | Astra | 完成。十八节齐全，114 个场景，原样存在提交 8440dcf |
+| 4 | 审大纲，搭骨架 | Claude | 完成。九个角度审稿，意见见 `dnd/docs/design/s1751/bible_review.md`。主控按意见第一、二部分直接改进了大纲，骨架已提交，六个结局都证明走得到 |
+| 4b | 按审稿意见第三部分修订大纲 | Astra | 等项目主人把 `PILOT.md` 第 4 步之二的话发给 Astra。图鉴（第 5 步）不受影响，可以同时发给 Neon |
+| 5 | 八个场景文件和图鉴 | Astra、Neon | 图鉴可以先发。场景文件等第 4 步之二 |
 | 6 | 整合，跑验证 | Claude | 等第 5 步 |
 | 7 | 通读挑错 | Neon | 等第 6 步 |
 | 8 | 修订 | Astra | 等第 7 步 |

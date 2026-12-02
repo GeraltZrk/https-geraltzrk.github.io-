@@ -37,6 +37,7 @@
 | 2 | Claude | 把资料档案交给 Claude | Claude 提交创作方向 `design.md` |
 | 3 | Astra | 第 3 步的话 | 大纲 `BIBLE.md` |
 | 4 | Claude | 把大纲交给 Claude | Claude 审大纲，提交代码骨架 |
+| 4b | Astra | 第 4 步之二的话 | 修订过的大纲 `BIBLE.md` |
 | 5 | Astra、Neon | 第 5 步的话，八个文件各发一次，图鉴一次 | 八个场景文件，`codex.js` |
 | 6 | Claude | 把文件交给 Claude | Claude 整合，跑验证，生成阅读稿 |
 | 7 | Neon | 第 7 步的话，八个文件各发一次 | 八份问题清单 |
@@ -77,6 +78,19 @@
 
 把大纲交给 Claude。Claude 审过以后搭代码骨架并提交，再告诉你可以走第 5 步。大纲有要改的地方，Claude 会列出来，由你转给 Astra。
 
+## 第 4 步之二：修订大纲（发给 Astra）
+
+Claude 审完大纲，把意见写在 `dnd/docs/design/s1751/bible_review.md`。小的改动 Claude 已经直接改进了大纲，要重写场景的地方留给 Astra。把下面这段话发给 Astra：
+
+```
+你是《安本纳尔：命运之骰》项目的大纲作者。请先拉取分支 claude/anbennar-dnd-simulator-cqjo5l 的最新提交，再读 dnd/docs/design/s1751/bible_review.md 全文。
+任务：照审稿意见的第三部分修订大纲 dnd/js/data/scenarios/s1751/BIBLE.md。主控已经按第一、二部分直接改进了大纲，以改过的大纲为底稿。
+只改第三部分列出的场景条目，以及它们牵动的第 2、8、9、14、17、18 节的对应行。固定的 id、表、算法和十六条虚构不动。新标记照第 14 节的格式登记。
+完成后按 README.md 第 5 节交付。交付说明里逐条写这次改了哪些场景、新增了哪些标记，并附修订后 BIBLE.md 的 SHA-256。
+```
+
+收回以后交给 Claude。Claude 核对，更新骨架，再告诉你可以发第 5 步的场景文件。第 5 步的图鉴不受这次修订影响，可以先发给 Neon。
+
 ## 第 5 步：写场景和图鉴
 
 八个场景文件互不依赖，可以同时发。每个文件发一次下面这段话，把方括号换成表里对应的一行：
@@ -84,7 +98,7 @@
 ```
 你是《安本纳尔：命运之骰》项目的场景作者。请先读仓库 dnd/docs/collab/README.md 和 TASKS.md 里的“卡 W”，再按卡上的顺序读必读文件。
 任务：写剧本 s1751 的场景文件 dnd/js/data/scenarios/s1751/【文件名】，把里面的占位全部换成写好的场景。
-你的场景在大纲 BIBLE.md 的【大纲的哪一部分】。
+你的场景在大纲 BIBLE.md 的【大纲的哪一部分】。另读 dnd/docs/design/s1751/bible_review.md 的第四部分“给场景作者的提醒”。
 写完照 README.md 第 7 节自查，按第 5 节交付，并附交付说明。
 ```
 

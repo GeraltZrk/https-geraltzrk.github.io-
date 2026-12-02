@@ -221,7 +221,7 @@ export const SCENES = {
       { if: 'flag.rose_chain_freed', text: '那个脚踝上有疤的百夫长站在第二排。先锋酋长带头拿斧背敲盾的时候，他没有跟着敲。' },
       { if: "origin == 'tide'", text: '缺了一根獠牙的马布格站在第一排。他认出了你，冲你点了一下头，手里的矛没有放下。' },
       { if: 'party.ushka', speaker: '乌什卡', text: '那块石头我推不动，你也推不动。别跟他比力气，跟他比别的。' },
-      { if: 'is.god', speaker: '古尔赞', text: '我父亲当年也是刀枪不入的，直到他死的那一天。我走了二十七年，今天只想看一件事：你会不会流血。' },
+      { if: 'is.god', speaker: '古尔赞', text: '他们说刀砍不进你。我父亲当年也是这样，后来他死在了这道墙里面。我走了二十七年，今天只想看一件事：你会不会流血。' },
     ],
     first: ['date 1472年奈拉月6日正午', 'loc 卡斯塔诺白墙 · 南门外', 'codex duel_of_claims'],
     choices: [

@@ -4018,7 +4018,7 @@ export const SCENES = {
    {
     "if": "is.god",
     "speaker": "古尔赞",
-    "text": "我父亲当年也是刀枪不入的，直到他死的那一天。我今天来，就是想看看你会不会流血。"
+    "text": "刀砍不进的人，这块空地上已经死过一个，就是我父亲。我今天来，就是想看看你会不会流血。"
    }
   ],
   "first": [
@@ -5807,7 +5807,7 @@ export const SCENES = {
     "goto": "end_dookansday"
    },
    {
-    "text": "走到银瀑边，把这座城要回来",
+    "text": "走到兽人点火的银瀑边：独自从古尔赞手里把城要回来",
     "tag": "神",
     "if": "is.god && !flag.southgate_held && world.embers >= 8",
     "effects": [
@@ -5939,7 +5939,7 @@ export const SCENES = {
     "goto": "end_dookansday"
    },
    {
-    "text": "去万神道，把那把空椅子的事了结",
+    "text": "不等明年：先去了断兽人再来攻城的事，再了结神王空出的神位",
     "tag": "神",
     "if": "(flag.southgate_held || world.embers < 8) && is.god",
     "effects": [

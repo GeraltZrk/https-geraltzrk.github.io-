@@ -113,9 +113,10 @@ Claude 审完大纲，把意见写在 `dnd/docs/design/s1751/bible_review.md`。
 | `rewrite_mortal.js` | 第 12 节，凡人改写线 | Astra |
 | `rewrite_god.js` | 第 13 节，神的改写线 | Astra |
 
-图鉴发给 Neon：
+图鉴发给 Neon，附上 Claude 打好的资料包 `协作资料包-s1751-图鉴.zip`：
 
 ```
+附件是协作资料包，里面有仓库的快照和这次任务要用的原始资料。请先读压缩包根目录的“先读我.md”。
 你是《安本纳尔：命运之骰》项目的图鉴作者。请先读仓库 dnd/docs/collab/README.md 和 TASKS.md 里的“卡 C”。
 任务：写剧本 s1751 的图鉴 dnd/js/data/scenarios/s1751/codex.js，条目清单在大纲 BIBLE.md 的第 15 节。
 完成后按 README.md 第 5 节交付，并附交付说明。

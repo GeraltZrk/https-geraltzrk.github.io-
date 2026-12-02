@@ -422,7 +422,7 @@
 | `vijaya` | 毗阇耶（Vijaya） | 男 | `human`／`raheni` | `fighter` | `soldier` | 15 12 15 11 14 8 | perception、history | sir | `gen_human_knight_m` |
 | `devavati` | 提婆伐底（Devavati） | 女 | `human`／`raheni` | `wizard` | `noble` | 8 13 13 16 11 14 | arcana、insight | sir | `raheni_court_mage_f` |
 | `doda` | 多达·猪裔（Doda Boarborn） | 男 | `hobgoblin` | `fighter` | `soldier` | 15 13 16 10 13 8 | perception、survival | deserter | `hobgoblin_commandant` |
-| `oxa` | 奥克莎（Oxa） | 女 | `goblin` | `rogue` | `scribe` | 8 17 13 15 12 10 | stealth、sleight、perception、deception | deserter | `goblin_spymaster_f` |
+| `oxa` | 奥克莎（Oxa） | 女 | `goblin` | `rogue` | `scribe` | 8 17 13 15 12 10 | stealth、sleight、perception、deception | deserter | `exodus_goblin_spymaster_f` |
 
 **给玩家看的一句话和小传：**
 
@@ -1692,3 +1692,20 @@
 - 图鉴 36 条，场景表里的 `codex` 效果同 13.2 的表一一对应。任务 7 条，场景表里用到的阶段同 13.1 对得上。
 - 每幕的硬指标：战斗第一幕 5 场（1 场可选）、第二幕 4 场、第三幕 5 场（1 场可选）；检定各幕不少于 9 处；枢纽 `a1_07`、`a2_04`、`a3_05` 各带商店、长休和一次性选项；每幕都有出身、阵营、职业组、种族的专属选项和至少一处没有正确答案的抉择。
 - 没有做的事：没有搭代码骨架（`meta.js`、`plan.json`、六个场景文件、`index.js`），`scenarios/index.js` 也还没有登记这个剧本。`art.js` 没有仙界各邦和命令秩序的旗，三种出身暂时都不设旗。
+
+## 18 骨架说明
+
+搭代码骨架（`meta.js`、`plan.json`、`enemies.js`、`items.js`、六个场景文件、`index.js`）时对照引擎核过一遍，改动和取舍如下。
+
+1. **第 7 节，奥克莎的头像。** `art.js` 里没有 `goblin_spymaster_f`，地精的头像都以 `exodus_goblin_` 开头。表里已改成 `exodus_goblin_spymaster_f`。
+2. **同伴头像。** 圣经没有指定，骨架里定为：柳蘅 `halessi_court_mage_f`，罗怙 `gen_human_knight_m`，耆婆 `harimari_theologian`，雅泽 `hobgoblin_army_reformer_f`，卡祖 `hobgoblin_court_mage`。
+3. **三种出身都不设旗。** `ART.flags` 里没有仙界各邦、室利和命令秩序（R62）的旗，同 5.1–5.3 的说明一致。
+4. **`chained_mage` 的“镣环合上”。** 引擎没有“按概率空过一回合”的写法。骨架里写成三个动作：充能的火焰喷流，较弱的火星，再加一个几乎不伤人的“镣环”（抡铁链），效果相近。
+5. **`command_guard` 的寇拉希粉。** 引擎没有“一轮内不能施法”的状态。骨架里写成小额范围伤害，体质豁免失败附加“虚弱”两轮。写手可以在正文里交代法术和外放的气被压住了。
+6. **盾墙。** “身边有同伴时护甲 +2”照表里的办法用增益实现：`command_footman` 有一次给全队加“护盾”的动作，另带 `packTactics`。
+7. **`mist_mask`。** 引擎没有针对单一状态的豁免加成，写成豁免 +1、生存 +2。
+8. **`settlers_driven`。** 11.4 要求 `a3_10` 必设 `settlers_burned` 或 `settlers_spared`。把人赶走只烧屋的那一项，骨架里同时设 `settlers_spared` 和 `settlers_driven`。
+9. **`a3_12` 罗怙的去留。** 骨架里放在 `first`：在队且好感不低于 4 设 `raghu_stayed`，否则设 `raghu_west` 并离队。写手改成选项时，保证两者必设其一。
+10. **占位场景。** 六个场景文件现在是骨架，每场只有标题、去向和占位选项。枢纽 `a1_07`、`a2_04` 已经照计数器 `time` 接好。占位选项设全了第 12 节的每一个标记，神格标记放在 `is.god` 的选项里。正文、检定、战斗、商店都还没有。
+11. **作弊菜单的章节跳转。** `meta.js` 里四组跳转效果各取了一条常见的走法（推高首座、柴门守山、高首座走脱、没有跪、柴门藏进后山、船路谈定）。跳转后的局势数值是照这条走法估的。
+12. **`flags.json`。** 这是写圣经时脚本抽出的中间文件，里面混有场景 id，引擎不读。标记以 `plan.json` 的 `flags`（179 个）为准。

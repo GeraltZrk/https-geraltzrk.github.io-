@@ -475,7 +475,7 @@ export const SCENES = {
    },
    {
     "if": "is.god",
-    "text": "卡莉斯塔托人来问，请你给她加冕要什么价钱。她问得很客气，第一句先问你收不收金冠。奈拉特的老祭司把死者名册翻到中间，指着一行空格给你看，旁边注着“待收”两个字。那一格是留给你的。"
+    "text": "卡莉斯塔托人来问，请你给她加冕要什么价钱。她问得很客气，第一句先问你收不收金冠。奈拉特的老祭司把死者名册翻到中间，指着一行空格给你看，旁边注着“待收”两个字。那一格他替你留了二十八年。今天他问你还用不用留，你说不用，他蘸了墨，把那一行划掉了。"
    },
    {
     "if": "flag.avatar_carleon",
@@ -486,12 +486,12 @@ export const SCENES = {
     "text": "小格里夫冲你点了下头。那年阿德安的祭司相中过他，是你替他作的保。"
    },
    {
-    "if": "flag.god_tried_raise",
-    "text": "蓝牙到现在还是不肯跟你单独待在一起。今天他特意让阿罗莎坐在了你们俩中间。"
+    "if": "flag.god_sealed_corin",
+    "text": "你走到桌边，蓝牙站起来，把东头自己的凳子让给了你，另拖了一只酒桶坐下。二十八年前那一夜，是你替他问的那一句：她走了没有。这件事他一个字也没有提，只是从那以后，这张桌子的东头一直给你留着。"
    },
    {
     "if": "flag.god_sided_throne",
-    "text": "桌边有人小声说，这位神在安本科斯特替皇帝挡过刀。说完他朝旁边挪了一点。"
+    "text": "桌边有人小声说，这位神在安本科斯特替皇帝挡过刀。说完他把凳子让了出来。"
    }
   ],
   "first": [
@@ -503,6 +503,15 @@ export const SCENES = {
    }
   ],
   "choices": [
+   {
+    "text": "不等六日：现在就出南门，去见古尔赞",
+    "tag": "神",
+    "if": "is.god",
+    "effects": [
+     "flag gd_late"
+    ],
+    "goto": "gd_01"
+   },
    {
     "text": "告诉多米尼克：壁画上的神王早已死去",
     "once": true,
@@ -945,6 +954,13 @@ export const SCENES = {
     "result": "你们轮流守着车过了一夜。天亮时，矮墙根下多了两个面饼，不知道是谁放的。"
    },
    {
+    "text": "立共约：把二十八年里打过交道的每一家都请上门板桌",
+    "req": "is.god || (world.room >= 5 && world.unburied <= 3 && (flag.rw_table_marks || flag.rw_gurzan_word || flag.rw_deep_marker))",
+    "reqText": "需要“绿皮处境”达到 5，“未葬遗骸”不高于 3，并且早年在城约、古尔赞的火边或玛瑙之门讨到过一句“门板桌有事就来人”",
+    "result": "你把手按在门板上，说六日那天你不守门。桌边的人都抬起头来。",
+    "goto": "rw_01"
+   },
+   {
     "text": "结束会面",
     "goto": "f_04"
    }
@@ -1309,6 +1325,32 @@ export const SCENES = {
    }
   ],
   "choices": [
+   {
+    "text": "当众喊出元老在元老会里坐第几席",
+    "tag": "神",
+    "if": "is.god",
+    "effects": [
+     "flag god_broke_morningstar",
+     "flag f_crow_seen",
+     "rep league +2",
+     "rep temples +1"
+    ],
+    "result": [
+     "三个刀手往前站了半步。他们都过了血门礼，各自是从一屋子赤身空手的人里最后站着走出来的那一个，中间那个还冲你笑了一下。元老把{?flag.wall_rubbed:油布包|木箱}往身后挪了挪。他说车上坐的是谁他很清楚，可这条通道在地下，地下只讲鸦王的规矩。",
+     "你说了一个数：第九席。世家元老会一共十七席，白天他就坐在第九把椅子上。晨星会是夜里的会社，会里的人敢伸手，靠的是没有人知道他们白天是谁。",
+     "通道里静了一会儿。左边的刀手先走了，走得不快，右边那个跟在他后面。中间那个不笑了，把刀平放在地上，退到了墙边。元老站了很久，然后把{?flag.wall_rubbed:油布包|木箱}原样捧回来，放在你脚边，又从袖子里抽出一张折好的纸。那是晨星会在这座城里的名单，第一行是他自己的名字。",
+     {
+      "if": "party.nixee",
+      "speaker": "妮克西",
+      "text": "一个数换一张名单外加原物奉还。这个价我开不出来，我认了。"
+     },
+     {
+      "if": "party.ushka",
+      "text": "乌什卡捡起地上那把刀看了看刃口，说是好刀，割油布可惜了，顺手插在了自己腰上。"
+     }
+    ],
+    "goto": "f_05d"
+   },
    {
     "text": "跃过塌陷处，上前拦人",
     "if": "var.f_miss == 0",
@@ -1936,7 +1978,11 @@ export const SCENES = {
   "title": "天亮以前",
   "text": [
    {
-    "if": "!flag.f_robbed",
+    "if": "flag.god_broke_morningstar",
+    "text": "元老没有走。他摘下银镯子放在膝盖上，坐在铁门口等人来绑。东西都在，{?flag.wall_rubbed:拓片|木箱}一点也没有湿。天亮以后，城约的书记照着那张名单去敲门，敲到第四家，名单上剩下的人就自己到门板桌边来了。晨星会在卡斯托纳斯传了几百年，是这一夜散的。"
+   },
+   {
+    "if": "!flag.f_robbed && !flag.god_broke_morningstar",
     "text": "元老倒在了铁门口，一把黑羽毛从他袖子里掉了出来。东西都还在，只是{?flag.wall_rubbed:拓片湿了一角|木箱泡了水}。刀手跑掉了一个，往通道深处去了。"
    },
    {
@@ -2027,6 +2073,15 @@ export const SCENES = {
     "text": "上城墙等号角",
     "if": "world.embers >= 4 && !flag.bones_at_gate",
     "goto": "f_06d"
+   },
+   {
+    "text": "不落闸：让人把铁闸升起来，推着板车出门去见他",
+    "req": "is.god || (world.room >= 5 && world.unburied <= 3 && (flag.rw_table_marks || flag.rw_gurzan_word || flag.rw_deep_marker))",
+    "reqText": "需要“绿皮处境”达到 5，“未葬遗骸”不高于 3，并且早年在城约、古尔赞的火边或玛瑙之门讨到过一句“门板桌有事就来人”",
+    "effects": [
+     "flag rw_late"
+    ],
+    "goto": "rw_01"
    }
   ]
  },
@@ -2154,25 +2209,17 @@ export const SCENES = {
     "result": "你应了一声。对面那人愣了一下，把斧子换到了左手。墙头上的边区兵往旁边挪了一步，离你远了点。"
    },
    {
-    "text": "独自走出南门",
+    "text": "让他们把闸升起来，一个人走出南门",
     "tag": "神",
     "if": "is.god",
     "effects": [
-     "flag southgate_held",
-     "flag god_held_gate",
-     "world room -2",
-     "rep clans -3",
-     "unflag arosha_at_table"
+     "flag gd_late"
     ],
     "result": [
-     "你让他们把闸升起来，一个人走了出去。这一仗打到太阳偏西就打完了。城里一个人也没死。",
-     "到了晚上，阿罗莎把凳子从门板旁边搬走了。她说南门外面的那些人，有一半是她小时候就认得的。",
-     {
-      "speaker": "蓝牙",
-      "text": "守是守住了。可往后城里的人会觉得，守城不关他们的事。"
-     }
+     "墙上能拿兵器的不到四千人，坡上走下来的有一万一千。守闸的边区兵听清了你的话，手还搭在绞盘上，转过头去看蓝牙。蓝牙看了你一会儿，点了头。",
+     "铁闸升到一人高，你弯腰走了出去，没有带人，也没有回头。闸在你身后停住了，没有人下令把它落回去。墙头上的弓手一个接一个松了弦，都扶着垛口往下看。"
     ],
-    "goto": "f_07"
+    "goto": "gd_01"
    },
    {
     "text": "与阿罗莎的人共守左侧垛口",
@@ -3408,7 +3455,11 @@ export const SCENES = {
     "text": "第六道试炼的那两位树灵还在吵。年长的那位说，银龙后来也上山来问过天。年轻的那位说是他记错了，过了片刻又改口，说记错的是自己。"
    },
    "誓石立在山顶上，还没有一个人高，顶上被人摸得发亮。从前卡斯塔诺的皇帝登基，都要来这里把手按在石头上立誓。誓词刻在背面，最后一句是：并永说真话。",
-   "今晚有人想上山立誓，做卡斯托纳斯城的主人。你自己不能去立这个誓，这是规矩，也是你们这一行的本分：收尸队只在旁边看着。",
+   "今晚有人想上山立誓，做卡斯托纳斯城的主人。今晚上山的人请你作见证。山下肯不肯应声，有一半要看站在她身后的是谁。",
+   {
+    "if": "is.god && flag.southgate_held && visited.f_06d",
+    "text": "上山的路上，守北要塞的科琳塔尔老兵给你让了道，还替你举了一段火把。南门那一仗，你是站在垛口上和他们一起打的。一个人走出门去的事你没有做，这是你自己挑的，他们也都清楚。"
+   },
    {
     "if": "flag.compact_league",
     "speaker": "卡莉斯塔",
@@ -3690,16 +3741,12 @@ export const SCENES = {
     "text": "有人问第一场丧事办过了没有。办过了，是在精灵的故土办的，到场的有五个人，没有尸首。"
    },
    {
-    "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && flag.god_held_gate",
-    "text": "有位祭司提起了南门的那一天，说那天城里一个人也没死。说到这里，他就不往下说了。"
-   },
-   {
     "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && (flag.god_judged_council || flag.god_avatar_claimed)",
     "text": "{?flag.god_avatar_claimed:卡斯特洛斯的祭司还管你叫王的化身，只是叫得很小声。|}{?flag.god_judged_council:有人提起二十七年前的那次会，说那次是神自己开的。|}"
    },
    {
     "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && is.god",
-    "text": "议到神王的位子空了，满屋子的祭司都转过头看你。有人请你裁决灰元元年的事，可那一年你不在，你答不了。于是他们干脆把话摆到了桌面上，问这个位子你到底要不要。你可以晚些时候再答。"
+    "text": "议到神王的位子空了，满屋子的祭司都转过头看你。有人请你裁决灰元元年的事。{?flag.war_of_two_seen:你答了：那一年他死了，海那边的墙上画着，最后一幅画的就是这件事。帐里吵了两天的人都住了口，执笔的把这一句照原话写了下来，没有加“据称”两个字。|你说这件事你会亲自去查，查到了再回来告诉他们。帐里吵了两天的人都住了口，没有一个人问你要查多久。}然后他们干脆把话摆到了桌面上，问这个位子你要不要。你可以晚些时候再答。"
    },
    {
     "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && faction == 'heirs'",
@@ -3969,10 +4016,6 @@ export const SCENES = {
     "text": "他没往车边看。那笔仇他也还记着。"
    },
    {
-    "if": "flag.god_named_korgus || flag.god_denied_korgus || flag.god_of_the_tide",
-    "text": "{?flag.god_named_korgus:当年你当着众人说过，他父亲是杜坎的儿子。今天他把这句话带来了。|}{?flag.god_denied_korgus:当年你当着众人说过，他父亲不是杜坎的儿子。这话他到今天还记着。|}{?flag.god_of_the_tide:他父亲的那个位子你坐过一次。他想看看你如今还坐不坐。|}"
-   },
-   {
     "if": "is.god",
     "speaker": "古尔赞",
     "text": "我父亲当年也是刀枪不入的，直到他死的那一天。我今天来，就是想看看你会不会流血。"
@@ -3988,6 +4031,21 @@ export const SCENES = {
    }
   ],
   "choices": [
+   {
+    "text": "站到他和蓝牙中间：今天这块空地上不添新坟",
+    "tag": "神",
+    "if": "is.god && world.embers >= 4",
+    "effects": [
+     "flag gd_late",
+     {
+      "if": "!flag.southgate_held && world.embers >= 8",
+      "then": [
+       "flag gd_retake"
+      ]
+     }
+    ],
+    "goto": "gd_01"
+   },
    {
     "text": "坐到门板桌边，同古尔赞谈判",
     "if": "world.embers <= 3",
@@ -5415,6 +5473,31 @@ export const SCENES = {
   ],
   "choices": [
    {
+    "text": "让洛朗腰上的罐子一只一只自己开封",
+    "tag": "神",
+    "if": "is.god",
+    "effects": [
+     "flag laurens_stopped",
+     "flag god_opened_jars",
+     "world unburied -3"
+    ],
+    "result": [
+     "洛朗腰上那一排罐子，每一只里都封着一个他认定还没把话交代完的亡魂。封口的蜡是他亲手滴的，除了他自己，城里没有人启得开。他托着那只空罐朝担架走了一步，客客气气地请你让一让。",
+     "你没有让，只看了一眼他的腰。",
+     "最大的那只先开了。封口的蜡自己化了，顺着罐壁淌下来。接着是第二只、第三只，从大到小开了一排。城门洞里起了一阵风，往南门外吹了出去。抬担架的兽人里有人抬起头，朝风去的方向看了很久。",
+     "洛朗站着没动，手里那只空罐的软蜡也化了，淌在他的手指上。等最后一只开完，他把腰上的罐子一只一只解下来，在门洞的地上摆成一排，罐口朝上，里面全是空的。",
+     {
+      "speaker": "洛朗",
+      "text": "同行，我说过我比你们多走了一步。今天这一步是你走的。"
+     },
+     {
+      "if": "party.ushka",
+      "text": "乌什卡把手从锤子上拿开了。她走过去挨个看了看罐底，说里面很干净，往后可以拿来装骨粉。"
+     }
+    ],
+    "goto": "f_09c"
+   },
+   {
     "text": "让洛朗收走古尔赞的魂",
     "effects": [
      "flag gurzan_soul_taken",
@@ -5601,6 +5684,10 @@ export const SCENES = {
   "title": "归谁",
   "text": [
    "古尔赞没能走出城门。血虽止住，他还是在日落前断了气。此刻，他的魂还留在自己身上。",
+   {
+    "if": "flag.god_opened_jars",
+    "text": "城门洞的地上还摆着洛朗那一排空罐子，没有人去碰。剑之誓约的人已经撤出了门洞，洛朗走在最后，腰上什么也没有挂。"
+   },
    "马布格从人群中挤了出来，站到担架旁边。",
    {
     "speaker": "马布格",
@@ -5720,35 +5807,14 @@ export const SCENES = {
     "goto": "end_dookansday"
    },
    {
-    "text": "夺回这座城",
+    "text": "走到银瀑边，把这座城要回来",
     "tag": "神",
     "if": "is.god && !flag.southgate_held && world.embers >= 8",
     "effects": [
-     "flag god_held_city",
-     "flag southgate_held",
-     "world room =0",
-     "rep clans -5"
+     "flag gd_late",
+     "flag gd_retake"
     ],
-    "result": [
-     "你一个人走到了银瀑旁边。等到天亮，城又是你们的了。氏族退出城去时，有人回过头冲你喊了一个名字。从那以后，他们就这么叫你。",
-     {
-      "if": "party.ushka",
-      "text": "乌什卡拿起锤子，在裤腿上蹭了两下，又插回了腰里。"
-     },
-     {
-      "if": "party.tan",
-      "text": "阿坦把那截权杖头放在门板上，手还按在上面，一直没松开。"
-     },
-     {
-      "if": "party.nixee",
-      "text": "妮克西摸出一张欠条，压在灯座下面，压得平平整整。"
-     },
-     {
-      "if": "party.garaele",
-      "text": "加莱尔翻开册子，写下了日期，下面空出一行。"
-     }
-    ],
-    "goto": "end_standing"
+    "goto": "gd_01"
    },
    {
     "text": "为神王送葬，请阿坦念完第四十一句",
@@ -5873,10 +5939,14 @@ export const SCENES = {
     "goto": "end_dookansday"
    },
    {
-    "text": "入大帐面对空缺的神位",
+    "text": "去万神道，把那把空椅子的事了结",
     "tag": "神",
-    "if": "(flag.southgate_held || world.embers < 8) && is.god && flag.conclave_held",
-    "goto": "f_10b"
+    "if": "(flag.southgate_held || world.embers < 8) && is.god",
+    "effects": [
+     "flag gd_late",
+     "flag gd_after"
+    ],
+    "goto": "gd_01"
    },
    {
     "text": "按手印，约定对壁画保密{?flag.blackbranch_deal:（有人记着你们这桩约定）|}",
@@ -5904,57 +5974,6 @@ export const SCENES = {
    }
   ]
  },
- "f_10b": {
-  "id": "f_10b",
-  "title": "那把空椅子",
-  "loc": "万神道 · 大帐",
-  "text": [
-   "争了多日的三派第一次同时静下来。大帐里一百多人都看着你。多米尼克、各殿主祭和教团老妇在席，阿坦站在门边。",
-   "帐篷正中摆着一把椅子，是从北城不知哪户世家的厅堂里搬来的，椅背上的漆掉了一块。它代表神王空出来的位子。这个位子该凭血统坐，凭功劳坐，还是干脆空着，这三样他们都议过了。可眼前站着一位活的神，这是第四个人选。",
-   {
-    "if": "party.tan",
-    "speaker": "阿坦",
-    "text": "王在哪里，我已经问过你了，你说不知道。那我只问一句：晨祷的词要不要改？"
-   },
-   {
-    "if": "!party.tan",
-    "text": "守庙的姑娘挤在门口，手里还攥着那块抹布。"
-   },
-   {
-    "if": "party.ushka",
-    "speaker": "乌什卡",
-    "text": "你要是坐上去了，将来谁来给你办丧事？"
-   }
-  ],
-  "choices": [
-   {
-    "text": "坐上空椅",
-    "effects": [
-     "flag fourth_sat"
-    ],
-    "result": "你坐了下去，椅子腿在石板上吱地响了一声。蓝牙第一个站起来，从你面前走过去，出了帐篷。",
-    "goto": "end_fourth"
-   },
-   {
-    "text": "说明你无权让出神位，也无权就座",
-    "effects": [
-     "flag fourth_declined"
-    ],
-    "result": "你说完就往门口走。多米尼克在你身后站起身，把椅子都带倒了。",
-    "goto": "end_fourth"
-   },
-   {
-    "text": "告诉他们，你来这里只为收殓死者",
-    "effects": [
-     "flag fourth_undertaker",
-     "var rites +1",
-     "log 卡斯特洛斯，诸神之王。丧事是收尸队接的。"
-    ],
-    "result": "你碰都没碰那把椅子，只问主祭们丧事定在哪一天，要几个人抬，抬的是什么。",
-    "goto": "end_fourth"
-   }
-  ]
- },
  "end_funeral": {
   "id": "end_funeral",
   "title": "送神",
@@ -5973,7 +5992,7 @@ export const SCENES = {
     "if": "!party.ushka",
     "text": "守庙的姑娘问你要不要立块碑。你说没地方立，她就把抹布叠了三折，放在台子旁边。"
    },
-   "没有人来谢你们。"
+   "散场的时候，有个边区老兵把盾靠在了庙门口，没有拿走。"
   ],
   "first": [
    "var rites +1",
@@ -6033,10 +6052,6 @@ export const SCENES = {
    {
     "if": "world.word >= 7",
     "text": "话早就传开了，满大街都在说。只是你们几个既然按了手印，往后就不再提了。"
-   },
-   {
-    "if": "flag.god_held_city",
-    "text": "城是你拿回来的。氏族退出城门的时候喊的那个名字，就是你的名字。"
    },
    "万神道的庙门上仍钉着收尸军令。没人来撤令，你们也把它留在了原处。",
    {
@@ -6105,35 +6120,5 @@ export const SCENES = {
    "第二天，西边来了信使，说帝国总算出兵了。1424 年兽人第一次打过来时，他们可没来。"
   ],
   "ending": "dookansday"
- },
- "end_fourth": {
-  "id": "end_fourth",
-  "title": "第四个人选",
-  "loc": "万神道 · 大帐",
-  "date": "1472年奈拉月",
-  "text": [
-   {
-    "if": "flag.fourth_sat",
-    "text": "你在那把掉了漆的椅子上坐了一整个冬天。各殿的主祭轮流来回话，回完了都是倒退着出去的。多米尼克来过三次，每次都问你跟科琳到底是什么关系。你怎么答的，他每次都记下来。"
-   },
-   {
-    "if": "flag.fourth_sat",
-    "text": "{?party.tan:阿坦问你晨祷的词要不要改，你告诉了他。|守庙的姑娘问你晨祷的词要不要改，你告诉了她。}第二天一早，就有人在椅子下面念起了新的晨祷。"
-   },
-   {
-    "if": "flag.fourth_declined",
-    "text": "你出了帐篷。多米尼克追了你整整三条街，问你凭什么。你明明坐得了那个位子却不肯坐，往后各派为它打起来，死的那些人该算在谁头上？你没有回答。他站在第三条街的路口，把这句话记在了册子上。"
-   },
-   {
-    "if": "flag.fourth_undertaker",
-    "text": "丧事定在了开春。抬的是一口杉木的空棺，由你们几个来抬，前后各两个人。{?party.ushka:乌什卡说这真是浪费，一个不会死的，倒学了一身埋人的手艺。|守庙的姑娘跟在棺材后面，跟了一路。}"
-   },
-   {
-    "if": "!flag.fourth_sat && !flag.fourth_declined && !flag.fourth_undertaker",
-    "text": "你站在那把空椅子前面，没坐下，也没走开。帐子里的人就这么等了一夜。"
-   },
-   "军令仍在庙门上。四颗钉子周围，铁锈的颜色又深了一层。"
-  ],
-  "ending": "fourth"
  }
 };

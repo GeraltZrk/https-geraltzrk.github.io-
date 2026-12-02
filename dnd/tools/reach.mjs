@@ -7,6 +7,9 @@
 //        [--want=<flag>[,…]]      prefer options that set these flags
 //        [--up=<track>[,…]] [--down=<track>[,…]]   prefer options that raise / lower these world tracks
 //        [--avoid=<sceneId>[,…]]  shun options that lead to these scenes
+//        [--at=<sceneId>]         take the options that lead to the --via scenes only while standing in this scene
+//                                 (elsewhere they are shunned), and require the run to pass through it: use it to
+//                                 prove one particular entry into a route that has several
 //        [--tries=3000] [--trace]
 //
 // --mortal (default): no godhood, no immortality.  --god: ascended from the first scene (is.god).
@@ -25,6 +28,7 @@ const [scId, endingId] = pos;
 const asGod = args.includes('--god');
 const via = list('via'), want = list('want'), up = list('up'), down = list('down'), avoid = list('avoid');
 const TRIES = parseInt(opt('tries') || '3000', 10);
+const at = opt('at');
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const any = (xs, f) => (xs.length ? new RegExp(xs.map((x) => f(esc(x))).join('|')) : null);
 const reWant = any(want, (x) => `flag ${x}(?![\\w])`);
@@ -39,7 +43,7 @@ function pick(open, st, def, rnd) {
     const src = JSON.stringify(def.choices[c.i] || {});
     let w = c.seen ? 0.3 : 1;
     if (reWant && reWant.test(src)) w += 40;
-    if (reVia && reVia.test(src)) w += 80;
+    if (reVia && reVia.test(src)) { if (!at || st.scene === at) w += 80; else w *= 0.001; }
     if (reUp && reUp.test(src)) w += 4;
     if (reDown && reDown.test(src)) w += 4;
     if (reAvoid && reAvoid.test(src)) w *= 0.02;
@@ -54,7 +58,7 @@ async function main() {
   const entry = resolveScenarios([scId])[0];
   const sc = (await entry.load()).default;
   if (!sc.endings || !sc.endings[endingId]) { console.error(`no ending "${endingId}" in ${scId}; endings: ${Object.keys(sc.endings || {}).join(', ')}`); process.exit(2); }
-  for (const s of [...via, ...avoid]) if (!sc.scenes[s]) { console.error(`no scene "${s}" in ${scId}`); process.exit(2); }
+  for (const s of [...via, ...avoid, ...(at ? [at] : [])]) if (!sc.scenes[s]) { console.error(`no scene "${s}" in ${scId}`); process.exit(2); }
   const db = { ...DB, companions: {}, enemies: { ...DB.enemies }, items: { ...DB.items }, abilities: { ...DB.abilities }, conditions: { ...DB.conditions } };
   mergeScenarioData(db, sc);
   const origins = sc.origins.filter((o) => !opt('origin') || o.id === opt('origin'));
@@ -70,8 +74,8 @@ async function main() {
     const res = run(false);
     if (res.problem) { problems++; continue; }
     seen[res.ending] = (seen[res.ending] || 0) + 1;
-    if (res.ending !== endingId || !via.every((s) => res.visited.includes(s))) continue;
-    console.log(`REACHED ${scId}/${endingId} as ${asGod ? 'a god' : 'a mortal'} on try ${i + 1}: origin=${origin.id} faction=${fac ? fac.id : '-'} class=${res.cls} race=${res.race} seed=${seed} steps=${res.steps} end level=${res.level}${via.length ? ' via ' + via.join(',') : ''}`);
+    if (res.ending !== endingId || !via.every((s) => res.visited.includes(s)) || (at && !res.visited.includes(at))) continue;
+    console.log(`REACHED ${scId}/${endingId} as ${asGod ? 'a god' : 'a mortal'} on try ${i + 1}: origin=${origin.id} faction=${fac ? fac.id : '-'} class=${res.cls} race=${res.race} seed=${seed} steps=${res.steps} end level=${res.level}${via.length ? ' via ' + via.join(',') : ''}${at ? ' entered at ' + at : ''}`);
     if (args.includes('--trace')) console.log(run(true).trace.join('\n'));
     R.setRng(null);
     return 0;

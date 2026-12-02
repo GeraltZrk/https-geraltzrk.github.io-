@@ -281,7 +281,7 @@ export const META = {
     },
     q_jivaka: {
       title: '不问哪一边',
-      desc: '耆婆治伤不问来历。头一回见面，他在治一个血歌的兽人。',
+      desc: '耆婆治伤不问来历。第一次见面，他在治一个血歌的兽人。',
       stages: [
         '他在治一个血歌的兽人。',
         '堡里的俘虏吃不吃粮，他在等你的话。',
@@ -674,7 +674,7 @@ export const META = {
     },
     {
       if: 'flag.roster_east', title: '烟州的鳝鱼田',
-      text: ['柳蘅带着名册去了烟州，在一片租来的水田边重立了鳝鱼田的山门。{?flag.liuheng_maimed:她后来用左手使矛。|}头一年收了六个徒弟。'],
+      text: ['柳蘅带着名册去了烟州，在一片租来的水田边重立了鳝鱼田的山门。{?flag.liuheng_maimed:她后来用左手使矛。|}第一年收了六个徒弟。'],
     },
     {
       if: 'flag.roster_registered', title: '还姓鳝鱼田',

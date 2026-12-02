@@ -88,7 +88,8 @@ export const SCENES = {
     title: '龙低头',
     art: 'ev_dragon_fly',
     text: [
-      { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', text: '庭上的光还没有散，云层裂开了。一个青铜色的身影坠下来，在半空展开翅膀。这是青铜龙阿赫特，三千零二十岁，哈赫普拉人把他当神拜了三千年。在共和国他叫德希尔德将军，也是你们公司那位持股五成一的匿名股东。他的翼展有三条船长，左翼每扇三下就要歪一次：1790 年在泽拉特，专打龙鳞的炮把他轰了下来。{?flag.gd_f:他上次在这里拦过你们的船，那是他落地以后第一次飞。|那以后他再没有飞过，今天是第一次。}' },
+      { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', text: '庭上的光还没有散，云层裂开了。一个青铜色的身影坠下来，在半空展开翅膀。这是青铜龙阿赫特，三千零二十岁，哈赫普拉人把他当神拜了三千年。在共和国他叫德希尔德将军，也是你们公司那位持股五成一的匿名股东。' },
+      { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', text: '他的翼展有三条船长，左翼每扇三下就要歪一次：1790 年在泽拉特，专打龙鳞的炮把他轰了下来。{?flag.gd_f:他上次在这里拦过你们的船，那是他落地以后第一次飞。|那以后他再没有飞过，今天是第一次。}' },
       { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', speaker: '阿赫特', text: '我让人拜了三千年，没有成。你点了一下头就成了。你是怎么办到的，现在就说。说不出来，这片海今天归我，门后面的东西也归我。' },
       { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', text: '他没有等你回答。他吸足了气，胸口亮起来，吐出一道雷。海面被照成了白色，半里外的水汽炸成一堵墙，平潮庭的仙子全沉到了水面以下。雷到了你面前就散了，连你的衣角也没有掀动。' },
       { if: '!flag.partner_dead && !flag.partner_goes_home && !flag.partner_to_hakhepra', text: '你走到他跟前，伸手按住他左翼上那块补上去的鳞。当年接歪的骨头在你掌心里响了一声，正了。他愣了一下，蹬水起飞，绕着平潮庭飞了一整圈，没有歪。他又飞了一圈，比第一圈低，翼尖划着水面。仙子们从水里探出头来看。' },

@@ -8,8 +8,8 @@
 // a3_05   长廊：卸门、喊话、乱兵之战 → 05b（saved_gallery）。→ 08
 // a3_06   西翼：护卫逼你带路之战 → 06b 仆役楼梯（saved_envoys／envoys_lost）。→ 08
 // a3_07   候补房：破门 → 07b 烧血人之战 → 07c 守着三个发作的孩子（saved_candidates）。→ 08
-//         三扇门各有一个 [神] 选项再赶去一处（god_two_doors）。
-// a3_08   摄政请降。四种进言（advised_*）。[神] 动手（god_fought_regent）。→ 08b 国王收下。→ 09
+//         a3_04 和三扇门各有一个 [神] 选项，三处都救下（god_two_doors）。a3_01、a3_08、a3_16 的 [神] 入口通向 gd_01，a3_01 的凡人入口通向 rw_01（rw_late）。
+// a3_08   摄政请降。四种进言（advised_*）。[神] 走下台阶（god_fought_regent）→ gd_01。→ 08b 国王收下。→ 09
 // a3_09   天亮以后（枢纽、商店、长休）。同国王说话（camir_spoke）。→ 10
 // a3_10   王军西进，第一座城堡。→ 11
 // a3_11   带纹章的孩子（hid_heir／heir_listed）。→ 12
@@ -114,6 +114,22 @@ export const SCENES = {
         once: true,
         effects: ['approval tryan +1'],
         result: '{?flag.tryan_seated:特里安在房里对着镜子系胸甲的搭扣，系了几次都是歪的。他说胸甲比他想的轻，轻得让人不放心。|特里安在替师父弗雷德里克擦剑。他说今晚他站在候补那一排，用不着开口，这样很好。}他又问你，今晚受降的时候，塔里那个人听不听得见乐声。你说隔着御苑，听得见。他点了点头，没有再擦下去。',
+      },
+      {
+        text: '去地图室见国王：今晚不许受这个降，先审弑君的人',
+        req: "is.god || (world.consent >= 6 && (flag.anc_ally + flag.anc_parliament + flag.blade_compact + flag.ungul_writ + flag.marr_pact + flag.church_circle + flag.church_courts) >= 2 && (var.clauses >= 2 || flag.rw_printed))",
+        reqText: '需要三样：民心达到 6。五处使命里至少两处是订约并进来的（盟约、留议会、称臣留剑、国王的字据、互不侵犯、教会自立或公断庭）。约章至少两条有人署名，或者草稿已经印发出去',
+        effects: ['flag rw_late'],
+        result: '你没有换礼服。地图室里，国王正让长者郡念今晚的座次。你把约章放在座次表上面，说今晚这个降不能受：使团在华庭住了三个月，杀那个孩子的人就在西翼二楼，先审他们。长者郡收起了座次表。国王让他出去，把门带上。',
+        goto: 'rw_01',
+      },
+      {
+        text: '上焦塔去：今晚的事你在天黑以前了结',
+        if: 'is.god',
+        tag: '神',
+        effects: ['flag god_revealed'],
+        result: '你没有换礼服。塔下的岗看见是你，自己让开了。',
+        goto: 'gd_01',
       },
       {
         text: '换上礼服，去银龙厅赴舞会',
@@ -234,15 +250,32 @@ export const SCENES = {
     loc: '华庭 · 长廊口',
     text: [
       '你追到长廊口，前面已经起了火。摄政要去西翼找飞龙心的使团，杀他外甥的人今晚都住在那里。他走的是一条直线：穿过长廊，再穿过银龙厅的侧门。挡在这条线上的人，没有一个能活。',
-      '你只来得及去一个地方。长廊里的三百多人正堵在他要走的路上，两头的门朝里开，人全挤在门口，谁也拉不开。西翼的使者是弑君的人，可他们也是飞龙心归降的凭据，他们一死，这场受降就没有了对面。',
+      '{?is.god:换了别人，只来得及去一个地方。|你只来得及去一个地方。}长廊里的三百多人正堵在他要走的路上，两头的门朝里开，人全挤在门口，谁也拉不开。西翼的使者是弑君的人，可他们也是飞龙心归降的凭据，他们一死，这场受降就没有了对面。',
       '东翼的候补房不在他的路上。可是长廊那头的火已经烧了过去，二十三个孩子的门还从外面闩着。',
       '国王的徒弟埃蕾洛娜提着裙摆从你身边跑过去。她向来替国王办他不便开口的事。她没有停，只丢下两个字：西翼。',
       { if: 'party.edith', speaker: '伊迪丝', text: '去长廊。那里人最多，守门的兵又同他们的法师军官结着连心契，心神是连在一起的，军官一死他们就会乱。三百个人，没有人替他们开门。' },
       { if: 'party.tilda', speaker: '蒂尔达', text: '候补房的名单是我刚抄的。二十三个，最小的七岁。门闩在外面，他们自己出不来。' },
       { if: 'party.zathra', speaker: '扎斯拉', text: '使者杀了自己的国王，不值得你替他们跑这一趟。别的两处，你去哪里我跟到哪里。' },
-      { if: 'is.god', text: '你比这里的任何人都快。可你一次只能在一个地方，快一点也是一样。三处里你来得及去两处，去不了三处。' },
+      { if: 'is.god', text: '三处相隔不过几百步。旁人只来得及跑一处，你走得比火快，这三扇门今晚都轮得到你。' },
     ],
     choices: [
+      {
+        text: '三处都去：先卸长廊的门，再开候补房，最后去西翼',
+        if: 'is.god',
+        tag: '神',
+        effects: [
+          'flag god_revealed', 'flag god_two_doors', 'flag saved_gallery', 'flag saved_candidates', 'flag saved_envoys',
+          'world consent +2', 'rep folk +2', 'rep wizards +2', 'rep royal +1',
+          { if: 'party.edith', then: ['approval edith +1'] }, { if: 'party.tilda', then: ['approval tilda +1'] },
+        ],
+        result: [
+          '长廊的门朝里开，三百多人压在门板上，外面的四个卫兵拉了半天，只拉断了一只铜环。你让他们退开，抓住门框往外一带，两扇橡木门连着半堵墙的灰泥一起落在了御苑的草地上。挤在最前面的人摔出来，爬起身回头看那个门洞，后面的人推着他们往外走。',
+          '东翼的火已经烧到候补房的门框。你抽掉门闩，火朝你这边扑了一下就低了下去。二十三个孩子挨着墙站成一排，最小的那个攥着你的袖子不放，你抱着他数完了人数，一个不少。赶来的嬷嬷接过孩子，张着嘴看那截还在冒烟的门闩，它在你手里是凉的。',
+          '西翼二楼，卡拉斯伯爵的家臣拔了剑守在楼梯口，说谁也别想把伯爵交出去。走廊尽头的墙这时变红了，摄政走的是直线。家臣回头看了一眼，把剑扔了。你一手提起伯爵的后领，把十几个使者赶下仆役的楼梯，锁进了地下的冰窖。钥匙你交给了埃蕾洛娜。她跑到西翼时比你晚了一步，喘着气问你，这些人她能不能先审。',
+          '摄政穿过西翼的时候，二楼一个人也没有。他把每一间房都看了一遍，然后转身朝银龙厅去了。',
+        ],
+        goto: 'a3_08',
+      },
       {
         text: '去长廊：替堵在门口的三百人开门',
         effects: [{ if: 'party.edith', then: ['approval edith +1'] }],
@@ -395,10 +428,14 @@ export const SCENES = {
         goto: 'a3_08',
       },
       {
-        text: '再赶去东翼，拉开候补房的门闩',
+        text: '再赶去另外两处：开候补房的门闩，把使团带出西翼',
         if: 'is.god && !flag.god_two_doors', tag: '神',
-        effects: ['flag saved_gallery', 'world consent +1', 'rep folk +2', 'flag god_two_doors', 'flag saved_candidates', 'rep wizards +2'],
-        result: '你到东翼的时候，火刚烧到门框。你拉开门闩，把二十三个孩子一个一个递了出去。回头再看西翼，二楼的窗已经全黑了。两处你都赶上了，第三处没有。',
+        effects: ['flag god_revealed', 'flag god_two_doors', 'flag saved_gallery', 'flag saved_candidates', 'flag saved_envoys', 'world consent +2', 'rep folk +2', 'rep wizards +2', 'rep royal +1', { if: 'party.edith', then: ['approval edith +1'] }],
+        result: [
+          '长廊这一处已经用不着你。摄政走的是直线，要穿过银龙厅才到西翼，你绕东翼过去也比他先到。',
+          '你到东翼的时候，火刚烧到候补房的门框。你抽掉门闩，火朝你扑了一下就低了下去。二十三个孩子挨着墙站成一排，你数完了人数，把最小的那个递给赶来的奥琪嬷嬷。她管着济院，带了三十年孩子，这时张着嘴看你手里那截还在冒烟的门闩。',
+          '西翼二楼，卡拉斯伯爵的家臣拔了剑守在楼梯口，说谁也别想把伯爵交出去。走廊尽头的墙这时变红了。家臣回头看了一眼，把剑扔了。你一手提起伯爵的后领，把十几个使者赶下仆役的楼梯，锁进了地下的冰窖。摄政走上二楼的时候，那里一个人也没有。',
+        ],
         goto: 'a3_08',
       },
     ],
@@ -484,10 +521,14 @@ export const SCENES = {
         goto: 'a3_08',
       },
       {
-        text: '把他们锁进冰窖，再赶去长廊卸门',
+        text: '把他们锁进冰窖，再赶去长廊卸门、去候补房开闩',
         if: 'is.god && !flag.god_two_doors', tag: '神',
-        effects: ['flag saved_envoys', 'rep royal +1', 'flag god_two_doors', 'flag saved_gallery', 'world consent +1', 'rep folk +2'],
-        result: '你一只手提着伯爵的后领下了楼，把十几个人锁进了冰窖。再赶到长廊时，那扇朝里开的门还关着，你把它连门框一起扯了下来。东翼的方向有火光，你没有来得及过去。',
+        effects: ['flag god_revealed', 'flag god_two_doors', 'flag saved_gallery', 'flag saved_candidates', 'flag saved_envoys', 'world consent +2', 'rep folk +2', 'rep wizards +2', 'rep royal +1'],
+        result: [
+          '伯爵还在说那三成岁入。你一只手提起他的后领下了楼，十几个人跟在后面，没有一个敢落下。你把他们锁进冰窖，钥匙揣进怀里。摄政的脚步声走到二楼，在一间一间空房门口停了又走。',
+          '长廊那扇朝里开的门还关着，三百多人压在门板上，外面的四个卫兵只拉断了一只铜环。你抓住门框往外一带，两扇橡木门连着灰泥落在了御苑的草地上，人从你两边涌了出去。',
+          '东翼的火刚烧到候补房的门框。你抽掉门闩，二十三个孩子挨着墙站成一排，一个不少。赶来的奥琪嬷嬷管着济院，她把孩子点了两遍，又回头把你打量了一遍，问你是从哪一头跑过来的。你说三头都去了。她没有再问，把最小的那个塞进你怀里，让你抱到御苑去。',
+        ],
         goto: 'a3_08',
       },
     ],
@@ -560,7 +601,8 @@ export const SCENES = {
       '二十三个孩子都出来了。有三个在烟里溺亡发作，倒在走廊的石板上，嘴里往外涌水。洪裔自己的溺亡要靠自己熬过去，旁人能做的只是守着，按住他们的手，一遍一遍告诉他们往上走。',
       { if: 'party.tryan', text: '特里安跪在最小的那个孩子旁边，把他的头侧过来，一直同他说话，说的是他自己五岁那年倒在街上时想听的话。三个孩子都熬了过去。' },
       { if: '!party.tryan', text: '你一个人守着三个，从这个挪到那个。三个孩子都熬了过去。最小的那个醒来以后抓着你的手指，很久不肯松开。' },
-      '西边传来一阵很闷的响声，接着是长久的安静。长廊的方向已经没有人喊了。',
+      { if: '!is.god', text: '西边传来一阵很闷的响声，接着是长久的安静。长廊的方向已经没有人喊了。' },
+      { if: 'is.god', text: '长廊的方向还有人在喊，门还没有开。西翼二楼的窗也还亮着。' },
     ],
     choices: [
       {
@@ -577,10 +619,14 @@ export const SCENES = {
         goto: 'a3_08',
       },
       {
-        text: '再赶去长廊，把那扇门卸下来',
+        text: '再赶去另外两处：卸长廊的门，把使团带出西翼',
         if: 'is.god && !flag.god_two_doors', tag: '神',
-        effects: ['flag saved_candidates', 'rep wizards +2', 'flag god_two_doors', 'flag saved_gallery', 'world consent +1', 'rep folk +2'],
-        result: '你把孩子交给赶来的嬷嬷，转身去了长廊。那扇朝里开的门还关着，你把它连门框一起扯了下来，人从你两边涌了出去。西翼二楼的窗在这时全黑了。两处你都赶上了，第三处没有。',
+        effects: ['flag god_revealed', 'flag god_two_doors', 'flag saved_gallery', 'flag saved_candidates', 'flag saved_envoys', 'world consent +2', 'rep folk +2', 'rep wizards +2', 'rep royal +1', { if: 'party.tryan', then: ['approval tryan +1'] }],
+        result: [
+          '你把孩子交给赶来的奥琪嬷嬷，转身去了长廊。那扇朝里开的门还关着，三百多人压在门板上，外面的四个卫兵只拉断了一只铜环。你抓住门框往外一带，两扇橡木门连着灰泥落在了御苑的草地上，人从你两边涌了出去。',
+          '摄政这时刚穿过银龙厅。你从御苑抄过去，比他早到西翼二楼。卡拉斯伯爵的家臣拔了剑守在楼梯口，说谁也别想把伯爵交出去。走廊尽头的墙变红了，家臣回头看了一眼，把剑扔了。你一手提起伯爵的后领，把十几个使者赶下仆役的楼梯，锁进了地下的冰窖。',
+          '摄政走上二楼的时候，那里一个人也没有。三扇门今晚都开了，开门的是同一个人。',
+        ],
         goto: 'a3_08',
       },
     ],
@@ -592,7 +638,7 @@ export const SCENES = {
     art: 'ev_mages_estate_mad',
     loc: '华庭 · 银龙厅',
     text: [
-      '银龙厅里的蜡烛还亮着一半。地上躺着没来得及跑的人：乐师，端酒的仆役，两个挡在侧门前的卫兵。{?flag.saved_envoys:飞龙心的使团还锁在冰窖里。|}{?flag.envoys_lost:卡拉斯伯爵已经死在了西翼的楼梯口。|}',
+      '银龙厅里的蜡烛还亮着一半。{?flag.god_two_doors:地上没有躺着人。长廊的门开得早，乐师和仆役都跑进了御苑，这时又有不少人挤回侧门口来看。|地上躺着没来得及跑的人：乐师，端酒的仆役，两个挡在侧门前的卫兵。}{?flag.saved_envoys:飞龙心的使团还锁在冰窖里。|}{?flag.envoys_lost:卡拉斯伯爵已经死在了西翼的楼梯口。|}',
       { if: '!flag.saved_envoys && !flag.envoys_lost', text: '西翼二楼的窗全黑了。飞龙心的使团一个也没有出来。' },
       '摄政走到了王座的台阶前，袖口是湿的。国王卡米尔站在台阶上，没有穿甲。他身后是三个人：第八席维林迪尔，徒弟埃蕾洛娜，还有半边脸烧伤过的第二席克雷戈尔。厅里所有还活着的人都在等摄政抬手。',
       '他跪下了。',
@@ -608,11 +654,11 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '拦住摄政，当场对他动手',
-        if: 'is.god && !flag.god_fought_regent', tag: '神',
-        once: true,
-        effects: ['flag god_revealed', 'flag god_fought_regent', 'world consent -1', { if: 'party.tryan', then: ['approval tryan -1'] }],
-        result: '他不同你打。你刚抬手，他就把自己的溺亡放进了整座银龙厅。厅里三百来个人同时弯下腰往外涌水，国王也在里面。你只能停手，把这些人肺里的水一个一个按回去。等你抬起头，他已经跪回了原处，那番话也说完了。事后人们记住的是：你一动手，满厅的人差点淹死。',
+        text: '走下台阶：这个人不归国王收，归你',
+        if: 'is.god', tag: '神',
+        effects: ['flag god_revealed', 'flag god_fought_regent'],
+        result: '国王问的是你怎么看。你没有答，从他身边走下台阶，站到了跪着的人面前，说这个人不归国王收，归你。国王没有说完的那半句话停在了嘴里。克雷戈尔的手离开了杖。摄政抬起头看着你，这一次他没有去看你身后的人。',
+        goto: 'gd_01',
       },
       {
         text: '进言：收下他，飞龙心今年就能平定',
@@ -625,7 +671,7 @@ export const SCENES = {
         text: '进言：把他关回去，照法审今晚的事',
         if: "faction == 'law'", tag: '法度',
         effects: ['flag advised_refuse', 'rep royal -1', 'rep folk +1', { if: 'party.tryan', then: ['approval tryan +1'] }, { if: 'party.edith', then: ['approval edith +1'] }],
-        result: '你说今晚死了几百个人，都是陛下的臣民。杀他们的人跪在这里开价，陛下要是接了，从此谁都可以先杀人再开价。维林迪尔在国王身后闭了一下眼睛。国王听完了，没有打断你。',
+        result: '你说{?flag.god_two_doors:今晚死的十几个看守|今晚死了几百个人}，都是陛下的臣民。杀他们的人跪在这里开价，陛下要是接了，从此谁都可以先杀人再开价。维林迪尔在国王身后闭了一下眼睛。国王听完了，没有打断你。',
         goto: 'a3_08b',
       },
       {
@@ -634,7 +680,6 @@ export const SCENES = {
           { if: 'rep.royal >= 3', n: 2, why: '国王听得进你的话' },
           { if: 'flag.regent_kindness', n: 1, why: '摄政记得你给过他一条毯子' },
           { if: 'flag.a3_late', n: -1, why: '你来晚了，前面的话没有听全' },
-          { if: 'flag.god_fought_regent', n: -1, why: '满厅的人刚被你那一下吓过' },
         ] },
         ok: {
           text: '你把话说得很清楚：收下可以，要有约束。只杀参与弑君的人，王军跟在后面，一户一户核对。国王想了想，把这两条约束当着满厅的人对摄政说了一遍。摄政跪着听完，说了一声好。',
@@ -664,14 +709,16 @@ export const SCENES = {
       { if: 'flag.envoys_lost', text: '摄政的袖口上有血。卡拉斯伯爵已经死在西翼的楼梯口，国王没有问。' },
       { if: '!flag.saved_envoys && !flag.envoys_lost', text: '使团的人都死在了寓所里。国王没有问，摄政也没有提。' },
       { if: 'flag.regent_kindness || flag.told_regent_truth', text: '摄政起身的时候，朝你点了一下头。' },
-      '维林迪尔没有再争。他弯腰替地上的一个乐师合上了眼睛，然后去叫人抬担架。',
-      { if: 'party.tryan', speaker: '特里安', text: '他是从长廊那些人身上走过来的。这样的人，陛下竟然还是收下了。' },
+      { if: '!flag.god_two_doors', text: '维林迪尔没有再争。他弯腰替地上的一个乐师合上了眼睛，然后去叫人抬担架。' },
+      { if: 'flag.god_two_doors', text: '维林迪尔没有再争。他去了御苑，塔下那十几个看守还躺在草地上，得有人去收。' },
+      { if: 'party.tryan && !flag.god_two_doors', speaker: '特里安', text: '他是从长廊那些人身上走过来的。这样的人，陛下竟然还是收下了。' },
+      { if: 'party.tryan && flag.god_two_doors', speaker: '特里安', text: '今晚要不是你，长廊里的人、候补房的孩子，他都会从他们身上走过去。这样的人，陛下竟然还是收下了。' },
     ],
     choices: [
       {
-        text: '留在厅里，帮着把死者抬出去',
+        text: '{?flag.god_two_doors:去御苑，帮着把塔下的看守抬回来|留在厅里，帮着把死者抬出去}',
         effects: ['rep folk +1'],
-        result: '你同仆役一起抬到了后半夜。死者里有一个端酒的少年，托盘还扣在他的胸口上，杯子一只都没有碎。',
+        result: '{?flag.god_two_doors:塔下的看守一共十几个，都是最先倒下的。你同仆役把他们抬进了偏殿。仆役们一路上不住地回头看你，有一个膳房的帮工终于开了口，说长廊那扇门他这辈子忘不了。|}{?!flag.god_two_doors:你同仆役一起抬到了后半夜。死者里有一个端酒的少年，托盘还扣在他的胸口上，杯子一只都没有碎。|}',
         goto: 'a3_09',
       },
       {
@@ -696,15 +743,18 @@ export const SCENES = {
     loc: '华庭',
     date: '1689年埃斯玛月10日',
     text: [
-      '天亮了。这一夜华庭死了{?flag.saved_gallery:两百出头|三百多人}。尸首在御苑的草地上排成几行，盖着从各处扯来的桌布和帷幔。{?flag.half_gallery:被你派去长廊的人卸下了半扇门，那里的人逃出去一半。|}{?flag.half_candidates:被你派去东翼的人拉开了门闩，孩子抱出来十一个。|}',
+      { if: 'flag.god_two_doors', text: '天亮了。这一夜华庭死了不到二十人，都是御苑里最先倒下的看守。长廊的三百多人、候补房的二十三个孩子、西翼的使团，一个也没有少。' },
+      { if: '!flag.god_two_doors', text: '天亮了。这一夜华庭死了{?flag.saved_gallery:两百出头|三百多人}。尸首在御苑的草地上排成几行，盖着从各处扯来的桌布和帷幔。{?flag.half_gallery:被你派去长廊的人卸下了半扇门，那里的人逃出去一半。|}{?flag.half_candidates:被你派去东翼的人拉开了门闩，孩子抱出来十一个。|}' },
       { if: '!flag.saved_gallery && !flag.half_gallery', text: '死得最多的是长廊。那扇门到最后也没有打开，仆役和乐师一层压着一层倒在门前。' },
       { if: '!flag.saved_candidates && !flag.half_candidates', text: '东翼的候补房烧塌了。二十三个孩子里，活着抬出来的只有四个。' },
       { if: '!flag.saved_envoys && !flag.envoys_lost', text: '西翼二楼的使团没有留下一个活口，飞龙心的降书还摊在伯爵的桌上，没有来得及用印。' },
       '长者郡总管站在银龙厅的侧门口，手里是一张新的座次单。他是宫务总管，华庭的典礼都归他排。',
-      { speaker: '长者郡总管', text: '昨夜的事很不幸。今天的午宴照常，座次我重排过了，缺的人不会显出来。' },
-      '国王已经下了令：王军下月初西进，跟在摄政身后接管飞龙心。出发以前你还有些时间。军械库开了门。揭秘教会的博里安院长带着药箱进了宫，这个新教会在下城办着医院，昨夜大半的伤者是他收的。',
+      { if: '!flag.god_two_doors', speaker: '长者郡总管', text: '昨夜的事很不幸。今天的午宴照常，座次我重排过了，缺的人不会显出来。' },
+      { if: 'flag.god_two_doors', speaker: '长者郡总管', text: '昨夜的事很不幸。今天的午宴照常，座次不必重排，席上一个人也不缺。只有阁下的位子我排不出来，典礼上没有先例。' },
+      '国王已经下了令：王军下月初西进，跟在摄政身后接管飞龙心。出发以前你还有些时间。军械库开了门。揭秘教会的博里安院长带着药箱进了宫，这个新教会在下城办着医院，{?flag.god_two_doors:昨夜呛了烟、崴了脚的人都是他收的。|昨夜大半的伤者是他收的。}',
       { if: 'is.god && party.tilda', speaker: '蒂尔达', text: '我给您单开了一卷档。昨夜的事记在第二页。第一页我空着，您签不签名都可以，不签的话，我照实写“未署名”。' },
-      { if: 'is.god && party.edith', speaker: '伊迪丝', text: '昨晚死了几百个人。昨晚有一位神在场。我不是怪你，我是想弄明白这两句话怎么放在一起。' },
+      { if: 'is.god && party.edith && flag.god_two_doors', speaker: '伊迪丝', text: '一夜跑三处，三处都没有丢一个人。我带了三十年兵，没有见过。给议会的报告里这一条我照实写，他们信不信，让他们自己来数人头。' },
+      { if: 'is.god && party.edith && !flag.god_two_doors', speaker: '伊迪丝', text: '昨晚你守的那一处，人都活着出来了。另外两处你没有去，那是你自己选的走法。下一次你要是打算三处都走，叫上我，我跟在后面替你数人。' },
     ],
     first: ['world ruin +1', 'rest long', { if: 'flag.half_gallery', then: ['world consent +1'] }, { if: 'flag.half_candidates', then: ['rep wizards +1'] }],
     shop: {
@@ -731,14 +781,14 @@ export const SCENES = {
         if: 'party.edith',
         once: true,
         effects: ['approval edith +1'],
-        result: '伊迪丝在御苑里帮人抬尸首，抬的是长廊里的仆役。她说安卡迪亚的议会里也死过人，可是谁动的手，第二天全团都知道，他得自己站出来认。昨夜动手的人，下个月要走在王军的前面。她问你，这一条她该怎样往报告里写。',
+        result: '{?flag.god_two_doors:伊迪丝在御苑里帮人抬塔下的看守。|伊迪丝在御苑里帮人抬尸首，抬的是长廊里的仆役。}她说安卡迪亚的议会里也死过人，可是谁动的手，第二天全团都知道，他得自己站出来认。昨夜动手的人，下个月要走在王军的前面。她问你，这一条她该怎样往报告里写。',
       },
       {
         text: '同蒂尔达说话',
         if: 'party.tilda',
         once: true,
         effects: ['approval tilda +1'],
-        result: '蒂尔达坐在一张搬到草地上的书桌前抄死者的名单，已经抄到第三页。仆役多半只有名没有姓，她就在后面注上“膳房”“马厩”“乐班”。她说档上有名字的人，日后才有人问得起他是怎么死的。{?flag.half_candidates:她的袖口烧掉了一截，手背上涂着药。|}',
+        result: '蒂尔达坐在一张搬到草地上的书桌前{?flag.god_two_doors:抄名单。死者只有十几个，一页就抄完了，后面三页是昨夜从长廊、候补房和冰窖里出来的人。|抄死者的名单，已经抄到第三页。}仆役多半只有名没有姓，她就在后面注上“膳房”“马厩”“乐班”。{?flag.god_two_doors:她说活下来的人也该上档，日后才有人说得清他们是怎么活下来的。|她说档上有名字的人，日后才有人问得起他是怎么死的。}{?flag.half_candidates:她的袖口烧掉了一截，手背上涂着药。|}',
       },
       {
         text: '同扎斯拉说话',
@@ -751,7 +801,7 @@ export const SCENES = {
         text: '同维林迪尔说话',
         once: true,
         effects: ['xp 40'],
-        result: '维林迪尔一夜没有睡，约章的草稿摊在膝盖上。他说这东西等不得了：昨夜一个法师杀了几百个人，今天早上他成了王军的前锋，这中间没有一张纸拦得住。他不怪陛下，陛下算的是东坎诺少打多少年仗。他说正因为陛下多半算得对，才更要有法。',
+        result: '维林迪尔一夜没有睡，约章的草稿摊在膝盖上。他说这东西等不得了：昨夜一个法师{?flag.god_two_doors:越了狱，杀了十几个看守，要不是有人拦在前面，死的会是几百个|杀了几百个人}，今天早上他成了王军的前锋，这中间没有一张纸拦得住。他不怪陛下，陛下算的是东坎诺少打多少年仗。他说正因为陛下多半算得对，才更要有法。',
       },
       {
         text: '去地图室，同国王说话',
@@ -791,6 +841,7 @@ export const SCENES = {
       '过了墙是艾伦渡，前年摄政东进时第一个遭殃的镇子。{?flag.granary_burned:你下令烧掉的粮仓只剩地基，上面长了草。|}{?flag.town_evacuated:你当年撤走的人回来了一多半，屋顶上晾着被褥。|}{?flag.town_held:桥头有一片坟，埋的是你留下守桥的那个连。|}过了镇子就是飞龙心的地界。',
       '第一座城堡的门大开着。院子里有十几个人，倒在各自站着的地方，看上去是同一个时辰倒下的。马厩里的马还活着，在槽边嚼草。山下的村子没有事，炊烟照常升起来，只是没有人出门。',
       { if: 'flag.deserters_fed', text: '辎重队里有一批飞龙心人，是前年你收下的逃兵。他们回到了自己的村子，隔着门喊自家人的名字，替王军叫开了门。' },
+      { if: 'is.god', text: '走在前面的那个人，你一个人就收得了。你没有动他，是要国王和席主们照自己定的办法把这件事办完。办成什么样，要付多少，他们会亲眼看见。' },
       { if: 'party.edith', speaker: '伊迪丝', text: '这不叫打仗。打仗是两边都有枪。我在这个院子里没有找到一个弹孔。' },
       { if: 'party.zathra', speaker: '扎斯拉', text: '这是清场。清完了，总要有人住进来。我想知道住进来的是谁，他们会不会也嫌林墙人碍事。' },
     ],
@@ -1184,18 +1235,11 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '走进圈子，站到维林迪尔和弗雷德里克身前',
-        if: 'is.god && !flag.god_at_killing', tag: '神',
-        effects: ['flag god_revealed', 'flag god_at_killing', 'flag joined_eight', 'flag words_verindir', 'flag words_frederic', 'rep wizards -1'],
-        result: '他不朝你出手。他看了你一眼，把剩下的力气全花在了席主身上，花得比原先快。你挡在维林迪尔身前，那一下就落在弗雷德里克身上。你转过去，下一击已经到了第三个人面前。你一次只挡得住一个方向。五个人倒下得比谁预想的都早，你跪在卵石上，听到了其中两个人最后的话。',
-        goto: 'a3_17',
-      },
-      {
-        text: '走进圈子，站到克雷戈尔和埃米尔身前',
-        if: 'is.god && !flag.god_at_killing', tag: '神',
-        effects: ['flag god_revealed', 'flag god_at_killing', 'flag joined_eight', 'flag words_cregor', 'flag words_emil', 'rep wizards -1'],
-        result: '他不朝你出手。他看了你一眼，把剩下的力气全花在了席主身上，花得比原先快。你挡在克雷戈尔身前，那一下就落在埃米尔身上。你转过去，下一击已经到了圈子的另一头。你一次只挡得住一个方向。五个人倒下得比谁预想的都早，你跪在卵石上，听到了其中两个人最后的话。',
-        goto: 'a3_17',
+        text: '走进圈子，站到他和八个人中间',
+        if: 'is.god', tag: '神',
+        effects: ['flag god_revealed', 'flag god_at_killing'],
+        result: '八面盾刚亮起来。{?flag.joined_eight:你从维林迪尔和弗雷德里克中间走了出去。|你从土坡上走了下去，埃蕾洛娜伸手拦你，没有拦住。}卵石在你脚下没有响。你走到圈子正中站定，背对着八位席主，面朝那个刚抬起手的人。国王在正东喊了你一声，问你知不知道自己站在哪里。你说知道。',
+        goto: 'gd_01',
       },
       {
         text: '站进圈子里你的位置，接下第一轮',
@@ -1314,7 +1358,7 @@ export const SCENES = {
       { if: 'flag.words_emil', text: '埃米尔最后的话是：“桥的账在我左边口袋里，还没付。”' },
       { if: 'flag.tryan_seated', text: '特里安躺在圈子的西北角，是八个人里离摄政最近的一个。秘银胸甲还是新的，搭扣系得很正。他才十七岁，去年冬天刚补上这个席位。他怕了那么多年的那件事，到最后也没有发生。' },
       { if: 'party.tryan && !flag.tryan_seated', text: '特里安站在弗雷德里克的遗体旁边，手里是那把剑。他把师父的眼睛合上，又把师父握剑的那只手放平了。' },
-      { if: 'is.god && party.tryan && !flag.tryan_seated', speaker: '特里安', text: '八个人去杀一个人，死了五个。你一个人就够了。{?flag.god_at_killing:可是你去了，也一样。|可是他们说，就算你去了也一样。}我想不通。你想通了没有。' },
+      { if: 'is.god && party.tryan && !flag.tryan_seated', speaker: '特里安', text: '八个人去杀一个人，死了五个。你一个人就够了。你没有下去，是要他们自己把自己的事办完，这个我想通了。办完了是这个价钱。下一次，我请你下去。' },
     ],
     first: [
       'flag regent_dead', 'flag five_dead',

@@ -116,7 +116,6 @@
     "f_08",
     "f_09",
     "f_10",
-    "f_11",
     "f_12",
     "end_ration",
     "end_charter",
@@ -125,7 +124,22 @@
     "end_dragon",
     "end_gate",
     "end_keeper",
-    "end_seat"
+    "rw_01",
+    "rw_02",
+    "rw_03",
+    "rw_04",
+    "rw_05",
+    "rw_06",
+    "rw_07",
+    "rw_08",
+    "rw_09",
+    "rw_end",
+    "gd_01",
+    "gd_02",
+    "gd_03",
+    "gd_04",
+    "gd_05",
+    "gd_end"
   ],
   "parts": {
     "prologues_a.js": [
@@ -257,7 +271,6 @@
       "f_08",
       "f_09",
       "f_10",
-      "f_11",
       "f_12",
       "end_ration",
       "end_charter",
@@ -265,8 +278,27 @@
       "end_rose",
       "end_dragon",
       "end_gate",
-      "end_keeper",
-      "end_seat"
+      "end_keeper"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01",
+      "rw_02",
+      "rw_03",
+      "rw_04",
+      "rw_05",
+      "rw_06",
+      "rw_07",
+      "rw_08",
+      "rw_09",
+      "rw_end"
+    ],
+    "rewrite_god.js": [
+      "gd_01",
+      "gd_02",
+      "gd_03",
+      "gd_04",
+      "gd_05",
+      "gd_end"
     ]
   },
   "entry": {
@@ -293,6 +325,12 @@
     ],
     "finale.js": [
       "f_01"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01"
+    ],
+    "rewrite_god.js": [
+      "gd_01"
     ]
   },
   "levels": {
@@ -302,7 +340,9 @@
     "act2.js": 4,
     "act3.js": 6,
     "act4.js": 8,
-    "finale.js": 10
+    "finale.js": 10,
+    "rewrite_mortal.js": 8,
+    "rewrite_god.js": 4
   },
   "flags": [
     "captain",
@@ -588,6 +628,41 @@
     "doors_flung",
     "seat_sat",
     "seat_locked",
-    "seat_carried"
+    "seat_carried",
+    "rw_line",
+    "rw_late",
+    "rw_tally_printed",
+    "rw_jar_ledger",
+    "rw_vote_wide",
+    "rw_cost_wounded",
+    "rw_cost_arm",
+    "rw_cost_year",
+    "rw_bar_force",
+    "rw_bar_ledger",
+    "rw_bar_count",
+    "rw_bar_torrieth",
+    "rw_gate_wide",
+    "rw_ramsgate_hat",
+    "rw_signed",
+    "serian_reaped",
+    "serian_porter",
+    "serian_judged",
+    "gd_line",
+    "gd_a1",
+    "gd_a2",
+    "gd_a3",
+    "gd_a4",
+    "gd_f",
+    "gd_early",
+    "gd_late",
+    "gd_dragon_mount",
+    "gd_dragon_home",
+    "gd_seat_gate",
+    "gd_seat_shallows",
+    "gd_seat_forgeway",
+    "a1x_shooter_caught",
+    "fx_pumps_paused",
+    "fx_boat_lost",
+    "fx_dragon_won"
   ]
 }

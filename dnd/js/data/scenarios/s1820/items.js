@@ -203,5 +203,29 @@ export const ITEMS = {
   "desc": "罐子还在，标签也还在，上面写着“别摇”，只是盖子被拧松了半圈。",
   "value": 0,
   "quest": true
+ },
+ "three_lines_draft": {
+  "id": "three_lines_draft",
+  "name": "《三行约》稿本",
+  "en": "Draft of the Three Lines",
+  "desc": "一页纸，三行字，是照公司章程那三条改的：人不是货。破魔弹禁绝。门归所有人。底下留着九方签字的地方，最后一栏写着“队长”。",
+  "value": 0,
+  "quest": true
+ },
+ "serian_writ": {
+  "id": "serian_writ",
+  "name": "红衣的催缴状",
+  "en": "Reaper's Writ",
+  "desc": "崩塌之城的红衣审计开的催缴状。欠账人一栏没有名字，只写着“门内，欠一千八百年”。送达人一栏填的是迟到者公司。",
+  "value": 0,
+  "quest": true
+ },
+ "black_bar_shard": {
+  "id": "black_bar_shard",
+  "name": "黑闩的碎块",
+  "en": "Shard of the Black Bar",
+  "desc": "从天门的门闩上掉下来的一块，巴掌大。它原先是黑魔晶，过了门槛就成了一块灰石头，放在魔晶灯旁边，灯也不暗。",
+  "value": 0,
+  "quest": true
  }
 };

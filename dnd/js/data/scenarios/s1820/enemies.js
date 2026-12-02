@@ -988,5 +988,197 @@ export const ENEMIES = {
     "text": "{name}跪下去念了一段祷词。等他再站起来，身上的伤口已经合上了一半。"
    }
   ]
+ },
+ "serian_bursar": {
+  "id": "serian_bursar",
+  "name": "司库塞瑞安",
+  "en": "Serian the Bursar",
+  "type": "humanoid",
+  "level": 12,
+  "desc": "先驱精灵帝国的司库，第一次大偷的主谋。他把天门从里面闩上，在门后的椅子上坐了一千八百多年。世上被黑魔晶归零的魔力，全都记在他的账上。",
+  "hp": 620,
+  "ac": 19,
+  "init": 3,
+  "saves": {
+   "str": 5,
+   "dex": 4,
+   "con": 8,
+   "int": 9,
+   "wis": 8,
+   "cha": 7
+  },
+  "xp": 6000,
+  "ai": "caster",
+  "traits": {
+   "boss": true
+  },
+  "immune": [
+   "force",
+   "psychic"
+  ],
+  "condImmune": [
+   "frightened",
+   "charmed",
+   "asleep"
+  ],
+  "attacks": [
+   {
+    "name": "闩杖",
+    "hit": 12,
+    "dmg": "2d10+7",
+    "type": "bludgeoning",
+    "multi": 2,
+    "weight": 3,
+    "extra": {
+     "dmg": "1d8",
+     "type": "necrotic"
+    }
+   },
+   {
+    "name": "收账",
+    "dmg": "8d8",
+    "type": "force",
+    "aoe": {
+     "save": {
+      "abil": "con",
+      "dc": 19,
+      "half": true
+     }
+    },
+    "apply": {
+     "cond": "weakened",
+     "turns": 2
+    },
+    "recharge": 5,
+    "minRound": 2,
+    "weight": 8,
+    "text": "{name}握了一下手。你们身上带着的魔力全朝他那边去了。"
+   },
+   {
+    "name": "报数",
+    "hit": 12,
+    "dmg": "3d10",
+    "type": "force",
+    "apply": {
+     "cond": "stunned",
+     "turns": 1,
+     "save": {
+      "abil": "wis",
+      "dc": 19
+     }
+    },
+    "recharge": 5,
+    "text": "{name}报了一个数目，是对面那个人这辈子用掉的魔力，一分不差。"
+   },
+   {
+    "name": "入账",
+    "heal": "8d10+20",
+    "uses": 1,
+    "text": "{name}把刚收的那一笔记到了自己身上。"
+   }
+  ]
+ },
+ "null_sentinel": {
+  "id": "null_sentinel",
+  "name": "黑晶门卫",
+  "en": "Null-Crystal Sentinel",
+  "type": "construct",
+  "level": 10,
+  "desc": "司库拿黑魔晶铸的门卫，没有脸，胸口嵌着一截从黑闩上削下来的料。法术打在它身上没有声响。",
+  "hp": 150,
+  "ac": 18,
+  "init": 1,
+  "saves": {
+   "str": 6,
+   "dex": 1,
+   "con": 6,
+   "int": -4,
+   "wis": 1,
+   "cha": -4
+  },
+  "xp": 1500,
+  "ai": "brute",
+  "immune": [
+   "poison",
+   "psychic",
+   "force"
+  ],
+  "condImmune": [
+   "poisoned",
+   "frightened",
+   "charmed",
+   "asleep"
+  ],
+  "attacks": [
+   {
+    "name": "晶臂",
+    "hit": 10,
+    "dmg": "2d10+5",
+    "type": "bludgeoning",
+    "multi": 2,
+    "weight": 3
+   },
+   {
+    "name": "吸光",
+    "hit": 10,
+    "dmg": "2d8",
+    "type": "necrotic",
+    "apply": {
+     "cond": "weakened",
+     "turns": 2,
+     "save": {
+      "abil": "con",
+      "dc": 17
+     }
+    },
+    "recharge": 4,
+    "text": "{name}胸口的黑晶亮了一下，挨着它的人手上少了一截力气。"
+   }
+  ]
+ },
+ "exile_angel": {
+  "id": "exile_angel",
+  "name": "门外的天使",
+  "en": "Exiled Angel",
+  "type": "fey",
+  "level": 9,
+  "desc": "被关在天门外面的天使，个子很高，羽毛脏了，在浅滩的帆布帐篷里住了不知多少年。他们不撒谎，站岗从不坐下。",
+  "hp": 130,
+  "ac": 17,
+  "init": 2,
+  "saves": {
+   "str": 5,
+   "dex": 3,
+   "con": 5,
+   "int": 2,
+   "wis": 6,
+   "cha": 5
+  },
+  "xp": 900,
+  "ai": "cunning",
+  "condImmune": [
+   "frightened",
+   "charmed"
+  ],
+  "attacks": [
+   {
+    "name": "长矛",
+    "hit": 9,
+    "dmg": "2d10+5",
+    "type": "radiant",
+    "multi": 2,
+    "weight": 3
+   },
+   {
+    "name": "挡在前面",
+    "buff": {
+     "cond": "emboldened",
+     "turns": 2,
+     "all": true
+    },
+    "uses": 1,
+    "text": "{name}张开翅膀，挡在了最前面。"
+   }
+  ]
  }
 };

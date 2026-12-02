@@ -7,6 +7,7 @@
 - `TASKS.md`：六张任务卡（资料、大纲、写场景、图鉴、通读、修订），每张都带一段可以直接发给 AI 的话。
 - `CAMPAIGNS.md`：要新写的六个剧本，各自的年代、已知的设定锚点和待查问题。
 - `ASTRA.md`、`NEON.md`：给两位 AI 的开场白，第一次对话时整段发过去。
+- `IDS.md`：现成的数据 id 速查，包括种族、职业、背景、通用敌人、通用物品和头像。
 
 ## 1. 项目是什么
 
@@ -25,9 +26,10 @@
 | `dnd/docs/STYLE_GUIDE.md` | 文风规范第三版，带正反例 | 写任何玩家看得到的文字的人 |
 | `dnd/docs/design/REWRITE_HISTORY.md` | 改写历史总纲：每个剧本都要有凡人和神两条彻底改写历史的路线，[神] 选项怎么写 | 所有人 |
 | `dnd/docs/CONTENT_GUIDE.md` | 场景文件的格式：场景、选项、检定、条件、效果、战斗、商店、神格线 | 写大纲和场景文件的人 |
-| `dnd/docs/DATA_GUIDE.md` | 种族、职业、敌人、物品等数据的 id | 写大纲的人 |
+| `dnd/docs/DATA_GUIDE.md` | 数据的字段格式，里面没有 id 清单 | 写大纲的人 |
+| `dnd/docs/collab/IDS.md` | 现成的 id：种族和亚种、职业和子职、背景、通用敌人（带等级）、通用物品、头像 | 写大纲和场景文件的人 |
 | `dnd/docs/ART_GUIDE.md` | 每张插图的 key 和画面内容 | 写大纲和场景文件的人 |
-| `dnd/docs/research/` | 设定资料。`11_zh_glossary.md` 和 `.json` 是译名表和定名规则 | 查设定、定译名时 |
+| `dnd/docs/research/` | 设定资料。`11_zh_glossary.json` 是译名表，一个数组，每条是 `{ en, zh, category, source, confidence, note }`。`11_zh_glossary.md` 第 4 节是定名规则，用英文写的，看各小节的例子即可 | 查设定、定译名时 |
 | `dnd/js/data/scenarios/s1447/` | 范本剧本。`BIBLE.md` 是大纲，`act2.js` 是普通一幕，`rewrite_mortal.js` 和 `rewrite_god.js` 是两条改写线 | 写大纲和场景文件的人 |
 | `dnd/docs/design/s1447/rewrite.md` | 范本的改写线方案，第 2、3、7、9 节最有用 | 写大纲的人 |
 
@@ -53,7 +55,7 @@
 | 1 | 资料（卡 R） | Neon | `dnd/docs/research/<编号>_<短名>.md` |
 | 2 | 创作方向 | Claude | `dnd/docs/design/<剧本id>/design.md` |
 | 3 | 大纲（卡 B） | Astra | `dnd/js/data/scenarios/<剧本id>/BIBLE.md` |
-| 4 | 审大纲，搭骨架 | Claude | `meta.js`、`plan.json`、`index.js`、`enemies.js`、`items.js`，八个场景文件的占位 |
+| 4 | 审大纲，搭骨架 | Claude | `meta.js`、`plan.json`、`index.js`、`enemies.js`、`items.js`，`codex.js` 的占位（大纲第 15 节的全部条目 id），八个场景文件的占位（跳转和接口已经接好） |
 | 5 | 写场景（卡 W，八个文件）和图鉴（卡 C） | Astra、Neon | 八个场景文件，`codex.js` |
 | 6 | 整合，跑验证 | Claude | 能从头玩到每个结局的剧本 |
 | 7 | 通读挑错（卡 Q） | Neon | `dnd/docs/design/<剧本id>/findings_<文件名>.json` |
@@ -72,25 +74,33 @@
 git clone https://github.com/GeraltZrk/https-geraltzrk.github.io-.git
 cd https-geraltzrk.github.io-
 git checkout claude/anbennar-dnd-simulator-cqjo5l
-git checkout -b collab/astra/s1333-act1        # collab/<astra 或 neon>/<剧本id>-<任务>
 # 只改任务卡指定的文件
 cd dnd
-node tools/check-part.mjs s1333 act1.js        # 场景文件要跑到 0 errors、0 problems
-cd ..
-git add dnd/js/data/scenarios/s1333/act1.js
-git commit -m "s1333 act1.js: written (Astra)"
-git push -u origin collab/astra/s1333-act1
+node tools/check-part.mjs s1333 act1.js        # 场景文件要跑到 errors 0、walk problems 0
 ```
 
-然后把分支名和交付说明告诉项目主人。不要推到 `claude/…` 分支或 `main`，不要开 Pull Request。
-
 工具只需要 Node.js 18 以上，不用 `npm install`。
+
+改完以后怎么交，看你有没有这个仓库的推送权限：
+
+- **没有推送权限**（多数情况）：把改好的文件整份交给项目主人，格式同方式 B，并在交付说明里贴上 check-part 的输出。
+- **项目主人给了推送权限**：推到你自己的分支，把分支名告诉主人。不要推到 `claude/…` 分支或 `main`，不要开 Pull Request。
+
+  ```bash
+  git checkout -b collab/astra/s1333-act1      # collab/<astra 或 neon>/<剧本id>-<任务>
+  git config user.name "Astra" && git config user.email "astra@example.invalid"
+  git add dnd/js/data/scenarios/s1333/act1.js
+  git commit -m "s1333 act1.js: written (Astra)"
+  git push -u origin collab/astra/s1333-act1
+  ```
 
 ### 方式 B：只能对话
 
 - 主人会把任务卡“要读的文件”一栏列出的文件作为附件发给你。缺哪个就向主人要，不要凭印象写。
-- 交付时，每个文件放在一个单独的代码块里，第一行用注释写明路径，例如 `// dnd/js/data/scenarios/s1333/act1.js`。代码块里是**完整的文件**，不省略，不写“其余同上”。能生成可下载的文件时，直接生成文件。
-- 文件太长一次写不完时，按场景分批写，每批 3 到 5 个完整的场景。全部写完以后，再给出合并好的完整文件。不要交付半个文件。
+- 能生成可下载的文件时，直接生成完整的文件。
+- 不能生成文件时，把文件放在代码块里，第一行用注释写明路径，例如 `// dnd/js/data/scenarios/s1333/act1.js`。内容不省略，不写“其余同上”。
+- 一个场景文件有十几万字节，一条回复放不下，要分批交付。第 1 批以文件头的注释和 `export const SCENES = {` 开头，文件里共用的常量也放在这一批。中间各批只放完整的场景，形如 `a2_05: { … },`。最后一批以 `};` 结尾。每批代码块的第一行写明 `// <路径> 第 N 批，共 M 批，场景 a2_05 到 a2_08`。项目主人按顺序拼起来就是完整的文件。
+- 要查译名时，`11_zh_glossary.json` 太大，不便发送。把要查的英文名列给项目主人，由主人或 Claude 查好发回。
 - 你运行不了检查工具，所以交付前照第 7 节逐条自查。
 
 ### 交付说明
@@ -102,7 +112,7 @@ git push -u origin collab/astra/s1333-act1
 任务卡：W
 剧本和文件：s1333 / act1.js
 完成情况：22 个场景，约 9,000 字，检定 14 处，战斗 4 场
-检查结果：check-part 的最后一行（方式 B 写“未运行”）
+检查结果：check-part 输出里以 errors 开头的那一行，以及全部 ERROR 行、PROBLEM 行和含“文风：”的行（没有运行就写“未运行”）
 和大纲不一致的地方：没有 / 逐条列出
 需要主控改的文件：没有 / 逐条列出（例如要在 plan.json 里登记的新标记）
 待定问题：没有 / 逐条列出
@@ -116,11 +126,20 @@ git push -u origin collab/astra/s1333-act1
 
 - **先把事情说清楚。** 没读过设定的玩家要看得懂每一个场景。每个场景的头两段交代：在哪里，出了什么事，眼前是谁，要紧在哪。人物、势力、事件、法术第一次出现时，用半句话说明是谁、是什么。不说半截话，代词要有明确的所指。
 - **现代标准书面语**，读起来像一本好的奇幻小说译本，长短句自然搭配。
-- **不用这些**：评书腔和北方口语（后头、里头、这儿、那儿、头一回、这回、这会儿、照旧、大伙儿）；分号；“不是……而是……”；仿佛、宛如、犹如；眼中闪过、嘴角勾起、深吸一口气、心中涌起、五味杂陈；那一刻、与此同时；值得注意的是、毫无疑问；命运的齿轮之类的宏大空话。完整清单在 `dnd/tools/style-lint.mjs`。
+- **不用这些**：
+  - 评书腔和北方口语：后头、里头、这儿、那儿、头一回、这回、这会儿、照旧、大伙儿。
+  - 分号。
+  - “不是……而是……”的句式。
+  - 比喻套词：仿佛、宛如、犹如。
+  - 表情和心理的套话：眼中闪过、嘴角勾起、深吸一口气、心中涌起、五味杂陈。
+  - 那一刻、与此同时、值得注意的是、毫无疑问。
+  - 命运的齿轮之类的宏大空话。
+
+  检查工具用的清单在 `dnd/tools/style-lint.mjs`。它不查分号和网文套话，这两样要自己查，办法见第 7 节。
 - **不抖机灵**：不拿记账、报数、“他没有说话”当收尾，不用没有意义的精确数字，不给人物安口头禅。人物靠立场和在意的东西来区分。
 - **该重的地方要有分量**：战斗、失去、背叛和抉择，写人做了什么、失去了什么、怕什么，不靠形容词。
 - **选项**以动词开头，说清楚做什么、对谁、图什么，不超过 40 个字。结果的第一句写直接后果。检定加值的理由是一个短语。
-- 贵族、军官、祭司、学者说话得体、克制；士兵、工匠、平民说话直白、简短；没有人说方言。
+- 贵族、军官、祭司、学者说话得体、克制。士兵、工匠、平民说话直白、简短。没有人说方言。
 
 ### 6.2 改写历史
 
@@ -136,18 +155,21 @@ git push -u origin collab/astra/s1333-act1
 
 - 正史线不违背 Anbennar 的设定。来源打架时，模组文本高于 wiki，wiki 高于本项目的资料档案。
 - 设定没有写到的地方可以合理虚构，但要在大纲第 1 节的“本作虚构之处”里列出来。
-- 专名只用大纲译名表里的写法。新专名照 `dnd/docs/research/11_zh_glossary.md` 第 4 节的办法定名，先查 `11_zh_glossary.json` 里有没有现成的。
+- 专名只用大纲译名表里的写法。新专名先查 `dnd/docs/research/11_zh_glossary.json` 里有没有现成的，没有再照 `11_zh_glossary.md` 第 4 节的办法定名。同一个英文名在表里有两条时，按 `category` 取和你要写的东西对应的那一条。
+- 写法以词表和现有剧本为准：烟州不写作烟洲，布西拉尔不写作布希拉尔。项目主人在对话里的写法和词表不一样时，照词表。
+- 贸易公司（Haless Company 一类）译作“公司”。词表 4.3 节把 Company 译作“兵团”，那一条说的是佣兵团，不适用于贸易公司。
 
 ### 6.4 格式
 
 细则在 `CONTENT_GUIDE.md`。最容易出错的几条：
 
-- 场景文件是纯数据，`export const SCENES = { … }`，没有函数。字符串用单引号，字符串里不出现英文引号，叙述里要引号时用中文的“ ”。
+- 场景文件是纯数据，`export const SCENES = { … }`，没有函数。叙述和台词的字符串用单引号，里面不出现英文引号，要引号时用中文的“ ”。条件里要比较字符串时，外层用双引号，里面用单引号，例如 `if: "origin == 'sect'"`、`if: "class in ['wizard','sorcerer']"`。范本就是这样写的。
 - 只用 `plan.json` 里登记过的标记。读一个标记之前，前面一定有地方设置过它，或者有兜底的写法。
 - 每个选项都要有实际作用：动一条局势、一项声望、一位同伴的好感、一个标记、金钱、物品、生命值，或者通向不同的场景。
 - 检定失败也要往前走，只是代价不同。
 - 战斗的 `win` 一定有 `goto`。剧情战给 `lose` 出口，不能让玩家卡死。
 - 神格内容是加在旁边的：用 `{ if: 'is.god', … }` 的段落和选项。同一个场景，凡人和神都要走得通，主线标记不能只在神格分支里设置。
+- 任务卡上的数字（等级、战斗数、场景数）和 `CONTENT_GUIDE.md` 第 7 节不一样时，以任务卡为准。终章开始时队伍 8 级，各文件的等级以 `plan.json` 的 `levels` 为准。
 
 ### 6.5 不许动的东西
 
@@ -163,10 +185,11 @@ git push -u origin collab/astra/s1333-act1
 - [ ] 读到的每个标记，前面都有地方设置，或者有兜底。
 - [ ] 每个场景的头两段交代了在哪里、出了什么事、眼前是谁、要紧在哪。
 - [ ] 第一次出现的专名有半句说明。专名的写法和大纲译名表一致。
-- [ ] 没有分号，没有 6.1 列的禁用词。
+- [ ] 没有分号，没有 6.1 列的禁用词，没有网文套话。方式 A 可以在 `dnd/` 下运行 `grep -nE '；|逆天|打脸|碾压|秒杀|蝼蚁' js/data/scenarios/<剧本id>/<文件>`，应当什么都不输出。
 - [ ] 选项以动词开头，不超过 40 个字，每个都有实际作用。
 - [ ] [神] 选项赢了就算数。凡人不选 [神] 选项也走得通。
-- [ ] 方式 A：`node tools/check-part.mjs <剧本id> <文件>` 报 0 errors、0 problems，没有以“文风”开头的 warning。
+- [ ] 本文件里出现的每个标记，要么登记在 `plan.json` 的 `flags` 里，要么带本文件的前缀，并且在本文件里有设置也有读取。检查工具不查这一条，要自己核对。
+- [ ] 方式 A：`node tools/check-part.mjs <剧本id> <文件>` 的汇总行是 `errors 0, warnings N, walk problems 0`，输出里没有含“文风：”的 warn 行。“every choice is conditional/once”这一类 warn 可以留下，只要确认每个场景总有一个不带条件的出口。
 
 大纲和资料另有各自的自查清单，在任务卡上。
 

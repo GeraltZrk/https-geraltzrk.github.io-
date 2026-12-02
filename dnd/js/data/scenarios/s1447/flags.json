@@ -1,0 +1,1305 @@
+{
+"sets": {
+"s_thousand_cuts": [
+"p_sect_01"
+],
+"s_token": [
+"p_sect_02"
+],
+"s_fed_refugees": [
+"p_sect_03"
+],
+"s_scout_map": [
+"p_sect_04"
+],
+"s_held_gate": [
+"p_sect_06"
+],
+"s_saved_cubs": [
+"p_sect_06"
+],
+"s_took_scroll": [
+"p_sect_06"
+],
+"fengchun_dead": [
+"p_sect_06"
+],
+"beacon_lit": [
+"p_sect_07"
+],
+"proof_strong": [
+"p_sect_07",
+"p_sect_07",
+"p_sir_05",
+"p_deserter_05"
+],
+"saw_fengzhaobu_fall": [
+"p_sect_07",
+"p_sir_08",
+"p_deserter_07"
+],
+"r_held_breach": [
+"p_sir_01"
+],
+"r_cleared_quarter": [
+"p_sir_01"
+],
+"r_heard_whistles": [
+"p_sir_02"
+],
+"r_seal": [
+"p_sir_03"
+],
+"r_took_wounded": [
+"p_sir_04"
+],
+"r_left_wounded": [
+"p_sir_04"
+],
+"r_counted_kikun": [
+"p_sir_05"
+],
+"r_bianfang_token": [
+"p_sir_06"
+],
+"r_banner_buried": [
+"p_sir_07"
+],
+"r_banner": [
+"p_sir_07"
+],
+"d_good_inspection": [
+"p_deserter_01"
+],
+"d_obeyed": [
+"p_deserter_02"
+],
+"d_spared": [
+"p_deserter_02",
+"p_deserter_02",
+"p_deserter_02"
+],
+"d_reported": [
+"p_deserter_02",
+"p_deserter_02"
+],
+"d_won_duel": [
+"p_deserter_03"
+],
+"d_gave_water": [
+"p_deserter_04"
+],
+"d_knows_lock": [
+"p_deserter_04"
+],
+"d_knows_plan": [
+"p_deserter_05"
+],
+"d_why_order": [
+"p_deserter_06"
+],
+"d_why_shears": [
+"p_deserter_06"
+],
+"d_why_self": [
+"p_deserter_06"
+],
+"d_team_warned": [
+"p_deserter_06"
+],
+"d_killed_benan": [
+"p_deserter_07"
+],
+"kazu_unchained": [
+"p_deserter_08",
+"a1_11"
+],
+"fengchun_alive": [
+"p_deserter_08",
+"a1_01"
+],
+"summit_convinced": [
+"a1_02"
+],
+"summit_duel_won": [
+"a1_03"
+],
+"took_crossbows": [
+"a1_04"
+],
+"bianfang_pledge": [
+"a1_04"
+],
+"knows_shieldwall": [
+"a1_05"
+],
+"orc_patient_saved": [
+"a1_08"
+],
+"sun_healed": [
+"a1_08"
+],
+"zhu_backed": [
+"a1_09"
+],
+"paddies_ready": [
+"a1_10"
+],
+"dike_path": [
+"a1_10"
+],
+"knows_command_way": [
+"a1_11"
+],
+"yaze_vouched": [
+"a1_11",
+"a2_03"
+],
+"knows_two_years": [
+"a1_11",
+"a2_03"
+],
+"saw_red_hand": [
+"a1_12",
+"a1_12"
+],
+"suspect_east_wing": [
+"a1_12"
+],
+"terms_asked": [
+"a1_12"
+],
+"boats_grain": [
+"a1_13",
+"a1_13"
+],
+"boats_villages": [
+"a1_13",
+"a1_13"
+],
+"drill_done": [
+"a1_14"
+],
+"home_marched": [
+"a1_15"
+],
+"home_stayed": [
+"a1_15",
+"a1_16"
+],
+"knows_timber": [
+"a1_15"
+],
+"manual_hidden": [
+"a1_15"
+],
+"leader_gao": [
+"a1_16"
+],
+"leader_zhu": [
+"a1_16"
+],
+"leader_none": [
+"a1_16"
+],
+"raghu_marshal": [
+"a1_16"
+],
+"champion_slain": [
+"a1_18",
+"a1_18"
+],
+"challenge_declined": [
+"a1_18"
+],
+"saved_rearguard": [
+"a1_20"
+],
+"saved_eel_disciples": [
+"a1_20"
+],
+"saved_wounded": [
+"a1_20"
+],
+"saved_home_band": [
+"a1_20"
+],
+"home_band_lost": [
+"a1_20"
+],
+"yaze_refused": [
+"a2_03"
+],
+"ration_fighters": [
+"a2_05"
+],
+"ration_equal": [
+"a2_05"
+],
+"clue_arrow": [
+"a2_06"
+],
+"clue_ledger": [
+"a2_06"
+],
+"yard_burned": [
+"a2_07"
+],
+"yard_kin_freed": [
+"a2_07"
+],
+"frames_burned": [
+"a2_07"
+],
+"law_harsh": [
+"a2_08"
+],
+"law_lenient": [
+"a2_08"
+],
+"raghu_resigned": [
+"a2_08"
+],
+"children_out": [
+"a2_09"
+],
+"clue_watergate": [
+"a2_09"
+],
+"prisoners_killed": [
+"a2_10"
+],
+"jivaka_left": [
+"a2_10",
+"a3_11"
+],
+"prisoners_kept": [
+"a2_10",
+"a2_10",
+"a2_10"
+],
+"prisoners_exchanged": [
+"a2_10"
+],
+"manuals_to_bianfang": [
+"a2_11"
+],
+"bianfang_crossbows": [
+"a2_11"
+],
+"a2_16": [
+"a2_11"
+],
+"a2_20": [
+"a2_11"
+],
+"wall_raghu": [
+"a2_12"
+],
+"wall_liuheng": [
+"a2_12"
+],
+"south_volunteers": [
+"a2_14"
+],
+"south_grain": [
+"a2_14"
+],
+"convoy_half": [
+"a2_15"
+],
+"shoal_held": [
+"a2_16"
+],
+"traitor_executed": [
+"a2_17"
+],
+"traitor_expelled": [
+"a2_17"
+],
+"traitor_turned": [
+"a2_17"
+],
+"traitor_unfound": [
+"a2_17",
+"a2_17"
+],
+"yaze_traded": [
+"a2_18"
+],
+"kazu_returned": [
+"a2_18"
+],
+"civilians_out": [
+"a2_18",
+"a2_18",
+"a2_18",
+"a2_20"
+],
+"gao_plan_escape": [
+"a2_19"
+],
+"gao_plan_stand": [
+"a2_19",
+"a2_19"
+],
+"gao_plan_yield": [
+"a2_19"
+],
+"seal_kept": [
+"a2_19"
+],
+"gao_escaped": [
+"a2_20"
+],
+"gao_dead": [
+"a2_20"
+],
+"gao_chained": [
+"a2_20"
+],
+"breach_held": [
+"a2_20"
+],
+"liuheng_maimed": [
+"a2_21"
+],
+"liuheng_left": [
+"a2_21"
+],
+"drew_half_step": [
+"a2_21"
+],
+"pc_knelt": [
+"a2_21"
+],
+"pc_refused": [
+"a2_21",
+"a2_21"
+],
+"gate_registered": [
+"a3_02"
+],
+"gate_hidden": [
+"a3_02"
+],
+"gate_burned": [
+"a3_02"
+],
+"roster_padded": [
+"a3_02"
+],
+"flogging_stopped": [
+"a3_03"
+],
+"hidden_ok": [
+"a3_04"
+],
+"changluo_alive": [
+"a3_04"
+],
+"ferry_talked": [
+"a3_05"
+],
+"zhu_letter": [
+"a3_05"
+],
+"night_school": [
+"a3_05"
+],
+"orphans_enrolled": [
+"a3_05"
+],
+"knows_no_help": [
+"a3_06"
+],
+"sent_to_bianfang": [
+"a3_06"
+],
+"bianfang_passage": [
+"a3_06",
+"a3_06"
+],
+"sword_texts_saved": [
+"a3_07"
+],
+"miners_led_out": [
+"a3_07"
+],
+"mine_raided": [
+"a3_08"
+],
+"chain_route_known": [
+"a3_08"
+],
+"a3_13": [
+"a3_08"
+],
+"spring_saved": [
+"a3_09"
+],
+"settlers_burned": [
+"a3_10"
+],
+"yaze_left": [
+"a3_10"
+],
+"settlers_spared": [
+"a3_10",
+"a3_10",
+"a3_10"
+],
+"settlers_driven": [
+"a3_10"
+],
+"plague_helped": [
+"a3_11"
+],
+"plague_raid": [
+"a3_11"
+],
+"raghu_west": [
+"a3_12",
+"a3_12",
+"a3_12"
+],
+"raghu_stayed": [
+"a3_12"
+],
+"op_strike": [
+"a3_12"
+],
+"op_convoy": [
+"a3_12"
+],
+"op_schools": [
+"a3_12"
+],
+"op_parley": [
+"a3_12"
+],
+"depot_burned": [
+"a3_13"
+],
+"convoy_through": [
+"a3_13"
+],
+"schools_open": [
+"a3_13"
+],
+"barugi_met": [
+"a3_13"
+],
+"ferry_route": [
+"a3_14"
+],
+"barugi_offer": [
+"a3_15"
+],
+"rearguard_won": [
+"a3_17"
+],
+"pc_leader": [
+"f_02"
+],
+"leader_declined": [
+"f_02",
+"f_02"
+],
+"luzhen_leader": [
+"f_02"
+],
+"roster_stone": [
+"f_03"
+],
+"roster_east": [
+"f_03"
+],
+"roster_registered": [
+"f_03"
+],
+"jivaka_hills": [
+"f_04"
+],
+"jivaka_east": [
+"f_04"
+],
+"yaze_hills": [
+"f_04"
+],
+"yaze_surrendered": [
+"f_04"
+],
+"kazu_hills": [
+"f_04"
+],
+"kazu_east": [
+"f_04"
+],
+"terms_school": [
+"f_05"
+],
+"terms_amnesty": [
+"f_05"
+],
+"stockade_held": [
+"f_06"
+]
+},
+"reads": {
+"s_token": [
+"p_sect_05",
+"p_sect_08"
+],
+"s_fed_refugees": [
+"p_sect_05"
+],
+"s_took_scroll": [
+"p_sect_06",
+"p_sect_08"
+],
+"s_saved_cubs": [
+"p_sect_07"
+],
+"s_scout_map": [
+"p_sect_07"
+],
+"s_held_gate": [
+"p_sect_08"
+],
+"r_held_breach": [
+"p_sir_02"
+],
+"r_left_wounded": [
+"p_sir_05"
+],
+"r_seal": [
+"p_sir_07",
+"a1_05"
+],
+"r_took_wounded": [
+"p_sir_08"
+],
+"d_reported": [
+"p_deserter_03"
+],
+"d_obeyed": [
+"p_deserter_03"
+],
+"d_good_inspection": [
+"p_deserter_03"
+],
+"d_spared": [
+"p_deserter_03",
+"p_deserter_05",
+"p_deserter_06"
+],
+"d_won_duel": [
+"p_deserter_04"
+],
+"d_team_warned": [
+"p_deserter_07",
+"p_deserter_07",
+"p_deserter_07",
+"a3_13"
+],
+"proof_strong": [
+"p_deserter_08",
+"a1_02"
+],
+"d_gave_water": [
+"p_deserter_08"
+],
+"d_knows_lock": [
+"p_deserter_08"
+],
+"fengchun_dead": [
+"a1_01"
+],
+"beacon_lit": [
+"a1_02"
+],
+"saw_fengzhaobu_fall": [
+"a1_02"
+],
+"r_counted_kikun": [
+"a1_02"
+],
+"d_knows_plan": [
+"a1_02"
+],
+"r_banner": [
+"a1_05",
+"f_03",
+"f_03"
+],
+"r_cleared_quarter": [
+"a1_05"
+],
+"summit_convinced": [
+"a1_06",
+"a1_16"
+],
+"orc_patient_saved": [
+"a1_08"
+],
+"knows_shieldwall": [
+"a1_11"
+],
+"kazu_unchained": [
+"a1_11"
+],
+"summit_duel_won": [
+"a1_14"
+],
+"zhu_backed": [
+"a1_14",
+"a1_16",
+"a3_05"
+],
+"r_heard_whistles": [
+"a1_14"
+],
+"home_marched": [
+"a1_16",
+"a1_20",
+"a1_20",
+"a2_01"
+],
+"home_stayed": [
+"a1_16",
+"a2_01",
+"a2_07",
+"a2_07",
+"a2_07"
+],
+"drill_done": [
+"a1_16",
+"a1_16",
+"a1_20"
+],
+"took_crossbows": [
+"a1_19"
+],
+"challenge_declined": [
+"a1_19"
+],
+"paddies_ready": [
+"a1_19"
+],
+"leader_gao": [
+"a1_20",
+"a2_02"
+],
+"leader_zhu": [
+"a1_20",
+"a2_02"
+],
+"leader_none": [
+"a1_20",
+"a2_02"
+],
+"raghu_marshal": [
+"a1_20",
+"a2_02",
+"a2_20"
+],
+"sun_healed": [
+"a1_20"
+],
+"saved_home_band": [
+"a1_20"
+],
+"home_band_lost": [
+"a1_20",
+"a2_01"
+],
+"fengchun_alive": [
+"a1_20",
+"a2_07",
+"a3_02",
+"a3_04",
+"a3_04"
+],
+"dike_path": [
+"a1_20"
+],
+"saved_rearguard": [
+"a1_22"
+],
+"champion_slain": [
+"a1_22"
+],
+"saved_eel_disciples": [
+"a2_01"
+],
+"terms_asked": [
+"a2_01"
+],
+"saved_wounded": [
+"a2_01"
+],
+"boats_grain": [
+"a2_02"
+],
+"yaze_refused": [
+"a2_03"
+],
+"knows_timber": [
+"a2_03"
+],
+"yaze_vouched": [
+"a2_06"
+],
+"saw_red_hand": [
+"a2_06"
+],
+"knows_command_way": [
+"a2_10"
+],
+"wall_liuheng": [
+"a2_13",
+"a2_15"
+],
+"bianfang_pledge": [
+"a2_14",
+"a3_06"
+],
+"children_out": [
+"a2_15",
+"a2_19",
+"a3_14"
+],
+"south_grain": [
+"a2_15"
+],
+"south_volunteers": [
+"a2_15",
+"a2_16"
+],
+"wall_raghu": [
+"a2_15"
+],
+"convoy_half": [
+"a2_16"
+],
+"bianfang_crossbows": [
+"a2_16",
+"a2_20"
+],
+"clue_arrow": [
+"a2_17"
+],
+"clue_ledger": [
+"a2_17"
+],
+"clue_watergate": [
+"a2_17"
+],
+"suspect_east_wing": [
+"a2_17"
+],
+"ration_equal": [
+"a2_18"
+],
+"prisoners_killed": [
+"a2_18"
+],
+"prisoners_kept": [
+"a2_18"
+],
+"yard_burned": [
+"a2_19"
+],
+"frames_burned": [
+"a2_19"
+],
+"knows_two_years": [
+"a2_19"
+],
+"shoal_held": [
+"a2_19"
+],
+"boats_villages": [
+"a2_19",
+"a3_14"
+],
+"traitor_unfound": [
+"a2_20",
+"a2_20"
+],
+"traitor_expelled": [
+"a2_20"
+],
+"raghu_resigned": [
+"a2_20"
+],
+"prisoners_exchanged": [
+"a2_20"
+],
+"law_harsh": [
+"a2_20"
+],
+"law_lenient": [
+"a2_20"
+],
+"ration_fighters": [
+"a2_20"
+],
+"gao_plan_escape": [
+"a2_20"
+],
+"gao_plan_stand": [
+"a2_20"
+],
+"gao_plan_yield": [
+"a2_20"
+],
+"gao_chained": [
+"a2_20",
+"a2_21",
+"a3_01"
+],
+"civilians_out": [
+"a2_20"
+],
+"traitor_executed": [
+"a2_21"
+],
+"pc_refused": [
+"a2_22"
+],
+"pc_knelt": [
+"a2_22",
+"a3_01",
+"a3_03",
+"a3_13",
+"f_08",
+"end_reform"
+],
+"liuheng_maimed": [
+"a2_22",
+"a3_01",
+"a3_07",
+"f_03"
+],
+"seal_kept": [
+"a2_22",
+"a3_18",
+"f_02"
+],
+"manuals_to_bianfang": [
+"a2_22",
+"end_ferry"
+],
+"breach_held": [
+"a2_22"
+],
+"gao_escaped": [
+"a3_01",
+"f_07"
+],
+"gao_dead": [
+"a3_01"
+],
+"liuheng_left": [
+"a3_01",
+"f_03"
+],
+"drew_half_step": [
+"a3_01",
+"f_05"
+],
+"gate_registered": [
+"a3_04",
+"a3_04",
+"a3_05",
+"a3_16",
+"f_08",
+"end_ember"
+],
+"gate_hidden": [
+"a3_04",
+"a3_04",
+"a3_16",
+"f_08",
+"end_ember"
+],
+"gate_burned": [
+"a3_04",
+"end_ember"
+],
+"manual_hidden": [
+"a3_04"
+],
+"yard_kin_freed": [
+"a3_04"
+],
+"hidden_ok": [
+"a3_04",
+"a3_05"
+],
+"s_thousand_cuts": [
+"a3_04"
+],
+"flogging_stopped": [
+"a3_05"
+],
+"r_bianfang_token": [
+"a3_06"
+],
+"miners_led_out": [
+"a3_08"
+],
+"d_killed_benan": [
+"a3_10"
+],
+"op_strike": [
+"a3_13"
+],
+"op_convoy": [
+"a3_13"
+],
+"op_schools": [
+"a3_13"
+],
+"op_parley": [
+"a3_13",
+"a3_15"
+],
+"plague_helped": [
+"a3_13",
+"f_05"
+],
+"settlers_burned": [
+"a3_13",
+"f_05"
+],
+"chain_route_known": [
+"a3_13"
+],
+"convoy_through": [
+"a3_14"
+],
+"ferry_talked": [
+"a3_14"
+],
+"bianfang_passage": [
+"a3_14",
+"f_03",
+"f_08",
+"end_ferry"
+],
+"knows_no_help": [
+"a3_14"
+],
+"barugi_met": [
+"a3_15",
+"a3_15",
+"a3_15",
+"f_05"
+],
+"settlers_driven": [
+"a3_15"
+],
+"zhu_letter": [
+"a3_15"
+],
+"raghu_stayed": [
+"a3_16",
+"a3_17",
+"f_03",
+"f_06"
+],
+"schools_open": [
+"a3_16",
+"end_ember"
+],
+"night_school": [
+"a3_16",
+"end_ember"
+],
+"mine_raided": [
+"a3_16"
+],
+"sword_texts_saved": [
+"a3_18"
+],
+"ferry_route": [
+"f_03",
+"f_04",
+"f_04",
+"f_07",
+"f_08"
+],
+"jivaka_left": [
+"f_04"
+],
+"barugi_offer": [
+"f_04",
+"f_05",
+"f_08",
+"end_reform"
+],
+"kazu_returned": [
+"f_04"
+],
+"yaze_traded": [
+"f_04"
+],
+"d_why_order": [
+"f_05"
+],
+"d_why_shears": [
+"f_05"
+],
+"d_why_self": [
+"f_05"
+],
+"pc_leader": [
+"f_05",
+"f_06",
+"f_07",
+"f_07",
+"end_blade"
+],
+"plague_raid": [
+"f_05"
+],
+"depot_burned": [
+"f_05"
+],
+"spring_saved": [
+"f_06",
+"end_blade"
+],
+"terms_school": [
+"f_07",
+"f_08",
+"end_reform"
+],
+"terms_amnesty": [
+"f_07"
+],
+"luzhen_leader": [
+"f_07"
+],
+"jivaka_hills": [
+"f_07"
+],
+"stockade_held": [
+"f_07"
+],
+"rearguard_won": [
+"end_blade"
+],
+"roster_padded": [
+"end_ember"
+],
+"orphans_enrolled": [
+"end_ember"
+],
+"changluo_alive": [
+"end_ember"
+],
+"roster_east": [
+"end_ferry"
+],
+"kazu_east": [
+"end_ferry"
+],
+"jivaka_east": [
+"end_ferry"
+],
+"sent_to_bianfang": [
+"end_ferry"
+],
+"yaze_surrendered": [
+"end_reform"
+]
+},
+"oreads": [
+"barugi_offer",
+"bianfang_passage",
+"changluo_alive",
+"d_team_warned",
+"ferry_route",
+"gao_chained",
+"gao_dead",
+"gao_escaped",
+"gate_burned",
+"gate_hidden",
+"gate_registered",
+"home_stayed",
+"jivaka_left",
+"kazu_east",
+"kazu_hills",
+"kazu_returned",
+"leader_declined",
+"liuheng_left",
+"pc_knelt",
+"pc_leader",
+"r_banner",
+"r_banner_buried",
+"raghu_stayed",
+"raghu_west",
+"roster_east",
+"roster_registered",
+"roster_stone",
+"sent_to_bianfang",
+"settlers_burned",
+"settlers_spared",
+"spring_saved",
+"terms_school",
+"traitor_executed",
+"traitor_expelled",
+"traitor_turned",
+"x",
+"yard_burned",
+"yaze_hills",
+"yaze_left",
+"yaze_surrendered",
+"yaze_traded"
+],
+"ids": [
+"p_sect_01",
+"p_sect_02",
+"p_sect_03",
+"p_sect_04",
+"p_sect_05",
+"p_sect_06",
+"p_sect_07",
+"p_sect_08",
+"p_sir_01",
+"p_sir_02",
+"p_sir_03",
+"p_sir_04",
+"p_sir_05",
+"p_sir_06",
+"p_sir_07",
+"p_sir_08",
+"p_deserter_01",
+"p_deserter_02",
+"p_deserter_03",
+"p_deserter_04",
+"p_deserter_05",
+"p_deserter_06",
+"p_deserter_07",
+"p_deserter_08",
+"a1_01",
+"a1_02",
+"a1_03",
+"a1_04",
+"a1_05",
+"a1_06",
+"a1_07",
+"a1_08",
+"a1_09",
+"a1_10",
+"a1_11",
+"a1_12",
+"a1_13",
+"a1_14",
+"a1_15",
+"a1_16",
+"a1_17",
+"a1_18",
+"a1_19",
+"a1_20",
+"a1_21",
+"a1_22",
+"a2_01",
+"a2_02",
+"a2_03",
+"a2_04",
+"a2_05",
+"a2_06",
+"a2_07",
+"a2_08",
+"a2_09",
+"a2_10",
+"a2_11",
+"a2_12",
+"a2_13",
+"a2_14",
+"a2_15",
+"a2_16",
+"a2_17",
+"a2_18",
+"a2_19",
+"a2_20",
+"a2_21",
+"a2_22",
+"a3_01",
+"a3_02",
+"a3_03",
+"a3_04",
+"a3_05",
+"a3_06",
+"a3_07",
+"a3_08",
+"a3_09",
+"a3_10",
+"a3_11",
+"a3_12",
+"a3_13",
+"a3_14",
+"a3_15",
+"a3_16",
+"a3_17",
+"a3_18",
+"f_01",
+"f_02",
+"f_03",
+"f_04",
+"f_05",
+"f_06",
+"f_07",
+"f_08",
+"end_blade",
+"end_ember",
+"end_ferry",
+"end_reform",
+"end_immortal"
+],
+"new_enemies": [
+"a1_20",
+"a1_22",
+"a2_16",
+"a2_21",
+"a3_18",
+"bianfang_crossbows",
+"bloodsong_champion",
+"bloodsong_reaver",
+"boar_rider",
+"chai_woodcutter",
+"chained_mage",
+"challenge_declined",
+"champion_slain",
+"command_footman",
+"command_guard",
+"command_scout",
+"command_sergeant",
+"convoy_through",
+"depot_burned",
+"f_07",
+"flogging_stopped",
+"knows_timber",
+"manuals_to_bianfang",
+"oni_mistdrinker",
+"p_sect_05",
+"p_sir_03",
+"rearguard_won",
+"schools_open",
+"shoal_held",
+"sir_veteran",
+"spring_saved",
+"stockade_held",
+"sunyanin_sapper",
+"worg",
+"worg_rider",
+"wudik_archer",
+"xia_disciple",
+"yard_burned"
+]
+}

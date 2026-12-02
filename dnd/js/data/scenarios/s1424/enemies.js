@@ -32,7 +32,7 @@ export const ENEMIES = {
   },
   orc_sapper: {
     id: 'orc_sapper', name: '碎石者', en: 'Stonebreaker', type: 'humanoid', level: 3,
-    desc: '兽人的坑道兵，背着镐和火油罐。玛瑙之门的外门就是他们从地底下挖穿的。',
+    desc: '兽人的坑道兵，背着镐和火油罐。玛瑙之门的外门就是他们从地下挖穿的。',
     hp: 28, ac: 13, init: 1, saves: S(4, 1, 3, 0, 0, -1), xp: 100, ai: 'cunning',
     attacks: [
       { name: '镐击', hit: 5, dmg: '1d8+3', type: 'piercing', apply: { cond: 'sundered', turns: 2, save: { abil: 'con', dc: 12 } }, weight: 3 },

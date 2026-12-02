@@ -11,9 +11,9 @@
 | 1 | 贾赫大征服 | 约 1000 年到 1127 年 | `14_jaher_conquest.md` | 能 |
 | 2 | 凤凰帝国的崩解 | 1127 年到约 1140 年以后 | `15_phoenix_collapse.md` | 能 |
 | 3 | 贾达尔军团与贾德教 | 1247 年到 1563 年 | `16_jaddari_jadd.md` | 能 |
-| 4 | 烟州灵乱（诸界撕裂） | 约 1751 年到 1783 年 | `17_rending_of_realms.md` | 能 |
+| 4 | 烟州灵乱（诸界撕裂） | 约 1751 年到 1783 年 | `17_rending_of_realms.md` | **先做这一个**，见 `PILOT.md` |
 | 5 | 埃纳尔内战 | 约 1553 年到 1630 年 | `18_aelnar_rianvisa.md` | 能 |
-| 6 | 东洲公司 | 待查，约 16 到 19 世纪 | `19_haless_companies.md` | 等项目主人定地点，见第 6 节 |
+| 6 | 东洲公司 | 待查，约 16 到 19 世纪 | `19_haless_companies.md` | 能，以洛伦特东洲公司为主 |
 
 资料文件都放在 `dnd/docs/research/` 下。
 
@@ -82,6 +82,19 @@
 
 项目主人把这件事叫“灵乱”，原文是 Rending of Realms，词表里的译名是“诸界撕裂”。剧本里以“灵乱”为通称，“诸界撕裂”作史书上的正式名称。
 
+**试水的剧本**：六个里先做这一个，剧本 id 定为 `s1751`，步骤见 `PILOT.md`。
+
+**时段已定**：1750 年到 1762 年，从天楼的高庙被洗劫的前夜，到隐泉一方把龙令打回汊津。资料的第 2 到 6 节只写这一段，时间表细到月份。1762 年以后的事放进第 1 节的概述和第 9 节。
+
+**模组里的相关文件**（EU4 模组仓库）
+
+- `localisation/anb_rending_l_english.yml`：灵乱的全部事件文本，最要紧。
+- `events/RendingMA.txt`、`decisions/RendingDecisions.txt`、`customizable_localization/anb_rending_localization.txt`、`customizable_localization/anb_rending_appeasement.txt`。
+- `localisation/anb_spirits_l_english.yml`：灵和大灵。
+- 隐泉、灵域、鬼居三国的任务和事件：`missions/Yinquan_Missions.txt`、`missions/Lingyuk_Missions.txt`、`missions/Azjakuma_Missions.txt`，`events/Flavour_Yinquan_Y26.txt`、`events/Flavour_Lingyuk_R86.txt`、`events/Flavour_Azjakuma_Y01.txt`，以及对应的 `localisation/Flavour_*_l_english.yml`。
+
+**维基上的相关页**：Rending of Realms、High Temples、Great Spirits、Spirits、Spirit Realm、Korashi Drill、Indiboddo Jonesonn、Azjakuma、Horned Ogre、Republic of Tianlou、Tianlou、Republic of Yinquan、The Command、Grand Republic of Bhuvauri。
+
 **已知**
 
 - 这是一场波及整个东洲的灵界灾变，约 1751 年到 1783 年。
@@ -134,7 +147,7 @@
 - 烟州同一时期的大事，可以作背景：1646 年命令秩序入侵烟州协约（Yanshen Concord），1650 年围困天楼。1751 年起是灵乱，见第 4 节。天楼后来有过共和国，还有一个坚墙（Jiantsiang）独裁政权。
 - 本项目已有的资料：`dnd/docs/research/07_era1836_vic3.md` 里洛伦特和布西拉尔两段，写了 1820 年前后两家公司的从属关系和据点。
 
-**先请项目主人定**：剧本放在哪里。放在罗祆和帆达陇，是两家公司真正的据点。放在烟州，就要另找依据，比如坎诺商人在天楼的活动。主人答复以前这个剧本的资料不开工。
+**已定**：剧本以洛伦特东洲公司为主，地点在罗祆的巨港城一带，项目主人已经确认。布西拉尔东洲公司作配角或背景。
 
 **待查**
 

@@ -110,7 +110,9 @@ READ FIRST, in this order:
 You do not need to read the bible (${DIR}/BIBLE.md is very large): grep it when you need a fact. Use only the proper-noun spellings already used in this campaign's scene files and in the plan.
 THE STANDARD. Two campaigns have already been rewritten this way and approved. Before you write, read three of their scenes to see the standard (grep the scene id, read from that line), and do not copy their content: in ${G}/js/data/scenarios/s1424/rewrite_god.js the scenes gd_03 and gd_03b (a god's confrontation: set-up, an understated act, reactions, a counted gain), and in ${G}/js/data/scenarios/s1447/rewrite_mortal.js the scene rw_06 (a mortal's duel offered in many ways that all succeed).
 
-WORK IN PIECES. Never write more than about 4,000 Chinese characters in one tool call: create a long file with its first two or three scenes and append the rest two or three scenes at a time; make edits one scene at a time. A single step that runs longer than about four minutes drops everything you have read from the cache, and it must then be paid for again.`
+WORK IN PIECES. Never write more than about 4,000 Chinese characters in one tool call: create a long file with its first two or three scenes and append the rest two or three scenes at a time; make edits one scene at a time. A single step that runs longer than about four minutes drops everything you have read from the cache, and it must then be paid for again.
+
+AN EARLIER ATTEMPT MAY HAVE BEEN INTERRUPTED. Before you write, look at what your file or files already hold: scenes or edits left by an interrupted attempt are kept. Check them against the plan and these rules, fix what falls short, and carry on from where they stop; whatever the plan lists and the file lacks is yours to write. The same goes for the JSON file you are asked to write.`
 
 const ROUTE_RULES = `
 RULES
@@ -180,6 +182,10 @@ const written = await parallel(jobs.map((j) => async () => {
   }
   return `${j.label}: ${cut(r, 220)}`
 }))
+if (written.some((x) => x == null || /: FAILED$/.test(x))) {
+  log(`${ID}: some writers failed, stopping before integration`)
+  return { id: ID, failed: 'write', written }
+}
 log(`${ID} routes written and god options rewritten`)
 
 // ---------- 3. integrate ----------
@@ -199,6 +205,7 @@ DO, in order:
 9. Final: node tools/validate.mjs (all campaigns) 0 errors; node tools/autoplay.mjs ${ID} --runs=40 0 problems; node tools/test-core.mjs passes.
 ${save(`dnd/js/data/scenarios/${ID} dnd/docs/design/${ID}`, 'integrated, new endings reachable')}
 Return a plain-text report under 170 words: the final validate and autoplay summary lines, the REACHED lines (origin and try number), what you fixed, anything you could not fix.`, { label: `integrate:${ID}`, phase: 'Integrate', effort: 'medium' })
+if (!integrate) return { id: ID, failed: 'integrate', written }
 log(`${ID} integrated`)
 
 // ---------- 4. cold read + fix ----------

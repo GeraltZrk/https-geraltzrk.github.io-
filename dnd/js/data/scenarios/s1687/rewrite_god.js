@@ -541,7 +541,7 @@ export const SCENES = {
       { if: 'party.edith', then: ['approval edith +2', 'quest q_edith done'] },
       { if: 'party.tilda', then: ['approval tilda +2'] },
       { if: 'party.zathra', then: ['approval zathra +2', 'quest q_zathra done'] },
-      'rep folk +2', 'codex witch_kings',
+      'rep folk +2', 'codex witch_kings', 'codex head_seat',
     ],
     choices: [
       {

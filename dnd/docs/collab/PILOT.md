@@ -17,6 +17,18 @@
 2. 把 `NEON.md` 里横线以下的整段发给 Gemini Neon，把 `ASTRA.md` 里横线以下的整段发给 ChatGPT Astra。
 3. 把两位的回答告诉 Claude：能不能克隆仓库，能不能运行 Node.js，能不能联网查资料。这决定后面用方式 A 还是方式 B。
 
+两位的情况已经问清（2026 年 12 月 2 日）：
+
+- **Astra**：能克隆仓库，能运行 Node.js，按方式 A。它可以自己读仓库里的文件、自己跑检查工具。
+- **Neon**：本地能运行 Node.js，但不能联网克隆，也读不到模组仓库的原文，按方式 B。每次给它派任务时，附上 Claude 打好的资料包，见下面“给 Neon 的资料包”一节。
+
+等资料的这段时间，可以先让 Astra 把规范读完，顺便听听它觉得哪里没说清楚：
+
+```
+在等第一张任务卡的这段时间，请把剩下的规范读完：dnd/docs/collab/TASKS.md（卡 B、W、F）、dnd/docs/STYLE_GUIDE.md、dnd/docs/design/REWRITE_HISTORY.md、dnd/docs/CONTENT_GUIDE.md、dnd/docs/collab/IDS.md，再看范本 dnd/js/data/scenarios/s1447/ 里的 BIBLE.md、act2.js、rewrite_mortal.js、rewrite_god.js。
+读完告诉我：照这些规范写大纲和场景文件，你觉得哪里没说清楚，哪里可能写错。先不要动笔。
+```
+
 ## 九步一览
 
 | 步 | 谁做 | 你发什么 | 收回什么 |
@@ -33,12 +45,15 @@
 
 ## 第 1 步：资料（发给 Neon）
 
+把资料包 `协作资料包-s1751.zip` 作为附件，连同下面这段话一起发：
+
 ```
-你是《安本纳尔：命运之骰》项目的资料员。请先读仓库 dnd/docs/collab/README.md 和 TASKS.md 里的“卡 R”，然后为新剧本“烟州灵乱”做资料档案。
-这个剧本的已知情况、已定的时段、模组里的相关文件和待查问题，见 dnd/docs/collab/CAMPAIGNS.md 的第 4 节。
+附件是协作资料包，里面有仓库的文档、工具和这次任务要用的原始资料。请先读压缩包根目录的“先读我.md”，再读 dnd/docs/collab/README.md、TASKS.md 里的“卡 R”、dnd/docs/design/REWRITE_HISTORY.md 和 dnd/docs/research/README.md。
+任务：为新剧本“烟州灵乱”做资料档案。它的已知情况、已定的时段、相关文件和待查问题，见 dnd/docs/collab/CAMPAIGNS.md 的第 4 节。
+原始资料在 sources/s1751/ 里：eu4/ 是 EU4 模组的事件、任务和本地化文本，wiki/ 是维基的相关页面。以这些原文为准，模组文本高于维基。还缺哪个文件，列给我。
 产出文件：dnd/docs/research/17_rending_of_realms.md，十二节，照卡 R 的顺序。时段已经定在 1750 年到 1762 年，不用再交候选时段。
 每条事实都要带出处，没查到的写“未查到”，不要编。
-完成后按 README.md 第 5 节交付，并附交付说明。
+完成后生成完整的文件交给我，并附交付说明。
 ```
 
 ## 第 2 步：创作方向（Claude）
@@ -118,6 +133,15 @@
 ## 第 9 步：终稿，上线（Claude）
 
 把改过的文件交给 Claude。Claude 做最后一轮验证，润色决战和结局，构建并上线。
+
+## 给 Neon 的资料包
+
+Neon 克隆不了仓库，所以每次给它派任务，都要附一个资料包。资料包是仓库的快照（去掉了图片），外加这一步要用的原始资料，由 Claude 用 `python3 tools/pack-collab.py` 打好发给你。
+
+- 第 1 步的包里有灵乱的模组文本 25 个文件和维基页面 42 页。
+- 第 5 步和第 7 步的包里有大纲、骨架和已经写好的场景文件，Neon 可以在本地跑检查工具和生成阅读稿。
+
+到了这几步，先向 Claude 要最新的包，再发给 Neon。
 
 ## 怎么把文件交给 Claude
 

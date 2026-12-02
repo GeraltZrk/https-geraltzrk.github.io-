@@ -6,8 +6,8 @@
 
 | 步 | 做什么 | 谁 | 状态 |
 |---|---|---|---|
-| 0 | 开场白发给 Neon 和 Astra，问清它们能不能克隆仓库、运行 Node.js、联网 | 项目主人 | 待办 |
-| 1 | 资料档案 `dnd/docs/research/17_rending_of_realms.md` | Neon | 待办 |
+| 0 | 开场白发给 Neon 和 Astra，问清它们能不能克隆仓库、运行 Node.js、联网 | 项目主人 | 完成。Astra 按方式 A（能克隆，Node.js 24）。Neon 按方式 B（本地有 Node.js 18，不能联网克隆，读不到模组仓库），每步附资料包 |
+| 1 | 资料档案 `dnd/docs/research/17_rending_of_realms.md` | Neon | 资料包已打好（`协作资料包-s1751.zip`），等项目主人发给 Neon |
 | 2 | 创作方向 `dnd/docs/design/s1751/design.md` | Claude | 等第 1 步 |
 | 3 | 大纲 `dnd/js/data/scenarios/s1751/BIBLE.md` | Astra | 等第 2 步 |
 | 4 | 审大纲，搭骨架 | Claude | 等第 3 步 |

@@ -43,10 +43,6 @@ export const SCENES = {
     "text": "车上多了一位神。也好，今晚这辆车没有人抢得走。"
    },
    {
-    "if": "flag.ushka_wary && party.ushka",
-    "text": "乌什卡蹲在车尾量杜坎森的腕骨，一只手始终没离开腰后的锤子。她背对着尸首，脸一直朝你，她在防着你。"
-   },
-   {
     "if": "origin == 'tide'",
     "text": "你手背上那块不再变色的绿，缠白布的老兽人一眼就认出来了。他用兽人话问你是哪个氏族的，问完就不再看你了。"
    }
@@ -333,7 +329,7 @@ export const SCENES = {
    "这时，排水沟的铁栅后面冒出来一对黄眼睛。那是个森林地精，帽子上插着一根绿羽毛，两只手扒着栅栏。",
    {
     "speaker": "妮克西",
-    "text": "规矩第七条，先谈价，后救命！我给你们带路出城，你们把那条链子砸开，把他们放了，完事再分我一份，怎么样？我叫妮克西，地鹰氏族的。"
+    "text": "地精有规矩，先谈价，后救命！我给你们带路出城，你们把那条链子砸开，把他们放了，完事再分我一份，怎么样？我叫妮克西，地鹰氏族的。"
    },
    {
     "speaker": "妮克西",
@@ -1216,7 +1212,7 @@ export const SCENES = {
     "text": "拔剑迎战灰玫瑰骑士",
     "combat": {
      "title": "湖路上",
-     "intro": "她等的正是这一刻。你的剑刚出鞘，她已策马上前。",
+     "intro": "她等的就是你拔剑。你的剑刚出鞘，她已策马上前。",
      "enemies": [
       {
        "id": "marcher_veteran",
@@ -3146,17 +3142,13 @@ export const SCENES = {
     "text": "会一散，老布兰多克就去了河边，借来一把剃刀，把头剃得精光。他说往后不再擦甲了，要去当科琳的祭司。临走前，他把擦甲用的那块布叠好，留在了车上。"
    },
    {
-    "if": "flag.god_tried_raise",
-    "text": "蓝牙从你身边走了过去，没有停。"
-   },
-   {
-    "if": "origin == 'corintar' && !flag.god_tried_raise",
+    "if": "origin == 'corintar'",
     "text": "天黑后，蓝牙在拴马桩旁叫住了你，周围没有别人。科琳倒下之前，挡的正是砸向他的那一击。"
    },
    {
-    "if": "origin == 'corintar' && !flag.god_tried_raise",
+    "if": "origin == 'corintar'",
     "speaker": "蓝牙",
-    "text": "你当时就在盾墙里。她倒下之前的最后那一刻，有没有看我？"
+    "text": "你当时就在盾墙里。她倒下之前，最后有没有看我？"
    }
   ],
   "first": [
@@ -3171,7 +3163,7 @@ export const SCENES = {
   "choices": [
    {
     "text": "如实告诉他：她最后看了他一眼",
-    "if": "origin == 'corintar' && !flag.god_tried_raise && flag.saw_her_look",
+    "if": "origin == 'corintar' && flag.saw_her_look",
     "effects": [
      "rep corintar +1"
     ],
@@ -3180,7 +3172,7 @@ export const SCENES = {
    },
    {
     "text": "告诉他她看了他，尽管你其实没看清",
-    "if": "origin == 'corintar' && !flag.god_tried_raise && !flag.saw_her_look",
+    "if": "origin == 'corintar' && !flag.saw_her_look",
     "effects": [
      "var lies +1",
      "rep corintar +1"
@@ -3190,7 +3182,7 @@ export const SCENES = {
    },
    {
     "text": "如实告诉他：当时你没看清",
-    "if": "origin == 'corintar' && !flag.god_tried_raise",
+    "if": "origin == 'corintar'",
     "effects": [
      "flag a1_bt_unsure"
     ],

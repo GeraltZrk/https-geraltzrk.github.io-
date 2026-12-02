@@ -3741,8 +3741,8 @@ export const SCENES = {
     "text": "有人问第一场丧事办过了没有。办过了，是在精灵的故土办的，到场的有五个人，没有尸首。"
    },
    {
-    "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && (flag.god_judged_council || flag.god_avatar_claimed)",
-    "text": "{?flag.god_avatar_claimed:卡斯特洛斯的祭司还管你叫王的化身，只是叫得很小声。|}{?flag.god_judged_council:有人提起二十七年前的那次会，说那次是神自己开的。|}"
+    "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && flag.god_judged_council",
+    "text": "有人提起二十七年前的那次会，说那次是神自己开的。"
    },
    {
     "if": "flag.southgate_held && !flag.compact_none && world.word >= 4 && is.god",
@@ -6115,7 +6115,7 @@ export const SCENES = {
    },
    {
     "if": "party.nixee",
-    "text": "妮克西天还没黑就带着地下通道里的地精走了，临走时把账本塞给了你，说规矩第一条是活着。"
+    "text": "妮克西天还没黑就带着地下通道里的地精走了，临走时把账本塞给了你，说第一条规矩是活着。"
    },
    "第二天，西边来了信使，说帝国总算出兵了。1424 年兽人第一次打过来时，他们可没来。"
   ],

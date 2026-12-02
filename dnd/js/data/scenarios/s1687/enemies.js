@@ -152,6 +152,27 @@ export const ENEMIES = {
     ],
   },
 
+  // ---- 凡人改写线（rewrite_mortal.js 的 rw_06）。卡米尔和摄政在改写线里都不进战斗。
+  link_officer: {
+    id: 'link_officer', name: '连心军官', en: 'Covenant Officer', type: 'humanoid', level: 6,
+    desc: '王军的法师军官，穿秘银胸甲的洪裔。全团的心神接在他身上，他的心神接在国王身上。他一乱，身边的兵跟着乱。',
+    hp: 62, ac: 15, init: 3, saves: S(1, 3, 4, 6, 5, 4), xp: 450, ai: 'caster',
+    attacks: [
+      { name: '塑能一击', hit: 7, dmg: '2d8+4', type: 'force', weight: 4 },
+      { name: '瞬盾', buff: { cond: 'arcane_shield', turns: 1, all: true }, recharge: 5, weight: 3, text: '{name}身前的盾亮了一下就灭了，只朝着打过来的方向。' },
+      { name: '稳住', dmg: '1d6', type: 'psychic', apply: { cond: 'dazed', turns: 1, save: { abil: 'wis', dc: 14 } }, recharge: 4, minRound: 2, weight: 3, text: '{name}看了过来。你的手慢了半拍，像是有人替你犹豫了一下。' },
+    ],
+  },
+  linked_grenadier: {
+    id: 'linked_grenadier', name: '连心掷弹兵', en: 'Covenant Grenadier', type: 'humanoid', level: 5,
+    desc: '王军右翼的掷弹兵，同本团的法师军官连着心。装弹、举枪、上刺刀，一个排像一个人，脸上看不出怕。',
+    hp: 46, ac: 15, init: 2, saves: S(4, 2, 4, 0, 2, 0), xp: 250, ai: 'brute',
+    attacks: [
+      { name: '齐射', hit: 6, dmg: '1d12+3', type: 'piercing', recharge: 4, weight: 5, text: '一排枪同时放平，同时打响。' },
+      { name: '刺刀', hit: 6, dmg: '1d8+4', type: 'piercing', weight: 3 },
+    ],
+  },
+
   // ---- 友军（写在 encounter 的 allies 里）
   royal_fusilier: {
     id: 'royal_fusilier', name: '王家火枪兵', en: 'Royal Fusilier', type: 'humanoid', level: 3,
@@ -187,6 +208,15 @@ export const ENEMIES = {
     attacks: [
       { name: '塑能一击', hit: 8, dmg: '3d8+4', type: 'force', weight: 3 },
       { name: '瞬盾', buff: { cond: 'arcane_shield', turns: 1, all: true }, recharge: 5, weight: 3, text: '{name}身前的盾亮了一下就灭了。' },
+    ],
+  },
+  compact_volunteer: {
+    id: 'compact_volunteer', name: '约法志愿兵', en: 'Compact Volunteer', type: 'humanoid', level: 3,
+    desc: '努尔塞德和各城来的志愿兵，印坊的学徒、退伍的老兵、造纸坊的工人。枪是各家凑的，没有人同他们连心，他们是自己站在这里的。',
+    hp: 26, ac: 13, init: 1, saves: S(2, 1, 2, 0, 1, 0), xp: 100, ai: 'brute',
+    attacks: [
+      { name: '火枪', hit: 5, dmg: '1d10+2', type: 'piercing', recharge: 4, weight: 4 },
+      { name: '刺刀', hit: 5, dmg: '1d8+2', type: 'piercing', weight: 3 },
     ],
   },
 };

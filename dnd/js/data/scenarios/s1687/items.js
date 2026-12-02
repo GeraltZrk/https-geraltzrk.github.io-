@@ -61,4 +61,27 @@ export const ITEMS = {
     desc: '林墙火兵用的火油罐。扔出去以后，所有敌人受到 2d6 火焰伤害，敏捷豁免成功则减半，失败的还会着火。',
     use: { target: 'enemies', dmg: '2d6', dmgType: 'fire', save: { abil: 'dex', dc: 13, half: true }, apply: { cond: 'burning', turns: 2 }, outside: false },
   },
+  // ---- 改写线（docs/design/s1687/rewrite.md 第 6 节）
+  compact_draft: {
+    id: 'compact_draft', name: '《约法》草本', relic: true, value: 0,
+    desc: '七条。前四条是维林迪尔的《法师约章》，后三条是你加的：元首先向约法起誓，各邦照订约时的条件并入，加税和出兵过白墙要经会议表决。',
+  },
+  compact_seal: {
+    id: 'compact_seal', name: '约法之印', slot: 'trinket', relic: true, value: 0,
+    passives: { skill: { persuasion: 1, insight: 1 } },
+    desc: '努尔塞德的约法会议当场刻给你的印，铜的，印面是一本摊开的书。佩戴时说服和察言观色检定 +1。',
+  },
+  regicide_list: {
+    id: 'regicide_list', name: '弑君名单', relic: true, value: 0,
+    desc: '飞龙心摄政在焦塔里报给你的十一个名字，领头的是卡拉斯·西尔·塔纳伦伯爵。他说别的人没有动手，只是没有拦。',
+  },
+  rione_knight: {
+    id: 'rione_knight', name: '里奥内的棋子', relic: true, value: 0,
+    desc: '一枚木头刻的马，飞龙心的少年国王托你带给他舅舅的。他下棋开局总是先动马。',
+  },
+  camir_wand: {
+    id: 'camir_wand', name: '卡米尔的手杖', relic: true, value: 0,
+    weapon: { dmg: '1d6', type: 'bludgeoning', props: ['casting'], bonus: 1 },
+    desc: '卡米尔用了十年的手杖，白蜡木的，握手的地方磨得发亮。他在纸坊原上把它放在了约法上。命中和伤害 +1，可以当施法器用。',
+  },
 };

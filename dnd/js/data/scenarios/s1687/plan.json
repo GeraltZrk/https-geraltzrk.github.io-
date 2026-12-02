@@ -98,7 +98,23 @@
   "end_charter",
   "end_home",
   "end_exile",
-  "end_throne"
+  "rw_01",
+  "rw_02",
+  "rw_03",
+  "rw_04",
+  "rw_05",
+  "rw_06",
+  "rw_07",
+  "rw_07b",
+  "rw_08",
+  "rw_09",
+  "rw_end",
+  "gd_01",
+  "gd_02",
+  "gd_03",
+  "gd_04",
+  "gd_05",
+  "gd_end"
  ],
  "parts": {
   "prologues_a.js": [
@@ -209,8 +225,28 @@
    "end_seat",
    "end_charter",
    "end_home",
-   "end_exile",
-   "end_throne"
+   "end_exile"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01",
+   "rw_02",
+   "rw_03",
+   "rw_04",
+   "rw_05",
+   "rw_06",
+   "rw_07",
+   "rw_07b",
+   "rw_08",
+   "rw_09",
+   "rw_end"
+  ],
+  "rewrite_god.js": [
+   "gd_01",
+   "gd_02",
+   "gd_03",
+   "gd_04",
+   "gd_05",
+   "gd_end"
   ]
  },
  "entry": {
@@ -232,6 +268,12 @@
   ],
   "finale.js": [
    "f_01"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01"
+  ],
+  "rewrite_god.js": [
+   "gd_01"
   ]
  },
  "levels": {
@@ -240,7 +282,9 @@
   "act1.js": 2,
   "act2.js": 4,
   "act3.js": 6,
-  "finale.js": 8
+  "finale.js": 8,
+  "rewrite_mortal.js": 5,
+  "rewrite_god.js": 3
  },
  "flags": [
   "w_heard_tryan",
@@ -459,6 +503,44 @@
   "home_gulenhyl",
   "home_marr",
   "home_nurced",
-  "home_widor"
+  "home_widor",
+  "rw_route",
+  "rw_late",
+  "rw_printed",
+  "rw_tristan_sent",
+  "rw_witness",
+  "rw_regent_word",
+  "rw_regent_tested",
+  "rw_assembly",
+  "rw_rione_alive",
+  "rw_erelorna_caught",
+  "rw_seam_ready",
+  "rw_leaflets",
+  "rw_link_felt",
+  "rw_field_clean",
+  "rw_field_costly",
+  "rw_deed_blade",
+  "rw_deed_link",
+  "rw_deed_friend",
+  "rw_scarred",
+  "rw_won",
+  "rw_crowned",
+  "rw_camir_marshal",
+  "rw_camir_teacher",
+  "rw_regent_kept",
+  "rw_regent_paroled",
+  "rw_refuge",
+  "gd_route",
+  "gd_late",
+  "gd_won",
+  "gd_regent_done",
+  "gd_regent_home",
+  "gd_regent_waits",
+  "gd_regent_guard",
+  "gd_charter_law",
+  "gd_camir_kept",
+  "gd_camir_freed",
+  "god_hospice",
+  "god_doctrine_denied"
  ]
 }

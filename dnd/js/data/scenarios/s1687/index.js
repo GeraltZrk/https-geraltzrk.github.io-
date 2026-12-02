@@ -9,11 +9,13 @@ import { SCENES as ACT1 } from './act1.js';
 import { SCENES as ACT2 } from './act2.js';
 import { SCENES as ACT3 } from './act3.js';
 import { SCENES as FINALE } from './finale.js';
+import { SCENES as REWRITE_MORTAL } from './rewrite_mortal.js';
+import { SCENES as REWRITE_GOD } from './rewrite_god.js';
 
 export default {
   ...META,
   codex: CODEX,
   enemies: ENEMIES,
   items: ITEMS,
-  scenes: { ...PROLOGUES_A, ...PROLOGUES_B, ...ACT1, ...ACT2, ...ACT3, ...FINALE },
+  scenes: { ...PROLOGUES_A, ...PROLOGUES_B, ...ACT1, ...ACT2, ...ACT3, ...FINALE, ...REWRITE_MORTAL, ...REWRITE_GOD },
 };

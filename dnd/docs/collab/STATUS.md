@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 0 | 开场白发给 Neon 和 Astra，问清它们能不能克隆仓库、运行 Node.js、联网 | 项目主人 | 完成。Astra 按方式 A（能克隆，Node.js 24）。Neon 按方式 B（本地有 Node.js 18，不能联网克隆，读不到模组仓库），每步附资料包 |
 | 1 | 资料档案 `dnd/docs/research/17_rending_of_realms.md` | Neon | 完成。Claude 对照原始资料核查了 279 条，更正 25 处（第 13 节），又从模组和维基原文补了一节（第 14 节） |
-| 2 | 创作方向 `dnd/docs/design/s1751/design.md` | Claude | 第二稿已提交，第二轮审稿中 |
+| 2 | 创作方向 `dnd/docs/design/s1751/design.md` | Claude | 第三稿已提交（两轮审稿的意见都改进去了），最后一轮复核中 |
 | 3 | 大纲 `dnd/js/data/scenarios/s1751/BIBLE.md` | Astra | 等第 2 步 |
 | 4 | 审大纲，搭骨架 | Claude | 等第 3 步 |
 | 5 | 八个场景文件和图鉴 | Astra、Neon | 等第 4 步 |

@@ -92,7 +92,9 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       // prefer choices not picked before so hubs get explored and then left
       const fresh = open.filter((c) => !c.seen);
       const pool = fresh.length && rnd() < 0.85 ? fresh : open;
-      const pick = pool[Math.floor(rnd() * pool.length)];
+      // opts.pick(open, state, sceneDef, rnd) may steer the walk (tools/reach.mjs); it must draw randomness only from rnd
+      const pick = (opts.pick && opts.pick(open, st, sc.scenes[st.scene], rnd)) || pool[Math.floor(rnd() * pool.length)];
+      if (opts.trace) out.trace.push(`    > ${pick.tag ? '[' + pick.tag + '] ' : ''}${pick.text}`);
       v = eng.choose(pick.i);
     }
     if (!out.ending && !out.problem) out.problem = `no ending after ${STEP_LIMIT} steps (last scene ${eng.state.scene})`;

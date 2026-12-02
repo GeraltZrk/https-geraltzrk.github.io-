@@ -17,7 +17,9 @@
 - 局势条：`league`、`gates`、`folk`、`order`。结局：`ember`、`blade`、`ferry`、`reform`、`immortal`（神格线）。
 - 场景：`p_sect_01…08`、`p_sir_01…08`、`p_deserter_01…08`、`a1_01…22`、`a2_01…22`、`a3_01…18`、`f_01…08`、`end_<结局id>`。
 
-## 史实底线（不能改）
+## 史实底线（只约束正史线结局）
+
+> 2026 年 12 月更新：按 `docs/design/REWRITE_HISTORY.md`，本剧本另有凡人改写线和神的改写线，它们不受下面这些底线约束。方案见本目录 `rewrite.md`。
 
 出处是维基的 The Command、Moguwon Wolfborn、Xiaken 等条目和 `docs/research/05_era1444_haless_aelantir_plains.md`，写圣经时逐条核对。
 
@@ -73,7 +75,7 @@
 
 ## 写作要求
 
-- 神格线按 `docs/CONTENT_GUIDE.md` 第 10 节，约 20–25 场有神格变体，不改史实底线。
+- 神格线按 `docs/CONTENT_GUIDE.md` 第 10 节，约 20–25 场有神格变体，改写线见 `docs/design/REWRITE_HISTORY.md`。
 - 战斗约 12–14 场：大地精步卒和军官、狼军令的斥候、攻城器械、戴镣的随军法师、“血歌”，盟友是各派弟子。
 - 种族变体：大地精、地精、诃利秣（虎人）、人类各有少量专属台词。
 - 专名先查 `docs/research/11_zh_glossary.json` 和 `11_zh_glossary.md` 第 4.8、4.9 节。命令秩序、东洲、大地精、仙界、烟州沿用已有写法。

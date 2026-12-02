@@ -117,13 +117,28 @@
     "f_10",
     "f_11",
     "f_12",
-    "end_unseated",
     "end_quiet",
     "end_bridle",
     "end_fiftyfourth",
     "end_parting",
     "end_table",
-    "end_ledger"
+    "end_ledger",
+    "rw_01",
+    "rw_02",
+    "rw_03",
+    "rw_04",
+    "rw_05",
+    "rw_06",
+    "rw_07",
+    "rw_08",
+    "rw_09",
+    "rw_end",
+    "gd_01",
+    "gd_02",
+    "gd_03",
+    "gd_04",
+    "gd_05",
+    "gd_end"
   ],
   "parts": {
     "prologues_a.js": [
@@ -256,13 +271,32 @@
       "f_10",
       "f_11",
       "f_12",
-      "end_unseated",
       "end_quiet",
       "end_bridle",
       "end_fiftyfourth",
       "end_parting",
       "end_table",
       "end_ledger"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01",
+      "rw_02",
+      "rw_03",
+      "rw_04",
+      "rw_05",
+      "rw_06",
+      "rw_07",
+      "rw_08",
+      "rw_09",
+      "rw_end"
+    ],
+    "rewrite_god.js": [
+      "gd_01",
+      "gd_02",
+      "gd_03",
+      "gd_04",
+      "gd_05",
+      "gd_end"
     ]
   },
   "entry": {
@@ -289,6 +323,12 @@
     ],
     "finale.js": [
       "f_01"
+    ],
+    "rewrite_mortal.js": [
+      "rw_01"
+    ],
+    "rewrite_god.js": [
+      "gd_01"
     ]
   },
   "levels": {
@@ -298,7 +338,9 @@
     "act2.js": 4,
     "act3.js": 6,
     "act4.js": 8,
-    "finale.js": 10
+    "finale.js": 10,
+    "rewrite_mortal.js": 6,
+    "rewrite_god.js": 6
   },
   "flags": [
     "f_sapphire",
@@ -490,6 +532,46 @@
     "god_crusade",
     "god_unseated",
     "price_valeran",
-    "price_liv"
+    "price_liv",
+    "rw_line",
+    "rw_south",
+    "rw_owes_liv",
+    "rw_call_treaty",
+    "rw_call_escann",
+    "rw_call_graves",
+    "rw_sleepers_safe",
+    "rw_dekinan_bet",
+    "rw_map_ravens",
+    "rw_marsh_lost",
+    "rw_first_field",
+    "rw_first_legion",
+    "rw_first_moon",
+    "rw_liii_freed",
+    "rw_way_fight",
+    "rw_way_rite",
+    "rw_way_liv",
+    "rw_cost_wound",
+    "rw_won",
+    "rw_book_burned",
+    "rw_book_names",
+    "rw_oath_self",
+    "rw_oath_all",
+    "rw_oath_gods",
+    "rw_emperor_pc",
+    "rw_emperor_liv",
+    "rw_ans_blade",
+    "rw_ans_rose",
+    "rw_ans_ship",
+    "gd_line",
+    "gd_early",
+    "gd_late",
+    "gd_last",
+    "gd_way_roll",
+    "gd_way_his",
+    "gd_way_hand",
+    "gd_won",
+    "gd_seated",
+    "gd_gave_liv",
+    "gd_stands"
   ]
 }

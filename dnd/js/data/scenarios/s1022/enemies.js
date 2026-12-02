@@ -890,5 +890,233 @@ export const ENEMIES = {
     "uses": 1
    }
   ]
+ },
+ "rw_drowned_legionary": {
+  "id": "rw_drowned_legionary",
+  "name": "沼里起来的军团兵",
+  "en": "Drowned Legionary",
+  "type": "undead",
+  "level": 5,
+  "era": [
+   1022
+  ],
+  "desc": "1020 年死在沼泽堡的黑卡斯塔诺军团兵，在泥水里泡了五年，鳞甲还穿在身上。名册上有他的名字，坎雷克一点名，他就站起来。有人替他念过名字以后，他会自己躺回去。",
+  "hp": 55,
+  "ac": 15,
+  "init": 0,
+  "saves": {
+   "str": 4,
+   "dex": 0,
+   "con": 4,
+   "int": -3,
+   "wis": 0,
+   "cha": -3
+  },
+  "ai": "brute",
+  "immune": [
+   "poison"
+  ],
+  "resist": [
+   "necrotic"
+  ],
+  "condImmune": [
+   "poisoned",
+   "frightened",
+   "charmed",
+   "asleep"
+  ],
+  "traits": {
+   "packTactics": true
+  },
+  "xp": 300,
+  "attacks": [
+   {
+    "name": "锈剑",
+    "hit": 6,
+    "dmg": "2d6+3",
+    "type": "slashing",
+    "weight": 3
+   },
+   {
+    "name": "盾撞",
+    "hit": 6,
+    "dmg": "1d8+3",
+    "type": "bludgeoning",
+    "apply": {
+     "cond": "prone",
+     "turns": 1,
+     "save": {
+      "abil": "str",
+      "dc": 14
+     }
+    },
+    "recharge": 5,
+    "text": "{name}把盾平推过来，盾面上还糊着五年的泥。"
+   }
+  ]
+ },
+ "rw_roster_soul": {
+  "id": "rw_roster_soul",
+  "name": "名册里的号魂",
+  "en": "Bellowing Soul of the Roster",
+  "type": "undead",
+  "level": 6,
+  "era": [
+   1022
+  ],
+  "desc": "被坎雷克缝进名册的亡魂，半透明，嘴一直张着。它听得见自己的名字：有人把它的名字念对了，它就停下来听。",
+  "hp": 72,
+  "ac": 14,
+  "init": 3,
+  "saves": {
+   "str": -1,
+   "dex": 3,
+   "con": 2,
+   "int": 0,
+   "wis": 3,
+   "cha": 4
+  },
+  "ai": "caster",
+  "immune": [
+   "poison",
+   "necrotic"
+  ],
+  "resist": [
+   "slashing",
+   "piercing",
+   "bludgeoning",
+   "cold"
+  ],
+  "condImmune": [
+   "poisoned",
+   "frightened",
+   "charmed",
+   "asleep",
+   "prone",
+   "restrained"
+  ],
+  "xp": 500,
+  "attacks": [
+   {
+    "name": "冷手",
+    "hit": 7,
+    "dmg": "2d8+3",
+    "type": "necrotic",
+    "weight": 3
+   },
+   {
+    "name": "号哭",
+    "dmg": "3d6",
+    "type": "psychic",
+    "aoe": {
+     "save": {
+      "abil": "wis",
+      "dc": 14,
+      "half": true
+     }
+    },
+    "apply": {
+     "cond": "frightened",
+     "turns": 1,
+     "save": {
+      "abil": "wis",
+      "dc": 14
+     }
+    },
+    "recharge": 5,
+    "minRound": 2,
+    "text": "{name}的嘴张得更大了，声音是从你自己的耳朵里面响起来的。"
+   }
+  ]
+ },
+ "rw_canrec": {
+  "id": "rw_canrec",
+  "name": "亵渎者坎雷克",
+  "en": "Canrec the Defiler (1025)",
+  "type": "undead",
+  "level": 9,
+  "era": [
+   1022
+  ],
+  "desc": "1025 年的坎雷克。成巫妖才五年，名册上只有九千多个名字，瘟疫还差十五年才养熟。他一边动手一边讲道理，后脑勺发痒的毛病已经有了。名册念空以前，打倒他也没有用。",
+  "hp": 260,
+  "ac": 17,
+  "init": 3,
+  "saves": {
+   "str": 0,
+   "dex": 3,
+   "con": 5,
+   "int": 8,
+   "wis": 6,
+   "cha": 4
+  },
+  "ai": "caster",
+  "immune": [
+   "poison",
+   "necrotic"
+  ],
+  "resist": [
+   "cold",
+   "lightning"
+  ],
+  "condImmune": [
+   "poisoned",
+   "frightened",
+   "charmed",
+   "asleep",
+   "paralyzed",
+   "stunned"
+  ],
+  "traits": {
+   "boss": true
+  },
+  "xp": 5000,
+  "attacks": [
+   {
+    "name": "死灵射线",
+    "hit": 9,
+    "dmg": "3d10",
+    "type": "necrotic",
+    "multi": 2,
+    "weight": 3,
+    "text": "{name}嘴里的话没停，手已经抬起来，就像在黑板上点出一个错字。"
+   },
+   {
+    "name": "点名",
+    "dmg": "4d8",
+    "type": "necrotic",
+    "aoe": {
+     "save": {
+      "abil": "wis",
+      "dc": 16,
+      "half": true
+     }
+    },
+    "apply": {
+     "cond": "frightened",
+     "turns": 1,
+     "save": {
+      "abil": "wis",
+      "dc": 16
+     }
+    },
+    "recharge": 5,
+    "minRound": 2,
+    "text": "{name}翻开书念了一个名字。书页里没有人应声，他皱了皱眉，又念了下一个。"
+   },
+   {
+    "name": "冷手",
+    "hit": 9,
+    "dmg": "2d8+4",
+    "type": "cold",
+    "lifesteal": true,
+    "recharge": 4
+   },
+   {
+    "name": "翻回前一页",
+    "heal": "4d8+8",
+    "uses": 1
+   }
+  ]
  }
 };

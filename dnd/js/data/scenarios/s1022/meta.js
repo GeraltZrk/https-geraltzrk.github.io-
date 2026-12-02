@@ -1690,6 +1690,299 @@ export const META = {
      ]
     }
    ]
+  },
+  {
+   "title": "改写线 · 有冕之年",
+   "note": "1024 年真霜月，北要塞。6 级，四个同伴在队。屠夫原的坟迁完了，往南的车辙查清了，皇帝葬在北要塞，加雷克是乌霜王，誓石正在修。",
+   "scene": "rw_01",
+   "effects": [
+    "level 2",
+    {
+     "if": "item.witness_seal < 1",
+     "then": [
+      "item +witness_seal"
+     ]
+    },
+    "quest witness start",
+    {
+     "if": "origin == 'dameria'",
+     "then": [
+      "flag saw_sleeper",
+      "flag met_edith",
+      "flag p_knife_hanged"
+     ]
+    },
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "flag saw_empty_graves",
+      "flag p_hall_denied",
+      "flag p_met_valeran",
+      "quest lance start",
+      {
+       "if": "item.lance_ledger < 1",
+       "then": [
+        "item +lance_ledger"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'ebonmarck'",
+     "then": [
+      "flag saw_sleeper",
+      "flag p_old_coin",
+      "flag met_liv_early"
+     ]
+    },
+    {
+     "if": "origin == 'ibevar'",
+     "then": [
+      "flag saw_sleeper",
+      "flag p_ibevar_blood",
+      {
+       "if": "item.lunatein_plank < 1",
+       "then": [
+        "item +lunatein_plank"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "flag saw_empty_graves",
+      "companion +barry",
+      "quest sixteen_graves start"
+     ]
+    },
+    {
+     "if": "flag.f_rites && item.holy_oil < 1",
+     "then": [
+      "item +holy_oil"
+     ]
+    },
+    "level 4",
+    "companion +liv",
+    "companion +barry",
+    "companion +vezina",
+    {
+     "if": "item.ledger_page < 1",
+     "then": [
+      "item +ledger_page"
+     ]
+    },
+    "flag knows_watchword",
+    "flag knows_iacob_name",
+    "flag guardian_barons",
+    "flag acromis_quiet",
+    "flag melcor_dead",
+    "quest sleepers start",
+    "quest sleepers done",
+    "quest edith start",
+    "quest edith stage 2",
+    "quest witness stage 2",
+    "quest dyren start",
+    "quest dyren stage 2",
+    "quest barry_boy start",
+    "quest sixteen_graves stage 3",
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "quest lance stage 2"
+     ]
+    },
+    "level 6",
+    "companion +valeran",
+    {
+     "if": "item.stew_spoon < 1",
+     "then": [
+      "item +stew_spoon"
+     ]
+    },
+    "flag field_done",
+    "flag siege_hearing",
+    "flag garrec_king",
+    "flag body_citadel",
+    "flag liv_saw_body",
+    "flag knows_myrrh",
+    "flag golem_pc",
+    "flag iacob_pardoned",
+    "flag knows_word",
+    "flag mended",
+    "flag knot_alarian",
+    "flag lucan_alva",
+    "flag vow_liv",
+    "flag map_drawn",
+    "flag rw_south",
+    "world unburied 4",
+    "world mantle 8",
+    "world communion 6",
+    "quest valeran_oath start",
+    "quest emperor_body start",
+    "quest emperor_body done",
+    "quest liv_claim start",
+    "quest mountain start",
+    "quest canrec_trail start",
+    "quest witness stage 3",
+    "quest edith stage 3",
+    "quest mountain stage 2",
+    "quest liv_claim stage 2",
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "quest lance stage 3"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "改写线 · 主位（神）",
+   "note": "先在作弊菜单里升神，再跳到这里。1024 年真霜月，你一个人往南进沼地，去见那个收尸的人。",
+   "scene": "gd_01",
+   "effects": [
+    "level 2",
+    {
+     "if": "item.witness_seal < 1",
+     "then": [
+      "item +witness_seal"
+     ]
+    },
+    "quest witness start",
+    {
+     "if": "origin == 'dameria'",
+     "then": [
+      "flag saw_sleeper",
+      "flag met_edith",
+      "flag p_knife_hanged"
+     ]
+    },
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "flag saw_empty_graves",
+      "flag p_hall_denied",
+      "flag p_met_valeran",
+      "quest lance start",
+      {
+       "if": "item.lance_ledger < 1",
+       "then": [
+        "item +lance_ledger"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'ebonmarck'",
+     "then": [
+      "flag saw_sleeper",
+      "flag p_old_coin",
+      "flag met_liv_early"
+     ]
+    },
+    {
+     "if": "origin == 'ibevar'",
+     "then": [
+      "flag saw_sleeper",
+      "flag p_ibevar_blood",
+      {
+       "if": "item.lunatein_plank < 1",
+       "then": [
+        "item +lunatein_plank"
+       ]
+      }
+     ]
+    },
+    {
+     "if": "origin == 'wex'",
+     "then": [
+      "flag saw_empty_graves",
+      "companion +barry",
+      "quest sixteen_graves start"
+     ]
+    },
+    {
+     "if": "flag.f_rites && item.holy_oil < 1",
+     "then": [
+      "item +holy_oil"
+     ]
+    },
+    "level 4",
+    "companion +liv",
+    "companion +barry",
+    "companion +vezina",
+    {
+     "if": "item.ledger_page < 1",
+     "then": [
+      "item +ledger_page"
+     ]
+    },
+    "flag knows_watchword",
+    "flag knows_iacob_name",
+    "flag guardian_barons",
+    "flag acromis_quiet",
+    "flag melcor_dead",
+    "quest sleepers start",
+    "quest sleepers done",
+    "quest edith start",
+    "quest edith stage 2",
+    "quest witness stage 2",
+    "quest dyren start",
+    "quest dyren stage 2",
+    "quest barry_boy start",
+    "quest sixteen_graves stage 3",
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "quest lance stage 2"
+     ]
+    },
+    "level 6",
+    "companion +valeran",
+    {
+     "if": "item.stew_spoon < 1",
+     "then": [
+      "item +stew_spoon"
+     ]
+    },
+    "flag field_done",
+    "flag siege_hearing",
+    "flag garrec_king",
+    "flag body_citadel",
+    "flag liv_saw_body",
+    "flag knows_myrrh",
+    "flag golem_pc",
+    "flag iacob_pardoned",
+    "flag knows_word",
+    "flag mended",
+    "flag knot_alarian",
+    "flag lucan_alva",
+    "flag vow_liv",
+    "flag map_drawn",
+    "flag rw_south",
+    "world unburied 4",
+    "world mantle 8",
+    "world communion 6",
+    "quest valeran_oath start",
+    "quest emperor_body start",
+    "quest emperor_body done",
+    "quest liv_claim start",
+    "quest mountain start",
+    "quest canrec_trail start",
+    "quest witness stage 3",
+    "quest edith stage 3",
+    "quest mountain stage 2",
+    "quest liv_claim stage 2",
+    {
+     "if": "origin == 'lorent'",
+     "then": [
+      "quest lance stage 3"
+     ]
+    },
+    "flag gd_early",
+    "date 1024年真霜月",
+    "loc 科乌里亚 · 达拉万之愚"
+   ]
   }
  ],
  "flagNotes": {
@@ -1872,27 +2165,74 @@ export const META = {
   "book_wise": "书交给了加里昂",
   "book_kept": "你接过了书上的记号",
   "order_founder": "骑士团是你建的",
-  "god_camp": "神：在帐篷城治过人",
-  "god_on_agenda": "神：泛神会议把你排进了议程",
+  "god_camp": "神：帐篷城的伤兵是你治好的",
+  "god_on_agenda": "神：泛神会议当场表决，把你排进了议程",
   "god_truce": "神：乌霜领的仗是你一句话停的",
-  "golem_forever": "神：魔像向不会死的人下了跪",
-  "god_half_sentence": "神：你在的屋里没人撒得了谎",
-  "god_healed": "神：在渡鸦山治了病人",
-  "god_herald": "神：认下了“苏雷尔的使者”",
+  "golem_forever": "神：石像认了你，仍守在第九道",
+  "god_half_sentence": "神：你亲手拔出了誓石里的半句咒",
+  "god_healed": "神：渡鸦山城里的病人是你治好的",
+  "god_herald": "神：太阳王的宫廷无条件放行",
   "god_promise_viswall": "神：在芬尼克那间屋里许过诺",
   "god_wed": "神：那桩婚事是你证的",
   "god_crusade": "神：十字军奉你的名出征",
-  "god_unseated": "神：哪张椅子都没坐"
+  "god_unseated": "神：哪张椅子都没坐",
+  "rw_line": "改写线：1024 年冬天决定不等，开春进沼地",
+  "rw_south": "筹备：查清了往南的车辙通到沼地的哪里",
+  "rw_owes_liv": "筹备：屠夫原的坟是乌翼兵团迁的，工钱记在你名下",
+  "rw_call_treaty": "改写线：第一批信写给签约的五家",
+  "rw_call_escann": "改写线：第一批信写给东坎诺诸王和黑龙",
+  "rw_call_graves": "改写线：第一批信写给大墓地和各家神殿",
+  "rw_sleepers_safe": "改写线：进沼地以前，队伍里的受慑者都叫醒了",
+  "rw_dekinan_bet": "改写线：德基南长老同你打了赌",
+  "rw_map_ravens": "改写线：拿到了先知会画的沼地图",
+  "rw_marsh_lost": "改写线：沼里那一仗是援军把你们拖出来的",
+  "rw_first_field": "念名夜：先念屠夫原和边境地的名字",
+  "rw_first_legion": "念名夜：先念沼泽堡的军团名册",
+  "rw_first_moon": "念名夜：先念 994 年达梅里亚阵亡者的名字",
+  "rw_liii_freed": "改写线：五十三世在墓窖里放下了兵器",
+  "rw_way_fight": "改写线：坎雷克是打倒的",
+  "rw_way_rite": "改写线：坎雷克是按规矩收殓的",
+  "rw_way_liv": "改写线：卡斯坦撤了那道常令",
+  "rw_cost_wound": "改写线：墓窖里有同伴负了重伤",
+  "rw_won": "改写线：你亲手撕下了坎雷克那一页",
+  "rw_book_burned": "改写线：名册烧了",
+  "rw_book_names": "改写线：名册里的名字抄给了大墓地，其余烧了",
+  "rw_oath_self": "新誓词：听誓的是立誓的人自己",
+  "rw_oath_all": "新誓词：听誓的是在场的所有人",
+  "rw_oath_gods": "新誓词：听誓的仍是众神",
+  "rw_emperor_pc": "第五十四位卡斯坦是你",
+  "rw_emperor_liv": "第五十四位卡斯坦是卡斯坦“五十四世”",
+  "rw_ans_blade": "新约：克拉丽蒙德交出了石镐",
+  "rw_ans_rose": "新约：太后伊奥瑞尔亲手签了字",
+  "rw_ans_ship": "新约：伊贝尼昂亲王开了一口箱子",
+  "gd_line": "神的改写线：你一个人进了沼地",
+  "gd_early": "神的改写线：去得早，白年没有开始",
+  "gd_late": "神的改写线：去得晚，白年已经开始",
+  "gd_last": "神的改写线：1053 年才去，十字军已经打了十二个冬天",
+  "gd_way_roll": "神：名册上的名字是你一个个点过放走的",
+  "gd_way_his": "神：你让坎雷克自己把名册念完",
+  "gd_way_hand": "神：你把手按在书上，魂自己排队走了",
+  "gd_won": "神：坎雷克当着你的面化成了灰",
+  "gd_seated": "神：你坐上了主位",
+  "gd_gave_liv": "神：你把主位让给了卡斯坦，自己站在椅子后面",
+  "gd_stands": "神：主位空着，各国照样听你的"
  },
  "endings": {
   "unseated": {
-   "title": "不肯落座的神",
-   "subtitle": "仗打完了，人人给你搬椅子",
+   "title": "主位",
+   "subtitle": "坐不坐由你，他们都听",
    "divine": true,
+   "art": "ev_the_covenant",
    "text": [
-    "东坎诺的国王们请你上试炼山登基，祭司请你加入众神。连坎雷克山宅里的那张椅子都空着，换了新垫子。这三个位子，你一个也没有坐。",
-    "这可难倒了祭司。中断了三十年的第七次泛神会议重新开门，先议阿德蕾西娅是哪位神的化身，再议你。十一天后，他们决定下次再议。各国倒先写好了接待章程，连神来了要不要搬走王座都有专条。",
-    "只要你在，坐在王座上的人就做不了最后的主。各国盼你早些离开，又怕你再也不来。从此，谁想做下一位卡斯坦，登山前都得先问问你。你家门外，那个半精灵孩子还在追鸡。"
+    "（待写）"
+   ]
+  },
+  "crowned_year": {
+   "title": "有冕之年",
+   "subtitle": "白年没有来，山上的皇帝不带缰绳",
+   "art": "ev_hre",
+   "text": [
+    "（待写）"
    ]
   },
   "quiet": {
@@ -1951,13 +2291,14 @@ export const META = {
   }
  },
  "endingScenes": {
-  "unseated": "end_unseated",
+  "unseated": "gd_end",
   "quiet": "end_quiet",
   "bridle": "end_bridle",
   "fiftyfourth": "end_fiftyfourth",
   "parting": "end_parting",
   "table": "end_table",
-  "ledger": "end_ledger"
+  "ledger": "end_ledger",
+  "crowned_year": "rw_end"
  },
  "epilogues": [
   {

@@ -151,5 +151,52 @@ export const ITEMS = {
   "quest": true,
   "value": 0,
   "desc": "一把木勺，勺柄常用来敲地砖，都磨出一道沟了。什么用处也没有。"
+ },
+ "roll_copies": {
+  "id": "roll_copies",
+  "name": "三本名册",
+  "en": "The Three Rolls",
+  "quest": true,
+  "value": 0,
+  "desc": "大墓地的账、黑卡斯塔诺军团的花名册和达梅里亚 994 年的阵亡名单，各抄了一份，用麻绳捆在一起。坎雷克的名册上有的名字，这三本里都找得到。"
+ },
+ "canrec_page": {
+  "id": "canrec_page",
+  "name": "坎雷克那一页",
+  "en": "Canrec's Page",
+  "quest": true,
+  "value": 0,
+  "desc": "从名册上撕下来的一页，写的是坎雷克自己的生平，写到 1025 年银现月 27 日为止。这一页就是他的命匣。纸已经发脆，上面的字一天比一天淡。"
+ },
+ "page_knife": {
+  "id": "page_knife",
+  "name": "裁页刀",
+  "en": "The Page Knife",
+  "relic": true,
+  "value": 0,
+  "desc": "坎雷克桌上裁纸用的骨柄小刀，四十五年里只裁过他那一本书。刃口很薄。命中和伤害 +2。",
+  "weapon": {
+   "dmg": "1d4",
+   "type": "piercing",
+   "props": [
+    "finesse",
+    "light"
+   ],
+   "bonus": 2
+  }
+ },
+ "pact_seal": {
+  "id": "pact_seal",
+  "name": "誓约印",
+  "en": "Seal of the Oathstone Accord",
+  "quest": true,
+  "slot": "trinket",
+  "value": 0,
+  "desc": "《誓石之约》用的新印，印面是一块缺了一角又补上的石头。在约上签过字的各家都认它。挂在身上，说服 +2。",
+  "passives": {
+   "skill": {
+    "persuasion": 2
+   }
+  }
  }
 };

@@ -388,7 +388,7 @@ export const SCENES = {
       { if: 'party.liv', speaker: '卡斯坦', text: '军团的花名册不用给我看。那些名字我会背，小时候拿它当儿歌唱。' },
       { if: 'is.god', text: '三百个人坐下以后都朝你这边看。福尔卡德说，神在场，照规矩该由神来念。然后他自己摇了头：这些人是他们埋的，名字得由他们念，神替不了。他请你在旁边站着，别让风把纸吹走。' },
     ],
-    first: ['level 7', 'rest long'],
+    first: ['level 7', 'rest long', 'codex rw_roll_night'],
     choices: [
       {
         text: '定下先念大墓地的账：边境地和屠夫原的死者',
@@ -446,6 +446,7 @@ export const SCENES = {
     art: 'ev_apostle',
     loc: '旧墓窖 · 长桌',
     date: '1025年银现月27日后半夜',
+    first: ['codex standing_order', 'codex milcori_crypt'],
     text: [
       '门里是一条向下的斜道，尽头是一间大厅。大厅当中摆着一张长桌，两边的高背椅上坐着戴冠的死人，都是这四十五年里从坟里失踪的国王和领主。满屋是没药味。上首有个人在写字，袍子很旧，脖子上有一圈缝过的线。他写完一行才抬头。这就是亵渎者坎雷克，四年前被人砍下头烧成了灰的那一个。',
       '跟你进来的有四个同伴，还有埃德蒙·净手{?flag.rwx_blade:、克拉丽蒙德|}{?flag.garrec_king:、加雷克|}{?origin == \'dameria\':、马里昂|}。福尔卡德举着灯站在门边，斜道上是十几个举火把的兵。院子里念名字的声音从他们背后传进来。',
@@ -858,7 +859,7 @@ export const SCENES = {
     choices: [
       {
         text: '在《誓石之约》上落印',
-        effects: ['item +pact_seal', 'world communion +2', 'world feud -1', 'world writ =5', 'quest witness done', 'xp 1000'],
+        effects: ['item +pact_seal', 'world communion +2', 'world feud -1', 'world writ =5', 'quest witness done', 'xp 1000', 'codex oathstone_accord', 'codex crowned_year'],
         result: '书记官熬了一锅新蜡。你用的是一枚新印，印面是一块缺了一角又补上的石头。八家的名字，一个见证，五条约文，蜡凉下来以后，芬尼克拿指甲弹了弹，说结实。四年前你领到的差事是看着别人履约。今天这张约是你自己立的。',
         goto: 'rw_end',
       },

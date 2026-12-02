@@ -308,7 +308,7 @@ export const SCENES = {
       { speaker: '马里昂', text: '我来说吧，我脸皮厚。这把椅子是我们八家凑钱打的，比我的王座高两寸，我量过。请您坐。您坐也好，不坐也好，今天您说什么，我们都照办。' },
       { if: 'party.liv', speaker: '卡斯坦', text: '上次我落在这片沙地上，扬了书记官一脸沙子。今天我是走正门进来的！主位旁边给我留个放酒囊的地方。' },
     ],
-    first: ['loc 安本科斯特 · 旧斗兽场', 'level 10', 'world feud =1', 'world writ =5', 'world communion =10', 'quest witness done'],
+    first: ['loc 安本科斯特 · 旧斗兽场', 'codex head_seat', 'level 10', 'world feud =1', 'world writ =5', 'world communion =10', 'quest witness done'],
     choices: [
       { text: '坐上主位，让八家照你说的签', goto: 'gd_05b',
         effects: ['flag gd_seated', 'rep moon +1', 'rep rose +1'],

@@ -63,10 +63,13 @@
 ## 第 3 步：大纲（发给 Astra）
 
 ```
-你是《安本纳尔：命运之骰》项目的大纲作者。请先读仓库 dnd/docs/collab/README.md 和 TASKS.md 里的“卡 B”，以及卡上列的必读文件。
-任务：为剧本 s1751 写大纲 dnd/js/data/scenarios/s1751/BIBLE.md。
-创作方向是 dnd/docs/design/s1751/design.md，必须遵守。资料档案是 dnd/docs/research/17_rending_of_realms.md。
+你是《安本纳尔：命运之骰》项目的大纲作者。开始以前，先把你克隆的仓库更新到最新（分支 claude/anbennar-dnd-simulator-cqjo5l，执行 git pull）。创作方向、资料档案和任务卡都改过。
+请先读仓库 dnd/docs/collab/README.md 和 TASKS.md 里的“卡 B”，以及卡上列的必读文件。
+任务：为剧本 s1751《庙心》写大纲 dnd/js/data/scenarios/s1751/BIBLE.md。
+创作方向是 dnd/docs/design/s1751/design.md，必须遵守。它的“固定的 id”“贯穿全剧的线”“凡人改写线”“神的改写线”四节里的表不能改，“大纲要特别写清的事”一节列的六件事要逐条写到。
+资料档案是 dnd/docs/research/17_rending_of_realms.md。第 13 节是核查记录，第 14 节是主控从模组和维基原文补的材料，九座卫星高庙的符号和壁画、烟河说话的口气都在那里。
 分十八节，编号固定，照卡 B。先写第 1 到 10 节，再写第 11 到 18 节。写完照卡上的自查清单过一遍。
+你认为创作方向有错或者做不到的地方，不要自己改，写进交付说明。
 完成后按 README.md 第 5 节交付，并附交付说明。
 ```
 

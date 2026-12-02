@@ -1886,7 +1886,7 @@ export const SCENES = {
       { if: 'party.gerin', speaker: '盖林', text: '北要塞撑不过三天。古鲁克不会去撞它，他会从下面挖。三天以后，这座城和山之间就什么都没有了。' },
       { if: 'party.bronis', speaker: '布罗妮丝', text: '我回一趟龙炉。师父今晚不会睡，他在等一句准话：炉子是留，还是毁。' },
       { if: 'is.god && flag.god_rescued_four', text: '全城都知道了谷口的事。步兵营的人回到家里，讲的是同一件事：有一个人站在阵前，兽人就不追了。卡莱昂伯爵接管城防以后下的第一道命令，是把你列在城防名册的第一行。' },
-      { if: 'is.god && flag.god_rescued_four && party.gerin', speaker: '盖林', text: '国王、旗、两千步兵、六车伤员，你一样也没有丢在谷里。我打了半辈子仗，没见过这样的撤退。下次早点动手，省得我跑那么远。' },
+      { if: 'is.god && flag.god_rescued_four && party.gerin', speaker: '盖林', text: '国王、旗、两千步兵、六车伤员，你一样也没有丢在谷里。我在山里杀了半辈子兽人，没见过这样的撤退。下次早点动手，省得我跑那么远。' },
       { if: 'is.god && !flag.god_rescued_four && party.gerin', speaker: '盖林', text: '下次你要出手，早点说，我好少跑几步。' },
       { if: 'is.god && flag.god_proclaimed && flag.rearguard_led', text: '北门口跪着一群人，有老人，也有抱着孩子的女人。一个铁匠抬起头对你说，他儿子在步兵营，是跟着你走出谷口的那两千人里的一个，今晚已经回到家了。他说完又磕了一个头。' },
       { if: 'is.god && flag.god_proclaimed && !flag.rearguard_led', text: '北门口跪着一群人，有老人，也有抱着孩子的女人。一个铁匠抬起头问你，他儿子在步兵营，他想知道那一营还有没有人回来。你让他去军团广场，回来的人都在那里点名。' },

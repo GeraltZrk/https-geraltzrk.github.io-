@@ -165,4 +165,38 @@ export const ENEMIES = {
       { name: '盾列', buff: { cond: 'shielded', turns: 2, all: true }, uses: 1, text: '{name}喊了一声口令，几面盾并到了一起。' },
     ],
   },
+  // ---- 改写线（docs/design/s1447/rewrite.md 第 6 节）。莫古翁只在凡人改写线的公斗里当敌人，基托坎只在神的改写线里当敌人。
+  moguwon: {
+    id: 'moguwon', name: '莫古翁·狼裔', en: 'Moguwon Wolfborn', type: 'humanoid', level: 10,
+    desc: '命令秩序的大元帅，人称黑狼，1452 年五十六岁。三十一年前，他带着狼令的精兵闯进猪令元帅的大营，当面打服了对方，才坐上这个位子。他出手不多，专看对手的肩膀，夺兵器比杀人熟练。',
+    hp: 220, ac: 18, init: 3, saves: S(7, 4, 7, 5, 6, 5), xp: 5000, ai: 'cunning',
+    traits: { boss: true }, condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '横刀', hit: 9, dmg: '2d8+5', type: 'slashing', multi: 2, weight: 3 },
+      { name: '夺兵', hit: 9, dmg: '1d8+5', type: 'bludgeoning', apply: { cond: 'weakened', turns: 2, save: { abil: 'str', dc: 16 } }, weight: 2, text: '{name}的左手搭上了对手的兵器，往外一拧。' },
+      { name: '军中的摔法', hit: 9, dmg: '2d6+5', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'dex', dc: 16 } }, recharge: 5, minRound: 2, text: '{name}矮身抢进一步，肩膀顶住了对手的胸口。' },
+      { name: '一步不退', buff: { cond: 'shielded', turns: 2 }, uses: 1, text: '{name}把刀横在身前，两只脚像钉在了堤石上。' },
+    ],
+  },
+  kitokan: {
+    id: 'kitokan', name: '基托坎·猪裔', en: 'Kitokan Boarborn', type: 'humanoid', level: 9,
+    desc: '猪令的元帅，管着命令秩序的步卒和先锋，广室城的北墙就是他的兵攻破的。他骑一头披甲的战猪，使长柄斧，从来不受降，也从来不降。',
+    hp: 230, ac: 18, init: 1, saves: S(8, 1, 7, 2, 4, 3), xp: 3600, ai: 'brute',
+    traits: { boss: true, packTactics: true }, condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '长柄斧', hit: 8, dmg: '2d10+5', type: 'slashing', multi: 2, weight: 3 },
+      { name: '战猪冲撞', dmg: '3d8', type: 'bludgeoning', aoe: { save: { abil: 'str', dc: 16, half: true } }, apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 16 } }, recharge: 5, minRound: 2, text: '{name}伏低身子，披甲的战猪直撞过来。' },
+      { name: '帅哨', buff: { cond: 'emboldened', turns: 2, all: true }, recharge: 5, text: '{name}吹了一声长哨，身后的盾同时往前压了一步。' },
+    ],
+  },
+  xia_master: {
+    id: 'xia_master', name: '各派掌门', en: 'Xia Master', type: 'humanoid', level: 8,
+    desc: '友军。仙界一派的掌门，功夫练了几十年，一对一没有输过几次。用的时候写上名字，比如戟林的朱掌门、御犛门的陆真。',
+    hp: 85, ac: 16, init: 4, saves: S(4, 6, 4, 2, 5, 2), xp: 600, ai: 'cunning',
+    attacks: [
+      { name: '连击', hit: 7, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3 },
+      { name: '闪身', buff: { cond: 'blurred', turns: 2 }, uses: 1, text: '{name}脚下一错，人已经不在原地。' },
+      { name: '看家的一招', hit: 8, dmg: '3d8+4', type: 'piercing', recharge: 5, minRound: 2, text: '{name}使出了本门压箱底的那一招。' },
+    ],
+  },
 };

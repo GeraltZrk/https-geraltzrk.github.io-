@@ -98,7 +98,22 @@
   "end_ember",
   "end_ferry",
   "end_reform",
-  "end_immortal"
+  "rw_01",
+  "rw_02",
+  "rw_03",
+  "rw_04",
+  "rw_05",
+  "rw_06",
+  "rw_07",
+  "rw_08",
+  "rw_09",
+  "rw_end",
+  "gd_01",
+  "gd_02",
+  "gd_03",
+  "gd_04",
+  "gd_05",
+  "gd_end"
  ],
  "parts": {
   "prologues_a.js": [
@@ -209,8 +224,27 @@
    "end_blade",
    "end_ember",
    "end_ferry",
-   "end_reform",
-   "end_immortal"
+   "end_reform"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01",
+   "rw_02",
+   "rw_03",
+   "rw_04",
+   "rw_05",
+   "rw_06",
+   "rw_07",
+   "rw_08",
+   "rw_09",
+   "rw_end"
+  ],
+  "rewrite_god.js": [
+   "gd_01",
+   "gd_02",
+   "gd_03",
+   "gd_04",
+   "gd_05",
+   "gd_end"
   ]
  },
  "entry": {
@@ -232,6 +266,12 @@
   ],
   "finale.js": [
    "f_01"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01"
+  ],
+  "rewrite_god.js": [
+   "gd_01"
   ]
  },
  "levels": {
@@ -240,7 +280,9 @@
   "act1.js": 2,
   "act2.js": 4,
   "act3.js": 6,
-  "finale.js": 8
+  "finale.js": 8,
+  "rewrite_mortal.js": 5,
+  "rewrite_god.js": 3
  },
  "flags": [
   "s_thousand_cuts",
@@ -421,6 +463,42 @@
   "god_beat_moguwon",
   "god_guarded_gate",
   "god_healed_plague",
-  "god_wore_chain"
+  "god_wore_chain",
+  "rw_route",
+  "rw_late",
+  "rw_beacon_pact",
+  "rw_piles",
+  "rw_leader",
+  "rw_zhu_sworn",
+  "rw_feint",
+  "rw_archers",
+  "rw_brovag_word",
+  "rw_dived",
+  "rw_dike_clean",
+  "rw_head_won",
+  "rw_duel_blade",
+  "rw_duel_craft",
+  "rw_duel_friend",
+  "rw_scarred",
+  "rw_moguwon_slain",
+  "rw_moguwon_taken",
+  "rw_chains_off",
+  "rw_orcs_free",
+  "rw_grain_terms",
+  "rw_won",
+  "rw_seal_taken",
+  "gd_route",
+  "gd_early",
+  "gd_siege",
+  "gd_late",
+  "gd_chains_broken",
+  "gd_bloodsong_free",
+  "gd_sir_free",
+  "gd_moguwon_axe",
+  "gd_moguwon_home",
+  "gd_won",
+  "god_saved_deima",
+  "god_swept_field",
+  "god_broke_box"
  ]
 }

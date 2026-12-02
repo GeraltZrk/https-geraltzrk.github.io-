@@ -59,6 +59,23 @@ const JUMP_FINALE = [
   'quest q_main stage 6',
 ];
 
+// 两条改写线的跳转：都落在 1452 年 4 月的江流堡，城破以前（方案见 docs/design/s1447/rewrite.md 第 5 节）。
+// 取一条筹备齐全的走法：推高首座、罗怙调度、军法从严、南边有志愿弟子也有举火之约、守住过石滩、内奸被反用。
+const JUMP_SIEGE = [
+  ...JUMP_ACT2,
+  'level 6',
+  'codex jiangliubao', 'codex siege_engines', 'codex gao', 'codex shangzhen', 'codex kongren',
+  'flag ration_fighters', 'flag clue_arrow', 'flag clue_ledger', 'flag yard_burned', 'flag law_harsh', 'flag children_out', 'flag prisoners_kept',
+  'flag wall_raghu', 'flag south_volunteers', 'flag shoal_held', 'flag traitor_turned',
+  'var grain =2',
+  'world league =8', 'world gates =5', 'world folk =5', 'world order =4',
+  'quest q_raghu stage 3', 'quest q_jivaka stage 2',
+  { if: 'party.yaze', then: ['quest q_yaze stage 2'] }, { if: 'party.kazu', then: ['quest q_kazu stage 3'] },
+  'date 1452年4月', 'loc 侠岛 · 江流堡',
+];
+const JUMP_RW = [...JUMP_SIEGE, 'flag rw_beacon_pact', 'flag rw_piles'];
+const JUMP_GD = [...JUMP_SIEGE, 'flag gd_siege', 'flag god_revealed'];
+
 export const META = {
   id: 's1447',
   era: 1447,
@@ -320,6 +337,8 @@ export const META = {
     { title: '第二幕 · 孤城', note: '4 级，四个同伴都在队。鳝鱼田败了两年，残部被围在江流堡。', scene: 'a2_01', effects: JUMP_ACT2 },
     { title: '第三幕 · 十年', note: '6 级。江流堡破了，高首座带着印走脱，你没有跪。北边降了。', scene: 'a3_01', effects: JUMP_ACT3 },
     { title: '终章 · 盟主', note: '8 级。1461 年，柴门藏在后山，通往烟州的船路已经谈定。你到了断云寨。', scene: 'f_01', effects: JUMP_FINALE },
+    { title: '改写线 · 石堤之战', note: '6 级，四个同伴都在队。1452 年 4 月，江流堡被围了两年，各派肯听同一个号令，南边约好了举火为号。你不等墙塌，当夜立盟主，打出堡去。', scene: 'rw_01', effects: JUMP_RW },
+    { title: '改写线 · 一个人下山', note: '先在作弊菜单里升神，再跳到这里。1452 年 4 月，江流堡城下。你一个人过江，去对岸三万人的大营里找大元帅。', scene: 'gd_01', effects: JUMP_GD },
   ],
 
   flagNotes: {
@@ -502,6 +521,43 @@ export const META = {
     god_guarded_gate: "神站在山门口，不许钉牌",
     god_healed_plague: "神一夜之间治好了疫病",
     god_wore_chain: "神戴上了那副照他尺寸打的镣",
+    // ---- 改写线（docs/design/s1447/rewrite.md）
+    rw_route: "走上了凡人改写线：不等墙塌，打出堡去",
+    rw_late: "是在北墙塌了以后才动手的",
+    rw_beacon_pact: "同傲山的权掌门约好：江流堡举三堆火，南边的人就到南岸",
+    rw_piles: "枯水时摸到石堤下面，数清了拦石的木桩",
+    rw_leader: "江流堡里的各派推你当了盟主",
+    rw_zhu_sworn: "接住了朱掌门的三枪，她当众认你这个盟主",
+    rw_feint: "一封假消息把对岸的骑军调去了南岸",
+    rw_archers: "舞镝门的三百弓手重新上了墙",
+    rw_brovag_word: "给血歌酋长布罗瓦格带过话，血歌在堤头没有动手",
+    rw_dived: "断堤那一夜，你亲自带人下水砍桩",
+    rw_dike_clean: "石堤断得干净，对岸一夜搭不起浮桥",
+    rw_head_won: "堤头那一仗打赢了",
+    rw_duel_blade: "公斗里你同大元帅硬碰硬打了一场",
+    rw_duel_craft: "公斗里你靠这五年学到的东西赢了他",
+    rw_duel_friend: "公斗前有同伴替你试出了他的路数",
+    rw_scarred: "公斗里你受了重伤，留下了疤",
+    rw_moguwon_slain: "你在断堤上杀了大元帅莫古翁",
+    rw_moguwon_taken: "你在断堤上生擒了大元帅莫古翁",
+    rw_chains_off: "约上写明：仙界境内不许有寇拉希镣，剑虚寺的矿不许碰",
+    rw_orcs_free: "约上写明：血歌氏族愿留的留在仙界北境，不再为奴",
+    rw_grain_terms: "约上写明：攻城大营的存粮、木料和牛车留给仙界",
+    rw_won: "石堤之战得胜，江心之约立下，三令退出了仙界",
+    rw_seal_taken: "你接了首座的印，盟主兼首座",
+    gd_route: "走上了神的改写线：一个人去找大元帅",
+    gd_early: "神在鳝鱼田开战以前动的手（1448 年）",
+    gd_siege: "神在江流堡城下动的手（1452 年，堡还没有破）",
+    gd_late: "神在江流堡破了以后动的手，地点在侠岛静思堂",
+    gd_chains_broken: "神把镣棚里的寇拉希镣全掰开了",
+    gd_bloodsong_free: "神让血歌氏族不再为奴",
+    gd_sir_free: "神让命令秩序退出了室利",
+    gd_moguwon_axe: "神把大元帅带上斧柯山劈柴",
+    gd_moguwon_home: "神放大元帅带兵回去，让他自己守誓",
+    gd_won: "三令当着全军立了誓，永不越界",
+    god_saved_deima: "神在丝市广场把蒂摩·科提安带下了刑台",
+    god_swept_field: "鳝鱼田败阵时，神把四处告急的人都接了出来",
+    god_broke_box: "神把那副照他尺寸打的镣掰成了两截",
   },
 
   endings: {
@@ -541,15 +597,20 @@ export const META = {
         '条令你一个字也改不了。你能改的是它怎么执行，一年里有那么几次。',
       ],
     },
+    // 凡人改写线的结局。正文要点见 docs/design/s1447/rewrite.md 2.4，由写 rewrite_mortal.js 的人定稿。
+    mengzhu: {
+      title: '盟主',
+      subtitle: '侠岛，1452 年以后',
+      art: 'load_26',
+      text: ['（待写）'],
+    },
+    // 神的改写线的结局，沿用 id immortal。正文要点见 rewrite.md 3.3，由写 rewrite_god.js 的人定稿。
     immortal: {
-      title: '仙',
-      subtitle: '斧柯山，1462 年至 1518 年',
+      title: '仙界',
+      subtitle: '仙界，三令退兵以后',
       art: 'load_10',
       divine: true,
-      text: [
-        '你回了斧柯山，站在山门口。命令秩序没有来打你，他们的官道改了线，绕开这座山三十里。',
-        '山外面的事照常进行。山门一座一座登了记，你一次只能站在一个地方。',
-      ],
+      text: ['（待写）'],
     },
   },
 
@@ -558,7 +619,8 @@ export const META = {
     ember: 'end_ember',
     ferry: 'end_ferry',
     reform: 'end_reform',
-    immortal: 'end_immortal',
+    mengzhu: 'rw_end',
+    immortal: 'gd_end',
   },
 
   epilogues: [

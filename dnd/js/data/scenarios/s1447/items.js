@@ -19,7 +19,7 @@ export const ITEMS = {
   },
   cotiam_seal: {
     id: 'cotiam_seal', name: '科提安家的印', relic: true, value: 0,
-    desc: '蒂摩·科提安的私印。他是室利起义的首领，广室城破后被命令秩序处决。室利的遗民认这枚印。',
+    desc: '蒂摩·科提安的私印。他是室利起义的首领，广室城破后被命令秩序押上了刑台。室利的遗民认这枚印。',
   },
   sir_banner: {
     id: 'sir_banner', name: '室利的丝旗', relic: true, value: 0,
@@ -61,5 +61,27 @@ export const ITEMS = {
     id: 'mist_mask', name: '鱼鳔面罩', slot: 'trinket', value: 60,
     passives: { saveBonus: 1, skill: { survival: 2 } },
     desc: '浸过药的鱼鳔，蒙在口鼻上。戴着它在仙界的雾里不容易迷路，也不怕毒雾。佩戴时豁免检定 +1，生存检定 +2。',
+  },
+  // ---- 改写线（docs/design/s1447/rewrite.md 第 6 节）
+  league_tally: {
+    id: 'league_tally', name: '盟主的栗木令', relic: true, value: 0,
+    desc: '一截手臂长的栗木，是江流堡里各派推举盟主那一夜，从柴门的柴垛上抽出来的。在场的掌门每人在上面砍了一刀。盟主是战时号令各派的人，这截木头是他的凭信。',
+  },
+  river_oath: {
+    id: 'river_oath', name: '江心之约', relic: true, value: 0,
+    desc: '1452 年在断了的石堤上立下的约，一式两份，一份写仙界的字，一份写大地精的字。约上写明命令秩序的三令退出仙界，以乌陀波那的废墟为界，此后不再南下。',
+  },
+  black_wolf_banner: {
+    id: 'black_wolf_banner', name: '黑狼旗', relic: true, value: 0,
+    desc: '大元帅莫古翁的帅旗，黑底上绣着一头狼。命令秩序打下沙摩朅和室利的十几年里，这面旗没有倒过。它是在江流堡的石堤上降下来的。',
+  },
+  wolf_marshal_saber: {
+    id: 'wolf_marshal_saber', name: '大元帅的横刀', value: 400,
+    weapon: { dmg: '1d8', type: 'slashing', props: ['versatile'], bonus: 2 },
+    desc: '莫古翁的佩刀，军中制式的横刀，只是钢口好得多，刀柄缠着黑色的狼皮。命中和伤害 +2。',
+  },
+  marshal_whistles: {
+    id: 'marshal_whistles', name: '三令的帅哨', relic: true, value: 0,
+    desc: '三只铜哨，狼令、猪令、狮令的元帅各一只。命令秩序的三万人进退都听哨音，这三只哨子吹出来的是全军的号令。',
   },
 };

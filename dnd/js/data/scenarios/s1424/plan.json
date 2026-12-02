@@ -98,7 +98,26 @@
   "end_knocker",
   "end_holdfast",
   "end_guide",
-  "end_crest"
+  "rw_01",
+  "rw_02",
+  "rw_03",
+  "rw_04",
+  "rw_05",
+  "rw_05a",
+  "rw_05b",
+  "rw_05c",
+  "rw_05x",
+  "rw_06",
+  "rw_07",
+  "rw_08",
+  "rw_09",
+  "rw_end",
+  "gd_01",
+  "gd_02",
+  "gd_03",
+  "gd_04",
+  "gd_05",
+  "gd_end"
  ],
  "parts": {
   "prologues_a.js": [
@@ -209,8 +228,31 @@
    "end_turnback",
    "end_knocker",
    "end_holdfast",
-   "end_guide",
-   "end_crest"
+   "end_guide"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01",
+   "rw_02",
+   "rw_03",
+   "rw_04",
+   "rw_05",
+   "rw_05a",
+   "rw_05b",
+   "rw_05c",
+   "rw_05x",
+   "rw_06",
+   "rw_07",
+   "rw_08",
+   "rw_09",
+   "rw_end"
+  ],
+  "rewrite_god.js": [
+   "gd_01",
+   "gd_02",
+   "gd_03",
+   "gd_04",
+   "gd_05",
+   "gd_end"
   ]
  },
  "entry": {
@@ -232,6 +274,12 @@
   ],
   "finale.js": [
    "f_01"
+  ],
+  "rewrite_mortal.js": [
+   "rw_01"
+  ],
+  "rewrite_god.js": [
+   "gd_01"
   ]
  },
  "levels": {
@@ -240,7 +288,9 @@
   "act1.js": 2,
   "act2.js": 4,
   "act3.js": 6,
-  "finale.js": 8
+  "finale.js": 8,
+  "rewrite_mortal.js": 5,
+  "rewrite_god.js": 5
  },
  "flags": [
   "heard_prelude",
@@ -407,6 +457,61 @@
   "god_fought_korgus",
   "god_tithe",
   "god_duel",
-  "god_gate_opened"
+  "god_gate_opened",
+  "rw_ikom_walks",
+  "rw_named_gurukk",
+  "rw_mustered",
+  "rw_line",
+  "rw_bells",
+  "rw_stake_key",
+  "rw_stake_banner",
+  "rw_terms_good",
+  "rw_second_set",
+  "rw_second_gerin",
+  "rw_second_caero",
+  "rw_second_bronis",
+  "rw_second_uho",
+  "rw_slaves_ready",
+  "rw_walls_manned",
+  "rw_kings_champion",
+  "rw_read_korgus",
+  "rw_r1",
+  "rw_r2",
+  "rw_way_alone",
+  "rw_way_band",
+  "rw_way_wall",
+  "rw_way_lance",
+  "rw_way_forge",
+  "rw_way_line",
+  "rw_way_god",
+  "rw_maimed",
+  "rw_korgus_dead",
+  "rw_korgus_walks",
+  "rw_diehards_broken",
+  "rw_costly",
+  "rw_slaves_freed",
+  "rw_pact_stone",
+  "rw_gate_shut",
+  "rw_title_warden",
+  "rw_title_tribune",
+  "rw_title_keeper",
+  "rw_title_none",
+  "gd_line",
+  "gd_folly",
+  "gd_siege",
+  "gd_late",
+  "gd_gurukk_guides",
+  "gd_gurukk_broken",
+  "gd_korgus_kneels",
+  "gd_korgus_dead",
+  "gd_pass_sealed",
+  "gd_pact_sworn",
+  "gd_host_kept",
+  "gd_crowned",
+  "gd_crown_returned",
+  "gd_forge_relit",
+  "harlun_alive",
+  "god_rescued_four",
+  "god_forge_sealed"
  ]
 }

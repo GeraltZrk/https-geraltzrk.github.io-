@@ -23,7 +23,7 @@ export const ITEMS = {
   gate_horn: {
     id: 'gate_horn', name: '守门长的号角', slot: 'trinket', relic: true, value: 0,
     passives: { saveBonus: 1 },
-    desc: '玛瑙之门守门长哈尔伦的号角，他留下砍绳之前摘下来给了你。佩戴时豁免检定 +1。',
+    desc: '玛瑙之门守门长哈尔伦的号角，一任传一任。弃守那天，他在侧井的井底把它摘下来交给了你。佩戴时豁免检定 +1。',
   },
   witness_writ: {
     id: 'witness_writ', name: '骑士团的见证书', relic: true, value: 0,
@@ -64,5 +64,20 @@ export const ITEMS = {
     id: 'orcrend_snare', name: '盖林的绳套', slot: 'trinket', relic: true, value: 0,
     passives: { skill: { survival: 2, stealth: 2 } },
     desc: '盖林·裂兽者用了十四年的绳套，他回山之前留给了你。佩戴时生存和隐匿检定各 +2。',
+  },
+  // ---- 改写线（docs/design/s1424/rewrite.md 第 6 节）
+  forge_buckler: {
+    id: 'forge_buckler', name: '炉钢盾', en: 'Forge-steel Buckler', relic: true, value: 0,
+    shield: 2, passives: { resist: ['bludgeoning'] },
+    desc: '布罗妮丝一夜打出来的圆盾，用的是巴尔加尔当年留给龙炉的炉钢，盾心錾着匠团的炉铭。持盾时护甲 +2，钝击伤害减半。她说杜坎森的拳头砸得断石像，砸不穿这个。',
+  },
+  dookanson_chain: {
+    id: 'dookanson_chain', name: '杜坎森的铁链', en: "Dookanson's Chain", slot: 'trinket', relic: true, value: 0,
+    passives: { dmg: 1, skill: { intimidation: 2 } },
+    desc: '科尔古斯·杜坎森缠在拳头上的铁链，在北墙下的夺斗里归了你。照兽人的规矩，抢来的算数。佩戴时武器伤害 +1，威吓检定 +2。',
+  },
+  north_wall_writ: {
+    id: 'north_wall_writ', name: '北墙见证书', relic: true, value: 0,
+    desc: '蓝宝石之眼骑士团为北墙下那场夺斗写的见证书：谁点了谁的名，押的是什么，谁赢了。末尾有两种手印，一种是人的，一种是兽人的。',
   },
 };

@@ -49,6 +49,31 @@ const JUMP_FINALE = [
   'quest q_uho stage 2', 'quest q_uho stage 3', 'quest q_legacy stage 2', 'quest q_main stage 7',
 ];
 
+// 改写线的两个跳转：从第二幕的开局接着补。凡人线要过门槛（懂夺斗、军势 4、警讯 7），这里都给足。
+const JUMP_RW = [
+  ...JUMP_ACT2,
+  'level 6',
+  'codex patricians', 'codex castellos', 'codex korgus', 'codex grama', 'codex neighbors',
+  'flag forge_arms', 'flag coralinde_alive', 'flag ikom_duel', 'flag a2_wall_held', 'flag embassy_stopped',
+  'flag envoy_adenica', 'flag envoy_marrhold', 'flag letters_strong', 'flag beacon_lit',
+  'flag rw_ikom_walks', 'flag rw_named_gurukk', 'flag rw_mustered',
+  'world warning =8', 'world host =6', 'world exodus =2', 'world tide =6',
+  'quest q_main stage 3', 'quest q_legacy start',
+  'date 1424年苏伦月10日',
+];
+
+// 神的改写线：城还没有破（gd_siege）。跳转不会替玩家升神，note 里提醒先在作弊菜单里升神。
+const JUMP_GD = [
+  ...JUMP_ACT2,
+  'level 6',
+  'codex patricians', 'codex castellos', 'codex korgus', 'codex grama', 'codex neighbors',
+  'flag coralinde_alive', 'flag a2_wall_held', 'flag god_revealed', 'flag gd_siege',
+  { if: "origin == 'gate'", then: ['flag harlun_alive'] },
+  'world warning =8', 'world host =5', 'world exodus =2', 'world tide =7',
+  'quest q_main stage 3', 'quest q_legacy start',
+  'date 1424年苏伦月10日',
+];
+
 export const META = {
   id: 's1424',
   era: 1424,
@@ -291,6 +316,8 @@ export const META = {
     { title: '第二幕 · 山洪', note: '4 级，四个同伴都在队。王军在愚猎谷败了，兽人到了城下。', scene: 'a2_01', effects: JUMP_ACT2 },
     { title: '第三幕 · 西行', note: '6 级。卡斯托纳斯陷落，龙炉已毁，你带着难民纵队往西走。', scene: 'a3_01', effects: JUMP_ACT3 },
     { title: '终章 · 潮信', note: '8 级。纵队在界桥赢了夺斗，以佃户的身份进了帝国，眼下在守夜堡外过冬。', scene: 'f_01', effects: JUMP_FINALE },
+    { title: '改写线 · 回信的人', note: '6 级，四个同伴都在队。苏伦月十日，兽人围着王都，大酋长杜坎森到了城北的营里。你要照兽人自己的规矩点他的名，在两军阵前赢他。', scene: 'rw_01', effects: JUMP_RW },
+    { title: '神的改写线 · 潮头', note: '请先在作弊菜单里升神，再跳到这里。6 级，四个同伴都在队。苏伦月十日，城还没有破，你一个人走出北墙的缺口，去把这场仗了结。', scene: 'gd_01', effects: JUMP_GD },
   ],
 
   flagNotes: {
@@ -449,16 +476,71 @@ export const META = {
     hold_marrhold: "《孤堡》选了马尔霍德",
     hold_oldhaven: "《孤堡》选了旧日庇护地",
     god_revealed: "主角在人前显过神迹",
-    tomar_alive: "神救活了哨长托马尔",
+    tomar_alive: "神救活了哨长托马尔，他带着哨堡和山脚的村子撤了出来",
     god_held_stair: "神一个人守住了大梯",
     god_ruled_trial: "神以自己的名义裁决了界桥之争",
-    god_proclaimed: "接受大祭司的宣告，被称作神王的化身",
-    god_answered: "神在愚猎谷替王国应战",
-    god_held_wall: "神一个人守住了北墙的一段",
-    god_fought_korgus: "神在宣言那天对杜坎森动了手",
-    god_tithe: "神现身讨粮，村民倾仓相送",
-    god_duel: "神亲自上桥夺斗",
-    god_gate_opened: "神命令守夜堡开门",
+    god_proclaimed: "大祭司宣告神王的化身回来了，全城照你的话备好了行装",
+    god_answered: "神在愚猎谷走到两军中间，把见证长领回了本阵",
+    god_held_wall: "神一个人守住了北墙，踩塌了兽人的坑道",
+    god_fought_korgus: "旧版标记，已停用（原为：神在宣言那天对杜坎森动了手）",
+    god_tithe: "神叫罗希本的村民带着粮和麦种一起走",
+    god_duel: "神在界桥折断了卡拉的钩锤，她认输退走",
+    god_gate_opened: "神替守夜堡守边，里卡德开门立了契",
+    harlun_alive: "神留在井底砍绳，守门长哈尔伦活着出了山堡",
+    god_rescued_four: "神在愚猎谷口把国王、王旗、步兵和伤员全带了出来",
+    god_forge_sealed: "神独自下到炉底封了龙炉，匠团一个人也没有少",
+    rw_ikom_walks: "照夺斗的规矩放俘虏伊科姆走了",
+    rw_named_gurukk: "在愚猎谷照兽人的规矩点过古鲁克的名",
+    rw_mustered: "把城里的散兵和下城的壮丁编成了一阵",
+    rw_line: "走上了凡人改写线：向杜坎森本人下战书",
+    rw_bells: "是在北城钟响以后才去点名的",
+    rw_stake_key: "夺斗押上了纳斯红宝石钥匙",
+    rw_stake_banner: "夺斗押上了白龙旗",
+    rw_terms_good: "战书送得好：约在次日日出，墙下，全军观战",
+    rw_second_set: "已经选定站在圈边的人",
+    rw_second_gerin: "站在圈边的是盖林（背靠城墙的办法）",
+    rw_second_caero: "站在圈边的是凯罗（骑枪的办法）",
+    rw_second_bronis: "站在圈边的是布罗妮丝（炉钢盾的办法）",
+    rw_second_uho: "站在圈边的是乌霍（圈线的办法）",
+    rw_slaves_ready: "乌霍带人摸到了辎重队，箭垛们等着信号",
+    rw_walls_manned: "下城的人站满了北墙的垛口",
+    rw_kings_champion: "国王把你立为卡斯泰利尔的勇士",
+    rw_read_korgus: "开打以前看出了杜坎森出拳的习惯",
+    rw_r1: "夺斗第一合占了上风",
+    rw_r2: "夺斗第二合占了上风",
+    rw_way_alone: "一个人进圈，赢了杜坎森",
+    rw_way_band: "带着同伴进圈，赢了杜坎森",
+    rw_way_wall: "背靠北墙，让杜坎森的拳头打在了巴尔加尔的石头上",
+    rw_way_lance: "骑着凯罗的马，用他哥哥的骑枪赢了杜坎森",
+    rw_way_forge: "用布罗妮丝打的炉钢盾接下了杜坎森的拳头",
+    rw_way_line: "照乌霍教的办法，让杜坎森自己冲出了圈线",
+    rw_way_god: "以神的身份站着让杜坎森打，他打废了自己的手",
+    rw_maimed: "夺斗给你留下了一处好不了的伤",
+    rw_korgus_dead: "夺斗之后杀了杜坎森",
+    rw_korgus_walks: "夺斗之后让杜坎森走了",
+    rw_diehards_broken: "打垮了布罗格带来冲缺口的死硬战帮",
+    rw_costly: "死硬的战帮冲进了缺口，守军伤亡很重",
+    rw_slaves_freed: "辎重队里的两千多个地精砸了铁环",
+    rw_pact_stone: "在玛瑙之门立碑：兽人可以不带兵器下山做买卖",
+    rw_gate_shut: "重修玛瑙之门并关上，山里山外不通往来",
+    rw_title_warden: "接下了东境守护的差事，守谷口的新墙",
+    rw_title_tribune: "推掉封地，做了卡斯托纳斯的护民官",
+    rw_title_keeper: "掌管红宝石钥匙和裁决录",
+    rw_title_none: "什么封赏都没有要，回了原来的差事",
+    gd_line: "走上了神的改写线",
+    gd_folly: "神在愚猎谷就出了手，王军没有败",
+    gd_siege: "神在城破以前出了北墙的缺口",
+    gd_late: "神是在卡斯托纳斯陷落以后回头的",
+    gd_gurukk_guides: "神让古鲁克在前面带路",
+    gd_gurukk_broken: "神折断了古鲁克的战旗",
+    gd_korgus_kneels: "杜坎森当着全军跪下了",
+    gd_korgus_dead: "杜坎森死在神的手里",
+    gd_pass_sealed: "神封死了玛瑙之门背后通往地底的大道",
+    gd_pact_sworn: "各氏族在玛瑙之门前向神立了誓",
+    gd_host_kept: "神把兽人的大军留下，叫他们把毁掉的修回去",
+    gd_crowned: "神戴上了卡斯泰利尔的王冠",
+    gd_crown_returned: "神把王冠推了回去",
+    gd_forge_relit: "神把封死的龙炉重新点着了",
   },
 
   endings: {
@@ -496,15 +578,20 @@ export const META = {
         '他们后来被帝国的人叫作流亡者。在营地里出生的孩子没有见过卡斯托纳斯，只听大人讲过那座城。',
       ],
     },
+    // 神的改写线结局（rewrite_god.js 的 gd_end）。正文由该线的写手照 docs/design/s1424/rewrite.md 3.3 写。
     crest: {
       title: '潮头',
-      subtitle: '旧日庇护地的城门前，1425 年至 1444 年',
+      subtitle: '蛇脊山口，1424 年',
       art: 'load_10',
       divine: true,
-      text: [
-        '你回到东边，站在旧日庇护地的城门前，一站就是二十年。那座城没有陷落。',
-        '别的城都照原样陷落了。你一次只能在一个地方。',
-      ],
+      text: ['（待写）'],
+    },
+    // 凡人改写线结局（rewrite_mortal.js 的 rw_end）。正文由该线的写手照 docs/design/s1424/rewrite.md 2.4 写。
+    answer: {
+      title: '回信的人',
+      subtitle: '卡斯托纳斯北墙下，1424 年苏伦月',
+      art: 'load_5',
+      text: ['（待写）'],
     },
   },
 
@@ -513,200 +600,203 @@ export const META = {
     knocker: 'end_knocker',
     holdfast: 'end_holdfast',
     guide: 'end_guide',
-    crest: 'end_crest',
+    crest: 'gd_end',
+    answer: 'rw_end',
   },
 
   epilogues: [
+    // 原有的卡片写的都是正史的世界，一律只在没有走改写线时出现（!flag.rw_line && !flag.gd_line）。
+    // 两条改写线的卡片加在最后，条件里带 flag.rw_line 或 flag.gd_line，见 docs/design/s1424/rewrite.md 2.4、3.3。
     // ---- 四条局势，各一高一低
     {
-      if: 'world.warning >= 7', title: '空镇',
+      if: '!flag.rw_line && !flag.gd_line && (world.warning >= 7)', title: '空镇',
       text: [
         '艾伦河沿岸的城镇在兽人到来之前就空了。兽人占了房子，没有抓到人。',
         { if: 'flag.beacon_lit', text: '焦塔的烽火烧了三夜。沿河的人是看着火光收拾行李的。' },
       ],
     },
     {
-      if: 'world.warning <= 3', title: '烟',
+      if: '!flag.rw_line && !flag.gd_line && (world.warning <= 3)', title: '烟',
       text: ['很多镇子是在看见烟以后才知道的。那时候再套车，已经来不及了。'],
     },
     {
-      if: 'world.host >= 3', title: '白龙旗下',
+      if: '!flag.rw_line && !flag.gd_line && (world.host >= 3)', title: '白龙旗下',
       text: ['白龙旗下还剩一支成建制的队伍。{?flag.soldiers_south:他们守着旧日庇护地的城墙。|他们在边境上替阿巴兰的侯爵巡逻，等着回去的那一天。}'],
     },
     {
-      if: 'world.host <= 1', title: '名册',
+      if: '!flag.rw_line && !flag.gd_line && (world.host <= 1)', title: '名册',
       text: ['卡斯泰利尔的军队到 1424 年冬天只剩一本名册。名册上的人，大半留在了愚猎谷和卡斯托纳斯的街上。'],
     },
     {
-      if: 'world.exodus >= 7', title: '流亡者之城',
+      if: '!flag.rw_line && !flag.gd_line && (world.exodus >= 7)', title: '流亡者之城',
       text: ['走出来的人足够在西边建起一座城。帝国的人叫它流亡者之城。'],
     },
     {
-      if: 'world.exodus <= 3', title: '街名',
+      if: '!flag.rw_line && !flag.gd_line && (world.exodus <= 3)', title: '街名',
       text: ['走到边境的人不多。二十年后还记得卡斯托纳斯街名的人，一间屋子就坐得下。'],
     },
     {
-      if: 'world.tide <= 5', title: '多出来的一个冬天',
+      if: '!flag.rw_line && !flag.gd_line && (world.tide <= 5)', title: '多出来的一个冬天',
       text: [
         '那年秋天，兽人没有越过古溪。阿德尼卡多了一个冬天，用来修墙、屯粮、召集骑士。',
         { if: 'flag.duel_won && !flag.law_broken', text: '界桥上那场夺斗，兽人那边也在传。' },
       ],
     },
     {
-      if: 'world.tide >= 9', title: '第一场雪之前',
+      if: '!flag.rw_line && !flag.gd_line && (world.tide >= 9)', title: '第一场雪之前',
       text: ['绿潮在第一场雪之前就到了艾伦河中游。沿河的领主还没来得及把骑士召齐。'],
     },
     // ---- 入境条件
     {
-      if: 'flag.terms_free && flag.arms_kept', title: '河边的村子',
+      if: '!flag.rw_line && !flag.gd_line && (flag.terms_free && flag.arms_kept)', title: '河边的村子',
       text: ['东坎诺人在艾伦河边的荒地上有了自己的村子和民兵。侯爵的税吏每年来一次，来的时候先在村口报上姓名。'],
     },
     {
-      if: 'flag.terms_tenants', title: '七年',
+      if: '!flag.rw_line && !flag.gd_line && (flag.terms_tenants)', title: '七年',
       text: ['他们当了七年佃户。期满那年，一半的人已经不打算回去了。'],
     },
     {
-      if: 'flag.terms_split', title: '三个庄园',
+      if: '!flag.rw_line && !flag.gd_line && (flag.terms_split)', title: '三个庄园',
       text: ['一家人被分到三个庄园。有些人往后再没有见过面。'],
     },
     {
-      if: 'flag.camp_held && flag.arms_surrendered', title: '发还的兵器',
+      if: '!flag.rw_line && !flag.gd_line && (flag.camp_held && flag.arms_surrendered)', title: '发还的兵器',
       text: ['冬营那一夜之后，里卡德把收上去的兵器发还了一半。剩下的一半，他到第二年开春也还了。'],
     },
     // ---- 国王、王旗、世家
     {
-      if: 'flag.king_leaves', title: '锁起来的王冠',
+      if: '!flag.rw_line && !flag.gd_line && (flag.king_leaves)', title: '锁起来的王冠',
       text: ['温斯坦四世 1425 年冬天死在旧日庇护地，没有给继承人加冕。伯爵们把王冠锁了起来。'],
     },
     {
-      if: 'flag.king_body', title: '路边的墓',
+      if: '!flag.rw_line && !flag.gd_line && (flag.king_body)', title: '路边的墓',
       text: ['国王葬在南下的路边，墓上没有刻字。知道地方的人不到十个。'],
     },
     {
-      if: 'flag.king_fell_tower', title: '焦塔',
+      if: '!flag.rw_line && !flag.gd_line && (flag.king_fell_tower)', title: '焦塔',
       text: ['国王和他的亲卫守在焦塔里，门是从里面闩上的。塔里后来怎样了，逃出来的人说法不一。'],
     },
     {
-      if: 'flag.saved_banner', title: '白龙旗',
+      if: '!flag.rw_line && !flag.gd_line && (flag.saved_banner)', title: '白龙旗',
       text: ['白龙旗在难民营的大帐里挂了二十年。1444 年，有人带着它回了东边。'],
     },
     {
-      if: 'flag.patrician_pact', title: '留下的人',
+      if: '!flag.rw_line && !flag.gd_line && (flag.patrician_pact)', title: '留下的人',
       text: ['世家留在了城里。二十年后他们还在。他们是怎么熬过来的，城里的传言各不相同。'],
     },
     {
-      if: 'flag.bridge_cut', title: '银瀑桥',
+      if: '!flag.rw_line && !flag.gd_line && (flag.bridge_cut)', title: '银瀑桥',
       text: ['银瀑上的桥断得早，南城因此多走了几千人。桥北岸的人里，有一些后来也到了边境。他们记得那座桥是谁下令断的。'],
     },
     // ---- 带出来的东西
     {
-      if: 'item.pattern_casket >= 1 || flag.patterns_copied', title: '图样',
+      if: '!flag.rw_line && !flag.gd_line && (item.pattern_casket >= 1 || flag.patterns_copied)', title: '图样',
       text: ['龙炉毁了，图样还在。匠团在流亡中又收了徒弟。{?flag.patterns_burned:烧掉的那一半图样，老匠师们凭记忆补回了六成。|}'],
     },
     {
-      if: '!(item.pattern_casket >= 1 || flag.patterns_copied)', title: '龙炉',
+      if: '!flag.rw_line && !flag.gd_line && (!(item.pattern_casket >= 1 || flag.patterns_copied))', title: '龙炉',
       text: ['龙炉毁了。知道它怎么造的人，一个接一个地老了。'],
     },
     {
-      if: 'item.ruby_key >= 1', title: '红宝石钥匙',
+      if: '!flag.rw_line && !flag.gd_line && (item.ruby_key >= 1)', title: '红宝石钥匙',
       text: ['纳斯红宝石钥匙出了城。没有钥匙的军队不得进入卡斯托纳斯，这是卡斯塔诺的老规矩，现在只有带走钥匙的人还记得。'],
     },
     {
-      if: 'item.trial_rolls >= 1', title: '裁决录',
+      if: '!flag.rw_line && !flag.gd_line && (item.trial_rolls >= 1)', title: '裁决录',
       text: ['四百年的裁决录保住了。后来有人拿它当地契，证明哪块地原先是谁家的。'],
     },
     {
-      if: 'flag.last_trial_written', title: '最后一份见证书',
+      if: '!flag.rw_line && !flag.gd_line && (flag.last_trial_written)', title: '最后一份见证书',
       text: ['蓝宝石之眼骑士团最后一份见证书，记的是界桥上的一场夺斗。{?flag.coralinde_alive:见证长科拉琳德|执笔的人}在末尾写了一句：双方守约。'],
     },
     {
-      if: 'flag.griffon_children', title: '狮鹫带走的孩子',
+      if: '!flag.rw_line && !flag.gd_line && (flag.griffon_children)', title: '狮鹫带走的孩子',
       text: ['狮鹫带走的孩子在马尔霍德的山堡里长大。山堡的门关了二十年，他们没有再见过山外的人。'],
     },
     {
-      if: 'flag.law_broken', title: '耍诈的',
+      if: '!flag.rw_line && !flag.gd_line && (flag.law_broken)', title: '耍诈的',
       text: ['兽人管坏了夺斗规矩的人叫“耍诈的”。往后二十年，没有哪个头领再应过东坎诺人的战书。'],
     },
     // ---- 同伴
     {
-      title: '爱之居所',
+      if: '!flag.rw_line && !flag.gd_line', title: '爱之居所',
       text: [
         '1430 年，矮人山堡爱之居所选了一个人类当王。他断过的那条胳膊每逢下雨还疼。',
         { if: 'flag.gerin_parted_well', text: '他留给你的绳套，你一直带着。' },
       ],
     },
     {
-      if: 'flag.caero_east', title: '斗枪郡的纹章',
+      if: '!flag.rw_line && !flag.gd_line && (flag.caero_east)', title: '斗枪郡的纹章',
       text: ['剑之誓约的骑士在东边打了二十年。有人说在刀锋堡的城墙上见过斗枪郡的纹章，也有人说是在更东边的一处渡口。'],
     },
     {
-      if: 'flag.caero_guard', title: '斗枪郡的纹章',
+      if: '!flag.rw_line && !flag.gd_line && (flag.caero_guard)', title: '斗枪郡的纹章',
       text: ['难民的营地有一队巡夜的人，领头的盾上画着斗枪郡的纹章。营里的孩子学骑马，是跟他学的。'],
     },
     {
-      if: 'flag.caero_home', title: '斗枪郡的纹章',
+      if: '!flag.rw_line && !flag.gd_line && (flag.caero_home)', title: '斗枪郡的纹章',
       text: ['阿德尼卡的骑士在塔兰顿城外列阵那天，有人在第二排见过斗枪郡的纹章。那以后的事，营地里没有人说得清。'],
     },
     {
-      if: 'flag.caero_dead', title: '斗枪郡的纹章',
+      if: '!flag.rw_line && !flag.gd_line && (flag.caero_dead)', title: '斗枪郡的纹章',
       text: ['人们最后一次见到斗枪郡的纹章，是在{?flag.duel_champion_caero:界桥的桥面上|卡斯托纳斯的军团广场上}。他哥哥的马刺后来被人带回了阿德尼卡。'],
     },
     {
-      if: 'flag.caero_left', title: '斗枪郡的纹章',
+      if: '!flag.rw_line && !flag.gd_line && (flag.caero_left)', title: '斗枪郡的纹章',
       text: ['凯罗在界桥那一夜独自回了阿德尼卡。后来有人说在塔兰顿见过斗枪郡的纹章，没有人去核实。'],
     },
     {
-      if: 'flag.bronis_camp_forge', title: '营地里的铁砧',
+      if: '!flag.rw_line && !flag.gd_line && (flag.bronis_camp_forge)', title: '营地里的铁砧',
       text: ['布罗妮丝在难民营里支起了铁砧，就地收徒。{?item.pattern_casket >= 1:徒弟们学的第一样东西是照着图样画水道。|没有图样，她凭记忆一条一条地讲，讲错了就重来。}'],
     },
     {
-      if: 'flag.bronis_silverforge', title: '银锻炉',
+      if: '!flag.rw_line && !flag.gd_line && (flag.bronis_silverforge)', title: '银锻炉',
       text: ['布罗妮丝带着匠团去了帝国境内的矮人城银锻炉。{?item.pattern_casket >= 1:图样匣进了那里的库房，每年开一次，由她亲手清点。|银锻炉的矮人给了他们一间工棚，没有问图样的事。}'],
     },
     {
-      if: 'flag.bronis_dead', title: '炉底',
+      if: '!flag.rw_line && !flag.gd_line && (flag.bronis_dead)', title: '炉底',
       text: ['布罗妮丝留在了龙炉的炉底。匠团往后每起一座新炉，第一锤都由年纪最小的学徒来落，这是她生前定的规矩。'],
     },
     {
-      if: 'flag.bronis_left', title: '山顶上的人',
+      if: '!flag.rw_line && !flag.gd_line && (flag.bronis_left)', title: '山顶上的人',
       text: ['龙炉塌下来那天，有人看见布罗妮丝站在山顶。往后匠团里没有人再提起你。'],
     },
     {
-      if: 'flag.uho_stays', title: '矮人的仆役',
+      if: '!flag.rw_line && !flag.gd_line && (flag.uho_stays)', title: '矮人的仆役',
       text: ['乌霍留在了营地，对外说是矮人的仆役。几年以后，守夜堡的守兵已经分不清营里哪些地精是后来的。'],
     },
     {
-      if: 'flag.uho_tunnels', title: '断链',
+      if: '!flag.rw_line && !flag.gd_line && (flag.uho_tunnels)', title: '断链',
       text: ['乌霍回了地道。1444 年奈拉月，卡斯托纳斯的奴隶把断掉的链子扔进了艾伦河。'],
     },
     {
-      if: 'flag.uho_left', title: '铁环',
+      if: '!flag.rw_line && !flag.gd_line && (flag.uho_left)', title: '铁环',
       text: ['乌霍带着她的亲族往北进了山。营地外的那棵树上挂过一只铁环，是她留的记号，第二年春天不见了。'],
     },
     // ---- 出身
     {
-      if: "origin == 'march'", title: '灰岩哨',
+      if: "!flag.rw_line && !flag.gd_line && (origin == 'march')", title: '灰岩哨',
       text: ['灰岩哨在那年夏天就空了。玛瑙路上再没有矮人的商队，只有一批一批下山的战帮。你是从那条路上下来的，这件事你对很多人讲过。'],
     },
     {
-      if: "origin == 'gate'", title: '山堡的账',
+      if: "!flag.rw_line && !flag.gd_line && (origin == 'gate')", title: '山堡的账',
       text: ['{?flag.gate_ledger:玛瑙之门的总账带出来了。九年里山堡有多少人、谁家欠着谁家，往后都查得到。|玛瑙之门的总账烧在了账房里。山堡九年的人口和收支，往后只能靠活下来的人一点一点回忆。}'],
     },
     {
-      if: "origin == 'eye'", title: '蓝宝石之眼',
+      if: "!flag.rw_line && !flag.gd_line && (origin == 'eye')", title: '蓝宝石之眼',
       text: ['再没有哪国的领主请蓝宝石之眼去见证裁决。骑士团里活下来的人改学了打仗。二十年后，从西边打回来的队伍里，有人佩着那枚蓝眼睛的徽记。'],
     },
     // ---- 阵营
     {
-      if: "faction == 'hold'", title: '守土',
+      if: "!flag.rw_line && !flag.gd_line && (faction == 'hold')", title: '守土',
       text: ['你说过，让出去的地再也拿不回来。{?visited.end_knocker || visited.end_guide:后来你去了西边，旧部里有人拿这句话问过你。|这句话你守到了最后。}'],
     },
     {
-      if: "faction == 'shelter'", title: '护民',
+      if: "!flag.rw_line && !flag.gd_line && (faction == 'shelter')", title: '护民',
       text: ['你说过，地能再夺，人死不能复生。{?world.exodus >= 5:走出来的人记得这句话，也记得是谁说的。|走出来的人不多，这句话你后来很少再提。}'],
     },
     {
-      if: "faction == 'legacy'", title: '带出去的东西',
+      if: "!flag.rw_line && !flag.gd_line && (faction == 'legacy')", title: '带出去的东西',
       text: [
         { if: 'var.legacy <= 0', text: '你想带出去的东西，到头来一样也没有带成。东坎诺往后的事，只能靠活下来的人凭记忆去讲。' },
         { if: 'var.legacy >= 1 && var.legacy <= 2', text: '你带出来的东西不多，每一样都有人抢着保管。难民营的孩子认字，用的是从那些东西上抄下来的句子。' },
@@ -716,48 +806,33 @@ export const META = {
     },
     // ---- 《孤堡》的三座城
     {
-      if: 'flag.hold_blade', title: '刀锋堡',
+      if: '!flag.rw_line && !flag.gd_line && (flag.hold_blade)', title: '刀锋堡',
       text: ['刀锋边区是东坎诺最后陷落的几国之一。国王举着圣剑卡林达尔出战，剑碎在一个兽人头领的锤下。你是守到最后的人之一。'],
     },
     {
-      if: 'flag.hold_marrhold', title: '马尔霍德',
+      if: '!flag.rw_line && !flag.gd_line && (flag.hold_marrhold)', title: '马尔霍德',
       text: ['马尔霍德的山门关了二十年，兽人没有打进去。狮鹫每天在门外的天上盘旋，你是站在墙上数它们的人之一。'],
     },
     {
-      if: 'flag.hold_oldhaven', title: '旧日庇护地',
+      if: '!flag.rw_line && !flag.gd_line && (flag.hold_oldhaven)', title: '旧日庇护地',
       text: ['旧日庇护地的伯爵们结成了联盟，首领是卡莱昂·黑塔。他们靠卡斯塔诺时代的旧城墙撑到了 1444 年。{?flag.soldiers_south:你当年分给他的兵，有一些活到了那一天。|}'],
     },
     // ---- 东墙
     {
-      if: 'flag.saved_corina', title: '东墙',
+      if: '!flag.rw_line && !flag.gd_line && (flag.saved_corina)', title: '东墙',
       text: ['你有时会想起东墙那个不说话的孩子，不知道她后来怎样了。'],
     },
     // ---- 神格线
     {
-      if: 'is.god', title: '化身未明',
-      text: ['1445 年的泛神会议封了一位新的战神，名单上没有你。祭司们为你吵了三天，最后在卷宗里记了四个字：化身未明。艾伦河边的难民不管这些，照常往石堆上放吃的。'],
+      if: '!flag.rw_line && !flag.gd_line && (is.god)', title: '石堆',
+      text: ['艾伦河边的难民照常往石堆上放吃的。1445 年的泛神会议派了三位祭司来，请你自己定一个神号，他们好写进卷宗。'],
     },
     {
-      if: 'is.god && (flag.god_answered || flag.god_fought_korgus || flag.god_duel)', title: '萨满的说法',
-      text: ['兽人的萨满把你编进了教义：囚禁杜坎的诸神终于派了一个下来，可见他们怕了。这段话在氏族之间传了二十年，杜坎森死后还有人讲。'],
-    },
-    {
-      if: 'is.god', title: '西边的理由',
-      text: [
-        '帝国的议会里，每次有人提出兵，总有人起来说东边有神守着。这句话被引用了十九年。',
-        { if: 'flag.god_gate_opened', text: '守夜堡外面那道墙，是你命令开门的第二天开始修的，一直没有拆。' },
-      ],
-    },
-    {
-      if: 'is.god && flag.god_proclaimed', title: '没有回来的银龙',
-      text: ['卡斯托纳斯陷落以后，从城里逃出来的人问的第一句话是：神王的化身当时在哪里。大祭司奥斯里克是怎么回答的，没有记录留下来。'],
-    },
-    {
-      if: 'is.god && flag.tomar_alive', title: '灰岩哨的石头',
+      if: '!flag.rw_line && !flag.gd_line && (is.god && flag.tomar_alive)', title: '灰岩哨的石头',
       text: ['托马尔活到了 1431 年。他到死都在对人讲那个按住他伤口的人，听的人后来在哨堡的废墟上立了一块石头。'],
     },
     {
-      if: 'is.immortal', title: '没有变老的人',
+      if: '!flag.rw_line && !flag.gd_line && (is.immortal)', title: '没有变老的人',
       text: [
         '1444 年，当年被人抱着过界桥的孩子已经有了白头发。你还是 1424 年的样子。认得你的人越来越少，剩下的几个不大敢同你说话。',
         { if: '!is.god', text: '你不是神，你只是死不了。这二十年的每一天你都记得。' },
@@ -765,7 +840,7 @@ export const META = {
     },
     // ---- 最后一张，固定
     {
-      title: '二十年后', art: 'load_8',
+      if: '!flag.rw_line && !flag.gd_line', title: '二十年后', art: 'load_8',
       text: [
         '1444 年奈拉月，下卡斯托纳斯。西边来的队伍打进了城。',
         '盾墙第三排有一个红头发的扈从，没有戴头盔。',

@@ -117,4 +117,37 @@ export const ENEMIES = {
       { name: '矛阵', hit: 5, dmg: '2d8+2', type: 'piercing', recharge: 5, text: '几杆长矛同时放平，迎着冲上来的敌人。' },
     ],
   },
+  // ---- 改写线（docs/design/s1424/rewrite.md 第 6 节）
+  korgus: {
+    id: 'korgus', name: '科尔古斯·杜坎森', en: 'Korgus Dookanson', type: 'humanoid', level: 9,
+    desc: '兽人的大酋长，不满二十四岁，通过了杜坎森七试的第一个兽人。他不用兵器，两只拳头上缠着铁链。他空手捏碎过一个巫妖的头骨，也用这双手砸断过石像。',
+    hp: 230, ac: 17, init: 3, saves: S(8, 3, 7, 1, 4, 4), xp: 2700, ai: 'brute',
+    traits: { boss: true }, condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '缠链的拳头', hit: 8, dmg: '2d8+5', type: 'bludgeoning', multi: 2, weight: 4 },
+      { name: '抓起来摔出去', hit: 8, dmg: '2d10+5', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 16 } }, weight: 2, text: '{name}一只手抓住对手的肩甲，把人抡过了头顶。' },
+      { name: '砸地', dmg: '3d8', type: 'bludgeoning', aoe: { save: { abil: 'str', dc: 15, half: true } }, recharge: 5, minRound: 2, text: '{name}两拳一起砸在地上，圈里的人都站不稳了。' },
+      { name: '杜坎的名字', buff: { cond: 'emboldened', turns: 2 }, uses: 1, text: '{name}朝着身后的几万人喊了一声杜坎，几万人跟着喊了回来。' },
+    ],
+  },
+  brog_deadfang: {
+    id: 'brog_deadfang', name: '布罗格·死齿', en: 'Brog Deadfang', type: 'humanoid', level: 7,
+    desc: '死齿氏族的头领，二十五岁。他的氏族靠拷问亡魂问事，上阵前嚼一种让人不知道疼的蘑菇。杜坎森输了夺斗，他不肯认。',
+    hp: 150, ac: 16, init: 1, saves: S(6, 1, 6, 0, 2, 2), xp: 1500, ai: 'brute',
+    traits: { boss: true }, condImmune: ['frightened'],
+    attacks: [
+      { name: '骨锤', hit: 7, dmg: '2d8+4', type: 'bludgeoning', multi: 2, weight: 3 },
+      { name: '孢子囊', dmg: '3d6', type: 'poison', aoe: { save: { abil: 'con', dc: 14, half: true } }, recharge: 5, minRound: 2, text: '{name}捏破了挂在胸前的一只皮囊，灰绿色的粉扬了起来。' },
+      { name: '战吼', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}喊的是杜坎森的名号。跟着他的人还肯应这个名号。' },
+    ],
+  },
+  griffon_knight: {
+    id: 'griffon_knight', name: '狮鹫骑士', en: 'Griffon Knight', type: 'humanoid', level: 5,
+    desc: '友军。马尔霍德王国的狮鹫骑士，骑在狮鹫背上，从半空俯冲下来再拉起。兽人在山里没有见过这种打法。',
+    hp: 48, ac: 15, init: 3, saves: S(4, 3, 3, 0, 1, 1), xp: 250, ai: 'cunning',
+    attacks: [
+      { name: '俯冲的骑枪', hit: 6, dmg: '2d8+3', type: 'piercing', extra: { dmg: '1d8', type: 'piercing' }, uses: 1, weight: 6, text: '{name}收拢狮鹫的翅膀，从半空直扎下来。' },
+      { name: '狮鹫的喙和爪', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3 },
+    ],
+  },
 };

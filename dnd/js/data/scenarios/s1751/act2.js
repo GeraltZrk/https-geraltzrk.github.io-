@@ -108,7 +108,7 @@ export const SCENES = {
     id: 'a2_03', title: '钥匙交给谁', loc: '天楼高庙侧院', date: '1751年5月',
     text: [
       '行会执事在高庙侧院等你，桌上放着一把磨亮的便门钥匙。原来的守夜人被调走了，执事要有人具名接过检修责任。钥匙只开城里的便门，进去还要沿巡廊绕过庙心室外层，石龙的九槽不会因此打开。',
-      { if: "origin == 'keeper' && flag.p_keeper_register_signed", text: '执事摊开冬天那张旧表，七颗亮石的栏内留着你的签名。要领钥匙，你得先当众勘正这一栏，并承认领过十钱差事补贴，不能把那次签名当作没有发生。' },
+      { if: "origin == 'keeper' && flag.p_keeper_register_signed", text: '执事摊开冬天那张旧表，七颗亮石的栏内留着你的签名。要领钥匙，你得先当众勘正这一栏，并承认领过十钱夜值奖金，不能把那次签名当作没有发生。' },
       { if: "origin == 'keeper' && !flag.p_keeper_register_signed", text: '执事找到你拒签以后另存的原件，六颗亮石的位置清清楚楚。这个原件能证明警告早已递过，也能说明你接手时实际看见了什么。' },
       { if: "origin != 'keeper'", text: '执事把领钥簿推给你。外来查案的人可以领，但门内若有损失，你须出面作证，城里也会有人认为你接了本不属于自己的职权。' },
       { if: 'party.shenyan', speaker: '沈砚', text: '领钥的人要担责，就给他留一份副本吧。出了事，不能只让他记得自己签过。' },
@@ -116,7 +116,7 @@ export const SCENES = {
     ],
     choices: [
       { text: '按冬日巡查的实情交割，领取钥匙', tag: '守庙人', if: "origin == 'keeper'", effects: [{ if: 'flag.p_keeper_register_signed', then: ['rep commons -1'], else: ['rep tianlou +1'] }, 'flag guild_key', 'item +guild_key'], goto: 'a2_04',
-        result: '{?flag.p_keeper_register_signed:你当众勘正错误栏，承认那十钱补贴。旁听乡民要求把承认留在副本上，执事照办后将钥匙交到你手里。|你拿原件指出当时亮着的六颗，执事请在场者核过，将钥匙连同领用副本交给你。}交割完毕，你随和谈队骑马去圣岛。' },
+        result: '{?flag.p_keeper_register_signed:你当众勘正错误栏，承认那十钱夜值奖金。旁听乡民要求把承认留在副本上，执事照办后将钥匙交到你手里。|你拿原件指出当时亮着的六颗，执事请在场者核过，将钥匙连同领用副本交给你。}交割完毕，你随和谈队骑马去圣岛。' },
       { text: '在领钥簿署名，承担便门的查验责任', if: "origin != 'keeper'", effects: ['rep tianlou -1', 'flag guild_key', 'item +guild_key'], goto: 'a2_04', result: '执事收下你的署名，将钥匙交给你。有人当场质疑外人越权，你仍要负责门内的查验，随后随和谈队骑马去圣岛。' },
       { text: '不接这份责任，留待取得其他通路', goto: 'a2_04', result: '执事收回钥匙，没收走你已有的凭据。你仍可去办手令，或请贝兰核对旧道，和谈队的马已在南路等候。' },
       { text: '辨认齿痕，说明钥匙日常怎样使用', tag: '侏儒', if: 'is.gnome', once: true, effects: ['rep cannorians +1'], result: '你指出齿侧磨痕与便门锁舌相合，说明它确是常用工具。随行技工收起把它当圣物描摹的纸，改向执事询问维护规程。' },
@@ -127,7 +127,7 @@ export const SCENES = {
     text: [
       '从天楼沿南路骑来的和谈队停在圣岛议事厅外。桌边坐着三位主事者：龙令元帅诺里科·龙裔、天楼首席代表陆承礼，以及替河岸诸灵讲和的狐灵冷狐狸。守门军士各穿本方制服，传话时也只走自己代表身后。',
       { if: "origin == 'keeper'", text: '陆承礼给你在身后留了一席，遇到旧巡查记录，由你指明出处。' },
-      { if: "origin == 'hunter'", text: '冷狐狸请你坐在乡间证人一侧，替受雇去过的祠户讲清损失。' },
+      { if: "origin == 'hunter'", text: '冷狐狸请你坐在乡间证人一侧，替曾经雇你的乡间人家讲清损失。' },
       { if: "origin == 'wuhyun'", text: '你列在诺里科的使团中，军需缺额那一项留给你当面陈说。' },
       { speaker: '诺里科', text: '伤俘归队，供货不得截断，停火线要划清。可以互验交接与哨次，地方不能借查庙另立一面旗。' },
       { speaker: '陆承礼', text: '天楼可以开放核实过的维修记录，城门与税仍由城里管。陶家的款项还在查，技术核验不能变成驻军。' },
@@ -145,7 +145,7 @@ export const SCENES = {
       { text: '请看庙的人当面交代那批黑石', tag: '武勋', if: "origin == 'wuhyun' && !flag.noriko_writ", once: true, effects: ['flag noriko_writ', 'item +noriko_writ'], result: '诺里科听完军需缺额，签令要求鬼居随员配合查验。她当面说明，这纸不替天楼开庙门，也不代替交还伤俘。' },
       { text: '让原来的字在纸上显出来', tag: '神', if: 'is.god && !flag.gd_archive_restored', once: true, effects: ['flag gd_archive_restored', 'world folk +2'],
         result: [
-          '书记说原页泡坏以后，双方都以查不清为由搁下赔款，三户人已来问过几次。陆承礼请他把空白处留着，没读出的名字不能凭猜测填上，诺里科也把印留在手边。',
+          '书记说原页泡坏以后，双方都以查不清为由拖着不付赔款，三户人已来问过几次。陆承礼请他把空白处留着，没读出的名字不能凭猜测填上，诺里科也把印留在手边。',
           '你将纸铺平。洇开的墨退回原来的笔画，姓名、验收人和应赔的数目逐行显出来。书记凑近看过，先念出了来问得最勤的那户，再把另外两户读给满桌人听。',
           '两方接过原页，承认按这些文字核付。冷狐狸让等在外面的家属进来核认，最先来到桌前的人仍拿着被退回的旧申请，如今可以用自己的姓名领回应得的赔款。',
         ] },
@@ -168,7 +168,7 @@ export const SCENES = {
     choices: [
       { text: '按押运规矩重验旧签、车数与收货人', tag: '武勋', if: "origin == 'wuhyun'", effects: ['flag chamberlain_writ', 'item +chamberlain_writ'], goto: 'a2_06', result: '军士按你核过的交割放车，接收人当面点清木料。陆承礼交来写明天楼高庙外门的手令，你收好以后随巡庙队去朱阁。' },
       { text: '留名担保，把漏办手续记在天楼名下', if: "origin != 'wuhyun'", effects: ['rep tianlou -1', 'flag chamberlain_writ', 'item +chamberlain_writ'], goto: 'a2_06', result: '三车木料放行，天楼随员当众认下漏办手续的责任，对你越过他作保很不满。陆承礼仍照约交来高庙外门手令，巡庙队随后向朱阁出发。' },
-      { text: '只送回扣押理由，保留其他开门办法', goto: 'a2_06', result: '随员接过扣押缘由，自己回去补办通行签。你没有拿到手令，已有钥匙仍能用，也还可以查城内旧道。' },
+      { text: '只送回扣押理由，保留其他开门办法', goto: 'a2_06', result: '随员接过扣押缘由，自己回去补办通行签。你没有拿到手令，{?flag.guild_key:已有的钥匙仍能用，也还可以查城内旧道。|还可以去查城内旧道。}' },
       { text: '和本地车夫核对运货习惯', tag: '人类', if: 'is.human', once: true, effects: ['heal 2'], result: '车夫请你帮着区分装车和交货时辰，认出误填的那一栏。他分给你一袋干粮，你坐在车旁吃过，缓过一路赶来的疲乏。' },
     ],
   },
@@ -214,7 +214,11 @@ export const SCENES = {
         fail: { text: '你把追问当作单纯催促，诺里科让文吏再读一遍交接要求，没有解释更多。军医仍在帐外等你，实际把人送回就能办成这件事。' } },
       { text: '请鬼居副使当面承认公民的查验命令', tag: '大地精', if: 'is.hobgoblin && !flag.a2_public_command_read', once: true, effects: ['flag a2_public_command_read'], result: '鬼居副使当面应下诺里科对随员的查验要求。你让他把受令范围复述清楚，其中没有天楼庙门，今后也不能拿这纸去命令天楼守卫。' },
       { text: '陪伤俘交接，全部送到军医手里', effects: [{ if: '!flag.noriko_writ', then: ['flag noriko_writ', 'item +noriko_writ'] }, { if: '!flag.hansu_prisoners_returned', then: ['flag hansu_prisoners_returned', 'rep dragon +1', { if: 'party.hansu', then: ['quest q_hansu stage 2', 'approval hansu +2'] }] }], goto: 'a2_08', result: '军医逐个认下担架上的人，双方点清人数，最后一副担架也越过交接线。诺里科确认查验手令由你持有，请随员配合答复，你沿南路继续追器械。' },
-      { text: '保留现有文书，不接这次伤俘交割', goto: 'a2_08', result: '军医留下另等交接人，你带着现有凭据沿南路查零件。{?party.hansu:韩肃将伤俘姓名托给接班者，仍随你查借用军名的货。|诺里科没有收回此前已签的手令。}' },
+      { text: '保留现有文书，不接这次伤俘交割', goto: 'a2_08', result: [
+          '军医留下另等交接人，你带着现有凭据沿南路查零件。',
+          { if: 'party.hansu', text: '韩肃将伤俘姓名托给接班者，仍随你查借用军名的货。' },
+          { if: '!party.hansu && flag.noriko_writ', text: '诺里科没有收回此前已签的手令。' },
+        ] },
     ],
   },
   a2_08: {
@@ -264,7 +268,7 @@ export const SCENES = {
         fail: { text: '几次转租的顺序仍没对清，欧德里坚持让天楼官署共同封存。你存下型号与供词副本，六台库存照样查明，商馆却不满你把尚未厘清的责任也带到了公堂。', effects: ['flag gommo_stock_recorded', 'rep cannorians -1'], goto: 'a2_11' } },
       { text: '说明破界原理，请技工分开存放寇拉希钻', tag: '施法者', if: 'is.caster && !flag.a2_drill_explained', once: true, effects: ['flag a2_drill_explained'], result: '你指出寇拉希回流怎样切断结界的联系，技工将钻具移到独立的架上。欧德里请你接着核对型号，用途的解释已经听明白，完整库存仍须查卷。' },
       { text: '请同业说明开工时是否知道墙后有什么', tag: '侏儒', if: 'is.gnome && !flag.a2_gnomes_questioned', once: true, effects: ['flag a2_gnomes_questioned'], result: '技工分别说出接到的要求，有人只见过尺寸，也有人去过墙边。他们答应各认自己的部分，欧德里把相关工单抽出来，等你继续核销售与维修记录。' },
-      { text: '保留现有供述，暂不逼她继续调卷', goto: 'a2_11', result: '你没有取得完整的库存记录，仍带走已核过的器械规格。天楼送文书的快马在门外等着，下一趟回圣岛要接着问香粮的去向。' },
+      { text: '保留现有供述，暂不逼她继续调卷', goto: 'a2_11', result: '你没有取得完整的库存记录，仍带走已核过的器械规格。天楼送文书的快马在门外等着，下一趟回圣岛，还要接着办和谈桌上剩下的几项。' },
     ],
   },
   a2_11: {
@@ -347,7 +351,7 @@ export const SCENES = {
     id: 'a2_15', title: '三处农庄', loc: '圣岛西门外道路', date: '1751年6月',
     text: [
       { if: 'flag.spare_chain_seized', text: '备用接头被你扣下，货棚的工人也已撤离。你将实物留给城内核验，再随联络人赶回圣岛，去查西门外香粮的另一处去向。' },
-      { if: 'flag.a2_spares_retreat', text: '你带伤从货棚退出，工人已从预先指出的窗口离开，封条拓印也保住了。备用接头没有扣下，你仍随联络人回圣岛，继续追香粮。' },
+      { if: 'flag.a2_spares_retreat', text: '你带伤从货棚退出，工人已从预先指出的窗口离开，货箱上的龙令封条也被你拓了下来。备用接头没有扣下，你仍随联络人回圣岛，继续追香粮。' },
       '圣岛西门外三处农庄都在收粮，院墙里摆着的却是成排兵器，车夫按同一个口令卸袋。你从村路看见各处轮值人数相同，收割用具被挪到墙外，原来养守夜人的粮显然另有用处。',
       '这里的传令牌能把人手与祠院连起来。贴近看，可能不惊动守卫就记清位置和人数，被发现也可当面要求核验。确证送给冷狐狸或两军，会让他们有所警觉，但还不能替三方互相撤走兵马。',
       { if: 'flag.liho_ambush_known', text: '三处已核清各有六十人，共一百八十名带兵器者。你可以把这一确证送出去，不必再冒险贴近院墙。' },
@@ -369,9 +373,9 @@ export const SCENES = {
       { if: 'flag.temple_lanjincun_reinforced', text: '蓝巾府那颗光沿槽缘连成亮圈。' },
       { if: 'flag.temple_lanjincun_secured && !flag.temple_lanjincun_reinforced', text: '蓝巾府那颗稳稳亮着。' },
       { if: '!flag.temple_lanjincun_secured', text: '蓝巾府那颗光已暗下去，尚未熄灭。' },
-      { if: 'flag.temple_yanzhong_reinforced', text: '雁中那颗比旧记录更亮。' },
-      { if: 'flag.temple_yanzhong_secured && !flag.temple_yanzhong_reinforced', text: '雁中那颗光不再摇动。' },
-      { if: '!flag.temple_yanzhong_secured', text: '雁中那颗只余一层暗光，仍然亮着。' },
+      { if: 'flag.temple_yanzhong_reinforced', text: '烟中那颗比旧记录更亮。' },
+      { if: 'flag.temple_yanzhong_secured && !flag.temple_yanzhong_reinforced', text: '烟中那颗光不再摇动。' },
+      { if: '!flag.temple_yanzhong_secured', text: '烟中那颗只余一层暗光，仍然亮着。' },
       { if: 'flag.temple_luoyip_reinforced', text: '罗邑那颗光照到石龙的爪尖。' },
       { if: 'flag.temple_luoyip_secured && !flag.temple_luoyip_reinforced', text: '罗邑那颗光稳住了。' },
       { if: '!flag.temple_luoyip_secured', text: '罗邑那颗仍暗着，没有熄灭。' },
@@ -456,7 +460,7 @@ export const SCENES = {
       { if: `!${CLUE}`, text: '几口旧工井的外形相近，你沿水迹逐条核对，直到在侧面支道听见钻头震墙。真正的方向找到了，先去看退路的人却已来不及跟进。' },
       { if: `!${PASSAGE}`, text: '留守执事请学士坊官员签准，官员又要执事担保。工匠最后赶来，拆掉不带结界的检修栅，才给你让出一处能进入巡廊的侧口。' },
       { if: `${GATES} && flag.waited_for_orders`, text: '地图、凭证和开门办法都摆在官署桌上，批令的人却在圣岛。你主动送回来的行动权无人接住，只能收起原件，带人照已备好的通路下去。' },
-      { if: 'flag.gd_temple_quiet', text: '近庙三条街一直安全，传话的人从那里穿行。耽误发生在官署与别的通路，留在街上的守卫没有违背你的命令。' },
+      { if: 'flag.gd_temple_quiet', text: '近庙三条街一直安全，传话的人从那里穿行。今夜若有耽误，也出在更远的外街和官署那头，留在街上的守卫没有违背你的命令。' },
       { if: 'flag.street_prepared', text: '预先安排的人还守着撤离巷，把居民往安全处领。' },
       { if: 'flag.evidence_prepared', text: '预先留守的工匠保住证物台，从旧工井口接应你，垛口的人也把河岸动静报了回来。' },
       '最后一个岔口有人举灯等你，前面能走正常检修栅，也能试着辨出更快的巡廊入口。你将亲自进去，先阻止锁住烟河的人，侧洞外已经没有能同时截住搬运者的队伍。',

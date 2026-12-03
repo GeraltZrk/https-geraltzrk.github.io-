@@ -257,7 +257,7 @@ export const ENEMIES = {
       cha: 0
     },
     ai: 'brute',
-    desc: '本作虚构的舰队总管，以剑术和护幕维持发令台的控制。',
+    desc: '洛伦特公司的舰队总管，以剑术和护幕维持发令台的控制。',
     xp: 1500,
     attacks: [
       {

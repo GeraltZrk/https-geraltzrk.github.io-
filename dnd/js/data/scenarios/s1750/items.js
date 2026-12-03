@@ -79,7 +79,7 @@ export const ITEMS = {
   river_ward: {
     id: 'river_ward',
     name: '通水护符',
-    desc: '小庙的护符，佩戴时获得冷冻伤害抗性。',
+    desc: '小庙的护符，佩戴时获得寒冷伤害抗性。',
     value: 70,
     slot: 'trinket',
     passives: {

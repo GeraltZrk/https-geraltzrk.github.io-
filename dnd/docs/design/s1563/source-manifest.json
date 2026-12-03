@@ -1,0 +1,193 @@
+{
+  "accessed": "2026-12-03",
+  "eu4": [
+    {
+      "path": "aelnar/sources/Flavour_Aelnar_Z43_l_english.yml",
+      "url": "https://gitlab.com/anbennar/anbennar-eu4-dev/-/raw/new-master/localisation/Flavour_Aelnar_Z43_l_english.yml",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 155418,
+      "sha256": "991a78fa492b328c963d0f18abf6de5b6c88a9c182bc58f5938b3be84d701c21"
+    },
+    {
+      "path": "aelnar/sources/Flavour_Aelnar_Z43.txt",
+      "url": "https://gitlab.com/anbennar/anbennar-eu4-dev/-/raw/new-master/events/Flavour_Aelnar_Z43.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 118432,
+      "sha256": "3c5c091738c03570202fe50820225576afc482e469e7317c1b193c4d05a8edd9"
+    }
+  ],
+  "fandom": [
+    {
+      "title": "Aldarian Seawatcher",
+      "file": "6191.wiki",
+      "pageid": 6191,
+      "revision": 32744,
+      "timestamp": "2026-09-07T16:50:00Z",
+      "url": "https://anbennar.fandom.com/wiki/Aldarian_Seawatcher",
+      "chars": 8384,
+      "sha256": "9fef2347f64d56f78810a4e7f9f79d62ff484e052a8c765c4b552ee9779f06dd"
+    },
+    {
+      "title": "Elfrealm of Venáil",
+      "file": "683.wiki",
+      "pageid": 683,
+      "revision": 32093,
+      "timestamp": "2026-06-06T03:37:00Z",
+      "url": "https://anbennar.fandom.com/wiki/Elfrealm_of_Ven%C3%A1il",
+      "chars": 3112,
+      "sha256": "f9ea0c244778468068ab0462b332df7add3a00109dc7dc4c12ca5aaac916498d"
+    },
+    {
+      "title": "Lithiel Oathkeeper",
+      "file": "4954.wiki",
+      "pageid": 4954,
+      "revision": 28010,
+      "timestamp": "2025-07-29T19:13:10Z",
+      "url": "https://anbennar.fandom.com/wiki/Lithiel_Oathkeeper",
+      "chars": 766,
+      "sha256": "fffa5a1a293c06f1ef07b785da0b73764c849deaf0e758de4ef4ca4a3970d75f"
+    },
+    {
+      "title": "Núr Dahvaraesa",
+      "file": "3375.wiki",
+      "pageid": 3375,
+      "revision": 16829,
+      "timestamp": "2022-12-07T14:56:27Z",
+      "url": "https://anbennar.fandom.com/wiki/N%C3%BAr_Dahvaraesa",
+      "chars": 1088,
+      "sha256": "4cb577e943d2dbefece382adca9d4b1419ac6aeb66a163dd218d4ce3b7b1d4c7"
+    },
+    {
+      "title": "Modern Lorentish Timeline",
+      "file": "6022.wiki",
+      "pageid": 6022,
+      "revision": 32724,
+      "timestamp": "2026-09-03T17:11:58Z",
+      "url": "https://anbennar.fandom.com/wiki/Modern_Lorentish_Timeline",
+      "chars": 29440,
+      "sha256": "feab139577af0019faae555f31953ccd048a29390cb281674179f78e3128c41f"
+    },
+    {
+      "title": "Soise Vió",
+      "file": "3271.wiki",
+      "pageid": 3271,
+      "revision": 16830,
+      "timestamp": "2022-12-07T15:04:50Z",
+      "url": "https://anbennar.fandom.com/wiki/Soise_Vi%C3%B3",
+      "chars": 1204,
+      "sha256": "4d672ddc5c5521ef5cbf373fabd51cb053e0f77d5f51ecc1f09a3aa406fdce34"
+    },
+    {
+      "title": "Rianvisa",
+      "file": "6195.wiki",
+      "pageid": 6195,
+      "revision": 32751,
+      "timestamp": "2026-09-07T19:14:40Z",
+      "url": "https://anbennar.fandom.com/wiki/Rianvisa",
+      "chars": 279,
+      "sha256": "f68c3e425bbeb6188ac04457feb9ddbf85cf7c64b16c5bf91ef0fd921b63b9dd"
+    },
+    {
+      "title": "Elfrealm of Venáil",
+      "file": "683.wiki",
+      "pageid": 683,
+      "revision": 32093,
+      "timestamp": "2026-06-06T03:37:00Z",
+      "url": "https://anbennar.fandom.com/wiki/Elfrealm_of_Ven%C3%A1il",
+      "chars": 3112,
+      "sha256": "f9ea0c244778468068ab0462b332df7add3a00109dc7dc4c12ca5aaac916498d"
+    },
+    {
+      "title": "Aelthanas Freeman",
+      "file": "6196.wiki",
+      "pageid": 6196,
+      "revision": 33285,
+      "timestamp": "2026-10-18T18:02:08Z",
+      "url": "https://anbennar.fandom.com/wiki/Aelthanas_Freeman",
+      "chars": 168,
+      "sha256": "69910fafce54f721bdd68a0ac52ce330e92716681d176518931598558143caf3"
+    },
+    {
+      "title": "Sicrheior Rainsquall",
+      "file": "6197.wiki",
+      "pageid": 6197,
+      "revision": 33298,
+      "timestamp": "2026-10-19T18:08:27Z",
+      "url": "https://anbennar.fandom.com/wiki/Sicrheior_Rainsquall",
+      "chars": 160,
+      "sha256": "2dec0bee0c064ce27ee67a1a199521bc3907d7f0c702fc08cee07dc3bc0b8b33"
+    },
+    {
+      "title": "Empire of Aelnar",
+      "file": "714.wiki",
+      "pageid": 714,
+      "revision": 17057,
+      "timestamp": "2022-12-15T03:54:08Z",
+      "url": "https://anbennar.fandom.com/wiki/Empire_of_Aelnar",
+      "chars": 5994,
+      "sha256": "ff9efd87b8cbcc474013b1fff35600d7edd48f4d4e981989d4c82319d65bcd97"
+    },
+    {
+      "title": "Calasandur Seawatcher",
+      "file": "6192.wiki",
+      "pageid": 6192,
+      "revision": 33286,
+      "timestamp": "2026-10-18T18:03:28Z",
+      "url": "https://anbennar.fandom.com/wiki/Calasandur_Seawatcher",
+      "chars": 172,
+      "sha256": "0776bc8610f85f61c376fcb16318f0be87bf148624b9afef6550066c86383d05"
+    },
+    {
+      "title": "Kayd Obaith",
+      "file": "6193.wiki",
+      "pageid": 6193,
+      "revision": 33296,
+      "timestamp": "2026-10-19T18:06:07Z",
+      "url": "https://anbennar.fandom.com/wiki/Kayd_Obaith",
+      "chars": 151,
+      "sha256": "28ef237eb602497f649cfa988e674b1dd5cd1f645850fa9aabd4dc9d78121221"
+    },
+    {
+      "title": "Dahvar Siltar",
+      "file": "6194.wiki",
+      "pageid": 6194,
+      "revision": 33297,
+      "timestamp": "2026-10-19T18:06:55Z",
+      "url": "https://anbennar.fandom.com/wiki/Dahvar_Siltar",
+      "chars": 135,
+      "sha256": "a3ff98c23570385d438d1f331e9cf351bf4ba13cc741ced7a971928cdbc2018c"
+    },
+    {
+      "title": "Bloodfeeder",
+      "file": "2161.wiki",
+      "pageid": 2161,
+      "revision": 24031,
+      "timestamp": "2024-08-19T19:26:21Z",
+      "url": "https://anbennar.fandom.com/wiki/Bloodfeeder",
+      "chars": 1818,
+      "sha256": "4bf410e7398f13a74e1a931d38b170862624c1be2b81a81baa9ae0b8561b72a4"
+    },
+    {
+      "title": "Bloodgroves",
+      "file": "2610.wiki",
+      "pageid": 2610,
+      "revision": 30759,
+      "timestamp": "2026-03-13T07:55:54Z",
+      "url": "https://anbennar.fandom.com/wiki/Bloodgroves",
+      "chars": 6927,
+      "sha256": "321dd53e9e0cd4d323a81360cab8fbdcceea7d2e9fcc5cd9f46c9860eea4c8c5"
+    },
+    {
+      "title": "Kwineh Ruinborn Elf",
+      "file": "3571.wiki",
+      "pageid": 3571,
+      "revision": 18281,
+      "timestamp": "2023-02-17T04:44:44Z",
+      "url": "https://anbennar.fandom.com/wiki/Kwineh_Ruinborn_Elf",
+      "chars": 3275,
+      "sha256": "01c2a548416b3a8ffdc99adbea817d40cd9abee52b026a61a983e19bc6274311"
+    }
+  ]
+}

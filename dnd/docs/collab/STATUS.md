@@ -12,7 +12,7 @@
 | 3 | 大纲 `dnd/js/data/scenarios/s1751/BIBLE.md` | Astra | 完成。十八节齐全，114 个场景，原样存在提交 8440dcf |
 | 4 | 审大纲，搭骨架 | Claude | 完成。九个角度审稿，意见见 `dnd/docs/design/s1751/bible_review.md`。主控按意见第一、二部分直接改进了大纲，骨架已提交，六个结局都证明走得到 |
 | 4b | 按审稿意见第三部分修订大纲 | Astra | 完成。改了 60 个场景，新增 13 枚标记，原样存在提交 d635a02。Claude 复核后补改了 32 处，并把 Astra 列出的范围外事项做完（提交 16fef51，见大纲文末“附：第 4b 步主控修订”）。骨架已同步（提交 b9290d2），六个结局都证明走得到 |
-| 5 | 八个场景文件和图鉴 | Astra、Neon | 图鉴已交（36 条，原样存在提交 845c7a2）。Claude 核对出 51 处，改完并复核，图鉴这一项完成。两个序章 Neon 已交（原样存在提交 f16b9f0），检查全过，Claude 通读后改了 12 处，其余记在 `dnd/docs/design/s1751/integration.md`。第一幕 Astra 已写完，等文件传来入库。其余五个 Astra 在写 |
+| 5 | 八个场景文件和图鉴 | Astra、Neon | 图鉴已交（36 条，原样存在提交 845c7a2）。Claude 核对出 51 处，改完并复核，图鉴这一项完成。两个序章 Neon 已交（原样存在提交 f16b9f0），检查全过，Claude 通读后改了 12 处，其余记在 `dnd/docs/design/s1751/integration.md`。第一幕 Astra 已交（原样存在提交 2cbdca2），检查全过，六个结局都走得到，Claude 正在对照大纲通读。其余五个 Astra 在写 |
 | 6 | 整合，跑验证 | Claude | 等第 5 步 |
 | 7 | 通读挑错 | Neon | 等第 6 步 |
 | 8 | 修订 | Astra | 等第 7 步 |

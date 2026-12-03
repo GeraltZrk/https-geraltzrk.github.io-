@@ -176,13 +176,15 @@ export const SCENES = {
           lose: {
             effects: [
               'hp 1',
-              'world shelter -1'
+              'world shelter -1',
+              'flag a3_looters_won'
             ],
             goto: 'a3_04'
           },
           fled: {
             effects: [
-              'world pressure +1'
+              'world pressure +1',
+              'flag a3_looters_won'
             ],
             goto: 'a3_04'
           }
@@ -228,6 +230,10 @@ export const SCENES = {
     loc: '村中粮仓',
     date: '1561年冬',
     text: [
+      {
+        if: 'flag.a3_looters_won',
+        text: '你没能守住村口，那队人扛着东西冲出去，只在路上扔下散落的麻袋。'
+      },
       '真正的巡队赶到村道，接管了还留在路上的粮车。你们与村民重新点过袋数，把找到的粮食搬回仓里。抢掠者留下的粮里，一部分原本属于军队，一部分是村民的麦种。守村的年轻军官请求先带走军粮，说他若空手回营，伤病士兵就得挨饿。',
       '村人承认军队需要吃饭，也明白只要种粮再少一点，来年自己就同样要站在军营外讨粮。两边说的都是真事，仓里却没有一袋能同时发两遍的粮。',
       '阿米娜提出向沿河商人借贷，但需要你们作保。用未来的收成换过冬，也意味着许多人还得为今天还债。'
@@ -686,13 +692,15 @@ export const SCENES = {
           lose: {
             effects: [
               'hp 1',
-              'world shelter -1'
+              'world shelter -1',
+              'flag a3_riders_won'
             ],
             goto: 'a3_12'
           },
           fled: {
             effects: [
-              'world pressure +1'
+              'world pressure +1',
+              'flag a3_riders_won'
             ],
             goto: 'a3_12'
           }
@@ -738,6 +746,10 @@ export const SCENES = {
     loc: '加马克里特断旗坡',
     date: '1562年春',
     text: [
+      {
+        if: 'flag.a3_riders_won',
+        text: '你被骑手逼退，他们夺走两辆空车才调头离开，伤兵靠同伴搀扶挤上了剩下的车。'
+      },
       '{?party.viraj:毗罗阇|一名老兵}认出一面被折断的旧军旗，旗旁仍有他的旧部困在散开的盾阵中。新的军团联络官提出，只要你把这些人当作抵抗者交出去，就准你的车队不经查验进城。',
       '{?party.viraj:毗罗阇|一名老兵}看清旗旁的伤兵，告诉你其中有人在山口替你们停过箭。他没有要求你替罗阇赢下整场战役，只请你别把曾经守约的人拿去换便利。',
       '前去接人会增加伤员，也会让军团质疑你是否在帮助敌军重组。拒绝的人则能立刻得到一条好走的路。'
@@ -764,7 +776,7 @@ export const SCENES = {
           'gold -15',
           'rep legion -1'
         ],
-        result: '旧部放下重盾跟你们离开，{?party.viraj:毗罗阇|那名老兵}走在最后，替每个人确认脚下的路。'
+        result: '联络官收下你付的手续钱，旧部放下重盾跟你们离开，{?party.viraj:毗罗阇|那名老兵}走在最后，替每个人确认脚下的路。'
       },
       {
         text: '接受快捷通行，把旧部交给军团处理',
@@ -896,13 +908,15 @@ export const SCENES = {
           lose: {
             effects: [
               'hp 1',
-              'world shelter -1'
+              'world shelter -1',
+              'flag a3_boats_lost'
             ],
             goto: 'a3_15'
           },
           fled: {
             effects: [
-              'world pressure +1'
+              'world pressure +1',
+              'flag a3_boats_lost'
             ],
             goto: 'a3_15'
           }
@@ -948,6 +962,10 @@ export const SCENES = {
     loc: '加马克里特停战线',
     date: '1562年春',
     text: [
+      {
+        if: 'flag.a3_boats_lost',
+        text: '河埠那一夜你没能守住渡板，几条船被武装的人占走，剩下的伤者挤在岸上，到天亮才被渡过去。'
+      },
       '贾达尔在停战线接见来交涉的人，身边的骑兵仍保持可以随时出发的队形。他已经赢得这场战役，却先问救护车带走了多少仍能回家的伤者。',
       '你说出路上的所见，包括军团士兵救人，也包括有人逼病人宣誓。贾达尔没有把后者全推给敌人的谎言，他说新帝国会教会人更好地承担苏雷尔的使命。',
       '你问拒绝归信者在帝国里能留在哪里。他看着身后即将进入罗祆腹地的军旗，要你先让这些人看见光能带来的生活。',

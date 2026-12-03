@@ -60,7 +60,7 @@ export const SCENES = {
         text: '击退占屋者，让病人回到床上',
         combat: {
           title: '救护院争夺',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名占屋者穿着军团的颜色，拔刀堵在院门，拿不出任何接管命令。你们必须把他们赶出院子，让病人回到床上。',
           enemies: [
             {
               id: 's1551_plunderer',

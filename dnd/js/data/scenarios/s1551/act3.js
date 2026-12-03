@@ -137,7 +137,7 @@ export const SCENES = {
         text: '守住村口，击退借军令抢掠的人',
         combat: {
           title: '村道护民',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名披着军袍的劫掠者堵在村口，手里拎着捆好的农具与床单。你得把他们拦在街外，村民才留得住越冬的衣物。',
           enemies: [
             {
               id: 's1551_plunderer',
@@ -653,7 +653,7 @@ export const SCENES = {
         text: '迎住骑手，保护担架通过',
         combat: {
           title: '救护道侧击',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名军团骑手举刀绕向救护车右侧，车后还有没来得及上车的伤兵。你们必须守住这段路，让伤员先坐进车里。',
           enemies: [
             {
               id: 's1551_rider',
@@ -869,7 +869,7 @@ export const SCENES = {
         text: '守住渡板，按伤势而非兵器分船位',
         combat: {
           title: '河埠争船',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名雇佣兵拔刀逼近渡板，要抢走最后几条船。你们必须守住坡道，让担架先上船，不能让兵器先上船。',
           enemies: [
             {
               id: 's1551_plunderer',

@@ -169,13 +169,15 @@ export const SCENES = {
           lose: {
             effects: [
               'hp 1',
-              'world shelter -1'
+              'world shelter -1',
+              'flag p_book_bridge_lost'
             ],
             goto: 'p_book_04'
           },
           fled: {
             effects: [
-              'world pressure +1'
+              'world pressure +1',
+              'flag p_book_bridge_fled'
             ],
             goto: 'p_book_04'
           }
@@ -225,7 +227,15 @@ export const SCENES = {
     text: [
       '东岸的坡道上散着从车里滑下的书页。一个受雇搬运的孩子追到河边，想抓住载着药箱的破筐，脚下的泥却整块塌了。',
       '车夫趴在岸上伸手，够不到孩子的衣领。下游是急转的石滩，岸上的绳子被货车压住，你们只能立即选一种办法。',
-      '孩子一直喊自己的姐姐，姐姐就在桥头找他，却被护栏挡住了视线。河水每拍一下，孩子扶着的树根就多露出一截。'
+      '孩子一直喊自己的姐姐，姐姐就在桥头找他，却被护栏挡住了视线。河水每拍一下，孩子扶着的树根就多露出一截。',
+      {
+        if: 'flag.p_book_bridge_lost',
+        text: '你在桥头被打倒，醒来时车已被车夫推过桥，勒索者拿走几只空箱便散了。'
+      },
+      {
+        if: 'flag.p_book_bridge_fled',
+        text: '你们丢下桥头的争夺，带着车退过了桥，勒索者在身后拿走了几只空箱。'
+      }
     ],
     choices: [
       {
@@ -310,7 +320,7 @@ export const SCENES = {
           'gold -12',
           'rep legion +1'
         ],
-        result: '军士准许开箱，你另买的敷料很粗，医者仍能把第二人的伤口扎紧。'
+        result: '军士准许开箱，你另买的敷料很粗，仍够把第二人的伤口扎紧。'
       }
     ]
   },
@@ -364,7 +374,7 @@ export const SCENES = {
           'gold -5',
           'rep caravans +1'
         ],
-        result: '她把干布裹在肩伤上，答应下次到集市时亲自替你介绍。'
+        result: '她把干布裹在翼尖的旧伤上，答应下次到集市时亲自替你介绍。'
       }
     ]
   },
@@ -429,11 +439,11 @@ export const SCENES = {
     date: '1551年3月',
     text: [
       '天亮以后，车夫重新套上马，昨日争执的人也各自回到车旁。军团的旗挂在第一辆车上，装药的车仍走在队伍中间，方便沿途的人靠近。',
-      '你带着名册经过驿亭，受过伤的孩子牵着姐姐的手向你挥别。讲经者正在补缀那本被压坏的书，他把空出的座位留给不愿念祷词的医者。',
+      '你带着名册经过驿亭，落水的孩子牵着姐姐的手向你挥别。讲经者正在补缀那本被压坏的书，他把空出的座位留给不愿念祷词的医者。',
       '前方集市已经传来征募车夫的消息。你不知道这条路会通向战争，但你知道谁会坐在车上。',
       {
         if: 'flag.p_book_god_rescue',
-        text: '你在河边救下的孩子平安回到家人身边，车夫把你送回的药箱稳稳绑在车辕上。'
+        text: '你在河边救下的孩子平安回到家人身边，车夫把河水送回的药箱稳稳绑在车辕上。'
       }
     ],
     choices: [
@@ -600,7 +610,7 @@ export const SCENES = {
           ]
         },
         ok: {
-          text: '你抓住学徒的衣领，带她从矮窗下爬出，旧采购账也被拖了出来。',
+          text: '你抓住学徒的衣领，带她从书架后的空隙爬出，旧采购账也被拖了出来。',
           effects: [
             'rep raj +1'
           ],
@@ -619,7 +629,7 @@ export const SCENES = {
           'hp -2',
           'world shelter +1'
         ],
-        result: '门闩崩开，学徒被接到院子里，伤药的账目随木架烧成了灰。'
+        result: '门闩崩开，学徒被接到院子里，木架上的旧账烧去大半，只抢出几页。'
       }
     ]
   },
@@ -729,13 +739,15 @@ export const SCENES = {
           lose: {
             effects: [
               'hp 1',
-              'world shelter -1'
+              'world shelter -1',
+              'flag p_clerk_street_lost'
             ],
             goto: 'p_clerk_06'
           },
           fled: {
             effects: [
-              'world pressure +1'
+              'world pressure +1',
+              'flag p_clerk_street_fled'
             ],
             goto: 'p_clerk_06'
           }
@@ -783,7 +795,15 @@ export const SCENES = {
     text: [
       '车夫在城门外交给你一封补来的信，是学苑教师请王后办事处开的推荐。上面没有许你高位，只说明你有权查问这批药的去向。',
       '信中提到吉拉希望分院继续收学生，不应只给有钱人的子女留门。你知道宫廷的这句话走到街巷要经过许多人的手，有的人传下去，有的人会把它折起来藏在袖中。',
-      '守门军士读完，让药车先过，随后问你是否愿意带回西境真正的情况。'
+      '守门军士读完，让药车先过，随后问你是否愿意带回西境真正的情况。',
+      {
+        if: 'flag.p_clerk_street_lost',
+        text: '你在西市巷口被打倒，车夫趁乱把药车赶出了城，等你扶着墙追上来，打手已经散了。'
+      },
+      {
+        if: 'flag.p_clerk_street_fled',
+        text: '你放下巷口，跟着药车退出西市，打手没有再追。'
+      }
     ],
     choices: [
       {

@@ -152,7 +152,17 @@ export const SCENES = {
         effects: [
           'rep west +1'
         ],
-        result: '迈拉接受了这个职责，约定会把重要消息交给能够共同见证的人。'
+        result: '迈拉接受了这个职责，约定会把重要消息交给能够共同见证的人。',
+        if: '!party.maira'
+      },
+      {
+        text: '让她继续同行，把家书的事留给之后的路上',
+        goto: 'a2_04',
+        effects: [
+          'quest q_maira start'
+        ],
+        result: '迈拉将两封信分别收好，说自己会定期传回消息，但不会预先答应离开谁。',
+        if: 'party.maira'
       }
     ],
     art: 'ev_anb_global_trade',
@@ -211,6 +221,7 @@ export const SCENES = {
         text: '承担临时营舍的劳动，保住已播种的田',
         goto: 'a2_05',
         effects: [
+          'flag camp_claim_tested',
           'world livelihood +1',
           'rep legion -1'
         ],
@@ -236,6 +247,7 @@ export const SCENES = {
         effects: [
           'world livelihood +1',
           'rep guilds +1',
+          'flag false_search_seen',
           'unflag retreat_a2_05'
         ],
         result: '你知道水流与停靠位置，代表从受控的船转到共同船工守着的小舟，带着原物上岸。',
@@ -278,6 +290,7 @@ export const SCENES = {
           win: {
             effects: [
               'xp 100',
+              'flag false_search_seen',
               'unflag retreat_a2_05'
             ],
             goto: 'a2_06'
@@ -362,7 +375,7 @@ export const SCENES = {
       },
       {
         if: 'flag.false_search_seen',
-        text: '遭受假搜查的代表亲自说明经历，他们带来的实物仍保持原状。'
+        text: '遭受假搜查的代表亲自说明经历，拦截船上的人始终没有出示任何公开巡河的凭证。'
       },
       {
         if: 'flag.inquiry_open',
@@ -575,7 +588,7 @@ export const SCENES = {
     text: [
       '跨城会谈终于谈到最难的一项：地方能否拒绝未经同意的长期驻军。皇帝的官员说军队保护道路，地方领袖则指出军队也会让拒绝的人没有饭吃。',
       '贾埃雷尔亲自承认过去有强征，他愿处罚过度执行者，却仍想保留最后的单方决定权。塔塔卡问，如果地方只能请求惩罚坏官员，如何防止下一位官员重复做同样的事。',
-      '你已经见过城军与居民能共同承担责任，接下来要决定是否支持他们拥有真正拒绝的权力。',
+      '你已经见过{?flag.city_watch:城军与居民|地方与居民}能共同承担责任，接下来要决定是否支持他们拥有真正拒绝的权力。',
       {
         speaker: '塔塔卡',
         text: '神能让军队停下，留下的人仍需要知道明天由谁负责。',
@@ -1369,7 +1382,7 @@ export const SCENES = {
     date: '1137年12月20日',
     text: [
       '冬夜值守开始，私兵把火盆搬到内廊转角，遮住从外面观察换岗的视线。萨依的同袍试着进去，得到的回答却是统领已经亲自负责，不再需要其他人。',
-      '公开观察者被安排在很远的院里，能够看见门，却看不见门后的行人。一次有限让步并未改变实际控制，若要行动必须依靠自己此前建立的力量。',
+      '{?flag.warning_given:公开观察者被安排在很远的院里，能够看见门，却看不见门后的行人。一次有限让步并未改变实际控制，若要行动必须依靠自己此前建立的力量。|没有公开观察者获准靠近内廊，外廊只剩几名原有的值守者，能够看见门，却看不见门后的行人。若要行动必须依靠自己此前建立的力量。}',
       '外面的住户仍在准备明天开市，许多人不知道宫门内的风险。你既要判断最后的机会，也要让无关的人不要被卷入。',
       {
         if: 'flag.forged_west',
@@ -1418,13 +1431,13 @@ export const SCENES = {
         }
       },
       {
-        text: '亲自接应被调开的公开观察者',
+        text: '亲自接应被调开的值守者与观察者',
         goto: 'a2_22',
         effects: [
           'rep legion -1',
           'world compact +1'
         ],
-        result: '观察者没有被分散到陌生军营，仍能在需要时共同作证。'
+        result: '他们没有被分散到陌生军营，仍能在需要时共同作证。'
       }
     ],
     art: 'ev_anb_global_trade'

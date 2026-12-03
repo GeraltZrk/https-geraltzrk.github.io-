@@ -133,7 +133,7 @@ export const ENEMIES = {
     id: 's1082_local_guard',
     name: '地方武装守卫',
     type: 'humanoid',
-    desc: '本作各地守关或守城的武装人员，善于凭借狭路与临时路障抵抗进攻。具体人物与编制均为虚构。',
+    desc: '各地守关或守城的武装人员，善于凭借狭路与临时路障抵抗进攻。',
     hp: 32,
     ac: 14,
     init: 2,

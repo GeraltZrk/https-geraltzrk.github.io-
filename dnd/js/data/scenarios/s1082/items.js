@@ -3,14 +3,14 @@ export const ITEMS = {
   s1082_pass: {
     id: 's1082_pass',
     name: '前营通行令',
-    desc: '涅拉尔签给你的临时军令，只能在东征前营请求协助。',
+    desc: '东征前营发给你的临时通行令，持它可以在前营请求协助。',
     value: 0,
     quest: true
   },
   s1082_gauge: {
     id: 's1082_gauge',
     name: '船坞水尺',
-    desc: '沈莲校过的水尺，记有本作船坞入口的潮位经验。',
+    desc: '沈莲校过刻度的吃水尺，量得出船载多重、湾口有多深。',
     value: 0,
     quest: true
   },

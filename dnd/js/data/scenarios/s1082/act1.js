@@ -61,7 +61,7 @@ export const SCENES = {
       '他提出跟你走这一程，负责带路和护住队伍，也要亲眼看看下一次胜利给服役的人留下什么。你替他把备用盾放进车里，随后一起去检查入山的桥。',
       {
         if: 'flag.p_legion_wounded',
-        text: '维利斯记得你把位置留给伤者，已经替你留下适合同行的备用盾。'
+        text: '维利斯记得你把位置留给伤者，临行前特意把备用盾擦净，放在车上最顺手的地方。'
       }
     ],
     choices: [
@@ -145,7 +145,7 @@ export const SCENES = {
           'world advance -1',
           'world folk +1'
         ],
-        result: '军队少走一天路，村民守着仍有水流的渠，借出驮兽帮助搬料。'
+        result: '军队在山道口多等了一天，村民守着仍有水流的渠，借出驮兽帮助搬料。'
       }
     ]
   },
@@ -722,7 +722,7 @@ export const SCENES = {
     loc: '傲山外围坡地',
     date: '1085年春',
     text: [
-      '围军向傲山靠近，一座医棚挡在预定的炮石堆场上。泰伦要求把棚拆走，易青请他先拿来足够的担架，因为棚里有不能行走的人。',
+      '围军向傲山靠近，一座医棚挡在预定的石料堆场上。泰伦要求把棚拆走，易青请他先拿来足够的担架，因为棚里有不能行走的人。',
       '守在棚旁的武装者误以为军队要烧棚，举弓拦住工兵。再拖下去双方都会把对方当成敌人，你可以压住最先动手的人，也可以把堆场移到更远的地方。',
       {
         if: 'flag.gd_a1_heal',
@@ -845,7 +845,7 @@ export const SCENES = {
           text: '家属与弟子认清彼此，工队放人，易青带他们回到有先生的地方。',
           effects: [
             'flag yiqing_found',
-            'quest q_yiqing stage 1',
+            'quest q_yiqing stage 2',
             'world folk +1'
           ],
           goto: 'a1_17'
@@ -853,6 +853,8 @@ export const SCENES = {
         fail: {
           text: '你花了更多路费请来家属，最终仍把孩子从工队带走。',
           effects: [
+            'flag yiqing_found',
+            'quest q_yiqing stage 2',
             'hp -2',
             'world supply -1'
           ],
@@ -864,6 +866,7 @@ export const SCENES = {
         goto: 'a1_17',
         effects: [
           'flag yiqing_found',
+          'quest q_yiqing stage 2',
           'rep legion -1',
           'world folk +1'
         ],
@@ -914,14 +917,14 @@ export const SCENES = {
         }
       },
       {
-        text: '先保留医治与收徒，放弃驻所优惠',
+        text: '先保留医治与收徒，放弃军中的额外优惠',
         goto: 'a1_18',
         effects: [
           'world folk +1',
           'rep crown -1',
           'flag a1_terms'
         ],
-        result: '驻所优惠被撤回，医棚和学舍得到明确保护。宁照答应把谈定的内容逐户说明。'
+        result: '额外优惠被撤回，医棚和学舍得到明确保护。宁照答应把谈定的内容逐户说明。'
       }
     ],
     art: 'ev_sun_cult_debate'

@@ -467,6 +467,21 @@
   "gd_shrine_freed",
   "gd_temple_quiet",
   "gd_three_harvests",
-  "gd_won"
+  "gd_won",
+  "p_keeper_register_signed",
+  "p_hunter_spirit_sheltered",
+  "p_wuhyun_stayed_for_wounded",
+  "a1_drained_spirit_read",
+  "a1_shelter_credited",
+  "a1_stayed_credited",
+  "a2_temple_warning_public",
+  "a2_temple_warning_private",
+  "a2_council_settled",
+  "f_shenyan_guarding_wounded",
+  "f_baiwei_guarding_wounded",
+  "f_hansu_guarding_wounded",
+  "f_belan_guarding_wounded",
+  "gd_lingyuk_withdrawn",
+  "gd_dragon_line_restored"
  ]
 }

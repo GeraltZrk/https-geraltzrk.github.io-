@@ -164,8 +164,8 @@ export const SCENES = {
     title: '庙心',
     loc: '烟河两岸', date: '1751年至1783年',
     text: ['（待写）一句话提要：开门见山说灵乱没有发生。1751 年主角捧心、拒跪、回座，次日六条和约签定。按阵营兑现巡庙、开门或验锁，兑现唯一的 rw_favor 和实际完成的同伴任务。第四庙枯田补种恢复，1759 年两岸照常收稻，到 1783 年孩子只在庙里见过那截血锁。'],
-    // codex rending 在 rw_end 解锁（§15.2、二-14），条目只写本局灵乱没有发生
-    first: ['level 6', 'codex rending'],
+    // codex rending 与 flood_1759 在 rw_end 解锁（§15.2、二-14），灵乱条目只写本局灵乱没有发生，大水条目只写大水被避免
+    first: ['level 6', 'codex rending', 'codex flood_1759'],
     ending: 'heart',
   },
 };

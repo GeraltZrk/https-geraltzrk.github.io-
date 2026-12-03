@@ -61,11 +61,15 @@ export const SCENES = {
     id: 'a1_04',
     title: '狐祠的守夜人',
     loc: '天楼河边临时狐祠', date: '1750年12月24日',
-    text: ['（待写）一句话提要：白苇在河边狐祠门口犯头痛，一团小灵被残留结界夹住。主角决定请她同行，还是替她补屋檐后各走各路。猎灵出身可引坚墙的小灵，读 p_hunter_god_grain 写那户的冬米。'],
-    first: ['codex yinquan', 'codex holi'],
+    text: ['（待写）一句话提要：白苇在河边狐祠门口犯头痛，一团小灵被残留结界夹住。主角决定请她同行，还是替她补屋檐后各走各路。猎灵出身按 p_hunter_spirit_sheltered 分写两种经历，有它时信使带来废窑的新供碗，没有时村民介绍信只谢主角驱走粮仓里的灵，两种不混写。读 p_hunter_god_grain 另问那户的冬米。'],
+    // 猎灵出身且没有安置小灵时，村民介绍信使乡民声望+1，first 只结算一次。
+    first: ['codex yinquan', 'codex holi', { if: "origin == 'hunter' && !flag.p_hunter_spirit_sheltered", then: ['rep commons +1'] }],
     choices: [
       { text: '（待写·神）给整条狐祠街留下不受压的路', tag: '神', if: 'is.god && !flag.a1_god_shrine_open', once: true, effects: ['flag a1_god_shrine_open', 'world tide -2', 'rep spirits +1'] },
-      { text: '（待写）请她同行，把她听见的也记下来', effects: ['flag met_baiwei', 'companion +baiwei', 'quest q_baiwei start'], goto: 'a1_05' },
+      // 不改 wards 与工期。小灵自己选避身处，回本场再定同行。
+      { text: '（待写）先问被困的灵想去哪里', tag: '共约', if: "faction == 'accord'", once: true, effects: ['rep spirits +1'] },
+      // 安置小灵换来的好感在入队时结算，a1_shelter_credited 防重，全程只给一次。
+      { text: '（待写）请她同行，把她听见的也记下来', effects: ['flag met_baiwei', 'companion +baiwei', 'quest q_baiwei start', { if: 'flag.p_hunter_spirit_sheltered && !flag.a1_shelter_credited', then: ['approval baiwei +1', 'flag a1_shelter_credited'] }], goto: 'a1_05' },
       { text: '（待写）替她补好屋檐，约定回来告知', effects: ['gold -5', 'flag met_baiwei', 'rep commons +1'], goto: 'a1_05' },
     ],
   },
@@ -74,11 +78,13 @@ export const SCENES = {
     id: 'a1_05',
     title: '链环里的半圆',
     loc: '蓝巾府高庙外库与侧廊', date: '1751年1月3日',
-    text: ['（待写）一句话提要：蓝巾府的检修封条正被揭开，看庙人承认收了钱。门上并排双半圆，廊内多尾狐被链环束住。主角决定这座庙怎么结算。'],
+    text: ['（待写）一句话提要：蓝巾府的检修封条正被揭开，看庙人承认收了钱。门上并排双半圆，廊内多尾狐被链环束住。护庙主角可先给在队的白苇留一条避开链环的路，然后决定这座庙怎么结算。'],
     first: ['codex temple_lanjincun'],
     choices: [
-      { text: '（待写）登记人名，暂停这里的工事', if: '!flag.temple_lanjincun_resolved',
-        effects: ['world wards -1', 'flag temple_lanjincun_resolved', 'flag temple_lanjincun_damaged', 'var unhandled +1'], goto: 'a1_06' },
+      // 工程结算前可选，不更动结界、不扣工期。
+      { text: '（待写）沿外墙给白苇留一条路', tag: '护庙', if: "faction == 'keep' && party.baiwei && !flag.temple_lanjincun_resolved", once: true, effects: ['approval baiwei +1'] },
+      { text: '（待写）派匠班去补村仓，把检修口先封住', if: '!flag.temple_lanjincun_resolved',
+        effects: ['world wards -1', 'flag temple_lanjincun_resolved', 'flag temple_lanjincun_damaged', 'var unhandled +1', 'rep commons +1'], goto: 'a1_06' },
       { text: '（待写）让行会接手封条和轮值', if: '!flag.temple_lanjincun_resolved && var.works_time >= 1',
         effects: ['var works_time -1', 'flag temple_lanjincun_resolved', 'flag temple_lanjincun_secured', 'var temples_saved +1'], goto: 'a1_06' },
       { text: '（待写）连同座脚的旧裂一起补牢', if: '!flag.temple_lanjincun_resolved && var.works_time >= 2',
@@ -91,9 +97,13 @@ export const SCENES = {
     id: 'a1_06',
     title: '漏孔里的残响',
     loc: '蓝巾府庙外旧排气房', date: '1751年1月5日',
-    text: ['（待写）一句话提要：搬废料时一具半边身躯的损坏机关抬起石臂，吐出的灵气裹起一团小灵。按蓝巾府 damaged、secured、reinforced 写工人此前成果。主角决定守住出口还是带工人后撤。'],
+    text: ['（待写）一句话提要：搬废料时一具半边身躯的损坏机关抬起石臂，吐出的灵气裹起一团小灵。按蓝巾府 damaged、secured、reinforced 写工人此前成果。猎灵出身可先认清抽气后的扑击。主角决定守住出口还是带工人后撤。'],
     choices: [
-      // 战斗：s1751_ward_echo×3、s1751_mistling×2（二级，§16.3）。special「封住漏气孔」arcana DC12，成功全敌晕眩1回合，失败自身1d4力场。
+      // 无骰，开战前可选。不加 wards、不耗工期。只免本战 special 失败那一次 1d4 力场。
+      { text: '（待写）认清抽气后的扑击，绕开漏孔反冲', tag: '猎灵', if: "origin == 'hunter' && !flag.a1_drained_spirit_read", once: true, effects: ['flag a1_drained_spirit_read'] },
+      // 战斗：s1751_ward_echo×3、s1751_mistling×2（二级，§16.3）。special「封住漏气孔」arcana DC12，成功全敌晕眩1回合（applyAll stunned），失败自身1d4力场。
+      // 写正文时按 flag.a1_drained_spirit_read 及其反条件给两份互斥的 combat（§18 第2462行）：敌人、DC、胜败出口完全相同。
+      // 普通版 special 失败保留 selfDmg 1d4，识别版省略 selfDmg、失败文字写盖板挡住回流。special 只能用一次，不用 specials.if。
       { text: '（待写·战斗胜）守住工人撤走的出口', goto: 'a1_07' },
       { text: '（待写·战斗败）守住工人撤走的出口，被工人拖出排气房', effects: ['world folk -1'], goto: 'a1_07' },
       { text: '（待写）让工人丢下废料一同后撤', effects: ['world folk -1'], goto: 'a1_07' },
@@ -127,8 +137,9 @@ export const SCENES = {
       { text: '（待写·神）托起井里的人，让水回到外渠', tag: '神', if: 'is.god && !flag.a1_yanzhong_workers_safe && !flag.a1_god_water_rescued', once: true,
         effects: ['flag a1_yanzhong_workers_safe', 'flag a1_god_water_rescued', 'world folk +2'] },
       // 工程页：救人后显示。
-      { text: '（待写）封住危险口，暂不接修庙的活', if: 'flag.a1_yanzhong_workers_safe && !flag.temple_yanzhong_resolved',
-        effects: ['world wards -1', 'flag temple_yanzhong_resolved', 'flag temple_yanzhong_damaged', 'var unhandled +1'], goto: 'a1_09' },
+      // 若神已退水，匠班修的是浸坏的梁柱与灶台，不把水再涨回来。
+      { text: '（待写）派匠班抢修低处的屋子，庙内暂缓', if: 'flag.a1_yanzhong_workers_safe && !flag.temple_yanzhong_resolved',
+        effects: ['world wards -1', 'flag temple_yanzhong_resolved', 'flag temple_yanzhong_damaged', 'var unhandled +1', 'world folk +1'], goto: 'a1_09' },
       { text: '（待写）疏通庙内水道，换掉烂木闸', if: 'flag.a1_yanzhong_workers_safe && !flag.temple_yanzhong_resolved && var.works_time >= 1',
         effects: ['var works_time -1', 'flag temple_yanzhong_resolved', 'flag temple_yanzhong_secured', 'var temples_saved +1'], goto: 'a1_09' },
       { text: '（待写）修水道，再固住受水侵的座脚', if: 'flag.a1_yanzhong_workers_safe && !flag.temple_yanzhong_resolved && var.works_time >= 2',
@@ -141,10 +152,12 @@ export const SCENES = {
     id: 'a1_09',
     title: '签押不等于知情',
     loc: '天楼停火联络处', date: '1751年1月21日',
-    text: ['（待写）一句话提要：韩肃指出交接单上是领料官的印，不是元帅的命令，提出同行查军名。读 p_wuhyun_comrade_saved、p_wuhyun_god_healing 写同袍近况。'],
-    first: ['level 3', 'codex wuhyun', 'codex dragon_command'],
+    text: ['（待写）一句话提要：韩肃指出交接单上是领料官的印，不是元帅的命令，提出同行查军名。武勋出身按 p_wuhyun_stayed_for_wounded 分写伤员亲签的交接页或准时入库的回执，另读 p_wuhyun_comrade_saved 写实际获救的同袍，仅 p_wuhyun_god_healing 为真时写神迹治好的同袍已归队。'],
+    // 武勋出身且准时押货时，按时交割获得军方正式确认，龙令声望+1，first 只结算一次。
+    first: ['level 3', 'codex wuhyun', 'codex dragon_command', { if: "origin == 'wuhyun' && !flag.p_wuhyun_stayed_for_wounded", then: ['rep dragon +1'] }],
     choices: [
-      { text: '（待写）请他带着军册一起查', effects: ['flag met_hansu', 'companion +hansu', 'quest q_hansu start'], goto: 'a1_10' },
+      // 留下照护换来的好感在入队时结算，a1_stayed_credited 防重，全程只给一次。
+      { text: '（待写）请他带着军册一起查', effects: ['flag met_hansu', 'companion +hansu', 'quest q_hansu start', { if: 'flag.p_wuhyun_stayed_for_wounded && !flag.a1_stayed_credited', then: ['approval hansu +1', 'flag a1_stayed_credited'] }], goto: 'a1_10' },
       { text: '（待写）请他留守，替伤员核对名单', effects: ['flag met_hansu', 'rep dragon +1'], goto: 'a1_10' },
     ],
   },
@@ -187,8 +200,9 @@ export const SCENES = {
       // 检定：arcana DC12，party:true。修庙前可选，仅一次。失败原文 hp-2，骨架不写 hp。
       { text: '（待写·检定成功）辨读钻架留下的灵气', if: '!flag.a1_luoyip_residue_read && !flag.temple_luoyip_resolved', once: true, effects: ['flag a1_luoyip_residue_read', 'rep cannorians +1'] },
       { text: '（待写·检定失败）辨读钻架留下的灵气，被余流刺伤', if: '!flag.a1_luoyip_residue_read && !flag.temple_luoyip_resolved', once: true, effects: ['flag a1_luoyip_residue_read'] },
-      { text: '（待写）只扣下钻架，留下损坏记录', if: '!flag.temple_luoyip_resolved',
-        effects: ['world wards -1', 'flag temple_luoyip_resolved', 'flag temple_luoyip_damaged', 'var unhandled +1'], goto: 'a1_13' },
+      // 供查验的断轴仍由主角带走。
+      { text: '（待写）把封存钻架交商馆拆作民用，暂停补庙', if: '!flag.temple_luoyip_resolved',
+        effects: ['world wards -1', 'flag temple_luoyip_resolved', 'flag temple_luoyip_damaged', 'var unhandled +1', 'rep cannorians +1'], goto: 'a1_13' },
       { text: '（待写）请本地工匠补好被试钻的接口', if: '!flag.temple_luoyip_resolved && var.works_time >= 1',
         effects: ['var works_time -1', 'flag temple_luoyip_resolved', 'flag temple_luoyip_secured', 'var temples_saved +1'], goto: 'a1_13' },
       { text: '（待写）连同松动的邻段一道加固', if: '!flag.temple_luoyip_resolved && var.works_time >= 2',
@@ -240,9 +254,10 @@ export const SCENES = {
     id: 'a1_16',
     title: '谁在担架后面签名',
     loc: '天楼城外停火桥', date: '1751年4月3日',
-    text: ['（待写）一句话提要：两边在桥上换伤兵，各派了不敢签字的人，老桥木梁受重裂开。先救人，再定交接规则：伤俘验名、异常货物双签、巡查互留副本。'],
+    text: ['（待写）一句话提要：龙令一营和天楼城防在停火桥两端对峙，担架队和村车堵在桥心，桥木受重发裂。凡人主角先把最危险的担架移到实处，再谈交人、查货和换岗。神可叫两边当场收兵。之后定交接规则：伤俘验名、货物双签、巡查互留副本。'],
     choices: [
-      { text: '（待写·神）托住整段桥，送过最后一副担架', tag: '神', if: 'is.god && !flag.a1_god_bridge_rescued', once: true, effects: ['world folk +2', 'flag a1_god_bridge_rescued'] },
+      // 神迹替换旧的民生+2，只给和议+2，不改 wards 与工期。回本场再选交接规则。
+      { text: '（待写·神）走到桥头，叫两边收兵', tag: '神', if: 'is.god && !flag.a1_god_bridge_rescued', once: true, effects: ['world truce +2', 'flag a1_god_bridge_rescued'] },
       { text: '（待写）让两方按同一张表交人查货', if: "!flag.a1_patrol_protocol && faction != 'steel'", effects: ['flag a1_patrol_protocol', 'world truce +1'], goto: 'a1_17' },
       { text: '（待写）把条款写成当班军令', tag: '铁律', if: "!flag.a1_patrol_protocol && faction == 'steel'", effects: ['flag a1_patrol_protocol', 'world truce +1', 'rep dragon +1'], goto: 'a1_17' },
       { text: '（待写）先把伤员送到医士手里，文书以后再议', if: '!flag.a1_patrol_protocol', effects: ['rep commons +1'], goto: 'a1_17' },
@@ -254,11 +269,14 @@ export const SCENES = {
     id: 'a1_17',
     title: '龙像下面的回答',
     loc: '天楼高庙外殿', date: '1751年4月10日夜',
-    text: ['（待写）一句话提要：石龙脚下搏动更重，水盆起逆纹，烟河的大灵隔着结界问是谁准人在它身上接管子。主角答应把它的话带到和谈桌上、先读旧碑，或退到殿外。'],
+    text: ['（待写）一句话提要：石龙脚下搏动更重，水盆起逆纹，烟河的大灵隔着结界问是谁准人在它身上接管子。主角答应把它的话带到和谈桌上（守庙人先按夜规请值夜者出殿）、先读旧碑，或退到殿外。'],
     first: ['codex yanhe'],
     choices: [
       // 回话的代价（裁定 7）：设 yanhe_heard，诸灵声望 +1，天楼声望 -1。a2_16 的补做是同一个代价。
-      { text: '（待写）答应把它的话带到和谈桌上', effects: ['flag yanhe_heard', 'rep spirits +1', 'rep tianlou -1'], goto: 'a1_18' },
+      // 非守庙出身显示，守庙人由下一项替换。
+      { text: '（待写）答应把它的话带到和谈桌上', if: "origin != 'keeper'", effects: ['flag yanhe_heard', 'rep spirits +1', 'rep tianlou -1'], goto: 'a1_18' },
+      // 无骰。替换普通回话，代价完全相同，不重复领收益。
+      { text: '（待写）按夜规请值夜者出殿，再替烟河传话', tag: '守庙人', if: "origin == 'keeper'", effects: ['flag yanhe_heard', 'rep spirits +1', 'rep tianlou -1'], goto: 'a1_18' },
       // 检定：history DC12。旧碑仅一次。失败原文 hp-2，骨架不写 hp。
       { text: '（待写·检定成功）先读清旧碑，再决定如何回话', if: '!flag.a1_yanhe_inscription_read', once: true, effects: ['flag a1_yanhe_inscription_read', 'rep tianlou +1'] },
       { text: '（待写·检定失败）先读清旧碑，触碑被震', if: '!flag.a1_yanhe_inscription_read', once: true, effects: ['flag a1_yanhe_inscription_read'] },
@@ -288,10 +306,10 @@ export const SCENES = {
     loc: '天楼行会公厅', date: '1751年4月17日',
     text: ['（待写）一句话提要：行会准备去鳝鱼田的见证人。按 a1_god_water_rescued、a1_god_bridge_rescued、a1_god_shrine_open 回读神迹成果。主角补邀同伴、给见证人抄录费，然后出发。不是第二次休整店。'],
     choices: [
-      // 补邀：按 flag.met_* && !party.* && !flag.*_left 列名，逐个入队。
+      // 补邀：按 flag.met_* && !party.* && !flag.*_left 列名，逐个入队。沈砚、白苇、韩肃照 a1_02、a1_04、a1_09 附好感结算，各只给一次。
       { text: '（待写）补邀已经答应可以再找的人：沈砚', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
-      { text: '（待写）补邀已经答应可以再找的人：白苇', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei', 'quest q_baiwei start'] },
-      { text: '（待写）补邀已经答应可以再找的人：韩肃', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu', 'quest q_hansu start'] },
+      { text: '（待写）补邀已经答应可以再找的人：白苇', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei', 'quest q_baiwei start', { if: 'flag.p_hunter_spirit_sheltered && !flag.a1_shelter_credited', then: ['approval baiwei +1', 'flag a1_shelter_credited'] }] },
+      { text: '（待写）补邀已经答应可以再找的人：韩肃', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu', 'quest q_hansu start', { if: 'flag.p_wuhyun_stayed_for_wounded && !flag.a1_stayed_credited', then: ['approval hansu +1', 'flag a1_stayed_credited'] }] },
       { text: '（待写）补邀已经答应可以再找的人：贝兰', if: 'flag.met_belan && !party.belan && !flag.belan_left', once: true, effects: ['companion +belan', 'quest q_belan start'] },
       { text: '（待写）给留下核查的人一笔抄录费', if: '!flag.a1_witnesses_supplied', once: true, effects: ['gold -6', 'flag a1_witnesses_supplied', 'rep tianlou +1'] },
       { text: '（待写）按约定的人数出发', goto: 'a1_20' },
@@ -319,7 +337,7 @@ export const SCENES = {
     id: 'a1_21',
     title: '隔着军士的人',
     loc: '鳝鱼田高庙外哨', date: '1751年4月18日傍晚',
-    text: ['（待写）一句话提要：蓝雾漫过水田，寇拉希钻已停转，希纳加折起沾红的手套，龙令军士横矛拦住主角。第四颗宝石熄灭，半个县的稻子枯死。主角写指控救人，还是当面去抓他。读 a1_patrol_protocol、a1_god_bridge_rescued 写军士态度。'],
+    text: ['（待写）一句话提要：蓝雾漫过鳝鱼田，正门外只剩被丢下的冷却水车，重车辙转向河岸，田沟里露出带红痕的锁节。试钻的人早已从河岸侧洞撤走，主角没看见钻机，也没拿到口供。希纳加从正门出来说庙里“出了事故”，龙令军士凭他的任命横矛拦住主角。第四颗宝石熄灭，半个县的稻子枯死。主角写指控救人，还是当面去抓他，两项都不让他当众认罪。读 a1_patrol_protocol 写军官收下正式指控，读 a1_god_bridge_rescued 写军官承认两军已收兵。'],
     first: ['flag fourth_temple_corrupted', 'flag gem_shanyutian_out', 'world wards -1', 'world tide +1', 'world folk -1'],
     choices: [
       { text: '（待写）把指控写给值哨军官，先救田边的人', effects: ['rep commons +1'], goto: 'a1_22' },
@@ -331,15 +349,17 @@ export const SCENES = {
     id: 'a1_22',
     title: '带走哪一条线',
     loc: '鳝鱼田外田埂与宿站', date: '1751年4月18日夜',
-    text: ['（待写）一句话提要：田沟里有一截嵌黑晶的断锁，另一边有人喊出“马蒂斯·维尔”。人手只够保住一条线，主角追物还是追人，然后随使团往圣岛。'],
+    text: ['（待写）一句话提要：田沟里有一截嵌黑晶的锁节，河岸宿站有给钻队送水的车夫正赶最后一班车。见证人只能陪主角走一边，封签护送物证还是跟上车夫详问。公共叙述里只说有人知道领班姓名，不提前报名字。贝兰在队由贝兰、否则沈砚、都不在则主角想到：下一处被试的目标是天楼高庙的庙心室，但不知他们何时动手。然后随使团往圣岛。'],
     // q_temples 推进到3见 §15.1（§11.4 本场只写 q_main、q_conspiracy）。
     first: ['level 4', 'quest q_main stage 3', 'quest q_conspiracy stage 2', 'quest q_temples stage 3'],
     choices: [
       // 检定：perception DC12。班次仅一次。失败原文 hp-2，骨架不写 hp。
       { text: '（待写·检定成功）先看清运具驶离的班次', if: '!flag.a1_departure_checked', once: true, effects: ['flag a1_departure_checked', 'rep tianlou +1'] },
       { text: '（待写·检定失败）先看清运具驶离的班次，没看清', if: '!flag.a1_departure_checked', once: true, effects: ['flag a1_departure_checked'] },
+      // 锁节与军需缺额的黑石规格相同，下一步去天楼查货款。此支不提领班姓名。
       { text: '（待写）收好断锁，请见证人封签', effects: ['flag chain_lead', 'item +blood_chain_piece', 'unflag raider_name_lead'], goto: 'a2_01' },
-      { text: '（待写）记住马蒂斯的名字，先让车夫作证', effects: ['flag raider_name_lead', 'item +raider_name_note', 'unflag chain_lead'], goto: 'a2_01' },
+      // 车夫这时才说出马蒂斯·维尔，交代他在天楼接过陶家的订金。
+      { text: '（待写）追问领班姓名，请车夫当面作证', effects: ['flag raider_name_lead', 'item +raider_name_note', 'unflag chain_lead'], goto: 'a2_01' },
     ],
   },
 };

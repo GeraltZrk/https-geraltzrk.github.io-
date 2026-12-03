@@ -10,11 +10,13 @@ export const SCENES = {
     title: '第三颗黑下去',
     chapter: '序章 · 守庙人',
     loc: '天楼高庙外殿', date: '1750年12月12日夜',
-    text: ['（待写）一句话提要：石龙右爪九槽只剩六点亮光，殿外人群以为龙像要倒。书记请主角在仍写七颗的旧巡查表上签名，主角要决定先改数字还是先清殿门。'],
+    text: ['（待写）一句话提要：石龙右爪九槽只剩六点亮光，殿外人群以为龙像要倒，主角先清出殿门。书记请主角在仍写七颗的旧巡查表上签名，签了当场领十钱夜值奖金，拒签则另写六颗并署名、给值班添事。签名的意思是承认自己亲眼看过什么。'],
     first: ['quest q_main start', 'codex tianlou', 'codex high_temples', 'codex temple_heart'],
     choices: [
-      { text: '（待写）照眼前的数目另写一行', effects: ['rep tianlou +1'], goto: 'p_keeper_02' },
-      { text: '（待写）先请候香的人到院里等', effects: ['rep commons +1'], goto: 'p_keeper_02' },
+      // 签表标记供 p_keeper_02 与 a2_03 读取（a2_03 公开勘误，乡民声望-1，钥匙照发）
+      { text: '（待写）签下旧表，让这班值守按时交差', effects: ['flag p_keeper_register_signed', 'gold +10', 'rep tianlou +1'], goto: 'p_keeper_02' },
+      // 不设签表标记，不领十钱。a2_03 用当夜原件证明首次报告准确，天楼声望+1
+      { text: '（待写）拒签旧数，另写六颗并署自己的名', effects: ['rep tianlou -1'], goto: 'p_keeper_02' },
     ],
   },
 
@@ -22,7 +24,7 @@ export const SCENES = {
     id: 'p_keeper_02',
     title: '换过的封泥',
     loc: '天楼高庙库房门外', date: '1750年12月13日',
-    text: ['（待写）一句话提要：库房门上的封泥有两层颜色，下层沾黑砂、上层仍软。值库老人肯交钥匙核对，主角决定亲手揭封泥还是请老人当面重封作见证。'],
+    text: ['（待写）一句话提要：签过旧表时日班已把七改成六，主角的旧签名却没撤下，拒签者的六颗记录连同退回的旧表一起归档（读 flag.p_keeper_register_signed）。库房门上的封泥有两层颜色，下层沾黑砂、上层仍软。值库老人肯交钥匙核对，主角决定亲手揭封泥还是请老人当面重封作见证。'],
     first: ['codex high_philosophy'],
     choices: [
       // 检定：investigation DC10
@@ -76,26 +78,26 @@ export const SCENES = {
 
   p_keeper_06: {
     id: 'p_keeper_06',
-    title: '来送寇拉希的人',
-    loc: '天楼高庙外院', date: '1750年12月17日',
-    text: ['（待写）一句话提要：鬼居庙祝希纳加·卡西拉送来龙令的供货文书，问天楼缺不缺寇拉希、灰房小灵伤了几人，不交龙令治下的庙钥匙。主角决定先问供货与看庙的责任，还是先报伤工的事。神迹线读 flag.p_keeper_god_shelter，原伤者走来收碗。'],
+    title: '门外的三个名字',
+    loc: '天楼高庙外门', date: '1750年12月19日午后',
+    text: ['（待写）一句话提要：停火使团进城，差役陪三米高的鬼居随员到高庙外门，说明名单准他进城、不准他走近高庙。来客在门槛外报名希纳加·卡西拉，自称替龙令看庙，隔着关着的门念出大矛宫、坚墙、剑虚寺，三颗熄灭的宝石一颗不差，只问名字是否记对。他始终由差役陪同，未跨门槛。神迹线读 flag.p_keeper_god_shelter，原伤工自行走来关上侧门，已不再跛行。'],
     first: ['codex azjakuma', 'codex devouring_path', 'codex genchu', 'codex korashi'],
     choices: [
-      { text: '（待写）请他说明供货和看庙谁先负责', effects: ['rep tianlou +1'], goto: 'p_keeper_07' },
-      { text: '（待写）先把受伤工人的事告诉他', effects: ['rep dragon +1'], goto: 'p_keeper_07' },
+      { text: '（待写）请差役当众说清他不能跨哪道门', effects: ['rep tianlou +1'], goto: 'p_keeper_07' },
+      { text: '（待写）逐座问他为何知道那三颗已经熄灭', effects: ['rep dragon +1'], goto: 'p_keeper_07' },
     ],
   },
 
   p_keeper_07: {
     id: 'p_keeper_07',
-    title: '搬运单上的空行',
-    loc: '天楼高庙料棚', date: '1750年12月19日',
-    text: ['（待写）一句话提要：料棚借用单缺了领取人的名字，年轻搬运者用铜尺量横梁、在尺柄上刻步数。主角决定拿借用单对照刻痕，还是让工头问他归哪一班。保住封泥时两项证据一起指向有人试路（读 flag.p_keeper_seal_saved），仍不给第二幕的买主或钻道标记。'],
+    title: '墙里的回声',
+    loc: '天楼高庙地下检修廊', date: '1750年12月19日夜',
+    text: ['（待写）一句话提要：主角换班下到地下检修廊，循敲墙声找到拿木柄击墙、贴耳听石的搬运工，铜尺夹在袖口，身上没有当夜工班号牌。尺上刻的是墙厚与回声间隔，料具借用单领用人一栏仍空着。保住封泥时补封时刻与他声称的进廊时间冲突（读 flag.p_keeper_seal_saved），仍不给第二幕的买主或钻道标记。无论主角怎样追问，他都借口叫领班，趁主角回头招呼守卫时溜上楼梯。'],
     choices: [
-      // 检定：investigation DC11
-      { text: '（待写·检定成功）拿借用单对照他的刻痕', effects: ['rep cannorians +1'], goto: 'p_keeper_08' },
-      { text: '（待写·检定失败）拿借用单对照他的刻痕', effects: ['rep tianlou -1'], goto: 'p_keeper_08' },
-      { text: '（待写）让当值工头问他归哪一班', effects: ['gold -6'], goto: 'p_keeper_08' },
+      // 检定：investigation DC11。成败都写他借口叫领班、趁主角招呼守卫溜上楼梯
+      { text: '（待写·检定成功）拿借用单对照他尺上的刻痕', effects: ['rep cannorians +1'], goto: 'p_keeper_08' },
+      { text: '（待写·检定失败）拿借用单对照他尺上的刻痕', effects: ['rep tianlou -1'], goto: 'p_keeper_08' },
+      { text: '（待写）叫当值工头下来认他属于哪一班', effects: ['gold -6'], goto: 'p_keeper_08' },
     ],
   },
 
@@ -103,7 +105,7 @@ export const SCENES = {
     id: 'p_keeper_08',
     title: '往城里去',
     loc: '天楼高庙山门', date: '1750年12月20日清晨',
-    text: ['（待写）一句话提要：搬运者带着行囊混进运粮车队，只留下门槛上的铜尺。伤工来送行（神迹线读 flag.p_keeper_god_shelter，自己提工具箱），主角决定先去学士坊还是随工人的车进城。'],
+    text: ['（待写）一句话提要：昨夜从检修廊溜走的搬运者躲到天亮，趁晨班换岗混到山门，带着行囊上了空车，混进运粮车队，只留下门槛上的铜尺。伤工来送行（神迹线读 flag.p_keeper_god_shelter，自己提工具箱），主角决定先去学士坊还是随工人的车进城。'],
     first: ['level 2'],
     choices: [
       { text: '（待写）带着铜尺去找学士坊', effects: ['rep tianlou +1'], goto: 'a1_01' },
@@ -129,7 +131,7 @@ export const SCENES = {
   p_hunter_02: {
     id: 'p_hunter_02',
     title: '沟底的蓝痕',
-    loc: '坚墙庙外田沟', date: '1750年12月13日',
+    loc: '坚墙庙外田沟', date: '1750年12月12日上午',
     text: ['（待写）一句话提要：主角沿田沟向坚墙走，小灵把农具推到脚边像在搬家。旧石道只通到堵死的外墙排水口。主角决定自己辨雾的来路，还是付钱请修渠的人带路。'],
     first: ['codex temple_jiantsiang'],
     choices: [
@@ -144,32 +146,35 @@ export const SCENES = {
   p_hunter_03: {
     id: 'p_hunter_03',
     title: '半颗星',
-    loc: '坚墙高庙前院', date: '1750年12月14日',
-    text: ['（待写）一句话提要：看庙虎人拦住前路，军士只准看外院渗漏、不准进封闭的主庙。上场未确认雾源时（读 !flag.p_hunter_blue_trace），主角在此亲眼看到雾从封门缝里出来。主角决定请看庙人替村里留记录，还是临摹壁画上被送进庙的形体。'],
+    loc: '坚墙高庙前院', date: '1750年12月12日中午',
+    text: ['（待写）一句话提要：守外院的虎人是希纳加的下属，查过主角受雇的缘由后领人看外院沟口，说庙祝明日回来会亲自掌灯带路。他无权撤最底层的军封，但不封主庙、不要求军书。上场未确认雾源时（读 !flag.p_hunter_blue_trace），主角在外院沟口亲见蓝雾从内廊排水缝流出。希纳加尚未出场。主角决定请看庙人替村里留记录，还是临摹壁画上被送进庙的形体。'],
     first: ['codex high_temples', 'codex dragon_command'],
     choices: [
       { text: '（待写）请看庙人替村里留一份记录', effects: ['flag p_hunter_blue_trace', 'rep commons +1'], goto: 'p_hunter_04' },
-      { text: '（待写）把被送进庙的形体逐个描下来', effects: ['flag p_hunter_blue_trace', 'rep spirits +1'], goto: 'p_hunter_04' },
+      { text: '（待写）把送入庙中的形体逐个描下来', effects: ['flag p_hunter_blue_trace', 'rep spirits +1'], goto: 'p_hunter_04' },
     ],
   },
 
   p_hunter_04: {
     id: 'p_hunter_04',
     title: '粮仓门口的供饭',
-    loc: '坚墙庙外村仓', date: '1750年12月15日',
-    text: ['（待写）一句话提要：仓里的小灵闻到守门军士腰间的寇拉希便发抖，把供饭推回来。供饭老人过冬只剩两袋米。主角要先让围门的农人退开，再决定请军士收起寇拉希，还是买下两袋粮散开人群。'],
+    loc: '坚墙庙外村仓', date: '1750年12月12日傍晚',
+    text: ['（待写）一句话提要：小灵闻到守门军士腰间的寇拉希便退到碗后，不肯穿过围住仓门的人群。供饭老人过冬只剩两袋米，请主角别让它再进粮仓。村外有间废窑可借，要主角自费修门铺草，也要雇主接受它住在村边。主角决定驱走它按原约交差，还是租窑安置。决定在下一场惊乱后落实。'],
     choices: [
-      { text: '（待写）把寇拉希包好，请军士退远', effects: ['rep spirits +1'], goto: 'p_hunter_05' },
-      { text: '（待写）买下两袋粮，请村人散开', effects: ['gold -8', 'rep commons +1'], goto: 'p_hunter_05' },
-      { text: '（待写·神）让这户的稻粒重新结米', tag: '神', if: 'is.god', once: true, effects: ['flag p_hunter_god_grain', 'world folk +2', 'rep spirits +1'], goto: 'p_hunter_05' },
+      // 不设安置标记。雇主给介绍信，a1_04 首次到场乡民声望+1（a1_04 读 !flag.p_hunter_spirit_sheltered）
+      { text: '（待写）把小灵赶出粮仓，按原约办完这件事', effects: ['rep commons +1'], goto: 'p_hunter_05' },
+      // 安置标记供 p_hunter_05、p_hunter_07、a1_04 读取，白苇入队时好感+1（a1_shelter_credited 防重）
+      { text: '（待写）租下废窑，替它铺一处避冬的地方', effects: ['gold -8', 'rep spirits +1', 'flag p_hunter_spirit_sheltered'], goto: 'p_hunter_05' },
+      // 神迹只补这户冬食，留在本场，仍须选驱离或安置
+      { text: '（待写·神）让这户的稻粒重新结米', tag: '神', if: 'is.god', once: true, effects: ['flag p_hunter_god_grain', 'world folk +2', 'rep spirits +1'] },
     ],
   },
 
   p_hunter_05: {
     id: 'p_hunter_05',
     title: '受惊的小灵',
-    loc: '坚墙庙外村仓后墙', date: '1750年12月16日',
-    text: ['（待写）一句话提要：缠着蓝雾的小灵从仓后扑来，雇主来不及撤走。主角决定守住后门让雇主撤出，还是背起雇主翻墙。战斗与退避都不改变蓝痕标记。'],
+    loc: '坚墙庙外村仓后墙', date: '1750年12月13日清晨',
+    text: ['（待写）一句话提要：缠着蓝雾的小灵从仓后扑来，雇主来不及撤走。主角决定守住后门让雇主撤出，还是背起雇主翻墙。胜败都让它退进仓后空陶罐，随后兑现上一场的处置：有安置标记把陶罐与干草送到废窑，没有则把它赶到村外沟地（读 flag.p_hunter_spirit_sheltered）。战斗与退避都不改变蓝痕标记，也不更换已选的安置决定。'],
     choices: [
       // 战斗：s1751_mistling×1（§16.3），一级。special「撒开香灰」religion DC10，成功全敌1d6光耀，失败自身1d4寒冷
       { text: '（待写·战斗胜）守住后门，给雇主撤出去', effects: ['rep commons +1'], goto: 'p_hunter_06' },
@@ -182,21 +187,22 @@ export const SCENES = {
 
   p_hunter_06: {
     id: 'p_hunter_06',
-    title: '封门外的庙祝',
-    loc: '坚墙高庙军哨', date: '1750年12月17日',
-    text: ['（待写）一句话提要：希纳加·卡西拉请军士安置伤者，自称经手寇拉希交接与看庙，递出军书却不开主庙。主角有蓝痕时可具体追问（读 flag.p_hunter_blue_trace），他只答已派人察看。主角决定让他当众承认蓝雾害田，还是先请借出的军士修村仓。'],
-    first: ['codex genchu', 'codex azjakuma', 'codex devouring_path', 'codex korashi'],
+    title: '掌灯的人',
+    loc: '坚墙高庙上层至军封前', date: '1750年12月13日午后',
+    text: ['（待写）一句话提要：希纳加·卡西拉回到坚墙，听虎人报告后先问主角吃过饭没有，亲自提灯带看自己看管的上两层，库室、回廊、排水槽都不遮掩。主角看见蓝雾从通往下层的石缝挤出（读 flag.p_hunter_blue_trace 指出同一雾源）。到最下层台阶他停在龙令军封前，只准站在封条外看，同时主动借两名军士去修村仓。他今晚离开坚墙，后日到剑虚寺。'],
+    // 仍缺蓝痕标记时在上层石缝无骰补设（§14.4 兜底）
+    first: ['codex genchu', 'codex azjakuma', 'codex devouring_path', 'codex korashi', 'flag p_hunter_blue_trace'],
     choices: [
-      { text: '（待写）让他当众承认蓝雾已害到田里', effects: ['rep tianlou +1'], goto: 'p_hunter_07' },
-      { text: '（待写）先请借出的军士去修村仓', effects: ['rep commons +1'], goto: 'p_hunter_07' },
+      { text: '（待写）当场记下封条编号，请他见证雾从哪里来', effects: ['rep tianlou +1'], goto: 'p_hunter_07' },
+      { text: '（待写）问最底层装的是什么，请他先补救村仓', effects: ['rep commons +1'], goto: 'p_hunter_07' },
     ],
   },
 
   p_hunter_07: {
     id: 'p_hunter_07',
     title: '该收多少工钱',
-    loc: '坚墙庙外雇主家', date: '1750年12月19日',
-    text: ['（待写）一句话提要：仓门补好了，田沟里的雾还在。雇主把十二钱放在桌上，旁边是孩子过冬的米。主角决定照约收足还是只收六钱。村仓战败时先扣补粮款（读 flag.p_hunter_pay_reduced），神补过冬米时先端出新米饭（读 flag.p_hunter_god_grain）。'],
+    loc: '坚墙庙外雇主家', date: '1750年12月14日清晨',
+    text: ['（待写）一句话提要：军士把仓门补好，田沟里的雾还在。有安置标记时主角先看见废窑门里晾出的干草，驱离路线由雇主确认小灵昨夜没再进仓（读 flag.p_hunter_spirit_sheltered）。雇主把十二钱放在桌上，旁边是孩子过冬的米。主角决定照约收足还是只收六钱。村仓战败时先扣补粮款（读 flag.p_hunter_pay_reduced），神补过冬米时先端出新米饭（读 flag.p_hunter_god_grain）。'],
     choices: [
       // 检定：persuasion DC10。扣补粮款时毛额12钱实际到账2钱
       { text: '（待写·检定成功）照约收足，再教他们避开雾沟', effects: [{ if: 'flag.p_hunter_pay_reduced', then: ['gold +2'], else: ['gold +12'] }, 'flag p_hunter_villagers_paid', 'rep commons +1'], goto: 'p_hunter_08' },
@@ -209,8 +215,8 @@ export const SCENES = {
   p_hunter_08: {
     id: 'p_hunter_08',
     title: '带去天楼的一句话',
-    loc: '坚墙至天楼官道', date: '1750年12月20日清晨',
-    text: ['（待写）一句话提要：主角随运菜的车去天楼，雇主追到村口把稻茬包好交给主角。车上的人说起石龙有三颗宝石黑了，坚墙是其中一颗。足额收款与减半收款各得一句叮嘱（读 flag.p_hunter_villagers_paid）。主角决定先去高庙问讯还是先在市口找同业。'],
+    loc: '坚墙至天楼官道', date: '1750年12月14日启程，19日抵达',
+    text: ['（待写）一句话提要：主角随运菜的车往天楼，沿途在三个驿村歇脚，12月19日晚抵达，次日才去学士坊。雇主追到村口把稻茬包好交给主角。车上的人说起石龙有三颗宝石黑了，坚墙是其中一颗。足额收款与减半收款各得一句叮嘱（读 flag.p_hunter_villagers_paid）。主角决定先去高庙问讯还是先在市口找同业。'],
     first: ['level 2'],
     choices: [
       { text: '（待写）请车夫带自己去高庙问讯', effects: ['rep tianlou +1'], goto: 'a1_01' },

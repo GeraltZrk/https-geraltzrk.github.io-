@@ -482,6 +482,7 @@
   "f_hansu_guarding_wounded",
   "f_belan_guarding_wounded",
   "gd_lingyuk_withdrawn",
-  "gd_dragon_line_restored"
+  "gd_dragon_line_restored",
+  "gd_westgate_disarmed"
  ]
 }

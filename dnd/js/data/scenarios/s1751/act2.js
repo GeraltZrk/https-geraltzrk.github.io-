@@ -9,10 +9,11 @@ const PASSAGE = '(flag.guild_key || flag.chamberlain_writ || (flag.old_tunnel_kn
 const GATES = `${GROUND} && ${CLUE} && ${PASSAGE}`;
 
 // 已认识、未永久离队、现在不在队的同伴可以重邀。入队即开始个人任务（quest start 不会重置已有阶段）。
+// 沈砚、白苇、韩肃补邀时照 a1_02、a1_04、a1_09 结算序章或第一幕换来的好感，*_credited 防重，全程各只给一次。
 const REINVITE = [
   { text: '（待写）请沈砚回到队里', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', 'quest q_shenyan start', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
-  { text: '（待写）请白苇回到队里', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei', 'quest q_baiwei start'] },
-  { text: '（待写）请韩肃回到队里', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu', 'quest q_hansu start'] },
+  { text: '（待写）请白苇回到队里', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left', once: true, effects: ['companion +baiwei', 'quest q_baiwei start', { if: 'flag.p_hunter_spirit_sheltered && !flag.a1_shelter_credited', then: ['approval baiwei +1', 'flag a1_shelter_credited'] }] },
+  { text: '（待写）请韩肃回到队里', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu', 'quest q_hansu start', { if: 'flag.p_wuhyun_stayed_for_wounded && !flag.a1_stayed_credited', then: ['approval hansu +1', 'flag a1_stayed_credited'] }] },
   { text: '（待写）请贝兰回到队里', if: 'flag.met_belan && !party.belan && !flag.belan_left', once: true, effects: ['companion +belan', 'quest q_belan start'] },
 ];
 
@@ -22,7 +23,7 @@ export const SCENES = {
     title: '两城之间',
     chapter: '第二幕 · 圣岛',
     loc: '天楼行会客舍', date: '1751年5月',
-    text: ['（待写）一句话提要：鳝鱼田的干稻秆和第一幕带回的证物摆在一处，陆承礼的人请主角随团去圣岛，劝他别当众提鬼居。玩家先说要查债、查运输还是查庙（三项只是分工，不选掉必经场景），再决定替陶家暂时保密还是通知受害乡民来旁听。离开前列一行白话准备清单：稳住地面、认准今晚的队伍、取得自己开门的办法。'],
+    text: ['（待写）一句话提要：鳝鱼田的干稻秆和第一幕带回的证物摆在一处。主角与同行者已经判断这次准备针对天楼高庙的庙心，仍不知道动手日期。陆承礼的人请主角随团去圣岛，劝他别当众提鬼居。玩家先说要查债、查运输还是查庙（三项只是分工，不选掉必经场景），再决定替陶家暂时保密还是通知受害乡民来旁听。离开前列一行白话准备清单：稳住地面、认准领货与搬运的人、取得自己开门的办法，还不写成已知今晚盗庙。'],
     // 本场只解锁 shengdao（§15.2）。诺里科在 a2_07 解锁，冷狐狸和隐泉已在 a1_04 解锁。
     // 商店（行会药柜）：stock 仅 healing_potion、antidote、longsword、leather，原价。证物不能卖。骨架不写 shop。
     first: ['codex shengdao'],
@@ -59,9 +60,10 @@ export const SCENES = {
     id: 'a2_03',
     title: '钥匙交给谁',
     loc: '天楼高庙侧院', date: '1751年5月',
-    text: ['（待写）一句话提要：行会执事把便门钥匙放在桌上，问谁来接替被调走的守夜人。钥匙开城内高庙的便门、接上绕庙心室外层的巡廊，绝不开九槽石龙。主角决定是否以自己的名字担起这份责任。'],
+    text: ['（待写）一句话提要：行会执事把便门钥匙放在桌上，问谁来接替被调走的守夜人。钥匙开城内高庙的便门、接上绕庙心室外层的巡廊，绝不开九槽石龙。主角决定是否以自己的名字担起这份责任。守庙人出身时执事先摊开冬天那张巡查表：签过错表的当众勘正、承认领过十钱补贴，拒签过的拿出六颗亮石的原件证明警告早已递过。'],
     choices: [
-      { text: '（待写）用巡查名册接下当夜维护，领取钥匙', tag: '守庙人', if: "origin == 'keeper'", effects: ['flag guild_key', 'item +guild_key'], goto: 'a2_04' },
+      // 守庙人仍无骰取钥匙。签过旧表的当众勘误，乡民声望 -1。拒签过的以原件作证，天楼声望 +1。只在这次取钥匙结算，不耗工期。
+      { text: '（待写）用巡查名册接下当夜维护，领取钥匙', tag: '守庙人', if: "origin == 'keeper'", effects: [{ if: 'flag.p_keeper_register_signed', then: ['rep commons -1'] }, { if: '!flag.p_keeper_register_signed', then: ['rep tianlou +1'] }, 'flag guild_key', 'item +guild_key'], goto: 'a2_04' },
       { text: '（待写）把名字写进领钥簿，为便门的损失作证', if: "origin != 'keeper'", effects: ['rep tianlou -1', 'flag guild_key', 'item +guild_key'], goto: 'a2_04' },
       { text: '（待写）不担这份责任，钥匙留在柜里', goto: 'a2_04' },
       { text: '（待写）辨认钥匙的齿痕', tag: '侏儒', if: 'is.gnome', once: true, effects: ['rep cannorians +1'] },
@@ -70,16 +72,26 @@ export const SCENES = {
 
   a2_04: {
     id: 'a2_04',
-    title: '两家的巡路',
-    loc: '圣岛和谈附厅', date: '1751年5月',
-    text: ['（待写）一句话提要：天楼商队和龙令巡逻队各拿一张地图，两条安全路画在同一片村田上，却没有共同的换岗时刻。主角决定公开核实过的危险位置和维修记录、请双方各派联络人，还是先换哨撤人、由指定维护者阅档，或者不管。'],
+    title: '三方同桌',
+    loc: '圣岛议事厅', date: '1751年5月',
+    text: ['（待写）一句话提要：第一轮正式会谈，诺里科、陆承礼与冷狐狸坐在同一张桌旁。守庙人坐陆承礼身后，猎灵人由冷狐狸请来作乡间证人，武勋列在诺里科使团中，座次只改变谁先请主角开口。三方各讲要什么、怕什么、肯让什么，冷狐狸不知道城外藏兵。主角决定当众警告庙要出事还是散会后私交证物，再决定联合巡查怎么结算。离开时按已定的传话方式写私交或公开警告的见证。'],
+    // first 只记地点、日期与到会，不先给 truce。
     choices: [
-      { text: '（待写）公开核实的危险位置和维修记录，双方各派联络人', effects: ['world truce +1', 'flag shenyan_records_open', { if: 'party.shenyan', then: ['quest q_shenyan stage 2', 'approval shenyan +2'] }], goto: 'a2_05' },
-      { text: '（待写）先换哨、撤出工匠，由指定维护者阅档', effects: ['world truce +1', { if: 'party.shenyan', then: ['approval shenyan -1'] }], goto: 'a2_05' },
-      // 大纲 1373：“收益与普通协调相同”。只照两种协调共有的 truce +1 接，不设公开标记。
-      { text: '（待写）把责任人写进两份军册', tag: '铁律', if: "faction == 'steel'", effects: ['world truce +1'], goto: 'a2_05' },
-      { text: '（待写）不替两家协调', goto: 'a2_05' },
-      { text: '（待写·神）让湿毁的原始记载显回纸上', tag: '神', if: 'is.god', once: true, effects: ['flag gd_archive_restored', 'world folk +2'] },
+      // 传话方式：两项共用“两枚传话标记均假”的条件，二选一。只记这一次怎么传话，不充当改写门槛。
+      { text: '（待写）庙要出事。这几笔货和坏掉的庙连得上', if: '!flag.a2_temple_warning_public && !flag.a2_temple_warning_private', once: true, effects: ['rep tianlou -1', 'flag a2_temple_warning_public', 'unflag a2_temple_warning_private'] },
+      // 按座次把抄本交陆承礼、冷狐狸或诺里科本人，原件交验后带走，不移除物品。
+      { text: '（待写）散会后把证物抄本私下交给自己这一方的人', if: '!flag.a2_temple_warning_public && !flag.a2_temple_warning_private', once: true, effects: ['flag a2_temple_warning_private', 'unflag a2_temple_warning_public'] },
+      // 联合巡查：三种（铁律时公开项换成铁律项）共读 !a2_council_settled，只结算一次。
+      { text: '（待写）公开核实的危险位置和维修记录，双方各派联络人', if: "!flag.a2_council_settled && faction != 'steel'", once: true, effects: ['world truce +1', 'flag shenyan_records_open', { if: 'party.shenyan', then: ['quest q_shenyan stage 2', 'approval shenyan +2'] }, 'flag a2_council_settled'] },
+      { text: '（待写）[铁律] 公开记录，并把责任人写进两份军册', tag: '铁律', if: "!flag.a2_council_settled && faction == 'steel'", once: true, effects: ['world truce +1', 'flag shenyan_records_open', { if: 'party.shenyan', then: ['quest q_shenyan stage 2', 'approval shenyan +2'] }, 'flag a2_council_settled'] },
+      { text: '（待写）先换哨、撤出工匠，由指定维护者阅档', if: '!flag.a2_council_settled', once: true, effects: ['world truce +1', { if: 'party.shenyan', then: ['approval shenyan -1'] }, 'flag a2_council_settled'] },
+      { text: '（待写）不替两家协调巡查', if: '!flag.a2_council_settled', once: true, effects: ['flag a2_council_settled'] },
+      // 武勋当桌要令：只约束鬼居随员配合查验，不开天楼庙门，不代替交还伤俘。
+      { text: '（待写）请让看庙的人当面交代那批黑石', tag: '武勋', if: "origin == 'wuhyun' && !flag.noriko_writ", once: true, effects: ['flag noriko_writ', 'item +noriko_writ'] },
+      // 恢复赔款事实，是否公开仍由普通选项决定，不另加 truce 或 wards。
+      { text: '（待写·神）让原来的字在纸上显出来', tag: '神', if: 'is.god', once: true, effects: ['flag gd_archive_restored', 'world folk +2'] },
+      // 无条件出口。未选传话方式的按出身落实私交，未选巡查的作暂缓、不加 truce。
+      { text: '（待写）散会，去办通行的事', effects: [{ if: '!flag.a2_temple_warning_public && !flag.a2_temple_warning_private', then: ['flag a2_temple_warning_private'] }, { if: '!flag.a2_council_settled', then: ['flag a2_council_settled'] }], goto: 'a2_05' },
     ],
   },
 
@@ -102,13 +114,14 @@ export const SCENES = {
     id: 'a2_06',
     title: '家具移走以后',
     loc: '朱阁高庙', date: '1751年5月',
-    text: ['（待写）一句话提要：朱阁庙心在座，商人却买走了几件旧家具，留下被拉直的陷阱引线。空屋壁刻画着大庙以细线连着小庙。主角决定这座庙放下不管、办妥，还是办妥并加固。每庙只结算一次。'],
+    text: ['（待写）一句话提要：朱阁庙心在座，商人却买走了几件旧家具，留下被拉直的陷阱引线。空屋壁刻画着大庙以细线连着小庙。主角决定把匠班派去修村路的翻车坡、庙里先不管，还是办妥，或者办妥并加固。每庙只结算一次。'],
     first: ['codex temple_zyugok', 'codex ward_network'],
     choices: [
       // 检定：sleight DC14 party:true。守庙人 +2“熟悉检修顺序”。失败 hp -3，不致死（骨架不写 hp）。三个结算选项全保留。
       { text: '（待写·检定成功）先固定被拉直的引线', once: true, effects: ['rep tianlou +1'] },
       { text: '（待写·检定失败）先固定被拉直的引线', once: true },
-      { text: '（待写）放下这处问题，带人先走', effects: ['flag temple_zyugok_resolved', 'flag temple_zyugok_damaged', 'var unhandled +1', 'world wards -1'], goto: 'a2_07' },
+      // 不管：匠班改去修村路上的翻车坡，当晚两辆运米车能进村，工期 0。
+      { text: '（待写）把匠班派去修村路上的翻车坡，庙里先不管', effects: ['flag temple_zyugok_resolved', 'flag temple_zyugok_damaged', 'var unhandled +1', 'world wards -1', 'rep commons +1'], goto: 'a2_07' },
       { text: '（待写）办妥眼前问题，留下可靠的看守', if: 'var.works_time >= 1', effects: ['var works_time -1', 'flag temple_zyugok_resolved', 'flag temple_zyugok_secured', 'var temples_saved +1'], goto: 'a2_07' },
       { text: '（待写）办妥并加固，增加巡查与备用构件', if: 'var.works_time >= 2', effects: ['var works_time -2', 'flag temple_zyugok_resolved', 'flag temple_zyugok_secured', 'flag temple_zyugok_reinforced', 'var temples_saved +1', 'var reinforced +1', 'world wards +1'], goto: 'a2_07' },
     ],
@@ -117,14 +130,14 @@ export const SCENES = {
   a2_07: {
     id: 'a2_07',
     title: '俘虏先过线',
-    loc: '圣岛龙令营地', date: '1751年5月',
-    text: ['（待写）一句话提要：诺里科听完庙祝的供货名目，先问被天楼扣留的龙令伤俘能否回来。她的手令只命鬼居看守接受查验，开不了天楼的庙门。主角决定是否把伤俘完整送回。'],
+    loc: '圣岛会场旁龙令使团帐篷', date: '1751年5月',
+    text: ['（待写）一句话提要：诺里科在会场旁的使团帐篷里听完供货名目，先问被天楼扣留的伤俘能否回来。她的手令只要求鬼居随员接受查验，开不了天楼的庙门。已在 a2_04 取令的只核对文书范围。主角决定是否把伤俘完整送回，这和手令分别结算。'],
     first: ['codex noriko', 'codex faceless'],
     choices: [
-      { text: '（待写）在桌上直接请她签下手令', tag: '武勋', if: "origin == 'wuhyun' && !flag.noriko_writ", once: true, effects: ['flag noriko_writ', 'item +noriko_writ'] },
+      // 武勋当桌要令已移到 a2_04，这里不再另开武勋分支。已持有 noriko_writ 的不再发第二份物品。
       { text: '（待写）凭龙令的信任请她签下手令', if: 'rep.dragon >= 2 && !flag.noriko_writ', once: true, effects: ['flag noriko_writ', 'item +noriko_writ'] },
       // 检定：insight DC14 party:true。龙令声望 >=1 时 +1。成败都不决定手令有无。
-      { text: '（待写·检定成功）看出她真正担心的是治下出现另一面旗', once: true, effects: ['rep dragon +1'] },
+      { text: '（待写·检定成功）看出她没说出口的顾虑：怕停火被看成软弱', once: true, effects: ['rep dragon +1'] },
       { text: '（待写·检定失败）看不透她的顾虑，只留下以后要解释的疑虑', once: true },
       { text: '（待写）陪伤俘交接，在军医面前清点人数，全部送回', effects: [{ if: '!flag.noriko_writ', then: ['flag noriko_writ', 'item +noriko_writ'] }, 'flag hansu_prisoners_returned', 'rep dragon +1', { if: 'party.hansu', then: ['quest q_hansu stage 2', 'approval hansu +2'] }], goto: 'a2_08' },
       { text: '（待写）不做这次交接', goto: 'a2_08' },
@@ -182,7 +195,8 @@ export const SCENES = {
     choices: [
       { text: '（待写）答应保护不参战的祠民', effects: ['rep yinquan +1'], goto: 'a2_12' },
       { text: '（待写）要求把领粮人数交给城内双方查验', effects: ['rep tianlou +1', 'rep yinquan -1'], goto: 'a2_12' },
-      { text: '（待写·神）令被强征的二百名祠民离开运粮营', tag: '神', if: 'is.god', once: true, effects: ['flag gd_shrine_freed', 'world folk +2'] },
+      // 不作检定。全营强征者获释、押送队缴械。城外三处农庄一百八十伏兵另算，不在这里撤掉。
+      { text: '（待写·神）让押送的人放下兵器，把营门打开', tag: '神', if: 'is.god', once: true, effects: ['flag gd_shrine_freed', 'world folk +2'] },
     ],
   },
 
@@ -190,13 +204,14 @@ export const SCENES = {
     id: 'a2_12',
     title: '墙后的半座庙',
     loc: '林垣高庙', date: '1751年6月',
-    text: ['（待写）一句话提要：林垣看守只扫干净了明面，暗墙后还有发暗光的符号和拖出沟痕的形体。主角从不合墙厚的门框找到暗室（不须检定），决定这座庙放下不管、办妥，还是办妥并加固。每庙只结算一次。'],
+    text: ['（待写）一句话提要：林垣看守只扫干净了明面，暗墙后还有发暗光的符号和拖出沟痕的形体。主角从不合墙厚的门框找到暗室（不须检定），决定把匠班转去补邻村饮水井、庙里先不管，还是办妥，或者办妥并加固。每庙只结算一次。'],
     first: ['codex temple_lamwun'],
     choices: [
       // 检定：arcana DC15 party:true。施法者 +1“能辨认泄散方向”。失败先撤看守，主角 hp -3，不损害庙心（骨架不写 hp）。
       { text: '（待写·检定成功）辨明先停哪段线路，保住一套备用构件', once: true, effects: ['rep commons +1'] },
       { text: '（待写·检定失败）先撤看守，自己挨了一下', once: true },
-      { text: '（待写）放下这处问题，带人先走', effects: ['flag temple_lamwun_resolved', 'flag temple_lamwun_damaged', 'var unhandled +1', 'world wards -1', 'quest q_temples stage 4'], goto: 'a2_13' },
+      // 不管：匠班和普通石料转去补邻村饮水井的井壁，工期 0。工期已为 0 时补井的是看守和乡民，民生 +1 照旧。
+      { text: '（待写）把匠班转去补邻村的井壁，庙里先不管', effects: ['flag temple_lamwun_resolved', 'flag temple_lamwun_damaged', 'var unhandled +1', 'world wards -1', 'world folk +1', 'quest q_temples stage 4'], goto: 'a2_13' },
       { text: '（待写）拆开暗墙修好接头，留下可靠的看守', if: 'var.works_time >= 1', effects: ['var works_time -1', 'flag temple_lamwun_resolved', 'flag temple_lamwun_secured', 'var temples_saved +1', 'quest q_temples stage 4'], goto: 'a2_13' },
       { text: '（待写）办妥并加固，留出检修通路并训练两人接班', if: 'var.works_time >= 2', effects: ['var works_time -2', 'flag temple_lamwun_resolved', 'flag temple_lamwun_secured', 'flag temple_lamwun_reinforced', 'var temples_saved +1', 'var reinforced +1', 'world wards +1', 'quest q_temples stage 4'], goto: 'a2_13' },
     ],
@@ -316,12 +331,20 @@ export const SCENES = {
     id: 'a2_20',
     title: '先把锁斩断',
     loc: '天楼庙心室',
-    text: ['（待写）一句话提要：庙祝站在座边，血锁把苍蓝压成红色，烟河半个身子映在墙上。主角先亲手切断第一圈收紧的锁，烟河没有被套住。随后拦住重新拉锁的祭司和盗庙人，搬心的人已从另一侧上座。主角决定怎样在这场混战里顾住眼前。'],
-    first: ['flag first_lock_cut', 'codex temple_heart', 'codex devouring_path', 'quest q_conspiracy done'],
+    text: ['（待写）一句话提要：希纳加站在座边，双手扣住同一套血锁的锁头，把烟河的气沿链节往外抽，一松手气就倒冲回他身上，只能命祭司和盗庙人挡人。马蒂斯的人已从另一侧搭上吊带。主角只有一次贴近锁扣的机会，选一种办法亲手断锁。链断时烟河抽回自己的气，希纳加被震开后扑上来，祭司和盗庙人一起阻拦，主角顾不上另一侧搬心的人。已当众警告的兑现会桌上无人肯接的警告，私交的认出付款与钻机记录对应眼前器械。'],
+    // first 只解锁庙心与噬道图鉴。first_lock_cut 和 q_conspiracy done 放在三个断锁动作的结果里，不在 first 预设。
+    first: ['codex temple_heart', 'codex devouring_path'],
     choices: [
-      // 战斗：5级，s1751_chain_acolyte×3、s1751_drill_raider×2（§16.3，关键战斗）。special 扳断钻机供力杆 athletics DC14，成功敌方 3d6 bludgeoning，失败自伤。败者 hp 至少保 1。
-      { text: '（待写·战斗胜）稳住眼前的祭司，救下一名工人', effects: ['rep commons +1'], goto: 'a2_21' },
-      { text: '（待写·战斗败）掩护队伍退出链圈', goto: 'a2_21' },
+      // 三个断锁动作不掷骰、结果相同，各自都设 first_lock_cut、q_conspiracy done，再进入同一场战斗。下面三组是同一场战斗按动作拆开。
+      // 战斗：5级，s1751_chain_acolyte×3、s1751_drill_raider×2（§16.3，关键战斗）。special 扳断钻机供力杆 athletics DC14，成功敌方 3d6 bludgeoning，失败自伤。败者 hp 至少保 1。希纳加扑击只是叙述，不另加敌人。
+      { text: '（待写·战斗胜）踏住收紧的链，用刃斩开接头，稳住祭司，救下一名工人', effects: ['flag first_lock_cut', 'quest q_conspiracy done', 'rep commons +1'], goto: 'a2_21' },
+      { text: '（待写·战斗败）踏住收紧的链，用刃斩开接头，挡住庙祝最后一次扑抓再退出', effects: ['flag first_lock_cut', 'quest q_conspiracy done'], goto: 'a2_21' },
+      // 战斗：同上
+      { text: '（待写·战斗胜）扳倒座边的支架，把链绷在石棱上劈断，稳住祭司，救下一名工人', effects: ['flag first_lock_cut', 'quest q_conspiracy done', 'rep commons +1'], goto: 'a2_21' },
+      { text: '（待写·战斗败）扳倒座边的支架，把链绷在石棱上劈断，挡住庙祝最后一次扑抓再退出', effects: ['flag first_lock_cut', 'quest q_conspiracy done'], goto: 'a2_21' },
+      // 战斗：同上
+      { text: '（待写·战斗胜）用钻机残杆挑起锁扣，亲手砸开扣环，稳住祭司，救下一名工人', effects: ['flag first_lock_cut', 'quest q_conspiracy done', 'rep commons +1'], goto: 'a2_21' },
+      { text: '（待写·战斗败）用钻机残杆挑起锁扣，亲手砸开扣环，挡住庙祝最后一次扑抓再退出', effects: ['flag first_lock_cut', 'quest q_conspiracy done'], goto: 'a2_21' },
     ],
   },
 
@@ -329,7 +352,7 @@ export const SCENES = {
     id: 'a2_21',
     title: '越过门槛的心',
     loc: '天楼庙心室与侧钻道',
-    text: ['（待写）一句话提要：马蒂斯的人已把庙心撬下、抬过庙心室边界，搏动停下，外层失去蓝光，地面开始裂开。烟河冲出，没有戴锁，这件事要归给主角。主角决定追搬运者，还是救压在梁下的人。两条路都确认死心落进庙祝手里。'],
+    text: ['（待写）一句话提要：主角斩断血锁、把庙祝逼离座边时，马蒂斯的人从主角顾不到的另一侧把撬松的庙心抬过庙心室边界，搏动停下，外层失去蓝光，地面开始裂开。烟河冲出，没有戴锁，这件事要归给主角。主角决定追搬运者，还是救压在梁下的人。两条路都确认死心落进庙祝手里。'],
     first: ['flag heart_stolen', 'flag heart_dead', 'codex yanhe'],
     choices: [
       { text: '（待写）追搬运庙心的人', effects: ['flag heart_transfer_witnessed', 'rep tianlou +1'], goto: 'a2_22' },

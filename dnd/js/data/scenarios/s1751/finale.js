@@ -2,13 +2,15 @@
 // 骨架和大纲不一致的地方以大纲为准，并写进交付说明。
 // 本文件：BIBLE.md §11.7 终章《烟门》f_01—f_08、§11.8 四个正史结局 end_mason／end_foxdance／end_chatzin／end_lantern。
 
-// 终章枢纽 f_02 的重邀：已认识、没有永久离队、此刻不在队的同伴。
+// 终章枢纽 f_02 的重邀：已认识、没有永久离队、此刻在营也不在队的同伴。
 // 不重启个人任务（任务此时可能已 done 或 fail）。木林里已回归狐仙或被交给四母的白苇不能召来。
+// f_01 留下护送伤车的同伴不在营，各项另加 !flag.f_<id>_guarding_wounded，到 f_07 才归队（§8.6）。
+// 序章换来的好感在入队时结算，全程各只给一次（附：第 4b 步主控修订 三-5）。
 const REINVITE = [
-  { text: '（待写）请沈砚回到队里', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left', once: true, effects: ['companion +shenyan', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
-  { text: '（待写）请白苇回到队里', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left && !flag.baiwei_rejoined && !flag.baiwei_surrendered', once: true, effects: ['companion +baiwei'] },
-  { text: '（待写）请韩肃回到队里', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left', once: true, effects: ['companion +hansu'] },
-  { text: '（待写）请贝兰回到队里', if: 'flag.met_belan && !party.belan && !flag.belan_left', once: true, effects: ['companion +belan'] },
+  { text: '（待写）请沈砚回到队里', if: 'flag.met_shenyan && !party.shenyan && !flag.shenyan_left && !flag.f_shenyan_guarding_wounded', once: true, effects: ['companion +shenyan', { if: 'flag.a1_archive_found && !flag.a1_archive_credited', then: ['approval shenyan +1', 'flag a1_archive_credited'] }] },
+  { text: '（待写）请白苇回到队里', if: 'flag.met_baiwei && !party.baiwei && !flag.baiwei_left && !flag.baiwei_rejoined && !flag.baiwei_surrendered && !flag.f_baiwei_guarding_wounded', once: true, effects: ['companion +baiwei', { if: 'flag.p_hunter_spirit_sheltered && !flag.a1_shelter_credited', then: ['approval baiwei +1', 'flag a1_shelter_credited'] }] },
+  { text: '（待写）请韩肃回到队里', if: 'flag.met_hansu && !party.hansu && !flag.hansu_left && !flag.f_hansu_guarding_wounded', once: true, effects: ['companion +hansu', { if: 'flag.p_wuhyun_stayed_for_wounded && !flag.a1_stayed_credited', then: ['approval hansu +1', 'flag a1_stayed_credited'] }] },
+  { text: '（待写）请贝兰回到队里', if: 'flag.met_belan && !party.belan && !flag.belan_left && !flag.f_belan_guarding_wounded', once: true, effects: ['companion +belan'] },
 ];
 
 export const SCENES = {
@@ -17,16 +19,31 @@ export const SCENES = {
     title: '汊津阵前',
     chapter: '终章 · 烟门',
     loc: '汊津两军之间', date: '1762年秋',
-    text: ['（待写）一句话提要：灵域的队伍停在营外，龙令的伤车退进汊津。刚送到的船工证实庙祝带着被抽过气的小灵顺河走了，要从1751年钻出的旧口回天楼第三次套烟河。凡人要让龙令、灵域和天楼分别放行。按 dragon_at_chatzin、flood_happened、heart_dead、shengdao_attacked 与已有局部神迹标记认账。神可以在这里独自走到阵前。'],
-    // 不设已进入天楼、已夺回死心或神胜。
+    text: ['（待写）一句话提要：灵域的队伍停在营外，龙令的伤车退进汊津。刚抵达的船工说，希纳加把被抽过气的小灵和锁桩装船顺烟河下行，接货地写的是天楼1751年的旧钻口。主角把这个新去向同1759年少了原座的事实接上，推断他要在空座上第三次套烟河。沿河三家都不肯让这件事成，主角要分别取得放行。军医要人把伤车上的人逐一交到能收治的营帐，主角可以留一位在队同伴护送伤车，也可以全带走。按 gd_shrine_freed、gd_archive_restored、gd_river_cargo_saved、gd_messengers_freed、gd_local_harvest 写已经发生的回报，不减债。神可以在这里独自走到阵前。'],
+    // first 只写 quest 阶段，不设已进入天楼、已夺回死心或神胜。
     first: ['quest q_main stage 7'],
     choices: [
-      { text: '（待写）去龙令军需帐，先把顺河的路要下来', goto: 'f_02' },
       // 神线入口（§13.1、§17、裁定 1）。按钮原话取 §13.1 入口表。只设 gd_late 与 gd_from_f，清同组其余标记，不动局势，不设 once。
-      // if 不满足时按钮不显示，所以不写 reqText。灵潮 -2 只在 gd_01 出手时结算一次。
+      // if 不满足时按钮不显示，所以不写 reqText。灵潮 -2 只在 gd_01 出手时结算一次。入口在留守决定之前，不改变队伍。
       { text: '（待写·神）独自走到阵前，让灵域的大军停下', tag: '神', if: 'is.god',
         effects: ['flag gd_late', 'flag gd_from_f', 'unflag gd_early', 'unflag gd_mid', 'unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_a3'],
         goto: 'gd_01' },
+      // 留守护送伤车（§8.6）：最多一人，实际移队，不设 *_left，不 fail 个人任务，不清任务成果。到 f_07 first 才归队。
+      // 沈砚认名与交接凭据，白苇安抚伤员身边的小灵，韩肃安排担架先后，贝兰修好车轴。
+      { text: '（待写）请沈砚留下护送伤车', if: 'party.shenyan',
+        effects: ['flag f_shenyan_guarding_wounded', 'unflag f_baiwei_guarding_wounded', 'unflag f_hansu_guarding_wounded', 'unflag f_belan_guarding_wounded', 'companion -shenyan'],
+        goto: 'f_02' },
+      { text: '（待写）请白苇留下护送伤车', if: 'party.baiwei',
+        effects: ['flag f_baiwei_guarding_wounded', 'unflag f_shenyan_guarding_wounded', 'unflag f_hansu_guarding_wounded', 'unflag f_belan_guarding_wounded', 'companion -baiwei'],
+        goto: 'f_02' },
+      { text: '（待写）请韩肃留下护送伤车', if: 'party.hansu',
+        effects: ['flag f_hansu_guarding_wounded', 'unflag f_shenyan_guarding_wounded', 'unflag f_baiwei_guarding_wounded', 'unflag f_belan_guarding_wounded', 'companion -hansu'],
+        goto: 'f_02' },
+      { text: '（待写）请贝兰留下护送伤车', if: 'party.belan',
+        effects: ['flag f_belan_guarding_wounded', 'unflag f_shenyan_guarding_wounded', 'unflag f_baiwei_guarding_wounded', 'unflag f_hansu_guarding_wounded', 'companion -belan'],
+        goto: 'f_02' },
+      // 始终可选。无同伴时文字改成“把伤车交给龙令，自己赶路”，效果相同。军医人手不足，一批伤员多等一天。
+      { text: '（待写）带齐同行者，伤车交给龙令自理', effects: ['world folk -1'], goto: 'f_02' },
     ],
   },
 
@@ -57,9 +74,10 @@ export const SCENES = {
     id: 'f_03',
     title: '灵域也要开路',
     loc: '烟河中段灵域关卡', date: '1762年秋',
-    text: ['（待写）一句话提要：有 relay_guarded 时龙令接力哨护送到灵域界碑才止步。拦船的是关卡上带队的梨花巫女，不愿让龙令通行令在自己地界直接生效。主角说明河一旦被希纳加锁住，灵域同样做不了自己的主。冷狐狸可以通过在场狐灵回一句认可。希纳加留下的三只被抽气的灵冲向关卡。'],
+    text: ['（待写）一句话提要：有 relay_guarded 时龙令接力哨护送到灵域界碑才止步。拦船的是关卡上带队的梨花巫女，不愿让龙令通行令在自己地界直接生效。主角说明河一旦被希纳加锁住，灵域同样做不了自己的主。交出过白苇时巫女认出当年的登记名字，先给主角一分信任。白苇在队时以自己的名字担保船上是人和证物，不替四母发令，她永久离队、回归或临时留守时都不在船上。冷狐狸的回话经在场狐灵传来，有 gd_messengers_freed 时由直达的信使带来，筛信规矩不能重现。希纳加留下的三只被抽气的灵冲向关卡。'],
     choices: [
-      // 检定：insight DC16 party:true，有 liho_ambush_known +1“知道她们的行事办法”。失败多花时间清点，放行的共同利益不变。
+      // 检定：insight DC16 party:true，有 liho_ambush_known +1“知道她们的行事办法”，有 baiwei_surrendered +2“四母记得归聚的人情”，可以叠加。
+      // 失败多花时间清点，放行的共同利益不变。
       // 成功改为隐泉声望 +1（二-19）。
       { text: '（待写·检定成功）看出她怕的是替敌军运兵，只查武器不搜难民', once: true, effects: ['rep yinquan +1'] },
       { text: '（待写·检定失败）没看透她的顾虑，多花时间逐人清点', once: true },
@@ -93,7 +111,7 @@ export const SCENES = {
     id: 'f_05',
     title: '旧口还开着',
     loc: '天楼高庙侧钻道', date: '1762年秋',
-    text: ['（待写）一句话提要：十二年前钻穿的口子封过砖，从没恢复结界。鬼居的护锁武士、两名抽气祭司和一名信徒正把一组链拖向空座，队伍必须先过这段狭道。贝兰、沈砚、韩肃在队各有一句插话。死心仍在敌手，这一场不取得。'],
+    text: ['（待写）一句话提要：十二年前钻穿的口子封过砖，从没恢复结界。鬼居的护锁武士、两名抽气祭司和一名信徒正把一组链拖向空座，队伍必须先过这段狭道。贝兰、沈砚、韩肃在队各有一句插话，白苇在队认出护锁者身边一只被抽过气的小灵，说明先拆哪处引气接头能让它离开。插话、party 检定与参战都只读实际 party，在汊津临时留守者尚未归队，不在这里出现。死心仍在敌手，这一场不取得。'],
     choices: [
       // 战斗：8级，s1751_horned_guard×1、s1751_blood_priest×2、s1751_chain_acolyte×1（§16.3，关键战斗，护锁武士是首领），special 拆护锁支架 investigation DC16，成功敌方受 4d6 bludgeoning。
       // 败／逃：主角借侧面检修沟绕到座边，hp -6 且保 1（骨架不写 hp），不设破阵标记。
@@ -130,11 +148,22 @@ export const SCENES = {
     id: 'f_07',
     title: '河欠你一次',
     loc: '天楼高庙裂口前', date: '1762年秋',
-    text: ['（待写）一句话提要：烟河从裂口外俯看主角手里的死心，知道两次都是这个人亲手断锁。它只答应一件地方性的回报，要主角把地点和期限说准。主角可以先问1759年的死者能否回来，回答必须清楚：不能。这一场只谈清四种可选的回报，不发放。白苇若已归回狐仙不在场发言，留下的同伴说明愿意陪主角去哪里。'],
-    first: ['flag yanhe_reward_offered'],
+    text: ['（待写）一句话提要：若 f_01 留了人护送伤车，按仍为真的那枚 f_*_guarding_wounded 写此人随运伤船赶到高庙、已经归队：沈砚带回逐人签收的名册，白苇把小灵安顿在河门外，韩肃交回记着担架先后的木牌，贝兰说明断轴已换好、最后一辆伤车已上船。没有留守标记不写这段。随后烟河从裂口外俯看主角手里的死心，知道两次都是这个人亲手断锁。它只答应一件地方性的回报，要主角把地点和期限说准。主角可以先问1759年的死者能否回来，回答必须清楚：不能，普通线的力量从未包括复活所有人。这一场只谈清四种可选的回报，不发放。白苇若已归回狐仙不在场发言，已归队的同伴说明愿意陪主角去哪里。'],
+    // 归队与 yanhe_reward_offered 放在同一组 first 里，只在首次进入时执行。最多一人归队，暂不清旗，
+    // 不设 *_left，不 fail 或重新完成个人任务。正文读临时标记写归队，不读 !party，不另造快照。
+    first: [
+      { if: 'flag.f_shenyan_guarding_wounded', then: ['companion +shenyan'] },
+      { if: 'flag.f_baiwei_guarding_wounded', then: ['companion +baiwei'] },
+      { if: 'flag.f_hansu_guarding_wounded', then: ['companion +hansu'] },
+      { if: 'flag.f_belan_guarding_wounded', then: ['companion +belan'] },
+      'flag yanhe_reward_offered',
+    ],
     choices: [
       { text: '（待写）先问它能不能让1759年的死者回来', once: true },
-      { text: '（待写）把四种回报都听完，走出高庙', goto: 'f_08' },
+      // 无条件出口，始终显示。所有去 f_08 的出口都清四枚留守标记。
+      { text: '（待写）走出高庙，决定死心的去处',
+        effects: ['unflag f_shenyan_guarding_wounded', 'unflag f_baiwei_guarding_wounded', 'unflag f_hansu_guarding_wounded', 'unflag f_belan_guarding_wounded'],
+        goto: 'f_08' },
     ],
   },
 

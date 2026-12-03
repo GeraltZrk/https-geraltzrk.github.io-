@@ -4,22 +4,22 @@
 export const SCENES = {
   p_wuhyun_01: {
     id: 'p_wuhyun_01',
-    title: '最后一车货',
+    title: '领货以前',
     chapter: '序章 · 武勋兵',
-    loc: '通往剑虚寺的军道', date: '1750年12月12日',
-    text: ['（待写）一句话提要：车队在结霜的军道上停下，卸货前须按军需册点清寇拉希。民夫想离开带金属粉末的车去睡，两匹马不肯靠近末箱，主角决定先顾人还是先顾账。'],
+    loc: '剑虚寺外龙令辎重营', date: '1750年12月12日',
+    text: ['（待写）一句话提要：军营早饭刚分完，旗官摊开提货册，主角奉命带空车去剑虚寺领寇拉希再押回军营。民夫想要垫箱子的旧毡，主角要在出发前定清何人称、何人签、何人押车。'],
     first: ['quest q_main start', 'codex dragon_command', 'codex wuhyun', 'codex korashi'],
     choices: [
-      { text: '（待写）先让民夫离车吃完热饭', effects: ['rep commons +1'], goto: 'p_wuhyun_02' },
-      { text: '（待写）先列齐货号再交下一班', effects: ['rep dragon +1'], goto: 'p_wuhyun_02' },
+      { text: '（待写）先给民夫领足垫箱旧毡', effects: ['rep commons +1'], goto: 'p_wuhyun_02' },
+      { text: '（待写）先把回营的点验与签收人排定', effects: ['rep dragon +1'], goto: 'p_wuhyun_02' },
     ],
   },
 
   p_wuhyun_02: {
     id: 'p_wuhyun_02',
-    title: '轻了的铅封箱',
-    loc: '剑虚寺外卸货棚', date: '1750年12月13日',
-    text: ['（待写）一句话提要：末车一箱封条齐全却比军需册轻，车夫怕被冤枉摊开铺盖。主角要查清缺的是外壳、石块还是寇拉希，选择自己拆查还是请另一班复称。'],
+    title: '少交的黑石',
+    loc: '剑虚寺提货棚', date: '1750年12月14日清晨',
+    text: ['（待写）一句话提要：鬼居工人抬出的铅封箱数目相符，秤出的寇拉希却少一截，交货随员拿着希纳加签过的单据不肯另开凭条，车夫怕被算作偷货。主角拆衬板自查，或请另一班复称共同签名。'],
     choices: [
       // 检定：investigation DC11（失败另有 hp -2，由正文作者补）
       { text: '（待写·检定成功）拆出衬板，逐块对照刻号', effects: ['flag p_wuhyun_shortfall', 'rep dragon +1'], goto: 'p_wuhyun_03' },
@@ -30,79 +30,81 @@ export const SCENES = {
 
   p_wuhyun_03: {
     id: 'p_wuhyun_03',
-    title: '病倒的押车人',
-    loc: '剑虚寺外军棚', date: '1750年12月14日',
-    text: ['（待写）一句话提要：睡在货边的同袍指甲下有蓝痕，起不了身。下一班未到，主角要现在安排确定的接手者，用自己的绷带陪军医搬人，或付钱请军医整夜看护。'],
+    title: '病倒的领货人',
+    loc: '剑虚寺外军医棚', date: '1750年12月14日午后',
+    text: ['（待写）一句话提要：参与复称的同袍接触箱底蓝雾后倒下，指甲下有蓝痕。军医能暂时稳住他，夜班却缺帮手。主角留下绷带帮军医稳住伤处，或花钱调担架送他到军医床边，两样都只让病人撑到下一场。'],
+    // 本场不设 p_wuhyun_comrade_saved，只在 p_wuhyun_04 神迹或 p_wuhyun_07 留下照护时设。
     choices: [
       // 没有绷带时改为主角 hp -2，由正文作者补
-      { text: '（待写）留下自己的绷带，陪军医搬人', effects: [{ if: 'item.bandage >= 1', then: ['item -bandage'] }, 'flag p_wuhyun_comrade_saved', 'rep commons +1'], goto: 'p_wuhyun_04' },
-      { text: '（待写）付清夜诊，请军医一直看护', effects: ['gold -6', 'flag p_wuhyun_comrade_saved', 'rep dragon +1'], goto: 'p_wuhyun_04' },
+      { text: '（待写）把自己的绷带留下，帮军医稳住伤处', effects: [{ if: 'item.bandage >= 1', then: ['item -bandage'] }, 'rep commons +1'], goto: 'p_wuhyun_04' },
+      { text: '（待写）调来担架，把病人送到军医床边', effects: ['gold -6', 'rep dragon +1'], goto: 'p_wuhyun_04' },
     ],
   },
 
   p_wuhyun_04: {
     id: 'p_wuhyun_04',
     title: '不肯放松的手',
-    loc: '剑虚寺外军医棚', date: '1750年12月15日',
-    text: ['（待写）一句话提要：同袍脱险却握不紧碗，怕被记作逃班。棚外又来两个接触过蓝雾的民夫。主角替他写清经过，或接过整夜看护，神可以直接抽走三人身体里的冷雾。'],
+    loc: '剑虚寺外军医棚', date: '1750年12月14日夜',
+    text: ['（待写）一句话提要：同袍包扎后仍握不住饭碗，听见缺额就想起身解释。另两名接触蓝雾的民夫也被抬进棚里。主角替他写清受伤经过，或陪军医守完这一夜，神可以把三人体内的冷雾带走。'],
     choices: [
-      { text: '（待写）替他把经过写给接班军士', effects: ['rep dragon +1'], goto: 'p_wuhyun_05' },
+      { text: '（待写）替他把受伤经过写给夜班医士', effects: ['rep dragon +1'], goto: 'p_wuhyun_05' },
       // 另有 hp -2，由正文作者补
-      { text: '（待写）接过整夜看护，让军医休息', effects: ['rep commons +1'], goto: 'p_wuhyun_05' },
-      { text: '（待写·神）将三人身体里的冷雾带走', tag: '神', if: 'is.god && !flag.p_wuhyun_god_healing', once: true, effects: ['flag p_wuhyun_god_healing', 'world folk +2'], goto: 'p_wuhyun_05' },
+      { text: '（待写）陪军医守完这一夜', effects: ['rep commons +1'], goto: 'p_wuhyun_05' },
+      { text: '（待写·神）将三人身体里的冷雾带走', tag: '神', if: 'is.god && !flag.p_wuhyun_god_healing', once: true, effects: ['flag p_wuhyun_god_healing', 'flag p_wuhyun_comrade_saved', 'world folk +2'], goto: 'p_wuhyun_05' },
     ],
   },
 
   p_wuhyun_05: {
     id: 'p_wuhyun_05',
-    title: '卸货闸边的雾',
-    loc: '剑虚寺外卸货棚', date: '1750年12月16日',
-    text: ['（待写）一句话提要：蓝雾小灵从棚底冲出撞歪卸货板，两名民夫挂在倾斜的车沿上。主角守着车沿把人拉上来，或割断货绳把末箱丢进干沟压住闸板。两份短缺记录仍在各自保管者手里。'],
+    title: '吊货架下的雾',
+    loc: '剑虚寺提货棚', date: '1750年12月15日清晨',
+    text: ['（待写）一句话提要：领得的箱子正往回营的车上装，蓝雾小灵从箱座底冲出撞偏滑轮，两名民夫伏在车沿上不敢动。主角守住车沿让民夫退出，或割开吊索把末箱放到空地隔开小灵。短缺的两份签名已经收好。'],
     choices: [
-      // 战斗：s1751_mistling×1（§16.3），special 拉开卸货闸（athletics DC10，成功 end:win，失败自己受 1d4 钝击）
-      { text: '（待写·战斗胜）守着车沿把人拉上来', goto: 'p_wuhyun_06' },
-      // 败或逃：另有 hp -2，由正文作者补
-      { text: '（待写·战斗败）守着车沿把人拉上来', goto: 'p_wuhyun_06' },
-      // 另有 hp -2，由正文作者补
-      { text: '（待写）割断货绳，把末箱丢进干沟', effects: ['rep dragon -1'], goto: 'p_wuhyun_06' },
+      // 战斗：s1751_mistling×1（§16.3），special 落下吊货隔帘（athletics DC10，成功 end:win，失败自身受 1d4 钝击）
+      { text: '（待写·战斗胜）守住车沿，给民夫退到棚外', goto: 'p_wuhyun_06' },
+      // 败或逃：伤员增多，另有 hp -2，由正文作者补
+      { text: '（待写·战斗败）守住车沿，给民夫退到棚外', goto: 'p_wuhyun_06' },
+      // 另有 hp -2，由正文作者补。不追加新的短缺。
+      { text: '（待写）割开吊索，把末箱放到空地隔开它', effects: ['rep dragon -1'], goto: 'p_wuhyun_06' },
     ],
   },
 
   p_wuhyun_06: {
     id: 'p_wuhyun_06',
-    title: '交出来的锁链',
-    loc: '剑虚寺前院', date: '1750年12月17日',
-    text: ['（待写）一句话提要：剑虚寺门上两条直线相交，院墙有黑剑浮雕。希纳加·卡西拉接待主角，交出领用数和牵车的锁链，指着主庙封令说深处的供气装置归看守负责。内庙不开放，宝石仍灭。'],
+    title: '打进链节的黑石',
+    loc: '剑虚寺内院锻棚', date: '1750年12月15日上午',
+    text: ['（待写）一句话提要：希纳加从坚墙赶来，说数目没有错，请主角到内院对照单据。主角在锻棚亲眼看见工人把黑石敲进发红的链节，待用料的箱号与缺额那一批相连。希纳加称这是看庙护具。内院以下不开放，宝石仍灭。'],
     first: ['codex temple_jianxusi', 'codex genchu', 'codex azjakuma', 'codex devouring_path'],
     choices: [
-      { text: '（待写）逐项记录他说已经交出的东西', effects: ['rep tianlou +1'], goto: 'p_wuhyun_07' },
-      { text: '（待写）先让他派人照顾卸货伤员', effects: ['rep dragon +1'], goto: 'p_wuhyun_07' },
+      { text: '（待写）记下黑石箱号与打成的链节', effects: ['rep tianlou +1'], goto: 'p_wuhyun_07' },
+      { text: '（待写）请他当着军士重说护具的领用去向', effects: ['rep dragon +1'], goto: 'p_wuhyun_07' },
     ],
   },
 
   p_wuhyun_07: {
     id: 'p_wuhyun_07',
-    title: '缺额由谁签',
-    loc: '剑虚寺外军需棚', date: '1750年12月19日',
-    text: ['（待写）一句话提要：希纳加的领用单和军需官的运货册加起来对不上数，有人提议把差额记作受潮损耗。主角查领用时刻，或拒签损耗并把两份记录送往天楼。主角知道寇拉希在库账外被另行调动。'],
+    title: '上官不下的令',
+    loc: '剑虚寺外监运军棚', date: '1750年12月15日午后',
+    text: ['（待写）一句话提要：监运旗官收下两份记录，却拒绝下令扣人或搜庙。军医来问主角是否留下帮他把伤员交到真正接班的人手上。主角按点把货押回营领按时奖，或等医士接稳伤员再押货、错过当班结算。'],
     // 本场不推进 q_main，序章停在第 1 阶段，到 a1_01 再推进（二-19）。
     choices: [
-      // 检定：insight DC11
-      { text: '（待写·检定成功）对照三人的领用时刻', effects: ['rep dragon +1'], goto: 'p_wuhyun_08' },
-      { text: '（待写·检定失败）对照三人的领用时刻', effects: ['rep dragon -1'], goto: 'p_wuhyun_08' },
-      { text: '（待写）拒签损耗，写清两份记录各是谁给的', effects: ['rep tianlou +1'], goto: 'p_wuhyun_08' },
+      // 检定：insight DC11，可不选，选后留本场，不改变后续决定
+      { text: '（待写·检定成功）对照三人的领用时刻', once: true, effects: ['rep dragon +1'] },
+      { text: '（待写·检定失败）对照三人的领用时刻', once: true, effects: ['rep dragon -1'] },
+      { text: '（待写）按点把现有的货押回营，伤员交下一班', effects: ['gold +10', 'rep dragon +1'], goto: 'p_wuhyun_08' },
+      { text: '（待写）等医士接稳伤员，再把货押回营', effects: ['rep commons +1', 'flag p_wuhyun_stayed_for_wounded', 'flag p_wuhyun_comrade_saved'], goto: 'p_wuhyun_08' },
     ],
   },
 
   p_wuhyun_08: {
     id: 'p_wuhyun_08',
-    title: '同袍与军令',
-    loc: '剑虚寺至天楼官道', date: '1750年12月20日清晨',
-    text: ['（待写）一句话提要：天楼停火联络处愿收短缺报告，车队也得按时交货。主角清早随军需车送账，或留到午后等病人安顿再骑马进城。两条路都保住同袍，都当日抵达天楼。'],
+    title: '随使团去天楼',
+    loc: '剑虚寺外军营至天楼', date: '1750年12月16日启程，19日抵达',
+    text: ['（待写）一句话提要：货已押回军营，旗官安排主角随停火使团去天楼说明两份数字为何不合，希纳加作为看庙随员同队，身边始终有人。主角带着按时交割证明或伤员的信上路，十九日进城，住使团客舍。'],
     first: ['level 2'],
     choices: [
-      { text: '（待写）按时随车送账，由军医接手病人', effects: ['rep dragon +1'], goto: 'a1_01' },
-      { text: '（待写）留到接班医士到齐，再骑马进城', effects: ['rep commons +1'], goto: 'a1_01' },
+      { text: '（待写）把短缺记录先送停火联络处', effects: ['rep tianlou +1'], goto: 'a1_01' },
+      { text: '（待写）先把交割与伤员的信交给留城老兵', effects: ['rep dragon +1'], goto: 'a1_01' },
     ],
   },
 };

@@ -184,6 +184,9 @@ export const SCENES = {
         text: '达瓦尔请你以神的身份认可他的秩序。门外的人却更关心你是否会打开另一扇牢门，你看向他们，教士只能先停止讲道。'
       }
     ],
+    first: [
+      'codex dahvar'
+    ],
     choices: [
       {
         text: '要求释奴命令不附加改信和从军条件',
@@ -239,7 +242,6 @@ export const SCENES = {
       '古尔赞把武器靠到树边，先问这名年轻人是否知道自己将被带去攻哪里。招募者不愿在家属面前讲清具体的去向，只反复说所有人都欠释放者一份忠诚。'
     ],
     first: [
-      'codex dahvar',
       'codex dahvar_faith'
     ],
     choices: [

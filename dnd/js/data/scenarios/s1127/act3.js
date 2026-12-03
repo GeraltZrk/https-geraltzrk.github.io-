@@ -1090,7 +1090,7 @@ export const SCENES = {
     loc: '巨港城外粮营',
     date: '1139年',
     text: [
-      '副官带最后一队私兵冲出粮营，想夺走村庄的人质作为撤离筹码。营门后的家属急着出来，门外的村民却怕混在其中的持刀者，双方只隔着一条被车轮压坏的窄路。',
+      '副官躲在粮营后侧的车棚下，催两名私兵去抓家属作撤离筹码。他自己把马牵到后门，随时准备逃走。营门后的家属急着出来，门外的村民却怕混在其中的持刀者，双方只隔着一条被车轮压坏的窄路。',
       '你必须亲自截住这队人，让他们无法再把平民当作军队的一部分。瓦拉丹本人已离开，不会在这里替他的手下承担后果，你赢下的将是此地实际的自由。',
       '达拉派来公开守卫接应，村民把熟悉的小路让给无武器的家属，剩下的刀必须由你们挡住。',
       {
@@ -1137,6 +1137,9 @@ export const SCENES = {
               'xp 100',
               'flag camp_broken',
               'world coercion -2',
+              'flag deputy_caught',
+              'unflag deputy_fled',
+              'unflag deputy_barred',
               'unflag retreat_a3_16'
             ],
             goto: 'a3_17'
@@ -1146,6 +1149,9 @@ export const SCENES = {
               'hp 1',
               'world livelihood -1',
               'flag camp_broken',
+              'flag deputy_fled',
+              'unflag deputy_caught',
+              'unflag deputy_barred',
               'flag retreat_a3_16'
             ],
             goto: 'a3_17'
@@ -1154,6 +1160,9 @@ export const SCENES = {
             effects: [
               'world coercion +1',
               'flag camp_broken',
+              'flag deputy_fled',
+              'unflag deputy_caught',
+              'unflag deputy_barred',
               'flag retreat_a3_16'
             ],
             goto: 'a3_17'
@@ -1180,19 +1189,25 @@ export const SCENES = {
           ]
         },
         ok: {
-          text: '士兵看见外面已经有人接应家属，丢下兵器，副官无法独自守住营门。',
+        text: '两名私兵看见外面已经有人接应家属，丢下兵器。你穿过营门堵住车棚，副官松开缰绳，接受公开守卫拘押。',
           effects: [
             'flag camp_broken',
             'world coercion -1',
             'xp 15',
+            'flag deputy_caught',
+            'unflag deputy_fled',
+            'unflag deputy_barred',
             'unflag retreat_a3_16'
           ],
           goto: 'a3_17'
         },
         fail: {
-          text: '副官拒绝投降，你带家属先从侧道离开，公开守卫随后封住了空下来的营地。',
+        text: '副官拒绝投降，你带家属先从侧道离开。他趁营门混乱骑马逃走，公开守卫随后封住空下来的营地。',
           effects: [
             'xp 5',
+            'flag deputy_fled',
+            'unflag deputy_caught',
+            'unflag deputy_barred',
             'unflag retreat_a3_16'
           ],
           goto: 'a3_17'
@@ -1209,11 +1224,19 @@ export const SCENES = {
     text: [
       {
         if: 'flag.retreat_a3_16',
-        text: '公开守卫接走家属，你们退到侧道，村庄停止供给后私兵弃营离去。粮营被拆，追索逃走的副官留待继续。'
+        text: '公开守卫接走家属，你们退到侧道，村庄停止供给后私兵弃营离去。守卫拆下营门，副官却已趁你们救人时骑马逃走。'
       },
       '粮营不再能收粮，村人来到堆满谷袋的空地，争论怎样分回被征走的粮。几个领袖想按家族威望先领，工人则要求让损失最重的住户先过冬。',
       '已经退出私兵的士兵也在搬袋，他们既做过伤害人的事，也可能亲手帮助补偿。你不能用一句所有人都有苦衷抹掉责任，也不能让家属因为亲人当过兵就永远领不到饭。',
       '眼前这次分配会决定地方的新秩序是否只是换了一批先伸手的人。',
+      {
+        if: 'flag.deputy_caught',
+        text: '你们截住了车棚后的副官，公开守卫将他押到村人面前。他说粮食都是士兵自行拿走的，一位农妇认出曾由他亲口指定的粮袋数，要求留下他听完每户的指认。'
+      },
+      {
+        if: 'flag.deputy_fled',
+        text: '副官逃向东边渡口，你没有为追他把家属再丢给私兵。退伍士兵向沿河村庄说清他的相貌与常用借饷说辞，村人答应见到他先报信，不再独自开门供粮。'
+      },
       {
         if: 'flag.camp_broken',
         text: '那座私营已经被拆散，村人能够公开来领粮，不必再担心副官留在营门里记住他们。'

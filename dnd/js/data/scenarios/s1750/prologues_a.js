@@ -327,7 +327,8 @@ export const SCENES = {
           text: '军官不肯当场修改条文。玛丽安先付了一笔保证金，仍把水手的离港许可单独办了下来，你们欠下她一次人情。',
           goto: 'p_company_07',
           effects: [
-            'rep council -1'
+            'rep council -1',
+            'flag marianne_advance'
           ]
         }
       },
@@ -624,7 +625,10 @@ export const SCENES = {
           text: '邻居当面确认管事的许可，持棍人不敢在众人面前改口。你们把摩耶送出了仓场。',
           goto: 'p_estuary_05',
           effects: [
-            'rep dockworkers +1'
+            'rep dockworkers +1',
+            'flag p_estuary_witnessed',
+            'unflag p_estuary_escaped',
+            'unflag p_estuary_gate_held'
           ]
         },
         fail: {
@@ -640,7 +644,10 @@ export const SCENES = {
                 'hp 1'
               ]
             },
-            'rep council -1'
+            'rep council -1',
+            'flag p_estuary_escaped',
+            'unflag p_estuary_witnessed',
+            'unflag p_estuary_gate_held'
           ]
         }
       },
@@ -681,20 +688,28 @@ export const SCENES = {
             goto: 'p_estuary_05',
             effects: [
               'flag p_estuary_gate_held',
-              'xp 100'
+              'xp 100',
+              'unflag p_estuary_witnessed',
+              'unflag p_estuary_escaped'
             ]
           },
           lose: {
             goto: 'p_estuary_05',
             effects: [
               'hp 1',
-              'rep council -1'
+              'rep council -1',
+              'flag p_estuary_escaped',
+              'unflag p_estuary_witnessed',
+              'unflag p_estuary_gate_held'
             ]
           },
           fled: {
             goto: 'p_estuary_05',
             effects: [
-              'rep council -1'
+              'rep council -1',
+              'flag p_estuary_escaped',
+              'unflag p_estuary_witnessed',
+              'unflag p_estuary_gate_held'
             ]
           },
           reward: [
@@ -710,6 +725,18 @@ export const SCENES = {
     loc: '巨港城 · 泵水街',
     date: '1750年8月14日',
     text: [
+      {
+        if: 'flag.p_estuary_gate_held',
+        text: '持棍人被你挡回仓内，街坊接走摩耶和获准外出的工人。阿蒂拉检查她的手掌，确认不用再穿过那道仓门，才带她来修理铺吃饭。'
+      },
+      {
+        if: 'flag.p_estuary_witnessed',
+        text: '作证的邻居陪摩耶走到诊所，持棍人留在仓场，没有再敢追来。今天这顿饭里也有替她开口的人，阿蒂拉逐个给他们让座。'
+      },
+      {
+        if: 'flag.p_estuary_escaped',
+        text: '阿蒂拉撑住侧门，街坊趁乱把摩耶接进巷子，又回来扶走你。持棍人仍占着仓门，摩耶却已经在诊所处理过伤口，来到修理铺时能自己捧住饭碗。'
+      },
       '泵水街的修理铺把门板搭成饭桌，救援工、水手和搬货人挤在一起吃热饭。侏儒机械匠尼姆在铺内给抽水泵换齿轮，摩耶坐在门口，用干净布重新包住手掌。',
       '阿蒂拉终于能坐下来，说起妹妹的赔偿是怎样从一次事故变成了没有尽头的劳役。事情还没有解决，今天的救援却让他多认识了几位肯作证的人。接下来你们仍要回外沙洲，帮受损商船清理留在水里的缆绳。',
       {

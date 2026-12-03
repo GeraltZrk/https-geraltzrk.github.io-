@@ -581,7 +581,7 @@ export const SCENES = {
         if: '!flag.maya_free || flag.maya_returned'
       },
       {
-        text: '按跋多的要求把摩耶交回仓场',
+        text: '把已经自由的摩耶交回仓场，领取军需报酬',
         goto: 'a3_09',
         effects: [
           'flag maya_returned',
@@ -592,7 +592,23 @@ export const SCENES = {
           'rep company +1',
           'gold +25'
         ],
-        result: '跋多付给你一笔军需报酬，摩耶被留在仓场里。阿蒂拉明确拒绝这次交易，离开队伍寻找其他营救办法，你不能再声称她已经安全自由。'
+        result: '你接受跋多的报酬，让看守从门外带走已经自由受雇的摩耶。她抓住自己的修帆刀，要求你说明为何反悔。阿蒂拉拒绝这次交易，离开队伍寻找其他营救办法，此前的自由是被你亲手交回的。',
+        if: 'flag.maya_free && !flag.maya_returned'
+      },
+      {
+        text: '支持跋多继续扣住摩耶，领取军需报酬',
+        goto: 'a3_09',
+        effects: [
+          'flag maya_returned',
+          'unflag maya_free',
+          'flag atila_left',
+          'companion -atila',
+          'quest q_atila fail',
+          'rep company +1',
+          'gold +25'
+        ],
+        result: '跋多付给你一笔军需报酬，摩耶被留在仓场里。阿蒂拉明确拒绝这次交易，离开队伍寻找其他营救办法，你不能再声称她已经安全自由。',
+        if: '!flag.maya_free || flag.maya_returned'
       }
     ]
   },
@@ -603,7 +619,7 @@ export const SCENES = {
     date: '1760年9月6日',
     text: [
       '长归号已经修好，却接到留港征调的要求。雷诺要它为炮垒运石料，闻澜和船员则准备向烟州送一航粮药，接回仍在辗转的亲属。苏瑞在码头替大家整理联系地址，反复说明自己知道的只是哪几户人还活着、正在哪里等船。',
-      '闻澜请你把货舱看过再作决定。石料的军费来得稳，救济航行可能几个月没有收益，这条船仍由她和船员共同经营。她愿意留下与你处理眼前的工作，也要求船员能够把粮药送出去，不能因为认识了你就失去自己的归程。',
+      '闻澜请你把货舱看过再作决定。石料的军费来得稳，救济航行可能几个月没有收益，这条船仍由她和船员共同经营。她要求船员能够把粮药送出去，不能因为认识了你就失去自己的归程。',
       {
         speaker: '闻澜',
         text: '让他们先走。我把替班船长找好了，家里的人也知道怎么接船。你要我帮忙，我还可以留下，可船不能一直被扣着。',
@@ -616,12 +632,27 @@ export const SCENES = {
         goto: 'a3_10',
         effects: [
           'flag wenlan_task_done',
-          'quest q_wenlan done',
-          'approval wenlan +2',
           'world lives +1',
-          'rep seafarers +1'
+          'rep seafarers +1',
+          {
+            if: 'party.wenlan',
+            then: [
+              'quest q_wenlan done',
+              'approval wenlan +2'
+            ]
+          }
         ],
-        result: '船员推举的替班船长接过舵，长归号载粮药驶向烟州。闻澜自愿留下与你继续工作，往后你们使用贝拉联系的本地小船，不把离开的船再当作随手可用。'
+        result: [
+          '船员推举的替班船长接过舵，长归号载粮药驶向烟州。',
+          {
+            if: 'party.wenlan',
+            text: '闻澜自愿留下与你继续工作，往后你们使用贝拉联系的本地小船，不把离开的船再当作随手可用。'
+          },
+          {
+            if: '!party.wenlan',
+            text: '闻澜随船去接家人，把本地接驳交给熟识的船主。你以后仍可找其他小船，她与你仍可通消息，各自的去向由自己决定。'
+          }
+        ]
       },
       {
         text: '与海员合担航费，保证往返联系不断',
@@ -630,24 +661,54 @@ export const SCENES = {
         if: "faction == 'sails'",
         effects: [
           'flag wenlan_task_done',
-          'quest q_wenlan done',
-          'approval wenlan +1',
           'flag fleet_ready',
-          'world trade +1'
+          'world trade +1',
+          {
+            if: 'party.wenlan',
+            then: [
+              'quest q_wenlan done',
+              'approval wenlan +1'
+            ]
+          }
         ],
-        result: '不同船主分担货物与接驳，长归号按约定出海。闻澜把本地联络交接清楚，仍与你合作，苏瑞也知道下一次在哪里送来家书。'
+        result: [
+          '不同船主分担货物与接驳，长归号按约定出海，苏瑞知道下一次在哪里送来家书。',
+          {
+            if: 'party.wenlan',
+            text: '闻澜与替班船长交接清楚，仍留下与你合作。'
+          },
+          {
+            if: '!party.wenlan',
+            text: '闻澜感谢同行分担航费，自己随船出发，往后的联络由两地船主继续承担。'
+          }
+        ]
       },
       {
         text: '强制扣下长归号，要求船员替公司运石',
         goto: 'a3_10',
         effects: [
-          'flag wenlan_left',
-          'companion -wenlan',
-          'quest q_wenlan fail',
           'rep company +2',
-          'world trade +1'
+          'world trade +1',
+          {
+            if: 'party.wenlan',
+            then: [
+              'flag wenlan_left',
+              'companion -wenlan',
+              'quest q_wenlan fail'
+            ]
+          }
         ],
-        result: '闻澜与船员当面拒绝你的要求，带着属于他们的船离港。公司替你另派运石艇，她不再参与队伍的行动，长归号也不再供你调度。'
+        result: [
+          '闻澜与船员当面拒绝你的要求，带着属于他们的船离港。公司替你另派运石艇，长归号不再供你调度。',
+          {
+            if: 'flag.wenlan_left',
+            text: '她与你分开，此后不再参与队伍的行动。'
+          },
+          {
+            if: '!flag.wenlan_left',
+            text: '她没有随你同行，也不肯因为这一笔军费替你强迫自己的船员。'
+          }
+        ]
       }
     ]
   },
@@ -657,7 +718,7 @@ export const SCENES = {
     loc: '巨港城 · 仓场后门',
     date: '1760年11月14日',
     text: [
-      '你在仓场后门看见跋多与公司军官分配一批新帆的收入，本地守港军官辛陀的随员也来取报酬。几方互相抱怨分得太少，却没有谁问过缝帆工人能否领清工钱。所谓新秩序，正由仍握着旧锁的人参与维持。',
+      '你在仓场后门看见跋多与公司军官分配一批新帆的收入，本地守港军官辛陀去年换旗时带一部分部下离开，留在城里的随员如今仍替他来取报酬。几方互相抱怨分得太少，却没有谁问过缝帆工人能否领清工钱。所谓新秩序，正由仍握着旧锁的人参与维持。',
       '外面等家人的住户发现侧门又被关上，开始敲门。跋多怕消息传到正在商谈的船主那里，叫守卫把吵得最响的人也拖进来。公司军官没有制止，反而让枪手守住后巷。你离门最近，必须决定怎样把这些人带出包围。'
     ],
     choices: [
@@ -905,20 +966,33 @@ export const SCENES = {
         goto: 'a3_13',
         effects: [
           'flag dorin_task_done',
-          'quest q_dorin done',
-          'approval dorin +2',
           'world liberty +1',
-          'flag a3_boats_preserved'
+          'flag a3_boats_preserved',
+          {
+            if: 'party.dorin',
+            then: [
+              'quest q_dorin done',
+              'approval dorin +2'
+            ]
+          }
         ],
-        result: '你带家属离开看守范围，工匠用自己的绞架把小船送下水。军官得另找浮障材料，多林收起工具，继续与你行动。'
+        result: [
+          '你带家属离开看守范围，工匠用自己的绞架把小船送下水，军官得另找浮障材料。',
+          {
+            if: 'party.dorin',
+            text: '多林收起工具，继续与你行动。'
+          },
+          {
+            if: '!party.dorin',
+            text: '多林留在修理台帮工匠收拾部件，准备带他们一起把最后一条船送下水。'
+          }
+        ]
       },
       {
         text: '亲自拆开军用接合件，让修理台只做民用工作',
         goto: 'a3_13',
         effects: [
           'flag dorin_task_done',
-          'quest q_dorin done',
-          'approval dorin +1',
           'flag a3_boats_preserved',
           {
             if: 'hp > 4',
@@ -928,6 +1002,13 @@ export const SCENES = {
             else: [
               'hp 1'
             ]
+          },
+          {
+            if: 'party.dorin',
+            then: [
+              'quest q_dorin done',
+              'approval dorin +1'
+            ]
           }
         ],
         result: '你取下控制军用浮障的连接销，带工匠把可用部件装回民船绞架。家属在你们保护下离开，修理台恢复了原本的工作。'
@@ -936,13 +1017,28 @@ export const SCENES = {
         text: '支持扣留家属，逼工匠完成浮障',
         goto: 'a3_13',
         effects: [
-          'flag dorin_left',
-          'companion -dorin',
-          'quest q_dorin fail',
           'rep company +2',
-          'world pressure +1'
+          'world pressure +1',
+          {
+            if: 'party.dorin',
+            then: [
+              'flag dorin_left',
+              'companion -dorin',
+              'quest q_dorin fail'
+            ]
+          }
         ],
-        result: '征工队把家属留在台边，多林放下你交给他的军用工具，转去寻找能保护这些家庭的人。他明确离开队伍，不再为你的行动维护器械。'
+        result: [
+          '征工队把家属留在台边，多林拒绝接过军用工具，转去寻找能保护这些家庭的人。',
+          {
+            if: 'flag.dorin_left',
+            text: '他与你分开，不再为队伍维护器械。'
+          },
+          {
+            if: '!flag.dorin_left',
+            text: '他原本就没有随你同行，今后也不会替这项征工安排修补机器。'
+          }
+        ]
       }
     ]
   },

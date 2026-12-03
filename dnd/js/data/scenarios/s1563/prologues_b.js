@@ -10,6 +10,7 @@ export const SCENES = {
       '鞘里的那把斧被聚落借给了一名伐木工，约好的归还日期已经过去。河对岸升起施工的烟，精灵军队准备把岸线接成一条路，地图上没有画出居民每年在这里捕鱼的季节。'
     ],
     first: [
+      'flag coast_sena_aid',
       'quest q_main start',
       'quest q_prepare start',
       'codex bloodgroves',
@@ -55,9 +56,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.varila',
+              if: 'flag.coast_sena_aid',
               n: 1,
-              why: '瓦丽拉协助核实情况并照料伤者'
+              why: '瑟那协助固定伤腿'
             }
           ]
         },
@@ -70,7 +71,7 @@ export const SCENES = {
           goto: 'p_coast_03'
         },
         fail: {
-          text: '伤口太深，你请瑟那固定他的腿再慢慢处理。工人疼得咬住衣袖，终于不必被当成已经变成怪物的人。',
+          text: '伤口太深，瑟那帮你固定他的腿，你再慢慢处理。工人疼得咬住衣袖，终于不必被当成已经变成怪物的人。',
           effects: [
             'hp -1',
             'world refuge +1'
@@ -117,7 +118,7 @@ export const SCENES = {
     loc: '血林 · 军用料场',
     text: [
       '料场边的一名卫兵拦住你，其余卫兵站在一旁，他称先前搬走木料或渔具的行为妨碍了道路。他要扣住瑟那作担保，直到工程按时完成。她身后的年轻渔民紧握铁矛，知道一旦在料场里流血，整个聚落都会被当作敌人。',
-      '你们站在一排拴紧的木材旁，河水正拍打低处的支撑桩。那名卫兵把手放在武器上，并不打算听谁对工具拥有旧权利。要把人带出这里，必须先让他无法继续拦住她。'
+      '你们站在一排拴紧的木材旁，河水正拍打低处的支撑桩。瑟那示意你看被水冲松的支撑桩。那名卫兵把手放在武器上，并不打算听谁对工具拥有旧权利。要把人带出这里，必须先让他无法继续拦住她。'
     ],
     combat: {
       title: '岸上的铁',
@@ -134,9 +135,9 @@ export const SCENES = {
             dc: 12,
             mods: [
               {
-                if: 'party.gurzan',
-                n: 2,
-                why: '古尔赞协助稳住船具与立足处'
+                if: 'flag.coast_sena_aid',
+              n: 2,
+              why: '瑟那指出被水冲松的支撑桩'
               }
             ]
           },
@@ -198,9 +199,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.talren',
+              if: 'flag.coast_sena_aid',
               n: 2,
-              why: '塔尔伦熟悉林地的风险与居民规矩'
+              why: '瑟那熟悉回村的林道'
             }
           ]
         },

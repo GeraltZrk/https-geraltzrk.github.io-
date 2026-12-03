@@ -408,11 +408,6 @@ export const SCENES = {
               if: 'party.layena',
               n: 1,
               why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
             }
           ]
         },
@@ -521,7 +516,12 @@ export const SCENES = {
         combat: {
           title: '渡口夺船',
           intro: '雇佣兵队长守在桥头，火把压在涂油的船舷旁。你和船工必须冲过那段弓箭够得到的空地，把他逼离索桥。',
-          enemies: [{ id: 'merc_captain', n: 1 }],
+          enemies: [
+            {
+              id: 'merc_captain',
+              n: 1
+            }
+          ],
           specials: [
             {
               id: 'terrain',
@@ -578,11 +578,6 @@ export const SCENES = {
               if: 'party.layena',
               n: 1,
               why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
             }
           ]
         },
@@ -718,6 +713,7 @@ export const SCENES = {
     text: [
       '村仓只剩下一排空袋，村民拿到的收条却写着种粮已经全数发放。你们沿船底残留的谷壳找到另一处仓门，门上挂着郡陀揭管事的锁。',
       '管事那罗延声称粮已经借给前线，过几日便会补回。村民说播种不能等，今日缺下的田，秋天也不会凭一张收条长出麦子。',
+      '村民把尚存的收条交给你，指出各家缝在粮袋上的结记。船主也愿意当面说明哪一班船装过这些袋子，你把这些能互相核对的说法带在身边。',
       '门后的粮声很清楚，有人在把满袋拖到另一辆车上。你可以先查清货去哪里，也可以先把该种下去的粮留住。',
       {
         speaker: '迦摩罗',
@@ -769,7 +765,8 @@ export const SCENES = {
       }
     ],
     first: [
-      'codex grain_and_caste'
+      'codex grain_and_caste',
+      'flag grain_testimony'
     ]
   },
   a2_13: {
@@ -923,7 +920,8 @@ export const SCENES = {
           'world accord +1',
           'item +s1551_contact'
         ],
-        result: '达耶什交出识别接防信号的细节，答应将来让守卫在撤兵前进入阵地。'
+        result: '达耶什交出识别接防信号的细节，答应将来让守卫在撤兵前进入阵地。',
+        if: "race != 'harimari'"
       },
       {
         text: '拒绝秘密联络，把警告交给罗阇军官',
@@ -1034,11 +1032,6 @@ export const SCENES = {
               if: 'party.layena',
               n: 1,
               why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
             }
           ]
         },
@@ -1252,11 +1245,6 @@ export const SCENES = {
               if: 'party.layena',
               n: 1,
               why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
             }
           ]
         },

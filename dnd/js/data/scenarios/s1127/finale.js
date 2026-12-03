@@ -286,6 +286,14 @@ export const SCENES = {
       '如果曾经明确过补偿与居留，今天便能找到接手的人，如果当时只靠个人劝说，仍有家属来请你再走一趟。你不必假装所有问题都已结束，却可以把尚欠的责任交给确实愿意继续的人。',
       '临走前，掌勺老人把门钥匙放到桌上，请下一位值守者来接，而不再等一个高位名字。',
       {
+        if: 'flag.deputy_caught',
+        text: '粮营副官仍须按次接受听诉。他退回的私藏已用来补足被扣口粮，农妇今天带来最后一张收到粮袋的回执，请你看一眼便收回自己的篮子。'
+      },
+      {
+        if: 'flag.deputy_fled && !flag.deputy_caught',
+        text: '沿河村人这一年一直替你留意粮营副官。今日渔户认出他借新名字住在东渡口，想投靠另一支卫队。你可以赶去拘回他，也可以请会厅当众撤销他的军职与征发权，让各村拒绝他再持军令索粮。'
+      },
+      {
         if: 'flag.promises_kept',
         text: '原有承诺已有实际接手者，居民能够继续办理未完的补偿。'
       },
@@ -303,6 +311,18 @@ export const SCENES = {
       }
     ],
     choices: [
+      {
+        text: '循渔户的报信赶到渡口，拘回逃走的副官',
+        if: 'flag.deputy_fled && !flag.deputy_caught',
+        goto: 'f_06',
+        effects: [
+          'flag deputy_caught',
+          'unflag deputy_barred',
+          'world livelihood -1',
+          'world trust +1'
+        ],
+        result: '你把最后一批回访物资留下供追索者使用，带守卫绕到渡船落脚处。副官还想借新名字蒙混，你叫来认出他的渔户，亲手解下他藏在衣内的军职徽记。他被押回会厅，粮营家属终于可以当面问他为何扣人。'
+      },
       {
         text: '将尚未完成的帮助交给具体接手者',
         check: {
@@ -323,18 +343,26 @@ export const SCENES = {
           ]
         },
         ok: {
-          text: '每件未完事务都有愿意承担的人，居民知道下次该去哪一扇门。',
+          text: [
+            '每件未完事务都有愿意承担的人，居民知道下次该去哪一扇门。',
+            { if: 'flag.deputy_barred', text: '会厅听取粮营家属与退伍士兵的指认，公开撤销逃亡副官的军职与征发权。各村派人带回这个决定，他将投靠的卫队也答应不收留他。' }
+          ],
           effects: [
             'flag handover_done',
             'world compact +1',
-            'xp 15'
+            'xp 15',
+            { if: 'flag.deputy_fled && !flag.deputy_caught', then: ['flag deputy_barred'] }
           ],
           goto: 'f_06'
         },
         fail: {
-          text: '部分事项暂时无人能办，你先留下能持续联系的渠道，不把欠下的事写成已完成。',
+          text: [
+            '部分事项暂时无人能办，你先留下能持续联系的渠道，不把欠下的事写成已完成。',
+            { if: 'flag.deputy_barred', text: '粮营一事有家属与退伍士兵当场指认，会厅先撤销了逃亡副官的军职与征发权。你让渡口与村庄各派人听完决定，他不能再凭旧职索粮或投靠卫队。' }
+          ],
           effects: [
-            'xp 5'
+            'xp 5',
+            { if: 'flag.deputy_fled && !flag.deputy_caught', then: ['flag deputy_barred'] }
           ],
           goto: 'f_06'
         }
@@ -344,9 +372,13 @@ export const SCENES = {
         goto: 'f_06',
         effects: [
           'world livelihood +1',
-          'rep commons +1'
+          'rep commons +1',
+          { if: 'flag.deputy_fled && !flag.deputy_caught', then: ['flag deputy_barred'] }
         ],
-        result: '家属得到实际补给与同行者的答复，告别没有代替最后该做的事。'
+        result: [
+          '家属得到实际补给与同行者的答复，告别没有代替最后该做的事。',
+          { if: 'flag.deputy_barred', text: '你陪粮营家属到会厅指认扣押与征粮。会厅公开撤销了逃亡副官的军职与征发权，来领补给的各村代表带回决定，他将投靠的卫队也不再收留他。' }
+        ]
       }
     ],
     art: 'ev_anb_global_trade'

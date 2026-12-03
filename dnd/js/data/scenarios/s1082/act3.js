@@ -125,7 +125,8 @@ export const SCENES = {
         effects: [
           'flag rw_committed',
           'flag rw_from_a3_03'
-        ]
+        ],
+        result: '你请传令兵带回拒绝，留下来组织共同守备。此后两年，你往返山路和海港，安排轮换、运粮与训练，直到1096年夏，三方终于能在同一天合围皇帝的军营。'
       },
       {
         text: '先入城查清水门与仓区，继续正史进程',

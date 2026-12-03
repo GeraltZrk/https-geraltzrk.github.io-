@@ -1219,6 +1219,29 @@ export const META = {
       text: [
         '许多最初同行的人已经年老或离世，{?party.dorin:多林仍在向新学徒讲解船具。|船台上换了新的学徒在讲解船具。}你走过熟悉的堤岸，身体没有随这些年月衰老，却能看见自己留下的自由怎样进入后来者的日常。'
       ]
+    },
+    {
+      if: 'flag.marianne_advance',
+      title: '旧商站的一次帮助',
+      text: [
+        {
+          if: 'flag.marianne_favor_settled',
+          text: '玛丽安记得你后来带工人卸粮、坚持先把工钱付清。你们可以在贸易上合作，也会继续争论公司的权力，那笔保证金没有替任何人买下日后的服从。'
+        },
+        {
+          if: '!flag.marianne_favor_settled',
+          text: '玛丽安当年代垫的保证金始终没有被拿来追索水手的人身。后来提起那艘伤船，她仍认为让人先离港是对的，你也没有因受过她的帮助便必须接受公司的每一道命令。'
+        }
+      ]
     }
-  ]
+  ],
+  flagNotes: {
+    p_tea_warned: '救援者与船主作证后抢货者主动退开',
+    p_tea_cargo_lost: '抢货者带走一箱货，救援艇拦住后续登船者',
+    p_estuary_witnessed: '邻居公开作证使摩耶获准离开仓门',
+    p_estuary_escaped: '仓门冲突中先带摩耶脱身，持棍人仍占仓门',
+    marianne_advance: '玛丽安曾代垫保证金，使长归号水手免遭扣押',
+    marianne_favor_settled: '主角替玛丽安完成卸粮并保证工钱，具体回报代垫人情',
+    gd_maya_already_free: '决定性神迹施展之前摩耶已获自由，后文不能将她重新当作人质'
+  }
 };

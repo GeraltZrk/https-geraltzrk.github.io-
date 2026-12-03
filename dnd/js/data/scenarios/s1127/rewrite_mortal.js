@@ -37,9 +37,10 @@ export const SCENES = {
           'flag city_watch',
           'flag local_mandate',
           'flag inner_route',
+          'flag sayi_family_safe',
           'world compact +2'
         ],
-        result: '你在众人面前解除私人扣押与威胁，城军、代表与萨依得以自愿接手职责，随后仍由你当面制止统领。',
+        result: '你打开扣押院的门，将萨依的家属送到共同客舍，再解除城军与代表身上的私人威胁。众人得以自愿接手职责，随后仍由你当面制止统领。',
         tag: '神',
         if: 'is.god'
       },
@@ -188,11 +189,11 @@ export const SCENES = {
     text: [
       '萨依站在侧门内等你。门后原本只准私兵通过的窄廊，现在由愿意接受公开约束的宿卫控制。',
       {
-        if: 'flag.sayi_family_safe || is.god',
+        if: 'flag.sayi_family_safe',
         text: '他的家属已经安全住进共同客舍，瓦拉丹不能再用他们逼他交回钥匙。'
       },
       {
-        if: '!flag.sayi_family_safe && !is.god',
+        if: '!flag.sayi_family_safe',
         text: '他的家属仍在看守院里，他还是按约把侧门交给你，只求你们动作要快，别让统领想起手里还有这张牌。'
       },
       '你沿内廊检查窗格与转角，发现屏风后的弩架能够射向会见室，也能封住来救人的路。萨依说明哪处木板新换过，哪里能从侧面卸掉弩索，不把一条可信通路说成已经消除全部危险。',

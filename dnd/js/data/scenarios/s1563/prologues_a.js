@@ -10,6 +10,7 @@ export const SCENES = {
       '同在坊里做事的月精灵瓦丽拉拆开药布，请你替她挡住征用官。她的祖母从维奈尔迁来时，带的也是这套吹管。现在官员说，为了精灵共同的家园，每家都应该再忍一忍。'
     ],
     first: [
+      'flag craft_varila_aid',
       'quest q_main start',
       'quest q_prepare start',
       'codex aelnar',
@@ -57,9 +58,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.nikki',
+              if: 'flag.craft_varila_aid',
               n: 2,
-              why: '妮姬指出器械和通路中的细节'
+              why: '瓦丽拉辨认窗片与框架受力'
             }
           ]
         },
@@ -164,9 +165,9 @@ export const SCENES = {
             dc: 11,
             mods: [
               {
-                if: 'party.gurzan',
-                n: 2,
-                why: '古尔赞协助稳住船具与立足处'
+                if: 'flag.craft_varila_aid',
+              n: 2,
+              why: '瓦丽拉扶稳车辕让你腾手推架'
               }
             ]
           },
@@ -231,9 +232,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.varila',
+              if: 'flag.craft_varila_aid',
               n: 1,
-              why: '瓦丽拉协助核实情况并照料伤者'
+              why: '瓦丽拉为伤员作证'
             }
           ]
         },
@@ -295,7 +296,8 @@ export const SCENES = {
       {
         text: '帮妇人把车道上的幼苗移到安全处',
         effects: [
-          'world groves +1'
+          'world groves +1',
+          'flag craft_seedlings'
         ],
         result: '幼苗被移到不会再压过车轮的坡面。妇人告诉你，林中的向导会认得你今天做过的事。',
         goto: 'p_craft_08'
@@ -346,6 +348,7 @@ export const SCENES = {
       '兽人船员古尔赞站在跳板上，他的妹妹就在转卖的人群里。他不能靠近管事，只能请你看清船名和目的地。港口对自由人开放，锁住的手腕却让这条熟悉的跳板变得很长。'
     ],
     first: [
+      'flag chain_gurzan_aid',
       'quest q_main start',
       'quest q_prepare start',
       'codex green_trade',
@@ -391,9 +394,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.nikki',
+              if: 'flag.chain_gurzan_aid',
               n: 2,
-              why: '妮姬指出器械和通路中的细节'
+              why: '古尔赞引开药库守门人'
             }
           ]
         },
@@ -501,9 +504,9 @@ export const SCENES = {
             dc: 12,
             mods: [
               {
-                if: 'party.nikki',
-                n: 2,
-                why: '妮姬指出器械和通路中的细节'
+                if: 'flag.chain_gurzan_aid',
+              n: 2,
+              why: '古尔赞用撑船杆挡住看守'
               }
             ]
           },
@@ -612,9 +615,9 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.varila',
+              if: 'flag.chain_gurzan_aid',
               n: 1,
-              why: '瓦丽拉协助核实情况并照料伤者'
+              why: '古尔赞出示船长签的雇佣书'
             }
           ]
         },

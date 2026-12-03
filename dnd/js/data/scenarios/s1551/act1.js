@@ -8,6 +8,10 @@ export const SCENES = {
     text: [
       '共市的石井旁停满了车，贾达尔军团与罗阇的旗各占街道一端，井水却只有一处。商队领队阿米娜把你带到药车旁，请你替今天过境的伤员安排去处。',
       '军团的人愿意接收信众，罗阇门房只认本地的家族凭据，夹在两边的人只能躺在车里晒着太阳。你以前的差使在这里汇成一件事：让他们今天有地方落脚。',
+      {
+        if: "origin == 'book'",
+        text: '名册末尾那位医者也从药车上下来，把自己的名字补在空屋的接诊名单上，信仰一栏仍留着空白。她打开药箱，请车夫把两边不肯收的伤者先抬进来，答应留在这里照看病人。'
+      },
       '阿米娜已经租下一间空屋，只缺敢保证不会把病人赶出去的人。她把钥匙放在你手里，等你答应。'
     ],
     choices: [
@@ -132,7 +136,12 @@ export const SCENES = {
         combat: {
           title: '车棚纵火',
           intro: '一名打手堵在车棚正门，火已经烧上篷布。你必须先放倒他，担架才抬得出来。',
-          enemies: [{ id: 's1551_street_thug', n: 1 }],
+          enemies: [
+            {
+              id: 's1551_street_thug',
+              n: 1
+            }
+          ],
           specials: [
             {
               id: 'terrain',
@@ -186,11 +195,6 @@ export const SCENES = {
           dc: 12,
           party: true,
           mods: [
-            {
-              if: 'party.viraj',
-              n: 1,
-              why: '老兵协助'
-            },
             {
               if: 'flag.oath_guard',
               n: 1,
@@ -326,11 +330,6 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
-            {
               if: "origin == 'clerk'",
               n: 1,
               why: '官署读写经验'
@@ -452,9 +451,10 @@ export const SCENES = {
         goto: 'a1_09',
         effects: [
           'gold -15',
-          'world shelter +1'
+          'world shelter +1',
+          'quest q_kamala start'
         ],
-        result: '她答应留下，把沿途需要查访的采购单交给你。'
+        result: '她答应留下照料病房，把沿途需要查访的采购单交给你，约好由你带回药商的答复。查访由两地分头去做，病床不收誓言的约定仍由你们共同承担。'
       }
     ],
     first: [
@@ -557,11 +557,6 @@ export const SCENES = {
           dc: 13,
           party: true,
           mods: [
-            {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
             {
               if: "origin == 'clerk'",
               n: 1,
@@ -885,11 +880,6 @@ export const SCENES = {
           party: true,
           mods: [
             {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
-            {
               if: "origin == 'clerk'",
               n: 1,
               why: '官署读写经验'
@@ -1203,9 +1193,10 @@ export const SCENES = {
           'world shelter +2',
           'world pressure +2',
           'companion -kamala',
-          'flag kamala_left'
+          'flag kamala_left',
+          'quest q_kamala fail'
         ],
-        result: '迦摩罗收起自己的药箱，留在学舍另开不收誓言的病床，不再随你出行。'
+        result: '迦摩罗收起药箱，另开不收誓言的病床，撤回与你共同查访的约定。她不再替这些条件作保，也不再接受你的行程安排。'
       }
     ]
   },

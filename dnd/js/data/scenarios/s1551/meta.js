@@ -605,7 +605,7 @@ export const META = {
       title: "病床不收誓言",
       desc: "保留迦摩罗不强迫患者归信的医疗原则。",
       stages: [
-        "与迦摩罗同行。",
+        "与迦摩罗约定查访药源，随队或分头照看病房。",
         "查明药物条件。",
         "拒绝将出院与宣誓绑定。"
       ],
@@ -862,7 +862,7 @@ export const META = {
       if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.seed_repaid",
       title: "还回去的种子",
       text: [
-        "上游村落按时收到种粮，下一季没有为战时借粮而荒废。村人知道这批种子是谁答应送回，也知道船主真的走完了那一程。"
+        "沿河的村庄按时收到种粮，下一季没有因战时短缺而荒废。村人知道这批种子是谁答应送回，也知道船主真的走完了那一程。"
       ]
     },
     {
@@ -971,7 +971,7 @@ export const META = {
       ]
     },
     {
-      if: "party.layena && flag.layena_family_safe",
+      if: "party.layena && (flag.layena_family_safe || flag.gd_won)",
       title: "莱耶娜的后来",
       text: [
         "她继续在各地传信，特意给不能飞的家人留出地面的路。"
@@ -985,7 +985,7 @@ export const META = {
       ]
     },
     {
-      if: "party.kamala && flag.clinic_free",
+      if: "!flag.kamala_left && quest.q_kamala > 0 && (flag.clinic_free || flag.gd_won)",
       title: "迦摩罗的后来",
       text: [
         "她的病房继续接收不同信仰的人，学生先学问伤处，再学认识药名。"
@@ -999,7 +999,7 @@ export const META = {
       ]
     },
     {
-      if: "party.sahrek && flag.sahrek_vouched",
+      if: "party.sahrek && (flag.sahrek_vouched || flag.gd_won)",
       title: "沙雷克的后来",
       text: [
         "他自己讲述信仰，也认真听见拒绝者的问题，书不再是替别人证明宽容的道具。"
@@ -1013,10 +1013,10 @@ export const META = {
       ]
     },
     {
-      if: "party.viraj && flag.viraj_comrades",
+      if: "party.viraj && (flag.viraj_comrades || flag.gd_won)",
       title: "毗罗阇的后来",
       text: [
-        "他与被接回的旧部共同教人守阵，训练的最后一课始终是怎样把伤者带回来。"
+        "{?flag.viraj_comrades:他与被接回的旧部共同教人守阵|他与能够自由来往的旧日同袍一起教人守阵}，训练的最后一课始终是怎样把伤者带回来。"
       ]
     },
     {
@@ -1052,6 +1052,13 @@ export const META = {
       title: "院子的四季",
       text: [
         "多年后，共市救护屋的树已遮住半个院子。你看着孩子离开、学成、回来探望，参与的是饭菜、屋顶和课程这些日常决定。人们仍记得你曾拦住军队，也知道可以敲门请你一起吃晚饭。"
+      ]
+    },
+    {
+      if: "origin == 'book' && visited.a1_01",
+      title: "留白的那一栏",
+      text: [
+        "共市的医者始终没有补上名册中的信仰栏。后来接诊的人增多，她请新来的学徒先问伤处，再问从哪条路来。她常用的药箱留在门边，经过的车夫知道，愿不愿念祷词都能在这里停下求医。"
       ]
     }
   ],
@@ -1098,7 +1105,7 @@ export const META = {
     sahrek_vouched: "已拒绝用沙雷克换通行并保护其发言权",
     school_open: "山路公共课程已为外来家庭保留座位",
     seed_debt: "战时使用过村民麦种，需要战后补还",
-    seed_repaid: "已将欠下或援助的种粮实际送回上游村落",
+    seed_repaid: "已将欠下或援助的种粮实际送回沿河村庄",
     uprising_scheme: "已听见郡陀揭管事借起义与撤军谋取军职的打算",
     viraj_comrades: "毗罗阇的旧部已从战阵中接回救护队",
     viraj_left: "玩家用旧部换通行后，毗罗阇留守旧部并离队",
@@ -1107,6 +1114,8 @@ export const META = {
     rw_patrol: "选择留下共同巡守与申诉办法，自己继续行医送药",
     rw_teachers: "选择亲自训练下一批共同护路人",
     gd_travel: "选择在神线胜利后继续旅行救助",
-    gd_stayed: "选择在神线胜利后留居共市救护院"
-  }
+    gd_stayed: "选择在神线胜利后留居共市救护院",
+    grain_testimony: "已收下村仓收条、粮袋结记与船主证言，可当面交叉核对。",
+    rw_god_prepared: "缺少准备时，神已补齐自愿援力并订立当前约定；三项准备持久成立，不表示过去的个人担保、付费或护卫行动已经发生。"
+  },
 };

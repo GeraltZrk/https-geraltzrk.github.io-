@@ -25,19 +25,7 @@ export const SCENES = {
         check: {
           skill: 'religion',
           dc: 10,
-          party: true,
-          mods: [
-            {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
-            {
-              if: "origin == 'clerk'",
-              n: 1,
-              why: '官署读写经验'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '教士改口请亲属靠近，站在后排的人也让出了一条路。',
@@ -83,14 +71,7 @@ export const SCENES = {
         check: {
           skill: 'insight',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.kamala',
-              n: 2,
-              why: '医者的判断'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '商人说出遇袭的经过，搬货人也明确要求按约付钱，两人终于能坐在同一张桌旁。',
@@ -125,19 +106,7 @@ export const SCENES = {
         check: {
           skill: 'religion',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
-            {
-              if: "origin == 'clerk'",
-              n: 1,
-              why: '官署读写经验'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '年轻教士翻出接纳的篇章，征募官承认自己的要求不在军令之中。',
@@ -178,7 +147,12 @@ export const SCENES = {
         combat: {
           title: '干沟护送',
           intro: '那名豺狼人掠路者拔出兵器越过车辙，朝车帘里的孩子伸手。你得挡住他，让车队穿过干沟。',
-          enemies: [{ id: 'vagrant_bandit', n: 1 }],
+          enemies: [
+            {
+              id: 'vagrant_bandit',
+              n: 1
+            }
+          ],
           specials: [
             {
               id: 'terrain',
@@ -235,11 +209,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -295,19 +264,7 @@ export const SCENES = {
         check: {
           skill: 'survival',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.layena',
-              n: 1,
-              why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '车辆被稳稳牵住，老人把孩子递出窗，你们再拆开压住门的轮轴。',
@@ -381,19 +338,7 @@ export const SCENES = {
         check: {
           skill: 'history',
           dc: 10,
-          party: true,
-          mods: [
-            {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
-            {
-              if: "origin == 'clerk'",
-              n: 1,
-              why: '官署读写经验'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你用沿途人的生活解释文字，听众开始自己提问，沙雷克逐一回答。',

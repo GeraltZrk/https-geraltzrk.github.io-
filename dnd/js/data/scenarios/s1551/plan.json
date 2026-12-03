@@ -335,6 +335,8 @@
     "rw_patrol",
     "rw_teachers",
     "gd_travel",
-    "gd_stayed"
+    "gd_stayed",
+    "grain_testimony",
+    "rw_god_prepared"
   ]
 }

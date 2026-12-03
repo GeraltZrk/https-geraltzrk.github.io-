@@ -179,12 +179,7 @@ export const SCENES = {
         result: '最后一处关卡也放开了被扣的家庭，军官不得再以遗漏的命令拖延。'
       }
     ],
-    first: [
-      'flag layena_family_safe',
-      'flag clinic_free',
-      'flag sahrek_vouched',
-      'flag viraj_comrades'
-    ]
+    first: []
   },
   gd_04: {
     id: 'gd_04',

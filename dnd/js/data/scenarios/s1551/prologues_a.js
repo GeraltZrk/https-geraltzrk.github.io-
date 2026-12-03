@@ -22,11 +22,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -91,11 +86,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -132,7 +122,12 @@ export const SCENES = {
         combat: {
           title: '木桥勒索',
           intro: '一名假关卡帮工把长杆横过来，手已经摸向车夫的腰袋。你得先放倒他，再让车夫把车推过滑湿的桥面。',
-          enemies: [{ id: 's1551_street_thug', n: 1 }],
+          enemies: [
+            {
+              id: 's1551_street_thug',
+              n: 1
+            }
+          ],
           specials: [
             {
               id: 'terrain',
@@ -183,19 +178,7 @@ export const SCENES = {
         check: {
           skill: 'intimidation',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.viraj',
-              n: 1,
-              why: '老兵协助'
-            },
-            {
-              if: 'flag.oath_guard',
-              n: 1,
-              why: '守卫共同支援'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你喊醒军士，帮工看见他带伤走出值房，松开了横杆。',
@@ -249,19 +232,7 @@ export const SCENES = {
         check: {
           skill: 'athletics',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.viraj',
-              n: 1,
-              why: '老兵协助'
-            },
-            {
-              if: 'flag.oath_guard',
-              n: 1,
-              why: '守卫共同支援'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你抓住他的手腕，把他送到车夫怀里，药箱随绳子拖上岸。',
@@ -335,19 +306,7 @@ export const SCENES = {
         check: {
           skill: 'survival',
           dc: 10,
-          party: true,
-          mods: [
-            {
-              if: 'party.layena',
-              n: 1,
-              why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你用桥梁和水井辨出路线，车夫不必再绕到满是盘查的大门。',
@@ -395,11 +354,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -478,11 +432,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -531,14 +480,7 @@ export const SCENES = {
         check: {
           skill: 'insight',
           dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'party.kamala',
-              n: 2,
-              why: '医者的判断'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你从学徒的犹豫里认出她知道地址，她终于答应送信。',
@@ -596,11 +538,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -658,11 +595,6 @@ export const SCENES = {
               if: 'rep.commons >= 2',
               n: 1,
               why: '受助者愿意作证'
-            },
-            {
-              if: 'flag.well_witness',
-              n: 1,
-              why: '保留下来的证人'
             }
           ]
         },
@@ -697,7 +629,12 @@ export const SCENES = {
         combat: {
           title: '西市追索',
           intro: '一名受雇打手追进巷口，要你交出带出火场的纸。你得把他挡在车外，药车才能从西市离开。',
-          enemies: [{ id: 's1551_street_thug', n: 1 }],
+          enemies: [
+            {
+              id: 's1551_street_thug',
+              n: 1
+            }
+          ],
           specials: [
             {
               id: 'terrain',
@@ -748,19 +685,7 @@ export const SCENES = {
         check: {
           skill: 'stealth',
           dc: 12,
-          party: true,
-          mods: [
-            {
-              if: 'party.layena',
-              n: 1,
-              why: '传信人的路感'
-            },
-            {
-              if: 'flag.ford_marked',
-              n: 1,
-              why: '已标明安全路'
-            }
-          ]
+          party: true
         },
         ok: {
           text: '你从晾布之间穿过去，追兵停错了巷口，药车已经转上大道。',
@@ -832,11 +757,6 @@ export const SCENES = {
           dc: 10,
           party: true,
           mods: [
-            {
-              if: 'party.sahrek',
-              n: 1,
-              why: '同伴熟悉教义'
-            },
             {
               if: "origin == 'clerk'",
               n: 1,

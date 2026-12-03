@@ -153,20 +153,28 @@ export const SCENES = {
             goto: 'p_tea_04',
             effects: [
               'flag p_tea_deck_held',
-              'xp 100'
+              'xp 100',
+              'unflag p_tea_warned',
+              'unflag p_tea_cargo_lost'
             ]
           },
           lose: {
             goto: 'p_tea_04',
             effects: [
               'hp 1',
-              'world trade -1'
+              'world trade -1',
+              'flag p_tea_cargo_lost',
+              'unflag p_tea_warned',
+              'unflag p_tea_deck_held'
             ]
           },
           fled: {
             goto: 'p_tea_04',
             effects: [
-              'world trade -1'
+              'world trade -1',
+              'flag p_tea_cargo_lost',
+              'unflag p_tea_warned',
+              'unflag p_tea_deck_held'
             ]
           },
           reward: [
@@ -188,14 +196,20 @@ export const SCENES = {
           text: '旁边的救援艇一起靠近，抢货者发现没人接受他们的说法，收回绳钩离开。',
           goto: 'p_tea_04',
           effects: [
-            'rep seafarers +1'
+            'rep seafarers +1',
+            'flag p_tea_warned',
+            'unflag p_tea_deck_held',
+            'unflag p_tea_cargo_lost'
           ]
         },
         fail: {
           text: '抢货者仍拖走了一只箱子，赶来的引水艇挡住后续的人。你们保住了舱口，代价是一部分货物。',
           goto: 'p_tea_04',
           effects: [
-            'world trade -1'
+            'world trade -1',
+            'flag p_tea_cargo_lost',
+            'unflag p_tea_deck_held',
+            'unflag p_tea_warned'
           ]
         }
       }
@@ -207,6 +221,18 @@ export const SCENES = {
     loc: '罗祆湾 · 长归号',
     date: '1750年8月12日',
     text: [
+      {
+        if: 'flag.p_tea_deck_held',
+        text: '抢货者被你赶回小船，水手收起断帆桁，重新把瓷器箱固定在船骨旁。闻澜见舱口已经守住，才让大家腾手接拖索。'
+      },
+      {
+        if: 'flag.p_tea_warned',
+        text: '救援艇仍守在低舷旁，刚才被你们当众劝退的抢货者已经划远。船员把收回的绳钩扔到一边，准备接拖索。'
+      },
+      {
+        if: 'flag.p_tea_cargo_lost',
+        text: '抢货者拖着瓷器箱逃向外海，引水艇挡住其余人，你们才得以回到舱口。闻澜叫水手先照看伤者，已经丢掉的货不能让救船再耽搁下去。'
+      },
       '岸上拖船终于到达，阿蒂拉在小艇上指挥人们把拖索绕过坚固的船骨。船医塞莉娜已经接走伤员，留在船上的水手必须在拖动时松开压住船腹的旧索。若顺序不对，断桅会再次砸到甲板上。',
       '闻澜站到你旁边，准备和你一起操作绞盘。你们可以按引水师的号令慢慢动，也可以先拆开最危险的连接点，让拖船少承受一些重量。没有人把这项工作当成漂亮的表演，所有目光都盯着拖索。'
     ],

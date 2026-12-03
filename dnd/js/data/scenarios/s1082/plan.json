@@ -430,6 +430,9 @@
     "xia_signal",
     "yiqing_found",
     "yiqing_left",
-    "yiqing_task_done"
+    "yiqing_task_done",
+    "a2_workers_withdrawn",
+    "a2_drivers_ransomed",
+    "velis_army_farm"
   ]
 }

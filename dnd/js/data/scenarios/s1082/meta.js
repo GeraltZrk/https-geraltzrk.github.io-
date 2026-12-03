@@ -913,7 +913,7 @@ export const META = {
       "divine": true,
       "art": "load_12",
       "text": [
-        "你亲手击败贾赫，使凤凰军团停止征服烟州。被占的地方恢复自主，仍在围城中的居民获救，天楼不再等待下一场攻城。",
+        "你亲手击败贾赫，使凤凰军团停止征服烟州。被占的地方恢复自主，受困的居民获救，天楼不再等待下一场攻城。",
         "贾赫当着亲卫承认停战。你把兵器交还给愿意回乡的人，把被征用的船交还船主，允许精灵居民选择留下。军旗失去支配家屋的权力，日光照到的每一处都有人能亲眼确认这一点。"
       ]
     }
@@ -998,7 +998,14 @@ export const META = {
       ]
     },
     {
-      "if": "flag.gd_won && !flag.rw_won",
+      "if": "flag.gd_won && !flag.rw_won && flag.gd_guardian",
+      "title": "神的胜利 · 1126年 · 托信的人",
+      "text": [
+        "港税与田界的事仍由各地自己议定。有人遇上强征或侵害，便托人带信来请你，你应了就去，事情了结便回，不替他们定下一次的价钱。主持议事的人已经换过几次，居民仍能公开质疑他们的决定。"
+      ]
+    },
+    {
+      "if": "flag.gd_won && !flag.rw_won && !flag.gd_guardian",
       "title": "神的胜利 · 1126年 · 轮值的人",
       "text": [
         "主持共同事务的人已经换过几次，受影响的居民仍能公开质疑新的决定。有人试图扩大自己的权力，其他人便拿出当年共同承担的办法，迫使他回到可以被监督的位置。"
@@ -1026,7 +1033,7 @@ export const META = {
       ]
     },
     {
-      "if": "!flag.velis_left && !flag.velis_task_done",
+      "if": "flag.met_velis && !flag.velis_left && !flag.velis_task_done",
       "title": "维利斯 · 仍在争取",
       "text": [
         "维利斯继续替伤兵争取土地，暂时靠工钱和军中给养生活。他愿承认你赢下的战斗，也会提醒人们哪些服役承诺仍未完成。"
@@ -1047,7 +1054,7 @@ export const META = {
       ]
     },
     {
-      "if": "!flag.yiqing_left && !flag.yiqing_task_done",
+      "if": "flag.met_yiqing && !flag.yiqing_left && !flag.yiqing_task_done",
       "title": "易青 · 仍在争取",
       "text": [
         "易青继续往返山门与乡村，把失散弟子的消息一一送回。学舍的保障仍不完整，她用实际的医治争取可以继续开门的地方。"
@@ -1068,7 +1075,7 @@ export const META = {
       ]
     },
     {
-      "if": "!flag.varuna_left && !flag.varuna_task_done",
+      "if": "flag.met_varuna && !flag.varuna_left && !flag.varuna_task_done",
       "title": "伐鲁纳 · 仍在争取",
       "text": [
         "伐鲁纳仍在教孩子，混合学舍的安排没有完全落实。他保留各家的联系，希望下一次能让课程不再依赖某位军官的临时许可。"
@@ -1089,7 +1096,7 @@ export const META = {
       ]
     },
     {
-      "if": "!flag.shenlian_left && !flag.shenlian_task_done",
+      "if": "flag.met_shenlian && !flag.shenlian_left && !flag.shenlian_task_done",
       "title": "沈莲 · 仍在争取",
       "text": [
         "沈莲继续造船，船坞权利仍有争议。她把工资结给每个工匠，也把尚未兑现的份额留作下一次谈判的理由。"

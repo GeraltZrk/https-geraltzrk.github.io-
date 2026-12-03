@@ -166,8 +166,8 @@ export const SCENES = {
             mods: [
               {
                 if: 'flag.craft_varila_aid',
-              n: 2,
-              why: '瓦丽拉扶稳车辕让你腾手推架'
+                n: 2,
+                why: '瓦丽拉扶稳车辕让你腾手推架'
               }
             ]
           },
@@ -505,8 +505,8 @@ export const SCENES = {
             mods: [
               {
                 if: 'flag.chain_gurzan_aid',
-              n: 2,
-              why: '古尔赞用撑船杆挡住看守'
+                n: 2,
+                why: '古尔赞用撑船杆挡住看守'
               }
             ]
           },

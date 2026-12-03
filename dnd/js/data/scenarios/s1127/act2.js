@@ -969,7 +969,7 @@ export const SCENES = {
         fail: {
           text: '看守拖延，接应者便在院外守了一夜，直到宫廷公开接待官批准放人。',
           effects: [
-          'flag sayi_family_safe',
+            'flag sayi_family_safe',
             'xp 5'
           ],
           goto: 'a2_15'

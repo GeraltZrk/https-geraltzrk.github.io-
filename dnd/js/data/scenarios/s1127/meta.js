@@ -790,6 +790,7 @@ export const META = {
         'flag city_watch',
         'flag local_mandate',
         'flag inner_route',
+        'flag sayi_family_safe',
         'flag rw_early',
         {
           if: '!party.seran && !flag.seran_left',

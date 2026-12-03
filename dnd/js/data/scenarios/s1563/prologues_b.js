@@ -136,8 +136,8 @@ export const SCENES = {
             mods: [
               {
                 if: 'flag.coast_sena_aid',
-              n: 2,
-              why: '瑟那指出被水冲松的支撑桩'
+                n: 2,
+                why: '瑟那指出被水冲松的支撑桩'
               }
             ]
           },

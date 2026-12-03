@@ -1,0 +1,83 @@
+
+## validate
+
+== data: 0 error(s)
+== s1082: 0 error(s), 1 warning(s)  {"godScenes":20,"scenes":114,"chars":22038,"choices":261,"checks":31,"fights":14,"endings":6,"origins":3,"factions":3,"premades":6,"companions":4,"codex":32,"flags":147}
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)
+  info  flags set but never read (46): ascended, p_legion_cart, p_legion_truth, p_xia_two_saved, p_xia_seed, p_xia_delegate, p_river_weighed, met_velis, met_yiqing, a1_command, a1_fort_taken, met_varuna, a1_terms, met_shenlian, a2_water_site, a2_timber_saved, velis_land_checked, a2_bridge_safe, rw_committed, a3_warehouse_saved, a3_boats_released, a3_captives_safe, a3_gate_taken, canon_committed, f_fire_cut, teren_subdued, f_teren_won, f_both_disarmed, f_public_store, rw_deployed, rw_guard_broken, rw_parley, rw_terms, rw_unhurt, rw_close, rw_withdrawn, rw_shared_rule, rw_limited_office, gd_hand, gd_banner …
+
+## autoplay
+
+== s1082: 120 runs, avg 140 steps, 556 fights (24 lost), end level ~7.3, coverage 114/114
+   endings: {"harbor":19,"sunbound":25,"witness":15,"free_cities":31,"charter":14,"imperial":16}
+   problems: 0
+
+## states
+
+PASS entry, pre-action deascend return, post-action preserved victory: a1_12
+PASS entry, pre-action deascend return, post-action preserved victory: a2_18
+PASS entry, pre-action deascend return, post-action preserved victory: a3_17
+PASS entry, pre-action deascend return, post-action preserved victory: f_02
+PASS permanent departure: velis
+PASS permanent departure: yiqing
+PASS permanent departure: varuna
+PASS permanent departure: shenlian
+PASS class-specific choice: a1_13 cleric
+PASS class-specific choice: a2_05 ranger
+PASS class-specific choice: a3_08 wizard
+PASS preparation gate: a2_18
+PASS preparation gate: a3_03
+PASS preparation gate: a3_17
+PASS mortal personal victory: 0
+PASS mortal personal victory: 1
+PASS mortal personal victory: 2
+PASS 114 scenes minimum prose length
+
+## prologues_a
+
+== s1082/prologues_a.js: 16 scenes (16 planned), 2564 字, 5 checks, 2 fights, 0 shops, 2 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 80 runs, 80 reached an exit)
+
+## prologues_b
+
+== s1082/prologues_b.js: 8 scenes (8 planned), 1336 字, 2 checks, 1 fights, 0 shops, 1 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## act1
+
+== s1082/act1.js: 22 scenes (22 planned), 3666 字, 8 checks, 3 fights, 1 shops, 2 rests, 神格反应 5 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## act2
+
+== s1082/act2.js: 22 scenes (22 planned), 3789 字, 7 checks, 3 fights, 1 shops, 3 rests, 神格反应 5 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## act3
+
+== s1082/act3.js: 18 scenes (18 planned), 3196 字, 6 checks, 3 fights, 1 shops, 2 rests, 神格反应 4 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## finale
+
+== s1082/finale.js: 12 scenes (12 planned), 2114 字, 2 checks, 1 fights, 1 shops, 2 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## rewrite_mortal
+
+== s1082/rewrite_mortal.js: 10 scenes (10 planned), 3416 字, 1 checks, 1 fights, 0 shops, 1 rests, 神格反应 0 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## rewrite_god
+
+== s1082/rewrite_god.js: 6 scenes (6 planned), 1957 字, 0 checks, 0 fights, 0 shops, 0 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 1, walk problems 0 (of 40 runs, 40 reached an exit)
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)

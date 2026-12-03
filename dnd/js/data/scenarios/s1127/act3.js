@@ -171,7 +171,7 @@ export const SCENES = {
         text: '击退强行夺仓的私兵，保住共同粮库',
         combat: {
           title: '中央粮仓争夺',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '副官带来的两名私兵执意夺仓，枪尖已经抵上台阶，身后是排队领饭的住户。你要击退他们，保住共同粮库。',
           enemies: [
             {
               id: 's1127_private_guard',
@@ -594,7 +594,7 @@ export const SCENES = {
         text: '击退擅自设关的骑手，释放路务工人',
         combat: {
           title: '南路擅权关卡',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名骑手拔刀拦在关口，扣着路务工人，坡下的家属都在等。你要击退他们，让工人带着工具离开关口。',
           enemies: [
             {
               id: 's1127_private_guard',
@@ -1103,7 +1103,7 @@ export const SCENES = {
         text: '击败挟持家属的私兵，拆除粮营',
         combat: {
           title: '粮营最后的私兵',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '冲在最前的两名私兵拔刀拦住营门，要挟持家属作撤离的筹码。你要击败他们，让营门后的人平安出来。',
           enemies: [
             {
               id: 's1127_private_guard',

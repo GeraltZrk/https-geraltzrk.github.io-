@@ -69,7 +69,7 @@ export const SCENES = {
         text: '击退擅自逐人的卫队，保住住户街',
         combat: {
           title: '新卫队越权',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名卫队队员提着刀，正要撞开住户街上最后一道院门，把人赶出去腾房。你要击退他们，保住被赶的住户。',
           enemies: [
             {
               id: 's1127_private_guard',

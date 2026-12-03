@@ -258,7 +258,7 @@ export const SCENES = {
         text: '登上拦截船，解除针对代表的威胁',
         combat: {
           title: '支河拦截',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '拦截船上的两名弓手已经把弩端平，对着载代表的渡船。你要登上船逼退他们，让代表们能平安赶去会谈。',
           enemies: [
             {
               id: 'archer',
@@ -706,7 +706,7 @@ export const SCENES = {
         text: '挡住换锁卫士，让缇娜留在自己的染坊',
         combat: {
           title: '染坊夺产',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名换锁的家族卫士拔刀拦在染坊门口，不让缇娜和工人靠近工资箱。你要挡住他们，让缇娜留在自己的染坊里。',
           enemies: [
             {
               id: 'man_at_arms',
@@ -1069,7 +1069,7 @@ export const SCENES = {
         text: '击退强闯住户的暴徒，保住混居街',
         combat: {
           title: '混居街袭击',
-          intro: '对方拔出了兵器，你们必须保住身后的通路。',
+          intro: '两名暴徒踢开混居街上精灵人家的院门，手里握着刀，要把住户赶出去。你要击退他们，先保住这些住户，再谈索偿。',
           enemies: [
             {
               id: 'man_at_arms',
@@ -1205,7 +1205,7 @@ export const SCENES = {
   },
   a2_18: {
     id: 'a2_18',
-    title: '没有皇后印章的信',
+    title: '没有凭证的信',
     loc: '巨港城传信房',
     date: '1137年秋',
     text: [

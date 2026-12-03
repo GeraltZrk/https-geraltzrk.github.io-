@@ -135,5 +135,33 @@ export const ENEMIES = {
         weight: 3
       }
     ]
+  },
+  s1563_hired_thug: {
+    id: 's1563_hired_thug',
+    name: '打手',
+    type: 'humanoid',
+    level: 1,
+    hp: 13,
+    ac: 12,
+    init: 2,
+    saves: { str: 3, dex: 3, con: 3, int: 1, wis: 1, cha: 0 },
+    ai: 'brute',
+    desc: '受雇看货、堵路的打手，举棍就打，却不肯为雇主拼命。',
+    xp: 50,
+    attacks: [{ name: '棍击', hit: 3, dmg: '1d6+2', type: 'bludgeoning', multi: 1, weight: 3 }]
+  },
+  s1563_yard_guard: {
+    id: 's1563_yard_guard',
+    name: '料场卫兵',
+    type: 'humanoid',
+    level: 1,
+    hp: 13,
+    ac: 12,
+    init: 2,
+    saves: { str: 3, dex: 3, con: 3, int: 1, wis: 1, cha: 0 },
+    ai: 'brute',
+    desc: '守料场的卫兵，只管按时开工，不愿为几根木料送命。',
+    xp: 50,
+    attacks: [{ name: '矛刺', hit: 3, dmg: '1d6+2', type: 'piercing', multi: 1, weight: 3 }]
   }
 };

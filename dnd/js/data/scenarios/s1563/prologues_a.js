@@ -152,12 +152,7 @@ export const SCENES = {
     combat: {
       title: '翻倒的货车',
       intro: '送窗片的货车在坡道上翻了，碎玻璃堵住通往码头的路。负责押运的人认定搬运工偷走了封条，几个打手抓着他的肩膀，把他推向车底散落的碎片。归潮号的船钟在下方催开船，货物晚到也会罚你。',
-      enemies: [
-        {
-          id: 'thug',
-          n: 2
-        }
-      ],
+      enemies: [{ id: 's1563_hired_thug', n: 1 }],
       fleeable: true,
       specials: [
         {
@@ -494,16 +489,7 @@ export const SCENES = {
     combat: {
       title: '跳板上的棍子',
       intro: '莫雷尔的看守发现人数不对，堵住归潮号跳板，要求船长交出躲进船上的人。船长说他们尚未签收任何工人，护卫便举棍打翻了他的油灯，火苗沿沥青缝向甲板爬去。',
-      enemies: [
-        {
-          id: 'thug',
-          n: 1
-        },
-        {
-          id: 'man_at_arms',
-          n: 1
-        }
-      ],
+      enemies: [{ id: 's1563_hired_thug', n: 1 }],
       fleeable: true,
       specials: [
         {

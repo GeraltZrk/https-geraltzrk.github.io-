@@ -178,12 +178,7 @@ export const SCENES = {
         combat: {
           title: '干沟护送',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'vagrant_bandit',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 'vagrant_bandit', n: 1 }],
           specials: [
             {
               id: 'terrain',

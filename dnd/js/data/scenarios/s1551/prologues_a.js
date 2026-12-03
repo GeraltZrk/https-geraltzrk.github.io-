@@ -132,12 +132,7 @@ export const SCENES = {
         combat: {
           title: '木桥勒索',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'thug',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 's1551_street_thug', n: 1 }],
           specials: [
             {
               id: 'terrain',
@@ -702,12 +697,7 @@ export const SCENES = {
         combat: {
           title: '西市追索',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'thug',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 's1551_street_thug', n: 1 }],
           specials: [
             {
               id: 'terrain',

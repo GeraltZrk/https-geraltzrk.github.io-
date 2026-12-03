@@ -521,12 +521,7 @@ export const SCENES = {
         combat: {
           title: '渡口夺船',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'merc_captain',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 'merc_captain', n: 1 }],
           specials: [
             {
               id: 'terrain',

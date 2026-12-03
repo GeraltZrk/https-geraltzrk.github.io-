@@ -28,5 +28,19 @@ export const ENEMIES = {
         text: '{name}从盾旁刺出长矛，逼你退离门口。'
       }
     ]
+  },
+  s1127_street_thug: {
+    id: 's1127_street_thug',
+    name: '打手',
+    type: 'humanoid',
+    level: 1,
+    hp: 13,
+    ac: 12,
+    init: 2,
+    saves: { str: 3, dex: 3, con: 3, int: 1, wis: 1, cha: 0 },
+    ai: 'brute',
+    desc: '受雇来搜查、拦路或逼人让步的打手，下手狠，却不肯为雇主拼命。',
+    xp: 50,
+    attacks: [{ name: '棍击', hit: 3, dmg: '1d6+2', type: 'bludgeoning', multi: 1, weight: 3 }]
   }
 };

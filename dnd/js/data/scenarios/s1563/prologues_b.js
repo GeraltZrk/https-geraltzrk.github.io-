@@ -122,16 +122,7 @@ export const SCENES = {
     combat: {
       title: '岸上的铁',
       intro: '料场边的卫兵拦住你，称先前搬走木料或渔具的行为妨碍了道路。他们要扣住瑟那作担保，直到工程按时完成。她身后的年轻渔民紧握铁矛，知道一旦在料场里流血，整个聚落都会被当作敌人。',
-      enemies: [
-        {
-          id: 'man_at_arms',
-          n: 1
-        },
-        {
-          id: 'archer',
-          n: 1
-        }
-      ],
+      enemies: [{ id: 's1563_yard_guard', n: 1 }],
       fleeable: true,
       specials: [
         {

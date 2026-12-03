@@ -137,12 +137,7 @@ export const SCENES = {
         combat: {
           title: '住户街搜查',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'thug',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 's1127_street_thug', n: 1 }],
           specials: [
             {
               id: 'terrain',
@@ -778,12 +773,7 @@ export const SCENES = {
         combat: {
           title: '市集威吓',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'thug',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 's1127_street_thug', n: 1 }],
           specials: [
             {
               id: 'terrain',

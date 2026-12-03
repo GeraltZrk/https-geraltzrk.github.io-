@@ -209,12 +209,7 @@ export const SCENES = {
         combat: {
           title: '上游桥关卡',
           intro: '对方拔出了兵器，你们必须保住身后的通路。',
-          enemies: [
-            {
-              id: 'thug',
-              n: 2
-            }
-          ],
+          enemies: [{ id: 's1127_street_thug', n: 1 }],
           specials: [
             {
               id: 'terrain',

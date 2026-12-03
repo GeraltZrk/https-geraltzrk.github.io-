@@ -57,5 +57,19 @@ export const ENEMIES = {
         text: '{name}从侧面挥刀逼近。'
       }
     ]
+  },
+  s1551_street_thug: {
+    id: 's1551_street_thug',
+    name: '打手',
+    type: 'humanoid',
+    level: 1,
+    hp: 13,
+    ac: 12,
+    init: 2,
+    saves: { str: 3, dex: 3, con: 3, int: 1, wis: 1, cha: 0 },
+    ai: 'brute',
+    desc: '受雇来勒索、追债或放火的打手，下手狠，却不肯为雇主拼命。',
+    xp: 50,
+    attacks: [{ name: '棍击', hit: 3, dmg: '1d6+2', type: 'bludgeoning', multi: 1, weight: 3 }]
   }
 };

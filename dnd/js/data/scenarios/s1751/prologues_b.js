@@ -8,7 +8,7 @@
 // p_wuhyun_04 不肯放松的手    同袍仍想解释缺额，另两名触雾民夫抬进棚。写经过、守夜，或[神]带走冷雾（设 p_wuhyun_god_healing、p_wuhyun_comrade_saved）。→ 05
 // p_wuhyun_05 吊货架下的雾    装车时蓝雾小灵（s1751_mistling×1）撞偏滑轮，特殊动作落隔帘，或割吊索放末箱。→ 06
 // p_wuhyun_06 打进链节的黑石  希纳加从坚墙赶来对单，内院锻棚见缺额黑石打进链节。读 p_wuhyun_god_healing。记箱号或请当军士重说。→ 07
-// p_wuhyun_07 上官不下的令    监运旗官拒扣人搜庙，军医问是否留下交稳伤员（读 p_wuhyun_god_healing）。可选检定对时刻；按点回营或留稳伤员（设 p_wuhyun_stayed_for_wounded、p_wuhyun_comrade_saved）。→ 08
+// p_wuhyun_07 上官不下的令    监运旗官拒扣人搜庙，军医问是否留下交稳伤员（读 p_wuhyun_god_healing）。可选检定对时刻，按点回营或留稳伤员（设 p_wuhyun_stayed_for_wounded、p_wuhyun_comrade_saved）。→ 08
 // p_wuhyun_08 随使团去天楼    16日随停火使团启程、19日抵天楼，希纳加同队。升 2 级，读 p_wuhyun_god_healing、p_wuhyun_stayed_for_wounded。送联络处或交老兵。→ a1_01
 //
 // 本文件未新增计划外局部标记。
@@ -75,7 +75,7 @@ export const SCENES = {
       {
         text: '请另一班军士复称并共同签名',
         effects: ['flag p_wuhyun_shortfall', 'gold -6'],
-        result: '你掏出六钱酒水钱请来棚外那班军士重新过秤，两班人当着随员的面在短缺记录上共同签了名。随员没再阻拦，只冷眼记下了你的姓名。',
+        result: '你掏出六钱补给民夫当误工钱，又请来棚外那班军士重新过秤，两班人当着随员的面在短缺记录上共同签了名。随员没再阻拦，只冷眼记下了你的姓名。',
         goto: 'p_wuhyun_03',
       },
     ],
@@ -95,8 +95,16 @@ export const SCENES = {
     choices: [
       {
         text: '把自己的绷带留下，帮军医稳住伤处',
-        effects: [{ if: 'item.bandage >= 1', then: ['item -bandage'], else: ['hp -2'] }, 'rep commons +1'],
-        result: '{?item.bandage >= 1:你解下随身带的干净绷带交给军医，帮着把同袍发冷的手腕一圈圈裹紧。|你身上没有现成绷带，只好撕下里衣充作布条，又徒手按住他抽搐的肩背，寒气顺着指尖钻进胳膊，冻得你半天缓不过劲。}',
+        if: 'item.bandage >= 1',
+        effects: ['item -bandage', 'rep commons +1'],
+        result: '你解下随身带的干净绷带交给军医，帮着把同袍发冷的手腕一圈圈裹紧。',
+        goto: 'p_wuhyun_04',
+      },
+      {
+        text: '撕下里衣当布条，帮军医稳住伤处',
+        if: 'item.bandage < 1',
+        effects: ['hp -2', 'rep commons +1'],
+        result: '你身上没有现成绷带，只好撕下里衣充作布条，又徒手按住他抽搐的肩背，寒气顺着指尖钻进胳膊，冻得你半天缓不过劲。',
         goto: 'p_wuhyun_04',
       },
       {
@@ -199,7 +207,7 @@ export const SCENES = {
     text: [
       '上午刚过辰时，鬼居的看庙总管希纳加·卡西拉从坚墙赶到剑虚寺。三米高的食人魔低头走进提货棚，语气客气而缓慢，说账面上的数目没有错，请你们随他进内院对照原单。内院石阶上，几名武僧正在收起布防用的细绳，墙面刻着两道交叉直线与一柄黑剑的旧浮雕。',
       '穿过回廊，一间冒着热气的锻棚敞着半扇门。几名工人正挥锤把漆黑的寇拉希碎块敲进烧红的铁链节里，棚角码着待用的料箱，上面的批号正与你们短缺的那一批紧紧相连。内院往下的阶口依然紧闭，对应剑虚寺的那颗宝石也仍未复亮。',
-      { if: 'flag.p_wuhyun_god_healing', text: '昨夜被你治好的同袍走在你身侧，一眼认出墙角那只箱底，当众指认前天冒出蓝雾的正是这一批货。' },
+      { if: 'flag.p_wuhyun_god_healing', text: '昨夜被你治好的同袍走在你身侧，一眼认出墙角那只箱底，当众指认昨天冒出蓝雾的正是这一批货。' },
       { if: 'is.hobgoblin', text: '你以旗官身份命他立刻交账并说明黑石去向。希纳加恭敬地低头递出领用簿，按字面拆开每一条差事，称这些链节全属看庙护具，账目合法。' },
       { if: '!is.hobgoblin', text: '你指着锻砧上的黑石质问缺额去向。希纳加不慌不忙地翻开领用簿，称这批材料登记为看庙护具，数目分毫不差。' },
       { speaker: '希纳加·卡西拉', text: '账上每一块黑石都有去处，打成链节也是为了看庙护具。单子在这里，诸位尽可核对。' },

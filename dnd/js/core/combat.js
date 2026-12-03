@@ -719,10 +719,11 @@ function enemyAct(ctx, u) {
     if (!ar.hit) { logLine(c, `${u.name}用${atk.name}攻击${target.name}：${rollText(ar)}，未命中。`, 'miss'); continue; }
     const dmg = R.rollDice(atk.dmg || '1', {}, { crit: ar.crit }).total + diff.dmg + (upas.dmg || 0);
     logLine(c, `${u.name}用${atk.name}攻击${target.name}：${rollText(ar)}，${ar.crit ? '重击！' : '命中。'}`, ar.crit ? 'hit crit' : 'hit');
-    dealDamage(ctx, u, target, Math.max(1, dmg), atk.type || 'slashing');
+    const dealt = dealDamage(ctx, u, target, Math.max(1, dmg), atk.type || 'slashing');
     if (atk.extra && alive(target)) dealDamage(ctx, u, target, R.rollDice(atk.extra.dmg).total, atk.extra.type);
     if (atk.apply && alive(target)) tryApply(ctx, u, target, atk.apply);
-    if (atk.lifesteal) healUnit(ctx, u, Math.floor(dmg / 2), null);
+    // heal from the damage that actually landed: nothing when the target is immune, shielded or protected by the invincibility cheat
+    if (atk.lifesteal && dealt > 0) healUnit(ctx, u, Math.floor(dealt / 2), null);
   }
 }
 

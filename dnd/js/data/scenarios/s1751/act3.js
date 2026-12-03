@@ -280,7 +280,7 @@ export const SCENES = {
     choices: [
       { text: '去高堤守住已经安排的退路', effects: ['flag rescue_dyke', 'unflag rescue_boats'], result: '你把长绳沿石阶拉好，让背孩子的人先走，腾出一段能回身接人的堤路。', goto: 'a3_13' },
       { text: '随小艇接低处的人', effects: ['flag rescue_boats', 'unflag rescue_dyke'], result: '你上了接人的小艇，把绳头在腕边绕稳，让船户贴着还能认出的巷口划。', goto: 'a3_13' },
-      { text: '让烟河停下，由我改写这场洪水', tag: '神', if: 'is.god', effects: ['flag gd_mid', 'flag gd_from_a3', 'unflag gd_early', 'unflag gd_late', 'unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_f'], goto: 'gd_01' },
+      { text: '独自上堤，让烟河和锁它的人一起停手', tag: '神', if: 'is.god', effects: ['flag gd_mid', 'flag gd_from_a3', 'unflag gd_early', 'unflag gd_late', 'unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_f'], goto: 'gd_01' },
     ],
   },
   a3_13: {

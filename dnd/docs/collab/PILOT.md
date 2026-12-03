@@ -113,6 +113,12 @@ Claude 审完大纲，把意见写在 `dnd/docs/design/s1751/bible_review.md`。
 | `rewrite_mortal.js` | 第 12 节，凡人改写线 | Astra |
 | `rewrite_god.js` | 第 13 节，神的改写线 | Astra |
 
+发给 Neon 的两个序章文件，要附上 Claude 打好的资料包 `协作资料包-s1751-序章.zip`，并在那段话最前面加一句：
+
+```
+附件是协作资料包，里面有仓库的快照和这次任务要用的原始资料。请先读压缩包根目录的“先读我.md”。
+```
+
 图鉴发给 Neon，附上 Claude 打好的资料包 `协作资料包-s1751-图鉴.zip`：
 
 ```

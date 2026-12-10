@@ -1,0 +1,27 @@
+{
+  "mortalEnding": "accord",
+  "divineEnding": "fourth",
+  "mortalEntries": [
+    "f_03",
+    "f_06"
+  ],
+  "godEntries": [
+    "a1_18",
+    "a2_17",
+    "a3_18",
+    "a4_17",
+    "f_03",
+    "f_06d",
+    "f_09",
+    "f_10"
+  ],
+  "prepFlags": [
+    "rw_table_marks",
+    "rw_gurzan_word",
+    "rw_deep_marker"
+  ],
+  "premise": "灰元 1444 年，人类英雄科琳和兽人大酋长杜坎森同死在东坎诺的卡斯托纳斯城，玩家是各营凑出的收尸队的一员，此后二十八年替没人肯埋的死者料理后事，到 1472 年，杜坎森的儿子古尔赞带着十四个氏族、一万一千人打了回来，而诸神之王卡斯特洛斯早已死去的真相也握在收尸队手里。凡人改写线：玩家不守城，推着板车出南门，在两军之间亲手让古尔赞认输，二十七家在门板桌上立下《共约》重建东坎诺，玩家再当着泛神会议说出神王的死讯，当场定下神位，后世没有为它打宗教战争。神的改写线：玩家一个人让十四个氏族立誓，让全境的锁链同时打开、焦土一季返青，再过海给先王主丧，坐上空了一千四百年的神位，成为诸神之王。",
+  "cast": "古尔赞·熊心（杜坎森幼子，独眼独臂，披巨熊灰吻的皮，对手）。碎剑者的先锋酋长（斧缠红布，专断兵器）。杜什（食狗者酋长，骑座狼，只想放火）。洛朗（剑之誓约头领，法师骑士，收魂入罐）。洛萨恩·蓝牙（科琳塔尔大团长，半兽人）。阿罗莎·伐橡者（科琳旧部，兽人）。卡莉斯塔·黑塔和父亲卡莱昂（伯爵联盟）。多米尼克（科琳教立教人）。阿德安神殿大主祭。阿格拉多斯教团老妇。奥特拉克元老之孙（晨星会）。马布格（抬过尸的老兵）。贾尔蒙、基尔杜姆、贝尔格拉克（矮人）。瓦丽娜（死灵法师）。蒂尔达（帝国书记）。黑枝亲王、伊什塔努姆（神的线）。同伴：乌什卡（兽人，懂葬仪）、阿坦（神王的小祭司）、妮克西（地精商贩）、加莱尔（精灵编年史家）。",
+  "reachMortal": "node tools/reach.mjs s1444 accord --mortal --via=rw_01 --want=rw_table_marks,rw_gurzan_word,rw_deep_marker,pixiebury_warned,groundhawk_deed,korgus_rite,goblins_hidden,rose_chain_freed,parents_buried_deep,bilge_graves,adenn_damesear,rite_done,wall_rubbed --up=room --down=unburied",
+  "reachGod": "node tools/reach.mjs s1444 fourth --god --via=gd_01"
+}

@@ -1,0 +1,188 @@
+$ node tools/validate.mjs s1563
+== data: 0 error(s)
+== s1563: 0 error(s), 1 warning(s)  {"godScenes":19,"scenes":114,"chars":23289,"choices":202,"checks":30,"fights":16,"endings":6,"origins":3,"factions":3,"premades":6,"companions":4,"codex":33,"flags":133}
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)
+  info  flags set but never read (85): ascended, origin_craft, origin_chain, origin_coast, met_varila, met_gurzan, met_nikki, met_talren, craft_window, craft_petition, won_p_craft_05, craft_passengers, chain_ship, chain_medicine, chain_refused, chain_delayed, chain_family, chain_decoy, won_p_chain_05, chain_crew, chain_landed, promised_family, coast_loan, coast_diagnosis, coast_repaid, won_p_coast_04, coast_tracks, coast_berth, coast_laws, promised_groves, a1_review, a1_testimony, won_a1_07, a1_terms, a1_island_news, a1_guard_limit, a1_frenzy_known, a1_grove_promise, won_a1_16, a1_roots_restored …
+
+$ node tools/autoplay.mjs s1563
+== s1563: 120 runs, avg 148 steps, 1227 fights (90 lost), end level ~7.5, coverage 114/114
+   endings: {"exile":28,"dawn":18,"commons":20,"harbor":23,"groves":20,"unbroken":11}
+   problems: 0
+
+$ node tools/check-part.mjs s1563 prologues_a.js
+== s1563/prologues_a.js: 16 scenes (16 planned), 2611 字, 6 checks, 2 fights, 0 shops, 0 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 80 runs, 80 reached an exit)
+
+$ node tools/check-part.mjs s1563 prologues_b.js
+== s1563/prologues_b.js: 8 scenes (8 planned), 1360 字, 3 checks, 1 fights, 0 shops, 0 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 act1.js
+== s1563/act1.js: 22 scenes (22 planned), 4130 字, 10 checks, 3 fights, 1 shops, 2 rests, 神格反应 4 场
+   专属内容场景数：出身 1，阵营 1，职业 2，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 act2.js
+== s1563/act2.js: 22 scenes (22 planned), 4087 字, 11 checks, 3 fights, 1 shops, 3 rests, 神格反应 4 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 2
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 act3.js
+== s1563/act3.js: 18 scenes (18 planned), 3479 字, 11 checks, 4 fights, 1 shops, 3 rests, 神格反应 5 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 finale.js
+== s1563/finale.js: 12 scenes (12 planned), 2242 字, 2 checks, 1 fights, 0 shops, 1 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 rewrite_mortal.js
+== s1563/rewrite_mortal.js: 10 scenes (10 planned), 3314 字, 3 checks, 2 fights, 0 shops, 1 rests, 神格反应 0 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+$ node tools/check-part.mjs s1563 rewrite_god.js
+== s1563/rewrite_god.js: 6 scenes (6 planned), 2066 字, 0 checks, 0 fights, 0 shops, 0 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 1, walk problems 0 (of 40 runs, 40 reached an exit)
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)
+
+$ node work/new-campaigns/aelnar/verify.mjs
+凡人同局 craft/civic: unbroken，实际战斗 9，无作弊
+凡人同局 craft/discipline: unbroken，实际战斗 9，无作弊
+凡人同局 craft/neighbor: unbroken，实际战斗 9，无作弊
+凡人同局 chain/civic: unbroken，实际战斗 9，无作弊
+凡人同局 chain/discipline: unbroken，实际战斗 9，无作弊
+凡人同局 chain/neighbor: unbroken，实际战斗 9，无作弊
+凡人同局 coast/civic: unbroken，实际战斗 9，无作弊
+凡人同局 coast/discipline: unbroken，实际战斗 9，无作弊
+凡人同局 coast/neighbor: unbroken，实际战斗 9，无作弊
+神入口 a1_18: 凡化前未完成可返回原场
+神入口 a1_18: gd_01完成后5个凡化节点均到dawn
+神入口 a2_18: 凡化前未完成可返回原场
+神入口 a2_18: gd_01完成后5个凡化节点均到dawn
+神入口 a3_14: 凡化前未完成可返回原场
+神入口 a3_14: gd_01完成后5个凡化节点均到dawn
+神入口 f_05: 凡化前未完成可返回原场
+神入口 f_05: gd_01完成后5个凡化节点均到dawn
+零准备神进入凡人线，立即凡化：补备永久保留，实战通关unbroken
+零金币 a2_12: 仍有保护同伴与居民的体力代价选项
+零金币 a3_08: 仍有保护同伴与居民的体力代价选项
+每幕战斗/检定/神反应：{"a1":{"checks":7,"fights":3,"god":4},"a2":{"checks":8,"fights":3,"god":4},"a3":{"checks":7,"fights":4,"god":4}}
+PASS 21 targeted reports
+
+
+# 独立验收最终检查
+
+## validate
+
+== data: 0 error(s)
+== s1563: 0 error(s), 1 warning(s)  {"godScenes":19,"scenes":114,"chars":23428,"choices":203,"checks":30,"fights":16,"endings":6,"origins":3,"factions":3,"premades":6,"companions":4,"codex":33,"flags":134}
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)
+  info  flags set but never read (85): ascended, origin_craft, origin_chain, origin_coast, met_varila, met_gurzan, met_nikki, met_talren, craft_window, craft_petition, won_p_craft_05, craft_passengers, chain_ship, chain_medicine, chain_refused, chain_delayed, chain_family, chain_decoy, won_p_chain_05, chain_crew, chain_landed, promised_family, coast_loan, coast_diagnosis, coast_repaid, won_p_coast_04, coast_tracks, coast_berth, coast_laws, promised_groves, a1_review, a1_testimony, won_a1_07, a1_terms, a1_island_news, a1_guard_limit, a1_frenzy_known, a1_grove_promise, won_a1_16, a1_roots_restored …
+
+## autoplay
+
+== s1563: 120 runs, avg 148 steps, 1227 fights (90 lost), end level ~7.5, coverage 114/114
+   endings: {"exile":28,"dawn":18,"commons":20,"harbor":23,"groves":20,"unbroken":11}
+   problems: 0
+
+## states
+
+PASS standard array liandiel
+PASS standard array varian
+PASS standard array ura
+PASS standard array dag
+PASS standard array miv
+PASS standard array rean
+PASS standard array varila
+PASS standard array gurzan
+PASS standard array nikki
+PASS standard array talren
+PASS zero cash 1HP three-preparation gate craft civic
+PASS actual mortal full run craft civic 9
+PASS zero cash 1HP three-preparation gate craft discipline
+PASS actual mortal full run craft discipline 9
+PASS zero cash 1HP three-preparation gate craft neighbor
+PASS actual mortal full run craft neighbor 9
+PASS zero cash 1HP three-preparation gate chain civic
+PASS actual mortal full run chain civic 9
+PASS zero cash 1HP three-preparation gate chain discipline
+PASS actual mortal full run chain discipline 9
+PASS zero cash 1HP three-preparation gate chain neighbor
+PASS actual mortal full run chain neighbor 9
+PASS zero cash 1HP three-preparation gate coast civic
+PASS actual mortal full run coast civic 9
+PASS zero cash 1HP three-preparation gate coast discipline
+PASS actual mortal full run coast discipline 9
+PASS zero cash 1HP three-preparation gate coast neighbor
+PASS actual mortal full run coast neighbor 9
+PASS permanent companion departure varila
+PASS permanent companion departure gurzan
+PASS permanent companion departure nikki
+PASS permanent companion departure talren
+PASS 1HP guaranteed method and final combat defeat fallback 0
+PASS 1HP guaranteed method and final combat defeat fallback 1
+PASS 1HP guaranteed method and final combat defeat fallback 2
+PASS god pre-action return and immediate post-action deascend a1_18
+PASS god pre-action return and immediate post-action deascend a2_18
+PASS god pre-action return and immediate post-action deascend a3_14
+PASS god pre-action return and immediate post-action deascend f_05
+PASS local miracle commit and persistent rescue
+PASS combat threat persists until player acts
+PASS stale canon flags excluded from rewrite rw_won
+PASS stale canon flags excluded from rewrite gd_won
+PASS 33 codex entries card C
+ALL INDEPENDENT STATE CHECKS PASSED
+
+## part-prologues_a
+
+== s1563/prologues_a.js: 16 scenes (16 planned), 2611 字, 6 checks, 2 fights, 0 shops, 0 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 80 runs, 80 reached an exit)
+
+## part-prologues_b
+
+== s1563/prologues_b.js: 8 scenes (8 planned), 1360 字, 3 checks, 1 fights, 0 shops, 0 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-act1
+
+== s1563/act1.js: 22 scenes (22 planned), 4130 字, 10 checks, 3 fights, 1 shops, 2 rests, 神格反应 4 场
+   专属内容场景数：出身 1，阵营 1，职业 2，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-act2
+
+== s1563/act2.js: 22 scenes (22 planned), 4178 字, 11 checks, 3 fights, 1 shops, 3 rests, 神格反应 4 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 2
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-act3
+
+== s1563/act3.js: 18 scenes (18 planned), 3501 字, 11 checks, 4 fights, 1 shops, 3 rests, 神格反应 5 场
+   专属内容场景数：出身 1，阵营 1，职业 1，种族 1
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-finale
+
+== s1563/finale.js: 12 scenes (12 planned), 2242 字, 2 checks, 1 fights, 0 shops, 1 rests, 神格反应 2 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-rewrite_mortal
+
+== s1563/rewrite_mortal.js: 10 scenes (10 planned), 3314 字, 3 checks, 2 fights, 0 shops, 1 rests, 神格反应 0 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 0, walk problems 0 (of 40 runs, 40 reached an exit)
+
+## part-rewrite_god
+
+== s1563/rewrite_god.js: 6 scenes (6 planned), 2092 字, 0 checks, 0 fights, 0 shops, 0 rests, 神格反应 1 场
+   专属内容场景数：出身 0，阵营 0，职业 0，种族 0
+   errors 0, warnings 1, walk problems 0 (of 40 runs, 40 reached an exit)
+  warn  scene gd_01: every choice is conditional/once — make sure one always remains (autoplay will confirm)

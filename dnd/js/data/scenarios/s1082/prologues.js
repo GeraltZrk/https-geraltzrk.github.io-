@@ -1099,7 +1099,7 @@ export const SCENES = {
         combat: {
           title: '抢走工具的人',
           intro: '那人抱着木匣跑出棚子，听见脚步声回头，把木匣往怀里一夹，剔骨刀横在身前。',
-          enemies: [{ id: 'cutpurse', name: '撬棚的闲汉' }],
+          enemies: [{ id: 'vagrant_bandit', name: '撬棚的闲汉' }],
           allies: [{ id: 'village_militia', name: '学徒小树' }],
           specials: [
             {

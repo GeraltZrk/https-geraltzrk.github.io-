@@ -6,8 +6,6 @@
 
 https://geraltzrk.github.io/https-geraltzrk.github.io-/dnd/
 
-这个网址要等游戏合并到 GitHub Pages 使用的分支以后才打得开，见最后一节。
-
 ## iPhone 和 iPad
 
 1. 用 Safari 打开上面的网址。微信里打开的不行，别的浏览器也不行。

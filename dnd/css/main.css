@@ -255,6 +255,16 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 @media (min-width: 1000px) { .play { grid-template-columns: minmax(0, 1fr) 320px; padding: 18px 18px 30px; } }
 .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-size: 13.500px; color: var(--gold-hi); background: linear-gradient(#27323a, #1b2227); border: 1px solid var(--gold-lo); border-radius: 2px; }
 .topbar .where { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--serif); letter-spacing: .06em; }
+/* On a phone long names go to a second line. A god carries a title as well: place and purse above, date and title below. */
+@media (max-width: 699px) {
+  .topbar { flex-wrap: wrap; gap: 2px 10px; }
+  .topbar .where { flex: 1 1 auto; max-width: 100%; }
+  .topbar .when { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; font-size: 12.500px; }
+  .topbar.god .where { flex: 1 1 calc(100% - 90px); }
+  .topbar.god .coin { order: 1; }
+  .topbar.god .when { order: 2; flex: 1 1 50%; min-width: 0; }
+  .topbar.god .chip, .topbar.god .muted { order: 3; }
+}
 .topbar .when { color: var(--text); font-family: var(--serif); white-space: nowrap; }
 .topbar .coin { display: inline-flex; align-items: center; gap: 4px; color: #f3dc9a; white-space: nowrap; }
 .event { align-self: start; overflow: hidden; }

@@ -1,4 +1,4 @@
-{"format":1,"version":"bfb6cdd98692","date":"2026-12-22","total":42210442,"files":[
+{"format":1,"version":"102c72cb5979","date":"2026-12-22","total":42211039,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1059,7 +1059,7 @@
 {"p":"assets/ui/icon-192.png","s":12311,"h":"571feff386ad685658d9f8cddef0ef3e5e75cabe59ec189a1ffd6eb8c4c600c6"},
 {"p":"assets/ui/icon-512.png","s":44647,"h":"82797d97f058bad80fe9f7801fa48af5db9f7773a6fd8d9165e49de4aa58e2b4"},
 {"p":"assets/ui/icon-maskable-512.png","s":50136,"h":"dd24b7fd9361818b9f88a0e7238dca54679fb0719e767107506c96b357e4dda9"},
-{"p":"css/main.css","s":39481,"h":"88b8241ac2efd7bd91c99c3f9e09af43fc004a01ba1249d433be4d7a8d53c6f8"},
+{"p":"css/main.css","s":40041,"h":"8476da81e9bcde438d248d998f60e91c70809a4ca539ce71e62c7a21e9f34179"},
 {"p":"index.html","s":2227,"h":"6ed9884bd16abb587b153dffc31ef0a9cb61c527bbda4dcb32b91bebd28a9f03"},
 {"p":"js/app.js","s":6838,"h":"46ac7d8500a6f85f2a409bb5bdbed9d1e3c778abbcd8d581075478610dcbbb0c"},
 {"p":"js/core/combat.js","s":49393,"h":"63fe5e72f1eb2e715844b8db4f031e06aa941164383c00942eec565a0d623b88"},
@@ -1369,7 +1369,7 @@
 {"p":"js/ui/newgame.js","s":22819,"h":"611399b4e7e4e3a0117194b2fe1f1337dd0463773d5a08b214dc20c66c5c3245"},
 {"p":"js/ui/offline.js","s":16661,"h":"c2fbce70985f900524a29b07ac7110b6e071bdc8424d78676bb0261403bf9ee0"},
 {"p":"js/ui/panels.js","s":17502,"h":"29ae7eae40c427dead58e1efc2c6b9ffe102124767fb48dccb441be4787180d0"},
-{"p":"js/ui/play.js","s":20137,"h":"049720e66dbeed10b127284afb86d44d07714637f39095d77b0abc2400583e00"},
+{"p":"js/ui/play.js","s":20174,"h":"1bf5b0816acb42dd28763eb73b59b75c44249b0c3c242cecd66bf158c9e7b9d7"},
 {"p":"js/ui/stale.js","s":2388,"h":"148a408f5b2e52f12c8e609885edde7619a19c6a4ee35432e57ebeb073424632"},
 {"p":"js/ui/system.js","s":7403,"h":"a2b04d160e944b7cf0c6ea8956ff547696f19f365b855492cd7e237f219215ed"},
 {"p":"js/ui/title.js","s":2300,"h":"8478a441896b3f1e0fb200f9aca236d3abd7c26fe4082e6afe9d88243d2c9f51"},

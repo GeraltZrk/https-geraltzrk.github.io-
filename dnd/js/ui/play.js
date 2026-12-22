@@ -30,7 +30,7 @@ export function renderPlay(app) {
 
 function topbar(app) {
   const st = app.engine.state;
-  return h('div', { class: 'topbar' },
+  return h('div', { class: 'topbar' + (st.cheats.ascended ? ' god' : '') },
     h('span', { class: 'where' }, st.location || app.scenario.title),
     h('span', { class: 'when' }, st.date || ''),
     st.cheats.ascended ? h('span', { class: 'chip gold', title: '神格' }, icon('star', 13), divineTitle(st)) : null,

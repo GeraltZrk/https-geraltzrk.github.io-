@@ -890,7 +890,18 @@
   "t_x_liz",
   "t_x_gate",
   "t_x_eve_chair",
+  "t_x_dom_hand",
+  "t_x_06c",
   "c35_b",
-  "gc05_b"
+  "gc05_b",
+  "t_x_oldorc",
+  "t_x_st_orc",
+  "t_x_st_widow",
+  "t_x_st_boy",
+  "t_x_gz_saved",
+  "t_x_gz_kick",
+  "t_x_paint",
+  "t_x_poison",
+  "t_w05_m"
  ]
 }

@@ -97,6 +97,7 @@ export class App {
   /** Continue a save. Returns true, false (could not be read) or 'stale' (the campaign has changed; a notice is on screen). */
   async resume(state) {
     if (!state) { toast('无法读取。存档可能已损坏或被删除。', 'bad'); return false; }
+    const before = { engine: this.engine, scenario: this.scenario, screen: this.screen, params: this.params };
     try {
       const scenario = await this.loadScenario(state.scenario);
       if (State.saveProblem(state, scenario)) {
@@ -112,7 +113,9 @@ export class App {
     } catch (e) {
       if (e.quiet) return false;
       console.error(e);
-      toast('读取失败：' + e.message, 'bad');
+      // A damaged save can fail while it is being drawn: go back to where the player was, not to an empty page.
+      if (this.engine !== before.engine) { this.engine = before.engine; this.scenario = before.scenario; this.show(before.screen, before.params); }
+      toast('读取失败。这个存档的内容已经损坏。', 'bad');
       return false;
     }
   }

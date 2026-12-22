@@ -1,14 +1,16 @@
 // Service worker: offline play.
 //
 // Two layers.
-// 1. Runtime cache. Code and pages come from the network first, the saved copy is used when there is no network.
-//    Pictures come from the cache first and refresh in the background.
+// 1. Runtime cache, while there is no full package. Code and pages come from the network first, the saved copy is
+//    used when there is no network. Pictures come from the cache first and refresh in the background.
 // 2. Full package. The page asks for it. offline-manifest.json (tools/build-offline.mjs) lists every file with its
 //    size and hash. Files are stored under their hash, so an update fetches only what changed, a half-finished
 //    download is simply continued, and the switch to the new version is one write at the very end.
 //
-// A page that was opened from the package keeps getting its code from the package, and a page that was opened from
-// the network gets copies of that same version when the network drops. Old and new modules are never mixed on purpose.
+// Once the package is complete the game always opens from it, with or without a network. A weak signal cannot slow the
+// start down, and the player has one version, so a save made at home also opens on the plane. New versions come in only
+// through the panel. If the package has lost a file and the site no longer has that version, the next start uses the
+// network until the package has been downloaded again. Old and new modules are never mixed on purpose.
 const SCOPE = new URL('./', self.location.href);
 const PREFIX = 'anbdnd-';               // other games may live on the same origin: touch only our own caches
 const RUNTIME = PREFIX + 'runtime';
@@ -20,6 +22,7 @@ const CORE = ['index.html', 'css/main.css', 'js/app.js', 'manifest.webmanifest']
 const PARALLEL = 6;
 const TRIES = 4;
 const FILE_TIMEOUT = 45000;
+const LIST_TIMEOUT = 15000;
 
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',
@@ -50,8 +53,10 @@ async function writeMeta(name, value) {
 }
 
 const index = (m) => { if (m && !m.map) Object.defineProperty(m, 'map', { value: new Map(m.files.map((f) => [f.p, f])) }); return m; };
-const notes = {};                       // name -> promise of a manifest ("ready": the finished package, "net": what the site serves now)
-const note = (name) => (notes[name] = notes[name] || readMeta(name).then(index));
+// The manifest of the finished package. "Not there" is never remembered: one failed read of the cache must not hide
+// the package for as long as this worker lives.
+let readyNote = null;
+async function ready() { if (!readyNote) { const m = await readMeta('ready'); if (m && !readyNote) readyNote = index(m); } return readyNote; }
 
 // Where each open page got its code from: 'pkg' or 'net'.
 let modes = null;
@@ -82,7 +87,7 @@ async function fromStore(file) {
   if (!file) return null;
   return (await (await caches.open(STORE)).match(fileKey(file.h))) || null;
 }
-const fromPackage = async (path) => { const m = await note('ready'); return m ? fromStore(m.map.get(path)) : null; };
+const fromPackage = async (path) => { const m = await ready(); return m ? fromStore(m.map.get(path)) : null; };
 const fromRuntime = async (path) => (await (await caches.open(RUNTIME)).match(urlOf(path), { ignoreSearch: true })) || null;
 async function fromLegacy(path) {
   for (const k of await caches.keys()) {
@@ -95,8 +100,7 @@ async function fromLegacy(path) {
 }
 /** Best local copy for a page that was opened from the network. */
 async function localCopy(path) {
-  const net = await note('net');
-  return (net && await fromStore(net.map.get(path))) || (await fromRuntime(path)) || (await fromPackage(path)) || fromLegacy(path);
+  return (await fromRuntime(path)) || (await fromPackage(path)) || fromLegacy(path);
 }
 function save(e, path, res) {
   if (res.status !== 200) return res;
@@ -106,50 +110,62 @@ function save(e, path, res) {
 }
 const timed = (promise, ms) => (ms ? Promise.race([promise, sleep(ms).then(() => { throw new Error('timeout'); })]) : promise);
 
-/** Remember which version the site serves right now, to find matching copies if the network drops later. */
-async function noteNet() {
-  if (!(await note('ready'))) return;
-  const m = await fetchManifest().catch(() => null);
-  const old = await note('net');
-  if (!m || (old && old.version === m.version)) return;
-  notes.net = Promise.resolve(index(m));
-  await writeMeta('net', m).catch(() => {});
-}
+/** The page shown when there is neither a network nor a saved copy. */
+const nothingHere = () => new Response(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>没有网络</title></head>
+<body style="margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:#0c1418;color:#e8dfc8;font:16px/1.7 -apple-system,sans-serif">
+<b style="font-size:20px">现在没有网，游戏还没下载到这台设备上</b><span>连上网打开一次，在标题画面点“离线游玩”，下载离线包。以后断网也能玩。</span>
+<button onclick="location.reload()" style="font:inherit;padding:10px 26px;color:#1b1408;background:#c9a565;border:0;border-radius:4px">再试一次</button></body></html>`,
+{ status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 async function handlePage(e, path) {
-  const ready = await note('ready');
-  if (!ready || self.navigator.onLine !== false) {
-    try {
-      const res = await timed(fetch(e.request), ready ? 4000 : 0);
-      if (res.status < 500 || !ready) {
-        await setMode(e.resultingClientId, 'net');
-        e.waitUntil(noteNet());
-        return save(e, path, res);
-      }
-    } catch { /* no network */ }
+  const pkg = await ready();
+  const skip = pkg && (await readMeta('skip')) === pkg.version;
+  if (pkg && !skip) {
+    const packed = await fromPackage(path);
+    if (packed) { await setMode(e.resultingClientId, 'pkg'); return packed; }
   }
+  try {
+    const res = await timed(fetch(e.request), pkg ? 4000 : 0);
+    // With a package at hand only a proper page counts: not an error page, not the login page of a hotel network.
+    if (res.status === 200 || !pkg) {
+      await setMode(e.resultingClientId, 'net');
+      return save(e, path, res);
+    }
+  } catch { /* no network */ }
   const packed = await fromPackage(path);
   if (packed) { await setMode(e.resultingClientId, 'pkg'); return packed; }
-  return (await localCopy(path)) || Response.error();
+  return (await localCopy(path)) || nothingHere();
+}
+
+/** The package has lost a code file (the system may have cleared it). Put it back if the site still has the same version. */
+async function mend(file) {
+  const res = await timed(fetch(urlOf(file.p), { cache: 'no-cache' }), 10000);
+  if (res.status !== 200) throw new Error(String(res.status));
+  const buf = await res.arrayBuffer();
+  const headers = { 'Content-Type': typeOf(file.p) };
+  if ((await sha256(buf)) === file.h) await (await caches.open(STORE)).put(fileKey(file.h), new Response(buf, { headers })).catch(() => {});
+  else await writeMeta('skip', (await ready()).version).catch(() => {});
+  return new Response(buf, { headers });
 }
 
 async function handleCode(e, path) {
-  const ready = await note('ready');
-  if (ready && (await modeOf(e.clientId)) === 'pkg') { const r = await fromPackage(path); if (r) return r; }
+  const pkg = await ready();
+  if (pkg && (await modeOf(e.clientId)) === 'pkg') {
+    const r = await fromPackage(path);
+    if (r) return r;
+    const file = pkg.map.get(path);
+    if (file) { try { return await mend(file); } catch { return (await localCopy(path)) || Response.error(); } }
+  }
   try {
-    const res = await timed(fetch(e.request), ready ? 10000 : 0);
+    const res = await timed(fetch(e.request), pkg ? 10000 : 0);
     if (res.status === 200) return save(e, path, res);
     return (await localCopy(path)) || res;
   } catch { return (await localCopy(path)) || Response.error(); }
 }
 
 async function handleAsset(e, path) {
-  const ready = await note('ready');
-  if (ready) {
-    const m = ((await modeOf(e.clientId)) === 'net' && await note('net')) || ready;
-    const r = await fromStore(m.map.get(path));
-    if (r) return r;
-  }
+  const packed = await fromPackage(path);
+  if (packed) return packed;
   const cached = await fromRuntime(path);
   const fresh = fetch(e.request).then((res) => save(e, path, res));
   if (cached) { e.waitUntil(fresh.catch(() => {})); return cached; }
@@ -168,11 +184,19 @@ class PackageError extends Error { constructor(code, detail = '') { super(code +
 
 async function fetchManifest(signal) {
   let res;
-  try { res = await fetch(`${SCOPE.href}${MANIFEST}?t=${Date.now()}`, { cache: 'no-store', signal }); } catch { throw new PackageError('network'); }
+  const one = new AbortController();
+  const stop = () => one.abort();
+  if (signal) signal.addEventListener('abort', stop);
+  const timer = setTimeout(stop, LIST_TIMEOUT);
+  let text;
+  try {
+    res = await fetch(`${SCOPE.href}${MANIFEST}?t=${Date.now()}`, { cache: 'no-store', signal: one.signal });
+    text = await res.text();
+  } catch { throw new PackageError(signal && signal.aborted ? 'cancelled' : 'network'); } finally { clearTimeout(timer); if (signal) signal.removeEventListener('abort', stop); }
   if (res.status === 404) throw new PackageError('manifest', '404');
   if (res.status !== 200) throw new PackageError('network', String(res.status));
   let m;
-  try { m = await res.json(); } catch { throw new PackageError('manifest', 'json'); }
+  try { m = JSON.parse(text); } catch { throw new PackageError('manifest', 'json'); }
   const ok = m && m.format === 1 && m.version && Array.isArray(m.files) && m.files.length
     && m.files.every((f) => f && typeof f.p === 'string' && /^[0-9a-f]{64}$/.test(f.h) && Number.isInteger(f.s))
     && m.files.some((f) => f.p === 'index.html');
@@ -273,9 +297,8 @@ async function runJob(j) {
     const left = missingFrom(manifest, await storedHashes());
     if (left.length) throw new PackageError('quota', `${left.length} missing`);
     await writeMeta('ready', manifest);
-    notes.ready = Promise.resolve(index(manifest));
-    await writeMeta('net', manifest);
-    notes.net = notes.ready;
+    readyNote = index(manifest);
+    await (await caches.open(META)).delete(metaKey('skip')).catch(() => {});
     await cleanUp(manifest);
     j.state = 'done';
   } catch (err) {
@@ -299,15 +322,15 @@ async function cleanUp(manifest) {
 }
 
 async function status() {
-  const ready = await note('ready');
+  const pkg = await ready();
   const have = await storedHashes();
-  const missing = ready ? missingFrom(ready, have).length : 0;
+  const missing = pkg ? missingFrom(pkg, have).length : 0;
   return {
-    ready: !!ready && missing === 0,
-    broken: !!ready && missing > 0,
-    version: ready ? ready.version : null, date: ready ? ready.date || '' : '',
-    total: ready ? ready.total : 0, count: ready ? ready.files.length : 0,
-    partial: !ready && have.size > 0,
+    ready: !!pkg && missing === 0,
+    broken: !!pkg && missing > 0,
+    version: pkg ? pkg.version : null, date: pkg ? pkg.date || '' : '',
+    total: pkg ? pkg.total : 0, count: pkg ? pkg.files.length : 0,
+    partial: !pkg && have.size > 0,
     job: job ? publicJob(job) : null,
   };
 }
@@ -334,8 +357,8 @@ self.addEventListener('message', (e) => {
     reply((async () => {
       if (job) { job.abort.abort(); await job.promise; }
       const c = await caches.open(META);
-      await c.delete(metaKey('ready')); await c.delete(metaKey('net'));
-      delete notes.ready; delete notes.net;
+      await c.delete(metaKey('ready')); await c.delete(metaKey('skip'));
+      readyNote = null;
       await caches.delete(STORE);
       return true;
     })());

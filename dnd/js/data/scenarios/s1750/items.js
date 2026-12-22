@@ -21,7 +21,7 @@ export const ITEMS = {
     id: 'river_ward', name: '护河结', desc: '卡鲁尼亚纳庙里求来的绳结，系在手腕上。寒冷伤害减半。', value: 70,
     slot: 'trinket', passives: { resist: ['cold'] },
   },
-  s1750_three_crowns: { id: 's1750_three_crowns', name: '三枚金冠', desc: '雷诺在刑场上买你的钱。刽子手不敢收，三枚金冠掉在地上，是你自己捡起来的。', value: 0, quest: true },
+  s1750_three_crowns: { id: 's1750_three_crowns', name: '三枚金冠', desc: '雷诺在刑场上买你的钱。刽子手不敢收，最后落到了你自己手里。', value: 0, quest: true },
   s1750_last_crown: { id: 's1750_last_crown', name: '剩下的一枚金冠', desc: '三枚里剩下的那一枚。另外两枚压在雷诺的眼睛上。', value: 0, quest: true },
   s1750_crooked_nail: {
     id: 's1750_crooked_nail', name: '钉歪的钉子', desc: '雷诺钉了一辈子钉子，只有这颗是歪的。戴着它，体质豁免有优势，受到的治疗多 2 点。', value: 0,

@@ -1,0 +1,348 @@
+// s1750 / rewrite_r3.js: scene data.
+export const SCENES = {
+  rw_w_01: {
+    id: 'rw_w_01',
+    title: '接着钉',
+    chapter: '改写 · 离三月三日还有两天 · 十倍赔付',
+    loc: '长归号',
+    date: '1751年3月1日夜',
+    first: ['world redsilk =10', 'quest q_route_w stage 4'],
+    text: ['（待写）'],
+    choices: [
+      { text: '把塞莉娜抱出来：蛋糕里那一口，你去让他睡着', once: true, result: '（待写）' },
+      { text: '捞回锤子塞给闻澜：三年前你没敢掀盖子，这次你来钉', once: true, result: '（待写）' },
+      { text: '带上达耶大娘那罐粥', effects: ['flag rww_token_soup'], result: '（待写）', goto: 'rw_w_02' },
+      { text: '带上伊芙拉的一根羽毛', effects: ['flag rww_token_feather'], result: '（待写）', goto: 'rw_w_02' },
+      { text: '带上闻澜的怀表', effects: ['flag rww_token_watch'], result: '（待写）', goto: 'rw_w_02' },
+    ],
+  },
+  rw_w_02: {
+    id: 'rw_w_02',
+    title: '她的旗舰下面',
+    loc: '公司大锚地',
+    date: '1751年3月2日',
+    text: ['（待写）'],
+    choices: [
+      {
+        text: '憋住气学死人，让刀尖在你脸上划',
+        check: { abil: 'con', dc: 15, adv: 'flag.rww_token_watch' },
+        ok: { text: '（待写）', goto: 'rw_w_03' },
+        fail: { text: '（待写）', effects: ['damage 2d6'], goto: 'rw_w_03' },
+      },
+      { text: '隔着木板敲三长两短', result: '（待写）', goto: 'rw_w_03' },
+      {
+        text: '从缝里伸手抓住他的手腕，把他的手按在你脸上的白瓷上',
+        check: { skill: 'intimidation', dc: 14, adv: 'flag.rww_token_watch' },
+        ok: { text: '（待写）', goto: 'rw_w_03' },
+        fail: { text: '（待写）', goto: 'rw_w_03' },
+      },
+    ],
+  },
+  rw_w_03: {
+    id: 'rw_w_03',
+    title: '怕最后一次',
+    loc: '海底',
+    date: '1751年3月3日辰时',
+    first: ['flag rw_won', 'flag rw_w_won'],
+    text: ['（待写）'],
+    choices: [
+      { text: '黑的地方', if: '!flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['flag rw_w_03_x1'], result: '（待写）' },
+      { text: '没有人记得你', if: '!flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['flag rw_w_03_x1'], result: '（待写）' },
+      { text: '别人因为你死', if: '!flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['flag rw_w_03_x1'], result: '（待写）' },
+      { text: '变成雷诺那样的人', if: '!flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['flag rw_w_03_x1'], result: '（待写）' },
+      { text: '不睁眼，听那个人把话说完', if: 'flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['flag rw_w_03_x2'], result: '（待写）' },
+      { text: '睁开眼睛：假的，都是假的', if: 'flag.rw_w_03_x1 && !flag.rw_w_03_x2', once: true, effects: ['damage 2d6'], result: '（待写）' },
+      {
+        text: '撑住，风还不够大',
+        tag: '怕',
+        if: 'flag.rw_w_03_x2',
+        check: { abil: 'con', dc: 16, adv: 'flag.celine_tested', mods: [{ if: 'flag.rww_token_feather', n: 2, why: '伊芙拉的羽毛' }] },
+        ok: {
+          text: '（待写）',
+          effects: [
+            {
+              if: '!is.god',
+              then: [
+                'world porcelain +1',
+                {
+                  if: '!flag.lost_ear',
+                  then: ['flag lost_ear'],
+                  else: [
+                    {
+                      if: '!flag.lost_salt',
+                      then: ['flag lost_salt'],
+                      else: [
+                        {
+                          if: '!flag.lost_fingers',
+                          then: ['flag lost_fingers'],
+                          else: [{ if: '!flag.lost_back', then: ['flag lost_back'], else: [{ if: '!flag.lost_scar', then: ['flag lost_scar'] }] }],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          goto: 'rw_w_03b',
+        },
+        fail: {
+          text: '（待写）',
+          effects: [
+            'damage 3d6',
+            {
+              if: '!is.god',
+              then: [
+                'world porcelain +1',
+                {
+                  if: '!flag.lost_ear',
+                  then: ['flag lost_ear'],
+                  else: [
+                    {
+                      if: '!flag.lost_salt',
+                      then: ['flag lost_salt'],
+                      else: [
+                        {
+                          if: '!flag.lost_fingers',
+                          then: ['flag lost_fingers'],
+                          else: [{ if: '!flag.lost_back', then: ['flag lost_back'], else: [{ if: '!flag.lost_scar', then: ['flag lost_scar'] }] }],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          goto: 'rw_w_03b',
+        },
+      },
+      {
+        text: '把你讲给玛丽安听过的那件事，从头再想一遍',
+        tag: '怕',
+        if: 'flag.rw_w_03_x2 && flag.a1_fear_book',
+        effects: [
+          {
+            if: '!is.god',
+            then: [
+              'world porcelain +1',
+              {
+                if: '!flag.lost_ear',
+                then: ['flag lost_ear'],
+                else: [
+                  {
+                    if: '!flag.lost_salt',
+                    then: ['flag lost_salt'],
+                    else: [
+                      {
+                        if: '!flag.lost_fingers',
+                        then: ['flag lost_fingers'],
+                        else: [{ if: '!flag.lost_back', then: ['flag lost_back'], else: [{ if: '!flag.lost_scar', then: ['flag lost_scar'] }] }],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        result: '（待写）',
+        goto: 'rw_w_03b',
+      },
+    ],
+  },
+  rw_w_03b: {
+    id: 'rw_w_03b',
+    title: '晴天里的风',
+    loc: '海面',
+    text: ['（待写）'],
+    choices: [
+      { text: '朝外面喊：把人都捞上来！', effects: ['flag rww_fished', 'world saved +1'], result: '（待写）', goto: 'rw_w_04' },
+      { text: '把玛丽安从栏杆后面拎过来，放在你旁边：坐，从这里看得清楚', effects: ['flag rww_mar_watched'], result: '（待写）', goto: 'rw_w_04' },
+      { text: '让风托住她的旗舰，端端正正搁到沙洲上：这条我要了', effects: ['flag rww_flagship'], result: '（待写）', goto: 'rw_w_04' },
+    ],
+  },
+  rw_w_04: {
+    id: 'rw_w_04',
+    title: '蛋糕里有人哭',
+    loc: '广场',
+    date: '1751年3月3日',
+    text: ['（待写）'],
+    choices: [
+      { text: '敲敲蛋糕：别哭了。我在外面', once: true, result: '（待写）' },
+      { text: '起钉，把他拉出来', effects: ['flag fate_spare'], result: '（待写）', goto: 'rw_w_05' },
+      { text: '小声念完十八个名字，让他咬碎嘴里那包毒药', effects: ['flag fate_kill'], result: '（待写）', goto: 'rw_w_05' },
+      { text: '叫十八家人上来定', effects: ['flag fate_people'], result: '（待写）', goto: 'rw_w_05' },
+      { text: '告诉他：清样泡烂了，最后一行没有了，你走吧', effects: ['flag fate_free'], result: '（待写）', goto: 'rw_w_05' },
+    ],
+  },
+  rw_w_05: {
+    id: 'rw_w_05',
+    title: '账平了',
+    loc: '旧商站柜台',
+    date: '1751年3月4日',
+    first: [
+      { if: 'origin == \'company\'', then: ['quest q_kin_company done'] },
+      { if: 'origin == \'estuary\'', then: ['quest q_kin_estuary done'] },
+      { if: 'origin == \'tea\'', then: ['quest q_kin_tea done'] },
+    ],
+    text: ['（待写）'],
+    choices: [
+      { text: '还差一笔：三千条命，按十倍写欠条，抬头写国王', once: true, result: '（待写）' },
+      {
+        text: '把四百一十二颗钉子倒在柜台上：我钉的，一颗算一口',
+        if: 'origin == \'company\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_thimble', then: ['item +s1750_thimble'] }],
+      },
+      {
+        text: '当众起开母亲的棺材，念里面那张装船单',
+        if: 'origin == \'estuary\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_lamp_wick', then: ['item +s1750_lamp_wick'] }],
+      },
+      {
+        text: '把哥哥的棺盖立在柜台上：阿远不在你的单子上，是你加的',
+        if: 'origin == \'tea\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_brother_lid', then: ['item +s1750_brother_lid'] }],
+      },
+      { text: '送她进多林那间装反了锁的金库', effects: ['flag mar_locked'], result: '（待写）', goto: 'rw_w_06' },
+      { text: '罚她挨家敲三千户人家的门，亲口说是她淹死的', effects: ['flag mar_visits'], result: '（待写）', goto: 'rw_w_06' },
+      { text: '把她装进归乡棺，活着送回洛伦特', effects: ['flag mar_home'], result: '（待写）', goto: 'rw_w_06' },
+    ],
+  },
+  rw_w_06: {
+    id: 'rw_w_06',
+    title: '来意',
+    loc: '洛伦泰内，血酒河',
+    date: '1751年6月初',
+    first: ['quest q_route_w done'],
+    text: ['（待写）'],
+    choices: [
+      { text: '“索赔。”把第一张欠条贴在桥墩上', if: '!flag.rw_w_06_x', once: true, effects: ['flag rw_w_06_x'], result: '（待写）' },
+      { text: '“送人回家。”把三千口空棺材的盖子全掀开', if: '!flag.rw_w_06_x', once: true, effects: ['flag rw_w_06_x'], result: '（待写）' },
+      { text: '“请坐，先听我算账。”搬一把椅子放在船头', if: '!flag.rw_w_06_x', once: true, effects: ['flag rw_w_06_x'], result: '（待写）' },
+      { text: '请达耶大娘点火，烧掉特许状', if: 'flag.rw_w_06_x', effects: ['flag rww_fire_daya'], result: '（待写）', goto: 'rw_w_end' },
+      { text: '请闻澜点火，烧掉特许状', if: 'flag.rw_w_06_x', effects: ['flag rww_fire_wenlan'], result: '（待写）', goto: 'rw_w_end' },
+      { text: '请艾洛蒂点火，烧掉特许状', if: 'flag.rw_w_06_x', effects: ['flag rww_fire_elodie'], result: '（待写）', goto: 'rw_w_end' },
+      { text: '自己点火，烧掉特许状', if: 'flag.rw_w_06_x', effects: ['flag rww_fire_self'], result: '（待写）', goto: 'rw_w_end' },
+    ],
+  },
+  rw_w_end: {
+    id: 'rw_w_end',
+    title: '十倍赔付',
+    enter: ['flag fin_tenfold'],
+    text: ['全罗祆湾最后一张保单，在那年冬天付清。付钱的人是洛伦特国王，付的是御厨房的银勺子。拿到勺子的老渔夫把它挂在船头，一辈子没有用过。', '（待写）'],
+    ending: 'tenfold',
+  },
+  gd_w_01: {
+    id: 'gd_w_01',
+    title: '海退下去了',
+    chapter: '改写 · 都是顺风',
+    loc: '巨港城外海',
+    first: [{ if: 'is.god', then: ['flag kin_saved', 'flag elodie_free', { if: 'flag.gd_from_a1', then: ['quest q_route_w start'] }] }],
+    text: ['（待写）'],
+    choices: [
+      { text: '都下来，自己走上岸', if: 'is.god', result: '（待写）', goto: 'gd_w_02' },
+      { text: '棺材是你们沉的，你们去开', if: 'is.god', result: '（待写）', goto: 'gd_w_02' },
+      { text: '走到旗舰前面，伸手把它扶正：下来说话', if: 'is.god', result: '（待写）', goto: 'gd_w_02' },
+      {
+        text: '从水里走上来，先回去',
+        if: '!is.god && flag.gd_from_a1',
+        goto: 'a1_13',
+        effects: ['unflag rt_c', 'unflag rt_s', 'unflag rt_w', 'unflag gd_from_a1'],
+        result: '（待写）',
+      },
+      { text: '海没有动。回船上去', if: '!is.god && flag.gd_from_a2', goto: 'a2w_07', effects: ['unflag gd_from_a2'], result: '（待写）' },
+      { text: '海没有动。先去广场', if: '!is.god && flag.gd_from_f', goto: 'f_w_02', effects: ['unflag gd_from_f'], result: '（待写）' },
+      { text: '海没有动。回去想别的办法', if: '!is.god', goto: 'a3w_09', effects: ['unflag gd_from_a3'], result: '（待写）' },
+    ],
+  },
+  gd_w_02: {
+    id: 'gd_w_02',
+    title: '拼好他',
+    loc: '露出来的海底，高庙',
+    text: ['（待写）'],
+    choices: [
+      { text: '吃吧，带头举手的那几个', effects: ['flag gdw_eat'], result: '（待写）', goto: 'gd_w_03' },
+      { text: '你自己挑', effects: ['flag gdw_choose'], result: '（待写）', goto: 'gd_w_03' },
+      { text: '先别管他们，走，玩去', effects: ['flag gdw_play'], result: '（待写）', goto: 'gd_w_03' },
+    ],
+  },
+  gd_w_03: {
+    id: 'gd_w_03',
+    title: '海不托枪',
+    loc: '罗祆湾口',
+    first: ['flag gd_won', 'flag gd_w_won'],
+    text: ['（待写）'],
+    choices: [
+      { text: '走上旗舰，坐到最大的那门炮上：先扔这门', result: '（待写）', goto: 'gd_w_04' },
+      { text: '跟女提督讲价：一门炮，换一寸水', result: '（待写）', goto: 'gd_w_04' },
+      { text: '叫河神下去接着', result: '（待写）', goto: 'gd_w_04' },
+      { text: '把手放在河神头上，由你来说，他来做', if: '!is.god', result: '（待写）', goto: 'gd_w_04' },
+    ],
+  },
+  gd_w_04: {
+    id: 'gd_w_04',
+    title: '求你还一场风',
+    loc: '巨港城码头',
+    text: ['（待写）'],
+    choices: [
+      { text: '叫那个粮商自己躺进去试试', once: true, result: '（待写）' },
+      { text: '朝两条对开的船各吹一口气', once: true, result: '（待写）' },
+      { text: '挠一挠河神的下巴，让他打呼噜', once: true, result: '（待写）' },
+      { text: '雷诺：让他躺着，他说他欠那十八个人的', effects: ['flag fate_kill'], result: '（待写）', goto: 'gd_w_05' },
+      { text: '雷诺：给他一条小船，回来的人一个一个由他送到家门口', effects: ['flag fate_spare'], result: '（待写）', goto: 'gd_w_05' },
+      { text: '雷诺：叫那十八家人来定', effects: ['flag fate_people'], result: '（待写）', goto: 'gd_w_05' },
+      { text: '雷诺：你走吧，往哪边开都是顺风', effects: ['flag fate_free'], result: '（待写）', goto: 'gd_w_05' },
+      { text: '雷诺：叫艾洛蒂替他写今年的风历，只许写晴', effects: ['flag fate_spare', 'flag gdw_almanac'], result: '（待写）', goto: 'gd_w_05' },
+    ],
+  },
+  gd_w_05: {
+    id: 'gd_w_05',
+    title: '底舱没有人了',
+    loc: '长归号',
+    first: [
+      'quest q_route_w done',
+      { if: 'origin == \'company\'', then: ['quest q_kin_company done'] },
+      { if: 'origin == \'estuary\'', then: ['quest q_kin_estuary done'] },
+      { if: 'origin == \'tea\'', then: ['quest q_kin_tea done'] },
+    ],
+    text: ['（待写）'],
+    choices: [
+      {
+        text: '四百一十二个人排着队，从你手里接过自己那颗钉子',
+        if: 'origin == \'company\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_thimble', then: ['item +s1750_thimble'] }],
+      },
+      {
+        text: '去灯塔下面，等母亲自己把钉子拔出来',
+        if: 'origin == \'estuary\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_lamp_wick', then: ['item +s1750_lamp_wick'] }],
+      },
+      {
+        text: '冲着舱口爬上来的人叫一声哥',
+        if: 'origin == \'tea\'',
+        once: true,
+        result: '（待写）',
+        effects: [{ if: '!item.s1750_brother_lid', then: ['item +s1750_brother_lid'] }],
+      },
+      { text: '站上货箱，叫全船唱《送客歌》，唱到最响，喊：停！', result: '（待写）', goto: 'gd_w_end' },
+    ],
+  },
+  gd_w_end: {
+    id: 'gd_w_end',
+    title: '都是顺风',
+    enter: ['flag fin_fair_wind'],
+    text: ['后来的水手都不会逆风行船了，因为没有逆风。老船长跟年轻人讲当年抢风的本事，年轻人只当他吹牛。只有海面偶尔翻起一道白脊梁，老船长就脱帽，年轻人也跟着脱帽，不知道为什么，反正脱帽以后鱼特别多。', '（待写）'],
+    ending: 'fair_wind',
+  },
+};

@@ -7,6 +7,8 @@
     "test": "node tools/test-core.mjs",
     "validate": "node tools/validate.mjs",
     "autoplay": "node tools/autoplay.mjs",
+    "offline": "node tools/build-offline.mjs",
+    "test:offline": "node tools/test-pack.mjs && node tools/test-offline.mjs",
     "serve": "python3 -m http.server 8765"
   }
 }

@@ -20,7 +20,7 @@ export const ITEMS = {
   },
   sealed_will: {
     id: 'sealed_will', name: '封缄的遗诏', relic: true, value: 0,
-    desc: '老国王里凯恩的遗诏，封蜡是旧议会的样式。上面有一条，叫九岁的里卡德进寝殿陪他过夜。',
+    desc: '老国王里凯恩的遗诏，封蜡是旧议会的样式。上面有一条，命九岁的里卡德进寝殿替他守夜。',
   },
   throwstone: {
     id: 'throwstone', name: '掷石', relic: true, value: 0,

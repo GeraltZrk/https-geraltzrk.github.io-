@@ -29,7 +29,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---- a plain static server that can be stopped and slowed, and that writes down what was asked for ----
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/manifest+json', webp: 'image/webp', png: 'image/png' };
 class Site {
-  constructor(dir, base = '/') { this.dir = dir; this.base = base; this.port = 0; this.log = []; this.break = null; this.delay = 0; this.wrap = null; this.sockets = new Set(); }
+  constructor(dir, base = '/') { this.dir = dir; this.base = base; this.port = 0; this.log = []; this.break = null; this.delay = 0; this.wrap = null; this.cache = 'max-age=600'; this.sockets = new Set(); }
   async start() {
     this.server = http.createServer(async (req, res) => {
       const url = new URL(req.url, 'http://x');
@@ -43,7 +43,7 @@ class Site {
       if (!f.startsWith(this.dir) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404).end('not found'); return; }
       let body = fs.readFileSync(f);
       if (p === 'index.html' && this.wrap) body = this.wrap(body.toString());
-      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': 'max-age=600' }).end(body);
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': this.cache }).end(body);
     });
     this.server.on('connection', (s) => { this.sockets.add(s); s.on('close', () => this.sockets.delete(s)); });
     await new Promise((r) => this.server.listen(this.port, '127.0.0.1', r));
@@ -62,7 +62,12 @@ function watch(page) {
   page.on('console', (m) => { if (m.type() === 'error') w.problems.push('console ' + m.text().slice(0, 160)); });
   return w;
 }
-const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+const wide = [];                        // screens that are broader than the phone
+const shot = async (page, name) => {
+  const over = await page.evaluate(() => { const b = document.querySelector('.modal-body'); return document.documentElement.scrollWidth > innerWidth + 1 || !!(b && b.scrollWidth > b.clientWidth + 1); });
+  if (over) wide.push(name);
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + '.png') });
+};
 
 /** Load every picture the page shows right now. Returns [number, addresses of broken ones]. */
 const pictures = (page, seen) => page.evaluate(async (known) => {
@@ -143,7 +148,7 @@ async function playThree(page, w, label, picks = [0, 5, 11]) {
 
 const openPanel = async (page) => { await page.locator('.title-menu .btn', { hasText: '离线游玩' }).click(); await page.waitForSelector('.modal-box'); };
 const closePanel = (page) => page.locator('.modal-head .icon-btn').last().click();
-const iphone = { ...devices['iPhone 13'], defaultBrowserType: undefined };
+const iphone = { ...devices['iPhone 13'], viewport: { width: 360, height: 700 }, defaultBrowserType: undefined };   // a narrow phone
 delete iphone.defaultBrowserType;
 /** Pretend to be opened from the home-screen icon. */
 const asIcon = (ctx) => ctx.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { value: true }); });
@@ -185,6 +190,7 @@ if (ONLY.includes('package')) {
   await asIcon(ctx);
   const page = await ctx.newPage();
   const w = watch(page);
+  site.cache = 'no-store';                 // the browser's own cache must not help from here on
   // Something an earlier version left behind, and a cache of another game on the same address.
   await page.goto(url);
   await page.evaluate(async () => { await (await caches.open('anbdnd-v2')).put('./index.html', new Response('old')); await (await caches.open('othergame-v1')).put('./x', new Response('x')); });
@@ -195,11 +201,48 @@ if (ONLY.includes('package')) {
   await sleep(300);
   await shot(page, 'panel-icon-start');
 
+  // the page was seen online once, but nothing was downloaded: a start without a network must say so
+  await sleep(300);
+  await site.stop();
+  await page.reload();
+  await page.waitForSelector('text=现在没有网', { timeout: 15000 }).catch(() => {});
+  check('no package, no network: the page says what to do', /没有网|网络中断/.test(await page.locator('body').innerText()), (await page.locator('body').innerText()).split('\n')[0]);
+  await shot(page, 'start-without-package');
+  await site.start();
+  await page.reload();
+  await openPanel(page);
+  await page.waitForFunction(() => /一共 .* MB/.test(document.querySelector('.modal-body').innerText));
+
+  // the game is closed and the worker killed in the middle of the download
+  const cdp = await ctx.newCDPSession(page);
+  const kill = async () => { await cdp.send('ServiceWorker.enable'); await cdp.send('ServiceWorker.stopAllWorkers'); };
+  site.delay = 40;
+  await page.locator('.btn', { hasText: '下载离线包' }).click();
+  await page.waitForFunction(() => parseInt((document.querySelector('.progress-text') || {}).textContent, 10) >= 5, null, { timeout: 60000 });
+  await page.goto('about:blank');
+  await kill();
+  await sleep(300);
+  site.delay = 0;
+  await page.goto(url);
+  await page.waitForSelector('.title-menu .chip:has-text("没下完")', { timeout: 15000 });
+  await openPanel(page);
+  await page.waitForSelector('.btn:has-text("接着下载")');
+  await page.waitForSelector('.offline-card:has-text("还要下载")', { timeout: 15000 });
+  check('closed in the middle of the download: the panel offers to go on', true, (await page.locator('.offline-card').first().innerText()).match(/还要下载[^。]*/)[0]);
+
+  // too little storage
+  await cdp.send('Storage.overrideQuotaForOrigin', { origin: new URL(url).origin, quotaSize: 9e6 });
+  await page.locator('.btn', { hasText: '接着下载' }).click();
+  await page.waitForSelector('text=空间不够', { timeout: 60000 });
+  check('low storage: readable error', true);
+  await shot(page, 'panel-low-storage');
+  await cdp.send('Storage.overrideQuotaForOrigin', { origin: new URL(url).origin });
+
   // the network drops half way
   site.delay = 5;
   let served = 0;
   site.break = (p) => /\.(js|webp|css|png)$/.test(p) && ++served > 400;
-  await page.locator('.btn', { hasText: '下载离线包' }).click();
+  await page.locator('.modal-body .btn.primary', { hasText: '重试' }).click();
   await page.waitForFunction(() => /\d+%/.test((document.querySelector('.progress-text') || {}).textContent || ''));
   await shot(page, 'panel-progress');
   await page.waitForSelector('text=下载中断了', { timeout: 60000 });
@@ -211,12 +254,20 @@ if (ONLY.includes('package')) {
   });
   check('half a package does not count as ready', !(await stateNow()).ready);
   check('old cache kept until the package is complete', await page.evaluate(() => caches.has('anbdnd-v2')));
+  // the phone is locked while the network is still away: no error, and it goes on by itself afterwards
+  const seen = (v) => page.evaluate((s) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => s }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+  await page.locator('.btn', { hasText: '重试' }).click();
+  await page.waitForSelector('.progress');
+  check('the progress is in view', await page.evaluate(() => { const r = document.querySelector('.offline-bar').getBoundingClientRect(); return r.top > document.querySelector('.modal-head').getBoundingClientRect().bottom && r.bottom < innerHeight; }));
+  await seen('hidden');
+  for (let i = 0; i < 100 && ((await stateNow()).job || i < 3); i++) await sleep(300);
+  check('connection lost while the phone is locked: no error', await page.locator('.progress').count() === 1);
   site.break = null;
   site.log = [];
-  await page.locator('.btn', { hasText: '重试' }).click();
+  await seen('visible');
   await page.waitForSelector('text=可以断网玩了', { timeout: 120000 });
   const second = site.log.filter((l) => l.includes('?pkg=')).length;
-  check('retry continues where it stopped', second > 0 && second < m.files.length - 300, `${second} of ${m.files.length} files fetched`);
+  check('back in front: continues by itself where it stopped', second > 0 && second < m.files.length - 400, `${second} of ${m.files.length} files fetched`);
   const st = await stateNow();
   check('package complete', st.ready && st.version === m.version && st.count === m.files.length, `${st.count} files, ${(st.total / 1e6).toFixed(1)} MB, version ${st.version}`);
   check('old cache removed, other game untouched', await page.evaluate(async () => !(await caches.has('anbdnd-v2')) && await caches.has('othergame-v1')));
@@ -239,6 +290,49 @@ if (ONLY.includes('package')) {
   check('panel without network: ready, says it cannot check for updates', true);
   await closePanel(page);
 
+  // the site is there but useless: error pages, then no answer at all
+  await site.start();
+  for (const [name, how] of [['error pages', () => { site.base = '/moved/'; }], ['no answer', () => { site.base = BASE; site.delay = 60000; }]]) {
+    how();
+    const t = Date.now();
+    await page.reload();
+    await page.waitForSelector('.title-menu', { timeout: 20000 }).catch(() => {});
+    const ms = Date.now() - t;
+    check(`package ready, site gives ${name}: the game opens at once`, await page.locator('.title-menu').count() === 1 && ms < 3000, `${ms} ms`);
+  }
+  site.delay = 0;
+
+  // one file is gone from the package
+  const lose = (p) => page.evaluate(async (h) => (await caches.open('anbdnd-files')).delete(new URL('./__pkg/' + h, location.href).href), p);
+  const hashOf = (p, list) => list.files.find((f) => f.p === p).h;
+  const lost = 'js/core/rules.js';
+  check('a file is taken out for the test', await lose(hashOf(lost, m)));
+  await site.stop();
+  await page.reload();
+  await page.waitForSelector('#boot-why', { timeout: 15000 }).catch(async () => { await shot(page, 'debug'); console.log(await page.locator('body').innerText()); });
+  check('package lost a file, no network: readable message', await page.locator('.btn', { hasText: '重新载入' }).count() === 1);
+  await shot(page, 'start-damaged-package');
+  await site.start();
+  await page.locator('.btn', { hasText: '重新载入' }).click();
+  await page.waitForSelector('.title-menu', { timeout: 15000 });
+  check('package lost a file: put back at the next start with a network', (await stateNow()).ready);
+  const rules = fs.readFileSync(path.join(siteDir, lost));
+  fs.appendFileSync(path.join(siteDir, lost), '\n// newer\n');
+  await lose(hashOf(lost, m));
+  await page.reload();
+  await sleep(1500);
+  site.log = [];
+  await page.reload();
+  await page.waitForSelector('.title-menu', { timeout: 15000 });
+  check('package lost a file and the site is newer: the game comes from the network', site.log.some((l) => l.endsWith('js/app.js')) && !(await stateNow()).ready);
+  fs.writeFileSync(path.join(siteDir, lost), rules);
+  await openPanel(page);
+  await page.waitForSelector('text=离线包缺了文件');
+  await page.locator('.btn', { hasText: '接着下载' }).click();
+  await page.waitForSelector('text=可以断网玩了', { timeout: 30000 });
+  check('package lost a file: the panel repairs it', (await stateNow()).ready);
+  await site.stop();
+
   // update: one file changes
   const changed = 'js/data/scenarios/s1444/meta.js';
   fs.appendFileSync(path.join(siteDir, changed), '\n// changed by the test\n');
@@ -260,7 +354,8 @@ if (ONLY.includes('package')) {
   check('update: new version ready', st2.ready && st2.version === up.m.version);
   await site.stop();
   w.reset();
-  await page.reload();
+  await Promise.all([page.waitForEvent('load'), closePanel(page)]);
+  check('update: closing the panel starts the new version', true);
   await page.waitForSelector('.title-menu');
   const text = await page.evaluate(async (p) => (await fetch(p)).text(), './' + changed);
   check('update: offline game uses the new file', text.includes('changed by the test') && !w.problems.length, w.problems.slice(0, 2).join('; '));
@@ -282,7 +377,7 @@ if (ONLY.includes('saves')) {
   const url = await site.start();
   const a = await (await browser.newContext(iphone)).newPage();
   const b = await (await browser.newContext({ viewport: { width: 1280, height: 850 }, acceptDownloads: true })).newPage();
-  for (const p of [a, b]) await p.goto(url);
+  for (const p of [a, b]) { await p.goto(url); await p.waitForSelector('.title-menu'); }
   const make = async (page, n, name, slots) => { await startCampaign(page, n); await play(page, 6); await page.evaluate(([nm, sl]) => { window.__app.state.pc.name = nm; for (const s of sl) window.__app.save(s); window.__app.autosave(); window.__app.toTitle(); }, [name, slots]); };
   await make(a, 0, '甲方', ['1', '3']);
   await make(b, 4, '乙方', ['1']);
@@ -335,9 +430,19 @@ if (ONLY.includes('saves')) {
   await dupOrOk.click();
   await sleep(200);
   check('import: after confirming, the save is there and opens', JSON.parse((await dump(b))['anbdnd.save.1']).pc.name === '甲方' && await b.evaluate(async () => { const S = await import('./js/core/state.js'); return window.__app.resume(S.loadSlot('1')); }));
+  // a save that passes the check but breaks while it is drawn
+  await b.evaluate(() => window.__app.toTitle());
+  const back = await b.evaluate(async () => {
+    const S = await import('./js/core/state.js');
+    const st = S.loadSlot('1'); st.party = null; st.log = [null]; st.pc.abil = null; st.quests = null; st.inv = null; st.flags = null;
+    const ok = await window.__app.resume(st);
+    return { ok, menu: document.querySelectorAll('.title-menu').length, engine: !!window.__app.engine };
+  });
+  check('a damaged save does not leave an empty page', !back.ok && back.menu === 1 && !back.engine, JSON.stringify(back));
   // full storage: all or nothing
   await b.evaluate(() => { window.__app.toTitle(); });
   await b.reload();
+  await b.waitForSelector('.title-menu');
   const full = await dump(b);
   await b.evaluate(() => { localStorage.removeItem('anbdnd.importBackup'); let n = 400000; while (n > 50) { try { localStorage.setItem('fill' + n + Math.random(), 'x'.repeat(n)); } catch (e) { n = Math.floor(n / 2); } } });
   await openTransfer(b);
@@ -426,6 +531,7 @@ if (ONLY.includes('artifact')) {
   await site.stop();
 }
 
+check('no screen is broader than the phone', !wide.length, wide.join(', '));
 await browser.close();
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log(failed ? `${failed} checks failed` : 'all checks passed');

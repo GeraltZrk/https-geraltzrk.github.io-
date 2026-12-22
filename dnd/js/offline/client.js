@@ -20,9 +20,10 @@ export function obstacle() {
   if (kind !== 'site') return kind;
   if (location.protocol === 'file:') return 'file';
   if (!window.isSecureContext) return 'insecure';
+  if (device().inApp) return 'inapp';          // some of these have service workers, but none opens an address without a network
   if (!('serviceWorker' in navigator) || !('caches' in window)) {
     const d = device();
-    return d.inApp ? 'inapp' : d.os === 'ios' && !d.iosSafari && !d.standalone ? 'notsafari' : 'browser';
+    return d.os === 'ios' && !d.iosSafari && !d.standalone ? 'notsafari' : 'browser';
   }
   return null;
 }
@@ -80,6 +81,11 @@ export async function persist() {
   try { return !!(navigator.storage && navigator.storage.persist && await navigator.storage.persist()); } catch (e) { return false; }
 }
 
+/** Has the browser promised to keep what is stored here? null when it does not say. */
+export async function kept() {
+  try { return await navigator.storage.persisted(); } catch (e) { return null; }
+}
+
 /** Download or update the package. onProgress gets the job; resolves with the last one ('done', 'cancelled' or 'error'). */
 export async function download(onProgress) {
   persist();
@@ -87,19 +93,25 @@ export async function download(onProgress) {
   const awake = async () => { try { if (document.visibilityState === 'visible') lock = await navigator.wakeLock.request('screen'); } catch (e) { /* the screen may sleep */ } };
   awake();
   let beat = null, onMessage = null, onShow = null;
+  let wasHidden = document.visibilityState !== 'visible';
   try {
     return await new Promise((resolve, reject) => {
       onMessage = (e) => {
         if (!e.data || e.data.type !== 'pkg') return;
+        // A locked phone cuts the connections. That is no reason to stop: go on as soon as the game is back in front.
+        if (e.data.job.state === 'error' && e.data.job.error === 'network' && wasHidden) {
+          if (document.visibilityState === 'visible') { wasHidden = false; go().catch(() => {}); }
+          return;
+        }
         onProgress(e.data.job);
         if (e.data.job.state !== 'running') resolve(e.data.job);
       };
       navigator.serviceWorker.addEventListener('message', onMessage);
       // Asking again keeps the worker alive, and restarts the job where it stopped if the system had closed the worker.
       const go = () => ask('pkg-download').then(onProgress);
-      onShow = () => { if (document.visibilityState === 'visible') { go().catch(() => {}); awake(); } };
+      onShow = () => { if (document.visibilityState === 'visible') { go().catch(() => {}); awake(); } else wasHidden = true; };
       document.addEventListener('visibilitychange', onShow);
-      beat = setInterval(() => go().catch(() => {}), 8000);
+      beat = setInterval(() => { if (document.visibilityState === 'visible') go().catch(() => {}); }, 8000);
       go().catch(reject);
     });
   } finally {

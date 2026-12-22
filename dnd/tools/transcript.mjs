@@ -3,7 +3,8 @@
 //
 //   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early | --jump=2]] [--cross=yes|no] [--race=<id>] [--start=<n>] [--tries=4000] [--out=file]
 //
-// It plays with random picks (never an option that says the story ends here) until a run reaches the wanted ending.
+// It plays with random picks (never an option that says the story ends here). With --ending a game that can no longer get
+// there goes back to an earlier fork (lib-seek.mjs), so every --start=<n> gives another game that ends as wanted.
 // A god plays all acts; with --early he takes the first option that leads straight to the closing chapter,
 // with --jump=2 he waits for the one in act 2. --cross says whether the player changes sides after act 2.
 import fs from 'node:fs';
@@ -11,6 +12,7 @@ import { DB, mergeScenarioData } from '../js/data/index.js';
 import { resolveScenarios } from './lib-scenarios.mjs';
 import * as R from '../js/core/rules.js';
 import { playOnce } from './lib-play.mjs';
+import { Seeker } from './lib-seek.mjs';
 
 const args = process.argv.slice(2);
 const scId = args.find((a) => !a.startsWith('--'));
@@ -76,18 +78,21 @@ async function main() {
   if (wanted && !target) { console.error(`no ending "${wanted}"; endings: ${Object.keys(sc.endings).join(', ')}; scenes: ${Object.values(sc.endingScenes || {}).join(', ')}`); return 2; }
   const origins = sc.origins.filter((o) => !opt('origin') || o.id === opt('origin'));
   if (!origins.length) { console.error(`no such origin; origins: ${sc.origins.map((o) => o.id).join(', ')}`); return 2; }
-  const reached = {};
+  const reached = {}, closed = new Set(); let steps = 0; const LIMIT = 40 * TRIES;   // gives up after so many steps in vain
   for (let i = START; i < START + TRIES; i++) {
     const origin = origins[i % origins.length];
     const facs = (sc.factions || []).filter((f) => !f.origins || f.origins.includes(origin.id));
     const fac = facs.length ? facs[Math.floor(i / origins.length) % facs.length] : null;
-    const seed = 700001 + i * 7919;
-    const go = (tell) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, race, pick, tell });
-    const res = go(null);
-    if (res.problem) continue;
-    reached[res.ending] = (reached[res.ending] || 0) + 1;
-    if (target && res.ending !== target) continue;
-    const w = writer(); go(w.tell);
+    const seed = 700001 + i * 7919 + [...`${target}${origin.id}`].reduce((a, x) => a * 31 + x.charCodeAt(0), 7) % 1000003;   // another hero for every ending
+    const go = (more) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, race, pick, ...more });
+    const seek = target ? new Seeker(sc, target, { seed, known: { 'is.god': asGod, origin: origin.id } }) : null;
+    if (seek && !seek.possible(origin.startScene)) { closed.add(origin.id); if (closed.size === origins.length) { console.error(`no option anywhere leads to ${wanted} for ${asGod ? 'a god' : 'a mortal'} from ${[...closed].join(', ')}`); return 1; } continue; }
+    const found = go({ seek });
+    for (const [e, n] of Object.entries(seek ? seek.passed : { [found.ending]: 1 })) reached[e] = (reached[e] || 0) + n;
+    steps += seek ? seek.steps - seek.left : found.steps;
+    if (found.problem) { if (steps > LIMIT) break; continue; }
+    const w = writer(); const res = go({ tell: w.tell, path: found.path });
+    if (res.ending !== found.ending) throw new Error(`the game played again ended in ${res.ending || res.problem}, not in ${found.ending} (seed ${seed})`);
     const text = `# ${sc.id}《${sc.title}》 origin=${origin.id} ending=${res.ending} ${asGod ? 'god' : 'mortal'} try=${i} seed=${seed}\n${w.out.join('\n')}\n`;
     if (opt('out')) fs.writeFileSync(opt('out'), text); else console.log(text);
     console.error(`${sc.id} origin=${origin.id} ending=${res.ending} class=${res.cls} race=${res.race} steps=${res.steps} fights=${res.fights} lost=${res.losses} try=${i} characters=${text.length}`);

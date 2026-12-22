@@ -12,8 +12,8 @@ export const RECAP = {
     '。',
   ],
   a2p_03: [
-    { if: '!flag.x_a2p03_late', text: '朱掌门关了上游的水闸，要渴死斧柯山的人，你上闸顶挨了她一枪，闸门还是抬了起来，水又来了。' },
-    { if: 'flag.x_a2p03_late', text: '朱掌门关了水闸要渴死斧柯山的人，一枪扎穿了你，田桂枝趁机偷走闸把，水晚来半天，秧死了三成。' },
+    { if: '!flag.x_a2p03_late', text: '朱掌门关了上游的水闸，要渴死斧柯山的人，你上闸顶{?is.god:拦住了她的枪|挨了她一枪}，闸门还是抬了起来，水又来了。' },
+    { if: 'flag.x_a2p03_late', text: '朱掌门关了水闸要渴死斧柯山的人，{?is.god:跟你在闸顶上打|一枪扎穿了你}，田桂枝趁机偷走闸把，水晚来半天，秧死了三成。' },
   ],
   a2p_04: [
     { if: '!flag.x_a2p04_alive', text: '大夫耆婆救活了一个重伤快死的人，用的是佃户石娃他爹的力气，石娃他爹坐下去死了' },
@@ -37,7 +37,7 @@ export const RECAP = {
     { if: '!(flag.gd_from_a2 && !visited.a2p_08)', text: '你吃饭的工夫，他的兵抓走了斧柯山一千二百个男人去修石堤。' },
     { if: 'flag.gd_from_a2 && !visited.a2p_08', text: '又派兵去抓你村里的人，你变出一座饭山，被抓的一千二百人闻着香味自己走了回来。' },
   ],
-  a2p_08: '你戴上镣混进石堤工地找村里人，救起了落水的民夫老蔡，全棚没饭吃，你挨了鞭子，朱有田分给你半碗粥。',
+  a2p_08: '你戴上镣混进石堤工地找村里人，救起了落水的民夫老蔡，全棚没饭吃，民夫朱有田把自己的粥分给你半碗。',
   a2p_08b: '民夫差点勒死打镣的雅泽，她说四万副镣的第三环都没打实，一砸就开，你们商定四万人一起逃。',
   a2p_09: [
     '朱掌门把你吊在半空，说她是假投降，要把莫古翁、三万兵和四万民夫一起弄死，你看出民夫朱有田是她亲爹',
@@ -101,6 +101,7 @@ export const RECAP = {
     { if: 'visited.rw_p_01', text: '三万个大地精兵饿着肚子过石堤，你决定把堤撬断，叫他们困在江心，一粒粮也吃不到。' },
     { if: '!visited.rw_p_01 && flag.gd_from_a3 && !visited.a3p_09', text: '你们泡在水里准备撬石堤，你从江里站起来，喊坐着等死的人都起来，工棚里的病人就站了起来。' },
     { if: '!visited.rw_p_01 && !(flag.gd_from_a3 && !visited.a3p_09)', text: '你没有撬石堤，先把民夫的家里人一船一船送过江，四万民夫却让枪队赶上了侠岛，锁在静思堂前面。' },
+    { if: 'flag.x_a3p08_pot && visited.a3p_09', text: '几十个饿兵跑到工棚喝了你们的粥。' },
   ],
   a3p_09: [
     { if: 'flag.liu_sold', text: '柳蘅拖着师父靳掌门的尸骨回来认罪，' },
@@ -137,7 +138,7 @@ export const RECAP = {
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_spare", text: '你决定把那条床单盖到他坟上。' },
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_end", text: '你烧了床单，不许人再提白旗贼。' },
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_truth", text: '你当众替他说清楚了。' },
-    { if: "origin == 'deserter'", text: '你从前的副手贝南来取你的头，恨你逃走以后没有给弟兄们一句话，' },
+    { if: "origin == 'deserter'", text: '你从前的副手贝南来取你的头，有了你的头，那五个弟兄才能摘下铁面甲，' },
     { if: "origin == 'deserter' && flag.feud_spare", text: '你把腰牌挂到他身上，他收了刀。' },
     { if: "origin == 'deserter' && flag.feud_end", text: '你们打了一架，了结了这笔账。' },
     { if: "origin == 'deserter' && flag.feud_truth && flag.x_des05_god", text: '你告诉他，替你上绞架的四个人都活着，他收了刀。' },
@@ -249,7 +250,7 @@ export const RECAP = {
     { if: "origin == 'deserter' && flag.feud_truth && flag.x_des05_god", text: '你把他以为死了的四个弟兄叫到了他面前。' },
     { if: "origin == 'deserter' && flag.feud_truth && !flag.x_des05_god", text: '你站在江滩上，把全队十个名字点了一遍。' },
   ],
-  gd_p_04: '莫古翁一斧劈开江水，叫四万民夫接着上工，民夫却个个有了掌门的力气，鞭子抽不动他们了，他坐下来跟大家一起喝粥。',
+  gd_p_04: '莫古翁一斧劈开江水，叫四万民夫上工，民夫却个个有了掌门的力气，鞭子抽不动他们了，他坐下来跟大家一起喝粥。',
   gd_p_05: [
     '朱掌门得了她娘的那份力气，觉得自己不配，求你收回去再杀了她，',
     { if: 'flag.x_gdp05_told', text: '你把她早知道泉水害死她娘的事，告诉了她爹朱有田。' },

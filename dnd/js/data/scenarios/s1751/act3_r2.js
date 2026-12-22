@@ -15,36 +15,76 @@ export const SCENES = {
       'codex s1751_true_name'
     ],
     text: [
-      '你胳膊上那个口子淌了一夜的水，再淌半天，人就干了。',
+      { if: 'flag.crossed && !flag.t_r31', text: '天还没有亮，蓝雾把你放在下游的一片浅滩上。你胳膊上那块旧疤让河水泡了一路，泡出来一片巴掌大的鳞。' },
+      { if: 'flag.crossed && !flag.t_r31', text: '有人蹚着水走了过来，三米高，头上长着角，腰上系着围裙。是庙祝希纳加，去年冬天抓过你的那个有角食人魔。' },
+      { if: 'flag.crossed && !flag.t_r31', speaker: '希纳加', text: '对不住。河里压着一条龙，它缺一块，长在您胳膊上。我把龙吃了，往后就没有人能叫我跪了。' },
+      { if: 'flag.crossed && !flag.t_r31', text: '他抓住了你的胳膊。满河的蓝雾一起扑到他脸上，雾里有人拿指节敲着船板，两长一短。是阿照。她死在灯里，魂就在这片雾里。' },
+      { if: 'flag.crossed && !flag.t_r31', text: '希纳加张开了嘴，要把雾也吸进去。' },
+      { if: '(!flag.crossed || flag.t_r31)', text: '{?flag.crossed:你胳膊上那个口子淌了一天的水，淌到天黑，人就干了。|你胳膊上那个口子淌了一夜的水，再淌半天，人就干了。}' },
       { if: '!flag.crossed', text: '昨天夜里，希纳加撕走你胳膊上那片龙鳞，把河里的龙整条吞了下去。烟河流了八千年，今天早上停了。' },
       { if: '!flag.crossed && flag.r_ask_spare', text: '你昏过去以前喊的最后一道令，是叫他别动你的同伴。他照办了，白苇和贝兰一根头发也没少，他临走还给他们盖了一条毯子。' },
-      { if: 'visited.a2k_13', text: '你从庙里的排水道钻进河里，胳膊上那块旧疤一沾水，长出了一片鳞。看庙的有角食人魔希纳加就蹲在水道口，等着你。' },
-      { speaker: '希纳加', text: '对不住。河里压着一条龙，它缺一块，长在您身上。我吃了它，往后就没有人能叫我跪了。', if: 'visited.a2k_13' },
-      { if: 'visited.a2k_13', text: '他连皮带肉撕走那片鳞，把龙从河底拽上来，一口一口吞了。满河的蓝雾扑过去拉它，也让他吸了进去。阿照的魂就在那片雾里。' },
-      { if: 'visited.a2k_13', text: '师父岑九还活着，躺在白苇的船上骂你。白苇抓了一团没被吞走的雾，按进他肚子的伤口，血止住了。' },
-      { if: 'visited.a2k_13', text: '韩肃从死牢里偷出了沈砚，把人藏好，自己回诺里科的炮台借炮去了。' },
-      { if: 'visited.a2s_13', text: '你从桥头跳进烟河，蓝雾接住了你。胳膊上那块旧疤一沾水，长出了一片鳞。希纳加蹚着水走过来，替你把头托出水面。' },
-      { speaker: '希纳加', text: '对不住。河里压着一条龙，它缺一块，长在您身上。我吃了它，往后就没有人能叫我跪了。', if: 'visited.a2s_13' },
-      { if: 'visited.a2s_13', text: '他连皮带肉撕走那片鳞，把龙从河底拽上来，一口一口吞了。满河的蓝雾扑过去拉它，也让他吸了进去。阿照的魂就在那片雾里。' },
-      { if: 'visited.a2s_13', text: '朱阁的灯昨夜也灭了。灯座里的松莉没有死，是他先把她抱了出来，放在岸上，替她点了一支烟，才回头来撕你的胳膊。' },
-      { if: '(visited.a2s_13) && (!flag.hansu_dead)', text: '韩肃回去找诺里科，讨她扔在桥外的那九百条命。她把他扣在炮台上，叫他当炮手。' },
-      '现在你躺在河床正中间，手背上的皮皱得像八十岁。三只秃鹫站在三步以外，等你咽气。',
-      '贝兰拿两只手捂你的口子，捂不住，水从他指缝里往外冒。白苇一块石头砸跑了中间那只秃鹫，在你旁边跪下来。',
-      { if: '!is.god', speaker: '白苇', text: '鳞是河的一块。河没了，你身上的水也跟着走。天黑以前，你就淌成一张干皮了。' },
-      { if: 'is.god', speaker: '白苇', text: '鳞是河的一块。河没了，你身上的水也跟着走。你是神，死不了，可是你会跟这条河一起睡过去，一睡几百年。' },
-      { if: 'is.god', text: '几百年。阿照还在希纳加肚子里，她等不了那么久。' },
-      { speaker: '你', text: '有法子吗？' },
-      { speaker: '白苇', text: '有。狐狸能救人，救一条命，得从他脑子里拿走一个人。别人我拿不走，我只拿得走我自己。' },
-      '她说得很平，像在报菜价。你活下来，价钱是把她忘得一干二净。',
-      { speaker: '你', text: '不行。换别的。' },
-      { speaker: '白苇', text: '没有别的。我也没问你。' },
-      { if: 'flag.baiwei_forgiven', speaker: '白苇', text: '你都不跟我算账了，我还怕你忘？' },
-      { if: 'flag.baiwei_owed', speaker: '白苇', text: '我欠阿照一条命，今天还给你。这下我们俩两清了。' },
-      '日头已经压到了岸上那排柳树。她解开发带，两只手捧住你的脸。那双手在抖。等它碰到你额头，你就不认识她了。在那以前，你只来得及做一件事。'
+      { if: '(!flag.crossed || flag.t_r31) && (visited.a2k_13)', text: '师父岑九还活着，躺在白苇的船上骂你。白苇抓了一团没被吞走的雾，按进他肚子的伤口，血止住了。' },
+      { if: '(!flag.crossed || flag.t_r31) && (visited.a2k_13)', text: '韩肃从死牢里偷出了沈砚，把人藏好，自己回诺里科的炮台借炮去了。' },
+      { if: '(!flag.crossed || flag.t_r31) && (visited.a2s_13)', text: '朱阁的灯昨夜也灭了。灯座里的松莉没有死，是他先把她抱了出来，放在岸上，替她点了一支烟，才回头来撕你的胳膊。' },
+      { if: '(!flag.crossed || flag.t_r31) && ((visited.a2s_13) && (!flag.hansu_dead))', text: '韩肃回去找诺里科，讨她扔在桥外的那九百条命。她把他扣在炮台上，叫他当炮手。' },
+      { if: '(!flag.crossed || flag.t_r31)', text: '现在你躺在河床正中间，手背上的皮皱得像八十岁。三只秃鹫站在三步以外，等你咽气。' },
+      { if: '(!flag.crossed || flag.t_r31)', text: '贝兰拿两只手捂你的口子，捂不住，水从他指缝里往外冒。白苇一块石头砸跑了中间那只秃鹫，在你旁边跪下来。' },
+      { if: '(!flag.crossed || flag.t_r31) && (!is.god)', speaker: '白苇', text: '鳞是河的一块。河没了，你身上的水也跟着走。天黑以前，你就淌成一张干皮了。' },
+      { if: '(!flag.crossed || flag.t_r31) && (is.god)', speaker: '白苇', text: '鳞是河的一块。河没了，你身上的水也跟着走。你是神，死不了，可是你会跟这条河一起睡过去，一睡几百年。' },
+      { if: '(!flag.crossed || flag.t_r31) && (is.god)', text: '几百年。阿照还在希纳加肚子里，她等不了那么久。' },
+      { if: '(!flag.crossed || flag.t_r31)', speaker: '你', text: '有法子吗？' },
+      { if: '(!flag.crossed || flag.t_r31)', speaker: '白苇', text: '有。狐狸能救人，救一条命，得从他脑子里拿走一个人。别人我拿不走，我只拿得走我自己。' },
+      { if: '(!flag.crossed || flag.t_r31)', text: '她说得很平，像在报菜价。你活下来，价钱是把她忘得一干二净。' },
+      { if: '(!flag.crossed || flag.t_r31)', speaker: '你', text: '不行。换别的。' },
+      { if: '(!flag.crossed || flag.t_r31)', speaker: '白苇', text: '没有别的。我也没问你。' },
+      { if: '(!flag.crossed || flag.t_r31) && (flag.baiwei_forgiven)', speaker: '白苇', text: '你都不跟我算账了，我还怕你忘？' },
+      { if: '(!flag.crossed || flag.t_r31) && (flag.baiwei_owed)', speaker: '白苇', text: '我欠阿照一条命，今天还给你。这下我们俩两清了。' },
+      { if: '(!flag.crossed || flag.t_r31)', text: '日头已经压到了岸上那排柳树。她解开发带，两只手捧住你的脸。那双手在抖。等它碰到你额头，你就不认识她了。在那以前，你只来得及做一件事。' }
     ],
     choices: [
       {
+        text: '冲着雾喊：阿照，快跑',
+        if: 'flag.crossed && !flag.t_r31',
+        effects: ['flag t_r31'],
+        result: [
+          { speaker: '你', text: '阿照！快跑！' },
+          { speaker: '阿照', text: '跑什么跑！他抓的是你！' },
+          '那团雾一头撞进他嘴里，撞得他往后退了两步。他一闭嘴，敲船板的声音没有了。过了一会儿，声音又响了起来，是从他肚子里传出来的。',
+          { if: 'is.god', text: '你本来一拳就能打断他的手。可是阿照已经在他嘴里了，你的拳头停在了半空。' },
+          '他连皮带肉撕走了那片鳞，扔进嘴里。然后他弯下腰，把龙从河底拽了上来，一口一口吞了下去。最后一截尾巴滑进他嘴里的时候，天亮了，水声停了。'
+        ],
+        goto: 'a3r_01'
+      },
+      {
+        text: '抱住他的手，一口咬下去',
+        if: 'flag.crossed && !flag.t_r31',
+        effects: ['flag t_r31', { if: '!is.god', then: ['hp -3'] }],
+        result: [
+          '你一口咬在他手背上，满嘴是血，是你自己牙缝里的。他的皮比靴底还厚。',
+          { speaker: '希纳加', text: '您咬吧。我撕的时候，您就没有那么疼了。' },
+          '他吸了一口气。蓝雾一丝一丝进了他的鼻子和嘴，敲船板的声音越来越小，最后是从他肚子里传出来的。',
+          { if: 'is.god', text: '你本来一拳就能打断他的手。可是阿照已经在他嘴里了，你的拳头停在了半空。' },
+          '他连皮带肉撕走了那片鳞，扔进嘴里。然后他弯下腰，把龙从河底拽了上来，一口一口吞了下去。最后一截尾巴滑进他嘴里的时候，天亮了，水声停了。'
+        ],
+        goto: 'a3r_01'
+      },
+      {
+        text: '求他：鳞你拿走，把雾里那个姑娘留下',
+        if: 'flag.crossed && !flag.t_r31',
+        effects: ['flag t_r31'],
+        result: [
+          { speaker: '你', text: '鳞你拿走！雾里有个姑娘，叫阿照，你把她留下！' },
+          '他真的停了下来，歪着头，在雾里找了一会儿。',
+          { speaker: '希纳加', text: '对不住。她们都是蓝的，我分不出来哪个是她。' },
+          '他把雾全吸了进去，一团也没有剩。两长一短的敲打声，从他肚子里传了出来。',
+          { if: 'is.god', text: '你本来一拳就能打断他的手。可是阿照已经在他嘴里了，你的拳头停在了半空。' },
+          '他连皮带肉撕走了那片鳞，扔进嘴里。然后他弯下腰，把龙从河底拽了上来，一口一口吞了下去。最后一截尾巴滑进他嘴里的时候，天亮了，水声停了。'
+        ],
+        goto: 'a3r_01'
+      },
+      {
         text: '攥住她的手腕：不换，我不干',
+        if: '(!flag.crossed || flag.t_r31)',
         effects: ['approval baiwei +2', 'flag t_bitten'],
         result: [
           { speaker: '你', text: '不换，我不干。' },
@@ -66,6 +106,7 @@ export const SCENES = {
       },
       {
         text: '抢过她的匕首，在左胳膊上划两个字：信她',
+        if: '(!flag.crossed || flag.t_r31)',
         effects: ['flag r_wrote_trust', 'hp -3'],
         result: [
           '你抢过她的匕首，在自己左胳膊上划了两个字：信她。刀口很深，划完你连刀也握不住了。',
@@ -87,7 +128,7 @@ export const SCENES = {
       },
       {
         text: '告诉她：我不怕死，我怕醒过来没有你骂我',
-        if: 'flag.love_baiwei',
+        if: '(!flag.crossed || flag.t_r31) && flag.love_baiwei',
         effects: ['approval baiwei +3', 'flag t_said'],
         result: [
           { speaker: '你', text: '我不怕死。我怕醒过来，旁边没有你骂我。' },
@@ -110,6 +151,7 @@ export const SCENES = {
       },
       {
         text: '叫贝兰替你记着她的事',
+        if: '(!flag.crossed || flag.t_r31)',
         effects: ['flag r_belan_note', 'approval belan +1'],
         result: [
           { speaker: '你', text: '贝兰，写下来。她叫白苇，是狐狸，吃萝卜先吃叶子。' },
@@ -144,7 +186,7 @@ export const SCENES = {
       { if: '!flag.t_r32', text: '船在干河床上走，船底装着贝兰拿水磨改的四个轮子，两头骡子拉着。河停两天了，你的命是这个女人救的。贝兰这么说，可是你不认识她。' },
       { speaker: '你', text: '姑娘，我们见过？', if: '!flag.t_r32' },
       { speaker: '陌生女子', text: '见过几面。低头！', if: '!flag.t_r32' },
-      { if: '!flag.t_r32', text: '第二支箭擦着你的头皮过去，射翻了粥锅。' },
+      { if: '!flag.t_r32', text: '第二支箭擦着你的头皮过去，射翻了水桶。' },
       { speaker: '贝兰', text: '几面？你这个没良心的，她为了你……', if: '!flag.t_r32' },
       { if: '!flag.t_r32', text: '她回手捂住了贝兰的嘴。' },
       { if: '!flag.t_r32', text: '四个人从河岸上跳下来，挡在骡子前面。三个穿着庙兵的号衣，打头的手里拎着一捆绳子。' },
@@ -293,6 +335,9 @@ export const SCENES = {
       { if: '!flag.r3_done', text: '太阳一落，庙兵就割开这九个人的喉咙，拿血求河。日头还有一竿子高。' },
       { if: '!flag.r3_done', text: '大宦官陆承礼拿着朱笔站在桩子前面。他说得很轻，城墙上几万人都听得见。' },
       { if: '!flag.r3_done', speaker: '陆承礼', text: '河停了，三天以后全城没有水喝。九个人，换四百万人。您替我算算，我哪里算错了？' },
+      { if: '!flag.r3_done && flag.r_lu_slapped', speaker: '陆承礼', text: '稻田里那一巴掌，我也记着账。今天先结这九个。' },
+      { if: '!flag.r3_done && flag.r_lu_helped', speaker: '陆承礼', text: '您背过我一回。您现在走，我当没有看见您。' },
+      { if: '!flag.r3_done && flag.r_lu_confessed', text: '城墙上站着几十个没戴头盔的兵。那天夜里在稻田，他们听见他喊过，进去的人全死了。他们看着他，手里的刀一把也没有拔。' },
       { if: '!flag.r3_done', text: '第一根桩子上绑着个卖豆腐的老头，围裙还没有解，嘴里塞着布。' },
       { if: '!flag.r3_done', speaker: '你', text: '第一个是谁？' },
       { if: '!flag.r3_done', speaker: '陆承礼', text: '替您的。名册上第一个是您。您没来，我只好另找一个。' },
@@ -387,7 +432,7 @@ export const SCENES = {
       {
         text: '冲城墙上喊：下一次轮到谁家，你们自己数',
         if: '!flag.r3_done',
-        check: { skill: 'persuasion', dc: 14 },
+        check: { skill: 'persuasion', dc: 14, mods: [{ if: 'flag.r_lu_confessed', n: 4, why: '稻田里那些兵把陆承礼的话传遍了全城' }] },
         ok: {
           effects: ['flag r3_done', 'rep commons +1'],
           text: [
@@ -433,7 +478,9 @@ export const SCENES = {
         result: [
           { speaker: '你', text: '陆承礼，灯律上第一个签字的是谁？' },
           '他的朱笔掉了，在河床上滚出一道红印子。',
-          { speaker: '你', text: '是他！五十一年前，点灯烧活人的律文，他第一个签的字！第二年抽签抽中了他自己，他没有去！' },
+          { speaker: '你', text: '是他！五十一年前，点灯烧活人的律文，他第一个签的字！' },
+          '河心最远的那根桩子上，有个老头扯着嗓子接了一句。',
+          { speaker: '桩子上的老头', text: '第二年抽签，抽中的就是他！他没有去！去的是我哥！' },
           '几万人一起往下看。四个庙兵你看看我，我看看你，他们家里都有人进去过。四个人把刀放在地上，转身去解绳子。',
           { speaker: '统领', text: '你们反了！' },
           '罗婆婆一鞋底把他的头盔拍扁了，卡在头上，怎么摘也摘不下来。你割断第一根桩子的绳子，放下来卖豆腐的。放到第六个，所有人都停住了，扭头往上游看。'
@@ -950,7 +997,7 @@ export const SCENES = {
     date: '1751年6月9日夜',
     text: [
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '韩肃的手掐住了你的脖子，五个指头正好按在去年冬天那五个旧印子上。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '去年冬天有人半夜从背后掐过你。你一直在找那只手，原来天天跟你走在一起。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '去年冬天有人半夜从背后掐过你。他给你看那张杀人令的时候，你就猜到是他。你一直没有问，他也没有说。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '河对岸站着一个有角食人魔，举着铁皮喇叭，在念希纳加的令：“对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。”' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '名册上第一个就是你。你们刚从炮台逃到这片芦苇荡，四百个炮手耳朵里还塞着棉花，只有韩肃摘了。他戴了二十六年牌子，听见令，手自己就动。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '跑。' },
@@ -1202,6 +1249,7 @@ export const SCENES = {
         if: 'flag.r4b_loose && !visited.a2s_10 && !flag.hansu_dead',
         effects: [
           { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          'flag r_order_read',
           'rep dragon +1',
           { if: '!flag.hansu_dead', then: ['unflag hansu_owed', 'flag hansu_forgiven'] }
         ],
@@ -1248,7 +1296,6 @@ export const SCENES = {
     art: 'ev_ogre_feast',
     loc: '希纳加的水宫',
     date: '1751年6月10日',
-    first: ['quest q_conspiracy done'],
     text: [
       { if: '!flag.r5_asked && !flag.r_carried', text: '希纳加正在请你喝酒，他的肚子里有人敲：两长一短。' },
       { if: '!flag.r5_asked && flag.r_carried', text: '你躺在希纳加的饭桌上醒过来，脖子上还掐着{?flag.hansu_dead:罗大勺的两只手|韩肃的手}。{?flag.hansu_dead:他|韩肃}扛着你走了一夜，一次也没有松过。' },
@@ -1267,6 +1314,7 @@ export const SCENES = {
       { if: '!flag.r5_asked', text: '你得弄明白阿照怎么样了，又不能让他听出来。你举起了酒杯。' },
       { speaker: '你', text: '祝您……是龙角卡住了？', if: '!flag.r5_asked' },
       { if: '!flag.r5_asked', text: '肚子里敲了一下。' },
+      { if: '!flag.r5_asked && flag.r_carried', text: '桌子下面蹲着一个捡筷子的丫头，裹着贺家的蓝头巾。是那个陌生女子。她跟着你们跑了一夜，混在送年糕的人里进来的。' },
       { if: '(!flag.r5_asked) && (!flag.r_azhao_talk)', text: '陌生女子在桌子下面掐你的腿，凑到你耳边：“一下是，两下不是。接着问。”' },
       { if: '(!flag.r5_asked) && (flag.r_azhao_talk)', text: '一下是，两下不是。你们隔着庙墙说过话，用的就是这个。' },
       { speaker: '你', text: '祝您……在嗓子眼？', if: '!flag.r5_asked' },
@@ -1541,6 +1589,7 @@ export const SCENES = {
             '她踹完才看见你的胳膊，脸都白了，扯下腰带就往上缠，手很重，结打得很难看。',
             { speaker: '白苇', text: '疼不疼？' },
             { speaker: '你', text: '疼。记得疼，挺好的。' },
+            '狐狸们围了过来，一只拔下一根毛，塞进你的口子里。塞到第九百九十八根，口子合上了，留下一道白毛茸茸的疤。',
             '一只白狐狸走到你跟前，变成一个穿素衣的女人，大家都叫她冷狐狸。圣岛议和，她替狐狸们坐过谈判桌。',
           { speaker: '冷狐狸', text: '名字喊出来了，人归你。少一片就少一片吧，我们自己也不想变成一个人。打希纳加那天，一只不少，全来。' },
           { speaker: '林白蘅', text: '那位子就这么空着？' },
@@ -1756,7 +1805,6 @@ export const SCENES = {
     art: 'ev_elephants_and_peasants',
     loc: '下游大堤',
     date: '1751年6月14日夜',
-    first: ['quest q_shenyan done'],
     text: [
       { if: '!flag.t_spoke && !flag.t_pepper', text: '贺老爷拿枪顶着你的脑门，另一只手请你吃年糕。' },
       { speaker: '贺老爷', text: '尝尝，甜的。今晚三十车，给希纳加送去。龙角卡了他的嗓子，吃口年糕，往下顶顶。', if: '!flag.t_spoke && !flag.t_pepper' },
@@ -1804,8 +1852,8 @@ export const SCENES = {
           '贺老爷张了张嘴，枪掉在了地上。',
           '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
           { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-          '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+          '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
           '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
           '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
           { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -1834,8 +1882,8 @@ export const SCENES = {
             '贺老爷张了张嘴，枪掉在了地上。',
             '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
             { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-            '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+            '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
             '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
             '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
             { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -1875,8 +1923,8 @@ export const SCENES = {
             '贺老爷张了张嘴，枪掉在了地上。',
             '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
             { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-            '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+            '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
             '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
             '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
             { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -1918,8 +1966,8 @@ export const SCENES = {
             '贺老爷张了张嘴，枪掉在了地上。',
             '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
             { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-            '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+            { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+            '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
             '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
             '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
             { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -1957,8 +2005,8 @@ export const SCENES = {
           '贺老爷张了张嘴，枪掉在了地上。',
           '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
           { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-          '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+          '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
           '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
           '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
           { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -1971,7 +2019,7 @@ export const SCENES = {
       {
         text: '叫沈砚把名册上那一行指给老太太看',
         if: 'flag.shenyan_turned',
-        effects: ['flag r_dykes', 'world folk +1', 'approval shenyan +1'],
+        effects: ['flag r_dykes', 'world folk +1', 'approval shenyan +1', 'quest q_shenyan done'],
         result: [
           '沈砚抱着名册往前走。枪口顶住了他的胸口，他没有停，枪口往后退了。',
           { speaker: '贺老爷', text: '你再走一步试试！' },
@@ -1983,8 +2031,8 @@ export const SCENES = {
           '贺老爷张了张嘴，枪掉在了地上。',
           '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
           { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-          '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+          '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
           '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
           '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
           { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -2012,8 +2060,8 @@ export const SCENES = {
           '贺老爷张了张嘴，枪掉在了地上。',
           '老太太抄起拐杖，一拐杖抽在他背上，又一拐杖。',
           { speaker: '贺老太太', text: '我骂了他四十年！你就听着我骂！' },
-          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！开闸！' },
-          '当天夜里，三十六道闸一道一道拉了起来。三个县的人挑着锅，牵着牛，往高处搬。贺老爷一个人跪在堤上，谁也没有去扶。',
+          { speaker: '贺老太太', text: '你爹就在那个肚子里，你拿年糕往他头上倒！这闸，我来开！' },
+          '当天夜里，三个县的人挑着锅，牵着牛，往高处搬。三十六道闸锈了几十年，老太太派人一道一道去浇猪油，就等龙出来那天拉开。贺老爷一个人跪在堤上，谁也没有去扶。',
           '没送出去的年糕，搬家的人一人分了一块。老太太扣下三车：“这个留着，我有用。”',
           '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
           { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
@@ -2045,7 +2093,7 @@ export const SCENES = {
           fleeable: false,
           win: {
             text: [
-              '你一刀砍断了绞盘。三十六道闸轰地一声全开了。',
+              '你一刀砍断了绞盘。闸门晃了两下，卡在槽里。锈死了，一寸也没有动。',
               '三个县的人还在堤上，锅碗还在屋里。有个女人抱着孩子，看着空荡荡的河床。',
               { speaker: '抱孩子的女人', text: '水什么时候来？我们往哪里搬？' },
               '你答不上来。她朝你吐了一口。',
@@ -2063,9 +2111,9 @@ export const SCENES = {
             effects: ['hp -6'],
             text: [
               '三根扁担把你压在了地上。有一根拐杖伸进来，把你从人堆里拨了出去。',
-              '是老太太。{?flag.shenyan_turned:沈砚已经把名册上那一行指给她看了。|她手里捏着那封信，常顺哭着念给她听了。}她自己下令开了闸。',
+              '是老太太。{?flag.shenyan_turned:沈砚已经把名册上那一行指给她看了。|她手里捏着那封信，常顺哭着念给她听了。}她自己叫人去开闸，闸锈死了，十个人也拉不动。',
               { speaker: '贺老太太', text: '我家的事，用不着你打上门来。滚。' },
-              '闸开了，人一个也没有搬。三个县的人站在屋顶上骂你。',
+              '闸没有开，人也一个没有搬。三个县的人站在堤上，骂你砸了他们的锅。',
               '你三天没有合眼了。一睡着，你就会自己走回大庙去，所以你不敢睡。',
               { if: 'flag.baiwei_back', speaker: '白苇', text: '睡吧。我堵着门，你出不去。' },
               { if: '!flag.baiwei_back', speaker: '陌生女子', text: '睡吧。我堵着门，你出不去。' },
@@ -2088,7 +2136,7 @@ export const SCENES = {
     first: ['flag cen_seated'],
     text: [
       { if: '!flag.t_r38', text: '你睡着以后自己走回了大庙，醒来的时候，手已经按在石座上。' },
-      { if: '!flag.t_r38', text: '你闭着眼走了两天，鞋底走穿了，脚上全是血，自己一点也不知道。这里是天楼高庙。石座咬住了你的两只手，怎么拔也拔不出来。' },
+      { if: '!flag.t_r38', text: '你闭着眼走了两天，鞋底走穿了，脚上全是血，自己一点也不知道。这里是天楼高庙，你按着的是正中间那张主座。石座咬住了你的两只手，怎么拔也拔不出来。' },
       { if: '(!flag.t_r38) && (!flag.crossed)', text: '师父岑九坐在对面，歪着头，只用右眼看你。' },
       { if: '(!flag.t_r38) && (!flag.crossed)', text: '那不是师父，是诃利秣，死了一千六百年的开国老虎皇帝，专穿别人的身子。' },
       { if: '(!flag.t_r38) && (!flag.crossed)', text: '岑九一个人走到天楼，要坐进第九座撑住最后一盏灯，守庙的不让他坐。夜里他趴在石龙上喊了一声闺女，诃利秣就又进了他的身子。' },
@@ -2112,13 +2160,14 @@ export const SCENES = {
       { if: 'flag.t_r38', text: '最后一笔刮掉了。石座松开了你的手。' },
       { text: '你的手热了。三年来第一次。', cls: 'blow', if: 'flag.t_r38' },
       { if: '(flag.t_r38) && ((flag.r_dykes) && (flag.cen_warned))', speaker: '岑九', text: '我说过庙不能拆。现在水有路了，拆吧。' },
-      { if: '(flag.t_r38) && ((flag.r_dykes) && (!flag.cen_warned))', speaker: '岑九', text: '贺家的闸开了，水有路了。这庙能拆了。' },
+      { if: '(flag.t_r38) && ((flag.r_dykes) && (!flag.cen_warned))', speaker: '岑九', text: '贺家答应开闸了，水有路了。这庙能拆了。' },
       { if: '(flag.t_r38) && (!flag.r_dykes)', speaker: '岑九', text: '水还没有路。你叫他们上房顶！听见没有！' },
       { if: '(flag.t_r38) && (flag.shenyan_left)', text: '侧门开了一条缝。沈砚在这里替庙里看门，他不敢看你：“门我开着。这次我没写信。”' },
       { if: 'flag.t_r38', text: '第九座还空着。龙没了，最后一盏灯随时会灭，诃利秣就满城去抢身子。岑九瘸着腿，朝那张石座走过去。' },
-      { if: '(flag.t_r38) && (!flag.r_named)', speaker: '岑九', text: '坚墙那两块碑是我描的，青莲，红莲。你爱告诉他就告诉他，快点！' },
+      { if: '(flag.t_r38) && (!flag.r_named)', text: '走过你身边的时候，他凑到你耳朵跟前：“坚墙后山有两座坟，埋的是他两个女儿，碑是我描的。青莲，红莲。你爱告诉他就告诉他，快点！”' },
       { if: 'flag.t_r38', text: '台阶旁边那滩黑影伸过来，拽住了你的裤脚。' },
-      { speaker: '诃利秣', text: '她们叫什么？你见过碑。告诉朕。', if: 'flag.t_r38' }
+      { if: 'flag.t_r38 && flag.r_named', speaker: '诃利秣', text: '她们叫什么？你见过碑。告诉朕。' },
+      { if: 'flag.t_r38 && !flag.r_named', speaker: '诃利秣', text: '朕的女儿叫什么？那个瘸子跟你说了。告诉朕。' }
     ],
     choices: [
       {
@@ -2140,7 +2189,7 @@ export const SCENES = {
         if: '!flag.t_r38',
         result: ['你咬着牙，先把右手从石座上硬撕了下来，手心留下一层皮。', { speaker: '诃利秣', text: '好。朕很久没有活动筋骨了。' }],
         combat: {
-          title: '第四座石座前',
+          title: '主座前',
           intro: ['他慢慢站起来，把脖子扭得咔咔响。那具身子挨了打不疼，也不流血。', { speaker: '诃利秣', text: '别打脸。朕还要用。' }],
           enemies: [{ id: 's1751_harimar_host', name: '诃利秣', hpMult: 1.6 }],
           specials: [
@@ -2265,20 +2314,34 @@ export const SCENES = {
       { speaker: '你', text: '你跟陆承礼学的算账？', if: '!flag.r9_guns' },
       { speaker: '诺里科', text: '他跟我学的。', if: '!flag.r9_guns' },
       { if: '!flag.r9_guns', text: '炮一响，你、阿照、龙，全都没了。四十个炮手已经在吹火绳。' },
-      { if: 'flag.r9_guns && var.r_eve < 1', text: '四十门炮归你管了。你不点头，哪一门也不许响。' },
-      { if: 'flag.r9_guns && var.r_eve < 1', text: '贝兰拖着一条胳膊粗的绳子走过来，绳头系了个圈，正好套得进一个人。' },
-      { speaker: '贝兰', text: '龙角卡在他嗓子眼里。外面的人拉铁链，把他拽倒，他嘴就张开了。得有一个人爬进去，抓住角，往外拖。', if: 'flag.r9_guns && var.r_eve < 1' },
-      { speaker: '贝兰', text: '绳子我编了三天，只编出一条。', if: 'flag.r9_guns && var.r_eve < 1' },
-      { if: 'flag.r9_guns && var.r_eve < 1', text: '他说完就低头去理绳子，不看你。那个人是谁，大家都清楚。' },
-      { if: '(flag.r9_guns && var.r_eve < 1) && (!flag.baiwei_back)', speaker: '陌生女子', text: '我去。我轻。' },
-      { if: '(flag.r9_guns && var.r_eve < 1) && (flag.baiwei_back)', speaker: '白苇', text: '我去。我轻。' },
-      { speaker: '你', text: '阿照认得的是我的手。', if: 'flag.r9_guns && var.r_eve < 1' },
-      { if: 'flag.r9_guns && var.r_eve < 1', text: '太阳还有两竿子高。天黑以前，你还来得及办两件事。' },
-      { if: 'flag.r9_guns && var.r_eve == 1', text: '太阳又矮了一竿子。河滩上，八万人正在把铁链一条一条接起来。你还来得及办一件事。' },
-      { if: 'flag.r9_guns && var.r_eve >= 2', text: '太阳压到了河口。没有工夫了。' },
-      { if: '(flag.r9_guns && var.r_eve >= 2) && (!flag.hansu_dead)', text: '韩肃把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
-      { if: '(flag.r9_guns && var.r_eve >= 2) && (flag.hansu_dead)', text: '罗大勺把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
-      { if: 'flag.r9_guns && var.r_eve != 1 && !is.god && !(flag.r_inside && flag.r_foxes && flag.r_dykes)', cls: 'aside', text: '（一次拆光九座庙，眼下还不行。{?!flag.r_inside:凿子没有送到阿照手里。}{?!flag.r_foxes:狐狸们没有答应来帮忙。}{?!flag.r_dykes:下游三县不肯自己开闸。}）' }
+      { if: 'flag.r9_guns && !flag.t_r39o', text: '炮归了你，还没有过半个时辰，希纳加在河口咽了一口唾沫。八万人脚下的地跟着晃了一下。' },
+      { if: 'flag.r9_guns && !flag.t_r39o', text: '诺里科的脸白了。她跳上炮车，冲着四百个炮手喊。' },
+      { if: 'flag.r9_guns && !flag.t_r39o', speaker: '诺里科', text: '来不及了！把{pc}捆上，扔到他嘴边！他一张嘴，四十门炮一起打！这是军令！' },
+      { if: 'flag.r9_guns && !flag.t_r39o && !flag.hansu_dead && !visited.a2s_10 && !flag.r_order_read', text: '韩肃从第一门炮后面走了出来。他掏出一张揣了半年的纸，展开，{?flag.banquet_order:又念了一遍，念给所有人听|念给所有人听}。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && !flag.hansu_dead && !visited.a2s_10 && !flag.r_order_read', cls: 'letter', text: '查到名册的人，杀。诺里科。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && !flag.hansu_dead && !visited.a2s_10 && !flag.r_order_read', speaker: '韩肃', text: '这是第一道。我没有照办。刚才那句，是第二道。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && !flag.hansu_dead && (visited.a2s_10 || flag.r_order_read)', text: '韩肃从第一门炮后面走了出来，站到了你前面。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && !flag.hansu_dead && (visited.a2s_10 || flag.r_order_read)', speaker: '韩肃', text: '第一次，她叫我杀{pc}。你们都听过那张纸。这是第二次。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && flag.hansu_dead', text: '罗大勺拎着饭勺，从锅后面走了出来，站到了你前面。' },
+      { if: 'flag.r9_guns && !flag.t_r39o && flag.hansu_dead', speaker: '罗大勺', text: '炮台上跪着三千个弟兄，她说不管。今天轮到{pc}，她又说不管。明天轮到谁，你们自己想！' },
+      { if: 'flag.r9_guns && !flag.t_r39o', speaker: '诺里科', text: '捆上！听见没有！' },
+      { if: 'flag.r9_guns && !flag.t_r39o', text: '有个新兵把自己那门炮的炮口往旁边推，推到对着空河滩，松了手。接着是第二门，第三门。四十门炮，一门一门全转了过去。' },
+      { if: 'flag.r9_guns && !flag.t_r39o', text: '她喊了三遍，没有一个人动。', cls: 'blow' },
+      { if: 'flag.r9_guns && !flag.t_r39o', text: '她站在炮车上，手还举着，放不下来。四百个炮手一起看着你，等你说拿她怎么办。' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1', text: '四十门炮归你管了。你不点头，哪一门也不许响。' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1', text: '贝兰拖着一条胳膊粗的绳子走过来，绳头系了个圈，正好套得进一个人。' },
+      { speaker: '贝兰', text: '龙角卡在他嗓子眼里。外面的人拉铁链，把他拽倒，他嘴就张开了。得有一个人爬进去，抓住角，往外拖。', if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1' },
+      { speaker: '贝兰', text: '绳子我编了三天，只编出一条。', if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1', text: '他说完就低头去理绳子，不看你。那个人是谁，大家都清楚。' },
+      { if: '(flag.r9_guns && flag.t_r39o && var.r_eve < 1) && (!flag.baiwei_back)', speaker: '陌生女子', text: '我去。我轻。' },
+      { if: '(flag.r9_guns && flag.t_r39o && var.r_eve < 1) && (flag.baiwei_back)', speaker: '白苇', text: '我去。我轻。' },
+      { speaker: '你', text: '阿照认得的是我的手。', if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 1', text: '太阳还有两竿子高。天黑以前，你还来得及办两件事。' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve == 1', text: '太阳又矮了一竿子。河滩上，八万人正在把铁链一条一条接起来。你还来得及办一件事。' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve >= 2', text: '太阳压到了河口。没有工夫了。' },
+      { if: '(flag.r9_guns && flag.t_r39o && var.r_eve >= 2) && (!flag.hansu_dead)', text: '韩肃把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
+      { if: '(flag.r9_guns && flag.t_r39o && var.r_eve >= 2) && (flag.hansu_dead)', text: '罗大勺把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
+      { if: 'flag.r9_guns && flag.t_r39o && var.r_eve != 1 && !is.god && !(flag.r_inside && flag.r_foxes && flag.r_dykes)', cls: 'aside', text: '（一次拆光九座庙，眼下还不行。{?!flag.r_inside:凿子没有送到阿照手里。}{?!flag.r_foxes:狐狸们没有答应来帮忙。}{?!flag.r_dykes:下游三县不肯自己开闸。}）' }
     ],
     choices: [
       {
@@ -2375,8 +2438,34 @@ export const SCENES = {
         goto: 'a3r_09'
       },
       {
+        text: '叫她下来管炮：打膝盖，不许打嘴',
+        if: 'flag.r9_guns && !flag.t_r39o',
+        effects: ['flag t_r39o', 'flag r_noriko_kept', 'rep dragon +1'],
+        result: [
+          { speaker: '你', text: '下来。四十门炮，就你打得准。打他的膝盖，不许打嘴。' },
+          { speaker: '诺里科', text: '我刚要捆你。' },
+          { speaker: '你', text: '你再捆一次试试，看谁听你的。' },
+          '她看看那四百个人，慢慢把手放了下来。她跳下炮车，一门一门把炮口推回去，每推一门，就拿粉笔在准星上画一道线，画在希纳加膝盖那么高的地方。',
+          '画到第四十门，那个新兵过来帮她推。她没有抬头，说了一声谢谢。龙令的兵从来没有听她说过这两个字。'
+        ],
+        goto: 'a3r_09'
+      },
+      {
+        text: '叫她自己去拉第一条铁链，拉在最前面',
+        if: 'flag.r9_guns && !flag.t_r39o',
+        effects: ['flag t_r39o', 'flag r_noriko_chain', 'world folk +1'],
+        result: [
+          { speaker: '你', text: '一条命换八万条，是你算的。第一条铁链，离他的嘴最近。你去拉。' },
+          '她张了张嘴，没有还价。她跳下炮车，走到河口，抓起了第一条铁链。旁边的人一看是她，全往两边让，空出来一大块地方。',
+          '有个白头发的女人走过去，站在她背后，抓住了同一条铁链。是松莉，替她坐了七年灯的那个。',
+          { speaker: '诺里科', text: '你站后面去，这里危险。' },
+          { speaker: '松莉', text: '七年前你也是这么说的，说完就走了。今天你别走，我看着你拉。' }
+        ],
+        goto: 'a3r_09'
+      },
+      {
         text: '去找白苇',
-        if: 'flag.r9_guns && var.r_eve < 2 && flag.baiwei_back',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && flag.baiwei_back',
         once: true,
         effects: ['var r_eve +1', 'approval baiwei +2'],
         result: [
@@ -2391,7 +2480,7 @@ export const SCENES = {
       },
       {
         text: '去找那个陌生女子',
-        if: 'flag.r9_guns && var.r_eve < 2 && !flag.baiwei_back',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && !flag.baiwei_back',
         once: true,
         effects: ['var r_eve +1', 'approval baiwei +2'],
         result: [
@@ -2405,7 +2494,7 @@ export const SCENES = {
       },
       {
         text: '替贝兰写信给埋在钻道里的朵拉',
-        if: 'flag.r9_guns && var.r_eve < 2',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2',
         once: true,
         effects: ['var r_eve +1', 'flag r_wrench_ready', 'item +s1751_dora_wrench', 'quest q_belan done'],
         result: [
@@ -2424,7 +2513,7 @@ export const SCENES = {
       },
       {
         text: '去看韩肃教壮丁拉绳子',
-        if: 'flag.r9_guns && var.r_eve < 2 && !flag.hansu_dead',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && !flag.hansu_dead',
         once: true,
         effects: ['var r_eve +1', 'flag r_gloves'],
         result: [
@@ -2441,7 +2530,7 @@ export const SCENES = {
       },
       {
         text: '把韩肃的手套戴上，去教壮丁拉绳子',
-        if: 'flag.r9_guns && var.r_eve < 2 && flag.hansu_dead',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && flag.hansu_dead',
         once: true,
         effects: ['var r_eve +1', 'flag r_gloves'],
         result: [
@@ -2455,7 +2544,7 @@ export const SCENES = {
       },
       {
         text: '坐在水坑边跟雾说话',
-        if: 'flag.r9_guns && var.r_eve < 2 && flag.r_mist_friend',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && flag.r_mist_friend',
         once: true,
         effects: ['var r_eve +1', 'rep spirits +1'],
         result: [
@@ -2471,7 +2560,7 @@ export const SCENES = {
       {
         text: '去见关门的那个师弟',
         tag: '出身',
-        if: 'flag.r9_guns && var.r_eve < 2 && origin == \'keeper\'',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && origin == \'keeper\'',
         once: true,
         effects: ['var r_eve +1', 'hp -4'],
         result: [
@@ -2487,22 +2576,23 @@ export const SCENES = {
       {
         text: '去见站在十步以外的娘',
         tag: '出身',
-        if: 'flag.r9_guns && var.r_eve < 2 && origin == \'hunter\'',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && origin == \'hunter\'',
         once: true,
-        effects: ['var r_eve +1'],
+        effects: ['var r_eve +1', 'flag r_mother_shoes'],
         result: [
-          '你娘挎着一篮鸡蛋，站在十步以外。你往前走一步，她就往后退一步。',
-          '庙里的人吓过她：谁答应死人，谁就让鬼上身。今年开春她自己就让诃利秣上了一次身，醒过来以后，她更不敢答应了。',
+          '你娘挎着一篮鸡蛋，站在十步以外。你没有动，怕吓跑她。她站了很久，自己走了过来，一步，又一步，走到了你跟前。',
+          '庙里的人吓过她：谁答应死人，谁就让鬼上身。今年开春她自己就让诃利秣上了一次身，醒过来以后，她更不敢开口了。',
           { speaker: '你', text: '娘，是我。' },
-          '她的嘴动了动，没有出声。她把篮子放在地上，转身就走，走几步，回一次头。',
-          '鸡蛋还是热的。鸡蛋下面压着一双新鞋，是你的尺码。她给你立了坟，可是鞋还照样一年做一双。'
+          '她拿手捂住你的嘴，又指指自己的嘴，摇了摇头。',
+          '她从鸡蛋下面翻出一双新鞋，蹲下去，把你脚上那双磨穿的脱了，替你换上。大小正好。她给你立了坟，可是鞋还照样一年做一双。',
+          '她系鞋带系得很紧，系了两遍。系完她提起篮子就走，走出去十步，站住了，没有再往远处走。'
         ],
         goto: 'a3r_09'
       },
       {
         text: '去见骡子营的弟兄',
         tag: '出身',
-        if: 'flag.r9_guns && var.r_eve < 2 && origin == \'wuhyun\'',
+        if: 'flag.r9_guns && flag.t_r39o && var.r_eve < 2 && origin == \'wuhyun\'',
         once: true,
         effects: ['var r_eve +1'],
         result: [
@@ -2521,7 +2611,7 @@ export const SCENES = {
       },
       {
         text: '爬进他嘴里，把龙拽出来',
-        if: 'flag.r9_guns',
+        if: 'flag.r9_guns && flag.t_r39o',
         result: [
           '你把主绳在腰上系紧，朝河口走过去。八万人跟在你后面，铁链拖在河床上，响成一片。',
           { if: '!flag.baiwei_back', text: '陌生女子走在你右边，正好是你肩膀使不上劲的那一侧。' },
@@ -2533,7 +2623,7 @@ export const SCENES = {
       {
         text: '不光救龙。开三十六道闸，拆光九座庙，一个人都不淹',
         tag: '改写',
-        if: 'flag.r9_guns',
+        if: 'flag.r9_guns && flag.t_r39o',
         req: 'is.god || (flag.r_inside && flag.r_foxes && flag.r_dykes)',
         reqText: '需要：凿子已经送进希纳加肚子里给阿照，狐狸们答应来帮忙，下游三县肯自己开闸',
         result: [
@@ -2549,7 +2639,7 @@ export const SCENES = {
       {
         text: '把那座庙从地里拔出来',
         tag: '神',
-        if: 'flag.r9_guns && is.god',
+        if: 'flag.r9_guns && flag.t_r39o && is.god',
         effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'flag gd_from_a3'],
         result: [
           '你把腰上的主绳解下来，还给了贝兰。',
@@ -2603,8 +2693,9 @@ export const SCENES = {
       { if: '(flag.r1_done) && (origin == \'hunter\')', text: '你娘跟在最后面，在十步以外站住了。她看着你的胳膊一点一点被扯开，捂住了嘴。' },
       { if: '(flag.r1_done) && ((origin == \'hunter\') && (flag.p_mother_held))', text: '去年冬天，她从门缝里摸过你的手，捂了很久也捂不热，她就更不敢开门了。' },
       { if: '(flag.r1_done) && ((origin == \'hunter\') && (flag.p_mother_cursed))', text: '去年冬天，你隔着门骂过她，骂她连自己的孩子都认不出来。' },
-      { if: '(flag.r1_done) && (origin == \'hunter\')', text: '夜夜都有鬼学你的嗓子叫门，她不知道眼前这个是真的，还是又一个来骗她的。' },
-      { if: '(flag.r1_done) && (origin == \'wuhyun\')', text: '诺里科跳下炮车，跑到你面前，一把摘了军帽。' },
+      { if: '(flag.r1_done) && (origin == \'hunter\' && flag.r_mother_shoes)', text: '傍晚她替你换过一双新鞋，一句话也没有敢说。庙里吓唬过她，谁答应死人，谁就让鬼上身。' },
+      { if: '(flag.r1_done) && (origin == \'hunter\' && !flag.r_mother_shoes)', text: '夜夜都有鬼学你的嗓子叫门，她不知道眼前这个是真的，还是又一个来骗她的。' },
+      { if: '(flag.r1_done) && (origin == \'wuhyun\')', text: '诺里科{?flag.r_noriko_chain:松开铁链|跳下炮车}，跑到你面前，一把摘了军帽。' },
       { speaker: '诺里科', text: '七年前老元帅睡在哪顶帐子里，是我卖给天楼的。你的案子，我今天当着三方的兵撤了。', if: '(flag.r1_done) && (origin == \'wuhyun\')' },
       { if: '(flag.r1_done) && (origin == \'wuhyun\')', text: '老元帅夜里让人杀了，罪是你顶的。判你套上骡子挽具，拉七年大炮的，就是她。原来卖他的也是她。' },
       { speaker: '你', text: '七年！你就这么一句话？', if: '(flag.r1_done) && (origin == \'wuhyun\')' },
@@ -2616,7 +2707,7 @@ export const SCENES = {
       {
         text: '抱起铁链的头往后跑，绕在河口的龙牙上',
         if: '!flag.r1_done',
-        check: { skill: 'athletics', dc: 14, mods: [{ if: 'flag.r_saved_guns', n: 2, why: '骡子营在后面拉' }, { if: 'flag.r_saved_cooks', n: 2, why: '滚粥烫得他站不稳' }, { if: 'flag.r_saved_kids', n: 2, why: '他踩进了孩子们挖的坑' }] },
+        check: { skill: 'athletics', dc: 14, mods: [{ if: 'flag.r_noriko_kept', n: 2, why: '诺里科的炮一直在打他膝盖' }, { if: 'flag.r_noriko_chain', n: 2, why: '诺里科跟松莉在拉第一条铁链' }, { if: 'flag.r_saved_guns', n: 2, why: '骡子营在后面拉' }, { if: 'flag.r_saved_cooks', n: 2, why: '滚粥烫得他站不稳' }, { if: 'flag.r_saved_kids', n: 2, why: '他踩进了孩子们挖的坑' }] },
         ok: {
           text: ['你抱起铁链的头，往河口跑，绕着最大的那颗龙牙跑了三圈，把链子头塞进自己绕出来的扣里。', '这颗牙在河床里长了八千年，谁也拔不动。他再一吸，把自己拽了个跟头，鼻子先着了地，整个河滩都跳了一下。', '八万人笑出了声，笑完赶紧又攥紧了绳子。'],
           combat: {
@@ -3495,7 +3586,7 @@ export const SCENES = {
           { speaker: '希纳加', text: '……这个，怎么照办？' },
           '你没有答他。他等了很久，等不到下一句。',
           '他自己站了起来，站得很慢，好像不知道该先动哪条腿。举着锄头的人往两边让开了。他走出去十几步，回头看了你一眼，没有鞠躬。',
-          '河床上响起一声吼，八千年没有响过。两岸的狗全趴下了。',
+          '河床上响起一声吼，一千六百年没有响过。两岸的狗全趴下了。',
           '龙没有往海里去。它掉过头，冲着天楼高庙去了。岑九还坐在庙里。'
         ],
         goto: 'f_r_04'
@@ -3512,7 +3603,7 @@ export const SCENES = {
           { speaker: '希纳加', text: '我饭做得还行。' },
           { speaker: '白苇', text: '是还行。就是请客太吓人。' },
           '他把围裙系上了，手抖，系了三次才系好。',
-          '河床上响起一声吼，八千年没有响过。两岸的狗全趴下了。',
+          '河床上响起一声吼，一千六百年没有响过。两岸的狗全趴下了。',
           '龙没有往海里去。它掉过头，冲着天楼高庙去了。岑九还坐在庙里。'
         ],
         goto: 'f_r_04'
@@ -3527,7 +3618,7 @@ export const SCENES = {
           { if: 'flag.kasira_dignity', speaker: '希纳加', text: '那天晚上您喊停，我高兴了很久。' },
           '你动了手。河水漫过来，把血冲走了。',
           '举着锄头的人本来要喊好，看见他的脸，把锄头放下了，一个一个散开。你解下他的围裙，盖在了他脸上。',
-          '河床上响起一声吼，八千年没有响过。两岸的狗全趴下了。',
+          '河床上响起一声吼，一千六百年没有响过。两岸的狗全趴下了。',
           '龙没有往海里去。它掉过头，冲着天楼高庙去了。岑九还坐在庙里。'
         ],
         goto: 'f_r_04'
@@ -3544,7 +3635,7 @@ export const SCENES = {
           { if: '!flag.r_barked', text: '他趴在泥里，叫了一声。叫得很响，八万人都听见了。' },
           '有几个兵把脸转了过去。前几天，他们就是这么跪在炮台上叫的。',
           '他抹了一把脸，站起来，往北走，一直没有回头。',
-          '河床上响起一声吼，八千年没有响过。两岸的狗全趴下了。',
+          '河床上响起一声吼，一千六百年没有响过。两岸的狗全趴下了。',
           '龙没有往海里去。它掉过头，冲着天楼高庙去了。岑九还坐在庙里。'
         ],
         goto: 'f_r_04'
@@ -3561,14 +3652,14 @@ export const SCENES = {
     first: ['world wards =0', 'world tide =8', 'quest q_temples stage 6'],
     text: [
       { if: '!flag.t_r4f', text: '龙尾巴扫过来，天楼高庙的塔尖飞了出去。' },
-      { if: '!flag.t_r4f', text: '这座庙是钉在它脖子上的钉子。它疼了八千年，一口气也不肯再等，第二尾巴已经抡了起来。' },
+      { if: '!flag.t_r4f', text: '这座庙是钉在它脖子上的钉子。它疼了一千六百年，一口气也不肯再等，第二尾巴已经抡了起来。' },
       { if: '!flag.t_r4f', text: '庙墙下面住着七万户人家，天还没亮，都在睡觉。岑九还坐在第九座里，石头合着，他自己出不来。' },
       { if: '(!flag.t_r4f) && (flag.r_dragon_yes)', text: '你答应过它一万个人的血。你割破手指，往水里滴了三滴。' },
       { speaker: '龙', text: '一万？', if: '(!flag.t_r4f) && (flag.r_dragon_yes)' },
       { speaker: '白苇', text: '一万。只多不少。', if: '(!flag.t_r4f) && (flag.r_dragon_yes)' },
       { if: '(!flag.t_r4f) && (flag.r_dragon_yes)', text: '它不识数，很满意，可是尾巴没有放下来。' },
       { speaker: '你', text: '里面还有人！你等一等！', if: '!flag.t_r4f' },
-      { speaker: '龙', text: '我等了八千年。没有人叫他们等一等。', if: '!flag.t_r4f' },
+      { speaker: '龙', text: '我等了一千六百年。没有人叫他们等一等。', if: '!flag.t_r4f' },
       { if: '!flag.t_r4f', text: '水已经漫过了庙门的台阶。大钟在左边，岑九在右边，你只有两条腿。' },
       { if: 'flag.t_r4f', text: '你背着岑九往外冲，路过主座。诃利秣坐在上面，水到了他胸口。他没有别的身子可穿了，只剩一个影子。' },
       { speaker: '诃利秣', text: '你走吧。外面没有朕认识的人了。', if: '(flag.t_r4f) && (flag.r_told_names)' },

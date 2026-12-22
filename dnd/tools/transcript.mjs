@@ -61,7 +61,7 @@ function writer() {
     }
     if (kind === 'epilogue') {
       out.push('', `════ 结局《${x.title}》${x.subtitle ? '：' + x.subtitle : ''} ════`); say(x.paragraphs);
-      for (const s of x.slides) { out.push('', `【后日谈】${s.title || ''}`); say(s.paragraphs); }
+      x.slides.forEach((s, i) => { if (i === 8 && x.slides.length > 10) out.push('', `　（以下 ${x.slides.length - 8} 张折着，点“再看”才展开）`); out.push('', `【后日谈】${s.title || ''}`); say(s.paragraphs); });
     }
   };
   return { out, tell };

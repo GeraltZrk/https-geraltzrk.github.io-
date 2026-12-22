@@ -59,7 +59,7 @@ export default {
   recap: { 场景id: '你念了那句口令，四百三十二个兵淹死了。' },   // 前情提要，每场一句大白话，见第 2 节末尾
   endings: { id: { title, subtitle, art?, text: [] } },
   endingScenes: { endingId: sceneId },                     // 每个结局对应的终幕场景
-  epilogues: [ { if?, title, art?, text: [] } ],           // 结局后的“后日谈”卡片，按条件逐条显示
+  epilogues: [ { if?, title, art?, text: [] } ],           // 结局后的“后日谈”卡片，按条件和这里的先后显示。先出 8 张，其余折在按钮后面：要紧的写在前面，一局最多 14 张
 };
 ```
 

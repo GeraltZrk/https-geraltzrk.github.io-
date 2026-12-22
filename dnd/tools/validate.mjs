@@ -284,6 +284,19 @@ export function validateScenario(sc, db) {
   for (const [id, target] of Object.entries(sc.endingScenes || {})) { if (!scenes[target]) E(`ending ${id}`, `scene "${target}" missing`); if (!(sc.endings || {})[id]) E(`ending ${id}`, 'missing entry in endings'); }
   for (const [id, e] of Object.entries(sc.codex || {})) { if (!e.title || !e.text) E(`codex ${id}`, 'needs title and text'); checkText(`codex ${id}`, e.text, { long: true }); if (e.art && !ART.scenes[e.art]) W(`codex ${id}`, `art "${e.art}" missing`); }
   for (const [id, q] of Object.entries(sc.quests || {})) if (!q.title) E(`quest ${id}`, 'needs title');
+  if (sc.recap !== undefined) {
+    if (!sc.recap || typeof sc.recap !== 'object' || Array.isArray(sc.recap)) E('recap', 'must be an object { sceneId: line }');
+    else {
+      for (const [id, line] of Object.entries(sc.recap)) {
+        const w = `recap ${id}`;
+        if (!scenes[id]) { E(w, 'no such scene'); continue; }
+        checkText(w, line);
+        for (const p of Array.isArray(line) ? line : [line]) { const t = typeof p === 'string' ? p : p && p.text; if (typeof t === 'string' && t.length > 80) W(w, `${t.length} chars: one plain sentence, 20 to 50`); }
+      }
+      const bare = Object.keys(scenes).filter((id) => !sc.recap[id]);
+      if (bare.length) W('recap', `${bare.length} scene(s) without a line: ${bare.slice(0, 12).join(', ')}${bare.length > 12 ? ' …' : ''}`);
+    }
+  }
   for (const [i, ep] of (sc.epilogues || []).entries()) { checkCond(`epilogue ${i}`, ep.if); checkText(`epilogue ${i}`, ep.text, { long: true }); if (ep.art && !ART.scenes[ep.art]) W(`epilogue ${i}`, `art "${ep.art}" missing`); }
   for (const [id, e] of Object.entries(sc.endings || {})) { checkText(`ending ${id}`, e.text, { long: true }); if (e.art && !ART.scenes[e.art]) W(`ending ${id}`, `art "${e.art}" missing`); }
 

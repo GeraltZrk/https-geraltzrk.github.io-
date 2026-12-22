@@ -102,12 +102,22 @@ function rollBox(roll) {
       h('div', { class: 'math' }, parts.join('，'))));
 }
 
+/** After a save is loaded: the last three things that happened. */
+function lastTime(app) {
+  if (!app.lastTime || !app.lastTime.length) return null;
+  return h('div', { class: 'last-time' }, h('div', { class: 'k' }, '上回说到'),
+    app.lastTime.map((l) => h('p', null, rich(l.text))),
+    h('button', { type: 'button', onclick: () => openPanel(app, 'quests').body.querySelector('.recap').scrollIntoView() }, '看全部前情'));
+}
+
 function eventView(app, view) {
   const eng = app.engine;
   const st = eng.state;
   const box = h('section', { class: 'frame event' });
   if (view.title) box.appendChild(h('div', { class: 'frame-title' }, view.title));
   // Scenes without a picture get no empty box. A chapter opens with a title card; on later visits its name is a slim band.
+  const before = lastTime(app);
+  if (before) box.appendChild(before);
   const opening = view.type === 'scene' && view.chapterOpens;
   const chapter = view.chapter && view.type === 'scene' && !opening ? view.chapter : null;
   if (sceneArt(view.art) || chapter) {
@@ -127,7 +137,7 @@ function eventView(app, view) {
   }
   box.appendChild(body);
 
-  const act = (fn) => () => { fn(); app.refresh(); scrollToEvent(app); };
+  const act = (fn) => () => { app.lastTime = null; fn(); app.refresh(); scrollToEvent(app); };
   if (view.type === 'result') {
     box.appendChild(h('div', { class: 'continue-row' }, button('继续', act(() => eng.proceed()), { class: 'primary' })));
   } else if (view.fight) {

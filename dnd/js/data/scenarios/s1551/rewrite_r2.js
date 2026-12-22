@@ -49,7 +49,7 @@ export const SCENES = {
         effects: ['hp -4'],
         result: [
           '整个右翼都在往后退，只有你往前走。你从一个发抖的老头手里拿过锄头，一个人站到了最前面。',
-          '第一杆枪冲着你来，从你肋下擦过去，带走一条肉。你疼得骂了一句，没有退。后面的人全看见了。',
+          '第一杆枪冲着你来，{?is.god:扎在你胸口上，枪杆弯成了一张弓。你没有退。|从你肋下擦过去，带走一条肉。你疼得骂了一句，没有退。}后面的人全看见了。',
           { speaker: '须摩提', text: '看见没有？扎一下，死不了！都给我站回去！' },
           '接着地震了一下。两万个人踩着同一个点，往前迈了一步。'
         ],
@@ -158,7 +158,7 @@ export const SCENES = {
         effects: ['hp -4'],
         result: [
           '整个右翼都在往后退，只有你往前走。你从一个发抖的老头手里拿过锄头，一个人站到了最前面。',
-          '第一杆枪冲着你来，从你肋下擦过去，带走一条肉。你疼得骂了一句，没有退。后面的人全看见了。',
+          '第一杆枪冲着你来，{?is.god:扎在你胸口上，枪杆弯成了一张弓。你没有退。|从你肋下擦过去，带走一条肉。你疼得骂了一句，没有退。}后面的人全看见了。',
           { speaker: '须摩提', text: '看见没有？扎一下，死不了！都给我站回去！' },
           '接着地震了一下。两万个人踩着同一个点，往前迈了一步。'
         ],
@@ -758,6 +758,7 @@ export const SCENES = {
       { speaker: '贾希德', text: '总得有一个人听见你喊疼，好收箭。' },
       '你往前走了三步。他没有放。你又走了三步，弓背绷得咯咯响，他还是没有放。',
       { if: 'flag.king_word', text: '国王赫曼特森骑着象，停在你身后的河堤上。他当着五万守军只说了一句：“我不认识这个人。”这是你们说好的，问砸了，算你一个人的。他说这话的时候，手里{?flag.king_shoes:攥着王后的一根发簪|攥着王后的一只鞋}。' },
+      { if: 'flag.a3h_04_print', text: '河堤上还站着一百个百姓，没有一个带兵器。国王照他答应你的，叫他们离近了听。' },
       '骨头在你手里攥着，先知开口就只能说真话，可是见一次面只答一句。现在问，她答得再响，对面也只有贾希德一个人听见。这一问就白费了。',
       '贾希德下过令，谁抠出蜡，砍谁的头。离正午还差一炷香，你得让五万人自己把耳朵抠干净。',
       '你脚上穿的是塞利姆的靴子，背上那五双也有主人。这六个人都看守过圣骨车，都看见了车里的尸骨，都是半夜被人捂死的。塞利姆是你的搭档，排在第六。',
@@ -830,12 +831,13 @@ export const SCENES = {
         text: '顶着枪尖，伸手替头排的兵把蜡抠出来',
         effects: ['hp -8', 'rep commons +1'],
         result: [
-          '你走到第一排跟前。那个豺狼人兵平端着枪，你没有停，枪尖扎进了你的胸口，半寸深。',
-          '他瞪着枪杆上流过来的血，浑身都在抖，枪却再也不往前送了。你伸手过去，把他耳朵里的蜡抠了出来。',
+          '你走到第一排跟前。那个豺狼人兵平端着枪，你没有停，{?is.god:枪尖顶着你的胸口，枪杆弯了，咔的一声断成两截。|枪尖扎进了你的胸口，半寸深。}',
+          '{?is.god:他攥着半截枪杆，浑身都在抖。|他瞪着枪杆上流过来的血，浑身都在抖，枪却再也不往前送了。}你伸手过去，把他耳朵里的蜡抠了出来。',
           { speaker: '你', text: '先知马上要说真话了。你听不听？' },
           { speaker: '豺狼人兵', text: '……听。' },
-          '他把枪拔出来扔了，转过身，抠出了后面那个人的蜡。那个人又转过身去。抠蜡的手一排接一排往后传。',
-          '贾希德那支箭一直对着你。你流着血从第一排走到圣骨车前，他始终没有放。',
+          '他把{?is.god:半截枪杆|枪拔出来}扔了，转过身，抠出了后面那个人的蜡。那个人又转过身去。抠蜡的手一排接一排往后传。',
+          { if: 'flag.ari_inside || !flag.ari_out', text: '贾希德那支箭一直对着你。你{?is.god:|流着血}从第一排走到圣骨车前，他始终没有放。' },
+          { if: '!flag.ari_inside && flag.ari_out', text: '贾希德的弓弦断了，他没有叫人换。你{?is.god:|流着血}从第一排走到圣骨车前，他就那么看着。' },
           '正午到了。光落下来，落在你一个人头上。',
           '圣骨车上，先知也朝太阳张开了双臂。他站的地方，一点光都没有。',
           '五万人竖着耳朵，看着你走到车前，踩上了踏板。先知弯下腰，脸上还笑着，把嘴凑到了你耳边。'
@@ -867,6 +869,7 @@ export const SCENES = {
       { if: 'flag.wall_who', speaker: '先知', text: '那天在罗耶瓦沙帕尔的城头，你问我是谁。我说了真话，三万人替我欢呼。' },
       { if: 'flag.wall_hand', speaker: '先知', text: '那天在罗耶瓦沙帕尔的城头，你叫我伸手。我伸了，七万人骂你是贼。' },
       { if: 'flag.wall_ari', speaker: '先知', text: '那天在罗耶瓦沙帕尔的城头，你把话让给了别人去问。今天还让吗？' },
+      { if: 'flag.crossed', speaker: '先知', text: '你在我这边站了十年，换了边，倒来问我了？' },
       { speaker: '先知', text: '你只有一句。问歪了，我就答歪。一百年了，我最会的就是这个。' },
       '光照在你一个人头上，烫得头皮发麻。阿莉亚斯拉站在你身后。十万人围着这辆车，等你张嘴。',
       '王后吉拉临死前往你衣领里缝过一张字条：问她，一四四六年，是谁吃了谁。别的都别问。她为这句话查了八年，死在问出口以前。',
@@ -877,10 +880,12 @@ export const SCENES = {
         text: '照王后的字条念：一四四六年，是谁吃了谁？',
         effects: ['flag rw_won', 'flag rw_h_won', 'flag ask_note'],
         result: [
-          '你展开那张小纸条。字迹很急，有一个字还被你的血泡糊了。',
+          '你展开那张小纸条。字迹很急，有一个字还被河水泡糊了。',
           '你念了出来，一个字都没有改：一四四六年，是谁吃了谁？',
           '她抬起手，捂住了自己的嘴。',
-          { if: 'flag.square_shout', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'book\')', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'convert\')', text: '她还没有开口，前排有个豺狼人先小声说了出来：“我知道。上次囚车上唱的，就是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'clerk\')', text: '她还没有开口，前排有个兵先小声说了出来：“上次囚车上喊，她手上没有纹路。我后来真的去看了，没有。”' },
           { text: '捂不住。', cls: 'blow' },
           '声音从她的指缝里传了出来。是一个女人的声音。',
           { speaker: '卡蕾什塔拉尔', text: '是佐迦吃了贾达尔。一四四六年，一口吞下去的。贾达尔死了一百一十六年了。', cls: 'reveal' },
@@ -909,7 +914,9 @@ export const SCENES = {
           { if: 'flag.crossed && flag.rt_l', text: '精灵先炸了。他们跟着这个女人叫了一百年圣女，她的话，他们信。' },
           '你趁着这片乱，把那句话喊了出来：一四四六年，是谁吃了谁？',
           '她抬起手，捂住了自己的嘴。',
-          { if: 'flag.square_shout', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'book\')', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'convert\')', text: '她还没有开口，前排有个豺狼人先小声说了出来：“我知道。上次囚车上唱的，就是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'clerk\')', text: '她还没有开口，前排有个兵先小声说了出来：“上次囚车上喊，她手上没有纹路。我后来真的去看了，没有。”' },
           { text: '捂不住。', cls: 'blow' },
           '声音从她的指缝里传了出来。是一个女人的声音。',
           { speaker: '卡蕾什塔拉尔', text: '是佐迦吃了贾达尔。一四四六年，一口吞下去的。贾达尔死了一百一十六年了。', cls: 'reveal' },
@@ -938,7 +945,9 @@ export const SCENES = {
           { if: 'origin == \'convert\'', text: '唱完，他们你看我，我看你。一百年里，家家都嘱咐孩子一个字不许往外说，原来家家都会唱。' },
           '你转过身，对着车上的人问：一四四六年，是谁吃了谁？',
           '她抬起手，捂住了自己的嘴。',
-          { if: 'flag.square_shout', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'book\')', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'convert\')', text: '她还没有开口，前排有个豺狼人先小声说了出来：“我知道。上次囚车上唱的，就是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'clerk\')', text: '她还没有开口，前排有个兵先小声说了出来：“上次囚车上喊，她手上没有纹路。我后来真的去看了，没有。”' },
           { text: '捂不住。', cls: 'blow' },
           '声音从她的指缝里传了出来。是一个女人的声音。',
           { speaker: '卡蕾什塔拉尔', text: '是佐迦吃了贾达尔。一四四六年，一口吞下去的。贾达尔死了一百一十六年了。', cls: 'reveal' },
@@ -960,7 +969,9 @@ export const SCENES = {
           { speaker: '先知', text: '……你这个人有毛病。快问。' },
           { speaker: '你', text: '一四四六年，是谁吃了谁？' },
           '她抬起手，捂住了自己的嘴。',
-          { if: 'flag.square_shout', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'book\')', text: '她还没有开口，前排有个兵先小声念了出来：“这句我听过。上次{ta}在囚车里喊的，也是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'convert\')', text: '她还没有开口，前排有个豺狼人先小声说了出来：“我知道。上次囚车上唱的，就是这个。”' },
+          { if: '(flag.square_shout) && (origin == \'clerk\')', text: '她还没有开口，前排有个兵先小声说了出来：“上次囚车上喊，她手上没有纹路。我后来真的去看了，没有。”' },
           { text: '捂不住。', cls: 'blow' },
           '声音从她的指缝里传了出来。是一个女人的声音。',
           { speaker: '卡蕾什塔拉尔', text: '是佐迦吃了贾达尔。一四四六年，一口吞下去的。贾达尔死了一百一十六年了。', cls: 'reveal' },
@@ -1060,7 +1071,7 @@ export const SCENES = {
                 end: 'win',
                 text: [
                   { if: 'origin != \'clerk\'', text: '你一口咬在他的掌心上，咬到了骨头。没有血。你挣开他的手，喊了出来。' },
-                  { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。你咬破手指，在他手背上写了一个字：九。' },
+                  { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。{?is.god:你拿手指蘸了泥|你咬破手指}，在他手背上写了一个字：九。' },
                   { if: 'origin == \'clerk\'', text: '他低头看见了，手松了。你喊了出来。' },
                   { speaker: '你', text: '贾希德！一四四六年，你九岁！' },
                   { text: '他的刀停住了。', cls: 'blow' },
@@ -1139,7 +1150,7 @@ export const SCENES = {
                 end: 'win',
                 text: [
                   { if: 'origin != \'clerk\'', text: '你一口咬在他的掌心上，咬到了骨头。没有血。你挣开他的手，喊了出来。' },
-                  { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。你咬破手指，在他手背上写了一个字：九。' },
+                  { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。{?is.god:你拿手指蘸了泥|你咬破手指}，在他手背上写了一个字：九。' },
                   { if: 'origin == \'clerk\'', text: '他低头看见了，手松了。你喊了出来。' },
                   { speaker: '你', text: '贾希德！一四四六年，你九岁！' },
                   { text: '他的刀停住了。', cls: 'blow' },
@@ -1222,7 +1233,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 { if: 'origin != \'clerk\'', text: '你一口咬在他的掌心上，咬到了骨头。没有血。你挣开他的手，喊了出来。' },
-                { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。你咬破手指，在他手背上写了一个字：九。' },
+                { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。{?is.god:你拿手指蘸了泥|你咬破手指}，在他手背上写了一个字：九。' },
                 { if: 'origin == \'clerk\'', text: '他低头看见了，手松了。你喊了出来。' },
                 { speaker: '你', text: '贾希德！一四四六年，你九岁！' },
                 { text: '他的刀停住了。', cls: 'blow' },
@@ -1258,7 +1269,7 @@ export const SCENES = {
       {
         text: '冲进豺狼人那一圈，叫他们一起去堵车',
         result: [
-          '你迎着枪尖冲进圈里，差点被扎穿。你指着跑远的车喊：“万族皆可承光”是她编的！她拿这句话把你们从刀口下救出来，又拿它骗了你们一百年！想当面问她为什么的，跟我追！',
+          '你迎着枪尖冲进圈里，{?is.god:三杆枪扎在你身上，全断了。|差点被扎穿。}你指着跑远的车喊：“万族皆可承光”是她编的！她拿这句话把你们从刀口下救出来，又拿它骗了你们一百年！想当面问她为什么的，跟我追！',
           '三万豺狼人静了一下。有个小个子扔下盾，跟着你跑了起来。然后是十个，然后是一万个。',
           '正在打的精灵全停了手。三万豺狼人朝同一个方向跑，后面没有督战队拿鞭子赶，这种事他们从来没有见过。',
           '护车的骑兵回头看了一眼，扔下贾希德就跑。'
@@ -1300,7 +1311,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 { if: 'origin != \'clerk\'', text: '你一口咬在他的掌心上，咬到了骨头。没有血。你挣开他的手，喊了出来。' },
-                { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。你咬破手指，在他手背上写了一个字：九。' },
+                { if: 'origin == \'clerk\'', text: '你的嘴还被他捂着。{?is.god:你拿手指蘸了泥|你咬破手指}，在他手背上写了一个字：九。' },
                 { if: 'origin == \'clerk\'', text: '他低头看见了，手松了。你喊了出来。' },
                 { speaker: '你', text: '贾希德！一四四六年，你九岁！' },
                 { text: '他的刀停住了。', cls: 'blow' },
@@ -1360,7 +1371,7 @@ export const SCENES = {
       { speaker: '卡蕾什塔拉尔', text: '你要我说什么？快点，他们又死了七个。', if: '!flag.kalesh_true_face' },
       { if: '!flag.kalesh_true_face', text: '假先知坐在车辕上，左半边脸还是贾达尔，右半边什么都没有，平得像一张没写字的纸。指骨攥在你手里，她哪里都去不了。' },
       { if: '(!flag.kalesh_true_face) && (flag.asked_pain)', text: '你还没有答话，她先抬起了手：“松开。就一会儿。”你松了拳头。一堵沙墙从河中间立起来，把十万人隔成了两半，砍下去的刀全砍在沙子里。' },
-      { speaker: '卡蕾什塔拉尔', text: '那年你问我疼不疼。一百年里就你一个人问过。这个不要钱。', if: '(!flag.kalesh_true_face) && (flag.asked_pain)' },
+      { speaker: '卡蕾什塔拉尔', text: '你问过我疼不疼。一百年里就你一个人问过。这个不要钱。', if: '(!flag.kalesh_true_face) && (flag.asked_pain)' },
       { if: '(!flag.kalesh_true_face) && (flag.asked_pain)', text: '沙墙这一边，还在自己人砍自己人。' },
       { if: '!flag.kalesh_true_face', speaker: '你', text: '叫他们停手。你说话，他们听。' },
       { speaker: '卡蕾什塔拉尔', text: '停了以后呢？你把骨头砸了，我就能走。可我一走，贾希德和那三千个老头，太阳下山就得躺下。', if: '!flag.kalesh_true_face' },
@@ -1536,11 +1547,11 @@ export const SCENES = {
       { if: '!flag.rw_h_06_out', text: '国王站了起来，拿过了那只瓶子。' },
       { speaker: '赫曼特森', text: '七年，我每个月给他倒一次酒。这一杯，我自己喝。', if: '!flag.rw_h_06_out' },
       { text: '他的指甲一个一个黑了。', cls: 'blow', if: '!flag.rw_h_06_out' },
-      { speaker: '迦摩罗', text: '十息！十息以后神仙也救不了！解药只有配毒的人才有！', if: '!flag.rw_h_06_out' },
+      { speaker: '迦摩罗', text: '十息！十息以后谁也救不了他！解药只有配毒的人才有！', if: '!flag.rw_h_06_out' },
       { if: '!flag.rw_h_06_out', text: '王子扑过去，抱着他爹喊：“这次不算！爹，这次不算！”' },
       { if: '!flag.rw_h_06_out', text: '阇耶僧的笑一点都没有动。台阶下站着几百个血爪家的兵，手按着刀，等着看今天谁赢。' },
-      { if: '(!flag.rw_h_06_out) && (flag.claw_cup)', text: '你怀里硬邦邦的，是你从阇耶僧那里抢来的银酒杯。杯沿那股苦药味，你一直没有想通。他那夜跟王后喝的是同一壶酒，为什么他没有死？' },
-      { if: '(!flag.rw_h_06_out) && (!flag.claw_cup)', text: '你盯着阇耶僧腰上那只银酒杯。他去哪里喝酒都只用自己这一只，杯沿有股苦药味。他那夜跟王后喝的是同一壶酒，为什么他没有死？' },
+      { if: '(!flag.rw_h_06_out) && (flag.claw_cup)', text: '你怀里硬邦邦的，是你从阇耶僧那里抢来的银酒杯。杯沿有一股苦药味。他那夜跟王后喝的是同一壶毒酒，王后死了，他没有死。' },
+      { if: '(!flag.rw_h_06_out) && (!flag.claw_cup)', text: '你盯着阇耶僧腰上那只银酒杯。他去哪里喝酒都只用自己这一只，杯沿有股苦药味。他那夜跟王后喝的是同一壶毒酒，王后死了，他没有死。' },
       { text: '解药抹在杯沿上。', cls: 'blow', if: '!flag.rw_h_06_out' },
       { if: 'flag.rw_h_06_out && !flag.rw_h_06_seen', text: '国王活了。满殿的人看看他的手指甲，再看看那只银杯子，最后全看着阇耶僧。只有下毒的人，才会天天把解药抹在自己的杯沿上。' },
       { if: 'flag.rw_h_06_out && !flag.rw_h_06_seen', text: '阇耶僧的笑没了。你认识他这么久，第一次看见他不笑的脸，又老，又普通。' },
@@ -1604,13 +1615,15 @@ export const SCENES = {
         if: '!flag.rw_h_06_out',
         effects: ['flag rw_h_06_out', 'hp -10', 'approval viraj +1'],
         result: [
-          '你抓过瓶子，把剩下的一口倒进了嘴里。苦，然后是烫，然后腿就没了。你倒在国王旁边，看见自己的指甲也黑了。',
+          { if: '!is.god', text: '你抓过瓶子，把剩下的一口倒进了嘴里。苦，然后是烫，然后腿就没了。你倒在国王旁边，看见自己的指甲也黑了。' },
+          { if: 'is.god', text: '你抓过瓶子，把剩下的一口倒进了嘴里。苦，烫，然后什么事都没有。你把两只手伸给满殿的人看，十个指甲，一个都没有黑。' },
           { speaker: '毗罗阇', text: '你疯了？' },
-          { speaker: '你', text: '七年前这杯酒，本来有一杯是给我的。' },
-          { if: '!flag.claw_cup', text: '毗罗阇骂了一句，扑过去扯断叔父腰上的绳子，拿着那只银杯子跪下来，先塞给国王，再塞给你。' },
-          { if: 'flag.claw_cup', text: '毗罗阇骂了一句，扑过来从你怀里掏出那只银杯子，先塞给国王，再塞给你。' },
-          { speaker: '毗罗阇', text: '舔干净！够救两个人的！' },
-          '你躺在地上，看着自己的指甲一个一个红回来。满殿的人都看见了。'
+          { if: '!is.god', speaker: '你', text: '七年前这杯酒，本来有一杯是给我的。' },
+          { if: 'is.god', speaker: '你', text: '毒不死我。毒得死他。都看清楚了，这瓶子里就是毒。' },
+          { if: '!flag.claw_cup', text: '毗罗阇骂了一句，扑过去扯断叔父腰上的绳子，拿着那只银杯子跪下来，{?is.god:塞给了国王|先塞给国王，再塞给你}。' },
+          { if: 'flag.claw_cup', text: '毗罗阇骂了一句，扑过来从你怀里掏出那只银杯子，{?is.god:塞给了国王|先塞给国王，再塞给你}。' },
+          { speaker: '毗罗阇', text: '舔干净！{?is.god:|够救两个人的！}' },
+          '{?is.god:国王的指甲一个一个红回来。|你躺在地上，看着自己的指甲一个一个红回来。}满殿的人都看见了。'
         ],
         goto: 'rw_h_06'
       },
@@ -1633,7 +1646,7 @@ export const SCENES = {
         once: true,
         effects: ['flag rw_h_06_seen'],
         result: [
-          '你把天天背着的那本经书放上案子，撕开封皮。父亲达里安缝在里面的那一行字，露了出来。',
+          '你把天天背着的那本经书放上案子，撕开封皮。你照父亲达里安的字描的那一行，露了出来。',
           '老抄经人扶着案子念：“他没有从肚子里出来。”念完，他说，当年监刑的问我达里安有没有抄错，我说，抄错了。我怕死。',
           '你把贾希德写的那张纸并排放在旁边：达里安没有抄错。',
           '你提起笔，在三十年前那道砍头的判词上划了一道。墨很浓。台阶下有个人喊了一声你父亲的名字，接着满殿的人都站了起来。'
@@ -2221,7 +2234,7 @@ export const SCENES = {
       { if: '!flag.gd_from_a1', text: '“右翼八千人，都听我的。先知给我一座山口，国王给我倒酒。”他伸出一只胖手，掌心朝上，“你给什么？”' },
       { if: 'flag.gd_from_a1 && !flag.queen_saved', text: '“我这次带来三百亲兵，家里还有八千，都听我的。先知许了我一座山口，国王给我倒酒。”他伸出一只胖手，掌心朝上，“你给什么？”' },
       { if: 'flag.queen_saved', text: '“门口三百亲兵，城外八千，都听我的。先知许了我一座山口，国王见了我先笑。”他伸出一只胖手，掌心朝上，“你给什么？”' },
-      { speaker: '阇耶僧', text: '神也得吃饭，也得花钱嘛。咱们都是讲道理的人。' },
+      { speaker: '阇耶僧', text: '神也得吃饭，也得花钱嘛。我们都是讲道理的人。' },
       { if: '!flag.gd_from_a1', text: '他身后，八千把刀已经出了鞘，刀尖全对着国王的王旗。价钱谈不拢，他现在就动手。' },
       { if: 'flag.gd_from_a1 && !flag.queen_saved', text: '他身后，三百把刀已经出了鞘，刀尖全对着国王。价钱谈不拢，他现在就动手。' },
       { if: 'flag.queen_saved', text: '门口，三百把刀已经出了鞘，刀尖全对着国王和王后。价钱谈不拢，他现在就动手。' },
@@ -2597,6 +2610,7 @@ export const SCENES = {
     text: [
       { if: '!flag.queen_saved', text: '你掀开白布，王后坐了起来，头发上全是香灰，开口第一句是：“谁吃了谁，你问她了没有？”' },
       { if: '!flag.queen_saved', text: '你说，问了。佐迦吃了贾达尔，她自己说的，两军都听见了。' },
+      { if: '!flag.queen_saved', text: '从河滩到这里，骑马要走好多天。你叫他们揪紧你的腰带，一步就到了。' },
       { if: '(!flag.queen_saved) && (flag.queen_pact)', text: '她看了看你的拳头：“骨头还在？我叫你收好，你倒真收好了。”' },
       { if: '(!flag.queen_saved) && (flag.asked_pain)', text: '窗户外面沙沙地响，是那个没有脸的女人。她隔着窗纸问：“她醒来疼不疼？”吉拉说：“脚麻。”窗外说：“哦。”' },
       { if: '!flag.queen_saved', text: '国王站在灵堂门口，不敢进来。吉拉转过头，看了他很久。' },
@@ -2621,28 +2635,7 @@ export const SCENES = {
       '你一眼就看出来了，左边那杯有毒。吉拉知道你看得出来。',
       { speaker: '吉拉', text: '说不说随你。他要是喝错了，今晚谁都不许救他，你也不许。' },
     ],
-    first: [
-      'world shadow 0',
-      'quest q_main done',
-      { if: 'quest.q_home > 0', then: ['quest q_home done'] },
-      { if: 'quest.q_layena > 0', then: ['quest q_layena done'] },
-      { if: 'quest.q_kamala > 0', then: ['quest q_kamala done'] },
-      { if: 'quest.q_sahrek > 0', then: ['quest q_sahrek done'] },
-      { if: 'quest.q_viraj > 0', then: ['quest q_viraj done'] },
-      {
-        if: 'origin == \'book\' && quest.q_book > 0',
-        then: ['quest q_book done']
-      },
-      {
-        if: 'origin == \'clerk\' && quest.q_clerk > 0',
-        then: ['quest q_clerk done']
-      },
-      {
-        if: 'origin == \'convert\' && quest.q_convert > 0',
-        then: ['quest q_convert done']
-      },
-      'codex s1551_1446'
-    ],
+    first: ['codex s1551_1446'],
     choices: [
       {
         text: '告诉国王：左边那杯有毒',
@@ -2854,7 +2847,8 @@ export const SCENES = {
           { if: 'flag.gd_no_more_faces', text: '贾希德等了一下，看懂了。他自己抠住耳朵根，揭了下来。' },
           { text: '脸掉了下来。下面是个孩子。', cls: 'blow' },
           '九岁，头发里全是土，肚子上豁着一道大口子。他怀里抱着半条大人的手臂，抱得很紧。',
-          '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。',
+          { if: '!visited.a3h_06', text: '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。' },
+          { if: 'visited.a3h_06', text: '是你在军帐里见过的那个孩子。今天她们也看见了。' },
           { speaker: '九岁的贾希德', text: '让他们站起来，带我们回家。', cls: 'reveal' },
           '一四四六年，佐迦吃了他的爷爷贾达尔，只剩这半条手臂。他自己也死在那天。他许了一个愿，卡蕾什塔拉尔就走不了了，三千个死人也跟着站了起来，一直打到今天。',
           '门洞里很久没有声音。领头的寡妇蹲了下来，看着那道口子。',
@@ -2874,7 +2868,8 @@ export const SCENES = {
           '他抠住自己的耳朵根，把脸揭了下来，捧在两只手里，递了过去。',
           { text: '脸掉了下来。下面是个孩子。', cls: 'blow' },
           '九岁，头发里全是土，肚子上豁着一道大口子。他怀里抱着半条大人的手臂，抱得很紧。',
-          '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。',
+          { if: '!visited.a3h_06', text: '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。' },
+          { if: 'visited.a3h_06', text: '是你在军帐里见过的那个孩子。今天她们也看见了。' },
           { speaker: '九岁的贾希德', text: '让他们站起来，带我们回家。', cls: 'reveal' },
           '一四四六年，佐迦吃了他的爷爷贾达尔，只剩这半条手臂。他自己也死在那天。他许了一个愿，卡蕾什塔拉尔就走不了了，三千个死人也跟着站了起来，一直打到今天。',
           '门洞里很久没有声音。领头的寡妇蹲了下来，看着那道口子。',
@@ -2894,7 +2889,8 @@ export const SCENES = {
           { speaker: '贾希德', text: '这里早就破了。' },
           { text: '脸掉了下来。下面是个孩子。', cls: 'blow' },
           '九岁，头发里全是土，肚子上豁着一道大口子。他怀里抱着半条大人的手臂，抱得很紧。',
-          '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。',
+          { if: '!visited.a3h_06', text: '你每天正午都听见一个孩子在喊同一句话，听了这么久，今天才看见是谁在喊。' },
+          { if: 'visited.a3h_06', text: '是你在军帐里见过的那个孩子。今天她们也看见了。' },
           { speaker: '九岁的贾希德', text: '让他们站起来，带我们回家。', cls: 'reveal' },
           '一四四六年，佐迦吃了他的爷爷贾达尔，只剩这半条手臂。他自己也死在那天。他许了一个愿，卡蕾什塔拉尔就走不了了，三千个死人也跟着站了起来，一直打到今天。',
           '门洞里很久没有声音。领头的寡妇蹲了下来，看着那道口子。',
@@ -2906,6 +2902,27 @@ export const SCENES = {
       {
         text: '指给他看：明见山脚下有顶旧帐篷',
         if: 'flag.gd_h_06_face',
+        effects: [
+          'world shadow 0',
+          'quest q_main done',
+          { if: 'quest.q_home > 0', then: ['quest q_home done'] },
+          { if: 'quest.q_layena > 0', then: ['quest q_layena done'] },
+          { if: 'quest.q_kamala > 0', then: ['quest q_kamala done'] },
+          { if: 'quest.q_sahrek > 0', then: ['quest q_sahrek done'] },
+          { if: 'quest.q_viraj > 0', then: ['quest q_viraj done'] },
+          {
+            if: 'origin == \'book\' && quest.q_book > 0',
+            then: ['quest q_book done']
+          },
+          {
+            if: 'origin == \'clerk\' && quest.q_clerk > 0',
+            then: ['quest q_clerk done']
+          },
+          {
+            if: 'origin == \'convert\' && quest.q_convert > 0',
+            then: ['quest q_convert done']
+          }
+        ],
         result: [
           '你站到他旁边，伸手指给他看。太阳落下去的那个方向，明见山脚下，有一顶旧帐篷，我替你留着。',
           '他眯着眼看。你让他看见了。帐篷角上有一块补丁，针脚很大，是他母亲缝的，她眼睛不好。',
@@ -2933,7 +2950,27 @@ export const SCENES = {
       {
         text: '吹响他的号：脱甲，刀枪盔甲全留给她们',
         if: 'flag.gd_h_06_face',
-        effects: ['flag gd_horn_blown', 'item +s1551_horn'],
+        effects: ['flag gd_horn_blown', 'item +s1551_horn',
+          'world shadow 0',
+          'quest q_main done',
+          { if: 'quest.q_home > 0', then: ['quest q_home done'] },
+          { if: 'quest.q_layena > 0', then: ['quest q_layena done'] },
+          { if: 'quest.q_kamala > 0', then: ['quest q_kamala done'] },
+          { if: 'quest.q_sahrek > 0', then: ['quest q_sahrek done'] },
+          { if: 'quest.q_viraj > 0', then: ['quest q_viraj done'] },
+          {
+            if: 'origin == \'book\' && quest.q_book > 0',
+            then: ['quest q_book done']
+          },
+          {
+            if: 'origin == \'clerk\' && quest.q_clerk > 0',
+            then: ['quest q_clerk done']
+          },
+          {
+            if: 'origin == \'convert\' && quest.q_convert > 0',
+            then: ['quest q_convert done']
+          }
+        ],
         result: [
           '你从他腰上摘下号角，指了指太阳落下去的方向，说，那边。然后替他吹了最后一道令：脱甲。',
           '{?flag.gd_from_a1:三万人|五万人}愣了一下，低头解起了扣子。他们光着膀子一个一个走过门洞，刀枪盔甲堆在门口，堆得比关墙还高。',
@@ -2962,7 +2999,27 @@ export const SCENES = {
       {
         text: '叫他先把插过的旗一面一面拔下来',
         if: 'flag.gd_h_06_face',
-        effects: ['flag gd_flags_back', 'world host -1'],
+        effects: ['flag gd_flags_back', 'world host -1',
+          'world shadow 0',
+          'quest q_main done',
+          { if: 'quest.q_home > 0', then: ['quest q_home done'] },
+          { if: 'quest.q_layena > 0', then: ['quest q_layena done'] },
+          { if: 'quest.q_kamala > 0', then: ['quest q_kamala done'] },
+          { if: 'quest.q_sahrek > 0', then: ['quest q_sahrek done'] },
+          { if: 'quest.q_viraj > 0', then: ['quest q_viraj done'] },
+          {
+            if: 'origin == \'book\' && quest.q_book > 0',
+            then: ['quest q_book done']
+          },
+          {
+            if: 'origin == \'clerk\' && quest.q_clerk > 0',
+            then: ['quest q_clerk done']
+          },
+          {
+            if: 'origin == \'convert\' && quest.q_convert > 0',
+            then: ['quest q_convert done']
+          }
+        ],
         result: [
           '你指了指太阳落下去的方向，又指了指身后。家在那边，先别回。你插过{?flag.gd_from_a1:十八面|二十三面}旗，一面一面拔下来。烧掉的村子，一座一座盖回去。',
           '军团里有人叫了起来，说都到门口了。贾希德抬了抬手，那些人就闭上了嘴。',
@@ -3003,7 +3060,7 @@ export const SCENES = {
       '你抓起鞋就走。毗罗阇和莱耶娜已经等在门口了。',
       '自从那年这张脸{?flag.queen_saved:在夜宴上|当着全军}{?flag.gd_gave_face:让她自己扯了下来|让你揭了下来}，军团{?flag.gd_from_a1:三万人|五万人}就回了沙漠，雄流平原上再没有烧过一个村子。今天要是去晚了，仗又要从头打起。',
       { if: 'flag.gd_viraj_peeled', text: '毗罗阇如今是血爪家的家主。阇耶僧那张笑脸钉在他家门背后，他出门以前看了一眼，说，再让我看见这种东西戴在谁脸上，我先砍了它。' },
-      { if: '!flag.gd_viraj_peeled', text: '毗罗阇如今是血爪家的家主。他把祖上的家谱烧了，从自己这一代写起，第一行写的是他小时候跟狗抢过的一根羊骨头。' },
+      { if: '!flag.gd_viraj_peeled', text: '毗罗阇如今是血爪家的家主。他把祖上的家谱烧了，从自己这一代写起，第一行写的是那根让狗啃过的羊骨头：圣物，不外借。' },
       { if: 'origin == \'book\'', text: '雄流城的门楣上还刻着那行字：达里安没有抄错。当年给你父亲监刑的官，如今天天在下面扫地。他说你父亲到死都没有改口，他做了一辈子噩梦。' },
       { if: 'origin == \'clerk\'', text: '苏尼塔追出来，塞给你一包饼，拿那只接好的右手在你后脑勺上拍了一下：“早点回来。塞利姆的坟该拔草了。”' },
       { if: 'origin == \'convert\'', text: '祖母黛瓦非要跟着去，坐在莱耶娜背上，一路唱那支歌。她新添了一段：太阳出来了，找鞋去了。' },

@@ -1,1121 +1,1174 @@
+// s1551《同日之下》
 export const META = {
-  id: "s1551",
+  id: 's1551',
+  rev: 1,
   era: 1551,
-  title: "同日之下",
-  coin: "银钱",
-  startDate: "1551年3月",
+  title: '同日之下',
+  coin: '银钱',
+  startDate: '1551年3月',
   intro: [
-    "罗祆西境的山口，一边是贾达尔军团的传教士，另一边是虎人罗阇的守军。有人说只要接受光，任何种族都能获得新的生活，也有人问，不接受的人该住在哪里。",
-    "你要护送的人里，两种回答都有。从1551年的药车与书箱开始，你将走过山口战争、帝国建立与使者之死，也可以亲手让这段历史转向另一条路。"
+    '先知贾达尔一百年前就被怪物吃了。现在坐在他位子上受人跪拜的，是一个长着他的脸、手上没有一条纹路的东西。',
+    '你在翻倒的圣骨车里看见了真先知的尸骨，掰下了一根手指。那天夜里有人用布捂你的嘴，你活了下来，睡在你旁边的搭档没有。',
+    '天亮以后全军要数骨头，少一根就砍你的头。少的那一根，正含在你嘴里。',
   ],
   tracks: [
     {
-      key: "shelter",
-      name: "民生",
-      desc: "沿途居民的食物、住处、医疗与生产能力。",
+      key: 'shadow',
+      name: '先知的影子',
+      desc: '每有一座城跪下宣誓，先知的影子就短一截。影子没了会出什么事，先知不肯说，统帅一听见就变脸。',
       start: 5,
       min: 0,
-      max: 10,
-      labels: [
-        "饥馑",
-        "困顿",
-        "维持",
-        "安居",
-        "充足"
-      ]
+      max: 5,
+      labels: ['没了', '一掌', '一步', '三步', '六步', '九步'],
     },
     {
-      key: "trust",
-      name: "邻里互信",
-      desc: "不同种族与信仰的人能否一起生活并承担责任。",
+      key: 'peril',
+      name: '刀有多近',
+      desc: '当众攥一次骨头，就多一个人留意你。升到最高，刀就架在脖子上了。',
+      start: 0,
+      min: 0,
+      max: 5,
+      labels: ['没人留意你', '有人记住了你的脸', '有人跟着你', '有人搜过你的铺位', '只差一个证据', '刀架在脖子上了'],
+    },
+    {
+      key: 'radiance',
+      name: '那句话的名声',
+      desc: '有多少人相信「万族皆可承光」。信的人越多，豺狼人越安全。',
+      start: 1,
+      min: 0,
+      max: 5,
+      labels: ['笑话', '没人信', '半信半疑', '有人肯跟', '各族同拜', '家家会背'],
+    },
+    {
+      key: 'realm',
+      name: '罗阇还撑得住',
+      desc: '虎人国王还剩多少地盘和兵。',
       start: 4,
       min: 0,
-      max: 10,
-      labels: [
-        "仇视",
-        "猜忌",
-        "试探",
-        "相助",
-        "同担"
-      ]
+      max: 5,
+      labels: ['亡了', '只剩王宫', '丢了北岸', '守着河', '守着山口', '寸土未失'],
     },
     {
-      key: "pressure",
-      name: "强征压力",
-      desc: "军队与官署对物资、劳役和信仰的强迫程度，越低越好。",
-      start: 4,
+      key: 'host',
+      name: '军心向着你',
+      desc: '贾达尔军团的兵，有多少人肯听你的。',
+      start: 1,
       min: 0,
-      max: 10,
-      labels: [
-        "宽缓",
-        "有限",
-        "频繁",
-        "严苛",
-        "窒息"
-      ]
+      max: 5,
+      labels: ['要散了', '只听军令', '肯听你说话', '替你挡刀', '等你开口', '只认你'],
     },
-    {
-      key: "accord",
-      name: "停战根基",
-      desc: "守卫、船队与地方势力能否共同维护承诺。",
-      start: 2,
-      min: 0,
-      max: 10,
-      labels: [
-        "各自为战",
-        "试探",
-        "联络",
-        "共守",
-        "可信"
-      ]
-    }
   ],
   reputations: [
-    {
-      key: "legion",
-      name: "贾达尔军团",
-      desc: "指挥官与军中同袍对你的信任。",
-      start: 0
-    },
-    {
-      key: "faithful",
-      name: "贾德信众",
-      desc: "教士、皈依者与传教网络对你的看法。",
-      start: 0
-    },
-    {
-      key: "raj",
-      name: "罗阇朝廷",
-      desc: "国王的官署、守军与旧制度中的执行者。",
-      start: 0
-    },
-    {
-      key: "claw",
-      name: "血爪家族",
-      desc: "在信仰与地方前途中作选择的罗毗陀罗阇势力。",
-      start: 0
-    },
-    {
-      key: "commons",
-      name: "平民",
-      desc: "种地、治病、读书与生活的人。",
-      start: 0
-    },
-    {
-      key: "caravans",
-      name: "商旅",
-      desc: "车夫、船主、商人与沿途传信者。",
-      start: 0
-    }
+    { key: 'legion', name: '贾达尔军团', desc: '营里的军官和老兵怎么看你。', start: 0 },
+    { key: 'faithful', name: '贾德信众', desc: '教士和归信者怎么看你。', start: 0 },
+    { key: 'raj', name: '罗阇朝廷', desc: '国王、官署和守军怎么看你。', start: 0 },
+    { key: 'claw', name: '血爪家族', desc: '右翼那八千兵和他们的家主怎么看你。', start: 0 },
+    { key: 'commons', name: '平民', desc: '种地的、治病的、教书的怎么看你。', start: 0 },
+    { key: 'caravans', name: '商旅', desc: '船家、骆驼商和小贩怎么看你。', start: 0 },
   ],
   origins: [
     {
-      id: "book",
-      name: "军团书卷兵",
-      region: "军团西境补给站",
-      nationName: "罗祆与布勒瓦尔",
-      blurb: "你替贾达尔军团押送教义书与伤药。路上的每个人都想知道，你带来的是一扇打开的门，还是新的命令。",
-      tags: [
-        "军旅",
-        "书籍",
-        "护送"
-      ],
-      startScene: "p_book_01",
-      start: {
-        rep: {
-          legion: 1,
-          faithful: 1
-        },
-        world: {
-
-        },
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
+      id: 'book',
+      name: '军团书卷兵',
+      region: '军团西境补给站',
+      nationName: '罗祆与布勒瓦尔',
+      blurb: '你爹给军团抄经，抄了一句「他没有从肚子里出来」，被砍了头。你每天早操前都得对全队喊十遍「我爹是渎神贼」。昨夜你在圣骨车里看见了你爹写的那件事。',
+      tags: ['父亲被砍头', '每天喊十遍', '铺位旁死了人'],
+      startScene: 'p_book_01',
+      start: { rep: { legion: 1, faithful: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2 }, gold: 60 },
     },
     {
-      id: "clerk",
-      name: "雄流城书吏",
-      region: "雄流城学苑分院",
-      nationName: "罗祆与布勒瓦尔",
-      blurb: "你在王后支持的学苑做事，知道一项好法令经过官署以后会怎样变样。丢失的药把你带到西境商路。",
-      tags: [
-        "官署",
-        "学苑",
-        "运河"
-      ],
-      startScene: "p_clerk_01",
-      start: {
-        rep: {
-          raj: 1,
-          commons: 1
-        },
-        world: {
-
-        },
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
+      id: 'clerk',
+      name: '雄流城书吏',
+      region: '雄流城学苑分院',
+      nationName: '罗祆与布勒瓦尔',
+      blurb: '你在衙门靠认掌印吃饭。姐姐从军营寄来一封左手写的信，信里夹着先知的掌印，那只手上一条纹路都没有。你揭发管事偷粮，他反咬你是贼，往你脖子上锁了一个铁圈。',
+      tags: ['姐姐回不了家', '脖子上的铁圈', '一只没有纹路的手'],
+      startScene: 'p_clerk_01',
+      start: { rep: { raj: 1, commons: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2 }, gold: 60 },
     },
     {
-      id: "convert",
-      name: "归信者后人",
-      region: "西境皈依者聚落",
-      nationName: "罗祆与布勒瓦尔",
-      blurb: "你在因皈依而获得新生活的群落长大。你珍惜那束光，也不愿再有人以证明忠诚的名义拿走亲人的记忆。",
-      tags: [
-        "群落",
-        "誓言",
-        "远行"
-      ],
-      startScene: "p_convert_01",
-      start: {
-        rep: {
-          faithful: 1,
-          caravans: 1
-        },
-        world: {
-
-        },
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
-    }
+      id: 'convert',
+      name: '归信者后人',
+      region: '西境皈依者聚落',
+      nationName: '罗祆与布勒瓦尔',
+      blurb: '祖母哄你睡觉的歌唱的是「他咽下太阳，太阳在肚子里喊疼」。有人告密，她被军团抓走了，上车前告诉你一件事：你们家是怪物佐迦最后的后人。',
+      tags: ['祖母被抓走', '怪物的后人', '拔过牙'],
+      startScene: 'p_convert_01',
+      start: { rep: { faithful: 1, caravans: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2 }, gold: 60 },
+    },
   ],
   factions: [
     {
-      id: "light",
-      name: "光明同路人",
-      motto: "让人愿意加入，才让光走得更远。",
-      blurb: "你认可贾德教跨越种族的承诺，愿意让接纳成为真实的行为。",
-      tags: [
-        "光明同路人"
-      ],
-      start: {
-        rep: {
-          faithful: 1
-        },
-        world: {
-          trust: 1
-        },
-        flags: []
-      }
+      id: 'light',
+      name: '光明同路人',
+      motto: '先知是假的，光得是真的。',
+      blurb: '三万豺狼人靠先知的一句话活着。你知道先知是假的，偏要替这个骗子把脸扶稳，直到那句话变成真的。',
+      tags: ['保住这个谎', '护着骗子', '得罪真先知的女儿'],
+      start: { rep: { faithful: 1 }, world: { radiance: 1 }, flags: [] },
     },
     {
-      id: "home",
-      name: "城与田的守护者",
-      motto: "先让人能回家，再谈他们该信什么。",
-      blurb: "你先保护共同生活的人，要求任何信仰与政权都承担实际责任。",
-      tags: [
-        "城与田的守护者"
-      ],
-      start: {
-        rep: {
-          commons: 1
-        },
-        world: {
-          shelter: 1
-        },
-        flags: []
-      }
+      id: 'home',
+      name: '城与田的守护者',
+      motto: '当着两军的面，问她一句话。',
+      blurb: '你要翻过盾墙去帮虎人国王守城，等十万人都到齐了，当面问假先知她是谁，叫这支军队滚回沙漠。',
+      tags: ['戳穿这个谎', '守住国门', '杯子里有毒'],
+      start: { rep: { raj: 1 }, world: { realm: 1 }, flags: [] },
     },
     {
-      id: "duty",
-      name: "军令执行者",
-      motto: "命令应当保护服从它的人。",
-      blurb: "你相信能兑现的指挥与承诺，反对把同袍留在命令造成的空隙里。",
-      tags: [
-        "军令执行者"
-      ],
-      start: {
-        rep: {
-          legion: 1
-        },
-        world: {
-          accord: 1
-        },
-        flags: []
-      }
-    }
+      id: 'duty',
+      name: '军令执行者',
+      motto: '下令的人，自己来念。',
+      blurb: '杀你搭档的军令是统帅贾希德签的。你要一级一级升到他身边，坐上他的位子，叫他当着全军把那道令念出来。',
+      tags: ['夺帅', '老兵不流血', '仇人教你活命'],
+      start: { rep: { legion: 1 }, world: { host: 1 }, flags: [] },
+    },
   ],
   premades: [
     {
-      id: "nusaiba",
-      name: "努赛芭",
-      gender: "f",
-      race: "human",
-      cls: "fighter",
-      subclass: "fighter_company",
-      background: "soldier",
-      abil: {
-        str: 15,
-        dex: 13,
-        con: 14,
-        int: 9,
-        wis: 11,
-        cha: 13
-      },
-      profs: [
-        "athletics",
-        "perception"
-      ],
-      portrait: "gen_human_knight_f",
-      blurb: "护送伤员的老兵，知道军令怎样保护人，也见过军令怎样被误用。",
-      bio: "护送伤员的老兵，知道军令怎样保护人，也见过军令怎样被误用。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "book"
-      ],
-      subrace: "bulwari"
+      id: 'nusaiba',
+      name: '努赛芭',
+      gender: 'f',
+      race: 'human',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'soldier',
+      abil: { str: 15, dex: 13, con: 14, int: 9, wis: 11, cha: 13 },
+      profs: ['athletics', 'perception'],
+      portrait: 'gen_human_knight_f',
+      blurb: '推了三年伤兵车的女兵，力气大，睡觉不脱靴子。军官叫她扔下伤兵先走，她把军官扔下了。',
+      bio: '努赛芭推了三年伤兵车。有一次渡口失火，军官叫她把伤兵扔下先走，她把军官扔下，推着车过了河。回营挨了二十鞭，从那以后没有人敢排在她前面领饭。',
+      tags: ['本作虚构'],
+      origins: ['book'],
+      subrace: 'bulwari',
     },
     {
-      id: "devapala",
-      name: "提婆波罗",
-      gender: "m",
-      race: "human",
-      cls: "wizard",
-      subclass: "wizard_council",
-      background: "scholar",
-      abil: {
-        str: 8,
-        dex: 13,
-        con: 15,
-        int: 16,
-        wis: 13,
-        cha: 10
-      },
-      profs: [
-        "arcana",
-        "history"
-      ],
-      portrait: "gen_human_mage_m",
-      blurb: "替军团修补抄本的法师，希望文字不只属于有资格进学苑的人。",
-      bio: "替军团修补抄本的法师，希望文字不只属于有资格进学苑的人。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "book"
-      ],
-      subrace: "raheni"
+      id: 'devapala',
+      name: '提婆波罗',
+      gender: 'm',
+      race: 'human',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'scholar',
+      abil: { str: 8, dex: 13, con: 15, int: 16, wis: 13, cha: 10 },
+      profs: ['arcana', 'history'],
+      portrait: 'gen_human_mage_m',
+      blurb: '替军团补抄本的法师，看一眼就知道哪一页是后来换的。知道得太多，他夜里睡觉要顶着门。',
+      bio: '提婆波罗替军团补抄本，墨是新是旧，他舔一下就知道。有一次他在军册里舔出几页假的，第二天桌上多了一把刀。他把刀收下，拿来裁纸。',
+      tags: ['本作虚构'],
+      origins: ['book'],
+      subrace: 'raheni',
     },
     {
-      id: "sanjaya",
-      name: "僧阇耶",
-      gender: "m",
-      race: "human",
-      cls: "rogue",
-      subclass: "rogue_shadowhand",
-      background: "scribe",
-      abil: {
-        str: 8,
-        dex: 15,
-        con: 14,
-        int: 15,
-        wis: 13,
-        cha: 10
-      },
-      profs: [
-        "investigation",
-        "stealth"
-      ],
-      portrait: "gen_human_rogue_m",
-      blurb: "熟悉官署侧门的书吏，替进不了正门的人寻找愿意听见的耳朵。",
-      bio: "熟悉官署侧门的书吏，替进不了正门的人寻找愿意听见的耳朵。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "clerk"
-      ],
-      subrace: "raheni"
+      id: 'sanjaya',
+      name: '僧阇耶',
+      gender: 'm',
+      race: 'human',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      background: 'scribe',
+      abil: { str: 8, dex: 15, con: 14, int: 15, wis: 13, cha: 10 },
+      profs: ['investigation', 'stealth'],
+      portrait: 'gen_human_rogue_m',
+      blurb: '认得衙门每一扇侧门的书吏，也认得每一把锁。那些锁都是他亲手打开过的。',
+      bio: '僧阇耶在衙门当了八年书吏，工钱少，他就学会了开锁。他只偷账本，不偷钱，因为账本比钱值钱。城里有四个贵族见了他要绕路走。',
+      tags: ['本作虚构'],
+      origins: ['clerk'],
+      subrace: 'raheni',
     },
     {
-      id: "rashina",
-      name: "拉希娜",
-      gender: "f",
-      race: "human",
-      cls: "bard",
-      subclass: "bard_troubadour",
-      background: "artisan",
-      abil: {
-        str: 8,
-        dex: 14,
-        con: 14,
-        int: 11,
-        wis: 13,
-        cha: 15
-      },
-      profs: [
-        "performance",
-        "persuasion"
-      ],
-      portrait: "gen_human_rogue_f",
-      blurb: "学苑的歌者与修具工，会把难懂的文辞讲成孩子听得明白的故事。",
-      bio: "学苑的歌者与修具工，会把难懂的文辞讲成孩子听得明白的故事。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "clerk"
-      ],
-      subrace: "raheni"
+      id: 'rashina',
+      name: '拉希娜',
+      gender: 'f',
+      race: 'human',
+      cls: 'bard',
+      subclass: 'bard_troubadour',
+      background: 'artisan',
+      abil: { str: 8, dex: 14, con: 14, int: 11, wis: 13, cha: 15 },
+      profs: ['performance', 'persuasion'],
+      portrait: 'gen_human_rogue_f',
+      blurb: '在集市唱曲的女人，会修琴，也会编排人。被她编进歌里的官，三年都抬不起头。',
+      bio: '拉希娜白天修农具，晚上在集市唱曲。有个税官多收了她两个铜板，她把他编进歌里唱了三年，连他自己的孩子都会唱。税官后来搬了家。',
+      tags: ['本作虚构'],
+      origins: ['clerk'],
+      subrace: 'raheni',
     },
     {
-      id: "ashrat",
-      name: "阿什拉特",
-      gender: "m",
-      race: "gnoll",
-      cls: "ranger",
-      subclass: "ranger_falah",
-      background: "hunter",
-      abil: {
-        str: 15,
-        dex: 15,
-        con: 15,
-        int: 8,
-        wis: 12,
-        cha: 10
-      },
-      profs: [
-        "survival",
-        "perception"
-      ],
-      portrait: "gnoll_grand_captain",
-      blurb: "沿商路长大的猎手，珍惜家族的归信选择，却不愿永远接受额外的怀疑。",
-      bio: "沿商路长大的猎手，珍惜家族的归信选择，却不愿永远接受额外的怀疑。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "convert"
-      ]
+      id: 'ashrat',
+      name: '阿什拉特',
+      gender: 'm',
+      race: 'gnoll',
+      cls: 'ranger',
+      subclass: 'ranger_falah',
+      background: 'hunter',
+      abil: { str: 15, dex: 15, con: 15, int: 8, wis: 12, cha: 10 },
+      profs: ['survival', 'perception'],
+      portrait: 'gnoll_grand_captain',
+      blurb: '豺狼人猎手，鼻子能闻出三天前谁来过。军团收他当探子，每个月还要量一次他的牙。',
+      bio: '阿什拉特七岁就会追骆驼。他闻一闻帐篷，就知道三天前谁在里面哭过。军团叫他当探子，每个月照样来量一次他的牙，他每次都张嘴，每次都数着。',
+      tags: ['本作虚构'],
+      origins: ['convert'],
     },
     {
-      id: "belkesh",
-      name: "贝尔凯什",
-      gender: "f",
-      race: "gnoll",
-      cls: "paladin",
-      subclass: "paladin_righteous",
-      background: "acolyte",
-      abil: {
-        str: 17,
-        dex: 10,
-        con: 15,
-        int: 8,
-        wis: 12,
-        cha: 13
-      },
-      profs: [
-        "religion",
-        "athletics"
-      ],
-      portrait: "gnoll_commandant_f",
-      blurb: "把接纳当作行动责任的誓约者，愿意为不赞同自己的人挡住一刀。",
-      bio: "把接纳当作行动责任的誓约者，愿意为不赞同自己的人挡住一刀。这次你带着自己的经历上路，接下来如何使用它，由你决定。",
-      tags: [
-        "本作虚构"
-      ],
-      origins: [
-        "convert"
-      ]
-    }
+      id: 'belkesh',
+      name: '贝尔凯什',
+      gender: 'f',
+      race: 'gnoll',
+      cls: 'paladin',
+      subclass: 'paladin_righteous',
+      background: 'acolyte',
+      abil: { str: 17, dex: 10, con: 15, int: 8, wis: 12, cha: 13 },
+      profs: ['religion', 'athletics'],
+      portrait: 'gnoll_commandant_f',
+      blurb: '扛大盾的豺狼人女武士，发过誓不打跪着的人。有人叫她破例，她让那个人先跪下。',
+      bio: '贝尔凯什一个人扛一面门板大的盾。她发过誓，不打跪着的人。有个队长命令她抽一个俘虏，她把鞭子递回去，叫队长先跪下试试。',
+      tags: ['本作虚构'],
+      origins: ['convert'],
+    },
   ],
   companions: {
     layena: {
-      id: "layena",
-      name: "莱耶娜",
-      gender: "f",
-      race: "harpy",
-      cls: "ranger",
-      subclass: "ranger_falah",
-      abil: {
-        str: 10,
-        dex: 17,
-        con: 13,
-        int: 12,
-        wis: 14,
-        cha: 9
-      },
-      profs: [
-        "survival",
-        "perception",
-        "stealth"
-      ],
-      equip: {
-        weapon: "longbow",
-        armor: "leather",
-        offhand: null,
-        trinket: null
-      },
-      portrait: "harpy_grand_captain_f",
-      blurb: "替商旅传信的鹰身女妖，希望飞得快的人记得等一等地上的家人。"
+      id: 'layena',
+      name: '莱耶娜',
+      gender: 'f',
+      race: 'harpy',
+      cls: 'ranger',
+      subclass: 'ranger_falah',
+      abil: { str: 10, dex: 17, con: 13, int: 12, wis: 14, cha: 9 },
+      profs: ['survival', 'perception', 'stealth'],
+      equip: { weapon: 'longbow', armor: 'leather', offhand: null, trinket: null },
+      portrait: 'harpy_grand_captain_f',
+      blurb: '鹰身女妖，替军团送信。飞得动，一次只带得动一个人。别人都叫她蹲在外面吃饭，她最想要的是一把椅子。',
     },
     kamala: {
-      id: "kamala",
-      name: "迦摩罗",
-      gender: "f",
-      race: "human",
-      subrace: "raheni",
-      cls: "cleric",
-      subclass: "cleric_regent",
-      abil: {
-        str: 10,
-        dex: 12,
-        con: 14,
-        int: 15,
-        wis: 16,
-        cha: 8
-      },
-      profs: [
-        "medicine",
-        "insight",
-        "religion"
-      ],
-      equip: {
-        weapon: "mace",
-        armor: "chain_shirt",
-        offhand: "shield",
-        trinket: null
-      },
-      portrait: "gen_human_mage_f",
-      blurb: "从雄流城学苑来的医者，坚持病床不该要求患者先交出自己的信仰。"
+      id: 'kamala',
+      name: '迦摩罗',
+      gender: 'f',
+      race: 'human',
+      subrace: 'raheni',
+      cls: 'cleric',
+      subclass: 'cleric_regent',
+      abil: { str: 10, dex: 12, con: 14, int: 15, wis: 16, cha: 8 },
+      profs: ['medicine', 'insight', 'religion'],
+      equip: { weapon: 'mace', armor: 'chain_shirt', offhand: 'shield', trinket: null },
+      portrait: 'gen_human_mage_f',
+      blurb: '王后派来的医者，缝伤口又快又好，骂病人也一样。她每天给你端一碗安神汤，看着你喝完才走。',
     },
     sahrek: {
-      id: "sahrek",
-      name: "沙雷克",
-      gender: "m",
-      race: "gnoll",
-      cls: "cleric",
-      subclass: "cleric_sun",
-      abil: {
-        str: 12,
-        dex: 8,
-        con: 14,
-        int: 12,
-        wis: 15,
-        cha: 14
-      },
-      profs: [
-        "religion",
-        "history",
-        "persuasion"
-      ],
-      equip: {
-        weapon: "quarterstaff",
-        armor: "chain_shirt",
-        offhand: null,
-        trinket: null
-      },
-      portrait: "gnoll_theologian",
-      blurb: "带着书走向村庄的豺狼人教士，愿意把信仰讲清，也愿意回答拒绝者的问题。"
+      id: 'sahrek',
+      name: '沙雷克',
+      gender: 'm',
+      race: 'gnoll',
+      cls: 'cleric',
+      subclass: 'cleric_sun',
+      abil: { str: 12, dex: 8, con: 14, int: 12, wis: 15, cha: 14 },
+      profs: ['religion', 'history', 'persuasion'],
+      equip: { weapon: 'quarterstaff', armor: 'chain_shirt', offhand: null, trinket: null },
+      portrait: 'gnoll_theologian',
+      blurb: '豺狼人教士，讲经声音很大，笑话没讲完自己先笑。他爪子上有一圈牙印，他说是骆驼咬的。',
     },
     viraj: {
-      id: "viraj",
-      name: "毗罗阇",
-      gender: "m",
-      race: "harimari",
-      subrace: "royal_harimari",
-      cls: "fighter",
-      subclass: "fighter_company",
-      abil: {
-        str: 17,
-        dex: 12,
-        con: 14,
-        int: 10,
-        wis: 13,
-        cha: 9
-      },
-      profs: [
-        "athletics",
-        "intimidation",
-        "perception"
-      ],
-      equip: {
-        weapon: "longsword",
-        armor: "chain_mail",
-        offhand: "shield",
-        trinket: null
-      },
-      portrait: "harimari_commandant",
-      blurb: "回到战地寻找旧部的虎人老兵，守护王国也要求命令承担人的生命。"
-    }
+      id: 'viraj',
+      name: '毗罗阇',
+      gender: 'm',
+      race: 'harimari',
+      subrace: 'royal_harimari',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      abil: { str: 17, dex: 12, con: 14, int: 10, wis: 13, cha: 9 },
+      profs: ['athletics', 'intimidation', 'perception'],
+      equip: { weapon: 'longsword', armor: 'chain_mail', offhand: 'shield', trinket: null },
+      portrait: 'harimari_commandant',
+      blurb: '虎人老兵，国王派来看守圣骨车的军官。夸人像骂人，他收着你磨的那根假骨头，说磨得不错。',
+    },
   },
   quests: {
     q_main: {
-      title: "同日之下",
-      desc: "护送书、药与人走过一场改变罗祆的征服。",
-      stages: [
-        "在出身地完成护送准备。",
-        "在共市安置不同身份的伤者。",
-        "前往山剌山口建立救护通路。",
-        "在平原战乱中保护居民。",
-        "接应加马克里特的伤者或改变大战。",
-        "在雄流城完成承诺。",
-        "决定今后的生活。"
-      ],
-      doneText: "你亲手完成了自己选择的道路，留下的人与事会继续影响这个世界。"
+      title: '同日之下',
+      desc: '那根手指骨在你身上，全军都在找它。',
+      stages: ['把骨头藏住，活过今天。', '弄清楚坐在先知位子上的是谁，当年是谁向她许了愿。', '在光、罗阇和军团之间站定一边，照你自己选的路打下去。', '打完最后一仗，再了结你自己的那笔债。'],
+      doneText: '仗打完了，那根骨头也有了着落。',
     },
-    q_shelter: {
-      title: "不问祷词的门",
-      desc: "让救护成为不以改宗作交换的帮助。",
-      stages: [
-        "在共市开设救护屋。",
-        "保护医者与患者的选择。",
-        "在新朝接管时保住这扇门。"
-      ],
-      doneText: "救护屋继续接诊，病人无需用信仰换取病床。"
+    q_light: {
+      title: '先知是假的，光得是真的',
+      desc: '三万豺狼人靠「万族皆可承光」这句话活着，你要替他们保住它。',
+      stages: ['替先知把脸扶稳，别让人看出她是假的。', '真先知的信上写着豺狼人一个不留，别让他女儿照着办。', '全城都听过那封信了，把刀从两边人手里劝下来。', '在加马克里特，拦住要照信办事的人。'],
+      doneText: '那句话留下来了，后面没有多出四个字。',
     },
-    q_pass: {
-      title: "山口与河道",
-      desc: "在战争中建立可用的粮道与撤伤路。",
-      stages: [
-        "取得两军救护约定。",
-        "保住渡口并追查被换走的粮。",
-        "带伤者离开已经打开的山口。"
-      ],
-      doneText: "你带着救护队走过山口，记下了哪些承诺确实有人执行。"
+    q_home: {
+      title: '当着两军的面问她',
+      desc: '叫假先知自己说出她是谁，把这支军队赶回沙漠。',
+      stages: ['帮守关的三百人守住山剌山口。', '把真先知的尸骨弄到手，让全城的人都看见。', '从囚车里出来，找到右翼靠不住的证据。', '站到两军中间，问她那一句话。'],
+      doneText: '十万人都听见了她的回答，罗阇的人活着过了河。',
+    },
+    q_duty: {
+      title: '下令的人自己来念',
+      desc: '杀塞利姆的军令是统帅贾希德签的，你要他当着全军念出来。',
+      stages: ['把四百个填沟的人带回来，在营里站住脚。', '查出军情是谁卖的，凑够跟你一起夺帅的人。', '让三千老兵站到你身后，把号塔拿下来。', '在两岸十万人面前，叫贾希德出列，念军令。'],
+      doneText: '那道军令念完了，念的人是签字的人。',
+    },
+    q_book: {
+      title: '达里安没有抄错',
+      desc: '你父亲抄了一句真话，被砍了头，签字的是贾希德。',
+      stages: ['留住父亲缝在经书封皮里的那句话。', '叫每天逼你喊十遍的校尉泽隆达尔，换他自己来喊。', '叫贾希德当众收回砍你父亲的那道军令。'],
+      doneText: '军册上多了一行字：达里安没有抄错。',
+    },
+    q_clerk: {
+      title: '姐姐的右手',
+      desc: '姐姐苏尼塔的右手是被人砸烂的，下令的是贾希德。你脖子上还锁着一个「贼」字。',
+      stages: ['留住那张没有纹路的掌印，活着见到姐姐。', '叫管事那罗延当着大家的面，亲手打开你脖子上的铁圈。', '叫贾希德当着苏尼塔的面，认下砸手的那道军令。'],
+      doneText: '苏尼塔用左手批了两个字：已阅。',
+    },
+    q_convert: {
+      title: '祖母的歌',
+      desc: '祖母黛瓦因为一首摇篮曲被关了起来，关她的是贾希德。',
+      stages: ['把祖母教的歌记住，一个字都别唱给外人听。', '叫量牙官卡尔宗张开嘴，换你来量他的牙。', '叫贾希德当众收回关祖母的那道军令。'],
+      doneText: '祖母当着三万人把那支歌唱完了，没有人来抓她。',
     },
     q_layena: {
-      title: "落地的人",
-      desc: "帮助莱耶娜的家属安全离开被扣押的安置棚。",
-      stages: [
-        "听她说明家属的情况。",
-        "前往关外安置棚。",
-        "让家属离开，不将他们交作人质。"
-      ],
-      doneText: "莱耶娜的家人平安离开安置棚。"
+      title: '桌上那个座位',
+      desc: '全军只有贾希德的桌上给莱耶娜留了一把椅子，她替他盯着你。',
+      stages: ['叫她坐下来跟你一起吃饭。', '刀架过来的时候，看她替谁说话。', '跟她把账算清楚。'],
+      doneText: '你家的桌边从此多摆一把椅子。',
     },
     q_kamala: {
-      title: "病床不收誓言",
-      desc: "保留迦摩罗不强迫患者归信的医疗原则。",
-      stages: [
-        "与迦摩罗约定查访药源，随队或分头照看病房。",
-        "查明药物条件。",
-        "拒绝将出院与宣誓绑定。"
-      ],
-      doneText: "病人可以留下自己的信仰，迦摩罗继续行医。"
+      title: '碗里是什么',
+      desc: '迦摩罗端来的药，你不知道该不该喝。',
+      stages: ['弄清楚她在汤里放了什么。', '看看她能不能把死去的人救回来。', '跟她一起送走救不了的人。'],
+      doneText: '迦摩罗在每一只碗底都刻上了药名。',
     },
     q_sahrek: {
-      title: "替自己说话",
-      desc: "让沙雷克自己表达信仰，不被拿去作为交易。",
-      stages: [
-        "让沙雷克加入。",
-        "在审问棚拒绝人质交换。",
-        "保护俘虏自由选择是否祈祷。"
-      ],
-      doneText: "沙雷克保住表达与拒绝的权利，也把它用在别人身上。"
+      title: '是谁在道歉',
+      desc: '捂死塞利姆的人一直在小声说对不起。那个人身上有没药味。',
+      stages: ['找出那双带牙印的爪子。', '听沙雷克把那一夜从头讲完。', '决定他拿什么来还。'],
+      doneText: '他去塞利姆的坟前，说出了自己的名字。',
     },
     q_viraj: {
-      title: "带他们回来",
-      desc: "替毗罗阇寻找并接回仍困在战阵里的旧部。",
-      stages: [
-        "让毗罗阇加入。",
-        "寻找旧军旗。",
-        "拒绝以旧部换取快捷通行。"
-      ],
-      doneText: "那些曾经守约的士兵回到了可以得到医治的地方。"
+      title: '那张条子',
+      desc: '王后死的那一夜，毗罗阇本来该守在门口。',
+      stages: ['弄清楚他为什么走开。', '叫他把条子上写了什么说出来。', '看他敢不敢朝自己的叔父动手。'],
+      doneText: '毗罗阇当着国王的面，把那张条子念了出来。',
     },
-    q_rewrite: {
-      title: "山河盟约",
-      desc: "以共同守卫、船队与接防联络改变加马克里特的结局。",
-      stages: [
-        "兑现三项准备。",
-        "站入右翼，亲自面对贾达尔。",
-        "取得决定性的胜利并落实盟约。"
-      ],
-      doneText: "你亲手击败贾达尔，阻止了原本的统一征服。"
-    }
   },
   chapters: [
     {
-      title: "军团书卷兵",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "p_book_01",
-      effects: [
-        "level 1",
-        "gold +150"
-      ]
+      title: '序章 · 军团书卷兵 · 肚子里有个人',
+      note: '从头开始，一级。出身要跟这一章对得上。',
+      scene: 'p_book_01',
+      effects: ['level 1', 'gold +60'],
     },
     {
-      title: "雄流城书吏",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "p_clerk_01",
-      effects: [
-        "level 1",
-        "gold +150"
-      ]
+      title: '序章 · 雄流城书吏 · 一只没有纹路的手',
+      note: '从头开始，一级。出身要跟这一章对得上。',
+      scene: 'p_clerk_01',
+      effects: ['level 1', 'gold +60'],
     },
     {
-      title: "归信者后人",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "p_convert_01",
-      effects: [
-        "level 1",
-        "gold +150"
-      ]
+      title: '序章 · 归信者后人 · 他咽下太阳',
+      note: '从头开始，一级。出身要跟这一章对得上。',
+      scene: 'p_convert_01',
+      effects: ['level 1', 'gold +60'],
     },
     {
-      title: "第一幕 · 允许留下的人",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "a1_01",
-      effects: [
-        "level 2",
-        "gold +150"
-      ]
+      title: '第一幕 · 含在嘴里的骨头',
+      note: '塞利姆已经死了，骨头在你嘴里，天亮要点名。',
+      scene: 'a1_01',
+      effects: ['level 2', 'gold +100', 'flag has_finger', 'item +s1551_finger'],
     },
     {
-      title: "第二幕 · 退回来的军令",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "a2_01",
+      title: '第二幕 · 光 · 替她把脸扶稳',
+      note: '山剌山口开了，你替先知稳住了脸。迦摩罗、莱耶娜、沙雷克在队里。',
+      scene: 'a2l_01',
       effects: [
-        "level 4",
-        "gold +150",
-        "flag queen_dead",
-        "companion +layena",
-        "companion +kamala",
-        "companion +sahrek",
-        "companion +viraj"
-      ]
+        'level 4',
+        'gold +200',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_l',
+        'quest q_light start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'companion +sahrek',
+        'flag kamala_trust',
+        'item +s1551_autopsy',
+        'world shadow 3',
+      ],
     },
     {
-      title: "第三幕 · 右翼的空位",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "a3_01",
+      title: '第二幕 · 守 · 三百个人',
+      note: '你翻过盾墙投了罗阇。毗罗阇、莱耶娜、迦摩罗在队里。',
+      scene: 'a2h_01',
       effects: [
-        "level 6",
-        "gold +150",
-        "flag queen_dead",
-        "flag ray_fallen",
-        "companion +layena",
-        "companion +kamala",
-        "companion +sahrek",
-        "companion +viraj"
-      ]
+        'level 4',
+        'gold +200',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_h',
+        'quest q_home start',
+        'companion +viraj',
+        'companion +layena',
+        'companion +kamala',
+        'flag kamala_trust',
+        'item +s1551_autopsy',
+        'world shadow 3',
+      ],
     },
     {
-      title: "终章 · 门开以后",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "f_01",
+      title: '第二幕 · 军 · 五百零一颗人头',
+      note: '你把填沟队吹了回来。迦摩罗、莱耶娜、沙雷克在队里。',
+      scene: 'a2d_01',
       effects: [
-        "level 8",
-        "gold +150",
-        "flag queen_dead",
-        "flag ray_fallen",
-        "flag king_dead",
-        "companion +layena",
-        "companion +kamala",
-        "companion +sahrek",
-        "companion +viraj"
-      ]
+        'level 4',
+        'gold +200',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_d',
+        'quest q_duty start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'companion +sahrek',
+        'item +s1551_horn',
+        'world shadow 3',
+      ],
     },
     {
-      title: "凡人改写 · 山河盟约",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "rw_01",
+      title: '第三幕 · 光 · 三句话',
+      note: '阿莉亚斯拉念了信，一箭射穿了你的喉咙。',
+      scene: 'a3l_01',
       effects: [
-        "level 5",
-        "gold +150",
-        "flag queen_dead",
-        "flag oath_guard",
-        "flag river_fleet",
-        "flag claw_contact",
-        "companion +layena",
-        "companion +kamala",
-        "companion +sahrek",
-        "companion +viraj"
-      ]
+        'level 6',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_l',
+        'quest q_light start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'flag kamala_trust',
+        'item +s1551_autopsy',
+        'world shadow 2',
+      ],
     },
     {
-      title: "神的改写 · 同日之下",
-      note: "按这一章的历史状态补齐等级与同伴。",
-      scene: "gd_01",
+      title: '第三幕 · 守 · 囚车',
+      note: '尸骨烧了，城丢了，国王把你锁进了囚车。',
+      scene: 'a3h_01',
       effects: [
-        "level 4",
-        "gold +150",
-        "flag gd_from_a1",
-        "companion +layena",
-        "companion +kamala",
-        "companion +sahrek",
-        "companion +viraj"
-      ]
-    }
+        'level 6',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_h',
+        'quest q_home start',
+        'companion +viraj',
+        'companion +layena',
+        'flag kamala_trust',
+        'item +s1551_autopsy',
+        'world shadow 2',
+      ],
+    },
+    {
+      title: '第三幕 · 军 · 一万袋土',
+      note: '夺帅失败，贾希德叫你背着土袋去填沟。',
+      scene: 'a3d_01',
+      effects: [
+        'level 6',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_d',
+        'quest q_duty start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +sahrek',
+        'flag kill_order',
+        'item +s1551_kill_order',
+        'item +s1551_horn',
+        'world shadow 2',
+      ],
+    },
+    {
+      title: '终章 · 光 · 半夜的正午',
+      note: '决战当天。照原来的历史往下走。',
+      scene: 'f_l_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_l',
+        'quest q_light start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '终章 · 守 · 铁水浇进浅滩',
+      note: '决战当天。照原来的历史往下走。',
+      scene: 'f_h_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_h',
+        'quest q_home start',
+        'companion +viraj',
+        'companion +layena',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '终章 · 军 · 两岸看着',
+      note: '决战当天。照原来的历史往下走。',
+      scene: 'f_d_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_d',
+        'quest q_duty start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +sahrek',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '改写 · 光 · 三百匹马',
+      note: '决战以前先动手，用凡人的办法让这一仗打不起来。',
+      scene: 'rw_l_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_l',
+        'quest q_light start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'flag own_name',
+        'flag one_line',
+        'flag king_proof',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '改写 · 守 · 两万把锄头',
+      note: '决战以前先动手，用凡人的办法让这一仗打不起来。',
+      scene: 'rw_h_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_h',
+        'quest q_home start',
+        'companion +viraj',
+        'companion +layena',
+        'flag farmers',
+        'flag king_word',
+        'flag viraj_told',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '改写 · 军 · 偷鼓',
+      note: '决战以前先动手，用凡人的办法让这一仗打不起来。',
+      scene: 'rw_d_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_d',
+        'quest q_duty start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +sahrek',
+        'flag truce_call',
+        'flag vets_know',
+        'flag kill_order',
+        'item +s1551_kill_order',
+        'item +s1551_horn',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '神 · 光 · 正午不走了',
+      note: '这一章要先升神。用神的办法让这一仗打不起来。',
+      scene: 'gd_l_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_l',
+        'quest q_light start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +layena',
+        'flag gd_from_a3',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '神 · 守 · 正午的大营',
+      note: '这一章要先升神。用神的办法让这一仗打不起来。',
+      scene: 'gd_h_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_h',
+        'quest q_home start',
+        'companion +viraj',
+        'companion +layena',
+        'flag gd_from_a3',
+        'world shadow 1',
+      ],
+    },
+    {
+      title: '神 · 军 · 又走回来了',
+      note: '这一章要先升神。用神的办法让这一仗打不起来。',
+      scene: 'gd_d_01',
+      effects: [
+        'level 10',
+        'gold +300',
+        'flag has_finger',
+        'flag jahid_knows',
+        'item +s1551_finger',
+        'quest q_main start',
+        'flag rt_d',
+        'quest q_duty start',
+        'flag viraj_foe',
+        'companion +kamala',
+        'companion +sahrek',
+        'flag gd_from_a3',
+        'world shadow 1',
+      ],
+    },
   ],
   endings: {
-    shelter: {
-      title: "无誓之屋",
-      subtitle: "在新帝国里保住一扇不问信仰的门",
-      text: [
-        "1562年贾德帝国建立，贾达尔于1563年去世。你没有改变这条正史，却让雄流城里一扇门不再以信仰筛选需要帮助的人。病人来时说明伤处，离开时可以保留自己的祷词。",
-        "院里仍会缺药，邻居也仍会争论，你留下的人手与已有许可使这些争论不能轻易变成逐客令。十多年前坐在药车上的孩子，已经能独自照看新来的人。",
-        "你把门钥匙交给轮值的医者，自己去接河埠送来的下一副担架。"
-      ],
-      art: "ev_anb_global_trade"
-    },
-    pilgrim: {
-      title: "光照旅途",
-      subtitle: "把光带到愿意聆听的人面前",
-      text: [
-        "1562年贾德帝国建立，贾达尔于1563年去世。你走进这个新帝国的道路，向愿意听的人讲述贾德教，也向同样的听众说明你见过的强迫怎样伤害人。",
-        "你带着书，带着药，却不把两者锁在同一项交换里。有的村人留下听完，有的领药便回家，下次见面时仍认得你的车。信仰通过这些具体的相遇继续传播。",
-        "一个孩子追上商队，问能否借书给仍守旧信的父亲，你把最容易读懂的一册递给了他。"
-      ],
-      art: "ev_anb_global_trade"
-    },
-    steward: {
-      title: "新朝旧渠",
-      subtitle: "让学校与水渠渡过王朝的交接",
-      text: [
-        "1562年贾德帝国建立，贾达尔于1563年去世。你进入新朝的官署，用曾经走过村仓与战场的经验保住学校、灌溉和可申诉的门。新的国号没有抹掉这些旧生活。",
-        "你无法替所有地方作主，却能让辖下的药车不再反复被同一道命令拦住，让有实际工具的教师到乡间去。旧朝的捐助牌留下，新信徒的孩子也坐在教室里。",
-        "下一份公文送来时，你先问执行它的人会到谁家门口，再拿起笔决定是否准行。"
-      ],
-      art: "ev_anb_global_trade"
-    },
-    exile: {
-      title: "渡河以后",
-      subtitle: "陪离乡的人建立新的共同生活",
-      text: [
-        "1562年贾德帝国建立，贾达尔于1563年去世。你与离乡的人渡河定居，保留不同信仰的家庭在同一处生活的选择。离开都城没有抹去你在战地救下的人。",
-        "新住处先修井，再搭屋，车夫教不会赶车的人修轮条。来客能讲自己的神，也必须尊重邻人的门。你们用已经实践过的共同守护，约束这一片不大的地方。",
-        "春天第一次分种时，孩子们跑到每一户家里问还缺什么，你跟在车旁，看着他们把下一程路走出来。"
-      ],
-      art: "ev_anb_global_trade"
-    },
-    mortal: {
-      title: "山河盟约",
-      subtitle: "在加马克里特亲手改变历史",
-      text: [
-        "1562年的统一征服帝国没有建立。你在加马克里特亲手击败贾达尔的突击，保住了赫曼特森和本来将随败局死去的许多人，迫使两位统帅接受山河盟约。罗祆没有被一面军旗吞并，信仰也不再成为居留、学习与通行的交换条件。",
-        "贾德教继续沿商路传播，许多人仍自愿加入。讲经者可以到一座村庄，却不能把拒绝听讲的人赶出家门。旧罗阇保留一部分制度，也必须让公共服务向从前被挡在门外的人开放。这些改变由守卫、船工、教师与居民实际执行。",
-        "1563年贾达尔走到生命尽头，追随者记得他的勇气与教义，也记得他在你面前收回过征服的命令。你没有靠杀死他来证明新的道路存在，后来的孩子已经能亲自走在那条道路上。",
-        "许多年后，人们讲起加马克里特，会先讲骑兵怎样停住，再讲停下以后谁回了家。你的名字被留在这些讲述里，伴着一项任何人都能明白的事实：当时有人亲手把历史转向了另一边。"
-      ],
-      art: "ev_anb_global_trade"
-    },
-    divine: {
-      title: "同日之下",
-      subtitle: "让征服停止，让选择属于每个人",
-      text: [
-        "1562年原本会建立的统一征服帝国没有出现。你亲自停止贾达尔的军队，也解除旧罗阇以武力强迫居民的权力，让各地有能力决定自己的归属。不同种族与信仰的人不用再交出回答，才能保住家、病床与道路。",
-        "贾德教仍然传播，听众也仍会被关于光的教义打动。传播它的人从此要面对真实的同意与拒绝，旧太阳祭司和高等哲学的教师同样不能借家族与制度惩罚改变信仰者。你的胜利保障了人们可以互相争论，而不被争论夺走生活。",
-        "{?flag.king_dead:赫曼特森已经战死，家属与旧部在安全的地方安葬死者，恢复的家园没有抹去他们失去亲人的记忆。|赫曼特森没有死在原本的大会战中，他必须与地方代表一起履行约定，让生还带来的责任继续受到监督。}{?flag.ray_fallen:罗耶瓦沙帕尔在陷落后得到重建，流散者回来认领自己的住处。|罗耶瓦沙帕尔没有经历那场陷落，居民在完整的屋檐下迎接新的生活。}",
-        "几十年后，孩子们在共同修的桥上看商队经过，会听见许多种祷词。他们知道桥为什么不再拦下其中任何一种，也知道曾有一个人走到军队面前，让世上强大的统帅必须停下。"
-      ],
-      art: "load_10",
-      divine: true
-    }
+    closed_eyes: { title: '合上他的眼', subtitle: '你替一只巨灵送终，替一句话挑了主人', text: ['（待写）'], art: 'ev_piety' },
+    all_peoples: { title: '万族', subtitle: '假先知当着十万人揭下自己的脸，那一仗没有打', text: ['（待写）'], art: 'ev_multi_racial_merc' },
+    high_noon: { title: '正午', subtitle: '你把两军的影子打了一个结', text: ['（待写）'], art: 'ev_surakes_sun_garden', divine: true },
+    till_dawn: { title: '停到天亮', subtitle: '你拿最后一句问话换了一个晚上，南岸多了一个国家', text: ['（待写）'], art: 'ev_elephants_and_peasants' },
+    who_ate_whom: { title: '谁吃了谁', subtitle: '贾德帝国没有建立，先知用自己的嗓子下了最后一道令', text: ['（待写）'], art: 'ev_genie_ruins' },
+    unmasked: { title: '揭面', subtitle: '你揭下一张脸，人人都捂住了自己的', text: ['（待写）'], art: 'ev_genie_ruins', divine: true },
+    never_woke: { title: '没有醒来的三千人', subtitle: '你带着军团进了雄流城，天亮时少了三千人点名', text: ['（待写）'], art: 'ev_undead_army' },
+    place_names: { title: '一万个地名', subtitle: '一万人一个一个报出自己家的地名，报完最后一个，愿望到头了', text: ['（待写）'], art: 'ev_centaur_campfire' },
+    fall_in: { title: '归队', subtitle: '一百年的死人应了一声到', text: ['（待写）'], art: 'ev_undead_army', divine: true },
+    one_missing: { title: '少了一根', subtitle: '你把骨头卖了，从此每个新使者都要先问你开不开口', text: ['（待写）'], art: 'ev_fat_loot' },
   },
   endingScenes: {
-    shelter: "end_shelter",
-    pilgrim: "end_pilgrim",
-    steward: "end_steward",
-    exile: "end_exile",
-    mortal: "rw_end",
-    divine: "gd_end"
+    closed_eyes: 'end_light',
+    all_peoples: 'rw_l_end',
+    high_noon: 'gd_l_end',
+    till_dawn: 'end_home',
+    who_ate_whom: 'rw_h_end',
+    unmasked: 'gd_h_end',
+    never_woke: 'end_duty',
+    place_names: 'rw_d_end',
+    fall_in: 'gd_d_end',
+    one_missing: 'end_away',
   },
   epilogues: [
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.ending_shelter",
-      title: "十年后的门",
-      text: [
-        "十年后，救护院的医者换过几人，病人仍按伤情得到床位。帝国的官员也会来求医，必须遵守同一套不以祷词换药的规矩。"
-      ]
+      if: 'is.immortal && !flag.gd_won',
+      title: '你一直没有老',
+      text: ['三十年以后，来问那一夜的人都换了一代，你的脸还是老样子。有个孩子伸手来摸你的掌心，摸到纹路才肯坐下听你讲。'],
+    },
+    { if: 'flag.layena_love', title: '莱耶娜的座位', text: ['莱耶娜还是只带得动一个人飞，每次都带你。落地以后她先问哪里有吃的，再问哪里能睡觉。'] },
+    {
+      if: '!flag.layena_love && flag.layena_table',
+      title: '莱耶娜的座位',
+      text: ['你家桌边永远多摆一把椅子。莱耶娜有时候来，有时候半年不来，来了从不敲门，直接坐下吃饭。'],
     },
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.ending_pilgrim",
-      title: "远处的听众",
-      text: [
-        "十余年后，沿路聚落仍有许多人自愿归信，也有旧祭司与讲经者互借院子。你留下的传教队带着分开的书箱与药箱，听众可以只取自己需要的一种。"
-      ]
+      if: '!flag.layena_love && !flag.layena_table && (flag.layena_gone || flag.layena_even)',
+      title: '莱耶娜的座位',
+      text: ['莱耶娜每年托人送来一小袋钱，附的条子上只写两个字：饭钱。第七年你把七袋钱换成一把椅子，托人给她送了回去。'],
     },
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.ending_steward",
-      title: "第二代教师",
-      text: [
-        "二十年后，新帝国的学苑里同时记着王后的捐助与新来的工匠。你要求保留的公共课程没有被换成一套只赞颂统治者的颂词。"
-      ]
+      if: 'flag.kamala_trust || flag.kamala_back',
+      title: '迦摩罗的药碗',
+      text: ['迦摩罗后来开了药铺，每只碗的碗底都刻着字，写清楚碗里是什么。罗祆别的药铺看见了，也跟着刻。有人问她为什么，她说：喝药的人该先知道。'],
     },
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.ending_exile",
-      title: "另一岸的春天",
+      if: 'flag.sahrek_dead && !flag.gd_won',
+      title: '沙雷克的学堂',
       text: [
-        "三十年后，最初同行的离乡者已经老去，新的孩子住进他们合力修建的屋。有人重新渡河做生意，也有人留在本地，去留都不再被当作背叛。"
-      ]
+        { if: '!flag.lajin_dead', text: '沙雷克死后，拉津接了他的学堂。第一课教写自己的名字，第二课教写对不起。' },
+        { if: 'flag.lajin_dead', text: '沙雷克死后，学堂空了一年。第二年春天，他教过的孩子自己把门打开，大的教小的。' },
+      ],
     },
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.seed_repaid",
-      title: "还回去的种子",
+      if: '!flag.sahrek_dead && !flag.gd_won',
+      title: '沙雷克的学堂',
       text: [
-        "沿河的村庄按时收到种粮，下一季没有因战时短缺而荒废。村人知道这批种子是谁答应送回，也知道船主真的走完了那一程。"
-      ]
+        { if: 'flag.sahrek_kept', text: '沙雷克每年去塞利姆坟前道一次歉。第一年他说的是对不起，第二年他说的是：对不起，我叫沙雷克，是我捂的。' },
+        { if: '!flag.sahrek_kept', text: '沙雷克回去教书了。每年春天他都要走一百里路，去给塞利姆的坟拔草，拔完就走，从不说自己是谁。' },
+      ],
     },
     {
-      if: "flag.canon_done && flag.empire_founded && flag.jaddar_dead && !flag.rw_won && !flag.gd_won && flag.graves_known",
-      title: "家属找得到的路",
-      text: [
-        "家属后来沿着你们留下的路径回到墓地，能认出自己的亲人。战争没有因此变轻，失去的人却没有被新国号和胜利庆典抹掉。"
-      ]
+      if: 'flag.gd_won',
+      title: '沙雷克的学堂',
+      text: ['塞利姆去了沙雷克的学堂，坐在第一排，一句话不说，看着他讲完一整堂课。下课以后，沙雷克把自己的爪子伸了过去。塞利姆拿起戒尺，打了三下，然后跟他借了一本书。'],
     },
     {
-      if: "flag.rw_won",
-      title: "十年后的渡口",
-      text: [
-        "十年后，船队仍在同一条河上运粮与运人。不同城市承认山河盟约，船主不必为哪一位统帅先登岸而交出所有船，伤者得到的床位也不依赖军旗。"
-      ]
+      if: 'flag.viraj_told || flag.viraj_foe',
+      title: '毗罗阇和羊骨头',
+      text: ['毗罗阇把那根被狗啃过的羊骨头传给了徒弟，说这是圣物。谁敢笑，他就打谁。徒弟后来发现师父自己每次打完人，都要躲到屋后笑一阵。'],
+    },
+    { if: 'flag.lajin_dead && !flag.gd_won', title: '拉津的名字', text: ['死亡名册上有拉津的那一页，后来归了你。那两个字是他自己签的，歪歪扭扭，一笔都不少。'] },
+    {
+      if: '!flag.lajin_dead && (flag.lajin_school || flag.lajin_squad)',
+      title: '拉津的名字',
+      text: ['拉津把自己的名字写遍了一整条街，墙上、门上、水缸上都有。街坊拿石灰刷了三次，后来嫌麻烦，管那条街叫拉津街。'],
     },
     {
-      if: "flag.rw_won",
-      title: "二十年后的学苑",
-      text: [
-        "共同学苑收下来自各族与各教的孩子，课程教修渠、医治与读写。赫曼特森活过了原本的战役，按盟约留下能够被普通居民实际使用的学校与申诉门。"
-      ]
+      if: 'flag.groom_drawing && !flag.groom_dead',
+      title: '哑巴马夫的书',
+      text: ['哑巴马夫画了一本书，全是图，没有一个字，人人看得懂。最后一页画着六双空靴子，第七双靴子上长着你的脸。'],
     },
     {
-      if: "flag.rw_won",
-      title: "三十年后的讲经者",
+      if: 'flag.bully_paid',
+      title: '你的老仇人',
       text: [
-        "贾达尔死后，教士仍讲他的光与使命，也必须讲他在加马克里特接受过的败局与退兵。贾德教继续传播，任何人都不能把你的胜利解释成下一轮强迫征服的许可。"
-      ]
+        { if: 'origin == \'book\'', text: '泽隆达尔后来在城门口当守门官。你每次进城，他都要扯着嗓子喊一声：达里安没有抄错！喊完才敢开门。' },
+        { if: 'origin == \'clerk\'', text: '那罗延后来在集市替人写信。你一走近，他就先弯腰，再把钥匙掏出来给你看：都开了，都开着呢。' },
+        { if: 'origin == \'convert\'', text: '卡尔宗后来改行给骆驼看牙。你一来，他先张开嘴让你数，数完才敢接着干活。' },
+      ],
     },
     {
-      if: "flag.rw_won",
-      title: "没有分裂的那座帝国",
+      if: 'flag.theladi_word || flag.camels_sixty',
+      title: '六十头骆驼',
       text: [
-        "后来的地图上没有1562年那个统一征服帝国，也没有从它内部发生的那场东西内战。新的地方联盟会争论与协商，你亲手终止的征服却没有换个名字重新吞回各城。"
-      ]
+        { if: 'flag.camels_sixty', text: '瑟拉迪逢人就说，那六十头骆驼是她这辈子做过最亏的买卖。说的时候她一直在笑。' },
+        { if: '!flag.camels_sixty', text: '瑟拉迪到老都记着，你欠她家一句好话。她每年寄一张账单来，利息按骆驼算，已经算到第四百头了。' },
+      ],
+    },
+    { if: 'flag.rt_paid', title: '换了门庭的人', text: ['两边都有人骂你叛徒。两边也都有人夜里往你家门口放过菜，放下就跑，菜上的泥都没洗。'] },
+    { if: 'flag.crossed', title: '两边都待过的人', text: ['有人请你讲罗耶瓦沙帕尔的那一夜，你能讲出两个版本，一个在城墙上面，一个在城墙下面。两个都是真的。'] },
+    {
+      if: 'flag.asked_pain && !flag.walked_away',
+      title: '她问起过你',
+      text: [
+        { if: 'flag.gd_won || flag.rw_won', text: '明见山下起过一场沙暴，绕着你家的房子转了一圈，一粒沙都没有进屋。门口的沙地上写着三个字：还疼吗。' },
+        { if: '!flag.gd_won && !flag.rw_won', text: '有个过路的骆驼商说，他在沙漠里迷了路，有个女人的声音给他指了方向，条件是替她捎一句话给你：不疼了。' },
+      ],
     },
     {
-      if: "flag.rw_won && flag.rw_blade",
-      title: "盾边的伤",
+      if: '!flag.queen_saved && !flag.gd_won && (flag.named_kamala || flag.named_jahid || flag.named_prophet || flag.named_claw || flag.named_none)',
+      title: '你端的那杯酒',
       text: [
-        "你的护臂留着使者刀锋的刻痕，后来训练守卫时，人们会让新兵摸一摸那道伤。传说没有把胜利写得毫不费力，正因此更能说明准备与亲自行动的分量。"
-      ]
+        { if: 'flag.named_kamala', text: '王后临死前问是谁让你端来的，你说了迦摩罗。这件事你欠了迦摩罗一辈子，她每次给你倒茶，都要先自己喝一口给你看。' },
+        { if: 'flag.named_jahid', text: '王后临死前问是谁让你端来的，你说了贾希德。罗阇的戏台上，端毒酒的一直是个蒙面的军团统帅，演他的人下了台要赶紧洗脸。' },
+        { if: 'flag.named_prophet', text: '王后临死前问是谁让你端来的，你说了先知。这句话后来传得很远，有个老太太听完说：那他得多怕她。' },
+        { if: 'flag.named_claw', text: '王后临死前问是谁让你端来的，你说了血爪家。血爪家的后人搬走以前，来你家门口站了一个下午，最后往地上放了一只银杯子。' },
+        { if: 'flag.named_none', text: '王后临死前问是谁让你端来的，你没有说出名字。启明星家的后人每年托人问你一次，你每年都把那一夜从头讲一遍。' },
+      ],
     },
     {
-      if: "flag.gd_won",
-      title: "十年后的城市",
+      if: 'flag.vanguard_saved || flag.d_vanguard',
+      title: '站着让他射',
       text: [
-        "十年后，各城保留自己的治理与信仰选择，通往外地的路不再因祷词不同关闭。你夺走的是用军队强迫整座城的权力，留下的是人们能共同维护的生活。"
-      ]
+        { if: 'flag.d_vanguard', text: '那天你挺着胸口走在最前面，后面的四千人活到了老。他们的孙子打架的时候会说：我爷爷是跟着你走过来的。' },
+        { if: '!flag.d_vanguard', text: '山剌山口那条沟，你把四百个填沟的人吹了回来。后来每年四月，都有几百个老头扛着空土袋来你家喝酒，喝完再扛回去。' },
+      ],
     },
     {
-      if: "flag.gd_won",
-      title: "二十年后的医者",
+      title: '圣羊塞利姆',
       text: [
-        "医者沿河互通药物与学生，病床不检查教籍。曾经的士兵在年老时也来到这些院子，得到同样的照料，知道那场被你停止的战争没有换成对另一群人的报复。"
-      ]
+        '圣羊塞利姆活了十九年，老死的，办的是国葬。',
+        { if: 'flag.rt_l', text: '哭得最响的是豺狼人，三万人一起哭，城外的狼都跟着叫。' },
+        { if: 'flag.rt_h', text: '哭得最响的是南岸的农民，他们说当年是这只羊带他们过的河。' },
+        { if: 'flag.rt_d', text: '哭得最响的是军团的老兵，下葬的时候吹的是开饭号，因为它只听得懂这一个。' },
+        { if: '!flag.rt_l && !flag.rt_h && !flag.rt_d', text: '哭得最响的是集市上卖羊骨头的，他说以后再也没有正宗货了。' },
+        '它到死都不许贾希德牵，见了你就把头拱进你怀里找吃的。',
+      ],
     },
-    {
-      if: "flag.gd_won",
-      title: "三十年后的光",
-      text: [
-        "太阳信徒仍在不同种族中找到愿意聆听的人。教士会讲述你的神迹，也必须承认站起来离开的人同样受到保护，信仰因此不再依附一次强制的征服。"
-      ]
-    },
-    {
-      if: "flag.gd_won",
-      title: "桥上的孩子",
-      text: [
-        "几十年后，曾经可能成为冲锋通道的地方建起了公共道路。孩子们在桥上看货船经过，用自己的声音讲起当年是谁让统帅放下刀，不需要先学会害怕另一面旗。"
-      ]
-    },
-    {
-      if: "flag.gd_won && !flag.queen_dead",
-      title: "王后仍在的那一天",
-      text: [
-        "你行动时，吉拉尚在人世。她亲眼见到学校与改革不必等一场征服来决定命运，余下的岁月继续用在教育与公共生活上。神迹没有要求她成为不老的象征。"
-      ]
-    },
-    {
-      if: "flag.gd_won && flag.queen_dead",
-      title: "白布下的椅子",
-      text: [
-        "吉拉在你介入以前已经去世，白布下的椅子没有重新坐上一个被假装从未死亡的人。她资助的学校得到保护，教师与学生仍能认真记住她做过的事。"
-      ]
-    },
-    {
-      if: "flag.gd_won && flag.king_dead",
-      title: "已经倒下的王旗",
-      text: [
-        "赫曼特森已经死在你到来之前。你保住并重建了幸存者的家园，也让他的家属与士兵有地方哀悼，胜利没有抹去这段无法假装未曾发生的过去。"
-      ]
-    },
-    {
-      if: "flag.gd_won && !flag.king_dead",
-      title: "活过战场的人",
-      text: [
-        "赫曼特森活过了原本将夺走他的大会战，旧朝也必须接受不以身份与信仰压迫居民的约束。他的生还意味着还有责任要完成，不意味着旧权力原样归还。"
-      ]
-    },
-    {
-      if: "flag.gd_won && is.immortal",
-      title: "未改的面容",
-      text: [
-        "很多年后，你再走进那间院子，最初守门的孩子已经在教孙辈识字。你的面容没有变，院门的规矩也仍按当年兑现的承诺执行。"
-      ]
-    },
-    {
-      if: "party.layena && (flag.layena_family_safe || flag.gd_won)",
-      title: "莱耶娜的后来",
-      text: [
-        "她继续在各地传信，特意给不能飞的家人留出地面的路。"
-      ]
-    },
-    {
-      if: "flag.layena_left",
-      title: "莱耶娜留下的地方",
-      text: [
-        "你们在一次具体的选择后分开。莱耶娜继续守护当时决定留下照看的那些人，后来的道路没有假装这次离别从未发生。"
-      ]
-    },
-    {
-      if: "!flag.kamala_left && quest.q_kamala > 0 && (flag.clinic_free || flag.gd_won)",
-      title: "迦摩罗的后来",
-      text: [
-        "她的病房继续接收不同信仰的人，学生先学问伤处，再学认识药名。"
-      ]
-    },
-    {
-      if: "flag.kamala_left",
-      title: "迦摩罗留下的地方",
-      text: [
-        "你们在一次具体的选择后分开。迦摩罗继续守护当时决定留下照看的那些人，后来的道路没有假装这次离别从未发生。"
-      ]
-    },
-    {
-      if: "party.sahrek && (flag.sahrek_vouched || flag.gd_won)",
-      title: "沙雷克的后来",
-      text: [
-        "他自己讲述信仰，也认真听见拒绝者的问题，书不再是替别人证明宽容的道具。"
-      ]
-    },
-    {
-      if: "flag.sahrek_left",
-      title: "沙雷克留下的地方",
-      text: [
-        "你们在一次具体的选择后分开。沙雷克继续守护当时决定留下照看的那些人，后来的道路没有假装这次离别从未发生。"
-      ]
-    },
-    {
-      if: "party.viraj && (flag.viraj_comrades || flag.gd_won)",
-      title: "毗罗阇的后来",
-      text: [
-        "{?flag.viraj_comrades:他与被接回的旧部共同教人守阵|他与能够自由来往的旧日同袍一起教人守阵}，训练的最后一课始终是怎样把伤者带回来。"
-      ]
-    },
-    {
-      if: "flag.viraj_left",
-      title: "毗罗阇留下的地方",
-      text: [
-        "你们在一次具体的选择后分开。毗罗阇继续守护当时决定留下照看的那些人，后来的道路没有假装这次离别从未发生。"
-      ]
-    },
-    {
-      if: "flag.rw_won && flag.rw_patrol",
-      title: "巡路人的来信",
-      text: [
-        "十多年后，各地申诉庭仍定期给行医路上的你寄信。你会在回信里追问被拒绝的人后来去了哪里，也会绕路探望旧案中的家庭，留下的巡守办法因此继续受到活人的质询。"
-      ]
-    },
-    {
-      if: "flag.rw_won && flag.rw_teachers",
-      title: "接过盾的人",
-      text: [
-        "十多年后，第一批受你训练的护路人已经带出自己的学生。他们在不同信仰的家庭轮流食宿，遇到争执时先请当事人到场，再决定该怎样保护道路，旧时的盟约由此有了新的实践者。"
-      ]
-    },
-    {
-      if: "flag.gd_won && flag.gd_travel",
-      title: "远路上的饭桌",
-      text: [
-        "多年后，你仍常在商路上的小院借宿。当地人自行处理议事、修桥与教学，来信请你停留时，也敢说哪些事已经能够自己做好。你的足迹向远方延伸，共市救护屋的院子始终留着一张回来吃饭的椅子。"
-      ]
-    },
-    {
-      if: "flag.gd_won && flag.gd_stayed",
-      title: "院子的四季",
-      text: [
-        "多年后，共市救护屋的树已遮住半个院子。你看着孩子离开、学成、回来探望，参与的是饭菜、屋顶和课程这些日常决定。人们仍记得你曾拦住军队，也知道可以敲门请你一起吃晚饭。"
-      ]
-    },
-    {
-      if: "origin == 'book' && visited.a1_01",
-      title: "留白的那一栏",
-      text: [
-        "共市的医者始终没有补上名册中的信仰栏。后来接诊的人增多，她请新来的学徒先问伤处，再问从哪条路来。她常用的药具留在门边，经过的车夫知道，愿不愿念祷词都能在这里停下求医。"
-      ]
-    }
   ],
   flagNotes: {
-    oath_guard: "已在学舍前组织保护所有居民的共同守卫",
-    river_fleet: "已用现钱或运粮合同落实薪饷，建立应召救伤船队",
-    claw_contact: "已保护改宗军人并取得血爪接防联络",
-    queen_dead: "吉拉王后已于1555年去世",
-    ray_fallen: "罗耶瓦沙帕尔已经在1561年陷落",
-    king_dead: "赫曼特森及其子嗣已在加马克里特战死",
-    empire_founded: "1562年贾德帝国已经宣布成立",
-    jaddar_dead: "1563年贾达尔已经去世",
-    rw_won: "主角已在阵前亲手击败贾达尔并阻止统一征服",
-    gd_won: "主角已完成决定性神迹并终止两方以军队强迫居民",
-    gd_from_a1: "神格线从王后尚在世的第一幕进入",
-    gd_from_a2: "神格线从山口撤军前进入，王后已死",
-    gd_from_a3: "神格线从右翼撤离前进入，城已陷落国王尚活",
-    gd_from_f: "神格线从首都交接前进入，王后与国王已死",
-    rw_late: "凡人线由第三幕最后入口进入，承认此前城市已陷落",
-    a1_god_camp: "主角以神力打开安置棚，所有被扣作人质的家属已离开",
-    a1_god_fire: "主角以神力保住整座救护屋与其中所有伤员",
-    a2_god_bridge: "主角以神力稳住支流木桥，全部人车安全通过",
-    a3_god_column: "主角以神力拦停追骑，整列伤兵已安全抵岸",
-    canon_done: "已在四个正史结局之一完成自己的生活选择",
-    cavalry_read: "已辨清军团骑兵佯退、回转与侧击的战法",
-    clinic_free: "已经拒绝以出院宣誓换取病房药物",
-    ending_exile: "选择陪离乡者渡河建立新生活",
-    ending_pilgrim: "选择以书与药走上自愿传教的道路",
-    ending_shelter: "选择经营不问信仰的救护屋",
-    ending_steward: "选择进入新朝维护学苑、水渠与公共生活",
-    ford_marked: "已标出安全撤伤水道并保留侧面阻骑木桩",
-    grain_fraud: "已找到种粮被转卖的证据或可核查线索",
-    graves_known: "已经安置并标明普通死者，让家属能重新找到",
-    herald_heard: "贾达尔已当面听过玩家对强迫归信的质问",
-    kamala_left: "迦摩罗因玩家接受病房宣誓条件而离队",
-    layena_family_safe: "莱耶娜的家属已全部脱离扣押",
-    layena_left: "莱耶娜因家属被交作送信人质而离队",
-    p_book_god_rescue: "书卷兵序章中以神力救回落水孩子和药箱",
-    p_clerk_god_rescue: "书吏序章中以神力保住失火档案室的学生与卷宗",
-    p_convert_god_rescue: "归信者序章中以神力举回翻车并救出老人孩子",
-    queen_school_kept: "王后死后仍组织教师接续原有公共课程",
-    rw_blade: "在凡人决战中选择承受刀伤并亲手夺刀的打法",
-    sahrek_left: "沙雷克被交作通行担保后留在审问棚，已离队",
-    sahrek_vouched: "已拒绝用沙雷克换通行并保护其发言权",
-    school_open: "山路公共课程已为外来家庭保留座位",
-    seed_debt: "战时使用过村民麦种，需要战后补还",
-    seed_repaid: "已将欠下或援助的种粮实际送回沿河村庄",
-    uprising_scheme: "已听见郡陀揭管事借起义与撤军谋取军职的打算",
-    viraj_comrades: "毗罗阇的旧部已从战阵中接回救护队",
-    viraj_left: "玩家用旧部换通行后，毗罗阇留守旧部并离队",
-    weaver_saved: "共市织工已从强迫触火的暴乱中被救下",
-    well_witness: "井工答应保留关口滥收费的实际证据",
-    rw_patrol: "选择留下共同巡守与申诉办法，自己继续行医送药",
-    rw_teachers: "选择亲自训练下一批共同护路人",
-    gd_travel: "选择在神线胜利后继续旅行救助",
-    gd_stayed: "选择在神线胜利后留居共市救护院",
-    grain_testimony: "已收下村仓收条、粮袋结记与船主证言，可当面交叉核对。",
-    rw_god_prepared: "缺少准备时，神已补齐自愿援力并订立当前约定，三项准备因此持久成立，但不表示过去的个人担保、付费或护卫行动已经发生。"
+    a1_01_coguard: '你当众要求罗阇派人一起看守圣骨车',
+    a1_03_dogs: '你拿假骨头骗来了一队军犬',
+    a1_04_swallowed: '圣羊把骨头吞下去过',
+    a1_05_caught: '你从车底扑出去，撞破了毗罗阇和拉津的事',
+    a1_06_choked: '先知已经动手掐了你的脖子',
+    a1_06_order: '先知告诉过你，杀塞利姆是贾希德下的令，写在纸上',
+    a1_10_bandage: '你见过贾希德换下来的绷带，一点血都没有',
+    a1_11_owes: '贾希德说过他欠你一句解释',
+    a1_11_sworn: '俘虏的事处置完了，天亮就宣誓',
+    a1_12_tigers: '城门口的下马威你已经过了',
+    a1_13_alone: '阇耶僧进过暗室，已经走了',
+    a1_13_boots: '王后在第六双靴子的名牌背面写了你的名字，留给你',
+    a1_13_seal: '你见过半张烧剩的灭口军令，上面有军印',
+    a1_17_king: '你把真验尸稿抄给过国王，他没敢拆',
+    a1_21_kalesh: '总攻前夜，先知用自己的嗓子问过你，脸掉了怎么办',
+    a1_21_lit: '拉津帐篷里的灯点亮了，看见了捂嘴的人是谁',
+    a1_21_seat: '总攻前夜，你叫莱耶娜进来坐下吃饭',
+    a1_21_shield: '守关老将告诉过你踩哪一面盾',
+    a2d_01_fed: '你跟贾希德要来了三顿饱饭',
+    a2d_01_ladder: '你叫四百人转身对着督战队，拿到了云梯',
+    a2d_08_night: '第一次收尸，没有人动手',
+    a2d_10_n1: '夺帅的人找到了一个',
+    a2d_10_n2: '夺帅的人找齐了两个',
+    a2d_10b_asked: '你问过他哪天才肯让仗打完',
+    a2d_13_ditch: '你走到了沟边',
+    a2h_02_alert: '地道里的人知道你醒了',
+    a2h_02_in: '你进了地道',
+    a2h_02_smoke: '地道里灌过烟',
+    a2h_08_out: '两万农民的事谈完了',
+    a2h_09_fed: '骑兵们吃饱喝足了',
+    a2h_09_seat: '你拉莱耶娜坐到你旁边吃饭',
+    a2h_10_out: '灵船没有沉，王后的尸首拖回来了',
+    a2h_11_out: '钟楼那一夜你脱了身',
+    a2h_13_carry: '上镣铐以前，你先抬完了门洞里的死人',
+    a2l_04_blind: '你当众开了喜箱，没听到箱子里那个兵要说的话',
+    a2l_04_box: '喜箱的事处置完了',
+    a2l_04_feast: '你真的摆了喜酒',
+    a2l_05_judged: '主审席上的案子判完了',
+    a2l_07_one: '灭族令你只告诉了沙雷克或拉津一个',
+    a2l_08_rode: '山谷里贾希德的骑兵已经过去了',
+    a2l_08_shot: '你和阿莉亚斯拉的那一箭已经射过了',
+    a2l_09_heard: '国王在船上听过你讲经',
+    a2l_11_life: '进城时你拿自己的命起过誓，不死一个人',
+    a2l_11_open: '城门开了',
+    a2l_13_shot: '钟楼上那支箭已经射出来了',
+    a3d_01_turned: '全军转过身来了',
+    a3d_03_top: '你打上了号塔顶层',
+    a3d_08_pit: '你看见贾希德躺进老兵给九岁孩子挖的短坑',
+    a3d_09_ari: '阿莉亚斯拉要骨灰的事，你答过了',
+    a3d_09_own_blade: '你没要贾希德的刀，用的是自己的',
+    a3h_01_locked: '你让他们把囚车重新锁上，等国王自己来开',
+    a3h_01_ran: '光落下来的时候，你跳车跑过',
+    a3h_03_out: '国王和阇耶僧的那顿酒喝完了',
+    a3h_04_out: '国王看过那六双靴子了',
+    a3h_06_seen: '一四四六年那天的事，你亲眼看完了',
+    a3h_09_goats: '你让阇耶僧留下的羊接着敲鼓，骗了贾希德一个早上',
+    a3l_02_a: '第一句话喊完了',
+    a3l_02_b: '第一支箭躲过去了',
+    a3l_02_c: '第二句话喊完了',
+    a3l_02_d: '第二支箭躲过去了',
+    a3l_05_told: '贾希德把许愿的事招了',
+    a3l_07_tent: '你进了老营长的帐篷，知道是谁拿了骨头',
+    a3l_09_asked: '先知问你的那句话，你已经回答了',
+    ari_buried_father: '你让阿莉亚斯拉把父亲葬了',
+    ari_caged: '阿莉亚斯拉第一次逼问时，你把她关了起来',
+    ari_called: '你让阿莉亚斯拉听见了假先知那句真话，她叫过一声爹',
+    ari_dead: '阿莉亚斯拉死了',
+    ari_drunk: '阿莉亚斯拉喝多了，跟你说过父亲总叫错她名字的事',
+    ari_inside: '阿莉亚斯拉在对面当你的眼睛',
+    ari_lied: '阿莉亚斯拉第一次逼问时，你撒了谎',
+    ari_men_killed: '贾希德的骑兵踩死了她的老弓手',
+    ari_out: '阿莉亚斯拉跟你走了',
+    ari_promised: '你答应把她父亲的骨灰还给她',
+    ari_spared: '你饶了阿莉亚斯拉一命',
+    ari_told: '阿莉亚斯拉第一次逼问时，你说了实话',
+    ashes_kept: '你保住了贾达尔的骨灰坛',
+    ask_cat: '你先叫阿莉亚斯拉当众认了那句谎话，再问的她',
+    ask_note: '你照王后字条上的原话问了她',
+    ask_pity: '你先对她说塞利姆不是她杀的，再问的她',
+    ask_proof: '你先亮出自己家的凭据，再问的她',
+    asked_pain: '你问过她疼不疼',
+    asked_where: '第一次攥着骨头问话，你问的是真贾达尔在哪里',
+    asked_who: '第一次攥着骨头问话，你问的是她的名字',
+    banquet_clench: '夜宴上你灭了先知的神迹',
+    begged_letter: '你求阿莉亚斯拉拆信以前先听塞利姆的事',
+    bully_half: '小仇人在城门口跪过你',
+    bully_paid: '小仇人当众还了账',
+    camels_sixty: '你跟瑟拉迪把价抬到了六十头',
+    carpenter_alive: '填沟队欠债的木匠活下来了',
+    claw_by_you: '你把右翼交给须摩提，自己追回了那八千人，把阇耶僧拽下了马',
+    claw_cup: '阇耶僧的杯子在你手里',
+    claw_deal: '你拿凭据换阇耶僧撤走右翼八千人，国王因此败了',
+    claw_marked: '你把那具尸首背回去，放在了阇耶僧枕头旁边',
+    contract_kept: '血爪买凶的契约在你手里',
+    contract_read: '契约念给守军听过，留下的六十人后来站在右翼',
+    contract_viraj: '契约给毗罗阇看过，他招供不掷骰',
+    crossed: '第二幕末换了边',
+    crown_keeps: '国王继续当国王',
+    crown_prince: '国王把位子让给了王子',
+    crown_tried: '国王受了百姓的审',
+    d_vanguard: '四千前锋因为你活着',
+    dance_won: '火舞你赢了阿莉亚斯拉',
+    dawn_bought: '你拿最后一问换了停兵到天亮',
+    dike_cut: '你掘了堤，淹了三个村的麦子',
+    duel_kamala: '你和迦摩罗单独较量过',
+    duel_layena: '你和莱耶娜单独较量过',
+    duel_sahrek: '你和沙雷克单独较量过',
+    duel_viraj: '你和毗罗阇单独较量过',
+    elando_brow: '埃兰多讲过那半条眉毛是女儿燎的',
+    elando_heart: '埃兰多知道自己没有心跳',
+    elando_in: '埃兰多进了女儿的家门',
+    elando_mirror: '你陪埃兰多照过镜子',
+    elando_one_day: '埃兰多在门外多坐了一天',
+    elando_walks: '埃兰多没有进门，跟你走了',
+    f_d_03_read: '贾希德把军令念完了',
+    f_d_04_tenbreaths: '国王死前当了十口气那么久的军团统帅',
+    f_d_05_heir: '谁来管这个国家，你定了',
+    f_h_04_sheep: '圣羊踩出了一条过河的浅滩',
+    f_l_02_down: '阿莉亚斯拉的弓落地了',
+    f_l_04_burned: '你烧了贾达尔亲笔写的那一页',
+    f_l_04_heir: '下一位使者的事定了',
+    f_l_05_a: '满街下跪的事处置完了',
+    f_l_05_b: '贾希德那道旧军令了结了',
+    f_l_05_day: '你求他再留了一天',
+    f_lost: '终章的头目战你输了',
+    faces_lined: '她替死人们变过一天的脸',
+    farmers: '两万农民答应来',
+    father_line: '父亲抄下的那句话备好了，可以作证',
+    fin_all_peoples: '结局《万族》',
+    fin_closed_eyes: '结局《合上他的眼》',
+    fin_fall_in: '结局《归队》',
+    fin_high_noon: '结局《正午》',
+    fin_never_woke: '结局《没有醒来的三千人》',
+    fin_one_missing: '结局《少了一根》',
+    fin_place_names: '结局《一万个地名》',
+    fin_till_dawn: '结局《停到天亮》',
+    fin_unmasked: '结局《揭面》',
+    fin_who_ate_whom: '结局《谁吃了谁》',
+    finger_promised: '你答应用完以后，把手指还给阿莉亚斯拉下葬',
+    first_silence: '你让先知当着三万人出过丑',
+    gate_held: '你去关了内城门',
+    gd_84_cups: '神当众说破，国王给凶手倒过八十四次酒',
+    gd_caught_all: '神先把天上掉下来的人一个个接住了',
+    gd_cut_ari: '你断了阿莉亚斯拉的影子，三次呼吸以后又接上了',
+    gd_d_04_order: '死人先还哪一边，已经定了',
+    gd_d_05_said: '你跟塞利姆说过话了',
+    gd_d_06_first: '军团接下来做什么，已经定了',
+    gd_d_won: '军路线，神的改写成了',
+    gd_ditch: '神填平了那条沟',
+    gd_elando_rests: '埃兰多不要影子，你依了他',
+    gd_flags_back: '神叫贾希德把插过的旗一面一面拔了下来',
+    gd_from_a1: '神从第一幕走进改写线',
+    gd_from_a2: '神从第二幕走进改写线',
+    gd_from_a3: '神从第三幕走进改写线',
+    gd_from_f: '神从终章走进改写线',
+    gd_gave_face: '巨灵自己把先知的脸交到了神手里',
+    gd_h_06_face: '三千个寡妇面前，贾希德的事你表过态了',
+    gd_h_won: '守路线，神的改写成了',
+    gd_horn_blown: '神吹响贾希德的号，叫军团脱甲放下刀枪',
+    gd_jahid_let_go: '神放贾希德走了',
+    gd_jahid_named: '神叫贾希德对着脸，把五千个名字一个个叫出来',
+    gd_jahid_selim: '神把贾希德交给塞利姆发落',
+    gd_king_peeled: '神揭下了国王那张体面的脸',
+    gd_king_spoke: '神按住国王的手，让他自己开口认了账',
+    gd_l_04_tied: '两军的影子系在一起了',
+    gd_l_05_a: '埃兰多的影子定了',
+    gd_l_05_b: '贾希德的影子定了',
+    gd_l_06_tied: '来看太阳的王公安静了',
+    gd_l_won: '光路线，神的改写成了',
+    gd_night: '最黑的一夜是神自己让它发生的',
+    gd_no_more_faces: '神答应不再揭别人的脸',
+    gd_order_fetch: '两边的统帅自己下河去接死人',
+    gd_order_sorry: '哪边先说对不起，就先还哪边的死人',
+    gd_order_years: '死人按死的日子还，不分哪边',
+    gd_own_face: '神揭了自己的脸给大家看',
+    gd_viraj_peeled: '神握着毗罗阇的手，让他揭下了那张脸',
+    gd_won: '神的改写成了',
+    gnoll_slow: '决战前夜，你拆了沙雷克从对面送来的信，豺狼人答应走慢一点',
+    gnolls_warned: '你事先告诉过三万豺狼人灭族令的事',
+    granny_home: '归信者的祖母黛瓦在五十个换回来的俘虏里',
+    granny_song: '祖母的那支歌备好了，可以作证',
+    groom_dead: '阿班死在宫顶',
+    groom_drawing: '阿班把画着戒指的木板给了你',
+    has_finger: '指骨在你身上',
+    heir_none: '你说谁也不当使者',
+    heir_sahrek: '你挑沙雷克继位',
+    heir_suneta: '你挑苏尼塔继位',
+    heir_theladi: '你挑瑟拉迪继位',
+    hoe_wedge: '农民扛着锄头插在两拨人中间',
+    hoes_ready: '决战前夜，你带农民偷了血爪家的军械库',
+    jahid_broke_bone: '骨头是贾希德自己砸的',
+    jahid_child_known: '你当众说破了那个孩子是谁',
+    jahid_eyes: '你答应过替贾希德合眼',
+    jahid_judged: '贾希德由三千老兵来判',
+    jahid_knows: '贾希德知道你就是没捂死的那个',
+    jahid_loosed: '你把刀还给贾希德，叫他回家',
+    jahid_stabbed: '你捅过贾希德一刀',
+    jahid_struck: '你砍了贾希德',
+    jahid_waits: '贾希德要跟三千人一起走',
+    jahid_wound_seen: '你看见了他肚子上的口子',
+    kalesh_ally: '她站在你这边',
+    kalesh_bound: '巨灵还锁着',
+    kalesh_deal: '你假装或者真的跟她定过约',
+    kalesh_freed: '你放巨灵走了',
+    kalesh_supper: '老妇人领先知回家吃过饭，给了她儿子的鞋',
+    kalesh_true_face: '巨灵用自己的脸下过令',
+    kalesh_wait: '你答应过假先知，仗停那天让她自己说',
+    kamala_back: '她又回来了',
+    kamala_hurt: '迦摩罗被抓过',
+    kamala_jailed: '迦摩罗替你下过大牢，这期间不在队里',
+    kamala_left: '你没喝，她走了',
+    kamala_trust: '你喝了那碗药，拿到真验尸稿',
+    kept_quiet: '灭族令的事，你瞒着豺狼人没说',
+    kill_order: '杀塞利姆和你的那道军令在你手里',
+    king_hidden: '神救活了国王，史书上写他死了',
+    king_proof: '你有阇耶僧下毒的凭据',
+    king_shoes: '国王亲手去给王后穿了鞋',
+    king_told_truth: '国王死前知道了凶手',
+    king_trial: '你要国王当着全城自己认错，他答应了',
+    king_word: '国王准你一个人出阵',
+    lajin_blew: '号塔上第一声是拉津吹的，像驴叫',
+    lajin_dead: '拉津没等到你。他怕你也死，自己把名册上的最后一笔写完了',
+    lajin_school: '拉津去念书了',
+    lajin_squad: '拉津编进了你的车队',
+    layena_even: '莱耶娜还清了那笔账',
+    layena_gone: '莱耶娜卖了你，走了',
+    layena_love: '你和莱耶娜是一对',
+    layena_table: '你叫过莱耶娜同桌吃饭，她替你给贾希德报假消息',
+    layena_wing: '你在渡口躲进过莱耶娜的翅膀',
+    leak_claw: '城头开箱的消息是血爪家漏给贾希德的',
+    leak_layena: '城头开箱的消息是莱耶娜漏给贾希德的',
+    letter_taken: '灭族令那一页在你手里',
+    lied_letter: '你骗阿莉亚斯拉说，那是别人的骨头',
+    light_on_jahid: '你让正午的光照过贾希德',
+    line_asked: '最后一问你当众问出了口',
+    named_claw: '王后问你时，你说了血爪家的名字',
+    named_jahid: '王后问你时，你说了贾希德的名字',
+    named_kamala: '王后问你时，你说了迦摩罗的名字',
+    named_none: '王后问你时，你没有说名字',
+    named_prophet: '王后问你时，你说了先知的名字',
+    names_recited: '贾希德给你背过五千个名字',
+    nara_dead: '那罗延被农民打死了',
+    nara_freed: '你把那罗延放走了',
+    nara_list: '那罗延挨家挨户认了账',
+    one_line: '精灵和豺狼人肯站成一排',
+    own_name: '三万人记住的是你的名字',
+    owned_theft: '你当众认了偷骨头',
+    p_06_guards: '那一夜帐外两个哨兵知道里面在干什么',
+    p_book_01_lash: '你推塞利姆逃跑，自己挨了鞭子',
+    p_book_04_won: '那天早上你没有喊满十遍',
+    p_book_05_stayed: '你站在火把下面，替塞利姆引开了弓手',
+    p_clerk_01_sold: '你哄那罗延说出了铁圈钥匙在哪里',
+    p_clerk_03_fake: '你想当场把姐姐背走',
+    p_clerk_04_prints: '你按下了死人的掌纹',
+    p_clerk_06_pen: '你摸清了捂嘴那只手的样子',
+    p_clerk_07_ghost: '你裹着白布坐起来，吓跑了埋尸的人',
+    p_clerk_07_list: '你把塞利姆手里的单子塞给了姐姐',
+    p_convert_01_brother: '你替弟弟多挨了一颗牙',
+    p_convert_04_lash: '你给祖宗磕了头，挨了一鞭子',
+    p_convert_06_bite: '你咬住了捂嘴的那只手',
+    p_convert_07_heard: '你冲进大营抢祖母，听见了她唱歌',
+    pass_half: '你先放走一百二十个伤兵，渡口上他们撑渔船回来',
+    pass_held: '山口守到了天亮',
+    passes_given: '你给死人营每人发过一张路条',
+    prince_alive: '提婆佉伽活着',
+    prince_saved: '你在峡谷救过王子',
+    prince_trick: '决战前夜，你教了王子一招能保命的',
+    queen_pact: '你给王后看过指骨',
+    queen_saved: '王后没有死',
+    ring_thrown: '你把戒指扔给了阿莉亚斯拉',
+    rt_d: '第一幕末你选了军这条路',
+    rt_h: '第一幕末你选了守这条路',
+    rt_l: '第一幕末你选了光这条路',
+    rt_paid: '你换过门庭，付过价',
+    rw_d_02_heard: '浅滩上两边的兵都停了脚',
+    rw_d_03_lost: '浅滩上你打输了贾希德',
+    rw_d_04_home: '贾希德说出了他的家在哪里',
+    rw_d_06_in: '埃兰多进不进门，已经定了',
+    rw_d_won: '军路线，凡人的改写成了',
+    rw_h_06_out: '阇耶僧交出了解药',
+    rw_h_won: '守路线，凡人的改写成了',
+    rw_l_01_calm: '先知答应等你把刀劝下来再开口',
+    rw_l_03_won: '右翼站稳了，两岸的弓手没有放箭',
+    rw_l_04_down: '阿莉亚斯拉的弓放下了',
+    rw_l_05_a: '国王问偿命的事，你答过了',
+    rw_l_05_b: '国王不肯跪，你答过了',
+    rw_l_05_c: '先知开口以前，你做了选择',
+    rw_l_05_paid: '你当众指认了下灭口令的人',
+    rw_l_06_a: '迦摩罗的事处置完了',
+    rw_l_06_b: '贾希德那道旧军令了结了',
+    rw_l_won: '光路线，凡人的改写成了',
+    rw_won: '凡人的改写成了',
+    sahrek_dead: '沙雷克死了',
+    sahrek_doubt: '你当面问过牙印，他撒了谎',
+    sahrek_followed: '你看见他攥着没药布哭',
+    sahrek_gone: '沙雷克走了',
+    sahrek_kept: '沙雷克认了账，你把他留下了',
+    sahrek_mother: '沙雷克去见塞利姆的母亲了',
+    sahrek_spy: '沙雷克在对面替你劝豺狼人',
+    saved_banner: '右翼塌了以后，你护住了王旗',
+    saved_king_body: '右翼塌了以后，你护住了国王的尸首',
+    selim_dice: '你留着塞利姆的骰子',
+    selim_lied: '你骗过塞利姆，没告诉他手指在哪里',
+    selim_promise: '神对死去的塞利姆说过：你先睡，到时候我叫你起来',
+    selim_visit: '她用塞利姆的脸来过',
+    sent_farmers: '农民上了船',
+    sent_gnolls: '投降的豺狼人上了船',
+    sent_nobles: '贵族交了钱，上了船',
+    sent_own: '你自己的亲人上了船',
+    sent_prince: '王子上了船',
+    sent_school: '学堂的孩子上了船',
+    sent_wounded: '伤兵上了船',
+    square_shout: '你在囚车上把那句真话喊给过五万人听',
+    suneta_print: '苏尼塔的左手掌印备好了，可以作证',
+    swords_outside: '进城时全军把刀留在了城外',
+    teacher_light: '光照的是老塾师，不是寡妇',
+    theladi_word: '你答应过选新使者那天替瑟拉迪家说一句话',
+    throat_cut: '你的喉咙中过箭',
+    told_ari: '起事的时辰你告诉了阿莉亚斯拉',
+    told_bully: '起事的时辰你告诉了老仇人',
+    told_elando: '起事的时辰你告诉了埃兰多',
+    told_letter: '你让阿莉亚斯拉拆了她父亲的信',
+    told_sahrek: '起事的时辰你告诉了沙雷克',
+    told_suneta: '起事的时辰你告诉了苏尼塔',
+    tower_won: '号塔是你的',
+    truce_call: '两岸的兵都听得懂收尸号',
+    vanguard_saved: '填沟队是你救下来的',
+    vets_know: '三千老兵知道自己早就死了',
+    viraj_duel_won: '屋顶上你赢了',
+    viraj_foe: '毗罗阇在对面',
+    viraj_letter: '你念过毗罗阇的家信',
+    viraj_told: '毗罗阇说了王后那夜的实话',
+    walked_away: '拿骨头换了金子',
+    wall_ari: '城头上，你松了手，叫阿莉亚斯拉自己去问她爹',
+    wall_bones: '城头上，你问的是这副骨头是不是她的',
+    wall_false: '你叫莱耶娜送过去一条假消息，说改在日出开箱',
+    wall_gate: '你把看箱子的人全调去守城门了',
+    wall_hand: '城头上，你叫她伸出右手',
+    wall_night: '你当晚就开了箱，点着火把给城里人看',
+    wall_who: '城头上，你问的是她是谁',
+    whistle: '守关老将的哨子在你手里',
+    widow_light: '光照过那个寡妇',
+    woman_said: '你当众说过那句好话是一个女人说的',
   },
 };

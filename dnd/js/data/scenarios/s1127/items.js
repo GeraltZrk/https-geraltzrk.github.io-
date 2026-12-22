@@ -1,24 +1,25 @@
-// s1127《余日》：本剧专属纯数据。
+/* 《余日》专用物品。故事物件一律 relic，商人不收。 */
 export const ITEMS = {
-  s1127_watch: {
-    id: 's1127_watch',
-    name: '城军守约带',
-    desc: '公开守约时使用的肩带，记录保护居民与拒绝私令的责任，真正力量来自持约的士兵。',
-    value: 0,
-    quest: true
-  },
-  s1127_mandate: {
-    id: 's1127_mandate',
-    name: '地方共同授权',
-    desc: '各城明确承担粮仓、道路与紧急治理的授权，不能由一个人私下出售。',
-    value: 0,
-    quest: true
-  },
-  s1127_key: {
-    id: 's1127_key',
-    name: '内廊钥匙',
-    desc: '萨依交付的侧门钥匙，与真实换岗安排共同发挥作用，不是一件能自动阻止阴谋的魔法物品。',
-    value: 0,
-    quest: true
-  }
+  s1127_coat: { id: 's1127_coat', name: '血衣', desc: '你的旧衣服，皇帝死的那夜就穿着它。领口绣着你的名字，前胸后背一共十九个洞。', value: 0, relic: true },
+  s1127_old_key: { id: 's1127_old_key', name: '旧钥匙', desc: '天楼旭日殿小门的钥匙。那天夜里，皇帝就从这扇门借走了你的衣服。', value: 0, relic: true },
+  s1127_amu_letter: { id: 's1127_amu_letter', name: '阿穆的信', desc: '弟弟从天楼寄来的：“接我出去吧。”背面是你回的四个字：再等一年。', value: 0, relic: true },
+  s1127_hundred_gold: { id: 's1127_hundred_gold', name: '一百两金子', desc: '出事那夜，一个浑身是血的客人付的船钱。你一两没花过。', value: 0, relic: true },
+  s1127_bone: { id: 's1127_bone', name: '羊骨头', desc: '寿宴上奥瑞克将军啃剩的。刀印边上缺了一角，跟血衣第十四个洞一模一样。', value: 0, relic: true },
+  s1127_seran_blade: { id: 's1127_seran_blade', name: '第十九刀', desc: '亲卫瑟兰的佩刀。他双手捧给你，说第十九个洞是这把刀捅的。命中 +1。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['versatile', 'finesse'], bonus: 1 } },
+  s1127_axe: { id: 's1127_axe', name: '开棺斧', desc: '停灵殿劈柴用的斧子，劈开过皇帝的棺材，刃口上还沾着金漆。', value: 0, relic: true, weapon: { dmg: '1d10', type: 'slashing', props: ['versatile'], bonus: 1 } },
+  s1127_whip: { id: 's1127_whip', name: '冬至的鞭子', desc: '抽过你五十七下。第四年冬至，你从瓦拉丹手里把它夺了过来。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['finesse', 'light'], bonus: 1 } },
+  s1127_mask: { id: 's1127_mask', name: '金面具', desc: '先帝贾赫的面具。活人里没几个见过他的脸，全天下只认这张金的。', value: 0, relic: true },
+  s1127_seal: { id: 's1127_seal', name: '真玉玺', desc: '在棺材里躺了四年。朝廷这四年盖的印，全是假的。', value: 0, relic: true },
+  s1127_order: { id: 's1127_order', name: '死人名单', desc: '贾赫亲笔，写着十四个名字和一个日子：第十个冬至。最后一个名字是你的。', value: 0, relic: true },
+  s1127_tiger_tally: { id: 's1127_tiger_tally', name: '虎符', desc: '半只铜老虎。跟兵营里那半只对上，全军听你的。', value: 0, relic: true },
+  s1127_letters: { id: 's1127_letters', name: '教剑的信册', desc: '贾赫写给小女儿杰西丝的，一个月一封，一百来封，一招一招画得清清楚楚。没有一封写过“想你”。', value: 0, relic: true },
+  s1127_ear_box: { id: 's1127_ear_box', name: '金匣', desc: '水师将军达米尔床头的匣子，打开是一只腌过的精灵耳朵，左边的。', value: 0, relic: true },
+  s1127_brand: { id: 's1127_brand', name: '烙铁', desc: '“弑君”两个反字。就是烙你脸的那一把。', value: 0, relic: true },
+  s1127_ledger: { id: 's1127_ledger', name: '裁缝的账本', desc: '沈缄记了三十年。谁做过寿衣，谁改过肚围，谁半夜来补过血窟窿，满朝的丑事都在里面。', value: 0, relic: true },
+  s1127_namebook: { id: 's1127_namebook', name: '老兵名册', desc: '瓦拉丹随身带的。三万个老兵的名字，六千户人家的住处，有些名字被他用指甲划掉了。', value: 0, relic: true },
+  s1127_kui_wine: { id: 's1127_kui_wine', name: '半壶偷来的酒', desc: '扫地的老葵偷的，塞给你垫后背用。喝一口就不疼了。恢复 3d4+3 点生命。', value: 0, relic: true, use: { target: 'ally', heal: '3d4+3', revive: true } },
+  s1127_inverted_banner: { id: 's1127_inverted_banner', name: '倒旗', desc: '倒着举的凤凰旗，三个军团跟着你的记号。威吓 +2，豁免 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { intimidation: 2 }, saveBonus: 1 } },
+  s1127_flag_quilt: { id: 's1127_flag_quilt', name: '三十七城的布条', desc: '每座城撕给你一条，系在胳膊上，打仗的时候哗啦啦响。游说 +2，护甲 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { persuasion: 2 }, ac: 1 } },
+  s1127_inn_nail: { id: 's1127_inn_nail', name: '第一颗钉子', desc: '黄金大道第一间客栈，钉门板用的第一颗。提珊拔下来送你的。求生 +2，先攻 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { survival: 2 }, init: 1 } },
+  s1127_drill_blade: { id: 's1127_drill_blade', name: '瓦拉丹的刀', desc: '亲卫统领用了九十年的长刀，刀柄磨得发亮。命中 +2。', value: 0, relic: true, weapon: { dmg: '2d6', type: 'slashing', props: ['versatile'], bonus: 2 } },
 };

@@ -68,7 +68,7 @@ export const ITEMS = {
   },
   letter_blank: {
     id: 'letter_blank', name: '一张白纸', relic: true, value: 0,
-    desc: '科尔古斯的第四封信，上面一个字都没有。送信的兽人比画着说：大酋长也没话了，叫你再敲一下铃。',
+    desc: '科尔古斯的第四封信，上面一个字都没有。他说想了两天，不知道写什么，叫你想好了自己填。',
   },
   korgus_letters: {
     id: 'korgus_letters', name: '科尔古斯的信', relic: true, value: 0,

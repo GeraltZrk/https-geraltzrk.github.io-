@@ -104,6 +104,10 @@ function addUnit(c, u) {
 
 const SUFFIX = '甲乙丙丁戊己庚辛';
 
+/** A fight lost and fought again on the spot gets easier each time, so that a weak hero cannot be stuck before the last boss. */
+const fightKey = (state, enc) => `${state.scene}|${enc.title || ''}`;
+const lostBefore = (state, enc) => Math.min(3, (state.lostTo || {})[fightKey(state, enc)] || 0);
+
 /** Put `spec.n` creatures on the field. Reinforcements act last in the round and never reuse a name already taken. */
 function addNpc(ctx, side, spec, reinforcement) {
   const { state, db } = ctx;
@@ -117,7 +121,7 @@ function addNpc(ctx, side, spec, reinforcement) {
   const added = [];
   for (let i = 0, k = 0; i < n; i++, k++) {
     const baseHp = typeof def.hp === 'number' ? def.hp : R.rollDice(def.hp).total;
-    const hp = Math.max(1, Math.round(baseHp * (side === 'enemy' ? diff.hp : 1) * (spec.hpMult || 1)));
+    const hp = Math.max(1, Math.round(baseHp * (side === 'enemy' ? diff.hp * (1 - 0.2 * lostBefore(state, c.enc)) : 1) * (spec.hpMult || 1)));
     const letter = () => base + (SUFFIX[k] || k + 1);
     while (taken.includes(letter())) k++;
     const name = n > 1 || taken.includes(base) ? letter() : base;
@@ -148,6 +152,7 @@ export function startCombat(ctx, enc) {
   // a plain sentence opens the log; a scripted exchange (array) also gets a card, or the first blows would scroll it away
   tell(ctx, enc.intro, 'intro', Array.isArray(enc.intro) && !state.cheats.noEncounter);
   logLine(c, `第 1 轮。先攻顺序：${c.order.map((id) => c.units[id].name).join(' → ')}`, 'round');
+  if (lostBefore(state, enc)) logLine(c, '对面身上还带着上一场的伤，没有刚才那么难打了。', 'special');
   if (state.cheats.noEncounter) { finish(ctx, 'win'); return c; }
   if (state.cheats.ascended) divineAwe(ctx);
   if (checkOver(ctx)) return c;
@@ -444,6 +449,9 @@ function finish(ctx, result) {
   if (c.over) return;
   c.over = result;
   c.notes = c.notes || [];
+  const key = fightKey(state, c.enc);
+  if (result === 'lose') state.lostTo = { ...state.lostTo, [key]: ((state.lostTo || {})[key] || 0) + 1 };
+  else if (state.lostTo) delete state.lostTo[key];
   if (result === 'win') {
     let xp = 0;
     for (const u of unitsOf(c, 'enemy')) xp += (u.def && u.def.xp) || 0;

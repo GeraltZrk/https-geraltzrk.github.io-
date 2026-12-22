@@ -417,6 +417,22 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   }
 }
 
+// --- a fight lost and fought again on the spot gets easier, so that nobody is stuck before the last boss
+{
+  const enc = { title: '那条腿', enemies: [{ id: Object.keys(db.enemies)[0], hpMult: 50 }], rounds: 1, roundsOutcome: 'lose', win: { goto: 'z1' }, lose: { goto: 'z1' } };
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '打', combat: enc }] } } };
+  const st = newGame(db, scenario, { originId: 'lorent', character: wz }); st.cheats.god = true;
+  const e = new Engine(db, sc, st); e.enter('z1'); const hp = [];
+  for (let n = 0; n < 6; n++) {
+    e.choose(0); const c = e.state.combat; hp.push(Object.values(c.units).find((u) => u.side === 'enemy').maxHp);
+    assert.equal(c.log.some((l) => l.text.includes('上一场的伤')), n > 0, 'the log says so from the second time on');
+    for (let i = 0; i < 40 && !c.over; i++) { Combat.endTurn(e.ctx); Combat.runUntilPlayer(e.ctx, false); }
+    assert.equal(c.over, 'lose'); e.finishCombat(); if (e.state.phase === 'result') e.proceed();
+  }
+  const base = hp[0]; assert.ok(typeof db.enemies[Object.keys(db.enemies)[0]].hp !== 'number' || (Math.abs(hp[1] / base - 0.8) < 0.03 && Math.abs(hp[3] / base - 0.4) < 0.03 && hp[5] === hp[3]), `the foe keeps his wounds, but never below 40%: ${hp}`);
+  assert.ok(hp[3] < hp[0], `${hp}`);
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

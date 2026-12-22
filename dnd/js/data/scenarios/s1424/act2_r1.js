@@ -2164,7 +2164,7 @@ export const SCENES = {
         '倒，先烧死的是三万个自己人。不倒，兽人跟在他们后面上来，龙炉归了古鲁克，往后一百年，他拿它打刀。',
       ] },
       { if: '!flag.x_a2k12_backs && !flag.stake_days', text: '你认得走在前面的人，补鞋的，卖汤的，前天他们还住在挨着城墙的那两条街上，跟你打过招呼。古鲁克天天夜里派人进城抓人，他们没有来得及搬。' },
-      { if: '!flag.x_a2k12_backs && flag.stake_days', text: '你接的那五拳换来了三天，挨着城墙的两条街早搬空了，兽人扑了个空。可是栏里关着的这三万人，你没有东西再拿去赌了。' },
+      { if: '!flag.x_a2k12_backs && flag.stake_days', text: '你接了科尔古斯五拳，换来三天停战。三天里，挨着城墙的两条街全搬空了，后来兽人进城抓人，一个都没有抓着。可是坡道上这三万人，早就在他们手里了，这次来不及再去跟他赌一场。' },
       { if: '!flag.x_a2k12_backs && flag.cora_chained', text: '科拉琳德走过来，把一副铁镣放在你脚边，就是你铐她的那副。她说：早就开得了，我没开。说完，她一个人下去守炉门了。' },
       { if: '!flag.x_a2k12_backs && flag.cora_pushed && !flag.cora_chained', text: '下面的炉门口站着科拉琳德，脸还肿着，那是你让开门那夜挨的。没有人叫她来。她说：守门缺人。' },
       { if: '!flag.x_a2k12_backs && !flag.cora_pushed && !flag.cora_chained', text: '科拉琳德一个人守着下面的炉门。那扇门平时要二十个人守。' },

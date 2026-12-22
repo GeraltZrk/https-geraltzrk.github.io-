@@ -267,7 +267,7 @@ export const SCENES = {
         text: '把木牌砸在多米尼克脸上', if: '!flag.p_x_beaten',
         effects: ['flag p_smashed', 'damage 1d4', 'rep companies +1', 'flag p_x_beaten', 'damage 1d8', 'item +fraud_plaque'], goto: 'p_wex_03',
         result: [
-          '木牌砸在他额角上，血流进了眼睛，他眨都没眨。执棍官的棍子马上到了，{?is.god:在你背上断成了两截|把你打得跪了下去}。',
+          '木牌砸在他鼻梁上，咔的一声，血流进了嘴里，他抹都没抹。执棍官的棍子马上到了，{?is.god:在你背上断成了两截|把你打得跪了下去}。',
           '多米尼克捡起木牌，弯腰替你挂好，嘴凑在你耳朵旁边。',
           { speaker: '多米尼克', text: '你想让他们剐了你？念完这句，你就没有带过弩。' },
           '你愣住了。他直起腰，替你念完了那句话，把那支箭折断，扔进了火盆。',
@@ -394,7 +394,7 @@ export const SCENES = {
 
   p_wex_05: {
     id: 'p_wex_05', title: '排队', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
+    first: ['level 2', 'hp full', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will && !flag.p_x_ladder', text: '奥托格一边哭，一边往你脸上铲土。' },
       { if: '!flag.name_will && !flag.p_x_ladder', speaker: '奥托格', text: '对不住啊！我铲轻点！你别睁眼，进沙子！' },
@@ -839,7 +839,7 @@ export const SCENES = {
     text: [
       '半面墙压在你背上，正往左边倒，左边坐着科琳。',
       '你让大酋长的尸首和这面墙夹在中间，只剩一条左胳膊还能动。你拿它撑着墙。往左松手，砸死科琳。往右推，砸死布罗克。撑着不动，{?is.god:你压不死，可是撑不了多久，墙自己就要碎了。|你自己憋死。}',
-      '科琳不知道墙后面有人。她刚让大酋长打飞出去二十步，站起来又坐下，背靠着墙喘气。全军都说她是神派来的圣女。',
+      '科琳不知道墙后面有人。她刚让大酋长打飞出去二十步，站起来又坐下，背靠着墙喘气。她一头红头发，满脸红雀斑，全军都说她是神派来的圣女。',
       { speaker: '科琳', text: '哎哟，我的牙。谁看见我的牙了？那可是我最好的一颗！' },
       '布罗克在右边。他是你兵团里的搭档，跟你一起讨了八年的债。他跪在地上扒砖，一边扒，一边骂。',
       { speaker: '布罗克', text: '倔驴！叫你等我一起砸！别死啊！你还欠我六个铜子！' },
@@ -1113,7 +1113,7 @@ export const SCENES = {
 
   p_grudge_05: {
     id: 'p_grudge_05', title: '门是谁关的', art: 'ev_forge', loc: '卡斯托纳斯 · 铁匠街渣坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
+    first: ['level 2', 'hp full', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will && !flag.p_x_punch', text: '靴子着火了。两个埋尸的为这双靴子猜了三次拳，吵了一刻钟，现在谁也不敢去碰。' },
       { if: '!flag.name_will && !flag.p_x_punch', speaker: '矮个子', text: '你倒是脱呀！' },
@@ -1124,7 +1124,7 @@ export const SCENES = {
       { if: '!flag.name_will && !flag.p_x_punch && flag.p_spat', speaker: '大酋长', text: '吐我一脸的那个。脾气不坏，准头也不坏。' },
       { if: '!flag.name_will && !flag.p_x_punch && flag.p_silent', speaker: '大酋长', text: '一，二，三。你数得挺准。现在肯说名字了没有？' },
       { if: '!flag.name_will && !flag.p_x_punch && !flag.p_name_true', speaker: '你', text: '{pc}。玛瑙之门，守门人的孩子。' },
-      { if: '!flag.name_will && !flag.p_x_punch', text: '你一伸手，把卡在他剑柄和肋骨中间的锤头抠了出来。缺了一个角，锤面凹下去一块，正好是剑柄那么大。你攥着它，对准了他的脑门。' },
+      { if: '!flag.name_will && !flag.p_x_punch', text: '{?flag.p_x_rope:|他伸出两根手指，扯断了捆着你的绳子。}你一伸手，把卡在他剑柄和肋骨中间的锤头抠了出来。缺了一个角，锤面凹下去一块，正好是剑柄那么大。你攥着它，对准了他的脑门。' },
       { if: '!flag.name_will && !flag.p_x_punch', speaker: '你', text: '一千三百条命。你怎么还没死？' },
       { if: '!flag.name_will && !flag.p_x_punch', speaker: '大酋长', text: '人是我杀的，我认。可他们死在门外面。门是你父亲关的。' },
       { if: '!flag.name_will && !flag.p_x_punch', cls: 'blow', text: '他把自己的兵关在了外面。' },
@@ -1706,7 +1706,7 @@ export const SCENES = {
         text: '把木牌砸在多米尼克脸上', if: '!flag.p_x_beaten',
         effects: ['flag p_smashed', 'damage 1d4', 'rep clans +1', 'flag p_x_beaten', 'damage 1d8', 'item +fraud_plaque'], goto: 'p_tide_03',
         result: [
-          '你在鼓车上敲了三年，胳膊有的是劲。木牌在他额头上砸成了两块。',
+          '你在鼓车上敲了三年，胳膊有的是劲。木牌在他鼻梁上砸成了两块，鼻子也歪了。',
           '俘虏圈里有人喊了一声好，用的是兽人话，喊完马上蹲下去躲了起来。',
           '海默的棍子抽过来，{?is.god:断在你肩膀上|你跪在台上}。多米尼克擦了擦血，弯下腰，声音低得只有你听得见。',
           { speaker: '多米尼克', text: '你想认。我看得出来。你往右边看看，三百双手，哪一双不想撕了你？' },
@@ -1830,7 +1830,7 @@ export const SCENES = {
 
   p_tide_05: {
     id: 'p_tide_05', title: '别让他知道', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
+    first: ['level 2', 'hp full', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will', text: '往你身上铲土的是马布格，他不知道坑里埋的是你。' },
       { if: '!flag.name_will', text: '你头上蒙着麻袋，手脚都捆着。两个打手{?is.god:拿麻袋套了你，扔了下来|把你打昏了扔下来}，嫌挖土累，又去俘虏圈里提了一个填坑的，提的就是他。' },

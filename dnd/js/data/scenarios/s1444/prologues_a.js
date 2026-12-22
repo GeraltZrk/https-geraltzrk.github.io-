@@ -451,7 +451,7 @@ export const SCENES = {
 
   p_corintar_06: {
     id: 'p_corintar_06', title: '天下只有我能替你作证', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
+    first: ['level 2', 'hp full', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will', text: '土埋到你下巴的时候，大酋长在你耳边说：“帮个忙，把我脖子里那截东西拔了，说话漏风。”' },
       { if: '!flag.name_will', text: '{?is.god:|你的手腕捆着，手指头还能动。}你摸到他下巴下面，摸到了自己那截断矛，咬着牙往外一抽。' },
@@ -971,7 +971,7 @@ export const SCENES = {
         text: '把木牌砸在多米尼克脸上', if: '!flag.p_x_beaten',
         effects: ['flag p_smashed', 'damage 1d4', 'rep companies +1', 'flag p_x_beaten', 'damage 1d8', 'item +fraud_plaque'], goto: 'p_sons_03',
         result: [
-          '你手捆着，拿牙咬住木牌的绳子，一甩头，木牌连着绳子飞了出去，正砸在他额头上。',
+          '你手捆着，拿牙咬住木牌的绳子，一甩头，木牌连着绳子飞了出去，正砸在他鼻梁上，咔的一声。',
           '执棍官的棍子马上落在你背上。多米尼克擦了擦血，把木牌捡起来，走过来，亲手给你挂好。',
           { speaker: '多米尼克', text: '你有这个力气，留着推车。二十军棍，一棍不少。' },
           '他替你把那句话念完了。前排的团长蓝牙低着头站起来，走了。后排几个别家的雇佣兵吹起了口哨，冲你竖了竖大拇指。',
@@ -1018,6 +1018,7 @@ export const SCENES = {
 
   p_sons_04: {
     id: 'p_sons_04', title: '刀在你手里', art: 'ev_lilac_wars', loc: '卡斯托纳斯 · 达梅里亚之子营地', date: '1444年奈拉月11日',
+    first: ['quest q_o_sons start'],
     text: [
       '达拉斯把一只空刀鞘拍在你面前。',
       { speaker: '达拉斯', text: '大公不是你捅的。我两年前就知道。' },
@@ -1079,7 +1080,7 @@ export const SCENES = {
             '血糊住了你一只眼睛。你手里就攥着他爹的刀鞘，只要举起来，说一句话，他这辈子就完了。',
             '达拉斯一把将鞘抢了回去，压在身子下面，不敢看你。',
             { speaker: '达拉斯', text: '公祭以前。我把他送走，我就说。我拿命起誓。' },
-            '外面有人喊失火了，人群一下子散了。洛朗瘸着腿第一个冲过去，扑进火里抬人。你抹着眼睛迈出帐门，后脑上挨了一棍。',
+            '外面有人喊失火了，人群一下子散了。洛朗瘸着腿第一个冲过去，扑进火里抬人。你抹着眼睛迈出帐门，{?is.god:有人从背后把麻袋套在了你头上。你没有动，你想看看是谁。|后脑上挨了一棍。}',
           ],
         },
       },
@@ -1173,7 +1174,7 @@ export const SCENES = {
 
   p_sons_06: {
     id: 'p_sons_06', title: '第一锹土', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
+    first: ['level 2', 'hp full', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will', text: '土忽然不落了。坑沿上，高个子打手问了一句：“裁缝，你的剪子呢？”' },
       { if: '!flag.name_will', text: '剪子就在你手里。达拉斯刚才把它塞进你手心，一起缝了进来。他腰上那只皮套，现在是空的。' },
@@ -1189,7 +1190,8 @@ export const SCENES = {
       { if: '!flag.name_will && flag.p_name_other', speaker: '大酋长', text: '你昨天说，你替阿登·天枪来的。他就是那个大公？' },
       { if: '!flag.name_will && flag.p_spat', speaker: '大酋长', text: '你吐了我一脸，名字也不留。没规矩。' },
       { if: '!flag.name_will && flag.p_silent', speaker: '大酋长', text: '昨天我问你名字，你跟别人说话。现在又不让我说话。' },
-      { if: '!flag.name_will', text: '旗杆上那截铜尖还别在他脖子里，说话直漏风。你攥住了往外一拔，他舒服得直哼哼。现在你一手剪子，一手铜尖。' },
+      { if: '!flag.name_will', text: '旗杆上那截铜尖还别在他脖子里，说话直漏风。他左边的袖子是空的，右手缠在布里，自己拔不了。' },
+      { if: '!flag.name_will', text: '你攥住了往外一拔，他舒服得直哼哼。现在你一手剪子，一手铜尖。' },
       { if: '!flag.name_will', speaker: '矮个子', text: '往脸上倒啊！你当我们瞎？' },
       { if: '!flag.name_will', text: '高个子抽出一把砍刀，把达拉斯的左手按在了锹把上：“再给你三锹。三锹完了脸还露着，我就剁。”' },
       { if: '!flag.name_will', text: '达拉斯是个裁缝，这辈子就靠这双手。' },
@@ -1506,7 +1508,7 @@ export const SCENES = {
         result: [
           { speaker: '大酋长', text: '我排第二？' },
           { speaker: '你', text: '你排第二十一。先是我的人。' },
-          '你和达拉斯把鼓手抬上来，两根鼓槌并排放在他胸口。达拉斯给他重新缝好领口，一边缝，一边把那句歌唱完了。这次唱准了。',
+          '你和达拉斯把鼓手抬上来，鼓槌放在他胸口。达拉斯给他重新缝好领口，一边缝，一边把那句歌唱完了。这次唱准了。',
           '你跳下去扛大酋长，他一声没催。',
           { speaker: '大酋长', text: '我的人死了，从来没有谁先抬过。你这样的，不该给别人推车。' },
           '你把他放上尸车，一回头，乌什卡就站在车轮旁边，提着刀，脸色发青。她全听见了。',

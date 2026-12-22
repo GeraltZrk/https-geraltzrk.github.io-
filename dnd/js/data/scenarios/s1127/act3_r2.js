@@ -11,7 +11,7 @@ const TO_TEMPLE = [
   { if: 'flag.crossed', speaker: '船工', text: '布贩苏缇还活着！三十六坊起义就是她领的头，她带着四百人躲在北边的破庙里！独眼队长今天早上带着骑兵，也往那边去了！' },
 ];
 
-const TWIN_DONE = ['三十七个人从城墙上走下来，第一件事是把脖子后面那块写着你名字的牌子拔了，扔进火里。卖豆腐的老汉非要请你吃豆腐。', '牢门开了，双塔城的凤凰旗也扯了下来。', '一个刚从牢里放出来的船工追上了你。', ...TO_TEMPLE];
+const TWIN_DONE = ['三十六个人从城墙上走下来，第一件事是把脖子后面那块写着你名字的牌子拔了，扔进火里。卖豆腐的老汉非要请你吃豆腐。', '走在最后的是榕津队长，背着他外甥。守将的斧子落到那孩子脖子上的时候，他刚好翻上城墙，伸手去挡，左手少了两根指头。外甥一路走一路哭。他说：“哭什么，剩下三根，还端得住碗。”', '牢门开了，双塔城的凤凰旗也扯了下来。', '一个刚从牢里放出来的船工追上了你。', ...TO_TEMPLE];
 
 const SITUATION = [
   '骑兵丢下的干粮够吃两天。四百个人在庙里生起火，丁婆婆给每人分了半块饼，你们边吃边把局面说清楚。',
@@ -146,7 +146,7 @@ const NATH_OUT = [
 
 const PALACE_GATE = ['最后一个人过了桥。三十七座城的旗子涌进巨港城的大街，家家户户开了门，往你们手里塞饼，塞水，塞棍子。', '日升宫的大门自己开了。', '贾赫坐在台阶顶上，朝你招手。他坐的是阿穆的棺材。'];
 
-const NEPHEW_DEAL = { speaker: '沃尔津', text: '大军半夜到。天黑以前你把他杀了，我就带他们回家。这一剑本来该我去砍。我跪了他四十五年，我怕我手软。' };
+const NEPHEW_DEAL = { speaker: '沃尔津', text: '大军半夜到。天黑以前你把他杀了，我就带他们回家。这一剑本来该我去砍。我跪了他四十多年，我怕我手软。' };
 
 const VULZIN_WORD = [
   { speaker: '你', text: '天黑以前，贾赫死。他死了，你带十万人走。他没死，你亲手来砍我。' },
@@ -155,7 +155,7 @@ const VULZIN_WORD = [
 
 const VULZIN_NEPHEW_OUT = [
   '沃尔津把自己的披风解下来，裹在埃利扎尔身上。系带打了三次才打上，他的手一直在抖。',
-  { speaker: '沃尔津', text: '你娘临死托我照看你。我照看了一个空坟，照看了四十五年。' },
+  { speaker: '沃尔津', text: '你娘临死托我照看你。我照看了一个空坟，照看了四十多年。' },
   '他弯腰捡起枪，两只手一掰，折成两截，扔进了河里。',
   NEPHEW_DEAL,
 ];
@@ -168,7 +168,7 @@ const OVER_THE_RAIL = [
 const VULZIN_WIN = ['沃尔津的枪断了，铠甲裂了半边。他打不过你，干脆不打了，跳下马，抢过一把斧子，亲手砍在铁环上。', { speaker: '沃尔津', text: '桥断了，你后面的人就过不来！' }, ...OVER_THE_RAIL];
 const VULZIN_LOSE = ['他的枪杆横着扫过来，把你打趴在桥板上。他跳下马，从你身上跨过去，抢过一把斧子，亲手砍在铁环上。桥面斜了，三十七座城的人一个一个滑进河里，你伸手去抓，只抓住了一只鞋。', ...OVER_THE_RAIL];
 
-const VULZIN_INTRO = ['西军主帅沃尔津骑着马冲上桥来，胡子花白，一脸没睡醒的火气。', { speaker: '沃尔津', text: '我带十万人走了一万里，脚都走烂了，来给一个死人当差！结果他还没死！' }];
+const VULZIN_INTRO = ['西军主帅沃尔津骑着马冲上桥来，胡子花白，一脸没睡醒的火气。', { speaker: '沃尔津', text: '我带十万人走了一万里，脚都走烂了，就为了陪他把打过的仗再打一遍！你也想打？来！' }];
 
 const VULZIN_CHAIN = [
   {
@@ -188,7 +188,7 @@ const BEAT_NEPHEW = {
     '枪骑正要冲第二次，埃利扎尔走到了两边中间，把链子拖得哗哗响。',
     { speaker: '埃利扎尔', text: '舅舅。我是埃利扎尔。' },
     '沃尔津翻身下马，枪也不要了，走到跟前，捧住那张铁面具，左看右看。',
-    { speaker: '沃尔津', text: '他说你病死了。四十五年了，他跟我说你病死了！我替他打了四十五年的仗！' },
+    { speaker: '沃尔津', text: '他说你病死了。四十多年了，他跟我说你病死了！我替他打了四十多年的仗！' },
   ],
 };
 
@@ -196,7 +196,7 @@ const BEAT_BOOT = {
   when: 'foe 50%',
   dmgParty: '1d10',
   applyFoes: { cond: 'exposed', turns: 1 },
-  text: ['你一刀磕开他的枪，踩住枪杆，刀尖顶到了他的胸甲上。', { speaker: '你', text: '贾赫把你当马使。你替他死在这里，他连你叫什么都不会问。' }, { speaker: '沃尔津', text: '我知道！可我替他打了四十五年！今天停手，那四十五年算什么！' }, '他一头撞在你脸上，把枪夺了回去。'],
+  text: ['你一刀磕开他的枪，踩住枪杆，刀尖顶到了他的胸甲上。', { speaker: '你', text: '贾赫把你当马使。你替他死在这里，他连你叫什么都不会问。' }, { speaker: '沃尔津', text: '我知道！可我替他打了四十多年！今天停手，那四十多年算什么！' }, '他一头撞在你脸上，把枪夺了回去。'],
 };
 
 // f_b_01《再过一次南桥》几个选项共用的结果
@@ -278,6 +278,7 @@ const FIGHT_VULZIN_ALONE_NEPHEW = {
 const FIGHT_JAHER = {
   title: '第十个冬至',
   fleeable: false,
+  noAwe: true,
   intro: [
     '贾赫把围裙叠好，放在棺材盖上，从台阶上走了下来。剑拿在右手，左手背在身后，跟在厨房里教你的时候一样。',
     { speaker: '贾赫', text: '来，让我看看教得怎么样。' },
@@ -292,18 +293,13 @@ const FIGHT_JAHER = {
       desc: '三十七座城的人都在等你这一下。锅一响，亲卫就听不见口哨',
       check: { skill: 'performance', alt: ['athletics', 'intimidation'], dc: 14 },
       success: {
-        text: [
-          '当。',
-          '你敲了一下。伽叶跟着敲了第二下。然后是一条街，一座坊，满城都是锅响，震得台阶上的雪往下滑。',
-          '贾赫把两根手指放进嘴里，吹得腮帮子都鼓了。亲卫伸着脖子看他，一个字也听不见，站在原地不知道该干什么。',
-          { speaker: '贾赫', text: '敲锅……这主意还是我自己出的！' },
-        ],
+        text: '你敲了一下。伽叶跟着敲了第二下。然后是一条街，一座坊，满城都是锅响，震得台阶上的雪往下滑。贾赫把两根手指放进嘴里，吹得腮帮子都鼓了。亲卫伸着脖子看他，一个字也听不见。他气得直跺脚：“敲锅……这主意还是我自己出的！”',
         dmgAll: '4d8',
         type: 'thunder',
         applyAll: { cond: 'dazed', turns: 2 },
       },
       fail: {
-        text: ['你使的劲太大，锅底漏了，勺子卡在里面。', { speaker: '丁婆婆', text: '笨死了！拿我的！' }, '第二口锅从人堆里扔过来，砸在你肩膀上，又弹到地上，响了。'],
+        text: '你使的劲太大，锅底漏了，勺子卡在里面。丁婆婆喊：“笨死了！拿我的！”第二口锅从人堆里扔过来，砸在你肩膀上，又弹到地上，响了。',
         selfDmg: '1d8',
         dmgAll: '2d8',
         type: 'thunder',
@@ -321,13 +317,14 @@ const FIGHT_JAHER = {
       when: 'foe 28%',
       end: 'win',
       text: [
-        '贾赫一剑从上往下劈，最重的那一招。他教你的时候说，这叫掀锅。',
+        '贾赫一剑从上往下劈，最重的那一招，他从来没有教过你。',
         '你没有挡，也没有躲。你往前一钻，钻到他腰下面，两只手揪住了他的腰带。',
         '葱地里的那个老头，就是这么摔了你三次。',
         '贾赫的脚离了地。你把他从日升宫的台阶顶上扔了下去，四十九级，他一级也没有落下。',
         '拿剑的那条胳膊折在身子下面。他躺在雪里，喘着气，眼睛瞪得溜圆。',
         { speaker: '贾赫', text: '这一招我没教过。谁教你的？' },
         { speaker: '你', text: '一个种葱的。八十岁了。' },
+        { speaker: '贾赫', text: '……他叫我下地摔，我说腰疼。我就知道不能跟他摔。' },
       ],
     },
   ],
@@ -418,6 +415,8 @@ export const SCENES = {
       { if: '!flag.crossed', text: '你从毒酒台上跳下来以后，是这一带的人一家传一家，把你藏到了今天。' },
       { if: 'flag.crossed && flag.rt_k', text: '你从他刀下逃出皇宫，没有地方可去，钻进了三十六坊。这里的人造过反，没有一家不恨那面旗。' },
       { if: 'flag.crossed && flag.rt_h', text: '你从石门关的大火里出来，走了十天，摸进三十六坊。这里的人造过反，没有一家不恨那面旗。' },
+      { if: 'flag.crossed', text: '六年前，三十六坊跟着布贩苏缇造反，占住了半座城。入冬以后，弓营女将领着四万人来围城，每天黄昏放几个人出来跑，再从背后射死。' },
+      { if: 'flag.crossed', text: '十五天前的夜里，有人从里面开了城门，到今天也不知道是谁。官兵杀进来，苏缇带着四百人从水门逃了出去，剩下的人都还住在这些巷子里。' },
       '朝廷贴了告示，说脸上有字的弑君者已经死了。可是那件十九个洞的血衣没有找到，弓营女将交不了差。她是当年捅过你弟弟的十二个亲将之一，给手下的命令是一刻钟烧一家。',
       '下一家是个卖针线的寡妇，屋里有两个孩子。',
       '你去掀阁楼的板子，信使迈拉扑上来，压住了你的手。',
@@ -430,7 +429,9 @@ export const SCENES = {
       '你跳了下去，膝盖磕在石板上。还没等你开口，寡妇自己推开了门，手里还捏着针。',
       { speaker: '寡妇', text: '衣服是我的。' },
       { speaker: '军官', text: '你一个卖针线的，杀了皇帝？' },
-      { speaker: '寡妇', text: '十九个洞，我扎的。我一天扎几千针，还差他这十九下？' },
+      { speaker: '寡妇', text: '皇帝不是活着吗？半个月前还站在宫门口吹口哨。那我杀了谁？' },
+      '军官张着嘴，答不上来。',
+      { speaker: '寡妇', text: '十九个洞，都是我扎的。我一天扎几千针，还差这十九下？' },
       '她儿子从她胳膊下面钻出来，嗓子还没变声：“胡说！是我的！”对门的木匠放下刨子，说是他的，他穿着合身。',
       { if: '!flag.crossed', text: '磨刀匠拄着拐挪到街心。围城那年弓营女将拿他当靶子，是你把他从箭下抢回来的。' },
       { if: 'flag.crossed', text: '磨刀匠拄着拐挪到街心。围城那年，弓营女将射瘸了他一条腿。' },
@@ -557,7 +558,11 @@ export const SCENES = {
       '城墙上三十七双眼睛都看着你。一条命换三十七条，他等着你点头。',
       '卖豆腐的老汉忽然不求饶了，扯着嗓子朝你喊。',
       { speaker: '卖豆腐的老汉', text: '别信他！上个月他也说放李三回家！李三就挂在你头顶上！' },
-      '守将脸上的笑没有了。城头的兵你看我，我看你，手里的弓一张也没有放下。',
+      '守将脸上的笑没有了。他手起斧落，砍的是老汉旁边那个补锅匠。头从城墙上滚下来，一直滚到你脚边。',
+      { speaker: '双塔城守将', text: '三十六个。你每想一刻，我砍一个。' },
+      '榕津队长一路跟着你来的。他抬头去数跪着的人，数到第二排，不数了。跪在那里的是他外甥，才十五岁。',
+      { speaker: '榕津队长', text: '先是我姐夫，现在是她儿子。我姐就剩这一个了。' },
+      '他把头盔塞到你手里，绕到城墙后面，抠着砖缝往上爬。城头的弓全对着你，还没有一个人看见他。',
     ],
     choices: [
       {
@@ -636,10 +641,10 @@ export const SCENES = {
         },
       },
       {
-        text: '绕过双塔城，不救这三十七个人，赶路要紧',
+        text: '绕过双塔城，不救这三十六个人，赶路要紧',
         goto: 'a3b_03',
         effects: ['rep cities -2'],
-        result: ['你带人从山后绕了过去。卖豆腐的老汉在城墙上看见了你，喊的是：“{ta}在那里！真的在那里！你们看啊！”他喊到半夜，嗓子哑了。', '第二天一早，三十七座城门上换了新的头。榕津那颗，嘴还张着。', '有几座已经开了的城，又把门关上了。榕津的队长没有关，他把城门上那根钉子拔了，见了你也没有打招呼。', '一个从北边逃来的船工在路上拦住了你。', ...TO_TEMPLE],
+        result: ['你带人从山后绕了过去。卖豆腐的老汉在城墙上看见了你，喊的是：“{ta}在那里！真的在那里！你们看啊！”他喊到半夜，嗓子哑了。', '第二天一早，三十七座城门上换了新的头。榕津那颗，是队长的外甥。', '有几座已经开了的城，又把门关上了。榕津没有关。队长没能爬上城墙，他中了两箭，让人抬回了家。他叫人把城门上那根钉子拔了，见了你也没有打招呼。', '一个从北边逃来的船工在路上拦住了你。', ...TO_TEMPLE],
       },
       {
         text: '叫那三十七颗头自己说话',
@@ -651,7 +656,7 @@ export const SCENES = {
           '你抬头对城门上那颗头说：“你叫什么？自己告诉他们。”',
           '那颗头睁开眼，清了清嗓子：“我叫王贵，住双塔城豆市口，欠隔壁二斤油钱，没逃税。”',
           '同一刻，三十七座城的城门上都有人开了口，报的是自己的名字，住哪条街，家里还有谁。整个东洲都听见了。',
-          '守将捂着耳朵跪了下去。他手下的兵把城墙上那三十七个人的绳子割断，一边割一边磕头。',
+          '守将捂着耳朵跪了下去。他手下的兵把城墙上那三十六个人的绳子割断，一边割一边磕头。',
           ...TWIN_DONE,
         ],
       },
@@ -687,7 +692,7 @@ export const SCENES = {
       { speaker: '磨刀匠', text: '今天我拦。' },
       '第二个过去的是丁婆婆，接着是一排。说不亏的那个男人也站了起来，低着头，挤到了最前面。',
       '独眼队长在外面等得不耐烦，笑出了声。',
-      { speaker: '独眼队长', text: '还护着她？告诉你们，她连门都没看住！三十六坊的城门是我开的！陛下夜里来敲门，我就开了！' },
+      { speaker: '独眼队长', text: '还护着她？告诉你们，她连门都没看住！三十六坊的城门是我开的！陛下夜里来敲门，我就开了！他封了我水师将军！' },
       '庙里一下子静了。那天夜里进城的兵杀了多少人，这里每个人都数得出来。',
       '苏缇慢慢回过头。她一直以为，那座城是她丢的。',
       { speaker: '苏缇', text: '两个月了，我天天梦见自己没闩好门。' },
@@ -822,6 +827,17 @@ export const SCENES = {
       { speaker: '勒芒卡', text: '你这一手跟谁学的？' },
       '篱笆外面的将军们也不笑了。',
       { speaker: '勒芒卡', text: '二十年前贾赫使过，我躲过一次。全天下会这一招的，只有他。' },
+      '棚子里有人笑出了声。煎葱油饼的老头放下锅铲，摘了破毡帽。他两只耳朵都没有。',
+      { speaker: '贾赫', text: '是我教的。怎么样，教得好吧？' },
+      { if: 'party.vani', text: '瓦妮看看他，看看手里的饼，把嘴里那一口吐了，想了想，又咬了一口。' },
+      '他比你早到三天，也是来借兵的，借的也是这两万。',
+      '你抄起锄头冲了过去。他侧身让开，脚跟一勾，你脸朝下栽进了葱里。用的还是那一招。',
+      { speaker: '贾赫', text: '这一招怎么躲，我教过你。又忘了。' },
+      { speaker: '勒芒卡', text: '在我地里谁也不许动刀！兵只有两万，谁合我的意，给谁！' },
+      '贾赫掸掉围裙上的面，往篱笆外面走。',
+      { speaker: '贾赫', text: '给{ta}吧。{ta}兵多了，冬至才打得痛快。' },
+      '他翻身上马，走了。你追到篱笆外面，只追到一嘴的土。勒芒卡站在你身后，脸拉得老长。',
+      { speaker: '勒芒卡', text: '我等他等了二十年。他来了三天，我天天叫他下地摔一跤，他说腰疼。' },
     ],
     choices: [
       {
@@ -856,7 +872,7 @@ export const SCENES = {
             text: [
               '你也躺下了，躺在他旁边，喘得说不出话。',
               { speaker: '勒芒卡', text: '我赢过他一次。他死的那天，我在这里坐了一夜，难受。我就这么一个对手。' },
-              { speaker: '勒芒卡', text: '后来听说他活着，更难受了。他宁可找你打，也不来找我。' },
+              { speaker: '勒芒卡', text: '三天前他推开篱笆进来，我高兴得鞋都没穿。他说他不是来找我的，他要找你打。' },
               '他从怀里掏出兵符，在衣服上蹭了蹭泥，扔给你：两万人。',
               ...LEM_TAIL,
             ],
@@ -880,23 +896,23 @@ export const SCENES = {
         result: [
           '你蹲下来，把葱一棵一棵扶正，培上土。勒芒卡蹲在旁边挑毛病，这棵歪了，那棵浅了，你是没种过地还是跟葱有仇。',
           '他挑了三天。第三天傍晚，他停下来，看着你手上的茧子。',
-          { speaker: '勒芒卡', text: '贾赫来过我这里，三十岁，也踩坏过我的葱。他踩完就走了，说葱有的是。' },
+          { speaker: '勒芒卡', text: '贾赫三十岁那年来，踩坏过我的葱，他说葱有的是。今天他走，还是从葱上踩过去的。' },
           '他把兵符插在葱垄上，跟葱插成一排。',
           { speaker: '勒芒卡', text: '种得真难看。拿走，两万人。' },
           ...LEM_TAIL,
         ],
       },
       {
-        text: '实话告诉他：教我的就是贾赫，他冬至要重新打一遍',
+        text: '告诉他贾赫是怎么活下来的，冬至又要干什么',
         check: { skill: 'persuasion', dc: 15, mods: [{ if: 'flag.b_folk', n: 2, why: '三十七城已经给你开了门，他听说了' }] },
         effects: ['flag b_army', 'world sun -2'],
         ok: {
           goto: 'a3b_05',
           effects: ['world fear +1'],
           text: [
-            { speaker: '你', text: '教我的就是贾赫。他扮成一个扫地的老头，教了我四年。今年冬至，他要把东洲从头再打一遍。' },
+            { speaker: '你', text: '他死的那天，躺在棺材里的是我弟弟。十七岁，替他挨了十九刀。今年冬至，他要把东洲从头再打一遍，三十七座城，一座也不放过。' },
             '勒芒卡慢慢掀起衣服，肋上有一道旧伤，阴天还发红。',
-            { speaker: '勒芒卡', text: '我还没跟他打完呢，他倒先收徒弟了。' },
+            { speaker: '勒芒卡', text: '他在我这里烙了三天饼，跟我说，他那是病好了。' },
             '他冲篱笆外面吼了一嗓子，将军们全站直了。',
             { speaker: '勒芒卡', text: '笑够了没有？笑够了点兵！' },
             '他从怀里掏出兵符，在衣服上蹭了蹭泥，扔给你：两万人。',
@@ -908,7 +924,7 @@ export const SCENES = {
           effects: ['damage 1d8'],
           text: [
             '你话还没说完，又飞了出去。',
-            { speaker: '勒芒卡', text: '他教的？他教你装可怜了没有？他最会装可怜。' },
+            { speaker: '勒芒卡', text: '他昨天就跟我说了，你最会装可怜。都是他教的，我能信？' },
             '你趴在泥里骂了出来：“他拿我弟弟替他挨刀！十九刀！我装你个头！”',
             '勒芒卡不动了。他走过来，伸手把你从葱里拉起来，这次没有再摔。',
             { speaker: '勒芒卡', text: '这句是真的。' },
@@ -955,7 +971,7 @@ export const SCENES = {
     art: 'load_6',
     loc: '烟河岸边',
     date: '1137年6月1日',
-    first: ['rest short', 'flag b_varadan', 'item +s1127_drill_blade', 'world sun -1', 'world days =203'],
+    first: ['rest short', 'var b_mei =0', 'flag b_varadan', 'item +s1127_drill_blade', 'world sun -1', 'world days =203'],
     text: [
       { text: '余 203 日。', cls: 'aside' },
       '瓦拉丹把梅瑟隆从马上扔到你脚边：“第九刀。你弟弟就是挨他这一刀的时候，喊了你的名字。”',
@@ -966,7 +982,7 @@ export const SCENES = {
       { speaker: '梅瑟隆', text: '饶命！我就捅了一刀！两刀！我记不清了！' },
       '你问瓦拉丹来干什么。',
       { speaker: '瓦拉丹', text: '他答应过，打完就放我的人回西边的家。上个月他改了主意，说再打十年。我不干了，我跟你打。' },
-      { if: 'flag.crossed && flag.rt_k', speaker: '瓦拉丹', text: '在宫里我替你挡过一刀，那次是算计。这次不是。' },
+      { if: 'flag.crossed && flag.rt_k', speaker: '瓦拉丹', text: '在澡堂里我替你挡过一刀，那次是算计。这次不是。' },
       { if: 'flag.crossed && flag.rt_h', text: '他摊开手，掌心里是一截断剑尖。石门关那天，是你把他的剑打断的。' },
       { if: 'flag.crossed && flag.rt_h', speaker: '瓦拉丹', text: '还你。认你赢。' },
       '你背后的城头上，苏缇一声喊了下来。',
@@ -985,7 +1001,7 @@ export const SCENES = {
       {
         text: '把鞭子递给瓦拉丹：你抽他，他自己数，十九下',
         goto: 'a3b_06',
-        effects: ['rep commons +1', 'rep legion +1'],
+        effects: ['rep commons +1', 'rep legion +1', 'var b_mei =1'],
         result: [
           '你从梅瑟隆腰上抽出他那条鞭子，递给瓦拉丹。',
           '第一下抽下去，梅瑟隆哭着喊一。他一下一下往上数，三，四，五，没有跳，没有漏，数到十九，一下也没敢少报。这是他这辈子第一次把数数对。',
@@ -999,7 +1015,7 @@ export const SCENES = {
       {
         text: '一刀砍了梅瑟隆，刀尖转向瓦拉丹：你，打完贾赫再算',
         goto: 'a3b_06',
-        effects: ['world fear +1', 'rep legion +1'],
+        effects: ['world fear +1', 'rep legion +1', 'var b_mei =2'],
         result: [
           '你捡起瓦拉丹那把刀。梅瑟隆还在喊：“我可以数给你听！我知道他有多少兵！我数……”',
           '他没数完。',
@@ -1013,7 +1029,7 @@ export const SCENES = {
       {
         text: '放梅瑟隆回去报信：瓦拉丹是我的人了',
         goto: 'a3b_06',
-        effects: ['world sun -1', 'world fear +1'],
+        effects: ['world sun -1', 'world fear +1', 'var b_mei =3'],
         result: [
           { speaker: '你', text: '滚回去告诉贾赫，瓦拉丹是我的人了。带来多少兵，你数清楚，一个别漏。' },
           '梅瑟隆趴在河滩上，真的数了一遍，嘴里念念有词，然后连滚带爬地跑了。',
@@ -1026,7 +1042,7 @@ export const SCENES = {
       {
         text: '把死人名单念给他们俩听',
         goto: 'a3b_06',
-        effects: ['world sun -1', 'world phoenix -1'],
+        effects: ['world sun -1', 'world phoenix -1', 'var b_mei =4'],
         result: [
           '你从怀里掏出那张纸。贾赫亲笔，十四个名字，压在阿穆胳膊下面四年。',
           { speaker: '你', text: '第十个冬至要杀的人。第一行，瓦拉丹。第二行，梅瑟隆。' },
@@ -1042,7 +1058,7 @@ export const SCENES = {
         tag: '神',
         if: 'is.god',
         goto: 'a3b_06',
-        effects: ['world fear +2', 'rep legion +2'],
+        effects: ['world fear +2', 'rep legion +2', 'var b_mei =5'],
         result: [
           '你弯下腰，在梅瑟隆耳朵旁边打了个响指。',
           '他不哭了。他听见一个十七岁的孩子在喊你的名字，就在他耳边，喊得很疼。',
@@ -1176,7 +1192,7 @@ export const SCENES = {
       { text: '余 81 日。', cls: 'aside' },
       { if: '!flag.b_elizdown', text: '贾埃雷尔站在桥中间，手里牵着他哥哥的链子，链子抖得哗哗响。' },
       { if: '!flag.b_elizdown', text: '桥板上横七竖八躺着你的四十个先锋，都还有气，都爬不起来。打翻他们的只有一个人。' },
-      { if: '!flag.b_elizdown', text: '废太子埃利扎尔，贾赫的长子，脸上一张焊死的铁面具，在塔里关了四十五年。他手里提着一把大锤，歪着头看你。' },
+      { if: '!flag.b_elizdown', text: '废太子埃利扎尔，贾赫的长子，脸上扣着一张铁面具，在塔里关了四十多年。他手里提着一把大锤，歪着头看你。' },
       { if: '!flag.b_elizdown', text: '贾埃雷尔背后站着两个金甲亲卫，是贾赫派来看着他的。' },
       { if: '!flag.b_elizdown', text: '你要过这座桥去巨港城。绕路得走二十天，粮草撑不到冬至。' },
       { if: '!flag.b_elizdown && !flag.crossed', speaker: '你', text: '上次那杯毒酒，你配了几天？' },
@@ -1184,7 +1200,8 @@ export const SCENES = {
       { if: '!flag.b_elizdown && !flag.crossed', text: '他说着就红了眼圈，一只手去摸腰上的药箱，摸了个空。' },
       { if: '!flag.b_elizdown && flag.crossed', speaker: '贾埃雷尔', text: '对不住。我没有脸来拦你，我还是得来。' },
       { if: '!flag.b_elizdown && flag.crossed', text: '他一只手去摸腰上的药箱，摸了个空。' },
-      { if: '!flag.b_elizdown && flag.crossed && flag.rt_k', text: '埃利扎尔认出了你，喊你“开门的”。那年是你打开塔门放他走的，又是贾埃雷尔自己钻进林子，把他找回来的。' },
+      { if: '!flag.b_elizdown && flag.crossed && flag.rt_k', text: '埃利扎尔认出了你。那年在十九营的马棚里，他闹了一夜，钻进了林子，是贾埃雷尔自己进去把他找回来的。' },
+      { if: '!flag.b_elizdown && flag.eliz_fed', text: '他盯着你看了半天，慢慢冒出三个字：“送饭的。”' },
       { if: '!flag.b_elizdown', speaker: '你', text: '说我死了的那张告示，是你签的。你知道城门上挂的是谁的头？' },
       { if: '!flag.b_elizdown', speaker: '贾埃雷尔', text: '我写你死了，是想叫他们别再搜你。我没有想到，他们真的去砍了三十七个人。' },
       { if: '!flag.b_elizdown', speaker: '你', text: '一个月三十七个。你又拿别人的命换了一次。' },
@@ -1200,15 +1217,15 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '站着别动：是我，给你治过伤的',
+        text: '站着别动：是我，送饭的',
         if: 'flag.eliz_fed && !flag.b_elizdown',
         goto: 'a3b_08',
         effects: ['flag eliz_ours', 'companion +elizar'],
         result: [
           '锤子带着风砸下来。你站着没动，把两只空手摊开给他看。',
-          { speaker: '你', text: '是我。塔里那次，我给你手腕上过药。' },
+          { speaker: '你', text: '是我。送饭的。' },
           '锤子停在你鼻子前面，锤头上还沾着桥栏的石灰。面具后面那只眼睛眨了一下。',
-          { speaker: '埃利扎尔', text: '你问过我疼不疼。' },
+          { speaker: '埃利扎尔', text: '四十多年，只有你管过我这张脸。' },
           { speaker: '你', text: '现在还疼不疼？' },
           { speaker: '埃利扎尔', text: '疼。' },
           ...ELIZ_FOLLOWS,
@@ -1266,10 +1283,11 @@ export const SCENES = {
         goto: 'a3b_08',
         effects: ['flag eliz_ours', 'companion +elizar'],
         result: [
-          '面具后脑勺的地方焊着一道铁箍。你叫人拿来锉刀，锉了半个时辰。他抓着你的脚腕，一下都没有动。',
-          '铁箍断了。面具揭下来的时候，连着一圈血痂。下面是一张五十多岁的脸，白得像纸，眉毛长得跟贾埃雷尔一模一样。',
+          '面具后脑勺的铁箍早就断了，他自己拿铁丝又拧死了。你一圈一圈往回拧，拧得手指头全是血。他抓着你的脚腕，一下都没有动。',
+          '铁丝松了。面具揭下来的时候，连着一圈血痂。下面是一张五十多岁的脸，白得像纸，眉毛长得跟贾埃雷尔一模一样。',
           { speaker: '你', text: '疼不疼？' },
-          { speaker: '埃利扎尔', text: '没有人问过。' },
+          { if: '!flag.eliz_fed', speaker: '埃利扎尔', text: '没有人问过。' },
+          { if: 'flag.eliz_fed', speaker: '埃利扎尔', text: '疼。送饭的，你又来管我了。' },
           '他用手摸自己的鼻子、嘴，摸了一遍，又把面具拿回来扣上了。他说戴惯了，凉的，等见完父亲再摘。',
           ...ELIZ_FOLLOWS,
           ...BRIDGE_TAIL,
@@ -1318,7 +1336,7 @@ export const SCENES = {
       { if: '!flag.b_stall', text: '他骑在旗杆上想了一会儿，是真的不明白。' },
       { if: '!flag.b_stall', speaker: '贾赫', text: '你要是不跟我打，那你弟弟不是白死了？' },
       { if: 'flag.b_stall', text: '贾赫玩够了，解下围裙，叠好，搭在灶台上。临走以前，他从怀里掏出一封信，顺手递给迈拉。' },
-      { if: 'flag.b_stall', speaker: '贾赫', text: '老地方，替我寄了。' },
+      { if: 'flag.b_stall', speaker: '贾赫', text: '老地方，替我寄了。告诉我那个小女儿，手腕太软，再练。' },
       { if: 'flag.b_stall', text: '迈拉替他送了八年的信。她当着他的面，把信撕成两半，再撕成四半，撒在他的面锅里。' },
       { if: 'flag.b_stall', text: '贾赫低头看看锅，耸耸肩，戴上破毡帽走了。守军还在打呼噜，没有人拦得住他。' },
       { if: 'flag.b_stall', text: '迈拉的手抖得厉害。她从信筒最下面抽出一本册子，塞给你。' },
@@ -1457,7 +1475,7 @@ export const SCENES = {
     art: 'ev_female_spy',
     loc: '巨港城 · 南桥对岸',
     date: '1137年12月20日',
-    first: ['level 8', 'rest long', 'var b_time =0', 'codex nathalyne', 'world days =1'],
+    first: ['level 8', 'rest long', 'var b_time =0', 'var b_camp =0', 'codex nathalyne', 'world days =1'],
     text: [
       { text: '余 1 日。', cls: 'aside' },
       { if: '!flag.b_key', text: '你睁开眼，一把刀贴在你脖子上。拿刀的女人在哭。' },
@@ -1468,15 +1486,29 @@ export const SCENES = {
       { if: '!flag.b_key', text: '你死在这里，天一亮人马就散。明天半夜，西边的十万大军开到，三十七座城一座一座从头挨打。她算的那笔账里，没有这一条。' },
       { if: '!flag.b_key && flag.rt_k', text: '你认得这双手。在宫里那几年，她每次都从窗户进来，给他送药。' },
       { if: 'flag.b_key && var.b_time < 2', text: '帐篷上多了一条口子，冷风从那里灌进来。你睡不着了，把钥匙揣好，走了出去。' },
-      { if: 'flag.b_key && var.b_time < 2 && !flag.b_folk', text: '十几座城的人都到齐了，隔着一条河，对面就是巨港城。另外那一半城关着门，没有来。明天是第十个冬至。' },
-      { if: 'flag.b_key && var.b_time < 2 && flag.b_folk', text: '三十七座城的人都到齐了，隔着一条河，对面就是巨港城。明天是第十个冬至。' },
-      { if: 'flag.b_key && var.b_time < 2', text: '你脑子里过了一遍明天的事：天亮过桥，中午以前打到日升宫，天黑以前杀了贾赫。拖过半夜，西军一到，前面的全白打。' },
-      { if: "flag.b_key && var.b_time < 2 && origin == 'gate'", text: '你把那把钥匙对着火光看了看，齿口磨得很平。西边小门，你给它上过油。' },
-      { if: "flag.b_key && var.b_time < 2 && origin == 'river'", text: '河面上的船全连在了一起，铺上门板，就是浮桥。撑船的老伙计们冲你挥帽子。' },
-      { if: 'flag.b_key && var.b_time < 2 && flag.b_army', text: '白洪幸的两万人在下游扎营，送来一筐葱，筐上插着皇帝亲笔的条子：“少一棵，摔一次。”' },
-      { if: 'flag.b_key && var.b_time < 2 && flag.shi_alive', text: '石奶奶推着面车来了，挨着火堆发碗：“今天晚上不收钱！都给我吃饱了再打仗！”' },
-      { if: 'flag.b_key && var.b_time < 2 && !flag.seran_dead', text: '瑟兰站在营地外面，不肯进来。当年第十九刀是他捅的。他托人给你带了一句话：“明天，让我走在前面。”' },
-      { if: 'flag.b_key && var.b_time < 2', text: '离天亮没有多久了，有好几个人在等你。你只来得及再办两件事。' },
+      { if: 'flag.b_key && var.b_time < 1', text: '十月里你从榕津赶回来，守军已经把南桥的桥板全拆了。你守着这条河，一边挨箭一边修桥，还要给各城运粮，整整忙了八十天。昨天傍晚，最后一块桥板才钉上。' },
+      { if: 'flag.b_key && var.b_time < 1 && !flag.b_folk', text: '十几座城的人都到齐了，隔着一条河，对面就是巨港城。另外那一半城关着门，没有来。明天是第十个冬至。' },
+      { if: 'flag.b_key && var.b_time < 1 && flag.b_folk', text: '三十七座城的人都到齐了，隔着一条河，对面就是巨港城。明天是第十个冬至。' },
+      { if: 'flag.b_key && var.b_time < 1', text: '你脑子里过了一遍明天的事：天亮过桥，中午以前打到日升宫，天黑以前杀了贾赫。拖过半夜，西军一到，前面的全白打。' },
+      { if: "flag.b_key && var.b_time < 1 && origin == 'gate'", text: '你把那把钥匙对着火光看了看，齿口磨得很平。西边小门，你给它上过油。' },
+      { if: "flag.b_key && var.b_time < 1 && origin == 'river'", text: '河面上的船全连在了一起，铺上门板，就是浮桥。撑船的老伙计们冲你挥帽子。' },
+      { if: 'flag.b_key && var.b_time < 1 && flag.b_army', text: '白洪幸的两万人在下游扎营，送来一筐葱，筐上插着皇帝亲笔的条子：“少一棵，摔一次。”' },
+      { if: 'flag.b_key && var.b_time < 1 && flag.shi_alive', text: '石奶奶推着面车来了，挨着火堆发碗：“今天晚上不收钱！都给我吃饱了再打仗！”' },
+      { if: 'flag.b_key && var.b_time < 1 && !flag.seran_dead', text: '瑟兰站在营地外面，不肯进来。当年第十九刀是他捅的。他托人给你带了一句话：“明天，让我走在前面。”' },
+      { if: 'flag.b_key && var.b_time < 1', text: '离天亮没有多久了，有好几个人在等你。你只来得及再办两件事。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead', text: '营地中间炸了锅。一个榕津来的女人扯住朱林的领子，把一张旧文书拍在他脸上，上面画的就是他。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead', speaker: '榕津的女人', text: '念！第七个刺客朱林，谁家藏他，谁家砍头！我男人就是凭这张纸砍的！他见都没见过你！' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead', speaker: '朱林', text: '……是我。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && flag.zl_dead', text: '营地中间炸了锅。一个榕津来的女人冲到瓦拉丹面前，把一张旧文书拍在他胸口上。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && flag.zl_dead', speaker: '榕津的女人', text: '念！第七个刺客，谁家藏他，谁家砍头！下面签的是你的名字！我男人就是凭这张纸砍的！' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && flag.zl_dead', speaker: '瓦拉丹', text: '是我签的。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1', text: '火堆旁边站起来一个人，又站起来一个，一共站起来一百多个。为了抓第七个刺客，每座城都砍过人。他们手里拿的，是明天过桥要用的刀。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead && !flag.crossed', text: '苏缇挤进来，挡在朱林前面，手里攥着剪刀。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead && !flag.crossed', speaker: '苏缇', text: '我儿子也给他顶过罪。这笔账是我先记的，要杀他，都排在我后面。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && !flag.zl_dead && flag.crossed', text: '苏缇也在人堆里。官府抓不着第七个刺客，拿她儿子伽延顶过罪。朱林给她女儿背了大半年的箭，一个字也没敢说。她把剪刀摘了下来，一步一步走到他面前。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1 && flag.zl_dead', text: '瓦拉丹身后，两万精灵老兵也站了起来。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1', text: '对岸的哨兵举高了火把，往这边看。再过几个时辰就要过桥，营里先要自己砍自己了。' },
+      { if: 'flag.b_key && var.b_time == 1 && var.b_camp >= 1', text: '人都散回了自己的火堆。离天亮没有多久了，你还来得及再办一件事。' },
       { if: 'flag.b_key && var.b_time >= 2', text: '火堆一个一个暗了下去。东边的天还是黑的。' },
       { if: 'flag.b_key && var.b_time >= 2', text: '对岸的日升宫只有一扇窗亮着灯，亮了一夜。' },
       { if: 'flag.b_key && var.b_time >= 2', text: '你的靴子已经穿好了。再躺一会儿，就该过桥了。' },
@@ -1538,7 +1570,7 @@ export const SCENES = {
       },
       {
         text: '帮瓦妮写一份真的验尸文书',
-        if: 'flag.b_key && var.b_time < 2',
+        if: 'flag.b_key && var.b_time < 2 && (var.b_time < 1 || var.b_camp >= 1)',
         once: true,
         effects: ['var b_time +1', 'flag b_doc'],
         result: [
@@ -1556,25 +1588,61 @@ export const SCENES = {
         ],
       },
       {
+        text: '喊：他捅的是我弟弟，要杀他，我排第一个',
+        if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1',
+        once: true,
+        effects: ['var b_camp =1', 'rep commons +1'],
+        result: [
+          '你跳上一辆粮车，喊得嗓子都破了。',
+          { speaker: '你', text: '他捅的是我弟弟！我还没动手，谁敢抢在我前面？打完明天这一仗，我跟你们一起审他！' },
+          { speaker: '榕津的女人', text: '你说话算不算数？' },
+          '你咬破拇指，在那张文书上按了个血手印。她对着火看了看，折好，塞进怀里：“打完了，我来找你。”',
+          { if: '!flag.zl_dead && flag.crossed', text: '人散了，苏缇还站在朱林面前。火堆塌了一根柴，她才开口：“活着。你给我当儿子。”' },
+        ],
+      },
+      {
+        text: '叫人把他捆起来，打完仗再审',
+        if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1',
+        once: true,
+        effects: ['var b_camp =2', 'rep cities +1'],
+        result: [
+          { if: '!flag.zl_dead', text: '你拿绳子的时候，朱林自己把两只手伸了出来。你打了一个死结。' },
+          { if: 'flag.zl_dead', text: '你拿绳子的时候，瓦拉丹自己把两只手伸了出来，又回头骂了一声，两万人才坐下去。你打了一个死结。' },
+          { speaker: '你', text: '绳子谁也不许解。打完了，人还在，再审。' },
+          '那个女人过来拽了拽绳结，结实，才肯回自己的火堆去。你队伍里最能打的一个，明天只能捆着手过桥了。',
+          { if: '!flag.zl_dead && flag.crossed', text: '苏缇蹲在捆着手的朱林面前，看了他很久，拿起碗，一口一口喂他喝粥：“活着。你给我当儿子。”' },
+        ],
+      },
+      {
+        text: '一人打他一拳，打完，今晚就不许动刀',
+        if: 'flag.b_key && var.b_time == 1 && var.b_camp < 1',
+        once: true,
+        effects: ['var b_camp =3', 'rep commons +1'],
+        result: [
+          '一百多个人排成了一队，一人一拳。他站着挨，倒了就自己爬起来。打到第六十个，他左边那只眼睛已经睁不开了。',
+          '排在最后的是那个女人。她把拳头举起来，举了半天，砸在了自己腿上，坐在地上哭出了声。',
+          { speaker: '榕津的女人', text: '打你一百拳，他也回不来啊！' },
+          '他一句话也没有说，跪下来，把那张文书一个字一个字认完，问她：“他叫什么名字？”她说叫阿满。他跟着念了一遍。',
+          { if: '!flag.zl_dead && flag.crossed', text: '最后动手的是苏缇。她没有用剪刀，扇了朱林一个耳光，又把他的头按在自己肩膀上：“活着。你给我当儿子。”' },
+        ],
+      },
+      {
         text: '陪朱林去找苏缇',
-        if: 'flag.b_key && var.b_time < 2 && !flag.zl_dead',
+        if: 'flag.b_key && var.b_time < 2 && !flag.zl_dead && !flag.crossed && (var.b_time < 1 || var.b_camp >= 1)',
         once: true,
         effects: ['var b_time +1', 'approval zhulin +1'],
         result: [
           '朱林在苏缇的火堆外面转了七圈，你把他推了过去。',
-          { if: 'flag.crossed', text: '他扑通跪下，把话一口气倒了出来：当年逃掉的第七个刺客是他，官府抓不着他，拿伽延去凑数，伽延是替他砍的头。' },
-          { if: 'flag.crossed', text: '苏缇的剪刀扎进桌子，离他的手只有一指宽。火烧塌了一根柴，她才开口。' },
-          { if: 'flag.crossed', speaker: '苏缇', text: '活着。你给我当儿子。' },
-          { if: '!flag.crossed', text: '第七刀的事，伽延替他砍头的事，苏缇早就知道了。这几个月她给他补衣服，盛饭，话很少。他今晚憋得脸通红。' },
-          { if: '!flag.crossed', speaker: '朱林', text: '娘。我明天要是……' },
-          { if: '!flag.crossed', text: '苏缇手里的针停了停，把他领子上的线头咬断了。' },
-          { if: '!flag.crossed', speaker: '苏缇', text: '明天早点回来，锅里给你留饭。' },
+          '第七个刺客的事，她儿子顶罪的事，苏缇早就知道了。这几个月她给他补衣服，盛饭，话很少。他今晚憋得脸通红。',
+          { speaker: '朱林', text: '娘。我明天要是……' },
+          '苏缇手里的针停了停，把他领子上的线头咬断了。',
+          { speaker: '苏缇', text: '明天早点回来，锅里给你留饭。' },
           '伽叶把自己的箭分了一半，塞进朱林的箭壶里，叫了他一声哥。朱林转过身，用袖子挡着脸，说烟大。',
         ],
       },
       {
         text: '跟瓦拉丹赌一把',
-        if: 'flag.b_key && var.b_time < 2',
+        if: 'flag.b_key && var.b_time < 2 && (var.b_time < 1 || var.b_camp >= 1)',
         once: true,
         effects: ['var b_time +1', 'rep legion +1'],
         result: [
@@ -1588,11 +1656,11 @@ export const SCENES = {
       },
       {
         text: '替埃利扎尔把面具里面的铁刺磨平',
-        if: 'flag.b_key && var.b_time < 2 && flag.eliz_ours',
+        if: 'flag.b_key && var.b_time < 2 && flag.eliz_ours && (var.b_time < 1 || var.b_camp >= 1)',
         once: true,
         effects: ['var b_time +1', 'approval elizar +1'],
         result: [
-          '你把铁面具翻过来，里面一圈毛刺，四十五年，磨进肉里的就是这个。你拿锉刀一点一点锉，锉完用手指摸一遍，再锉。',
+          '你把铁面具翻过来，里面一圈毛刺，四十多年，磨进肉里的就是这个。你拿锉刀一点一点锉，锉完用手指摸一遍，再锉。',
           '埃利扎尔坐在你对面，光着脸，一动不动地看。',
           { speaker: '埃利扎尔', text: '我弟弟，字写得好不好看？' },
           { speaker: '你', text: '好看。写得很小，怕人看见。' },
@@ -1602,7 +1670,7 @@ export const SCENES = {
       },
       {
         text: '去看河边那几十堆火',
-        if: 'flag.b_key && var.b_time < 2',
+        if: 'flag.b_key && var.b_time < 2 && (var.b_time < 1 || var.b_camp >= 1)',
         once: true,
         effects: ['var b_time +1', 'rep cities +1'],
         result: [
@@ -1651,6 +1719,11 @@ export const SCENES = {
       { if: 'var.b_hang < 1 && !flag.crossed', text: '同一座桥，同一根链子。六年前你一斧砍断它，把瓦拉丹的马队扔进了河里。这次你得让它绷住。' },
       { if: 'var.b_hang < 1 && flag.crossed && !flag.hecheng_alive', text: '石柱上有一大块黑印子，苏缇指给你看过。六年前，盐贩子何澄拿肩膀在这里顶这根链子，被马踩死了。血一直没有刮干净。' },
       { if: 'var.b_hang < 1', text: '领着先锋的是西军主帅沃尔津。他的十万人今天半夜到。他自己带着枪骑先来，要把你堵在河这边，堵到大军进城。' },
+      { if: 'var.b_hang < 1 && var.b_camp == 1', text: '榕津那个女人也在桥上，怀里揣着你按了血手印的那张纸，提着菜刀跑在第二排。她回头冲你喊：“你别死！你还欠我一场官司！”' },
+      { if: 'var.b_hang < 1 && var.b_camp == 2 && !flag.zl_dead', text: '朱林捆着两只手跑在桥上，拉不了弓，一箭射来也没法挡。跑在他旁边的正是榕津那个女人，她骂了一句，一刀把绳子割了：“欠着！先射！”' },
+      { if: 'var.b_hang < 1 && var.b_camp == 2 && flag.zl_dead', text: '瓦拉丹捆着两只手跑在桥上，拔不出剑。榕津那个女人骂了一句，一刀把绳子割了：“欠着！先打！”' },
+      { if: 'var.b_hang < 1 && var.b_camp == 3 && !flag.zl_dead', text: '朱林也在桥上，左眼肿得只剩一条缝，射一箭，偏一箭。榕津那个女人蹲在他旁边，替他喊：“高了！往左！”' },
+      { if: 'var.b_hang < 1 && var.b_camp == 3 && flag.zl_dead', text: '瓦拉丹也在桥上，左眼肿得只剩一条缝，看不见左边来的箭。榕津那个女人举着一块门板，跑在他左边。' },
       { if: 'var.b_hang < 1 && flag.b_army', text: '白洪幸的两万人压住了两岸，箭像下雨一样往对岸泼。斧手举着盾，还在砍。' },
       { if: 'var.b_hang < 1 && !flag.b_army', text: '没有人替你压住对岸，箭都从那边飞过来。' },
       { if: 'var.b_hang < 1 && !flag.b_folk', text: '河边的火把只来了一半，有些城没有给你开门。来的这一半，一个都没往后退。' },
@@ -1871,7 +1944,7 @@ export const SCENES = {
       { if: '!flag.b_steps && !flag.b_down && world.sun <= 3', text: '他身后只站了一排金甲亲卫，稀稀拉拉的。他的兵，他的将，这一年让你拉走了一大半。' },
       { if: '!flag.b_steps && !flag.b_down', text: '三十七城的人挤满了广场，抬头看着你们俩。' },
       { if: '!flag.b_steps && !flag.b_down', speaker: '你', text: '你再说一遍。' },
-      { if: '!flag.b_steps && !flag.b_down', speaker: '贾赫', text: '我要找个人替我挨刀，个子得跟我差不多。挑人的是尚衣局的沈缄，把你们养大的那个。他挑的是你。' },
+      { if: '!flag.b_steps && !flag.b_down', speaker: '贾赫', text: '我要找个人替我挨刀，得是没爹没娘的，死了没有人问。挑人的是尚衣局的沈缄，把你们养大的那个。他挑的是你。' },
       { if: "!flag.b_steps && !flag.b_down && origin == 'gate'", text: '你想起那天夜里。贾赫来敲宫门，借走了你的号衣，赏了你一杯酒。酒里下了药，你一觉睡到天亮。' },
       { if: "!flag.b_steps && !flag.b_down && origin == 'court'", text: '你想起那年冬天。你把自己的厚袍捎给了阿穆，领口绣着你的名字。宫里召你进宫的文书，你从来没有收到过。' },
       { if: "!flag.b_steps && !flag.b_down && origin == 'river'", text: '你想起那天夜里。阿穆在船上把你的棉袄扒下来，自己穿上，说：“你歇着，我替你去领。”他说宫里要发赏钱。' },
@@ -1902,6 +1975,9 @@ export const SCENES = {
       { if: 'flag.b_down', text: '太阳已经偏西了。三十七座城的人围成一圈，中间空出一块地方，刚好够站两个人。' },
       { if: 'flag.b_down', text: '他抬头看着天，看着看着，笑了。' },
       { if: 'flag.b_down', speaker: '贾赫', text: '过瘾。真过瘾。你看，我没有挑错人。' },
+      { if: 'flag.b_down && flag.crossed && flag.rt_k', text: '人圈让开一条缝，达拉带着十九营的人挤了进来，管账的小满也在。他脚上那双鞋，是老葵给他补的。' },
+      { if: 'flag.b_down && flag.crossed && flag.rt_k', speaker: '达拉', text: '你给我们做过饭，给他们缝过鞋。你打算冬至让他们死多少个？你跟我说个数！' },
+      { if: 'flag.b_down && flag.crossed && flag.rt_k', text: '贾赫没有答。小满把两只鞋脱下来，放在他旁边，光着脚站到了你身后的雪里。' },
       { if: 'flag.b_down', text: '阿穆的棺材就在台阶上面，盖子上还放着一条叠好的围裙。' },
       { if: 'flag.b_down', text: '他不能活着从这里走出去。最后这一刀谁来，全场的人都在等你开口。' },
     ],
@@ -2045,12 +2121,20 @@ export const SCENES = {
       { if: '!flag.flag_done', text: '半夜，西边的十万大军就到。他们只认旗。这一面要是还在飘，三十七座城就得从头再打一遍。' },
       { if: '!flag.flag_done', speaker: '你', text: '你父亲死了。没有人逼你了。让开。' },
       { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '我知道，我看见了。我还是只说三句话，说完了你动手。' },
-      { if: '!flag.flag_done && !flag.b_salt', text: '当年在南桥，他就用三句话，劝走了三千个造反的人。今天他的牙齿在打架，说一句，磕三下。' },
-      { if: '!flag.flag_done && flag.b_salt', text: '当年在南桥，他就用三句话，差一点劝走三千个造反的人。今天他的牙齿在打架，说一句，磕三下。' },
-      { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '第一句。坐那把椅子，签那些字，递那杯酒，没有一件是我自己要做的。' },
+      { if: '!flag.flag_done && !flag.b_salt', text: '当年在南桥，他就用三句话，劝走了三千个造反的人。{?flag.crossed:这件事你是听三十六坊的人讲的。|}今天他的牙齿在打架，说一句，磕三下。' },
+      { if: '!flag.flag_done && flag.b_salt', text: '当年在南桥，他就用三句话，差一点劝走三千个造反的人。{?flag.crossed:这件事你是听三十六坊的人讲的。|}今天他的牙齿在打架，说一句，磕三下。' },
+      { if: '!flag.flag_done && !flag.crossed', speaker: '贾埃雷尔', text: '第一句。坐那把椅子，签那些字，递那杯酒，没有一件是我自己要做的。' },
+      { if: '!flag.flag_done && flag.crossed', speaker: '贾埃雷尔', text: '第一句。坐那把椅子，签那些字，牵着我哥哥上桥，没有一件是我自己要做的。' },
       { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '第二句。我父亲吹一声口哨，我的腿就软。塔塔卡来接我那天，我都走到跳板上了，又走了回去。' },
       { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '第三句。今天没有人吹口哨，我的腿还是软的。可这面旗是我自己要守的，我不降。' },
-      { if: '!flag.flag_done', text: '三句话说完，没有人回家，也没有人替他说话。院子里只有你们两个。' },
+      { if: '!flag.flag_done', text: '话音没落，墙外响起一声口哨，又尖又长，跟贾赫吹的一模一样。' },
+      { if: '!flag.flag_done', text: '他的腿一弯，扑通跪进了雪里。灯碰倒了两盏。' },
+      { if: '!flag.flag_done', text: '塔塔卡骑在墙头上，吹完了，嘴里还含着两根手指头。她在院子外面练了一下午。' },
+      { if: '!flag.flag_done', speaker: '塔塔卡', text: '你爹吹一声，你就回去！我也吹了！你过来啊！马在墙外面！' },
+      { if: '!flag.flag_done', text: '贾埃雷尔抓着旗杆，一只手换一只手往上爬，爬了三次，自己站了起来。' },
+      { if: '!flag.flag_done', speaker: '你', text: '你听见了。走不走？' },
+      { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '她吹得比我父亲好听。可我刚刚才站起来，我想站着把这件事做完。塔塔卡，你转过去，别看。' },
+      { if: '!flag.flag_done', text: '塔塔卡没有转过去，也没有再吹。' },
       { if: '!flag.flag_done', text: '他舔了舔干裂的嘴唇。你去井边打了一碗水，端给他。' },
       { if: '!flag.flag_done && !flag.crossed', text: '去年冬至，他端到你嘴边的是一杯毒酒。' },
       { if: '!flag.flag_done', text: '他双手捧着，喝得一滴不剩，用袖子把碗口擦干净，还给你。' },
@@ -2061,7 +2145,8 @@ export const SCENES = {
       { if: '!flag.flag_done', text: '他想了很久，点点头，笑得很难看。' },
       { if: '!flag.flag_done', speaker: '贾埃雷尔', text: '那今天只算我一个。' },
       { if: '!flag.flag_done', text: '他站直了，挡在旗杆前面。', cls: 'blow' },
-      { if: 'flag.flag_done && flag.jaerel_dead', text: '贾埃雷尔靠着旗杆坐着，头低着，像看书看睡着了。你把他的药箱放在他手边，把灯挪近了一点，一盏也没有吹。' },
+      { if: 'flag.flag_done && flag.jaerel_dead', text: '贾埃雷尔靠着旗杆坐着，头低着，像看书看睡着了。塔塔卡从墙上跳下来，把他的药箱背在自己肩上，把倒了的两盏灯扶起来，重新点着。' },
+      { if: 'flag.flag_done && flag.jaerel_dead', speaker: '塔塔卡', text: '你问过他，我听见了。……他站起来了，你也看见了，对不对？' },
       { if: 'flag.flag_done && flag.jaerel_gone', text: '西边的小门留了一条缝。皇帝死在旗杆下面的消息，已经从宫门口传出去三条街了，没有一个人起疑。' },
       { if: 'flag.flag_done', text: '天快黑了。宫门外面，三十七座城的人都仰着头，锅拿在手里，没有敲。' },
       { if: 'flag.flag_done', text: '旗杆上面，凤凰旗还在飘。三十七座城的旗都拔光了，只剩这一面。' },
@@ -2097,7 +2182,7 @@ export const SCENES = {
         effects: ['flag flag_done', 'flag jaerel_gone', 'item -s1127_coat'],
         result: [
           '你把塔塔卡那枚旧戒指扔给他。他接住了，看了一眼，剑就掉了。',
-          { speaker: '你', text: '她叫我问你一次。走不走？' },
+          { speaker: '你', text: '她叫我把这个给你。我最后问一次，走不走？' },
           '他把戒指攥在手心里，哭得说不出话，只是一个劲地点头。',
           '你把阿穆那件血衣披在他身上。他走到旗杆前面，当着宫门外几千双眼睛，往后一倒，倒得又惨又好看。外面轰的一声，全信了。',
           '当天半夜，一个穿旧衣服的人从小门出去了，塔塔卡牵着马在墙根等他。这件衣服害死过一个人，今天放走了一个。',
@@ -2163,7 +2248,7 @@ export const SCENES = {
     loc: '巨港城 · 三十六坊',
     date: '1138年',
     enter: ['flag fin_phoenix_falls'],
-    first: ['quest q_b done', 'quest q_twelve done', 'quest q_day done', 'codex murder1137', 'codex honsai1140', 'codex source_conflicts'],
+    first: [{ if: 'quest.q_b >= 1', then: ['quest q_b done'] }, { if: 'quest.q_twelve >= 1', then: ['quest q_twelve done'] }, { if: 'quest.q_day >= 1', then: ['quest q_day done'] }, 'codex murder1137', 'codex honsai1140', 'codex source_conflicts'],
     text: [
       '旗掉下来的时候很轻，罩了你一头一脸，闻着是一股灰味。',
       '你挂在旗杆顶上，抱着这块布。下面几千个人仰着头，静得能听见雪落。',
@@ -2175,7 +2260,7 @@ export const SCENES = {
       '十万人一起喊起来，城墙上直往下掉灰。',
       '第二天，史官捧着册子上街，问是谁杀了皇帝。',
       { speaker: '寡妇', text: '我杀的。' },
-      '她儿子说是他杀的。对门的木匠说是他杀的。双塔城的人说是双塔城干的，榕津的队长端着面碗挤了进来。',
+      '她儿子说是他杀的。对门的木匠说是他杀的。双塔城的人说是双塔城干的。{?flag.b_folk:榕津的队长用剩下的三根手指端着面碗，挤了进来。|榕津的队长端着面碗挤了进来。}',
       { speaker: '榕津队长', text: '胡说！是我们榕津干的！我面都没吃完就去了！' },
       '史官写到第四十个，笔尖断了。',
       { speaker: '丁婆婆', text: '你快写，后面还排着呢。' },
@@ -2189,6 +2274,10 @@ export const SCENES = {
       { if: 'flag.jiayan_alive', text: '她儿子伽延也回来了，赶着一群羊，大白天从城门口走进来的。旗倒了，册子上那个死人不用再装死。苏缇提着剪刀追了他三条街，追上了，抱着不撒手。' },
       { if: '!flag.zl_dead', text: '朱林住在她家后院，早上给她捶背，一口一个娘，喊得半条街都听得见。' },
       { if: 'flag.zl_dead', text: '她家后院种了一棵杏树，树上挂着朱林的箭头，风一吹就响。' },
+      { if: 'var.b_camp in [1, 2] && !flag.zl_dead', text: '榕津那个女人真的来打官司了。朱林跟她回了榕津，替她男人修房顶，挑水，干了一整年，她才把那张旧文书烧了。' },
+      { if: 'var.b_mei in [3, 4]', text: '苏缇从逃难的人堆里揪出了梅瑟隆，就是他抓不着朱林，拿伽延去凑的数。她叫他跪在三十六坊的城门口，把死在他册子上的名字念一遍。他念了三天，一个也没敢漏。' },
+      { if: 'var.b_mei == 1', text: '梅瑟隆挨完那十九鞭，留在三十六坊挑水。苏缇坐在井台上替他数桶，少一桶，倒掉重挑。' },
+      { if: 'var.b_mei == 5', text: '梅瑟隆还在野地里走，数到九，惨叫一声，又从一数起。拿伽延去凑数的就是他，苏缇去看过他一次，没有动剪刀。' },
       '瓦妮坐上了东洲第一间没有凤凰的公堂。她审的第一个案子是十年前那份假的验尸文书，被告是她自己。',
       { if: '!flag.k_court_done', text: '她判自己丢官，当堂把官帽摘了，放在桌子上。满堂没有人敢出声，丁婆婆第一个鼓了掌。' },
       { if: 'flag.k_court_done', text: '她判自己罚俸十年，满堂没有人敢出声。她敲了敲桌子，问：“有没有人带吃的？”' },

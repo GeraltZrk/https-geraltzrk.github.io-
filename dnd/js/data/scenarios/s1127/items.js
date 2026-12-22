@@ -7,7 +7,7 @@ export const ITEMS = {
   s1127_bone: { id: 's1127_bone', name: '羊骨头', desc: '寿宴上奥瑞克将军啃剩的。刀印缺了一角，跟血衣第十四个洞一模一样。', value: 0, relic: true },
   s1127_seran_blade: { id: 's1127_seran_blade', name: '第十九刀', desc: '亲卫瑟兰的佩刀。他双手捧给你，说第十九个洞是这把刀捅的。命中 +1。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['versatile', 'finesse'], bonus: 1 } },
   s1127_axe: { id: 's1127_axe', name: '开棺斧', desc: '停灵殿劈柴用的斧子，劈开过皇帝的棺材，刃口上还沾着金漆。', value: 0, relic: true, weapon: { dmg: '1d10', type: 'slashing', props: ['versatile'], bonus: 1 } },
-  s1127_whip: { id: 's1127_whip', name: '冬至的鞭子', desc: '抽过你五十七下。第四年冬至，你从瓦拉丹手里把它夺了过来。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['finesse', 'light'], bonus: 1 } },
+  s1127_whip: { id: 's1127_whip', name: '冬至的鞭子', desc: '抽过你三年。第四年冬至，你从瓦拉丹手里把它夺了过来。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['finesse', 'light'], bonus: 1 } },
   s1127_mask: { id: 's1127_mask', name: '金面具', desc: '先帝贾赫的面具。活人里没几个见过他的脸，全天下只认这张金的。', value: 0, relic: true },
   s1127_seal: { id: 's1127_seal', name: '真玉玺', desc: '在棺材里躺了四年。朝廷这四年盖的印，全是假的。', value: 0, relic: true },
   s1127_order: { id: 's1127_order', name: '死人名单', desc: '贾赫亲笔，写着十四个名字和一个日子：第十个冬至。最后一个名字是你的。', value: 0, relic: true },

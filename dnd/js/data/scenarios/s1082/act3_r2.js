@@ -1045,7 +1045,7 @@ export const SCENES = {
   a3s_03: {
     id: 'a3s_03', title: '门外跪着泰伦', art: 'ev_high_temple_city',
     loc: '天楼 · 水门外', date: '1094年秋',
-    first: ['item +s1082_mask', 'codex greyface'],
+    first: ['item +s1082_mask', 'codex greyface', 'quest q_who done'],
     text: [
       { if: '!flag.x_a3s_03', speaker: '泰伦', text: '开门！泰博堡是谁卖的，我全告诉你！' },
       {
@@ -1624,7 +1624,7 @@ export const SCENES = {
       { if: `flag.x_a3s_07b && !flag.x_a3s_07 && origin == 'legion' && (${DRU})`, speaker: '你', text: '两个。都是敲鼓的。' },
       { if: `flag.x_a3s_07b && !flag.x_a3s_07 && origin == 'legion' && (${NO_DRU})`, speaker: '你', text: '一个。敲鼓的。' },
       { if: "flag.x_a3s_07b && !flag.x_a3s_07 && origin == 'legion'", text: '泰博堡那一仗，第九队站哪里，是他画在图上的。他把自己的帽子攥成了一团。' },
-      { if: 'flag.x_a3s_07b && !flag.x_a3s_07 && flag.dor_trust', speaker: '多伦多尔', text: '塌方那年你把气让给我喘。早知道，该让你自己喘。' },
+      { if: 'flag.x_a3s_07b && !flag.x_a3s_07 && flag.dor_trust', speaker: '多伦多尔', text: '塌方那年，{?flag.x_dor_lift:你托着山叫我先走。早知道，该让我埋在里面|}{?flag.x_dor_gave:你拼了命来拽我。早知道，该让我埋在里面|}{?!flag.x_dor_lift && !flag.x_dor_gave:你把气让给我喘。早知道，该让你自己喘|}。' },
       { if: 'flag.x_a3s_07b && !flag.x_a3s_07 && flag.s_read', speaker: '多伦多尔', text: '听说当年放毒烟的，是你们天楼掏的银子。' },
       { if: 'flag.x_a3s_07b && !flag.x_a3s_07 && flag.s_read', speaker: '你', text: '是。全城都知道了。' },
       { if: 'flag.x_a3s_07b && !flag.x_a3s_07 && flag.s_read', speaker: '多伦多尔', text: '那我们谁也别说谁。' },
@@ -1835,6 +1835,7 @@ export const SCENES = {
           '明天就是最后一仗。满天下能证明皇帝是假的，只剩这一样东西。',
         ],
       },
+      { if: '!flag.x_a3s_08 && visited.a2s_02', text: '九年前在议事会，他戴着你送来的面具往窗口一站，外面跪了一街的人。从那天起，他就知道这张脸值多少钱。' },
       { if: '!flag.x_a3s_08', speaker: '管盐的', text: '诸位都别动。谁过来，我就松手。这一段水深三丈，我量过。' },
       { if: '!flag.x_a3s_08', text: '他把箱子举到水面上，两条胳膊直抖。箱子一沉，明天你喊破嗓子，也没有人信你。' },
       { if: '!flag.x_a3s_08', speaker: '你', text: '你在这座城里吃了六十年饭。' },

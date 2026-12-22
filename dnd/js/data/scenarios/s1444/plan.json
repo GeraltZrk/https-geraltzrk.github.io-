@@ -137,6 +137,7 @@
   "f_t_03",
   "f_t_03b",
   "f_t_04",
+  "f_t_04b",
   "end_t",
   "a3c_01",
   "a3c_02",
@@ -355,6 +356,7 @@
    "f_t_03",
    "f_t_03b",
    "f_t_04",
+   "f_t_04b",
    "end_t"
   ],
   "act3_r3.js": [
@@ -603,6 +605,7 @@
   "h_fort",
   "h_x_wall",
   "h_x_chair",
+  "h_x_finger",
   "h_deed_paid",
   "nixee_cold",
   "laurens_chained",

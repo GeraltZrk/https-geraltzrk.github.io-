@@ -70,8 +70,8 @@ const JUMP_LF = [...JUMP_L3, ...LAST, 'flag l_head', 'flag three_days', 'flag ga
 const JUMP_GD = (all) => [...all, 'flag gd_from_a3', 'flag god_2', 'flag god_3'];
 
 export const META = {
+  rev: 4,
   id: 's1424',
-  rev: 2,
   era: 1424,
   title: '潮信',
   coin: '金冠',

@@ -304,9 +304,11 @@ assert.deepEqual(b.c.log.filter((l) => l.cls === 'special').slice(-2).map((l) =>
 // tracks: the notice shows both values, a clock the player has not been shown stays silent
 {
   const st = newGame(db, scenario, { originId: 'lorent', character: wz });
-  const sc = { ...scenario, tracks: [{ key: 'left', name: '还剩几天', start: 7, min: 0, max: 7 }, { key: 'clock', name: '暗钟', start: 0, min: 0, max: 9, hidden: true, revealFlag: 'told' }] };
+  const sc = { ...scenario, tracks: [{ key: 'left', name: '还剩几天', start: 7, min: 0, max: 7 }, { key: 'clock', name: '暗钟', start: 0, min: 0, max: 9, hidden: true, revealFlag: 'told' }, { key: 'fear', name: '五国怕你', start: 0, min: 0, max: 10, labels: ['没听说过', '当笑话讲', '绕着走', '不敢抬头', '听见名字就停手'] }] };
   st.world.left = 7; st.world.clock = 0; const run = (list) => applyEffects(list, { state: st, db, scenario: sc }).map((n) => n.text);
   assert.deepEqual(run(['world left -2', 'world clock +1']), ['局势：还剩几天 7 → 5']); assert.deepEqual(run(['world left -9', 'world left -1', 'flag told', 'world clock +2']), ['局势：还剩几天 5 → 0', '局势：暗钟 1 → 3']);
+  // a track with words speaks in words, and in numbers only while the word stays the same
+  st.world.fear = 0; assert.deepEqual(run(['world fear +2', 'world fear +1', 'world fear +7']), ['五国怕你：没听说过 → 当笑话讲', '局势：五国怕你 2 → 3', '五国怕你：当笑话讲 → 听见名字就停手']);
 }
 // aftermath: effects first, then the text on a result page, then goto
 b = brawl({ win: { effects: ['flag won'], text: ['{pc}收了刀。', { if: 'flag.won', speaker: '伊尔瑟', text: '结束了。' }], goto: 'b' } });

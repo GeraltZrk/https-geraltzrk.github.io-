@@ -20,8 +20,8 @@ export const RECAP = {
   ],
   a2h_07: [
     '阇耶僧把山剌关送给了假先知，她念出一张旧契约，一百多年前是他家祖宗花钱雇佐迦吃人的，',
-    { if: 'flag.contract_kept', text: '你抢走契约，带人撤了。' },
-    { if: '!flag.contract_kept', text: '你把契约吞了，带人撤了。' },
+    { if: 'flag.contract_kept', text: '你抢走契约，带人撤了{?flag.pass_road_cut:，还撬断了山路，军团的投石机过不来}。' },
+    { if: '!flag.contract_kept', text: '你把契约吞了，带人撤了{?flag.pass_road_cut:，还撬断了山路，军团的投石机过不来}。' },
   ],
   a2h_08: [
     '那罗延要把两万农民卖给军团填护城河，你当众揭穿了他，',
@@ -59,6 +59,12 @@ export const RECAP = {
     { if: '!flag.crossed', text: '你坐在囚车里，被满街的人扔烂菜，' },
     { if: 'flag.crossed', text: '你连夜去投罗阇，被锁进了囚车，' },
     '第二天正午，太阳的光没有落在假先知头上，落在了你身上，全城都看见了。',
+  ],
+  a3h_01b: [
+    '你躲进菜窖，缺耳什长拿刀逼你说出山剌口是怎么丢的，老营长埃兰多又来找你，',
+    { if: 'flag.x_elando_sold', text: '你把他骗下来挨了一刀，他没有怪你，还把灯留给了你。' },
+    { if: 'flag.x_elando_let', text: '他掀开窖盖看见了你，转头说下面只有白菜。' },
+    { if: 'flag.x_elando_told', text: '你当面告诉他不回去了，他替你瞒了过去。' },
   ],
   a3h_02: [
     { if: '!visited.a2l_01', text: '阿莉亚斯拉在城门口承认，先知那天答错了，她怕当场打起来才说对，' },
@@ -121,6 +127,13 @@ export const RECAP = {
     { if: '!flag.f_h_04_river', text: '你连夜送人过河，船不够，先送谁后送谁全由你点，天亮时贾希德在渡口只找到你留给他的木牌。' },
     { if: 'flag.f_h_04_river', text: '你用手按住河水，渡口上七批人踩着河床全过了河，天亮时贾希德在渡口只找到你留给他的木牌。' },
   ],
+  f_h_05: [
+    '阇耶僧划来十条大船，要你签字认下毒死王后，签了就替你运人，',
+    { if: 'flag.claw_signed', text: '你签了字，岸上的人一个不落全过了河。' },
+    { if: 'flag.claw_refused', text: '你不肯签，跟毗罗阇抢船，砍了血爪旗，阇耶僧沉进了河里，船只剩下两条。' },
+    { if: 'flag.claw_dead && !flag.claw_refused && !flag.claw_boats', text: '你拿出他的银杯叫他先喝，他不敢，水手反了，船剩下三条，他跟着船沉了。' },
+    { if: 'flag.claw_dead && flag.claw_boats', text: '你让船底的塞子长死在木头里，岸上的人全过了河，阇耶僧沉进了河里。' },
+  ],
   end_home: '罗阇亡了，过河的人在南岸立了新国家，许多年后有人送回那块木牌，背面是贾希德刻的字：走快点，孩子。',
 
   // 守路线 · 凡人改写历史
@@ -134,18 +147,21 @@ export const RECAP = {
     '你当着十万人问先知，一四四六年是谁吃了谁，她用女人的声音说，是佐迦吃了贾达尔。',
     { if: 'flag.ask_pity', text: '她还说三千老兵和贾希德也早就死了。' },
   ],
-  rw_h_04: '信的和不信的打成一团，贾希德赶车要把假先知带走，你追上去说出他九岁许的愿，他放下刀，请她下令停战。',
+  rw_h_04: '贾希德喊先知的话是你掐着指骨逼出来的，信的和不信的打成一团，他赶车要把她带走，你追上去说出他九岁许的愿，他放下刀，请她下令停战。',
   rw_h_05: [
-    '假先知用自己的嗓子告诉十万人先知早死了，下令停战，',
+    { if: 'flag.bone_let_go', text: '你放下指骨退开，' },
+    { if: 'flag.jahid_held_bone', text: '你把指骨交给贾希德攥着，' },
+    { if: 'flag.kalesh_true_face', text: '你叫她摘下贾达尔的脸，' },
+    '假先知对十万人说先知早死了，仗停了，老营长埃兰多也知道了自己早就死了，',
     { if: 'flag.jahid_broke_bone', text: '贾希德亲手砸碎指骨放她走，日落时和三千老兵一起死去。' },
     { if: 'flag.kalesh_freed && !flag.jahid_broke_bone', text: '你砸碎指骨放她走，贾希德和三千老兵在日落时一起死去。' },
     { if: '!flag.kalesh_freed', text: '你留着指骨不砸，贾希德和三千老兵活了下来，她得跟你回家。' },
   ],
   rw_h_06: [
     '你审王后的案子，国王喝下毒酒，解药就在阇耶僧自己的杯沿上，他被判给王后守灵到死，',
-    { if: 'flag.crown_keeps', text: '国王接着当国王。' },
-    { if: 'flag.crown_prince', text: '王冠给了王子。' },
-    { if: 'flag.crown_tried', text: '国王被罚下地种粮。' },
+    { if: 'flag.crown_keeps', text: '国王接着当国王，王子从此叫他陛下。' },
+    { if: 'flag.crown_prince', text: '王冠给了王子，国王去给王后守灵。' },
+    { if: 'flag.crown_tried', text: '国王被罚下地种粮，将军走了一半。' },
   ],
   rw_h_end: '军团回了沙漠，罗阇没有亡，阇耶僧不敢喝你倒的水，渴死了，塞利姆的靴子里掉出纸条，他到死都替你瞒着指骨。',
 
@@ -161,7 +177,11 @@ export const RECAP = {
     { if: 'flag.gd_gave_face', text: '她只好自己揭下脸，承认贾达尔早让佐迦吃了。' },
   ],
   gd_h_03: [
-    '阇耶僧带着兵来跟你谈价钱，那张笑脸被揭了下来，他当众招了，',
+    '阇耶僧毒倒了莱耶娜和一个小兵，要你当众认下毒酒的罪，',
+    { if: 'flag.gd_took_blame', text: '你认了，换来他的杯子，杯沿上的解药把他自己卖了，' },
+    { if: 'flag.gd_viraj_ear', text: '你两只手救人，毗罗阇替国王挡刀，丢了半只耳朵，' },
+    { if: '!flag.gd_took_blame && !flag.gd_viraj_ear', text: '你拿他杯沿上的解药救回了他们，' },
+    '他的笑脸掉了，当众招了，',
     { if: '!flag.queen_saved', text: '王后是他毒死的，他的兵把刀转过来对准了他。' },
     { if: 'flag.queen_saved', text: '王后的酒是他下的毒，他的兵把刀转过来对准了他。' },
   ],
@@ -185,8 +205,8 @@ export const RECAP = {
     { if: 'flag.gd_84_cups', text: '还罚他往后每月初一都来挑一次。' },
   ],
   gd_h_06: [
-    '寡妇们堵住山口要贾希德偿命，他的脸揭下来，是个早就死了的九岁孩子，她们让了路，',
-    { if: 'flag.gd_flags_back', text: '他先去给她们拔旗盖房。' },
+    '寡妇们堵住山口要贾希德偿命，他的脸揭下来，是个早就死了的九岁孩子，领头的寡妇不让你叫醒她丈夫，让了路，',
+    { if: 'flag.gd_flags_back', text: '他先去给她们拔旗盖房，晚了两年回家。' },
     { if: 'flag.gd_horn_blown', text: '军团留下刀枪回了沙漠。' },
     { if: '!flag.gd_flags_back && !flag.gd_horn_blown', text: '他带着军团回家了。' },
   ],

@@ -108,3 +108,8 @@ ROUND 1 s1751 on dev; ROUND 2 s1751 launched base d00861b. Engine: codex chips +
 [15:27] ROUND 3 s1082 launched base 993e1c9
 [15:31] ROUND 2 s1444 done, dev 959fa8f
 [15:32] ROUND 3 s1444 launched base 6934764
+[15:33] ROUND 3 run ids: s1820 w8mpzdq5o wf_f887a9bc-3a4 base fc703ab; s1551 w2qfga343 wf_44a9ef6f-eb3 base 0f74fc6; s1082 wpcfwhwaj wf_b173c072-e46 base 993e1c9; s1444 wspehyvf3 wf_70337385-0db base 6934764; s1022 wpf04wsnq wf_6b102459-b73 base 74504dc; s1447 wz0oj1994 wf_fa983165-7bf base a8685a2; s1751 wck9e67k5 wf_0cfe1c8c-c70 base 5cb286b; s1750 wsz0hprco wf_002ea0c8-34d base 5ee48ee; s1563 w7qdnrhjk wf_1711656a-4bb base 6d9a961; s1127 wi0niqaj1 wf_c4daea70-215 base a583064; s1687 wdk9mmgtg wf_9e90c66d-4bd base bbb9e6a
+[15:40] old saves of the public version: 288 of 288 go on to an ending on dev HEAD (saves_make.mjs, saves_go.mjs)
+[15:42] ROUND 2 s1424 done, dev 058cdf2
+[15:47] ROUND 3 s1424 launched base 6fe78c5
+[15:52] tools: seek search shipped

@@ -443,7 +443,7 @@ const FIGHT_f_t_02 = {
   intro: [
     '拉铁链的军官追进门来，手里握着军刀，要把跑到门口的人赶回火里去。',
     { speaker: '军官嘴里的伊奥瑞尔', text: '孩子们，回去坐好。还没有烧完呢。' },
-    '布拉往左，你往右。你们背后是一百多个老人。',
+    '布拉往左，你往右。你们背后全是走不快的老人。',
   ],
   enemies: [{ id: 'enthralled_officer', n: 3 }],
   specials: [
@@ -460,7 +460,7 @@ const FIGHT_f_t_02 = {
       name: '抡起宫门的铁链',
       desc: '把刚断的那条铁链抡过去',
       check: { skill: 'athletics', dc: 14 },
-      success: { text: '烧红的铁链绕着他们的腿缠了两圈。十年前锁住三千人的也是这样一条，今天锁住三个。', dmgAll: '3d8', type: 'fire', applyAll: { cond: 'prone', turns: 1 } },
+      success: { text: '烧红的铁链绕着他们的腿缠了两圈。十年前锁住三千人的也是这样一条，今天锁的是他们。', dmgAll: '3d8', type: 'fire', applyAll: { cond: 'prone', turns: 1 } },
       fail: { text: '铁链太烫，你刚抓起来就松了手。', selfDmg: '1d6', },
     },
   ],
@@ -480,11 +480,13 @@ const FIGHT_f_t_02 = {
   lose: {
     goto: 'f_t_03',
     effects: ['hp =1'],
-    text: ['一刀砍在你背上，你扑倒在火边，头发都着了。几双手抓住你的脚，把你拖了出去。', '拖你的是死者的家属。拄拐杖的寡妇一边拍你头上的火，一边骂：“你锁的门，你还敢死在里面！”她还信着，可是她没有松手。', ...T_F2_TAIL],
+    text: ['一刀砍在你背上，你扑倒在火边，头发都着了。几双手抓住你的脚，把你拖了出去。', '拖你的是死者的家属。拄拐杖的寡妇一边拍你头上的火，一边骂：“骗子！骗了我哭一晚上，你还敢死在里面！”她骂归骂，手没有松。', ...T_F2_TAIL],
   },
 };
 
-const FIGHT_f_t_02_PIN = { ...FIGHT_f_t_02, enemies: [{ id: 'enthralled_officer', n: 2 }] };
+const FIGHT_f_t_02_PIN = { ...FIGHT_f_t_02, enemies: [{ id: 'enthralled_officer', n: 2 }],
+  win: { goto: 'f_t_03', text: ['两颗扣子全碎了，两个军官站在门口发愣。你冲他们喊：“扶人！”他们立正，一人背起了一个老太太。', ...T_F2_TAIL] },
+};
 
 const F3_SPECIALS = [
   {
@@ -602,24 +604,24 @@ export const SCENES = {
 
       // 布拉来了
       { if: 'flag.crossed && flag.a3t_01_left', text: '那个人的脚步声刚下了楼，楼梯又响了。这一个没有敲门。' },
-      { if: '(!flag.crossed || flag.a3t_01_left)', text: '布拉一脚踹开阁楼的门，摊开{?flag.crossed:那只铁打的左手|左手}给你看。手心里是她自己写的字：门是{ta}锁的，杀了{ta}。右手提着刀。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y))', text: '布拉一脚踹开阁楼的门，摊开{?flag.crossed:那只铁打的左手|左手}给你看。手心里是她自己写的字：门是{ta}锁的，杀了{ta}。右手提着刀。' },
       { if: 'flag.crossed && flag.a3t_01_left && flag.tilly_dead', text: '下面还有第二行，字更小：蒂利也是{ta}害死的。' },
-      { if: '(!flag.crossed || flag.a3t_01_left) && !(flag.crossed && flag.rt_y)', speaker: '布拉', text: '我找了你三个星期。昨晚我先写在手上，我怕到了你跟前手软。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)) && !(flag.crossed && flag.rt_y)', speaker: '布拉', text: '我找了你三个星期。昨晚我先写在手上，我怕到了你跟前手软。' },
       { if: 'flag.crossed && flag.a3t_01_left && flag.rt_y', speaker: '布拉', text: '我找了你三个星期。这行字我一直没有擦，每天描一遍。我怕到了你跟前手软。' },
-      { if: '(!flag.crossed || flag.a3t_01_left) && flag.bura_close', speaker: '布拉', text: '你陪我坐到过天亮。锁门的人干不出这种事。我一路上都在想，我还是来了。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)) && flag.bura_close', speaker: '布拉', text: '你陪我坐到过天亮。锁门的人干不出这种事。我一路上都在想，我还是来了。' },
       { if: '!flag.crossed', text: '三个星期前，斗兽场的座位下面着了火，三万人不肯走，你只好许了个愿，叫他们别再信你。他们骂着散了，一个也没烧死。可是从那天起，你说一句，全城就恨你一句。' },
       { if: 'flag.crossed && flag.a3t_01_left && flag.rt_d', text: `${KIN_04}从河对岸走回来找你，天天守在这间屋里。偏偏刚才下楼打水去了，没有人替你拦住布拉。` },
       { if: 'flag.crossed && flag.a3t_01_left && flag.rt_y', text: `${KIN_04}一直跟着你，天天守在这间屋里。偏偏刚才下楼打水去了，没有人替你拦住布拉。` },
       { if: '!flag.crossed', text: `${KIN_04}在楼梯口守了三个星期，天天替你挡人。偏偏刚才下楼打水去了，没有人替你拦住布拉。` },
-      { if: '(!flag.crossed || flag.a3t_01_left)', speaker: '娜尔雯', text: '布拉，把刀放下！你十年前就守在西门外面，你亲眼看见是谁锁的！' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y))', speaker: '娜尔雯', text: '布拉，把刀放下！你十年前就守在西门外面，你亲眼看见是谁锁的！' },
       { if: '!flag.crossed', speaker: '布拉', text: '我看见约瑟普。他背后还站着一个人。我一闭上眼睛，那个人就是{ta}！' },
       { if: 'flag.crossed && flag.a3t_01_left', speaker: '布拉', text: '锁是约瑟普挂上去的！元首的亲弟弟，那个将军！我去开门，他拿枪托砸碎了我的下巴！' },
       { if: 'flag.crossed && flag.a3t_01_left', text: '你愣住了。你认识她大半年，天天看着她那副铁下巴，她从来没有跟你说过，锁门的人叫约瑟普。' },
       { if: 'flag.crossed && flag.a3t_01_left', speaker: '布拉', text: '可他背后还站着一个人。我一闭上眼睛，那个人就是{ta}！' },
-      { if: '(!flag.crossed || flag.a3t_01_left) && flag.t_eilis', text: '艾莉丝公主从里屋探出头，举起石板：要杀出去杀，我刚睡着。她看清了那把刀，又把石板翻过来写：等等。' },
-      { if: '(!flag.crossed || flag.a3t_01_left) && flag.mid_bullets', text: '你兜里的十一颗子弹哗啦哗啦地跳。它们是礼拜三，让军火商西尔卡拉斯磨成了这样，还会说话。' },
-      { if: '(!flag.crossed || flag.a3t_01_left)', text: '刀举过了头顶。你背后是墙。' },
-      { if: '(!flag.crossed || flag.a3t_01_left)', text: '你只来得及做一件事。', cls: 'blow' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)) && flag.t_eilis', text: '艾莉丝公主从里屋探出头，举起石板：要杀出去杀，我刚睡着。她看清了那把刀，又把石板翻过来写：等等。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)) && flag.mid_bullets', text: '你兜里的十一颗子弹哗啦哗啦地跳。它们是礼拜三，让军火商西尔卡拉斯磨成了这样，还会说话。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y))', text: '刀举过了头顶。你背后是墙。' },
+      { if: '(!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y))', text: '你只来得及做一件事。', cls: 'blow' },
     ],
     choices: [
       {
@@ -692,7 +694,7 @@ export const SCENES = {
           '你说名字你去问。人家听进去的是：你不去问。',
           { if: '!flag.etta_dead', speaker: '埃塔', text: '不问？不问我就天天来催！爬四层楼来催！我这辈子还没有一笔账是空着的！' },
           { if: 'flag.etta_dead', speaker: '小波', text: '你不问？那我去问！我一台一台地问！埃塔阿姨从来没有一笔账是空着的！' },
-          '你把那一页叠好，贴身揣着。十一行，你数了两遍。',
+          '你把那一页叠好，贴身揣着。十一行都是空的。',
         ],
         goto: 'a3t_01',
       },
@@ -712,7 +714,7 @@ export const SCENES = {
       },
       {
         text: '说实话：“不是我锁的。”',
-        if: '!flag.crossed || flag.a3t_01_left',
+        if: '!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)',
         effects: ['hp -8', ...BURA_BACK],
         result: [
           '布拉的眼睛一下子红了。刀劈下来，砍在你肩膀上，{?is.god:卷了刃|血溅了她一脸}。',
@@ -726,7 +728,7 @@ export const SCENES = {
       },
       {
         text: '说反话：“对，是我锁的。我一个人锁的，我还挺得意。”',
-        if: '!flag.crossed || flag.a3t_01_left',
+        if: '!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)',
         effects: [...BURA_BACK],
         result: [
           '娜尔雯捂住了脸。你把脖子往前一伸，脸上还挤出一个笑。',
@@ -737,7 +739,7 @@ export const SCENES = {
       },
       {
         text: '{?flag.mid_bullets:一声不吭，把十一颗子弹倒进布拉手心|一声不吭，把礼拜三推到她面前}',
-        if: '!flag.crossed || flag.a3t_01_left',
+        if: '!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y)',
         effects: ['approval middlesday +1', ...BURA_BACK],
         result: [
           { if: 'flag.mid_bullets', text: '十一颗子弹落在布拉手心里，正好盖住那行字。它们不受那个愿影响。' },
@@ -753,7 +755,7 @@ export const SCENES = {
       },
       {
         text: '握住刀刃，让她砍',
-        if: 'is.god && (!flag.crossed || flag.a3t_01_left)',
+        if: 'is.god && (!flag.crossed || flag.a3t_01_left || !(flag.rt_d || flag.rt_y))',
         tag: '神',
         effects: [...BURA_BACK],
         result: [
@@ -2753,7 +2755,7 @@ export const SCENES = {
           result: [
             '已经坐下等死的人全站了起来。',
             { speaker: '拄拐杖的寡妇', text: '外面有人！有人来救我们！砸！' },
-            '一百多个人一齐撞了上去，一，二，撞！一，二，撞！连雷昂也在里面，拿肩膀顶着寡妇的后背。',
+            '关在里面的人一齐撞了上去，一，二，撞！一，二，撞！连雷昂也在里面，拿肩膀顶着寡妇的后背。',
             '外面真的有了动静。已经跑出去的人听见声音，又跑回来一半，几百双手抓住门环往外拉。',
             ...T_F2_DOOR,
           ],
@@ -2906,7 +2908,7 @@ export const SCENES = {
       { if: 'flag.f_t_04_paid', text: `整条街只剩一台还硬撑着不肯睡，就是${KIN_04}。它看着吉列姆的白头发，看完，又看了看你。` },
       { if: 'flag.f_t_04_paid', text: '门旁边有人在哭。是那个拄拐杖的寡妇，斗兽场那晚骂你骂得最狠的就是她。她怀里抱着一颗铁脑袋，那是她儿子，十年前在宫里擦窗户的。她学着吉列姆的样子，两只手按在他胸口上，按得直抖，灯还是往下暗。' },
       { if: 'flag.f_t_04_paid', speaker: '拄拐杖的寡妇', text: '六十年？我七十四了！我就想跟他说一句话，一句就行！' },
-      { if: 'flag.f_t_04_paid', text: '她抬起头，满街找人。最后她看见了你。她到现在还当门是你锁的。' },
+      { if: 'flag.f_t_04_paid', text: '她抬起头，满街找人。最后她看见了你。她知道门不是你锁的了。可是你一张嘴，她心里冒出来的还是那两个字。' },
       { if: 'flag.f_t_04_paid', speaker: '拄拐杖的寡妇', text: '骗子。……你行不行？' },
       { if: 'flag.f_t_04_paid', text: `当。当。${KIN_04}抬手去关自己胸口的灯。`, cls: 'blow' },
       { if: 'flag.f_t_04_paid', speaker: KIN_04, text: '（命令。）不许给我，给她儿子。（陈述。）我睡得起，她等不起。' },
@@ -3199,6 +3201,7 @@ export const SCENES = {
       '写得最挤的一份是面包师波佩的。他把死在大殿里的弟弟的名字写了十一遍，写完贴在面包房的窗户上，那天买面包的人全排着队看，没有一个催他。',
       '约瑟普挨家挨户去敲门。他敲三下，站在门外等，等里面的人决定开不开。敲了整整一天，让他进门的有十一家。第十二家没有让他进，门开了一条缝，递出来一碗水。他端着那碗水，在台阶上坐到天黑。',
       '雷昂第二天就写了辞呈，三千户死难者的家属不收，叫他先把抚恤单签完，一家一张，当着人家的面签。他签到手指头上起了茧。走在街上，再没有人对他脱帽。每天晚上他摊开两只手，看看手心里那扇铁门烫出来的疤，喝一杯，只喝一杯。',
+      '马洛脱了军装，在西门旁边摆了一把椅子，给死者家的孩子梳头编辫子，不收钱。头几个月编得歪歪扭扭，没有一个孩子嫌难看。{?flag.eilis_lost && !flag.eilis_opened && !flag.crossed:每到二十九日他去海边，隔着老远给艾莉丝的墓鞠一躬，不敢走近。|}',
       '公报上还是写着传送失事，课本也跟着写。老师念到那一段就停下来，把书合上，让孩子们自己接着讲。没有一个孩子讲错。',
       { if: "faction == 'lantern'", text: '娜尔雯把本子翻到大殿那一页，在“一查到底”四个字后面打了个勾。三千个名字，谁点的火，谁锁的门，谁知道了没有喊，都写齐了。' },
       '晚上十点，有人敲布拉的门。她放下碗就去开，没有带枪。是隔壁来借盐的。她给了人家一整罐，回来接着吃饭，吃着吃着，拿袖子擦了擦眼睛。',

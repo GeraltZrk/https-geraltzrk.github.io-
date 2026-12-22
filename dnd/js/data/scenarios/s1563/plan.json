@@ -687,6 +687,10 @@
   "b_kept_crown",
   "b_told_name",
   "b_hand_burnt",
+  "b_burnt_alone",
+  "t_b_truth",
+  "t_b_lied",
+  "t_b_stopped",
   "b_first_back",
   "know_elissa",
   "glass_broken",
@@ -866,6 +870,13 @@
   "t_rw_c_cala_kept",
   "t_rw_c_cala_hung",
   "t_rw_c_lent",
-  "t_rw_c_unnamed"
+  "t_rw_c_unnamed",
+  "t_a3b_01_3",
+  "t_ael_beaten",
+  "t_a3b_03_block",
+  "t_a3b_06_4",
+  "t_f_crate",
+  "t_f_leya",
+  "t_f_burnall"
  ]
 }

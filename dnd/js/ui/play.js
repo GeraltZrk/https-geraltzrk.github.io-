@@ -2,6 +2,7 @@
 import { h, rich, icon, button, bar, toast, confirmDialog, modal } from './dom.js';
 import { paint, paintPortrait, setBackdrop, sceneArt } from './art.js';
 import * as R from '../core/rules.js';
+import { trackLabel } from '../core/effects.js';
 import { divineTitle } from '../core/state.js';
 import { renderCombat } from './combatView.js';
 import { openPanel, openCodexEntry } from './panels.js';
@@ -344,8 +345,7 @@ function sidebar(app) {
 
 export function trackRow(t, value, withDesc = true) {
   const min = t.min ?? 0, max = t.max ?? 10;
-  let label = '';
-  if (t.labels) { const idx = Math.max(0, Math.min(t.labels.length - 1, Math.floor(((value - min) / (max - min || 1)) * t.labels.length))); label = t.labels[idx]; }
+  const label = trackLabel(t, value);
   return h('div', { class: 'track' },
     h('div', { class: 'lab' }, h('b', null, t.name), h('span', null, label || String(value))),
     bar(value - min, max - min, 'track thin'),

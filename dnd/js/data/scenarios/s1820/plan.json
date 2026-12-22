@@ -875,7 +875,7 @@
   "rw_wish1",
   "rw_wish2",
   "rw_wish3",
-  "rw_06b",
+  "rw_05a",
   "rw_06c",
   "gd_01b",
   "gd_02b",
@@ -891,6 +891,18 @@
   "gd_y_05_up",
   "gd_y_06_feet",
   "gd_y_06_kin",
+  "rw_y_02_down",
+  "rw_y_barefoot",
+  "rw_y_begged",
+  "gd_y_01_shell",
+  "gd_y_01_paid",
+  "gd_y_02_grown",
+  "gd_y_03_fall",
+  "gd_y_05_in",
+  "gd_y_06_priv",
+  "gd_y_dark",
+  "gd_y_chain",
+  "gd_y_fed",
   "rw_t_03_down",
   "rw_t_04_won",
   "rw_t_05_paid",
@@ -1107,6 +1119,7 @@
   "f_t_01_josep",
   "f_t_01_knot",
   "bura_sentence",
-  "widow_son"
+  "widow_son",
+  "gd_d_ugo"
  ]
 }

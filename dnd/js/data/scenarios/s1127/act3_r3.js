@@ -1241,7 +1241,7 @@ first: [{ if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin =
     combat: {
       title: '贾赫', label: '在厨房里打赢他',
       intro: '他提着剑绕过大锅，脚下一片葱花都没有踩着。',
-      enemies: [{ id: 's1127_jaher_duel', hpMult: 2.4 }], fleeable: false,
+      enemies: [{ id: 's1127_jaher_duel', hpMult: 3 }], fleeable: false,
       specials: [
         { id: 'onion', name: '切葱', desc: '他握剑的手切了一夜葱，全是汁', check: { skill: 'sleight', alt: ['perception'], dc: 16 }, success: { text: '你手腕连抖三下，鞭梢抽在他三根手指上。剑柄滑，他换了一次手。', dmgAll: '4d8', type: 'slashing', applyAll: { cond: 'weakened', turns: 2 } }, fail: { text: '他拿剑背在你手腕上敲了一下：“慢了。”', selfDmg: '2d8' } },
         { id: 'pot', name: '掀锅', desc: '三百个人的面汤，正滚着', check: { skill: 'athletics', alt: ['acrobatics'], dc: 16 }, success: { text: '你肩膀顶进去一掀，整锅面汤朝他扣了过去。他躲开了汤，没有躲开锅。', dmgAll: '4d8', type: 'fire', applyAll: { cond: 'exposed', turns: 2 } }, fail: { text: '他伸脚把锅顶住了，一滴没洒，冲你直摇头：“糟蹋粮食。”', selfDmg: '2d6' } },

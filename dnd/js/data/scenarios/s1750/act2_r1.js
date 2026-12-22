@@ -857,7 +857,7 @@ export const SCENES = {
         text: '叫他一声外公：须摩提是我娘',
         if: '!flag.c_vault_met',
         once: true,
-        effects: ['flag c_vault_met', 'flag s_mother_known'],
+        effects: ['flag c_vault_met', 'flag s_mother_known', 'flag c_kin_called'],
         result: [
           { speaker: '你', text: '外公。' },
           '他不嚼了。',
@@ -900,9 +900,9 @@ export const SCENES = {
         effects: ['flag c_vault_met'],
         result: [
           '你松了手。他可以咽下去了，他没有咽。',
-          { speaker: '辛陀', text: '我的兵。拿枪扎的。公司说，不灭口，就开炮把全城轰平。我二十岁，我信了。' },
+          { speaker: '辛陀', text: '我们的兵，拿枪扎的。公司说，看见的人一个也不能留，不杀他们，就杀全城。我二十岁，我信了。' },
           { speaker: '你', text: '一人两枚金冠，也是你领的？' },
-          { speaker: '辛陀', text: '领了。埋在后院，五十一年了，没敢花一枚。' },
+          { speaker: '辛陀', text: '领了我那一份。埋在后院，五十一年了，没敢花一枚。' },
           '他把纸从嘴里掏出来，在膝盖上抹平，交到你手上，像交出一把刀。',
           { speaker: '辛陀', text: '你念吧。别当着我的面念。' },
         ],

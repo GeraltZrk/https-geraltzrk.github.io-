@@ -83,7 +83,8 @@ export const RECAP = {
     '烟中镇的寡妇夜里喊死去的丈夫，让死人上了身，镇长要烧她，',
     { if: 'flag.widow_saved', text: '她活了下来，' },
     { if: '!flag.widow_saved', text: '她烧死在屋里，' },
-    '镇上高庙的灯也灭了，庙里求救的人死了。',
+    { if: 'flag.a1_fifth_name', text: '你撞进庙里，握着守灯人何冬生的手看他死去，他说有个歪着头的人来掐过灯。' },
+    { if: '!flag.a1_fifth_name', text: '镇上高庙的灯也灭了，庙里求救的人死了。' },
   ],
   a1_08: [
     '五十六个戴着血锁的逃工让督工追上了，',
@@ -107,9 +108,10 @@ export const RECAP = {
     '你去告陆承礼拿活人点灯，他全认了，还封你做巡庙副使，',
     { if: 'flag.vice_warden', text: '你收下了官印，' },
     { if: 'flag.refused_seal', text: '你把官印扔进了炭盆，' },
-    '他又把你和义子沈砚写进了下一批守灯人。',
+    '他又把你、义子沈砚和学士顾闻写进了下一批守灯人。',
+    { if: 'flag.a1_scholar_saved', text: '你叫顾闻连夜坐船跑了。' },
   ],
-  a1_13: '马蒂斯要炸开罗邑高庙的地洞，你打跑了他，救下的箍桶匠其实锁在天楼地下，你答应二十号他闺女出嫁前去接他。',
+  a1_13: '你打跑了要炸罗邑地洞的马蒂斯，救下的箍桶匠其实锁在天楼地下，陆承礼正凿他背后的庙心卖钱，你答应二十号前去接他。',
   a1_14: [
     '你差一百步没接到箍桶匠，有人走进去掐灭了第六盏灯，大水冲上河口，',
     { if: 'flag.crowd_saved', text: '你把河滩上捡鱼的三万人都救了上来。' },
@@ -149,11 +151,12 @@ export const RECAP = {
     { if: 'flag.banquet_read', text: '你把名单拍在她面前，叫她念给自己的兵听。' },
     { if: 'flag.banquet_order', text: '你叫韩肃当着她的面，念出了那张杀你的手令。' },
     { if: 'flag.banquet_sign', text: '你把她在第九条上的签名拍在了隐泉使节面前。' },
-    { if: '!flag.banquet_told && !flag.banquet_ate && !flag.banquet_read && !flag.banquet_order && !flag.banquet_sign', text: '你说你去，叫她放客人们回家，她不肯。' },
+    { if: '!flag.banquet_told && !flag.banquet_ate && !flag.banquet_read && !flag.banquet_order && !flag.banquet_sign', text: '你说你去，叫她放客人们回家，她不肯，客人们掀了桌子。' },
   ],
   a1_21: [
     '你命令希纳加跪下，压塌了地板，所有人掉进地宫，',
-    '出口要锁上一个人才会开，你把自己锁上，让客人们逃。',
+    { if: '!flag.a1_lu_ironed', text: '出口要锁上一个人才会开，你把自己锁上，让客人们逃。' },
+    { if: 'flag.a1_lu_ironed', text: '你把陆承礼锁进脚镣，客人们全逃了，庙丁救走他，又把你锁了进去。' },
   ],
   a1_22: [
     '地宫快塌了，你的脚还锁在墙上，',

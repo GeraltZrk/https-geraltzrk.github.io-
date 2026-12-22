@@ -669,7 +669,7 @@ export const SCENES = {
       {
         text: '不问他，追上阿莉亚斯拉，当面问她',
         if: 'flag.a2l_04_shut && flag.ari_told',
-        effects: ['rep faithful +1'],
+        effects: ['rep faithful +1', 'flag a2l_04_asked'],
         result: [
           '你在马棚后面追上了她。她没有回头，听脚步就知道是你。',
           { speaker: '你', text: '三十个金币，买什么？' },
@@ -967,7 +967,7 @@ export const SCENES = {
       { if: '!flag.ari_told', text: '她一认出这枚戒指，全军就都知道外面车上坐的是假的。所以你今晚来，要抢先把这条胳膊偷走。' },
       '进来的时候，你在车门上挂了一只骆驼铃，防着有人跟进来。没想到她早就坐在里面了。',
       { if: 'flag.a2l_04_blind', text: '你不知道她今晚会来。你是看见守兵靴筒里的金币，才起了疑心。' },
-      { if: '!flag.a2l_04_blind', text: '守车兵告诉过你，她今晚来。你特意早来了一个时辰，还是晚了。' },
+      { if: '!flag.a2l_04_blind', text: '{?flag.a2l_04_asked:她亲口告诉过你，今晚她来|守车兵告诉过你，她今晚来}。你特意早来了一个时辰，还是晚了。' },
       { if: 'origin == \'convert\'', text: '佐迦是你的祖宗。祖母哄你睡觉唱的就是他，今天你第一次钻进他肚子里。哪根肋骨后面藏得住人，你一摸就有数。' },
       { if: '!flag.groom_dead', text: '车外咚，咚，咚，响了三下。哑巴马夫阿班在拿马粪砸车板，意思是有人来了。他报信报晚了。' },
       { if: 'flag.groom_dead', text: '以前替你望风的是哑巴马夫阿班，有人来了，他就拿马粪砸车板。他死在王宫屋顶上了。今晚没有人给你报信。' },

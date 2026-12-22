@@ -1,6 +1,6 @@
 // Prove that an ending can be reached, and show how.
-// Steered random walk: plays until a run ends in the wanted ending (and passed through the wanted scenes), then prints
-// the origin, faction, seed and - with --trace - every scene and option of that run.
+// Plays with random picks and goes back to an earlier fork whenever the wanted ending (or a wanted scene) is out of reach
+// (lib-seek.mjs), then prints the origin, faction, seed and - with --trace - every scene and option of the game it found.
 //
 //   node tools/reach.mjs <scenarioId> <endingId> [--god | --mortal] [--origin=<id>] [--faction=<id>]
 //        [--via=<sceneId>[,…]]    the run must pass through all of these scenes; options leading to them are preferred
@@ -18,6 +18,7 @@ import { DB, mergeScenarioData } from '../js/data/index.js';
 import { resolveScenarios } from './lib-scenarios.mjs';
 import * as R from '../js/core/rules.js';
 import { playOnce } from './lib-play.mjs';
+import { Seeker } from './lib-seek.mjs';
 
 const args = process.argv.slice(2);
 const pos = args.filter((a) => !a.startsWith('--'));
@@ -64,22 +65,27 @@ async function main() {
   const origins = sc.origins.filter((o) => !opt('origin') || o.id === opt('origin'));
   if (!origins.length) { console.error(`no origin "${opt('origin')}"; origins: ${sc.origins.map((o) => o.id).join(', ')}`); process.exit(2); }
   const seen = {};
-  let problems = 0;
+  let problems = 0, steps = 0; const closed = new Set();
   for (let i = 0; i < TRIES; i++) {
     const origin = origins[i % origins.length];
     const facs = (sc.factions || []).filter((f) => (!f.origins || f.origins.includes(origin.id)) && (!opt('faction') || f.id === opt('faction')));
     const fac = facs.length ? facs[Math.floor(i / origins.length) % facs.length] : null;
     const seed = 500009 + i * 7919;
-    const run = (trace) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, pick, trace, noEpilogue: true });
-    const res = run(false);
-    if (res.problem) { problems++; continue; }
-    seen[res.ending] = (seen[res.ending] || 0) + 1;
-    if (res.ending !== endingId || !via.every((s) => res.visited.includes(s)) || (at && !res.visited.includes(at))) continue;
+    const run = (more) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, pick, noEpilogue: true, ...more });
+    const seek = new Seeker(sc, endingId, { via: [...via, ...(at ? [at] : [])], known: { 'is.god': asGod, origin: origin.id }, seed });
+    if (!seek.possible(origin.startScene)) { closed.add(origin.id); if (closed.size === origins.length) break; continue; }
+    const found = run({ seek });
+    steps += seek.steps - seek.left;
+    for (const [e, n] of Object.entries(seek.passed)) seen[e] = (seen[e] || 0) + n;
+    if (found.problem) { if (!/not found/.test(found.problem)) problems++; if (steps > 40 * TRIES) break; continue; }
+    const res = run({ path: found.path, trace: args.includes('--trace') });
+    if (res.problem) { console.log(`problem in the game that was found: ${res.problem}`); problems++; continue; }
     console.log(`REACHED ${scId}/${endingId} as ${asGod ? 'a god' : 'a mortal'} on try ${i + 1}: origin=${origin.id} faction=${fac ? fac.id : '-'} class=${res.cls} race=${res.race} seed=${seed} steps=${res.steps} end level=${res.level}${via.length ? ' via ' + via.join(',') : ''}${at ? ' entered at ' + at : ''}`);
-    if (args.includes('--trace')) console.log(run(true).trace.join('\n'));
+    if (args.includes('--trace')) console.log(res.trace.join('\n'));
     R.setRng(null);
     return 0;
   }
+  if (closed.size) console.log(`no option anywhere leads there for ${[...closed].join(', ')}${via.length ? `: the ending cannot follow after ${via.join(', ')}, or these scenes are closed` : ''}`);
   console.log(`NOT REACHED ${scId}/${endingId} as ${asGod ? 'a god' : 'a mortal'} in ${TRIES} tries${via.length ? ' (via ' + via.join(',') + ')' : ''}. endings reached: ${JSON.stringify(seen)}; runs with problems: ${problems}`);
   R.setRng(null);
   return 1;

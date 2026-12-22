@@ -41,6 +41,13 @@ export function parseEffect(src) {
   return { verb, args, rest };
 }
 
+/** The word for where a track stands, e.g. 绕着走; empty when the track only counts. */
+export function trackLabel(t, value) {
+  if (!t.labels || !t.labels.length) return '';
+  const min = t.min ?? 0, max = t.max ?? 10;
+  return t.labels[Math.max(0, Math.min(t.labels.length - 1, Math.floor(((value - min) / (max - min || 1)) * t.labels.length)))];
+}
+
 /**
  * Apply a list of effects. Returns an array of human-readable notices for the UI
  * (e.g. "获得 50 金币") so the player sees what changed.
@@ -79,7 +86,10 @@ export function applyEffects(list, ctx) {
         if (def) v = Math.max(def.min ?? -99, Math.min(def.max ?? 99, v));
         state.world[args[0]] = v;
         // both values, because “还剩 -1” reads as if less than nothing were left; a clock the player has not been shown yet stays silent
-        if (def && v !== before && !(def.hidden && def.revealFlag && !state.flags[def.revealFlag])) notes.push({ kind: 'world', text: `局势：${def.name} ${before} → ${v}` });
+        if (def && v !== before && !(def.hidden && def.revealFlag && !state.flags[def.revealFlag])) {
+          const was = trackLabel(def, before), is = trackLabel(def, v);
+          notes.push({ kind: 'world', text: was !== is ? `${def.name}：${was} → ${is}` : `局势：${def.name} ${before} → ${v}` });
+        }
         break;
       }
       case 'gold': {

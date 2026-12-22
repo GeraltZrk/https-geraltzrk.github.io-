@@ -43,6 +43,29 @@ const BELAN_STUCK = [
 const BELAN_HOOPS = [
   '贝兰光着眉毛爬起来，抄起三道铁箍就往裂缝上砸，一边砸一边吸鼻子。砸完了，他拍拍炮筒：“能打一仗。打完它就散。小李，你点火的时候，离它远点。”'
 ];
+// 赶走诃利秣以后，去给诺里科报信
+const CEN_WARN = [
+  '你叫沈砚跑到河边，冲着对岸喊：“元帅当心！今晚他要穿你！”喊了三遍，嗓子都劈了。',
+  '对岸静了一会儿，回了一炮。'
+];
+// 高庙最后一炮。跟阿照说完哪一句话都接这一段
+const LAST_SHOT = [
+  '你点着了火绳。',
+  '诃利秣两只爪子撑着扶手，整副骨头都在抖。他的屁股离开了椅子，一寸。一千六百年，第一次。',
+  { speaker: '诃利秣', text: '等等！你看，朕站起来……' },
+  { text: '炮响了。', cls: 'blow' },
+  '炮弹打穿了椅子，也打碎了后面的庙心。他跟椅子碎在一起，分不出哪块是骨头，哪块是石头。一万五千团蓝光从墙里冲出来，挨着你的肩膀往外挤。有一团绕着岑九转了一圈，又飞回来，在你脑门上弹了一下，弹得很疼。',
+  '庙顶塌了，天上裂开一道口子，灵从裂缝里涌了出来。你们连滚带爬，从瓦砾里钻了出去。'
+];
+// 河堤上选完以后，天亮了
+const RIVER_DAWN = [
+  { if: 'visited.a2r_10', text: '庙一塌，龙脖子上最后一根钉子也掉了。你答应过放它，说到做到。它从城墙外面游过去，扭头看了你一眼，往海里去了。' },
+  { if: 'visited.a2r_10 && flag.r_dragon_yes && !flag.r_nail_loose', text: '走以前它停了停，等你还债。你答应过它一万个人的血。你咬破手指头，往水里滴了三滴，冲它喊：“一万！”它不识数，点点头，走了。' },
+  { if: 'flag.belan_dora', text: '贝兰爬上瓦砾堆，冲着天喊了一声老婆的名字：“朵拉！”他竖着耳朵等，没有人抢着答应。他哭着笑了：“她嫌我吵。”' },
+  '那天早上本来要签和约。圣岛的桌子摆到中午，没有一个人去，后来让人搬走切菜了。',
+  '罗大勺在瓦砾里翻了半天，翻出一只没有破的碗，吹了吹。',
+  { speaker: '罗大勺', text: '还能用。' }
+];
 // 没赶上的那一头，留下的伤走到阵前还看得见
 const EVE_SCARS = [
   { if: '!flag.t_e9_cen', text: '岑九头上缠着血布，也抢了一只桶扛着。罗大勺在他左边喊他放下，喊了三遍，他一遍也没有听见。' },
@@ -69,8 +92,7 @@ export const SCENES = {
           'companion -baiwei',
           'world wards =1',
           { if: '!flag.hansu_dead', then: ['companion +hansu'] },
-          'quest q_steel start',
-          'item +s1751_ledger'
+          'quest q_steel start'
         ]
       },
       { if: '!item.s1751_citizen_tag', then: ['item +s1751_citizen_tag', 'flag t_tag_back'] },
@@ -79,35 +101,47 @@ export const SCENES = {
       'codex s1751_blood_lock'
     ],
     text: [
-      { if: '!flag.t_s31', text: '罗大勺照一千二百个人的量煮了饭，来吃的有三百个。' },
-      { if: '!flag.t_s31', text: '多出来的九百碗摆了一地，热气往上冒，没有人来端。罗大勺举着饭勺守在旁边，谁也不许碰。' },
+      { if: '!flag.t_s31 && !flag.x_s_in', text: '罗大勺照一千二百个人的量煮了饭，来吃的有三百个。' },
+      { if: '!flag.t_s31 && !flag.x_s_in', text: '多出来的九百碗摆了一地，热气往上冒，没有人来端。罗大勺举着饭勺守在旁边，谁也不许碰。' },
       { if: '!flag.t_s31 && (!flag.crossed)', text: '昨天夜里，元帅诺里科骗你们过桥救人，在背后关了桥门。九百个老兵站在外圈，一个也没有回来。' },
       { if: '!flag.t_s31 && (!flag.crossed && flag.s_ate_with_men)', text: '你第一次进骡子营，就是跟他们挤在这口锅旁边吃的饭。那天挤得胳膊都抬不起来。今天锅旁边空了一大圈。' },
       { if: '!flag.t_s31 && (!flag.crossed && flag.hansu_dead)', text: '罗大勺把一双皮手套端端正正摆在一只碗旁边。那是韩肃的手套，那只碗也是满的。' },
       { if: '!flag.t_s31 && (!flag.crossed && flag.hansu_rear)', text: '韩肃靠在你旁边。{?is.god:昨晚你把他踹进洞里，他断了两根肋骨|昨晚他背着你走出来}，今天胳膊抬不起来了。你端着碗喂他，他嫌你喂得慢。' },
       { if: '!flag.t_s31 && (!flag.crossed && var.s_tiedan >= 1)', text: '铁蛋伸手要端一碗，罗大勺打开他的手：“你欠我的两碗还没还，这碗不是你的。”铁蛋缩回手，蹲下去哭了。黑石岭那天你救过他，昨晚是李有田把他推进洞里的。' },
-      { if: '!flag.t_s31 && (flag.crossed)', text: '{?visited.a2k_13:你从地道里爬出来，还没有站稳|三百个人拿门板抬着你，顺着干河床走到桥外，刚把你放下来}，胖厨子就往你手里塞了一碗。' },
-      { if: '!flag.t_s31 && (flag.crossed)', speaker: '胖厨子', text: '坐。这碗的主人不来了。' },
-      { if: '!flag.t_s31 && flag.crossed && visited.a2k_13 && !is.god', text: '你扒了一口饭，一大口热汤灌下去，肿了十天的嗓子才出了声。' },
-      { if: '!flag.t_s31 && (flag.crossed)', text: '他叫罗大勺，给龙令的骡子营烧饭。你问他出了什么事，他蹲下来，几句话全倒给了你。' },
-      { if: '!flag.t_s31 && (flag.crossed)', speaker: '罗大勺', text: '元帅诺里科，每年拿九条命喂灯，换两国不开战。老元帅吉扎要进庙放人，1744年让她卖给了天楼，人就这么没了。' },
-      { if: '!flag.t_s31 && (flag.crossed)', speaker: '罗大勺', text: '我们这些人不服。昨晚她骗我们过桥救人，把桥门一关。一千二百个，剩三百个。' },
-      { if: '!flag.t_s31 && (flag.crossed)', text: '他从灶膛的灰里扒出一本账，拍在你怀里，烫得很：“四十五年，卖了谁，换了什么，全在上面。我们偷出来的。你识字，你拿着。”' },
-      { if: '!flag.t_s31 && (flag.crossed)', speaker: '你', text: '{?visited.a2k_13:我守了一路的庙，守住了，灯里还是得坐人。|我拆了一路的庙，塌一座，就有人淹死。}点灯的人，是兵押来的。兵不听令了，就没有人可烧。这账我来念。' },
-      { if: '!flag.t_s31 && (flag.crossed && visited.a2k_13)', text: '师父岑九躺在粮车上骂人。他肚子上的口子是罗大勺拿缝面口袋的针缝的，缝得像个包子。' },
-      { if: '!flag.t_s31 && (flag.crossed && visited.a2k_13)', text: '沈砚比你先爬出来，坐在粮车后面抱着碗。看死牢的兵也听见了他喊诃利秣，夜里把牢门给他开了。' },
-      { if: '!flag.t_s31 && (flag.crossed && !visited.a2k_13)', text: '烟河还是干的，几万条死鱼臭在泥里，渡船歪在河床上。希纳加把龙和整条河都吞进了肚子，扛着肚子走了，没有人知道他去了哪里。阿照也在他肚子里。' },
-      { if: '!flag.t_s31 && (flag.crossed && !visited.a2k_13)', text: '白苇跟到桥边就停住了：“那边全是钻头，我站不住。”她扭头往上游走，说去看看水什么时候回来。' },
-      { if: '!flag.t_s31 && (flag.crossed && !visited.a2k_13 && !flag.shenyan_turned)', text: '沈砚蹲在桥墩下面，不敢过来。稻田那晚他跑回义父身边，义父把他的名字又描了一遍，他才又跑了出来。你端了一碗饭给他。' },
-      { if: '!flag.t_s31 && (flag.crossed && !flag.hansu_dead)', text: '韩肃也在这三百个人里。他找你的时候挨了一箭，让人押回大营，昨晚跟着一起关在了门外。他看见你，把自己那碗饭推了过来。' },
-      { if: '!flag.t_s31 && (flag.t_tag_back)', text: '桥门前面扔着一块公民牌，刻着你的名字。去年冬天，诺里科拿两门旧炮买下你，给你打的就是这个印。你捡了起来。' },
-      { if: '!flag.t_s31', text: '桥门开了一条缝。二十个宪兵走下来，领头的手里提着一把锯子。' },
-      { speaker: '宪兵头', text: '死的，把锁锯下来，一把值一两银子。活的，把挽具套好，回去接着拉炮。', if: '!flag.t_s31' },
-      { if: '!flag.t_s31', text: '他蹲到李有田旁边，把锯子搭在了死人的脖子上。昨晚，李有田替{?flag.crossed:罗大勺|你}挨了一刀。' },
-      { if: '!flag.t_s31', text: '贝兰趴在罗大勺脖子后面，看他那把血锁，看完脸都白了。' },
-      { speaker: '贝兰', text: '七格齿，一夜咬一格。六月十号夜里，咬到底。小李，到时候他们的头全得掉。', if: '!flag.t_s31' },
+      // 换边来的人：先让这三百个人信他
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && visited.a2k_13', text: '你从地道里爬出来，牙还咬着师父岑九的衣领。半里地，你爬了大半夜。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && !visited.a2k_13', text: '他们拿门板抬着你，顺着干河床走了一个多时辰，在桥外把你放了下来。你右胳膊抬不起来，布条里还往外渗水。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in', text: '胖厨子叫罗大勺，给龙令的骡子营烧饭。他{?visited.a2k_13 && !is.god:先灌了你一勺热汤，你肿了十天的嗓子才出了声。他又|}端起地上一碗饭，塞到你手里：“吃。这碗的主人不来了。”' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in', text: '一只脚把碗踢翻了。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in', text: '踢碗的是个拉炮的瘦子，眼睛哭肿了。他{?flag.t_tag_back:手里攥着一块公民牌，桥门口捡的|一把扯下你脖子上那块公民牌}，举给三百个人看。上面刻着你的名字。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && origin != \'wuhyun\'', speaker: '瘦子', text: '两门旧炮买来的！{ta}是诺里科的人！昨晚关桥门的就是她！九百个人死在外面，有我哥！' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && origin == \'wuhyun\'', speaker: '瘦子', text: '头儿？诺里科拿两门旧炮把你换走，你就不管我们了！昨晚她骗我们过桥，把桥门一关！九百个人死在外面，有我哥！' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && visited.a2k_13', text: '旁边有人掏出一张告示，天楼贴的，画着你的脸：杀师父的凶手。他看看告示，又看看你从洞里拖出来的那个老头。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && !visited.a2k_13', text: '旁边有人接了一句：“河是怎么干的？昨天水还淹到我脖子。{ta}可是从河底爬上来的。”' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in', text: '三百个人围了上来，手里都有家伙。罗大勺拿饭勺拦着：“让{ta}自己说！你来干什么？”' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && visited.a2k_13', speaker: '你', text: '我替天楼守了一路的庙，守住了，灯里还是得坐人，坐的是我。点灯的人是你们押去的。你们不押，灯就没有人可烧。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && !visited.a2k_13', speaker: '你', text: '我拆了一路的庙，塌一座，淹一片。昨晚希纳加吞了龙，也吞了我的人。他说吞了龙，公民就管不着他了。那道管他的令，是你们龙令写的。我来找它。' },
+      { if: '!flag.t_s31 && flag.crossed && !flag.x_s_in', speaker: '瘦子', text: '诺里科说话也好听。你拿什么叫我们信？' },
+      { if: '!flag.t_s31 && flag.x_s_in', text: '瘦子把公民牌扔还给你：“收着。宪兵认这个，说不定用得上。”' },
+      { if: '!flag.t_s31 && flag.x_s_in', text: '罗大勺从灶膛的灰里扒出一本账，拍在你怀里，烫得很：“四十五年，卖了谁，换了什么，全在上面。老元帅吉扎也在，卖主诺里科。我们偷出来的。你识字，你来念。”' },
+      { if: '!flag.t_s31 && flag.x_s_in && visited.a2k_13', text: '他拿缝面口袋的针给岑九缝肚子，缝得像个包子。岑九骂了他一路针脚。沈砚也在，看死牢的兵听见他喊诃利秣，夜里把牢门给他开了。' },
+      { if: '!flag.t_s31 && flag.x_s_in && visited.a2k_13', text: '你冲着地道口喊了一声：“别从这里爬！窄！”里面没有人答应。天楼要是还有一个人肯来找你，就是罗婆婆。她那个腰身，非卡在半路上不可。' },
+      { if: '!flag.t_s31 && flag.x_s_in && !visited.a2k_13', text: '白苇跟着门板走了一路，到了桥边，站住了。' },
+      { if: '!flag.t_s31 && flag.x_s_in && !visited.a2k_13', speaker: '白苇', text: '河没了，龙没了，阿照还在那个大个子肚子里！你去给兵念账本？' },
+      { if: '!flag.t_s31 && flag.x_s_in && !visited.a2k_13', speaker: '你', text: '他吃龙，是怕那道令。令没有了，他才肯吐。我去找它。' },
+      { if: '!flag.t_s31 && flag.x_s_in && !visited.a2k_13', speaker: '白苇', text: '上一个你去救的，现在也在他肚子里。' },
+      { if: '!flag.t_s31 && flag.x_s_in && !visited.a2k_13', text: '她说得对，你没有话答她。她把{?flag.love_baiwei:你的手拉过去，咬了一口，咬出两排牙印|脚上的泥跺干净}，扭头往上游走了，说去看看水什么时候回来。' },
+      { if: '!flag.t_s31 && flag.x_s_in && (!visited.a2k_13 && !flag.shenyan_turned)', text: '沈砚蹲在桥墩下面，不敢过来。稻田那晚他跑回义父身边，义父把他的名字又描了一遍，他才又跑了出来。你端了一碗饭给他。' },
+      { if: '!flag.t_s31 && flag.x_s_in && !flag.hansu_dead', text: '韩肃也在这三百个人里。他找你的时候挨了一箭，让人押回大营，昨晚跟着一起关在了门外。他看见你，把自己那碗饭推了过来。' },
+      { if: '!flag.t_s31 && !flag.crossed && flag.t_tag_back', text: '桥门前面扔着一块公民牌，刻着你的名字。去年冬天，诺里科拿两门旧炮买下你，给你打的就是这个印。你捡了起来。' },
+      { if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)', text: '桥门开了一条缝。二十个宪兵走下来，领头的手里提着一把锯子。' },
+      { speaker: '宪兵头', text: '死的，把锁锯下来，一把值一两银子。活的，把挽具套好，回去接着拉炮。', if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)' },
+      { if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)', text: '他蹲到李有田旁边，把锯子搭在了死人的脖子上。昨晚，李有田替{?flag.crossed:罗大勺|你}挨了一刀。' },
+      { if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)', text: '贝兰趴在罗大勺脖子后面，看他那把血锁，看完脸都白了。' },
+      { speaker: '贝兰', text: '七格齿，一夜咬一格。六月十号夜里，咬到底。小李，到时候他们的头全得掉。', if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)' },
       { if: '!flag.t_s31 && flag.rt_paid && !flag.crossed && !is.god', text: '他又翻开你的领子看了一眼。你那把跟他们的一样，已经咬进去一格。' },
-      { if: '!flag.t_s31', text: '三百个人都听见了。锯子吱嘎响了一声。' },
+      { if: '!flag.t_s31 && flag.x_s_lock', text: '他又翻开你的领子看了一眼，没有说话，拿袖子替你把血擦了。你那一把，也是六月十号。' },
+      { if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)', text: '三百个人都听见了。锯子吱嘎响了一声。' },
       { if: 'flag.t_s31 && (origin == \'wuhyun\')', text: '{?flag.crossed:罗大勺还留着你从前那副挽具。你一把抓起来|你把自己那副挽具扯下来}，摔在宪兵脚下。拉了七年，皮子磨得发亮。你是第一个。' },
       { if: 'flag.t_s31', text: '罗大勺站了起来，也把肩膀上的挽具一把扯了，摔在泥里。' },
       { text: '“不拉了。”', cls: 'blow', if: 'flag.t_s31' },
@@ -120,8 +154,64 @@ export const SCENES = {
     ],
     choices: [
       {
+        text: '从筐里拿一把血锁，扣在自己脖子上',
+        if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && !is.god',
+        effects: ['flag x_s_in', 'flag x_s_lock', 'hp -5', 'item +s1751_ledger'],
+        result: [
+          '灶边扔着半筐新锁，宪兵昨天送来的，还没有用。你拿起一把，往脖子上一套，咔嗒。',
+          '铁齿跟着他们那三百把一起走，先咬进去一格。你疼得蹲在了地上。',
+          { speaker: '罗大勺', text: '你疯了！这东西没有钥匙！钥匙在诺里科手里！' },
+          { speaker: '你', text: '知道。你们的锁要是砸不开，我也活不成。' },
+          '瘦子看着血顺着你的领子往下流。他蹲下去，把踢翻的饭一粒一粒捡回碗里，自己端着，把他那碗干净的推给了你：“换。这碗我吃。”'
+        ],
+        goto: 'a3s_01'
+      },
+      {
+        text: '把阿照的凿子押给他',
+        if: '!flag.t_s31 && flag.crossed && !flag.x_s_in',
+        effects: ['flag x_s_in', 'flag x_s_chisel', 'item +s1751_ledger'],
+        result: [
+          { speaker: '你', text: '我师父的女儿坐在灯里，拿它挖了三年墙，挖到死。我就剩这一样东西了。押给你。我要是替诺里科办一件事，你拿它扎我。' },
+          { if: 'visited.a2k_13', speaker: '岑九', text: '那是我打给她的！……押就押。你拿稳了，那头尖。' },
+          '瘦子接过去。凿子磨得只剩一指长，木柄上有一排手指头印子，很小。他把自己的手指头放上去比了比，放不进去。',
+          '他在袖子上擦了擦，别进自己腰里。',
+          { speaker: '瘦子', text: '我替你看着。你走一步，我跟一步。' }
+        ],
+        goto: 'a3s_01'
+      },
+      {
+        text: '把自己最没脸说的那件事，当众说出来',
+        if: '!flag.t_s31 && flag.crossed && !flag.x_s_in',
+        effects: ['flag x_s_in', 'item +s1751_ledger'],
+        result: [
+          { if: 'visited.a2k_13', speaker: '你', text: '告示是真的。那一剑，是我手里的剑。有个死人穿着我师父，抓着我的手往里推。我拽了，没有拽住。' },
+          { if: 'visited.a2k_13 && flag.sword_pushed', speaker: '你', text: '第二下，是我自己推的。' },
+          { if: 'visited.a2k_13', speaker: '岑九', text: '听见没有？是那只老虎推的！……再不给口水喝，我就真让{ta}害死了。' },
+          { if: '!visited.a2k_13', speaker: '你', text: '河是我弄丢的。{?visited.a2r_10:井里那条龙，我答应过放它走。|我要救井里那条龙。}昨天夜里我就站在井口，希纳加从我旁边过去，把龙吞了，把我的人也吞了。我没有拦住。' },
+          '没有人说话。瘦子手里的扁担放了下来。',
+          { speaker: '瘦子', text: '我昨晚拽着我哥一只手，隔着门缝。也没有拽住。' },
+          '他一屁股坐在你旁边，把自己那碗饭分了一半，扣在你碗里。'
+        ],
+        goto: 'a3s_01'
+      },
+      {
+        text: '把脸伸过去：你先打，打完再说',
+        tag: '神',
+        if: '!flag.t_s31 && flag.crossed && !flag.x_s_in && is.god',
+        effects: ['flag x_s_in', 'item +s1751_ledger'],
+        result: [
+          { speaker: '瘦子', text: '他们说你是神。那昨晚九百个人在桥门外面喊，你听见没有？' },
+          { speaker: '你', text: '听见了。一个一个，都听见了。' },
+          { speaker: '瘦子', text: '那你在哪里！' },
+          { speaker: '你', text: '{?visited.a2k_13:石头下面也有人喊。我只有一个身子，去了那一头。|井里也有人喊。我只有一个身子，去了那一头，那一头也没有救成。}' },
+          '他一拳打在你脸上，断了两根手指头。你没有躲，也没有替他接上。他捂着手蹲下去，哭了一场。',
+          '罗大勺拿筷子给他把手绑好，又盛了一碗饭，搁在你面前：“打完了？打完了吃饭。”'
+        ],
+        goto: 'a3s_01'
+      },
+      {
         text: '端起一碗饭递给宪兵：你吃了它，锁你拿走',
-        if: '!flag.t_s31',
+        if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)',
         effects: ['flag t_s31'],
         result: [
           '你端起一碗饭，塞进宪兵头手里。',
@@ -134,7 +224,7 @@ export const SCENES = {
       },
       {
         text: '指着他的脖子问：你自己那把，谁来锯',
-        if: '!flag.t_s31',
+        if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)',
         check: { skill: 'persuasion', dc: 13 },
         ok: {
           text: [
@@ -161,7 +251,7 @@ export const SCENES = {
       },
       {
         text: '拿骡子挽具套住他的脖子，叫他自己拉一次',
-        if: '!flag.t_s31',
+        if: '!flag.t_s31 && (!flag.crossed || flag.x_s_in)',
         check: { skill: 'athletics', dc: 13 },
         ok: {
           text: [
@@ -193,6 +283,7 @@ export const SCENES = {
           { if: '!flag.crossed && !flag.shenyan_told', text: '火把从四面围了上来。天楼的庙丁把三百个人团团围住，带路的就是沈砚。他身上穿着义父陆承礼给他缝的冬衣，不敢看你。' },
           { speaker: '庙丁统领', text: '交出{pc}！其余的不杀！' },
           '罗大勺把你往身后一拽，三百个人全站到了你前面。他们手里只有碗。',
+          { if: 'flag.x_s_chisel', text: '瘦子拽住你，把阿照的凿子塞回你腰里：“不押了。你自己留着防身。”' },
           '你从他胳膊下面钻了出去，朝火把走了过去。'
         ],
         goto: 'a3s_02'
@@ -212,6 +303,7 @@ export const SCENES = {
           { if: '!flag.crossed && !flag.shenyan_told', text: '火把从四面围了上来。天楼的庙丁把三百个人团团围住，带路的就是沈砚。他身上穿着义父陆承礼给他缝的冬衣，不敢看你。' },
           { speaker: '庙丁统领', text: '交出{pc}！其余的不杀！' },
           '罗大勺把你往身后一拽，三百个人全站到了你前面。他们手里只有碗。',
+          { if: 'flag.x_s_chisel', text: '瘦子拽住你，把阿照的凿子塞回你腰里：“不押了。你自己留着防身。”' },
           '你从他胳膊下面钻了出去，朝火把走了过去。'
         ],
         goto: 'a3s_02'
@@ -1096,7 +1188,7 @@ export const SCENES = {
           { speaker: '你', text: '给我砸！' },
           { speaker: '希纳加', text: '砸，不算开！' },
           '四百个铁匠一起咧开了嘴。看守长手里的花生撒了一地。',
-          '可是这种锁，从来没有在活人脖子上砸过。锤子旁边一指，就是罗大勺的脑袋。你把两只手垫进了锁和肉中间{?flag.rt_paid && !flag.crossed && !is.god:，自己脖子上那把也在往下淌血|}：“砸歪了，先砸我的手。”',
+          '可是这种锁，从来没有在活人脖子上砸过。锤子旁边一指，就是罗大勺的脑袋。你把两只手垫进了锁和肉中间{?(flag.rt_paid && !flag.crossed && !is.god) || flag.x_s_lock:，自己脖子上那把也在往下淌血|}：“砸歪了，先砸我的手。”',
           { speaker: '希纳加', text: '对不住，您别眨眼。' },
           '风先到。铛！锁断成两截，{?is.god:锤子也让你的手背崩掉了一个角|你的一根指头也断了}。罗大勺猛地坐了起来。',
           { text: '“……肘子！”', cls: 'blow' },
@@ -1414,7 +1506,7 @@ export const SCENES = {
       { if: '!flag.t_s35', text: '你滚了出去。你刚才站的那块石板，碎成了渣。' },
       { if: '!flag.t_s35', text: '是他带你来的。狮鬼堡的铁柜里锁着一张纸，1492年的第一道令。就因为它，公民说什么，鬼居人都得照办，办了二百五十九年。当着满山鬼居人的面烧掉它，这道誓才算完。' },
       { if: '!flag.t_s35 && flag.crossed && !visited.a2k_13', text: '来的路上，他一直走在你前面，把后脑勺露给你：“您还没有打够，就打这里，皮薄。”你没有打。河放回来那天，下游捡鱼的人淹死了十一个，那是你一拳打出来的。烧了这张纸，他就用不着去吃谁了。' },
-      { if: '!flag.t_s35 && flag.rt_paid && !flag.crossed && !is.god', text: '你自己脖子上那把锁也砸了，留下一圈青印子。一路上你老伸手去摸，摸着的是肉。' },
+      { if: '!flag.t_s35 && ((flag.rt_paid && !flag.crossed && !is.god) || flag.x_s_lock)', text: '你自己脖子上那把锁也砸了，留下一圈青印子。一路上你老伸手去摸，摸着的是肉。' },
       { if: '!flag.t_s35', text: '你刚把纸拿出来，他的手就自己举了起来。' },
       { if: '!flag.t_s35', text: '沈砚凑到纸上一看，嗓子都尖了：“下面还有一行小字！公民敢动这张纸，打死{ta}！”' },
       { speaker: '希纳加', text: '这是1492年的官文，我看不懂！没有人念给我听过这一行！', if: '!flag.t_s35' },
@@ -2162,19 +2254,26 @@ export const SCENES = {
     date: '1751年6月18日午后',
     first: ['level 8', { if: 'flag.s_songli && !flag.crossed', then: ['rest short'], else: ['rest long'] }, 'quest q_main stage 6', 'quest q_steel stage 4'],
     text: [
-      { if: 'var.s_eve < 1', text: '诺里科的第一发试炮打碎了罗大勺七只碗，第二发打塌了粮车，你师父岑九还躺在车上。' },
-      { if: 'var.s_eve < 1', text: '五万人在平原那头站着，枪口冲着地，没有人肯点炮。开炮的是诺里科自己的宪兵，拿你们三百个人试炮。这头连一堵能躲的墙也没有。' },
+      // 诃利秣穿着岑九来谈买卖
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', text: '你师父岑九坐在罗大勺的灶前面喝粥，喝一口，歪着头，拿右眼看你一眼。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', text: '穿着他的是诃利秣。四月里他换了新衣裳，把这副旧身子不知道扔在了哪里，你找了两个月。昨夜满河的人都答应了自己的名字，他一具新的也没有捞着，只好把旧的捡了回来。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', speaker: '诃利秣', text: '昨夜你那一声“在”，答应得真响。朕养了你半年，你一答应，朕就穿不上了。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', speaker: '你', text: '把我师父还我。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', speaker: '诃利秣', text: '朕就是来还的。朕看上了一副更好的，天黑就去穿。你别告诉她，朕把师父囫囵个还你。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', text: '他拿右眼瞟着对岸，诺里科的帐子。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', speaker: '诃利秣', text: '你要喊三声赶朕走，也行。{?flag.s_cen_mended:朕答应过你养好他，养了，就剩一条胳膊还断着。可是筋是朕替他提着的，朕猛一松手，全得崩开。|他这半年攒了七八处伤，朕猛一松手，全得崩开。}你们这里有大夫吗？没有吧。' },
+      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home', text: '他说得高兴，没有低头看。师父的左手搁在膝盖上，自己在敲，两长一短。{?flag.cen_left_hand:去年冬天，也是这只左手，背着他给你写过一个“跑”字。|那是他教你和阿照的暗号。}' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '诺里科的第一发试炮打碎了罗大勺七只碗，第二发打塌了粮车，你师父岑九还躺在车上。' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '五万人在平原那头站着，枪口冲着地，没有人肯点炮。开炮的是诺里科自己的宪兵，拿你们三百个人试炮。这头连一堵能躲的墙也没有。' },
       { if: 'var.s_eve < 1 && flag.crossed && !visited.a2k_13', text: '岑九昨天才到。他听说你在桥外，从天楼翻墙出来，瘸着一条腿走了六天。现在车板下面只露出他一只手，还在动。' },
       { if: 'var.s_eve < 1 && (flag.s_cen_out || (flag.crossed && visited.a2k_13))', text: '岑九在那辆车上养了好多天的伤，天天嫌罗大勺的饭硬。现在车板下面只露出他一只手，还在动。' },
-      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out', text: '岑九是今天早上回来的。诃利秣穿着他，歪着头走到营门口，说这副身子还给你，他看上了一副更好的。说话的时候，他拿右眼瞟着对岸诺里科的帐子。' },
-      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out', text: '你喊满三声，那具身子倒进了你怀里。{?flag.s_cen_mended:别的伤都养好了，诃利秣在牢里答应过你，只有一条胳膊还断着。|半年攒下的旧伤一起往外淌血，罗大勺拿缝面口袋的针缝了一个时辰。}师父睁开眼，第一句是骂你的：“喊这么慢。”' },
-      { if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out', text: '你刚把他抬上那辆车，让他歇一歇。现在车板下面只露出他一只手，还在动。' },
-      { if: 'var.s_eve < 1', speaker: '罗大勺', text: '来人！快来人！我拿肩膀顶着呢！我顶不住！' },
-      { if: 'var.s_eve < 1', text: '你刚跑出两步，河边响起了枪声。十几个巡骑拖着黑魔晶链子，把一个姑娘堵在芦苇滩上。是白苇，{?visited.a2r_13:在船上跟你过了两个多月|烟河上管你叫小木头}的那个狐狸姑娘。她偷偷跑来看你，让人围住了。' },
-      { if: 'var.s_eve < 1', text: '沈砚在你背后尖叫起来。' },
-      { if: 'var.s_eve < 1', speaker: '沈砚', text: '着火了！左边那门旧炮！贝兰还在炮筒里！' },
-      { if: 'var.s_eve < 1', text: '买你的那两门旧炮，左边那门是裂的。贝兰钻进去补裂缝，一块烧红的弹片掉在旁边的火药车下面，草已经着了。炮口往外冒黑烟，只看得见他两只脚在蹬。' },
-      { if: 'var.s_eve < 1', text: '三头一起出事，你只赶得上两头。' },
+      { if: 'var.s_eve < 1 && flag.t_cen_home', text: '你刚把他抬上那辆车，让他歇一歇。现在车板下面只露出他一只手，还在动。' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', speaker: '罗大勺', text: '来人！快来人！我拿肩膀顶着呢！我顶不住！' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '你刚跑出两步，河边响起了枪声。十几个巡骑拖着黑魔晶链子，把一个姑娘堵在芦苇滩上。是白苇，{?visited.a2r_13:在船上跟你过了两个多月|烟河上管你叫小木头}的那个狐狸姑娘。她偷偷跑来看你，让人围住了。' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '沈砚在你背后尖叫起来。' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', speaker: '沈砚', text: '着火了！左边那门旧炮！贝兰还在炮筒里！' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '买你的那两门旧炮，左边那门是裂的。贝兰钻进去补裂缝，一块烧红的弹片掉在旁边的火药车下面，草已经着了。炮口往外冒黑烟，只看得见他两只脚在蹬。' },
+      { if: 'var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)', text: '三头一起出事，你只赶得上两头。' },
       { if: 'var.s_eve == 1', text: '又一发炮弹落下来，掀掉了半边帐篷。对面的炮兵已经在装下一发了。' },
       { if: 'var.s_eve == 1 && !flag.t_e9_cen', text: '粮车又往下塌了一截。罗大勺跪在了地上，还拿肩膀顶着，已经喊不出声音了。' },
       { if: 'var.s_eve == 1 && !flag.t_fox', text: '河边，白苇的匕首让人打飞了。她光着手站在水里，巡骑的圈子越缩越小。' },
@@ -2206,8 +2305,64 @@ export const SCENES = {
     ],
     choices: [
       {
+        text: '不谈。当面喊满三声，把他赶出去',
+        if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home',
+        effects: ['flag t_cen_home', 'hp -4'],
+        result: [
+          { speaker: '你', text: '诃利秣！诃利秣！诃利秣！' },
+          '粥碗掉在地上。他身上七八处旧伤一起崩开，血喷了你一脸。一股黑气从他鼻子里窜出来，钻进芦苇荡里去了。',
+          '罗大勺扔了勺子扑上来，抽出缝面口袋的针就缝。缝到第三针，师父睁开了眼，是他自己的眼神。',
+          { speaker: '岑九', text: '喊这么慢。' },
+          { speaker: '罗大勺', text: '闭嘴！你一说话它就冒！' },
+          ...CEN_WARN
+        ],
+        goto: 'a3s_09'
+      },
+      {
+        text: '答应他：师父还我，我不告诉诺里科',
+        if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home',
+        effects: ['flag t_cen_home', 'flag s_sold_noriko'],
+        result: [
+          { speaker: '你', text: '还我。我不告诉她。' },
+          { speaker: '诃利秣', text: '一个换一个。你看，你也会算账了。' },
+          '他把粥喝完，碗轻轻放好，扶着灶台慢慢躺平。一股黑气从他鼻子里一点一点出来，绕着你转了一圈，往对岸去了。',
+          '师父身上一道伤也没有裂。他睁开眼，看了你半天，抬起手，给了你一巴掌。',
+          { speaker: '岑九', text: '我在里面都听见了。你拿谁换的我？' },
+          '罗大勺也听见了。他没有骂你，把头低了下去，去刷那只碗，刷了很久。沈砚的账本摊在旁边，谁也没有往上写。'
+        ],
+        goto: 'a3s_09'
+      },
+      {
+        text: '抓住师父的左手，问他：岑九，你在不在？',
+        if: 'var.s_eve < 1 && !flag.crossed && !flag.s_cen_out && !flag.t_cen_home',
+        check: { skill: 'insight', alt: ['religion', 'persuasion'], dc: 14, adv: 'flag.cen_left_hand', mods: [{ if: 'origin == \'keeper\'', n: 2, why: '你听了他十几年的骂声' }] },
+        ok: {
+          effects: ['flag t_cen_home'],
+          text: [
+            '昨夜五万个活人自己答应了，那只老虎就一个也穿不上。你一把攥住师父的左手。',
+            { speaker: '你', text: '岑九！你在不在！' },
+            '诃利秣脸上还在笑，那只左手反过来攥住了你。师父的喉咙里咯咯响了半天，挤出一声骂。',
+            { speaker: '岑九', text: '……在！喊那么响，我又不聋！' },
+            '一股黑气让他自己从鼻子里喷了出去，粥锅都打翻了。他拿胳膊夹住肚子上裂开的口子，一声没有吭，等罗大勺拿缝面口袋的针来缝。',
+            ...CEN_WARN
+          ],
+          goto: 'a3s_09'
+        },
+        fail: {
+          effects: ['flag t_cen_home', 'hp -8'],
+          text: [
+            '昨夜五万个活人自己答应了，那只老虎就一个也穿不上。你一把攥住师父的左手，喊他的名字。',
+            '诃利秣低头看见了那只手。他拿右手抓起罗大勺的菜刀，朝左手剁了下去。',
+            '你拿胳膊挡住了，刀{?is.god:卷了刃|砍在你骨头上}。你顶着他的脸，把剩下的话改成了三声诃利秣。',
+            '黑气窜进了芦苇荡。师父倒在你身上，旧伤全崩开了，血和你的流在一起。他睁开眼：“喊这么慢。”罗大勺拿缝面口袋的针，给你们俩一人缝了一排。',
+            ...CEN_WARN
+          ],
+          goto: 'a3s_09'
+        }
+      },
+      {
         text: '钻到粮车下面，把师父岑九拖出来',
-        if: 'var.s_eve < 2',
+        if: 'var.s_eve < 2 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)',
         once: true,
         check: { skill: 'athletics', dc: 14, mods: [{ if: 'origin == \'wuhyun\'', n: 3, why: '你拉了七年炮' }, { if: 'origin == \'keeper\'', n: 2, why: '你从小就背他回屋' }] },
         ok: {
@@ -2233,7 +2388,7 @@ export const SCENES = {
       },
       {
         text: '冲进芦苇滩，把白苇从巡骑中间抢出来',
-        if: 'var.s_eve < 2',
+        if: 'var.s_eve < 2 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)',
         once: true,
         check: { skill: 'athletics', alt: ['acrobatics'], dc: 14, mods: [{ if: 'origin == \'hunter\'', n: 2, why: '这片水你打了八年雾' }] },
         ok: {
@@ -2257,7 +2412,7 @@ export const SCENES = {
       },
       {
         text: '抱住贝兰的脚，把他从着火的炮筒里拽出来',
-        if: 'var.s_eve < 2',
+        if: 'var.s_eve < 2 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)',
         once: true,
         check: { skill: 'athletics', alt: ['sleight'], dc: 14, mods: [{ if: 'origin == \'wuhyun\'', n: 3, why: '这门炮你拉了七年，知道哪里会卡' }, { if: 'class == \'artificer\'', n: 2, why: '你知道他的箱子怎么拆' }, { if: 'var.s_tiedan >= 1', n: 2, why: '铁蛋替你拽着另一只脚' }] },
         ok: {
@@ -2284,7 +2439,7 @@ export const SCENES = {
       {
         text: '接住下一发炮弹，三头一起救',
         tag: '神',
-        if: 'is.god && var.s_eve < 1',
+        if: 'is.god && var.s_eve < 1 && (flag.crossed || flag.s_cen_out || flag.t_cen_home)',
         effects: ['var s_eve =2', 'flag t_e9_cen', 'flag t_e9_gun', 'flag t_fox', 'flag s_cannon_fixed', 'flag belan_dora', 'quest q_belan stage 2', 'companion +baiwei', 'quest q_baiwei done', 'approval baiwei +1', 'approval belan +1', 'world folk +2'],
         result: [
           '第三发炮弹飞到你面前，你伸手接住了，托在手里，先去了粮车那边。',
@@ -2369,6 +2524,7 @@ export const SCENES = {
       { if: 'flag.t_sf1a && !flag.t_sf1b && (flag.s_slow_names)', text: '诺里科派去占桥头的那队骑兵不知道出了什么事，也让车官一嗓子喊了过来。' },
       { if: 'flag.t_sf1a && !flag.t_sf1b', text: '你们三百个人，一条枪也没有。罗大勺把饭勺横了过来。' },
       { if: 'flag.t_sf1b && flag.s_noriko_saved', text: '捆他的时候，他还摸出一把短枪，对准了你的后背。诺里科骑马冲过来，一鞭子把枪抽飞了。她把一截断绳子扔在你脚边，又骑了回去：“校场上那次，还你了。仗，照打。”' },
+      { if: 'flag.t_sf1b && !flag.s_self_named && !flag.s_dodged_sale', text: '第七营的老营官走了过来，手里拿着一顶帽子，在营门口挂了三天的那顶。他把帽子端端正正扣在车官头上：“十八号。你来拿了。”他的枪在车官肚子上顶了很久，又收了回去，“还有七十九家。排队。”' },
       { if: 'flag.t_sf1b', text: '车官让人捆成了粽子。前面还有一里地，空荡荡的，五万支枪都看着你。' },
       { if: 'flag.t_sf1b', text: '刚救下来的那九个人没有跑。他们互相看了看，一人扛起一桶饭，跟到了你后面。' },
       { speaker: '九个人里的木匠', text: '反正本来也没打算活过明天。桶给我，重的那个。', if: 'flag.t_sf1b' },
@@ -2664,6 +2820,7 @@ export const SCENES = {
       { if: 'flag.t_sf2', text: '你后心上的枪口，不见了。前排的枪一支一支放低，枪托磕在地上，响成一片。' },
       { if: 'flag.t_sf2 && flag.s_self_named', text: '第七营里挨过你一句实话的那个人先走了出来：“{ta}在账本上写过自己的名字。{ta}念的，我信。”他身后一排一排跟着放下了枪。' },
       { if: 'flag.t_sf2 && flag.s_dodged_sale', text: '只有一支枪还举着，是第七营那个问过你话的人：“你还欠我一句话。车官说的，是不是真的？”你说：“是真的。”他盯了你很久，才把枪放下。' },
+      { if: 'flag.t_sf2 && !flag.s_self_named && !flag.s_dodged_sale', text: '第七营问过你话的那个人还端着枪：“你说过，十八号，谁都可以来问。”你说：“问。”他当着五万人，把车官揭你的那句话又问了一遍。你答：“是真的。”五万人都听见了。他等了等，看你没有往下找话说，把枪放了下来。' },
       { if: 'flag.t_sf2 && (!flag.hansu_dead && flag.t_hansu_note)', text: '韩肃走到你旁边，从怀里掏出一张纸，念给五万人听：“查到名册的人，杀。诺里科。”他念完，拿火把点着了。' },
       { if: 'flag.t_sf2 && (!flag.hansu_dead && flag.t_hansu_note)', speaker: '韩肃', text: '写给我的。去年冬天掐{ta}脖子的，是这只手。' },
       { if: 'flag.t_sf2 && (!flag.hansu_dead && flag.t_hansu_note)', text: '你说：“活着还。”他点了头。' },
@@ -2892,6 +3049,8 @@ export const SCENES = {
       { speaker: '诺里科', text: '吉扎，你赢了。', if: '!flag.t_sf3' },
       { if: '!flag.t_sf3', text: '沈砚的碗掉在了地上：“吉扎是死人！夜里不能喊！”' },
       { if: '!flag.t_sf3', text: '晚了。她打了个哆嗦，头慢慢歪了过去，只用右眼看着你。' },
+      { if: '!flag.t_sf3 && flag.s_sold_noriko', speaker: '诃利秣', text: '多谢你没有告诉她。朕也没有骗你，师父还得好好的吧？' },
+      { if: '!flag.t_sf3 && flag.s_sold_noriko', text: '旁边几堆人都听见了，端着碗，转过头来看你。你的脸烧得厉害。' },
       { speaker: '诃利秣', text: '这五万人，朕要了。全军听令！杀了{ta}！', if: '!flag.t_sf3' },
       { if: '!flag.t_sf3', text: '五万人端着碗，看着他。没有一个人动。那个新兵把嘴里的饭嚼完，咽下去，才开口。' },
       { text: '“你谁啊？”', cls: 'blow', if: '!flag.t_sf3' },
@@ -2900,6 +3059,9 @@ export const SCENES = {
       { speaker: '诺里科', text: '你的手是热的。', if: 'flag.t_sf3' },
       { speaker: '你', text: '你的也是。你没有发现？', if: 'flag.t_sf3' },
       { if: 'flag.t_sf3', text: '她低头看着自己的手，翻过来，又翻过去。松莉从石座上下来了，没有人再替她坐灯，她的手早就热了。她的嘴唇抖了起来。' },
+      { if: 'flag.t_sf3 && flag.s_sold_noriko', speaker: '你', text: '下午他来找过我，说看上了你。我没有告诉你。他把我师父还给了我。' },
+      { if: 'flag.t_sf3 && flag.s_sold_noriko', speaker: '诺里科', text: '一个换一个？……换了我，也换。' },
+      { if: 'flag.t_sf3 && flag.s_sold_noriko', text: '她说完，自己先打了个寒战。你们两个谁也没有再看谁。' },
       { if: 'flag.t_sf3 && (flag.s_songli)', text: '松莉就坐在粮车上，裹着毯子，叼着烟，眼睛看不见，脸冲着她这边，拍了拍旁边的木板：“过来。一年九个，你骗我说只有我一个。过来让我打一下。”' },
       { if: 'flag.t_sf3 && (!flag.s_songli && !flag.crossed)', text: '松莉就坐在粮车上，裹着毯子，叼着烟。三天前的夜里，诺里科自己下到朱阁的水里，哭着下了令，把她背了出来。松莉眼睛看不见，拍了拍旁边的木板：“过来。一年九个，你骗我说只有我一个。过来让我打一下。”' },
       { if: 'flag.t_sf3 && (!flag.s_songli && flag.crossed)', text: '松莉就坐在粮车上，裹着毯子，叼着烟。她在大营里不吃不喝躺了好几天，三天前的夜里，诺里科在她床前哭出了声，她才肯张嘴吃饭。她眼睛看不见，拍了拍旁边的木板：“过来。一年九个，你骗我说只有我一个。过来让我打一下。”' },
@@ -3263,6 +3425,7 @@ export const SCENES = {
       { if: '!flag.t_sf4', text: '天楼高庙最下面一层，诃利秣就坐在那里。三米高的一副老虎骨头，挂着几块烂皮，左眼是空的。这把椅子，他一千六百年没有站起来过。' },
       { if: '!flag.t_sf4', text: '他背后的墙里嵌着庙心，一块人头大的魔晶，九盏灯全靠它亮。墙里还关着人，死在灯座上的一万五千个，全在里面。' },
       { if: '!flag.t_sf4', text: '岑九也来了。他自己爬上的船，谁拦他，他骂谁。他一进来就走到那面墙跟前，拿手摸，摸得很慢。' },
+      { if: '!flag.t_sf4', text: '白天从火药车上救下来的那个木匠也搭了你们的船。他家在河堤下面的木匠湾，说是顺路。' },
       { if: '!flag.t_sf4 && (flag.lu_dead)', text: '陆承礼半夜先到，坐进了第九座。他太老了，灯往上蹿了一下，人就没有了，手还端端正正搁在扶手上。' },
       { if: '!flag.t_sf4', text: '第九盏灯只剩一个火星。它一灭，诃利秣想穿谁就穿谁。' },
       { speaker: '你', text: '一座灯一个人，一人一年。是你写的？', if: '!flag.t_sf4' },
@@ -3272,16 +3435,30 @@ export const SCENES = {
       { speaker: '你', text: '你站起来。', if: '!flag.t_sf4' },
       { if: '!flag.t_sf4', text: '他没有扑上来。他两只爪子抠着扶手，低下头，声音小得像做错了事。' },
       { speaker: '诃利秣', text: '……你让朕再想想。', if: '!flag.t_sf4' },
-      { if: 'flag.t_sf4 && (flag.s_cannon_fixed)', text: '左边那门旧炮撑到打完了最后一发，才裂成两半，安安静静地倒了下去。贝兰拍了拍它：“好样的。”' },
-      { if: 'flag.t_sf4 && (!flag.s_cannon_fixed)', text: '左边那门旧炮炸了膛，{?is.god:铁片全崩在你身上，掉了一地|铁片扎了你半个身子}。这一门，从买你的那天起就是裂的。' },
-      { if: 'flag.t_sf4', text: '就在这时候，第九盏灯灭了。' },
-      { if: 'flag.t_sf4', text: '诃利秣那只右眼一下子亮了。他在屋里的人脸上一个一个看过去，看罗大勺，看沈砚，看希纳加。他在挑。' },
-      { if: 'flag.t_sf4', text: '右边那门还剩一发。贝兰装好了药，两只手捂着耳朵冲你喊。' },
-      { speaker: '贝兰', text: '这一炮连椅子带庙心一起碎！墙里的人就全走了！要说话快说，只来得及说一句！', if: 'flag.t_sf4' },
-      { if: 'flag.t_sf4', text: '墙里有人敲，两长一短。' },
-      { if: 'flag.t_sf4', text: '那是你跟阿照小时候的暗号。师父的女儿，替你坐了三年灯，去年冬天死在了石座上。隔着这堵墙，是你跟她最后一次说话。' },
-      { if: 'flag.t_sf4', text: '她爹岑九把{?flag.t_e9_cen:耳朵|没有聋的那只耳朵}贴在墙上，嘴张着，不敢出声。她走的那天夜里，他就躲在门后面，没敢喊她。' },
-      { if: 'flag.t_sf4', text: '你的手按在墙上。火绳在你另一只手里，已经烧短了一截。' }
+      { if: 'flag.t_sf4 && !flag.t_sf4b && (flag.s_cannon_fixed)', text: '左边那门旧炮撑到打完了最后一发，才裂成两半，安安静静地倒了下去。贝兰拍了拍它：“好样的。”' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b && (!flag.s_cannon_fixed)', text: '左边那门旧炮炸了膛，{?is.god:铁片全崩在你身上，掉了一地|铁片扎了你半个身子}。这一门，从买你的那天起就是裂的。' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '就在这时候，第九盏灯灭了。{?flag.lu_dead:陆承礼太老，只够它烧半夜。|那把椅子是空的。座上没有人，灯就烧名字刻在石头上的那一个，刻的是岑九。他摸了摸自己的手腕：“不拽我了。”}' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', speaker: '沈砚', text: '九盏全灭了……河没有东西压着了！水已经在路上了！' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '诃利秣那只右眼一下子亮了。他在屋里的人脸上一个一个看过去，看罗大勺，看沈砚，看希纳加。他在挑。' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '右边那门还剩一发。贝兰装好了药，两只手捂着耳朵冲你喊。' },
+      { speaker: '贝兰', text: '这一炮连椅子带庙心一起碎！墙里的人就全走了！要说话快说，只来得及说一句！', if: 'flag.t_sf4 && !flag.t_sf4b' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '墙里有人敲，两长一短。' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '那是你跟阿照小时候的暗号。师父的女儿，替你坐了三年灯，去年冬天死在了石座上。隔着这堵墙，是你跟她最后一次说话。' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '她爹岑九把{?flag.t_e9_cen:耳朵|没有聋的那只耳朵}贴在墙上，嘴张着，不敢出声。她走的那天夜里，他就躲在门后面，没敢喊她。' },
+      { if: 'flag.t_sf4 && !flag.t_sf4b', text: '你的手按在墙上。火绳在你另一只手里，已经烧短了一截。' },
+      { if: 'flag.t_sf4b', text: '你们跑上河堤，先听见了声音，像一万辆炮车一起过桥。' },
+      { if: 'flag.t_sf4b', text: '上游的水来了。九盏灯压了它一千六百年，一夜全松开，水头比城墙还高。全天楼的人还在睡觉。陆承礼算过，这一场水要死四百万人。' },
+      { if: 'flag.t_sf4b', text: '罗大勺抱着锅就往城里跑，敲一下喊一声：“上山！都上山！”他一个人，敲不完半座城。' },
+      { if: 'flag.t_sf4b', text: '水冲到堤前面，停住了。' },
+      { if: 'flag.t_sf4b', text: '蓝光没有走。他们一个挨一个站进河里，拿后背把水顶住了。一万五千个人，站成了三排。阿照站在最前面，朝着你们。' },
+      { if: 'flag.t_sf4b', text: '岑九蹚着水过去，水淹到他胸口。他三年没有见过女儿了。他伸手去摸她的脸，摸了个空。她倒碰得着他，替他把领子翻好了。' },
+      { if: 'flag.t_sf4b', speaker: '阿照', text: '爹，别过来。水里滑。' },
+      { if: 'flag.t_sf4b', speaker: '沈砚', text: '他们比刚才淡了！在灯里烧过一回的人，再顶下去，就什么也不剩了！水头要天亮才过完，还有一个时辰！' },
+      { if: 'flag.t_sf4b', text: '岑九回过头，冲着你喊，嗓子都劈了。' },
+      { if: 'flag.t_sf4b', speaker: '岑九', text: '叫她走！叫她去海里！她替你坐了三年了！你还要她再坐一回？' },
+      { if: 'flag.t_sf4b', text: '木匠扑通一声跪在你面前，拽住了你的裤腿。' },
+      { if: 'flag.t_sf4b', speaker: '木匠', text: '我家六口人，就在堤下面睡着！让他们再顶一会儿！就一会儿！' },
+      { if: 'flag.t_sf4b', text: '九个人换四百万人，陆承礼算了五十年。现在轮到你了。水里那一万五千个人，都在看你。' }
     ],
     choices: [
       {
@@ -3495,8 +3672,8 @@ export const SCENES = {
       },
       {
         text: '冲墙里喊：饭我留着呢',
-        if: 'flag.t_sf4',
-        effects: ['flag azhao_goodbye'],
+        if: 'flag.t_sf4 && !flag.t_sf4b',
+        effects: ['flag azhao_goodbye', 'flag t_sf4b'],
         result: [
           { speaker: '你', text: '饭我留着呢！' },
           { speaker: '阿照', text: '留几天了？' },
@@ -3505,28 +3682,14 @@ export const SCENES = {
           '你笑出了声，眼泪全流进了嘴里。墙那边静了一会儿。',
           '岑九抬起手，拿指节在墙上敲了两长一短。',
           { speaker: '阿照', text: '……爹？你敲得比{ta}还难听。知道了，都别磨蹭，点火。' },
-          '你点着了火绳。',
-          '诃利秣两只爪子撑着扶手，整副骨头都在抖。他的屁股离开了椅子，一寸。一千六百年，第一次。',
-          { speaker: '诃利秣', text: '等等！你看，朕站起来……' },
-          { text: '炮响了。', cls: 'blow' },
-          '炮弹打穿了椅子，也打碎了后面的庙心。九盏灯全黑了。一万五千团蓝光从墙里冲出来，挨着你的肩膀往外挤。有一团绕着岑九转了一圈，又飞回来，在你脑门上弹了一下，弹得很疼。',
-          '庙顶塌了，天上裂开一道口子，灵从裂缝里涌了出来。后来的人管这叫灵乱，乱了三十多年。',
-          '河跟着就来了。灯一灭，水头比城墙还高，朝天楼压了下来。蓝光没有走。他们一个挨一个站进河里，拿后背把水顶住了。罗大勺敲着锅满城跑，喊人上山。',
-          '顶到天亮，水头过去了。河边十一个村子泡在水里，有三十七个人没有跑掉，沈砚把名字一个一个记了下来。陆承礼从前算过，灯灭了要死四百万人。拿人去换东西的事，到这一炮为止。',
-          { if: 'flag.azhao_vow', text: '你给她盖过被子，叫她等你把庙打开，自己走出去。她走在最前面。' },
-          { if: 'flag.azhao_wall', text: '你把她埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。今天一个不剩。' },
-          { if: 'flag.azhao_river', text: '你抱她到河边的时候说过，这条河往东走，走到头就是海。水退的时候，有一团光跟着往东边去了。' },
-          { if: 'visited.a2r_10', text: '庙一塌，龙脖子上最后一根钉子也掉了。你答应过放它，说到做到。它从城墙外面游过去，扭头看了你一眼，往海里去了。' },
-          { if: 'flag.belan_dora', text: '天亮了。贝兰爬上瓦砾堆，冲着天喊了一声老婆的名字：“朵拉！”他竖着耳朵等，没有人抢着答应。他哭着笑了：“她嫌我吵。”' },
-          '灰慢慢落下来，椅子没有了。罗大勺在瓦砾里翻了半天，翻出一只没有破的碗，吹了吹。',
-          { speaker: '罗大勺', text: '还能用。' }
+          ...LAST_SHOT
         ],
-        goto: 'end_s'
+        goto: 'f_s_04'
       },
       {
         text: '冲墙里喊：你爹就在这里，他天天骂我',
-        if: 'flag.t_sf4',
-        effects: ['flag azhao_goodbye'],
+        if: 'flag.t_sf4 && !flag.t_sf4b',
+        effects: ['flag azhao_goodbye', 'flag t_sf4b'],
         result: [
           { speaker: '你', text: '你爹就在这里！他天天骂我！' },
           { speaker: '阿照', text: '骂你什么？' },
@@ -3536,28 +3699,14 @@ export const SCENES = {
           { speaker: '阿照', text: '爹，你少喝点。' },
           '岑九把额头抵在墙上，哎了一声，再也说不出别的。',
           { speaker: '阿照', text: '行了。别磨蹭，点火。' },
-          '你点着了火绳。',
-          '诃利秣两只爪子撑着扶手，整副骨头都在抖。他的屁股离开了椅子，一寸。一千六百年，第一次。',
-          { speaker: '诃利秣', text: '等等！你看，朕站起来……' },
-          { text: '炮响了。', cls: 'blow' },
-          '炮弹打穿了椅子，也打碎了后面的庙心。九盏灯全黑了。一万五千团蓝光从墙里冲出来，挨着你的肩膀往外挤。有一团绕着岑九转了一圈，又飞回来，在你脑门上弹了一下，弹得很疼。',
-          '庙顶塌了，天上裂开一道口子，灵从裂缝里涌了出来。后来的人管这叫灵乱，乱了三十多年。',
-          '河跟着就来了。灯一灭，水头比城墙还高，朝天楼压了下来。蓝光没有走。他们一个挨一个站进河里，拿后背把水顶住了。罗大勺敲着锅满城跑，喊人上山。',
-          '顶到天亮，水头过去了。河边十一个村子泡在水里，有三十七个人没有跑掉，沈砚把名字一个一个记了下来。陆承礼从前算过，灯灭了要死四百万人。拿人去换东西的事，到这一炮为止。',
-          { if: 'flag.azhao_vow', text: '你给她盖过被子，叫她等你把庙打开，自己走出去。她走在最前面。' },
-          { if: 'flag.azhao_wall', text: '你把她埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。今天一个不剩。' },
-          { if: 'flag.azhao_river', text: '你抱她到河边的时候说过，这条河往东走，走到头就是海。水退的时候，有一团光跟着往东边去了。' },
-          { if: 'visited.a2r_10', text: '庙一塌，龙脖子上最后一根钉子也掉了。你答应过放它，说到做到。它从城墙外面游过去，扭头看了你一眼，往海里去了。' },
-          { if: 'flag.belan_dora', text: '天亮了。贝兰爬上瓦砾堆，冲着天喊了一声老婆的名字：“朵拉！”他竖着耳朵等，没有人抢着答应。他哭着笑了：“她嫌我吵。”' },
-          '灰慢慢落下来，椅子没有了。罗大勺在瓦砾里翻了半天，翻出一只没有破的碗，吹了吹。',
-          { speaker: '罗大勺', text: '还能用。' }
+          ...LAST_SHOT
         ],
-        goto: 'end_s'
+        goto: 'f_s_04'
       },
       {
         text: '冲墙里喊：你的名字，我刻在凿子上了',
-        if: 'flag.t_sf4',
-        effects: ['flag azhao_goodbye'],
+        if: 'flag.t_sf4 && !flag.t_sf4b',
+        effects: ['flag azhao_goodbye', 'flag t_sf4b'],
         result: [
           { speaker: '你', text: '你的名字，我刻在凿子上了！' },
           { speaker: '阿照', text: '刻对了没有？照字下面，四个点。' },
@@ -3566,21 +3715,85 @@ export const SCENES = {
           { speaker: '阿照', text: '……那就好。' },
           '岑九一把抢过凿子，拿凿子柄在墙上敲了两长一短，敲完蹲在地上哭。墙那边也敲了两长一短。',
           { speaker: '阿照', text: '听见了，爹。别磨蹭，点火。' },
-          '你点着了火绳。',
-          '诃利秣两只爪子撑着扶手，整副骨头都在抖。他的屁股离开了椅子，一寸。一千六百年，第一次。',
-          { speaker: '诃利秣', text: '等等！你看，朕站起来……' },
-          { text: '炮响了。', cls: 'blow' },
-          '炮弹打穿了椅子，也打碎了后面的庙心。九盏灯全黑了。一万五千团蓝光从墙里冲出来，挨着你的肩膀往外挤。有一团绕着岑九转了一圈，又飞回来，在你脑门上弹了一下，弹得很疼。',
-          '庙顶塌了，天上裂开一道口子，灵从裂缝里涌了出来。后来的人管这叫灵乱，乱了三十多年。',
-          '河跟着就来了。灯一灭，水头比城墙还高，朝天楼压了下来。蓝光没有走。他们一个挨一个站进河里，拿后背把水顶住了。罗大勺敲着锅满城跑，喊人上山。',
-          '顶到天亮，水头过去了。河边十一个村子泡在水里，有三十七个人没有跑掉，沈砚把名字一个一个记了下来。陆承礼从前算过，灯灭了要死四百万人。拿人去换东西的事，到这一炮为止。',
-          { if: 'flag.azhao_vow', text: '你给她盖过被子，叫她等你把庙打开，自己走出去。她走在最前面。' },
-          { if: 'flag.azhao_wall', text: '你把她埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。今天一个不剩。' },
-          { if: 'flag.azhao_river', text: '你抱她到河边的时候说过，这条河往东走，走到头就是海。水退的时候，有一团光跟着往东边去了。' },
-          { if: 'visited.a2r_10', text: '庙一塌，龙脖子上最后一根钉子也掉了。你答应过放它，说到做到。它从城墙外面游过去，扭头看了你一眼，往海里去了。' },
-          { if: 'flag.belan_dora', text: '天亮了。贝兰爬上瓦砾堆，冲着天喊了一声老婆的名字：“朵拉！”他竖着耳朵等，没有人抢着答应。他哭着笑了：“她嫌我吵。”' },
-          '灰慢慢落下来，椅子没有了。罗大勺在瓦砾里翻了半天，翻出一只没有破的碗，吹了吹。',
-          { speaker: '罗大勺', text: '还能用。' }
+          ...LAST_SHOT
+        ],
+        goto: 'f_s_04'
+      },
+      {
+        text: '喊：顶住！顶到天亮，城里的人一个也不能死',
+        if: 'flag.t_sf4b',
+        effects: ['flag s_dead_held'],
+        result: [
+          { speaker: '你', text: '顶住！' },
+          '岑九转过身来，一巴掌扇在你脸上。扇完，他蹚了回去，站在女儿旁边，陪她说了一个时辰的话。说院子里那棵枣树，说她小时候尿床。她说，爹，这个就别说了。',
+          { if: 'flag.t_fox', text: '白苇也跳了下去，站在她另一边。从前是她把阿照领进庙的。她一句俏皮话也没有说。' },
+          '第一排的光灭了。第二排往前站了一步。',
+          '天亮的时候，水头过去了。河里还剩最后一团光，淡得像哈在冷天里的一口气。它敲了两下长的。你等着那一下短的，没有等到。',
+          '全城没有淹死一个人。木匠湾有个女人推开门，叉着腰骂，谁把水弄到她家门槛上了。木匠抱住她哭，她不知道他哭什么。',
+          '沈砚翻开一万五千多个人的名册，举着笔，问你旁边该写什么。你说，写“欠”。',
+          { if: 'flag.azhao_vow', text: '你给阿照盖过被子，叫她等你把庙打开，自己走出去。她走出来了，只走到河边。' },
+          { if: 'flag.azhao_wall', text: '你把阿照埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。你接出来了，又叫他们站了回去。' },
+          { if: 'flag.azhao_river', text: '你抱阿照到河边的时候说过，这条河往东走，走到头就是海。她没有走到。' },
+          ...RIVER_DAWN
+        ],
+        goto: 'end_s'
+      },
+      {
+        text: '喊：都松手，往海里去！活人自己跑！',
+        if: 'flag.t_sf4b',
+        effects: ['flag s_dead_freed'],
+        result: [
+          { speaker: '你', text: '都松手！往东走！剩下的，活人自己来！' },
+          { speaker: '阿照', text: '那你们跑快点。我们再顶一炷香。' },
+          '罗大勺敲着锅跑前街，你跑后街，一家一家踹门。希纳加把人连床一起扛上了山。木匠跳下河堤，往木匠湾跑，边跑边喊他女人的名字。',
+          '一炷香烧完，蓝光一团一团松了手，顺着水往东去。{?flag.t_fox:白苇甩掉鞋跳进水里，游到最前面：“海我去过！我带路！”}最后一团绕着岑九转了三圈，不肯走。',
+          { speaker: '岑九', text: '走啊！磨蹭什么！' },
+          '她走了。他骂完，蹲在堤上，半天没有站起来。',
+          '然后水下来了，木匠湾先没有的。木匠把全湾的人都轰上了堤，自己又回去找他的小女儿。孩子趴在一块门板上漂了出来。他没有。',
+          '天亮以后，沈砚记淹死的人，记了四百一十二个，木匠是第一个。他问你记在哪一本里。你把那本卖人的账拿过来，翻到最后一页，在“卖主”那一栏{?flag.s_self_named:又写了一次|写上了}自己的名字。',
+          { if: 'flag.azhao_vow', text: '你给阿照盖过被子，叫她等你把庙打开，自己走出去。她走出去了。' },
+          { if: 'flag.azhao_wall', text: '你把阿照埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。今天一个不剩。' },
+          { if: 'flag.azhao_river', text: '你抱阿照到河边的时候说过，这条河往东走，走到头就是海。她这一次，是自己走过去的。' },
+          ...RIVER_DAWN
+        ],
+        goto: 'end_s'
+      },
+      {
+        text: '问他们自己：要走的走，要留的留',
+        if: 'flag.t_sf4b',
+        effects: ['flag s_dead_asked'],
+        result: [
+          { speaker: '你', text: '没有人问过你们！我问！要走的走！要留的留！' },
+          '一万五千个人静了一下。先走的是个孩子，松开手，顺着水往东漂。然后是一片，走了一大半。',
+          '留下来三千个，家全在这道堤下面。{?flag.t_fox:白苇甩掉鞋跳进水里，去给走的那些带路，她去过海边。}你盼着阿照在走的那一边。她没有动。',
+          { speaker: '阿照', text: '你问了，我就答。我爹在这里，你也在这里，我去什么海？' },
+          '你说不出话。是你问的。岑九也没有骂。他蹚过去，挨着女儿站好：“随你。你从小就随你。”',
+          '天亮以前，他们一个一个淡下去，没有了。阿照是最后几个。你听见两下长的，一下短的，都听全了。',
+          '人太少，没有把整条河都顶住。下游十一个村子泡在水里，三十七个人没有跑掉。木匠湾在上游，木匠一家六口站在堤上，一个不少。沈砚把三千个和三十七个，记在了同一页上。',
+          { if: 'flag.azhao_vow', text: '你给阿照盖过被子，叫她等你把庙打开，自己走出去。她出来了，走不走，是她自己定的。' },
+          { if: 'flag.azhao_wall', text: '你把阿照埋在庙墙下面的时候说过，下面的人，一个不剩全接出来。你接出来了。留下是她自己的主意。' },
+          { if: 'flag.azhao_river', text: '你抱阿照到河边的时候说过，这条河往东走，走到头就是海。她从前攒过一笔买船的钱，就想去看一眼。她没有去。' },
+          ...RIVER_DAWN
+        ],
+        goto: 'end_s'
+      },
+      {
+        text: '跳进河里：都让开，水我来顶，天我不管了',
+        tag: '神',
+        if: 'flag.t_sf4b && is.god',
+        effects: ['flag s_god_held'],
+        result: [
+          '你跳进河里，拿后背顶住了水头：“都松手！往海里去！”',
+          { speaker: '贝兰', text: '小李！天！天上那道口子还在裂！你刚才伸手就能捏上！再不捏就捏不上了！' },
+          '你只有两只手。按住了河，就够不着天。',
+          { speaker: '你', text: '那就裂着。算我的。' },
+          '一万五千团光从你身边过去，一个一个冲你点头。阿照停在你面前。',
+          { speaker: '阿照', text: '手上忙着呢？' },
+          { speaker: '你', text: '忙着呢。' },
+          '她替你把脸擦了，她的手是凉的。你腾不出手来抱她，连头也不敢回。她往东走的那一路，是岑九替你看的，他站在堤上，一直报到看不见为止。',
+          '你顶到天亮，城里没有淹死一个人。木匠家的女人推开门，骂谁把水弄到她家门槛上了。',
+          '天上那道口子，已经长到了天边，谁也合不上了。灵从那里往外涌，往后死在它们手里的人，都有你一份。你叫沈砚记下来，他不肯写，你自己写的。',
+          ...RIVER_DAWN
         ],
         goto: 'end_s'
       }
@@ -3608,6 +3821,10 @@ export const SCENES = {
       { if: '!flag.t_end1', text: '那个人抠了一夜的门，天亮死在了门槛上。他就埋在城门左边，坟上的土还是新的。' },
       { if: '!flag.t_end1', speaker: '光·龙裔', text: '上个月问过你们了，今天不用问。救他一个，骑兵冲进来，死的是一城人。' },
       { if: '!flag.t_end1', text: '她是你看着长大的，诺里科手把手教出来的，打仗没有输过。当年诺里科关上桥门，把九百个人留在外面，算的也是这笔账。' },
+      { if: '!flag.t_end1 && flag.s_dead_held', speaker: '光·龙裔', text: '你别瞪我。那年河堤上，你喊的是顶住。一万五千个死人，换了一城活人。' },
+      { if: '!flag.t_end1 && flag.s_dead_freed', speaker: '光·龙裔', text: '你别瞪我。那年河堤上你叫他们松手，淹死了四百一十二个。你年年去木匠湾上坟，还没有去够？' },
+      { if: '!flag.t_end1 && flag.s_dead_asked', speaker: '光·龙裔', text: '你别瞪我。那年河堤上你问了，留下来的三千个，不也没有了？' },
+      { if: '!flag.t_end1 && flag.s_god_held', speaker: '光·龙裔', text: '你别瞪我。那年你也只有两只手，按住了河，就没有按住天。' },
       { if: '!flag.t_end1', text: '有个烧饭的老头推开卫兵，挤到了她面前。八十多了，背驼得像只虾，手里举着一把饭勺。是罗大勺。' },
       { text: '“问过我们没有？”', cls: 'blow', if: '!flag.t_end1' },
       { if: '!flag.t_end1', text: '这句话，是三十二年前你教他的。' },
@@ -3747,6 +3964,7 @@ export const SCENES = {
       { if: "origin == 'hunter'", text: '你教出来的巡夜队也在。夜里碰见灵，先问它叫什么，问不出来才拔刀。' },
       { if: "origin == 'wuhyun'", text: '你的名字早从通敌的册子上划掉了，诺里科自己划的，旁边写着：是我冤枉了{ta}。' },
       { if: 'flag.love_baiwei', text: '白苇蹲在城垛子上，抢了你碗里的蛋。她抢了三十二年。' },
+      { if: '!flag.love_baiwei', text: '白苇坐在城垛子外面，两只脚悬在半空，管你叫小木头。她每年这一夜都来，每年都说是路过。' },
       { if: '!flag.hansu_dead && !flag.love_hansu', text: '韩肃走了七年了。今天站在你左手边的，是他教出来的小个子。' },
       { if: '!flag.hansu_dead && flag.love_hansu', text: '韩肃走了七年了。他的手套缝在你左手的袖口里。' },
       { if: 'flag.hansu_dead', text: '韩肃那双手套，你放在了左手边。那是他从前站的地方。' },
@@ -3755,7 +3973,8 @@ export const SCENES = {
       { speaker: '沈砚', text: '李有田！' },
       { if: 'flag.s_answered_dead', text: '一排新兵站了起来：“在！我替他在！”他们十六七岁，没有见过李有田，只知道他是替{?flag.crossed:罗大勺|你}挨了一刀死的。这一声，三十二年没有断过。' },
       { if: '!flag.s_answered_dead', text: '往年点到这里，没有人应声，静一会儿，接着点下一个。今年有一排新兵站了起来：“在！我替他在！”当年那三百个老兵只剩四十一个，全转过头去看他们，有人捂住了脸。' },
-      '九百个点完，沈砚翻开了那本旧账，接着点送去点灯的兵。翻到一页，八十个名字，全是同一个车官押走的。',
+      '九百个点完，沈砚合上册子，停了一下，念了一个册子上没有的名字：“阿照。”从前是岑九替她答应，他在海边补船，每年这一夜拿锤子在船帮上敲两长一短。他死了二十二年了，如今是你敲。你拿刀柄在城砖上敲完，{?flag.s_dead_freed || flag.s_god_held:东边有风过来，把沈砚的灯吹得晃了三下。|城头上静了好一会儿。}',
+      '沈砚翻开了那本旧账，接着点送去点灯的兵。翻到一页，八十个名字，全是同一个车官押走的。',
       '白天来的那个使者忽然站了起来，手里的碗掉在地上，碎了。',
       { text: '“那个车官，是我爹。”', cls: 'blow' },
       '八万人都看着他。当年平原上，那个车官点着一车火药，想叫五万人打起来，因为打起来就没有人查他的账。',

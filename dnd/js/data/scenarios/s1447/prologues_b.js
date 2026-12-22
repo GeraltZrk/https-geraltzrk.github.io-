@@ -1597,6 +1597,7 @@ export const SCENES = {
       { if: 'flag.x_a102_done', text: '冯椿举火把的手抖得厉害，火星掉在他的新衣服上，烧出一个一个的洞，他也没有拍。' },
       { if: 'flag.x_a102_done', speaker: '朱掌门', text: '烧。剩下的，一个不留。' },
       { if: 'flag.x_a102_done', text: '院子里四十杆枪一起扎了下去。{?flag.yard_saved:只有后院的七个小的，已经在林子里了。|没有一个人跑得出去。}' },
+      { if: 'flag.x_a102_done && is.god', text: '你掰断了离你最近的三杆。枪尖早就顶在每个人的后背上，四十杆是同一下扎下去的，你只有两只手。' },
     ],
     choices: [
       {

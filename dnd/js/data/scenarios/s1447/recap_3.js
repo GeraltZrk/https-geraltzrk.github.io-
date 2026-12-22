@@ -46,7 +46,8 @@ export const RECAP = {
     { if: 'visited.a2v_11b', text: '江流堡破了，你第一个上墙，打倒了堵缺口的朱掌门，' },
     { if: 'visited.a2v_11b && flag.zhu_dead && !flag.crossed', text: '一斧杀了她，' },
     { if: 'visited.a2v_11b && flag.zhu_stone && !flag.crossed', text: '踩着她的背上了马，' },
-    { if: 'visited.a2v_11b && flag.zhu_free && !flag.crossed', text: '放她走了，' },
+    { if: 'visited.a2v_11b && flag.zhu_free && !flag.x_a2v11_order && !flag.crossed', text: '放她走了，' },
+    { if: 'visited.a2v_11b && flag.x_a2v11_order && !flag.crossed', text: '叫她还那次号令，带三十七个孩子从水门走了，' },
     { if: 'visited.a2v_11b', text: '老弱营的大门塌下来，是她拿背扛住的，你抢在基托坎前面守住了里面的人。' },
   ],
   a2v_11b: [
@@ -68,7 +69,13 @@ export const RECAP = {
   ],
 
   // 第三幕 · 雪耻
-  a3v_01: '你在铁匠棚给俘虏钉镣，救下一个要拿去喂猪的织布老太太，看见了基托坎的命令，月底要杀光老弱营里干不动活的人。',
+  a3v_01: [
+    { if: 'flag.x_a3v01_seal', text: '基托坎逼你拿出凭证，你给陆真写了不杀的条子，盖了印，她带六百人放下兵器，当夜全让他杀了，' },
+    { if: 'flag.x_a3v01_reed', text: '基托坎叫你骗陆真放下兵器，你叫她往芦苇里走，他假刻你的印把人喊了回去，六百人死了，只走脱四十一个孩子，' },
+    { if: 'flag.x_a3v01_sat', text: '基托坎叫你骗陆真放下兵器，你坐到她那六百人当中去护着，他叫人把你拖开，全杀了，' },
+    { if: 'flag.x_a3v01_in', text: '第二天他把你公开处死，扣上了黑面具。' },
+    '你在铁匠棚给俘虏钉镣，救下一个要拿去喂猪的织布老太太，看见了基托坎的命令，月底要杀光老弱营里干不动活的人。',
+  ],
   a3v_02: '你教两千个戴镣的俘虏掰脱大拇指褪下镣铐，他们早就认出你是盟主，没有一个人去领赏告发。',
   a3v_03: [
     '静思堂下面有个吸人力气的口子，老盟主沈立雪堵了三百多年，高首座不肯去替，故意输给莫古翁，骗他来坐到死，',
@@ -109,7 +116,7 @@ export const RECAP = {
     { if: 'flag.x_a3v08_stop && !visited.rw_v_01', text: '你拦住了，说三天后要当着三万人审他。' },
   ],
   a3v_09: [
-    '当年送你去死的掌门，戟林、舞镝门、傲山三家让你押上同一条船还了账，船半路漏了，他们招出高首座把问话的人埋在哪里，',
+    '当年送你去死的掌门，戟林、舞镝门、傲山三家让你押上同一条船还了账，高首座的树根钻进船底，差点把船拖沉，他们还是招出了他把问话的人埋在哪里，',
     { if: 'var.yin >= 1', text: '棺材匠宋长生也念了照你的印办事死掉的人。' },
     { if: 'var.yin == 0', text: '棺材匠宋长生的账本上，没有一个人是照你的印死的。' },
   ],
@@ -156,6 +163,9 @@ export const RECAP = {
     { if: 'visited.end_heilang', text: '莫古翁快冻死了，还非要坐满三十天，' },
     { if: 'visited.end_heilang && flag.x_fv04_sun', text: '你把太阳往西拨了半天，把他背了出来，他当了首座。' },
     { if: 'visited.end_heilang && !flag.x_fv04_sun', text: '你骗他说满了，把他背了出来，其实还差半天，他认下这个谎，当了首座。' },
+    { if: 'visited.end_heilang && flag.x_fv04_pig', text: '狼令元帅看出差了半天，你把猪令九千人给了他，换他闭嘴。' },
+    { if: 'visited.end_heilang && flag.v_clause && !flag.v_home4000', text: '狼令元帅看出差了半天，你叫老弱营跟他去扛粮，换他闭嘴，留下了不杀降人的条文。' },
+    { if: 'visited.end_heilang && flag.v_home4000 && !flag.v_clause', text: '狼令元帅看出差了半天，你放老弱营回家，不杀降人的条文没有写成。' },
   ],
   end_heilang: '莫古翁当了首座，拆石堤填死了口子，你回斧柯山过日子，他每年来给你倒茶，{?flag.x_fv04_sun:问你拨走太阳的那半天算不算他守的|问你说不说他差了半天的事}。',
 
@@ -174,7 +184,7 @@ export const RECAP = {
     { if: 'visited.rw_v_05', text: '你当着三万人把他打倒了，大元帅归了你。' },
   ],
   rw_v_05: [
-    '八派和大地精都给你跪下了，只有狼令元帅不服，带一万人坐船要走，',
+    '八派和大地精都给你跪下了，你下令{?flag.x_rwv05_law:先改军法，谁下令杀降人谁偿命|改军法，谁下令杀降人谁偿命}，再熔镣铐，拆堤填口子，还广室城，只有狼令元帅不服，带一万人坐船要走，',
     { if: 'flag.x_rwv05_shot', text: '你盖印放箭，射死了四百一十二个。' },
     { if: 'flag.x_rwv05_let', text: '你放了他，他烧了两个村子，死了三百一十个室利人。' },
     { if: 'flag.x_rwv05_boat', text: '你跳上他的船头，劝回来好几千人。' },
@@ -198,10 +208,14 @@ export const RECAP = {
     { if: "origin == 'deserter' && flag.feud_end", text: '你救了他，跟他打了一架，赢的人背走十块腰牌。' },
     { if: "origin == 'deserter' && flag.feud_truth", text: '你照十个名字喊号拉绳，把他和一船人拉上了岸。' },
   ],
+  rw_v_05c: '石头填到最后一块，沈立雪怕盖不严，不肯起来，你让她离开了坐了三百多年的石头，口子封死，山下坐着等死的人全站了起来。',
   rw_v_06: [
-    { if: 'visited.rw_v_end', text: '你去还广室城，总督不认你，拿四千个老弱挡箭，城里人把他捆了，开了城门，六百个室利人回了家。' },
+    { if: 'visited.rw_v_end', text: '你去还广室城，总督拿四千个老弱挡箭，城里人把他捆了，开了城门，可是你改的军法第一个算到了莫古翁头上，' },
+    { if: 'visited.rw_v_end && flag.x_rwv06_stay', text: '你把他交给摩尼迦，他留下来给一万多个死人刻碑。' },
+    { if: 'visited.rw_v_end && flag.x_rwv06_shut', text: '你硬把他带走，城门从此对你们关上。' },
+    { if: 'visited.rw_v_end && flag.x_rwv06_hand', text: '你拿自己的右手替他还账，往后再也握不住斧子。' },
   ],
-  rw_v_end: '首座和大元帅都是你，你拆了石堤，填死了口子，熔了镣铐，还了广室城，莫古翁跟你回柴门，天天给你劈柴。',
+  rw_v_end: '首座和大元帅都是你，{?flag.x_rwv06_stay:莫古翁留在广室城刻碑，每年给你送一车歪柴|莫古翁跟你回柴门，天天给你劈柴}。',
 
   // 神的改写 · 雪耻
   gd_v_01: [
@@ -220,7 +234,7 @@ export const RECAP = {
     { if: 'flag.gd_v_back', text: '你叫那些兵一人赔出十年的命。' },
   ],
   gd_v_05: [
-    '你说从此谁也不给谁跪，几万人的膝盖都弯不下去了，有个女人想跪在儿子坟前赔不是，',
+    '{?flag.x_gdv05_knelt:你当着几万人给一个老太太跪下，又说从此谁也不给谁跪|你说从此谁也不给谁跪}，几万人的膝盖都弯不下去了，有个女人想跪在儿子坟前赔不是，',
     { if: 'flag.x_gdv05_once', text: '你只为她破了一次例。' },
     { if: 'flag.x_gdv05_hard', text: '你没有答应她。' },
     { if: '!flag.x_gdv05_once && !flag.x_gdv05_hard', text: '你叫狼令元帅替她跪了。' },

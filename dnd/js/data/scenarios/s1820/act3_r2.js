@@ -4,10 +4,15 @@
 const END_a3y_01 = [
   { if: '!flag.mid_bullets', speaker: '礼拜三', text: '（高兴。）很配。（陈述。）它比你别的牙值钱。' },
   { if: '!flag.mid_bullets && flag.mid_trust', text: '吉列姆背过身去拿水。礼拜三凑到你耳边：“（平静。）他今天很勇敢。你别告诉他是我说的。”' },
-  { if: 'flag.mid_bullets', speaker: '木盒里的礼拜三', text: '（高兴。）很配。（陈述。）他那一拳，我还记着。' },
+  { if: 'flag.mid_bullets', speaker: '木盒里的礼拜三', text: '（高兴。）很配。（陈述。）他欠我一句对不起，我还记着。' },
   { if: 'flag.crossed && flag.rt_d', text: '吉列姆说二十九日以前他哪里也不去。你拿绳子把他拴在自己腰上，绳结是他自己打的。' },
   '你舔了舔新牙，还在发酸，酸得一阵比一阵轻。龙飞远了，这次不是来找你的。',
   '这三个礼拜，他一片一片地收走全城的灯。今晚收的是最后一片，圣阿拉莉亚医院。',
+];
+
+// 洗衣房里问话的那个人放过了你，替你引开追兵
+const ASKER_RUNS = [
+  '那个人把赏格往怀里一塞，从后窗翻了出去，边跑边喊：“看见了！那枚铜板是我的！”搜查队全追了过去。',
 ];
 
 const END_a3y_03 = [
@@ -25,7 +30,7 @@ const KNOCK = [
   { if: '!(flag.crossed && flag.rt_t)', speaker: '礼拜三', text: '（陈述。）敲门的是我。（高兴。）你开了一枪，我听见了。那天晚上，只有你想开门。' },
   { if: '!(flag.crossed && flag.rt_t) && !flag.mid_bullets', text: '布拉的下巴动了三次，一个字也没说出来。她把额头抵在它的铁肩膀上，整个人往下滑，它伸手把她架住了。' },
   { if: '!(flag.crossed && flag.rt_t) && flag.mid_bullets', text: '布拉把十一颗子弹倒在手心里，一颗一颗看过去，看完攥紧了，贴在自己的铁下巴上。' },
-  { if: '!flag.crossed', text: '吉列姆手里的咖啡洒了一身。敲门的人是他妻子阿黛拉。她就在这副铁壳子里，给他端了大半年的咖啡。' },
+  { if: '!flag.crossed', text: '吉列姆手里的咖啡洒了一身。敲门的人是他妻子阿黛拉。{?flag.told_adela:你跟他说过一次，他不肯信，今天他信了。|}她就在这副铁壳子里，给他端了大半年的咖啡。' },
   { if: '!flag.crossed', speaker: '礼拜三', text: '（平静。）你别叫那个名字。（高兴。）几块糖？' },
   { if: '!flag.crossed', text: '他说三块。他的眼泪一颗一颗掉进空杯子里，他还装着在喝。从那以后，那个名字他再没有提过。' },
   // 从求真来的：她早就知道了，由她自己对两千人说
@@ -51,12 +56,13 @@ const END_a3y_06 = [
 ];
 
 const END_a3y_07 = [
-  { if: '!(flag.crossed && flag.t_pin)', text: '洛伦特的红宝石大使摸着空荡荡的领口，那枚领针掉进海里了。十年来死了六百年的太后伊奥瑞尔一直住在针里，拿他的嘴说话。他清清嗓子，第一次用自己的声音问你：“我叫什么来着？”' },
+  { if: '!(flag.crossed && flag.t_pin)', text: '洛伦特的红宝石大使摸着空荡荡的领口，那枚领针掉进海里了。死了六百年的太后伊奥瑞尔在针里住了十年，拿他的嘴说话。他清清嗓子，第一次用自己的声音问你：“我叫什么来着？”' },
   { if: 'flag.crossed && flag.t_pin', text: '洛伦特的大使认得你。黑灯那夜，你扯下他领口的红宝石，一脚跺碎了。太后伊奥瑞尔死了六百年，从前一直住在那里面，拿他的嘴说话。这一个月，说话的都是他自己。' },
   { if: 'flag.crossed && flag.t_pin', speaker: '洛伦特大使', text: '这十年我签的每一张纸，都是她签的。你哪天要告她，叫我。我作证。' },
   { if: 'flag.y_five', text: '人都散了，独眼上将没有走。他两个儿子都在舰队里，捞上来一个。他拿那只独眼盯着你，把声音压低了。' },
   { if: 'flag.y_extort', text: '人都散了，独眼上将还坐着没动。他两个儿子都在舰队里，捞上来一个。“我不是帮你，”他说，“我是要那条龙死。”' },
-  { speaker: '独眼上将', text: '城墙上有门屠龙炮，三十年前打下过他。约瑟普那个新副官，拿铁链拦过你们的那个，明天一早就把它献给龙，换自己一条命。你要炮，只有今晚。' },
+  { speaker: '独眼上将', text: '城墙上有门屠龙炮。三十年前在泽拉特，就是它把那条龙从天上打了下来。他逢人就说那是平手。' },
+  { speaker: '独眼上将', text: '约瑟普那个新副官，拿铁链拦过你们的那个，明天一早就把炮献给龙，换自己一条命。你要炮，只有今晚。' },
 ];
 
 const END_a3y_08 = [
@@ -83,7 +89,7 @@ const END_f_y_01 = [
 
 const END_f_y_03 = [
   '青铜龙脸朝上砸进旧斗兽场的正中央，整座城跳了一下。',
-  '别摇从一粒盐长回了巴掌大，坐在你肩膀上，拿脚后跟踢你：“你刚才说停用阿赫特。你没说停多久。”',
+  '别摇从一粒盐长回了{?flag.jar_dimmed:一枚铜板那么高|巴掌大}，坐在你肩膀上，拿脚后跟踢你：“你刚才说停用阿赫特。你没说停多久。”',
   '烟散了。坑里有个声音问：“我数到几了？”',
 ];
 
@@ -113,7 +119,7 @@ const FIGHT_a3y_01 = {
       desc: '掀起一船烂泥',
       check: { skill: 'athletics', dc: 14 },
       success: { text: '你掀翻一条装满河泥的小船，一船烂泥兜头盖下去。两个人满脸只剩牙是白的，拿枪指着对方喊：“别动！”', applyAll: { cond: 'blinded', turns: 1 } },
-      fail: { text: '船太沉，只翻了一半，烂泥全浇在你自己身上。高个子急了：“你别乱动，颜色都变了！”' },
+      fail: { text: '你去掀旁边那条装满河泥的小船。船太沉，只翻了一半，烂泥全浇在你自己身上。高个子急了：“你别乱动，颜色都变了！”' },
     },
   ],
   beats: [{ when: 'foes 1', text: '一个躺下了。剩下的那个看看同伴，又看看你，把麻袋一扔，枪上了膛：“船钱是他垫的！他死了，我上哪里还去？今天非把你扛回去不可！”' }],
@@ -123,14 +129,14 @@ const FIGHT_a3y_01 = {
     text: [
       '两个人并排躺在泥里。高个子举着那张画，胳膊直哆嗦。',
       { speaker: '高个子赏金猎人', text: '能不能……签个名？写上，是你打的。' },
-      '你签了，“{pc}”两个字写完，纸上只剩一团湿印子。你的名字让龙舔走了，签哪里都留不住。他看着那团印子，忽然不笑了，拖着同伴走了。',
+      '你签了。龙舔账那天起，你亲手写的名字就留不住了，墨一干，纸上只剩一团湿印子。他看着那团印子，忽然不笑了，拖着同伴走了。',
     ],
   },
   lose: {
     goto: 'a3y_01',
     text: [
       '麻袋套下来，扎紧，扛上了肩。你在里面听见他们商量，路上要不要卖票。',
-      '走了没几步，肩膀一矮，两个人一齐叫了起来。整条街化成了泥，他们陷到了胸口。有人把麻袋从泥里拖出来，一边拖一边打喷嚏。',
+      '走了没几步，矮个子抄近路，一脚踩进了烂泥塘，两个人陷到了胸口。有人把麻袋拖上岸，解开了口子。',
     ],
     effects: ['hp =1'],
   },
@@ -202,14 +208,24 @@ export const SCENES = {
     first: [
       'date 1820年泪落月21日',
       'companion -bura',
-      'companion +narwen',
-      'companion +guilhem',
-      'flag guil_confessed',
-      { if: 'flag.mid_bullets', then: ['companion -middlesday'], else: ['companion +middlesday'] },
-      'flag y_tooth',
-      'item -bronze_scale',
-      'item +bronze_tooth',
-      'quest q_aakhet stage 2',
+      { if: 'flag.mid_bullets', then: ['companion -middlesday'] },
+    ],
+    // 他从赏金猎人手里脱了身，吉列姆才找到他，才补上牙
+    enter: [
+      {
+        if: 'flag.y_asked && !flag.y_tooth',
+        then: [
+          'companion +narwen',
+          'companion +guilhem',
+          { if: '!flag.mid_bullets', then: ['companion +middlesday'] },
+          'flag guil_confessed',
+          'flag y_tooth',
+          'item -bronze_scale',
+          'item +bronze_tooth',
+          'quest q_aakhet stage 2',
+        ],
+      },
+      { if: 'flag.y_tooth', then: ['loc 舱底区，旧船坞'] },
     ],
     text: [
       // 第一步：脱身
@@ -224,32 +240,47 @@ export const SCENES = {
       { if: '!flag.y_mud', text: '你在烂泥里躲到今天，第一次爬出来找吃的。高个子掏出炭笔，叫你侧过去一点，说他坐了两天船，要画张像带回去吹牛。' },
       { if: '!flag.y_mud', speaker: '矮个子赏金猎人', text: '画快点！画完捆上，挂到市政厅门口，二十九日龙自己来吃！' },
       { if: '!flag.y_mud && !is.god', text: '你张嘴要骂。他手里那盏灯猛地一亮，烫得他直甩手。你这张嘴还是老毛病，一出声，旁边的灯就亮。' },
-      { if: '!flag.y_mud && is.god', text: '你动动小指头就能把他们送回船上。可是高个子画得挺像，你想看他把鼻子画完。' },
+      { if: '!flag.y_mud && is.god', text: '你动动小指头就能把他们送回船上。可是高个子画得挺像，你想看他把鼻子画完。你笑了一声，他手里那盏灯猛地一亮，烫得他直甩手。' },
       { if: '!flag.y_mud', text: '巷口立刻有人喊：“那边有亮！”龙的搜查队提着绳子往这边跑。' },
-      // 第二步：补牙补到一半
-      { if: 'flag.y_mud', text: '法师吉列姆把一把烧红的钳子伸进你嘴里，夹住了你那半颗断门牙。' },
-      { if: 'flag.y_mud', text: '他追了你三条街，跑丢了一只鞋，把你拽进这座旧船坞，插上了门。钳子尖上化着一片青铜鳞，就是{?flag.rt_t:龙掉在你脚边|你从龙身上揪下来}的那片。{?flag.d_freed_cell:黑灯那夜你从牢里放走的一个工人替你们引开了追兵，边跑边喊：“那枚铜板是我的！”|}' },
-      { if: 'flag.y_mud', speaker: '吉列姆', text: '别动！数到六十才能松，松早了连牙根一起掉。补上龙鳞，他一飞近你就牙酸，全城只有你能先知道他来了！一！二！' },
-      { if: 'flag.y_mud', text: '修女娜尔雯拿背顶着门，怀里抱着果酱罐。别摇{?flag.jar_dimmed:替你退掉那个愿，又缩了一半，|}只剩一粒盐那么大，得把耳朵贴在罐口上才听得见她骂人。' },
-      { if: 'flag.y_mud', speaker: '娜尔雯', text: '今天二十一日，还有八天他就来吃你。你的名字还剩最后一画，{?flag.y_got_page:你从楼梯上抢回来的|我摸黑捡回来的}，在我袖子里。那是你手里最后一样东西了。' },
-      { if: 'flag.y_mud && race == \'mechanim\'', text: '你缺的是半颗铜齿。厂里给你补过十几次，每次都掉。吉列姆说这次不会，这次用的是龙。' },
-      { if: 'flag.y_mud && race in [\'orc\',\'half_orc\']', text: '他嫌你别的牙太大，衬得这一颗像奶牙。他就嫌了这一句，手一直没有抖。' },
-      { if: 'flag.y_mud && is.god', text: '你想长几颗牙就长几颗。可是他满头是汗，数得那么认真，你就要他补的这颗。' },
-      { if: 'flag.y_mud', text: '数到十九，门板飞了。二十杆枪冲进来，领头的搜查队长揪着高个子赏金猎人的领子，把画像举到你脸旁边。' },
-      { if: 'flag.y_mud', speaker: '搜查队长', text: '你画的，你认！是不是这个？' },
-      { if: 'flag.y_mud', speaker: '高个子赏金猎人', text: '……不像。我画的那个，嘴里没有钳子。' },
-      { if: 'flag.y_mud', speaker: '搜查队长', text: '那就把钳子拔了，我看看脸！' },
-      { if: 'flag.y_mud', text: '他的手刚碰到钳子，吉列姆喊了起来，嗓子都劈了。' },
-      { if: 'flag.y_mud', speaker: '吉列姆', text: '抓我！十年前宫里烧死三千人的法阵，是我画的！死人的家里凑了三百金冠要我的命，三百！二十四！二十五！' },
-      { if: 'flag.y_mud && !flag.crossed', text: '你嘴里插着钳子，一个字也说不出来。他跟你混了大半年，从来没有提过这件事。' },
-      { if: 'flag.y_mud && !flag.crossed', speaker: '吉列姆', text: '他们骗我说是浇地用的。最后三天我看懂了，我没有喊，我跑了！我老婆还在里面！二十八！' },
-      { if: 'flag.y_mud && !flag.crossed && flag.adela_known && !flag.mid_bullets', text: '礼拜三端着水站在他背后。烧死的人都进了机器，它就是他妻子阿黛拉，你早就看出来了，他还蒙在鼓里。水洒了它一手。' },
-      { if: 'flag.y_mud && flag.crossed && flag.rt_t', text: '这件事他在斗兽场的台上认过一次，挨了一晚上的鞋底和板凳。今天他又喊了一遍，是要叫那二十杆枪从你脸上挪开。' },
-      { if: 'flag.y_mud && flag.crossed && flag.rt_d', text: '图是他画的，礼拜三也是他开车送去磨坊的，西尔卡拉斯在那里把它磨成了十一颗子弹。这两笔账，你一笔都还没跟他算。' },
-      { if: 'flag.y_mud && flag.mid_bullets', speaker: '木盒里的礼拜三', text: '（生气。）我还欠他一拳。（着急。）别让他们抓走，抓走就打不着了。' },
-      { if: 'flag.y_mud', text: '二十杆枪掉过头，全对准了他。他松开钳子，朝枪口走过去，嘴里还在数。钳子挂在你牙上，烫得你眼泪直流。' },
-      { if: 'flag.y_mud', cls: 'blow', text: '你的断牙猛地一酸。龙来了。' },
-      { if: 'flag.y_mud', text: '屋里除了你，谁也不知道。' },
+      // 第二步：拿着赏格来问话的人
+      { if: 'flag.y_mud && !flag.y_tooth', text: '有人一把将你拽进一间塌了顶的洗衣房，反手插上了门，另一只手里攥着你的赏格。' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_d && flag.d_freed_cell', text: '是个工人。黑灯那夜，你从牢里放走了二十个罢工的，他是其中一个。他跑到街上，正好看见你跟着龙飞走。' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_d && flag.d_freed_cell', speaker: '拿赏格的人', text: '你救了我们二十个，转头就把全天下的灯给了龙。我家黑了三个礼拜，孩子整夜地咳。你图什么？' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_d && !flag.d_freed_cell', text: '是关在你隔壁的工人。黑灯那夜你走以后，约瑟普开了枪，二十个人只活下来他一个，胳膊还吊着。' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_d && !flag.d_freed_cell', speaker: '拿赏格的人', text: '是我们叫你抢盒子，别管我们的，这个不怪你。可是你把全天下的灯也给了龙。我那十九个弟兄死了，就换来这个？' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_t', text: '是个鞋匠。斗兽场着火那夜他也在座，骂过你，往你身上扔过铜板。后来那个愿退了，他才明白是你救了三万人。' },
+      { if: 'flag.y_mud && !flag.y_tooth && flag.crossed && flag.rt_t', speaker: '拿赏格的人', text: '我本来想找你道谢。可是你转头就把全天下的灯给了龙，我孙子摸黑摔断了腿。你图什么？' },
+      { if: 'flag.y_mud && !flag.y_tooth && !flag.crossed && flag.y_pia', text: '是来杀过你的那个工人，你缝过他的肚子。他闺女皮娅，死在你停掉罐头厂的那四天里。' },
+      { if: 'flag.y_mud && !flag.y_tooth && !flag.crossed && flag.y_pia', speaker: '拿赏格的人', text: '龙要来吃你，我闺女也活不过来。我就问一句。名字要是还给你，你先停谁家的灯？' },
+      { if: 'flag.y_mud && !flag.y_tooth && !flag.crossed && !flag.y_pia', text: '是个女人，围裙上印着罐头厂的字号。来杀你的刺客里有个工人，是她男人。{?flag.y_sewn_own:那天夜里他没有回家。|他回家说，你到最后也没有问闺女叫什么。}' },
+      { if: 'flag.y_mud && !flag.y_tooth && !flag.crossed && !flag.y_pia', speaker: '拿赏格的人', text: '她叫皮娅，六岁，死在你停掉我们厂的那四天里。我今天就问一句。名字要是还给你，你先停谁家的灯？' },
+      { if: 'flag.y_mud && !flag.y_tooth', text: '门外，搜查队长在喊价：“一个金冠！十个！谁交出来，谁家今晚就有灯！”' },
+      { if: 'flag.y_mud && !flag.y_tooth', text: '那只手已经搭上了门闩，等你一句话。' },
+      { if: 'flag.y_mud && !flag.y_tooth && is.god', text: '门外那些枪伤不着你。这句话你一时答不上来，倒比枪难对付。' },
+      // 第三步：补牙补到一半
+      { if: 'flag.y_tooth', text: '法师吉列姆把一把烧红的钳子伸进你嘴里，夹住了你那半颗断门牙。' },
+      { if: 'flag.y_tooth', text: '他追了你三条街，跑丢了一只鞋，把你拽进这座旧船坞，插上了门。钳子尖上化着一片青铜鳞，就是{?flag.rt_t:龙掉在你脚边|你从龙身上揪下来}的那片。' },
+      { if: 'flag.y_tooth', speaker: '吉列姆', text: '别动！数到六十才能松，松早了连牙根一起掉。补上龙鳞，他一飞近你就牙酸，全城只有你能先知道他来了！一！二！' },
+      { if: 'flag.y_tooth', text: '修女娜尔雯拿背顶着门，怀里抱着果酱罐。别摇{?flag.jar_dimmed:替你退掉那个愿，又缩了一半，|}只剩一粒盐那么大，得把耳朵贴在罐口上才听得见她骂人。' },
+      { if: 'flag.y_tooth', speaker: '娜尔雯', text: '今天二十一日，还有八天他就来吃你。你的名字还剩最后一画，{?flag.y_got_page:你从楼梯上抢回来的|我摸黑捡回来的}，在我袖子里。那是你手里最后一样东西了。' },
+      { if: 'flag.y_tooth && race == \'mechanim\'', text: '你缺的是半颗铜齿。厂里给你补过十几次，每次都掉。吉列姆说这次不会，这次用的是龙。' },
+      { if: 'flag.y_tooth && race in [\'orc\',\'half_orc\']', text: '他嫌你别的牙太大，衬得这一颗像奶牙。他就嫌了这一句，手一直没有抖。' },
+      { if: 'flag.y_tooth && is.god', text: '你想长几颗牙就长几颗。可是他满头是汗，数得那么认真，你就要他补的这颗。龙鳞做的牙，酸起来连神也管不住，全天下就这一样。' },
+      { if: 'flag.y_tooth', text: '数到十九，门板飞了。二十杆枪冲进来，领头的搜查队长揪着高个子赏金猎人的领子，把画像举到你脸旁边。' },
+      { if: 'flag.y_tooth', speaker: '搜查队长', text: '你画的，你认！是不是这个？' },
+      { if: 'flag.y_tooth', speaker: '高个子赏金猎人', text: '……不像。我画的那个，嘴里没有钳子。' },
+      { if: 'flag.y_tooth', speaker: '搜查队长', text: '那就把钳子拔了，我看看脸！' },
+      { if: 'flag.y_tooth', text: '他的手刚碰到钳子，吉列姆喊了起来，嗓子都劈了。' },
+      { if: 'flag.y_tooth', speaker: '吉列姆', text: '抓我！十年前宫里烧死三千人的法阵，是我画的！死人的家里凑了三百金冠要我的命，三百！二十四！二十五！' },
+      { if: 'flag.y_tooth && !flag.crossed', text: '你嘴里插着钳子，一个字也说不出来。他跟你混了大半年，从来没有提过这件事。' },
+      { if: 'flag.y_tooth && !flag.crossed', speaker: '吉列姆', text: '他们骗我说是浇地用的。最后三天我看懂了，我没有喊，我跑了！我老婆还在里面！二十八！' },
+      { if: 'flag.y_tooth && !flag.crossed && flag.adela_known && !flag.mid_bullets', text: '礼拜三端着水站在他背后。烧死的人都进了机器，它就是他妻子阿黛拉，{?flag.told_adela:你喊给他听过，他不肯信|你早就看出来了，他还蒙在鼓里}。水洒了它一手。' },
+      { if: 'flag.y_tooth && flag.crossed && flag.rt_t', text: '这件事他在斗兽场的台上认过一次，挨了一晚上的鞋底和板凳。今天他又喊了一遍，是要叫那二十杆枪从你脸上挪开。' },
+      { if: 'flag.y_tooth && flag.crossed && flag.rt_d', text: '图是他画的，礼拜三也是他开车送去磨坊的，西尔卡拉斯在那里把它磨成了十一颗子弹。{?flag.d_10shot && !flag.d_10miss:他右边肩膀上还缠着布，那是你在山路上打的一枪。挨完了，他嫌你打偏了。|}{?flag.d_10miss:山路上你朝他开过一枪，没有打中，他还怪你打不准。|}{?!flag.d_10shot:山路上你追过那辆车，没有拦下来。从那以后，你今天才又见着他。|}' },
+      { if: 'flag.y_tooth && flag.mid_bullets', speaker: '木盒里的礼拜三', text: '（生气。）他还欠我一句对不起。（着急。）别让他们抓走，抓走就听不着了。' },
+      { if: 'flag.y_tooth', text: '二十杆枪掉过头，全对准了他。他松开钳子，朝枪口走过去，嘴里还在数。钳子挂在你牙上，{?is.god:晃来晃去|烫得你眼泪直流}。' },
+      { if: 'flag.y_tooth', cls: 'blow', text: '你的断牙猛地一酸。龙来了。' },
+      { if: 'flag.y_tooth', text: '屋里除了你，谁也不知道。' },
     ],
     choices: [
       {
@@ -301,8 +332,79 @@ export const SCENES = {
         goto: 'a3y_01',
       },
       {
+        text: '说实话：我当时只想活命，没想到你们',
+        if: 'flag.y_mud && !flag.y_tooth && flag.crossed',
+        effects: ['flag y_asked', 'flag y_answered', 'rep union +1'],
+        result: [
+          '那个人看了你很久，手从门闩上放了下来。',
+          { speaker: '拿赏格的人', text: '总算有一个不说漂亮话的。把灯拿回来。拿不回来，我亲手绑你去领赏。' },
+          ...ASKER_RUNS,
+        ],
+        goto: 'a3y_01',
+      },
+      {
+        text: '告诉人家：二十九日以前，我把账从他肚子里掏出来',
+        if: 'flag.y_mud && !flag.y_tooth && flag.crossed',
+        check: { skill: 'persuasion', dc: 13 },
+        ok: {
+          text: [
+            { speaker: '拿赏格的人', text: '掏出来以后呢？换你来关我家的灯？' },
+            { speaker: '你', text: '你家的灯归你。我只管龙。' },
+            '门闩咔的一声，又插紧了。',
+            ...ASKER_RUNS,
+          ],
+          effects: ['flag y_asked', 'flag y_answered'],
+          goto: 'a3y_01',
+        },
+        fail: {
+          text: [
+            { speaker: '拿赏格的人', text: '你拿什么掏？' },
+            '你卡住了。人家等了三下，拉开门闩，朝外面喊：“在这里！”',
+            '你从后窗跳了出去，头顶上砖渣乱飞，有一块砸在你后脑勺上。',
+          ],
+          effects: ['flag y_asked', { if: '!is.god', then: ['damage 1d6'] }],
+          goto: 'a3y_01',
+        },
+      },
+      {
+        text: '说：谁家的也不停了',
+        if: 'flag.y_mud && !flag.y_tooth && !flag.crossed',
+        effects: ['flag y_asked', 'flag y_answered', 'rep union +1', 'rep charter -1'],
+        result: [
+          { speaker: '拿赏格的人', text: '三个月以前，你怎么不说这句？' },
+          '你答不上来。那只手在门闩上停了很久，放了下来。',
+          { speaker: '拿赏格的人', text: '记着你今天说的。你要是忘了，我还来。' },
+          ...ASKER_RUNS,
+        ],
+        goto: 'a3y_01',
+      },
+      {
+        text: '说实话：谁不交钱还停谁，不然那三千个人活不成',
+        if: 'flag.y_mud && !flag.y_tooth && !flag.crossed',
+        effects: ['flag y_asked', 'rep charter +1'],
+        result: [
+          { speaker: '拿赏格的人', text: '那你跟龙有什么两样？' },
+          { speaker: '你', text: '下次停谁，我先去他家看看，里面有没有孩子。' },
+          '人家没有说好，也没有说不好，拉开门走出去，对搜查队长说，里面是空的，只有老鼠。',
+          '队长不信，一脚踹在门上。你已经从后窗翻了出去。',
+        ],
+        goto: 'a3y_01',
+      },
+      {
+        text: '把身上的钱全掏出来：拿着，别开门',
+        if: 'flag.y_mud && !flag.y_tooth',
+        effects: ['flag y_asked', 'rep union -1', { if: '!is.god', then: ['damage 1d6'] }],
+        result: [
+          '那个人低头看着钱，没有伸手。',
+          { speaker: '拿赏格的人', text: '我问你话，你给我钱。' },
+          '钱袋让人一巴掌打翻在地上。门拉开了，那个人朝外面喊：“在这里！”',
+          '你抓起钱袋从后窗跳了出去，头顶上砖渣乱飞{?is.god:|，有一块砸在你后脑勺上}。',
+        ],
+        goto: 'a3y_01',
+      },
+      {
         text: '一把将他推出去：三百金冠，先付定金',
-        if: 'flag.y_mud',
+        if: 'flag.y_tooth',
         effects: ['gold +30', 'approval guilhem -1'],
         result: [
           '你一脚踹在他后腰上，朝队长摊开手，搓了搓手指头。吉列姆趴在队长脚前，回头看了你一眼，点点头，自己把两只手腕伸了过去。',
@@ -318,8 +420,8 @@ export const SCENES = {
       },
       {
         text: '咬住他的手腕，死也不松口',
-        if: 'flag.y_mud',
-        effects: ['approval guilhem +2', 'damage 1d4'],
+        if: 'flag.y_tooth',
+        effects: ['approval guilhem +2', { if: '!is.god', then: ['damage 1d4'] }],
         result: [
           '你扑上去，连钳子带牙一起咬在他手腕上。他疼得踮起了脚尖。队长拽他的左胳膊，你咬着他的右胳膊，三个人在屋子当中拔河。',
           { speaker: '搜查队长', text: '松口！三百金冠！我分你一半！' },
@@ -333,7 +435,7 @@ export const SCENES = {
       },
       {
         text: '拽住他，把他的手按回钳子上：接着数，数完再说',
-        if: 'flag.y_mud',
+        if: 'flag.y_tooth',
         effects: ['approval guilhem +3'],
         result: [
           '队长把枪管顶在你太阳穴上。你没有看他，只看着吉列姆，伸出两只手，十个指头张开，又张开一次：还有二十下。',
@@ -369,7 +471,7 @@ export const SCENES = {
       { if: '!flag.y_02b && origin == \'unowned\'', text: '尼诺站到医生右手边，把针一根一根穿好线。它是你的爱人，编号七八三，十年前烧死在宫里，进了机器。它多穿了一根，备着。' },
       { if: '!flag.y_02b && origin == \'karshyr\'', text: '苏拉守在门口，胳膊抬着，对准了街。它是你娘，编号九十一，当年是炮手，十年前烧死在宫里，进了机器。' },
       { if: '!flag.y_02b && class in [\'cleric\',\'paladin\',\'druid\']', text: '你把手按在小波额头上，把会的祷词全念完了。血慢了一点，没有停。医生说：“别停，接着念，念到我缝完。”' },
-      { if: '!flag.y_02b', text: '你想许个愿。别摇隔着罐子骂你：许愿要旁边有一块活的魔晶，方圆三里一块也不剩，喊破嗓子也是白喊。' },
+      { if: '!flag.y_02b', text: '你想许个愿。别摇隔着罐子骂你：许愿得烧一块魔晶，方圆三里只剩机器胸口里的那些。里面都住着人，烧一块就死一个。' },
       { if: '!flag.y_02b', text: '你手里只有名字的最后一笔。它还认你，按在哪盏灯上，哪盏灯就亮，用完就没了。吉列姆一把按住你的手。' },
       { if: '!flag.y_02b', speaker: '吉列姆', text: '全城都黑着！你一点，就这一扇窗是亮的，搜查队五分钟就到！你别点，躲在黑里，他们找不着你，你今晚还能活。' },
       { if: '!flag.y_02b && is.god', text: '你一根手指头就能把血止住。你先替小波把命吊着，他死不了。剩下的你不急，你想看看今晚都有谁会来。' },
@@ -377,8 +479,8 @@ export const SCENES = {
       { if: 'flag.y_02b', text: '门板晃了三下，门框上的灰直往下掉。搜查队到了，二十个人，领头的拿枪托砸门。' },
       { if: 'flag.y_02b', speaker: '搜查队长', text: '开门！龙说了，哪里有亮，那张嘴就在哪里！再不开我放火了！' },
       { if: 'flag.y_02b', text: '台子上还有最后几针。医生头也不抬：“谁也别碰我胳膊。”波佩抄起了擀面杖，擀面杖在他手里直抖。' },
-      { if: 'flag.y_02b && flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || flag.w_nodeath || flag.saved_tilly_1 || flag.line7_owe)', text: '娜尔雯趴在窗缝上往外看，脸色变了：“后面又来了一拨人，比他们多。整座城就这一盏灯，都是照着它来的。”她揉了揉眼睛，“{?flag.y_fleet_towed:怎么还有人扛着船桨？|他们手里没有棍子。}”' },
-      { if: 'flag.y_02b && !(flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || flag.w_nodeath || flag.saved_tilly_1 || flag.line7_owe))', text: '娜尔雯趴在窗缝上数了数人头：“二十个。后面没有别人了。后门通着洗衣房。”' },
+      { if: 'flag.y_02b && flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || (flag.w_nodeath && !flag.y_sewn_own) || flag.saved_tilly_1 || flag.line7_owe)', text: '娜尔雯趴在窗缝上往外看，脸色变了：“后面又来了一拨人，比他们多。整座城就这一盏灯，都是照着它来的。”她揉了揉眼睛，“{?flag.y_fleet_towed:怎么还有人扛着船桨？|他们手里没有棍子。}”' },
+      { if: 'flag.y_02b && !(flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || (flag.w_nodeath && !flag.y_sewn_own) || flag.saved_tilly_1 || flag.line7_owe))', text: '娜尔雯趴在窗缝上数了数人头：“二十个。后面没有别人了。后门通着洗衣房。”' },
     ],
     choices: [
       {
@@ -388,7 +490,7 @@ export const SCENES = {
         result: [
           '你把那一笔按在灯罩上，说：“点上。”整张台子亮得没有影子。',
           { speaker: '医生', text: '线。' },
-          '谁也没有再说别的，只有针和剪子响。你看着自己的指头，墨没了。从今天起，天下没有一个字证明你叫{pc}。',
+          '谁也没有再说别的，只有针和剪子响。你看着自己的指头，墨没了。账上最后一笔你的名字用完了，从今天起，再没有一盏灯肯听你的话。',
           '街对面的狗先叫了起来，然后是哨子。',
         ],
         goto: 'a3y_02',
@@ -400,7 +502,7 @@ export const SCENES = {
         ok: {
           text: [
             '你举着蜡烛站了三个钟头。蜡油顺着手背往下淌，你不敢动，一动影子就晃，影子一晃，医生就停针。',
-            '最后一根血管扎住了。医生直起腰，这才看见你的手背上结了一层白蜡，揭下来，连着皮。小波的脸有了颜色。',
+            '最后一根血管扎住了。医生直起腰，这才看见你的手背上结了一层白蜡，{?is.god:揭下来是一只手的样子|揭下来，连着皮}。小波的脸有了颜色。',
             '蜡烛光从窗缝漏了出去。哨子响了。',
           ],
           effects: ['flag y_02b', 'flag y_stroke_kept'],
@@ -423,12 +525,12 @@ export const SCENES = {
         check: { skill: 'athletics', dc: 15 },
         ok: {
           text: [
-            '你从巷口扑出去，一头撞翻了提灯的那个，抱着灯就跑。二十个人在后面追，有一枪擦破了你的耳朵。',
+            '你从巷口扑出去，一头撞翻了提灯的那个，抱着灯就跑。二十个人在后面追，{?is.god:有一枪打在你耳朵上，弹飞了|有一枪擦破了你的耳朵}。',
             '你跳过三道篱笆，把灯挂在台子上方。医生抬头看了一眼，灯罩上还印着龙的爪印。',
             { speaker: '医生', text: '谁的灯都行。线。' },
             '你名字的最后一笔还在兜里。可是那二十个人，是你自己领到医院门口来的。',
           ],
-          effects: ['damage 1d8', 'flag y_relit', 'flag y_stroke_kept', 'flag y_02b'],
+          effects: [{ if: '!is.god', then: ['damage 1d8'] }, 'flag y_relit', 'flag y_stroke_kept', 'flag y_02b'],
           goto: 'a3y_02',
         },
         fail: {
@@ -444,7 +546,7 @@ export const SCENES = {
       },
       {
         text: '拉开门，叫他们看看门口都站着谁',
-        if: 'flag.y_02b && (flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || flag.w_nodeath || flag.saved_tilly_1 || flag.line7_owe))',
+        if: 'flag.y_02b && (flag.y_relit && (flag.crossed || flag.y_mage_fair || flag.y_sewn || flag.y_fleet_towed || flag.y_sil_coat || (flag.w_nodeath && !flag.y_sewn_own) || flag.saved_tilly_1 || flag.line7_owe))',
         effects: ['flag y_crew'],
         result: [
           '你拉开门。搜查队的二十根棍子对着你。他们背后，半条街的人对着他们。',
@@ -453,12 +555,12 @@ export const SCENES = {
           { if: 'flag.y_fleet_towed', text: '一群洛伦特水兵扛着一条船桨挤了过来。秋天他们四十条船灭了灯，漂在海上，是你叫渔船拖回来的。领头的把船桨往地上一顿，没说别的。' },
           { if: 'flag.y_sewn', text: '秋天来杀过你的刺客头子撩起衣服，让搜查队看他肚子上那条蜈蚣似的疤。' },
           { if: 'flag.y_sewn', speaker: '刺客头子', text: '{ta}缝的。我捅了{ta}，{ta}给我缝上了。谁碰{ta}？' },
-          { if: 'flag.w_nodeath && !flag.y_sewn', speaker: '刺客头子', text: '那天夜里{ta}许了个愿，谁也死不了。我这辈子就那一夜没死成。欠着呢。' },
-          { if: 'flag.y_sil_coat', text: '军火商西尔卡拉斯从人堆里走出来，两只蓝手端着一杯水，一滴也没洒。你把他拍卖得只剩一件外套，那件外套是你准他穿走的。' },
+          { if: 'flag.w_nodeath && !flag.y_sewn && !flag.y_sewn_own', speaker: '刺客头子', text: '那天夜里{ta}许了个愿，谁也死不了。我这辈子就那一夜没死成。欠着呢。' },
+          { if: 'flag.y_sil_coat', text: '军火商西尔卡拉斯从人堆里走出来，两只蓝手端着一杯水，一滴也没洒。黑灯那夜他抢回了磨坊，龙收走了魔晶，磨盘一圈也没有转。你把他拍卖得只剩一件外套，那件外套是你准他穿走的。' },
           { if: 'flag.y_sil_coat', speaker: '西尔卡拉斯', text: '你让我倒过一杯水。这杯，我自己愿意倒。' },
           { if: 'flag.line7_owe', text: '七号线的机器从后面走上来，一台挨一台，把路堵死了。“（陈述。）{ta}替我们垫过租金。（平静。）我们来还。”' },
           { if: 'flag.saved_tilly_1 && flag.tilly_dead', text: '墙头上蹲着几个小鼓手，最大的不到十四岁，是蒂利教出来的。“她说过，”最小的那个喊，“队长救过她！”' },
-          { if: 'flag.crossed && flag.rt_d', text: '铸炉街的机器来了一百多台，胸口的牌子上写的都是人名。你在台子上问过它们一个一个叫什么。' },
+          { if: 'flag.crossed && flag.rt_d', text: '铸炉街的机器来了一百多台，胸口的牌子上写的都是人名。秋天你在铁桥上，拿自己换过它们四百台。' },
           { if: 'flag.crossed && flag.rt_t', text: '斗兽场里跑出来的人来了一街。火从座位下面冒上来那天，是你把他们赶走的，他们回去想了三个礼拜，想明白了。' },
           '搜查队长数了数自己的人，又数了数后面的人，把帽子往下拉了拉。',
           { speaker: '搜查队长', text: '走错门了。' },
@@ -619,7 +721,7 @@ export const SCENES = {
       {
         text: '一斧子砍断缆绳：你丈夫三百年没回来，咱们去找他！',
         if: '!flag.a3y_03_open',
-        effects: ['flag a3y_03_open', 'damage 1d4', 'rep church -1'],
+        effects: ['flag a3y_03_open', { if: '!is.god', then: ['damage 1d4'] }, 'rep church -1'],
         result: [
           '你抡起斧子，三下砍断了第一根缆绳。整条街晃了一下，慢慢离了岸。',
           '一只花盆擦着你的耳朵砸在地上，跟着是第二只，第二只没擦过去。公爵夫人在楼上喊：“强盗！我记住你了！”喊完，她把梳妆台上的望远镜拿了出来。',
@@ -646,7 +748,7 @@ export const SCENES = {
         result: [
           '副官点着了第一门炮。你趴在船头，伸长胳膊，把那一笔按上了锁，说：“停用。”',
           '锁芯咳嗽了一声，开了。铁链一节一节滑进水里，船头往下一沉，炮弹从你后脑勺上面飞过去，打下来一床晾着的被子。',
-          '指头上的墨也没了。你叫{pc}，天下再没有一张纸能证明。吉列姆把自己的手套摘下来给你戴上，说指头光着难看。',
+          '指头上的墨也没了。账上最后一笔你的名字用完了，再没有一盏灯肯听你的话。吉列姆把自己的手套摘下来给你戴上，说指头光着难看。',
           ...END_a3y_03,
         ],
         goto: 'a3y_04',
@@ -729,6 +831,7 @@ export const SCENES = {
       '你背后的房子上挤着十万人，没有水，也没有面包。天黑以前上不了岸，龙回来看见海上这么一大片，一口就够了。',
       // 本线：蒂利已死
       { if: 'flag.tilly_dead', text: '十五岁的小鼓手蒂利死的那天夜里，布拉把公司的徽章扔在你脚下，走了。她说，等你站到城墙上，当着全军喊出这个孩子的名字，她再听你说话。' },
+      { if: 'flag.tilly_dead', text: '黑灯那夜她拽着你跑，叫你一起去救机器。你掰开她的手，自己躲了起来。她一个人在地窖门口守到天亮，四百台机器一台也没有丢。' },
       { if: 'flag.tilly_dead && flag.y_grave', text: '她腰上别着一对新鼓槌，是你放在坟上的那对。她看着你，枪口先低了一寸。' },
       { if: 'flag.tilly_dead && flag.y_bura_duel', speaker: '墙上的老兵', text: '{ta}上次挨了你一刀，没还手！让{ta}说！' },
       { if: 'flag.tilly_dead && flag.y_names_steps', text: '墙垛后面站起来一个老头。他女儿烧死在宫里，你在公司台阶上当面念过她的名字：“{ta}念过十一个！让{ta}把第十二个念完！”' },
@@ -799,16 +902,17 @@ export const SCENES = {
       },
       {
         text: '解开衣服站着：开枪吧，打完让船靠岸',
-        effects: ['damage 2d6', 'flag bura_back', 'flag bura_healed', 'companion +bura', 'approval bura +2', { if: 'flag.bura_close', then: ['flag love_bura'] }],
+        effects: [{ if: '!is.god', then: ['damage 2d6'] }, 'flag bura_back', 'flag bura_healed', 'companion +bura', 'approval bura +2', { if: 'flag.bura_close', then: ['flag love_bura'] }],
         result: [
           '她真的开了。',
-          '子弹从你肩膀穿了过去，你一屁股坐在跳板上。布拉扔了枪，从城墙上连滚带爬地跑下来，拿手捂住那个洞。',
+          { if: '!is.god', text: '子弹从你肩膀穿了过去，你一屁股坐在跳板上。布拉扔了枪，从城墙上连滚带爬地跑下来，拿手捂住那个洞。' },
+          { if: 'is.god', text: '子弹打在你肩膀上，扁了，当的一声掉在跳板上。布拉扔了枪，从城墙上连滚带爬地跑下来，扒开你的领子找那个洞，找了三遍也没有找着。' },
           { speaker: '布拉', text: '你怎么不躲！你躲啊！你平时不是挺会躲的吗！' },
-          { if: 'flag.tilly_dead', text: '你疼得直抽气，把鼓塞到她怀里：“蒂利·铁颌。她跟的是你的姓，刻在里面了。灯是我停的，是我杀的。”她捂着你的那只手，抖得比你厉害。' },
+          { if: 'flag.tilly_dead', text: '你{?is.god:|疼得直抽气，}把鼓塞到她怀里：“蒂利·铁颌。她跟的是你的姓，刻在里面了。灯是我停的，是我杀的。”她按着你肩膀的那只手，抖得厉害。' },
           { if: 'flag.tilly_dead', speaker: '布拉', text: '你怎么不早说……你早说，我就不开枪了。' },
-          { if: '!flag.tilly_dead', text: '蒂利把鼓往她头上一扣，拿鼓槌打她的背：“你打队长！你真打啊！”布拉由着她打，手一直捂着那个洞，没有松。' },
+          { if: '!flag.tilly_dead', text: '蒂利把鼓往她头上一扣，拿鼓槌打她的背：“你打队长！你真打啊！”布拉由着她打，手一直捂着你的肩膀，没有松。' },
           { if: '!flag.tilly_dead', speaker: '你', text: '黑灯那天夜里，我该跟你说一声。' },
-          { if: 'flag.love_bura', text: '她拿那只铁手碰了碰你的铜牙：“硌人。”说完脸没有让开。{?flag.tilly_dead:她忽然又说：“我本来想问问她，将来跟你姓，还是跟我姓。”说完，眼泪掉在你的伤口上，疼得你一激灵。|蒂利在旁边捂住了眼睛，手指头张得老大。}' },
+          { if: 'flag.love_bura', text: '她拿那只铁手碰了碰你的铜牙：“硌人。”说完脸没有让开。{?flag.tilly_dead:她忽然又说：“我本来想问问她，将来跟你姓，还是跟我姓。”说完，眼泪掉在你肩膀上，很烫。|蒂利在旁边捂住了眼睛，手指头张得老大。}' },
           ...KNOCK,
           ...END_a3y_04,
         ],
@@ -859,6 +963,7 @@ export const SCENES = {
       { if: 'flag.y_05_told', speaker: '德希尔德', text: '我三千年没给谁买过靴子。掌柜问我几码，我说不上来，只好回去，把你踩的那个脚印连泥带雪铲走，端到他柜台上。{?origin == \'lorent\':|后来你搬了家，我又找了好几天。}' },
       { if: 'flag.y_05_told', text: '你恨了他将近一个月。枪还在你手里，你忽然不知道该往哪里指。他倒像想起了别的事，拿爪子敲了敲瓦片。' },
       { if: 'flag.y_05_told', speaker: '德希尔德', text: '还有一件，白送你。那天皇帝下令点火，嗓子是个老太婆的。洛伦特那个死了六百年的太后，伊奥瑞尔，住在红宝石里，拿皇帝的嘴说的话。我在屋顶上听得清清楚楚。' },
+      { if: 'flag.y_05_told && flag.crossed', speaker: '德希尔德', text: '再白送你一件。德希尔德是我在军队里用的名字，我的真名叫阿赫特。你要停用我，得喊真名。' },
       { if: 'flag.y_05_told && origin == \'karshyr\'', text: '你指着他胸口那个旧弹孔：“这是我娘打的。”他愣住了，低头看了看那个洞，又看了看你：“那你更该长胖点。”' },
       { if: 'flag.y_05_told && is.god', text: '你伸手摸了摸他的翅膀根，三十年的旧伤，还歪着。你能治好它。他往后一缩：“别。你治好了，我就欠你的。我欠不起。”' },
       { if: 'flag.y_05_told', text: '他把外套扣好，站了起来。整条街的瓦都响了一声。' },
@@ -872,7 +977,7 @@ export const SCENES = {
           '枪响了。子弹从他后脑勺上弹出去，掉进了海里，扑通一声。',
           '他连头也没有回。楼上有个孩子醒了，哇哇地哭。',
           { speaker: '德希尔德', text: '小声点。刚哄睡的。' },
-          '你们俩谁也没动，等楼上那个孩子慢慢不哭了，他才把最后两个眼穿完，把靴子放在你脚边。',
+          '你们俩谁也没动，等楼上那个孩子慢慢不哭了，他才把最后两个眼穿完，把靴子放在你脚边。你那双旧的掉了底，你换上新的，合脚。',
         ],
         goto: 'a3y_05',
       },
@@ -896,7 +1001,9 @@ export const SCENES = {
           '你抢过靴子，抡圆了胳膊扔出去。他想也没想就跟着跳了下去，浪打上来三层楼高，浇了你一身。',
           '过了一会儿，他叼着靴子爬了上来。三千岁的龙，浑身滴水，气得直哆嗦。',
           { speaker: '德希尔德', text: '四个金冠一双！你知道我怎么跟掌柜讲的价吗！' },
-          '他坐下来，把靴子倒过来控水，控出来一条小鱼。他把鱼吃了。',
+          '他坐下来，把靴子倒过来控水，控出来一条小鱼。他把鱼吃了，一把按住你的脚，把湿靴子硬套了上去。',
+          { speaker: '你', text: '湿的！' },
+          { speaker: '德希尔德', text: '谁扔的谁穿！你旧的那双连底都没有了！' },
         ],
         goto: 'a3y_05',
       },
@@ -981,11 +1088,11 @@ export const SCENES = {
     text: [
       // 从护民来的：西尔卡拉斯先到
       { if: 'flag.mid_bullets && !flag.y_06_sil', text: '“剩下那些芯核，我给你打八折。”军火商西尔卡拉斯坐在公爵夫人的厨房里，两只蓝手捧着茶杯，枪就放在碟子旁边。' },
-      { if: 'flag.mid_bullets && !flag.y_06_sil', text: '就是这双手，把礼拜三推上了磨盘，磨成十一颗子弹。龙收走了全天下的灯，他的磨坊停了，他来找你合伙。' },
+      { if: 'flag.mid_bullets && !flag.y_06_sil', text: '就是这双手开的磨盘，把礼拜三磨成了十一颗子弹。龙收走了全天下的灯，他的磨坊停了，他来找你合伙。' },
       { if: 'flag.mid_bullets && !flag.y_06_sil', speaker: '西尔卡拉斯', text: '我妹妹罗莎就在那堆芯核里，我找了十年，一颗一颗地找。你开个价，咱们谁也别提以前。' },
       { if: 'flag.mid_bullets && !flag.y_06_sil', text: '你兜里的小木盒自己弹开了。十一颗子弹一齐开了口。' },
       { if: 'flag.mid_bullets && !flag.y_06_sil', speaker: '木盒里的礼拜三', text: '（高兴。）早上好。' },
-      { if: 'flag.mid_bullets && !flag.y_06_sil', text: '茶杯从他手里掉了下去。这个声音他认得，它走上磨盘以前，还跟他说过谢谢。他的枪离你比离他近。' },
+      { if: 'flag.mid_bullets && !flag.y_06_sil', text: '茶杯从他手里掉了下去。这个声音他认得，它走上磨盘以前跟他讲过价，拿自己一个换下了十一个人。他的枪离你比离他近。' },
       // 第一步：信、门和火柴
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', text: '共和国元首雷昂扛着一只会骂人的麻袋爬上你的船，往厨房地上一扔：“十年前锁宫门的凶手，我给你送来了。”' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', text: '麻袋里是他亲弟弟约瑟普将军。十年前，宫里烧死了三千人，西门就是约瑟普拿铁链从外面锁上的。' },
@@ -993,6 +1100,7 @@ export const SCENES = {
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', text: '你抢先插上了厨房的门。第一下砸过来，门闩就弯了。{?flag.rean_door:雷昂差点跳起来：“别锁！门别锁！”|}外面在喊：“把凶手交出来！”' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', speaker: '雷昂', text: '交给他们吧！人是我抓的，跟我没关系了！龙今晚要收走半座共和国，我只要你一张床！' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper && flag.y_rean_hired', speaker: '雷昂', text: '还有，秋天我雇了四个刺客来杀你，这个我赔礼。八十金冠，我也没找你报销。' },
+      { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper && flag.y_sewn_own', speaker: '雷昂', text: '{?flag.w_nodeath:那四个人一个也没有回来，尾款我还留着。|那四个人只回来了两个，尾款我照付了。}' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', text: '麻袋让人从里面咬出一个洞。约瑟普钻出来，朝雷昂脸上啐出一封信，抓起灶台上的火柴，一把夹住来厨房找吃的小波，撞进了隔壁的火药间。门从里面插上了。' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', speaker: '约瑟普', text: '我有火柴！有十六桶火药！还有波佩的儿子！叫外面那些人退回去，谁撞门我就点！' },
       { if: '(!flag.mid_bullets || flag.y_06_sil) && !flag.y_06_paper', text: '楼上还睡着十万人。外面一下子不砸了。小波肚子上的线还没拆，他在里面喊：“他手抖得厉害！你们别吓他！”' },
@@ -1096,7 +1204,7 @@ export const SCENES = {
         check: { skill: 'sleight', dc: 15, mods: [{ if: 'background in [\'criminal\',\'urchin\']', n: 2, why: '你从小手就快' }, { if: 'race == \'goblin\'', n: 1, why: '你个头小，他没看见你' }] },
         ok: {
           text: [
-            '你从他脚边钻了出来，火柴正着着。你来不及用手，一口咬住了火苗。铜牙嗤的一声，灭了，嘴里冒出一股青烟。',
+            '你从他脚边钻了出来，{?is.god:第四根火柴你让他划着了。你懒得用手|火柴正着着。你来不及用手}，一口咬住了火苗。铜牙嗤的一声，灭了，嘴里冒出一股青烟。',
             { speaker: '约瑟普', text: '你……你把火吃了？' },
             '小波趁这一下抽开了门闩。三百个人举着刀站在外面，看见你嘴里冒烟，全愣住了。',
             '兄弟俩一齐躲到你背后，抢着跟你要纸，生怕对方先写。',
@@ -1134,7 +1242,7 @@ export const SCENES = {
         result: [
           '他们没有动刀。兄弟俩跪在甲板上，一家一家的人走过来，报一个死人的名字，兄弟俩跟着念一个。',
           '约瑟普念到后来只剩气声。雷昂念错了一个，那家的小女儿走到他面前，把名字又说了一遍，说得很慢，他跟着她学。',
-          '念完天都快亮了。两张认罪书当天早上贴满了全城，抄的人有几百个，没有一个收了钱。',
+          '念完已经是后半夜了。两张认罪书第二天贴满了全城，抄的人有几百个，没有一个收了钱。',
           ...END_a3y_06,
         ],
         goto: 'a3y_07',
@@ -1160,7 +1268,8 @@ export const SCENES = {
     title: '联合舰队',
     loc: '海上，燃烧的联合舰队',
     art: 'ev_dragon_attack',
-    first: ['damage 1d6'],
+    first: [{ if: '!is.god', then: ['damage 4d6'] }],
+    enter: [{ if: 'flag.y_07_sea', then: ['loc 精灵坞，公爵夫人的厨房'] }],
     text: [
       // 第一步：旗舰的炮位
       { if: '!flag.y_07_sea', text: '旗舰的炮对准了云里的龙，你扑上去抢火绳，掐灭一根，他们又点上一根。' },
@@ -1178,7 +1287,7 @@ export const SCENES = {
       { if: '!flag.y_07_sea && is.god', text: '晚了半步。白光顺着桅杆劈在你身上。你替小水兵全接住了，从头麻到脚，有点痒。你怀里的孩子一根头发也没烧着。' },
       { if: '!flag.y_07_sea', cls: 'blow', text: '旗舰在你脚下断成了两截。' },
       { if: '!flag.y_07_sea', text: '你从水里冒出头，怀里还夹着那个小水兵。龙从舰队这头飞到那头，走了一个来回。一百多条船，只剩下桅杆尖。' },
-      { if: '!flag.y_07_sea', text: '公爵夫人开着整条街赶到，从三楼甩下一条床单，把你们两个兜上了精灵坞的屋顶。龙贴着烟囱飞了过来，歪着头看你冒烟的头发。' },
+      { if: '!flag.y_07_sea', text: '公爵夫人开着整条街赶到，从三楼甩下一条床单，把你们两个兜上了精灵坞的屋顶。龙贴着烟囱飞了过来，歪着头看你{?is.god:|冒烟的头发}。' },
       { if: '!flag.y_07_sea', speaker: '德希尔德', text: '怎么劈着你了？没看见，对不住。不到二十九日，这一下不算。你往左边靠靠，水里还有活的，我再来一趟。' },
       { if: '!flag.y_07_sea', text: '水里全是人，火在水面上漂。几万个声音一起喊，喊的都是娘。五个使臣抱着同一根桅杆，胖公使还搂着他的枕头。龙在远处慢慢拐弯。' },
       { if: '!flag.y_07_sea && race == \'harpy\'', text: '你扑下去抓起一个水兵，扔在屋顶上，又扑下去抓第二个。抓到第六个，你的翅膀尖着了火，在海里蘸了一下，接着抓。' },
@@ -1230,11 +1339,11 @@ export const SCENES = {
         },
       },
       {
-        text: '把船停在火圈外面，朝水里的使臣喊：先签字，再上船',
+        text: '把船停在火圈外面，朝水里的使臣喊：先签每年交一成的字据，再上船',
         if: '!flag.y_07_sea',
         effects: ['flag y_07_sea', 'flag y_extort', 'gold +100', 'rep union -2', 'rep charter +2'],
         result: [
-          '五个使臣抱着桅杆，在水里抢一支笔。纸上全是盐水，写一个字洇一个字。女账房签完，把自己的钱袋也扔了上来，不肯看你。',
+          '字据上写着：账哪天回到你名下，他们每年就交你一成魔法。五个使臣抱着桅杆，在水里抢一支笔。纸上全是盐水，写一个字洇一个字。巨魔湾的女账房签完，把自己的钱袋也扔了上来，不肯看你。',
           '你喊“还差一个”的时候，旁边水里有个年轻的水兵也在喊，喊的是哥。龙的第二趟到了，海面一亮，那边没有声音了。',
           '公爵夫人把一直攥着的桌布放下了：“五张纸。你数数，够不够？”',
           '后半夜火灭了，你们才靠过去捞剩下的人。',
@@ -1274,7 +1383,7 @@ export const SCENES = {
         effects: ['flag y_07_sea', 'flag y_five', 'rep union +1'],
         result: [
           '水已经没到了胸口，底舱里七十个人还锁在长凳上。你差一点也坐在那里，你爹把你卖了四百金冠。你抡起锤子，一把锁一把锁地砸。',
-          { speaker: '水里的女账房', text: '先救我！我出五百！' },
+          { speaker: '水里的巨魔湾女账房', text: '先救我！我出五百！' },
           { speaker: '你', text: '排队！' },
           '最后一把锁砸开，七十个人扶着你浮了上来，顺手把五个使臣也捞了。女账房盯着你手里那把锤子，从怀里掏出五百金冠的支票，泡烂了，她还是塞给了最后出来的那个奴隶。',
         ],
@@ -1315,7 +1424,7 @@ export const SCENES = {
           '老水手长趴在窗台上往下看。一秒。两秒。他把刀一扔，骂了一句娘，自己跳了下去。',
           '两个人湿淋淋地让床单拖了上来。老水手长跪在地上，一下一下按胖公使的肚子，一边按一边哭，喊的是他弟弟的名字。',
           { speaker: '胖公使', text: '咳……笔。给我笔。' },
-          { if: 'flag.y_five', text: '他趴在自己吐出来的海水里写：每年一成，交给你。五国再养淹死的人家，养到孩子长大。那四个使臣排着队签在他后面，没有一个人还价。' },
+          { if: 'flag.y_five', text: '他趴在自己吐出来的海水里写：账一回到你名下，每年交你一成魔法。五国再养淹死的人家，养到孩子长大。那四个使臣排着队签在他后面，没有一个人还价。' },
           { if: 'flag.y_extort', text: '他把五张字据要了过去，每一张后面都添了一行：另养淹死的人家，养到孩子长大。他说前面那一成他还得回去商量，这一行不用商量。' },
           ...END_a3y_07,
         ],
@@ -1324,16 +1433,16 @@ export const SCENES = {
       {
         text: '把自己的脖子送到刀口上：要扔，先扔我',
         if: 'flag.y_07_sea && flag.y_five',
-        effects: ['rep charter +1', 'damage 1d4'],
+        effects: ['rep charter +1', { if: '!is.god', then: ['damage 1d4'] }],
         result: [
-          '你一把推开胖公使，自己站到了刀前面。刀尖收不住，扎进你胸口半寸。',
+          '你一把推开胖公使，自己站到了刀前面。刀尖收不住，{?is.god:扎在你胸口上，断了|扎进你胸口半寸}。',
           { speaker: '老水手长', text: '你护着他干什么！' },
           { speaker: '你', text: '今天晚上死够了！' },
           '刀掉在地上。他抱住你，嚎得整栋楼都听得见。公爵夫人盛了一碗汤塞给他，又盛了五碗，咣咣咣墩在五个使臣面前。没有人敢喝。',
           { speaker: '胖公使', text: '笔。' },
           { speaker: '你', text: '没有人逼你们。' },
           { speaker: '胖公使', text: '所以才要笔。' },
-          '每年一成，交给你，五个人都签了。胖公使签完，把那三枚金冠的欠条从怀里掏出来，放进嘴里，嚼碎咽了。',
+          '字据上写着，账一回到你名下，每年交你一成魔法，五个人都签了。胖公使签完，把那三枚金冠的欠条从怀里掏出来，放进嘴里，嚼碎咽了。',
           ...END_a3y_07,
         ],
         goto: 'a3y_08',
@@ -1347,7 +1456,7 @@ export const SCENES = {
           { speaker: '胖公使', text: '我……我没问。他叫我老爷。' },
           '老水手长的刀抖了半天，没有扎下去。他松开手，蹲在地上，把名字说了一遍：“他叫贝尼。”',
           '胖公使爬到案板旁边，找了张纸，第一行写的是贝尼。他一边写一边念，念错了，老水手长教他，教了三遍。',
-          '贝尼下面写的是：每年一成，交给你。五国再养淹死的人家，养到孩子长大。五个使臣挨个签了字{?flag.y_signed5:。胖公使当街撕过一张，这张他拿袖子擦干了，吹了又吹|}。',
+          '贝尼下面写的是：账一回到你名下，每年交你一成魔法。五国再养淹死的人家，养到孩子长大。五个使臣挨个签了字{?flag.y_signed5:。胖公使当街撕过一张，这张他拿袖子擦干了，吹了又吹|}。',
           '老水手长把刀插在桌上，压住那张纸：“我看着他们还。”',
           ...END_a3y_07,
         ],
@@ -1376,11 +1485,11 @@ export const SCENES = {
             { speaker: '你', text: '杀你弟弟的是那条龙！二十九日他来吃我，我缺人手！他算一个，你算一个。打完了，你爱扔谁扔谁！' },
             { speaker: '老水手长', text: '……行。人头先记着。' },
             '他把刀别进腰里，拍了拍胖公使的脸，拍一下，胖公使哆嗦一下。走以前，他拿手指头把五个使臣挨个点了一遍。',
-            { if: 'flag.y_five', text: '他一出门，胖公使就抢过纸笔，写得飞快：每年一成，交给你。写完塞给后面四个，叫他们快签，趁那个人还没改主意。' },
-            { if: 'flag.y_extort', text: '五个使臣没有一个谢你。钟表匠说：“钟表的事可以找我。别的别找。”他摇着自己那只停了的表，摇了一夜。' },
+            { if: 'flag.y_five', text: '他一出门，胖公使就抢过纸笔，写得飞快：账一回到你名下，每年交你一成魔法。写完塞给后面四个，叫他们快签，趁那个人还没改主意。' },
+            { if: 'flag.y_extort', text: '五个使臣没有一个谢你。侏儒议会的钟表匠说：“钟表的事可以找我。别的别找。”他摇着自己那只停了的表，摇了一夜。' },
             ...END_a3y_07,
           ],
-          effects: ['rep republic +1'],
+          effects: ['rep republic +1', 'flag y_bosun'],
           goto: 'a3y_08',
         },
         fail: {
@@ -1389,7 +1498,7 @@ export const SCENES = {
             { speaker: '独眼上将', text: '炮是我叫放的。要砍，砍我。' },
             '老水手长看看刀，又看看他，两只手抖得握不住东西。刀掉在地上，他扭头跑了出去，在走廊里撞倒了一排凳子。',
             '上将撕下一截小鸭子桌布，拿牙咬着，自己把胳膊扎上了。',
-            { if: 'flag.y_five', text: '胖公使看着那截桌布上的血，抢过纸笔就写：每年一成，交给你。写完塞给后面的人，叫他们快签。' },
+            { if: 'flag.y_five', text: '胖公使看着那截桌布上的血，抢过纸笔就写：账一回到你名下，每年交你一成魔法。写完塞给后面的人，叫他们快签。' },
             ...END_a3y_07,
           ],
           effects: ['rep charter -1'],
@@ -1405,6 +1514,7 @@ export const SCENES = {
     date: '1820年泪落月27日',
     art: 'ev_forge',
     first: ['flag y_cannon'],
+    enter: [{ if: 'flag.y_08_out', then: ['loc 塔厄尔门口的坡道'] }],
     text: [
       // 第一步：上尉
       { if: '!flag.y_08_out', text: '守炮的上尉凑近你们推来的大炮，使劲闻了闻：“怎么是葱油味的？”' },
@@ -1503,7 +1613,7 @@ export const SCENES = {
       {
         text: '站到他鼻子跟前鞠一躬：吵着您了',
         if: 'flag.y_08_out',
-        effects: ['hp -3'],
+        effects: [{ if: '!is.god', then: ['hp -3'] }],
         result: [
           '你走到他鼻子跟前，铜牙酸得你站不直，正好鞠躬。背后，四十个人咬着牙，把炮一寸一寸往前推。',
           { speaker: '德希尔德', text: '今天二十七。还有两天。快回去睡，黑眼圈都出来了。' },
@@ -1546,10 +1656,10 @@ export const SCENES = {
     text: [
       // 第一步：他踩住了靴子
       { if: '!flag.y_09_run', text: '你最亲的那台机器一个人站在龙的嘴跟前，说：“（陈述。）我拿东西跟你换。你别吃{ta}。”' },
-      { if: '!flag.y_09_run && origin == \'anbennar\'', text: '是玛尔塔，你娘。它端着一锅肉丸子，背着你走了半座城，锅还是热的。' },
-      { if: '!flag.y_09_run && origin == \'lorent\'', text: '是埃米尔，你哥哥。它捧着一件给龙改的大衣，后背留了两个洞，是伸翅膀的。它背着你改了三个晚上。' },
-      { if: '!flag.y_09_run && origin == \'concord\'', text: '是诺拉，你妹妹。它捧着一只袜子，里面是它全部的工钱，背着你走了半座城。' },
-      { if: '!flag.y_09_run && origin == \'unowned\'', text: '是尼诺，你的爱人。它提着工具箱，手里抓着一把铆钉，背着你走了半座城。它说可以替龙修翅膀。' },
+      { if: '!flag.y_09_run && origin == \'anbennar\'', text: '是玛尔塔，你娘。它端着一锅肉丸子，瞒着你走了半座城，锅还是热的。' },
+      { if: '!flag.y_09_run && origin == \'lorent\'', text: '是埃米尔，你哥哥。它捧着一件给龙改的大衣，后背留了两个洞，是伸翅膀的。它瞒着你改了三个晚上。' },
+      { if: '!flag.y_09_run && origin == \'concord\'', text: '是诺拉，你妹妹。它捧着一只袜子，里面是它全部的工钱，瞒着你走了半座城。' },
+      { if: '!flag.y_09_run && origin == \'unowned\'', text: '是尼诺，你的爱人。它提着工具箱，手里抓着一把铆钉，瞒着你走了半座城。它说可以替龙修翅膀。' },
       { if: '!flag.y_09_run && origin == \'karshyr\'', text: '是苏拉，你娘。它什么也没有带，只带了一张纸，是龙悬了三十年的赏格：一万金冠，找打下我的那个炮手。' },
       { if: '!flag.y_09_run', text: '德希尔德蹲在塔厄尔门口，很客气地听它说完。' },
       { if: '!flag.y_09_run', speaker: '德希尔德', text: '东西是好东西，我付钱。可是人我还是得吃，早说过的。' },
@@ -1571,7 +1681,7 @@ export const SCENES = {
       { if: 'flag.y_09_run', speaker: KIN, text: '（陈述。）十年前宫里着火，你喊了一声，我才活到今天。（平静。）这次该我了。' },
       { if: 'flag.y_09_run', speaker: '你', text: '该什么该！跑！' },
       { if: 'flag.y_09_run && flag.crossed', text: '第三下。街两边的窗户都开了，都有人骂你半途跟龙跑过，骂完都给你指路：“左边！左边！”' },
-      { if: 'flag.y_09_run && flag.y_extort', text: '第四下。你敲胖公使的门，他隔着门板说：“出了门就不算。”你又多跑了一条街，脚底扎进一块碎玻璃。' },
+      { if: 'flag.y_09_run && flag.y_extort', text: '第四下。你敲胖公使的门，他隔着门板说：“出了门就不算。”你又多跑了一条街，{?is.god:踩碎了一地的玻璃|脚底扎进一块碎玻璃}。' },
       { if: 'flag.y_09_run && flag.y_five', text: '第五下。五国使臣里那个侏儒钟表匠守在巷口，掐着那只刚修好的表：“你还有十三秒！这边，快！”' },
       { if: 'flag.y_09_run && flag.y_relit', text: '第七下。医院的后门开着，医生把一卷绷带扔进你怀里：“边跑边缠！”' },
       { if: 'flag.y_09_run && flag.bura_back', text: '第九下。前面一块井盖动了动，一只铁手把它顶开了。布拉一手一个，把你们俩拽了下去，又从下一条街推了上来。' },
@@ -1579,10 +1689,10 @@ export const SCENES = {
       { if: 'flag.y_09_run', text: '第十二下。二十九日了。屋顶上的瓦一路响过来，他追上来了，鼻子贴着地，闻着你的脚印。' },
       { if: 'flag.y_09_run', text: '头顶上一扇窗户开了，是面包师波佩。他端着一桶葱油，兜头浇了你一身。他儿子小波跟着扔下来一块面包，一块写字的石板。' },
       { if: 'flag.y_09_run', speaker: '小波', text: '（很小声）别出声！你一出声，灯就亮！' },
-      { if: 'flag.y_09_run && flag.rt_paid', text: '他又补了一句：“你当初可是改了主意才来的。现在不许改了！”' },
+      { if: 'flag.y_09_run && flag.rt_paid', text: '他又补了一句：“你答应过的事老是变卦！这次不许变！”' },
       { if: 'flag.y_09_run', text: '你们俩贴在面包店的门板上，气也不敢喘。他的鼻子从街口探进来，一扇门一扇门地闻，闻到你脸上，停住了。' },
       { if: 'flag.y_09_run', speaker: '德希尔德', text: '葱油。' },
-      { if: 'flag.y_09_run', text: '他打了个喷嚏，掉头走了。' + KIN + '蹲下来，把你冻僵的两只脚捂在铁手心里，拿手指头在你脚背上写：下次跑，把鞋带上。' },
+      { if: 'flag.y_09_run', text: '他打了个喷嚏，掉头走了。' + KIN + '蹲下来，把你{?is.god:光着|冻僵}的两只脚捂在铁手心里，拿手指头在你脚背上写：下次跑，把鞋带上。' },
       { if: 'flag.y_09_run && is.god', text: '你其实用不着躲。可是一条街的人都替你捂着嘴，你就跟他们一起捂着。' },
       { if: 'flag.y_09_run', text: '离今晚十点零七分，还有二十二个钟头。那座钟就在他背后。' },
     ],
@@ -1624,9 +1734,9 @@ export const SCENES = {
       {
         text: '什么也不说，弯腰解开鞋带，扛起它就跑',
         if: '!flag.y_09_run',
-        effects: ['flag y_09_run', 'damage 1d4'],
+        effects: ['flag y_09_run', { if: '!is.god', then: ['damage 1d4'] }],
         result: [
-          '鞋带是他打的死结。你拿铜牙一口咬断，扛起' + KIN + '就跑。它是铁的。跑出去十步，你的腰响了一声。',
+          '鞋带是他打的死结。你拿铜牙一口咬断，扛起' + KIN + '就跑。它是铁的。跑出去十步，{?is.god:它嫌你颠得慌|你的腰响了一声}。',
           '它看了看你，反过来把你扛上了肩。铁脚踩在石板上，咣，咣，咣，全城都听得见。',
           { speaker: KIN, text: '（生气。）谁叫你来的。（害怕。）抓紧。' },
         ],
@@ -1718,7 +1828,7 @@ export const SCENES = {
         result: [
           '你把石板往地上一扣，拉着娜尔雯，一口气爬上公爵夫人家的阁楼。那里最高，喊得最远。娜尔雯把传音石递给你，没有拦，只把声音拧到了最大。',
           { speaker: '你', text: '我是{pc}，住安本科斯特，蜡烛铺楼上。谁觉得自己不欠我的，天亮以后当面来说！' },
-          '全城的灯跟着这句话一盏一盏亮了，从舱底区亮到海边。波佩追到楼梯口，手里的油桶掉在了地上。',
+          '塔厄尔门口那几千盏灯跟着这句话全亮了，隔着半座城也看得见。波佩追到楼梯口，手里的油桶掉在了地上。',
           '{?flag.bura_back:布拉的人|卖报的孩子}在街上敲着锅喊：“听见没有！都来！”半分钟以后，头顶的瓦片响了一声，有什么东西落在了天窗旁边。',
         ],
         goto: 'rw_y_01',
@@ -1748,7 +1858,7 @@ export const SCENES = {
     text: [
       '德希尔德掀开第三座塔的塔顶，往里面看了一眼：“这里也没有。”他把塔顶放了回去，放歪了。',
       '晚上九点四十。你要爬上塔厄尔的钟楼，活着听见十点零七分的钟响，天下的账就自己回到你名下。他要赶在钟响以前把你吃了。',
-      '你一身葱油味，他闻不出来，只好一座塔一座塔地掀。{?flag.y_beat_him:马车顶和鱼桶他一早就看过了，你考出师那天躲过的地方，他全记得。|}现在他就蹲在塔厄尔门口的空地旁边。你要进钟楼，得从他眼皮下面跑过去。',
+      '你一身葱油味，他闻不出来，只好一座塔一座塔地掀。{?flag.y_beat_him:马车顶、鱼桶、茶摊，他一早就翻过了。你考出师那天他输过一次，今晚哪里也不漏。|}现在他就蹲在塔厄尔门口的空地旁边。你要进钟楼，得从他眼皮下面跑过去。',
       '吉列姆在石板上写：得有人让他往别处看。写完，他谁也不敢看。',
       { if: 'party.bura', text: '布拉抢过石板，写：我去。你拿袖子擦掉了。她又写了一遍，字比刚才大一倍。' },
       { if: '!party.bura', text: '独眼上将抢过石板，写：我去。你拿袖子擦掉了。他又写了一遍，字比刚才大一倍。' },
@@ -1774,7 +1884,7 @@ export const SCENES = {
       { speaker: '奥托', text: '我就是{pc}！我就是！' },
       { speaker: '德希尔德', text: '一。' },
       { if: 'is.god', text: '你朝窗外轻轻吹了口气，那只爪子就按不下去了。德希尔德使了使劲，又使了使劲，还当是自己没吃晚饭。奥托不知道，他闭着眼睛接着喊你的名字。' },
-      '九点五十五分。回头救他，三百多级你就得从头再爬一遍。不回头，他数完十下就死。',
+      '九点五十五分。回头救他，三百多级你就得从头再爬一遍。{?is.god:不回头，奥托就得一个人在爪子下面趴到最后。|不回头，他数完十下就死。}',
     ],
     choices: [
       {
@@ -1786,10 +1896,10 @@ export const SCENES = {
             { speaker: '德希尔德', text: '八。九。……咦？' },
             '他举起那件空外套，对着月亮翻来翻去地找人。你已经拖着奥托滚进了门洞。奥托光着膀子，浑身发抖，一直在骂你。',
             { speaker: '奥托', text: '你回来干什么！我白喊了！' },
-            '你从第一级重新爬起。爬到两百级，腿就不是自己的了，后面一百多级你是手脚并用爬上去的。',
+            '你从第一级重新爬起。{?is.god:你一步三级，可是来回跑了一趟，到顶上还是晚了。|爬到两百级，腿就不是自己的了，后面一百多级你是手脚并用爬上去的。}',
             ...END_f_y_01,
           ],
-          effects: ['flag y_otto_saved', 'flag y_late', 'hp -4'],
+          effects: ['flag y_otto_saved', 'flag y_late', { if: '!is.god', then: ['hp -4'] }],
           goto: 'f_y_02',
         },
         fail: {
@@ -1820,11 +1930,11 @@ export const SCENES = {
       },
       {
         text: '从窗口探出头去，开口喊：我在这里！',
-        effects: ['flag y_otto_saved', 'flag y_shouted', 'damage 4d6'],
+        effects: ['flag y_otto_saved', 'flag y_shouted', { if: '!is.god', then: ['damage 4d6'] }],
         result: [
           { speaker: '你', text: '我在这里！你抓错人了！' },
-          '一天一夜你没有说过一个字。这一声出去，满城的灯全亮了，把你照得清清楚楚。',
-          '德希尔德丢下奥托，直直地朝你的窗口扑过来。你转身就往上跑，整面墙在你背后塌了进来，碎砖打在你背上，楼梯一级一级跟着你的脚后跟往下掉。',
+          '一天一夜你没有说过一个字。这一声出去，门口那几千盏灯全亮了，把你照得清清楚楚。',
+          '德希尔德丢下奥托，直直地朝你的窗口扑过来。你转身就往上跑，整面墙在你背后塌了进来，碎砖{?is.god:在你背上撞成了粉|打在你背上}，楼梯一级一级跟着你的脚后跟往下掉。',
           '空地上，奥托坐在自己画的那张像旁边，扯着嗓子哭：“你怎么这么笨哪！”',
           ...END_f_y_01,
         ],
@@ -1888,32 +1998,36 @@ export const SCENES = {
     title: '六十秒',
     loc: '塔厄尔钟楼，钟面后面',
     art: 'ev_dragon_attack',
-    first: [{ if: 'flag.y_extort', then: ['damage 2d6'] }],
+    first: [{ if: 'flag.y_extort && !is.god', then: ['damage 2d6'] }],
     text: [
       // 第一步：六十秒开始
       { if: '!flag.y_02_glass', text: '你把两只手都顶在分针上，它往回走了一格。' },
       { if: '!flag.y_02_glass', text: '他在玻璃外面，拿一根爪子按着，不怎么使劲。分针再往回走两格，钟面的缝就够他伸进来一只爪子。' },
-      { if: '!flag.y_02_glass', text: '侏儒钟表匠站在楼下，掐着表，扯着嗓子喊。' },
+      { if: '!flag.y_02_glass', text: '五国使臣里那个侏儒钟表匠站在楼下，掐着表，扯着嗓子喊。' },
       { if: '!flag.y_02_glass', speaker: '侏儒钟表匠', text: '还差一分钟！六十！五十九！' },
-      { if: '!flag.y_02_glass', text: '五十八。分针又往回滑了一点，你光着的脚底板在地板上磨出两道血印子。你以为这是你跟他两个人掰手腕。' },
+      { if: '!flag.y_02_glass', text: '五十八。分针又往回滑了一点，你光着的脚底板在地板上磨出两道{?is.god:深沟|血印子}。你以为这是你跟他两个人掰手腕。' },
       { if: '!flag.y_02_glass', text: '五十五。你背后的钟绳忽然绷直了。你从窟窿往下看，绳子从钟楼一直拖到街上，绳子上全是人。' },
       { if: '!flag.y_02_glass', text: '最前面是面包师波佩和医生，两个人的手缠在一起，手心已经出了血。' },
       { if: '!flag.y_02_glass && flag.y_otto_saved', text: '高个子奥托挤在波佩后面，一边拉一边跟左右的人讲：“刚才龙踩的就是我！”' },
       { if: '!flag.y_02_glass && flag.y_otto_dead', text: '绳子头上系着半件撕烂的外套，是你的。奥托就是穿着它死的，不知道谁替他系了上去。' },
       { if: '!flag.y_02_glass', text: '雷昂和约瑟普拉着同一截，谁也不看谁。' },
+      { if: '!flag.y_02_glass && flag.y_answered', text: '在洗衣房里问过你话的那个人也来了，赏格卷起来塞在腰里，两只手全磨破了。' },
       { if: '!flag.y_02_glass && flag.y_mage_fair', text: '大法师赫克托带着十二个学徒，帽子全跑丢了。' },
       { if: '!flag.y_02_glass && flag.y_sewn', text: '刺客头子肚子上那条疤崩开了一点，你缝的线还结实。' },
       { if: '!flag.y_02_glass && flag.y_fleet_towed', text: '洛伦特的水兵唱着划船的歌，一句拉一把。' },
       { if: '!flag.y_02_glass && flag.y_sil_coat && !flag.sil_dead', text: '军火商西尔卡拉斯脱了外套，两只蓝手把绳子染了一截。' },
       { if: '!flag.y_02_glass && flag.y_crew && flag.crossed', text: '搜查队砸医院的门那天夜里来过的人，今晚又全来了。' },
       { if: '!flag.y_02_glass && flag.y_five', text: '五国的使臣排在一起，胖公使把枕头扔在了地上。独眼上将喊号子，喊得比钟还响。' },
-      { if: '!flag.y_02_glass && flag.y_extort', text: '五国的使臣抱着胳膊，站在一边看。绳子就差那五个人，猛地往回滑了一大截，分针带着你撞在齿轮上，你嘴里全是血。' },
+      { if: '!flag.y_02_glass && flag.y_five && flag.y_bosun', text: '老水手长跟胖公使拉着同一截，使一把劲，瞪他一眼：“人头还记着呢。拉！”' },
+      { if: '!flag.y_02_glass && flag.y_extort', text: '五国的使臣抱着胳膊，站在一边看。绳子就差那五个人，猛地往回滑了一大截，分针带着你撞在齿轮上，{?is.god:撞断了两个齿|你嘴里全是血}。' },
       { if: '!flag.y_02_glass && !flag.bura_back', text: '绳子最后面多了一只铁手。布拉低着头拉，没有抬头看你。' },
       { if: '!flag.y_02_glass && flag.tilly_dead', text: '有人起了个头，全街的人跟着喊，喊的是蒂利教过的鼓点：咚，咚咚，咚！喊到最后那个咚，一齐使劲。' },
       { if: '!flag.y_02_glass && !flag.tilly_dead', text: '小鼓手蒂利站在绳子旁边，把鼓挂在脖子上：咚，咚咚，咚！敲到最后那一下，全街的人一齐使劲。' },
-      { if: '!flag.y_02_glass && flag.y_late', text: '你爬了两遍楼，腿抖得站不直，膝盖一下一下磕在铁架子上。' },
+      { if: '!flag.y_02_glass && flag.y_late && !is.god', text: '你爬了两遍楼，腿抖得站不直，膝盖一下一下磕在铁架子上。' },
       { if: '!flag.y_02_glass && flag.y_early', text: '你别进齿轮的那根铁栏杆咯吱咯吱地响，替你顶住了半格。' },
       { if: '!flag.y_02_glass', speaker: '侏儒钟表匠', text: '四十八！四十七！' },
+      { if: '!flag.y_02_glass && !(flag.crossed && flag.t_pin) && !flag.y_pin_out', text: '四十。洛伦特大使挤到钟楼下面，领口红得刺眼。掉进海里的那枚领针不知让谁捞了回来，死太后伊奥瑞尔又拿他的嘴说话了。' },
+      { if: '!flag.y_02_glass && !(flag.crossed && flag.t_pin) && !flag.y_pin_out', speaker: '伊奥瑞尔', text: '孩子，喊我的名字，许愿叫我活过来！我替你把那只爪子按住！只要三万条命，绳子上就有！' },
       { if: '!flag.y_02_glass && race in [\'goblin\',\'kobold\',\'gnome\',\'halfling\']', text: '你个头小，两只手刚好够着分针。你踩在一只油桶上，桶在你脚下慢慢地转。' },
       { if: '!flag.y_02_glass && class in [\'fighter\',\'barbarian\']', text: '你练了这么多年力气，从来没有推过这么沉的东西。它就是一根针，还没有你的胳膊粗。' },
       { if: '!flag.y_02_glass && is.god', text: '你一根手指头就能把分针拨过去。可是绳子上那么多人，你舍不得让他们白来，就把手指头收了回去，换成肩膀。' },
@@ -1935,15 +2049,26 @@ export const SCENES = {
         effects: ['flag y_02_glass'],
         result: [
           { speaker: '你', text: '拉绳子！' },
-          '{?flag.y_shouted:你的嗓子刚才就喊劈了|一整天你没有说过一个字}。这一嗓子出去，满城的灯全亮了。他看见了你，绳子上的人也看见了钟。',
+          '{?flag.y_shouted:你的嗓子刚才就喊劈了|一整天你没有说过一个字}。这一嗓子出去，门口那几千盏灯全亮了。他看见了你，绳子上的人也看见了钟。',
           '街两边的门一扇一扇打开，穿睡衣的，光着脚的，还有个抱着孩子的，一个接一个抓住了绳子。',
         ],
         combat: FIGHT_f_y_02,
       },
       {
+        text: '朝绳子上的人喊：揪下他领口那颗红宝石！',
+        if: '!flag.y_02_glass && !(flag.crossed && flag.t_pin)',
+        once: true,
+        effects: ['flag y_pin_out', 'rep church +1'],
+        result: [
+          '医生腾出一只手，一把揪下那枚领针，扔在地上，抬脚踩了三下。红宝石碎了，伊奥瑞尔一个“孩”字只喊出来半个。',
+          { speaker: '洛伦特大使', text: '……我自己的嗓子。我、我拉哪里？' },
+          '医生往旁边让了半步。大使抓住绳子，这是十年来他自己做主干的第一件事。',
+        ],
+      },
+      {
         text: '把整个人挂到分针上，用铜牙咬住不放',
         if: '!flag.y_02_glass',
-        effects: ['flag y_02_glass', 'damage 1d8'],
+        effects: ['flag y_02_glass', { if: '!is.god', then: ['damage 1d8'] }],
         result: [
           '你跳起来，两条腿盘住分针，张嘴咬了下去。牙是他的鳞做的，一碰到铜，整根针都亮了。你的牙床像着了火。',
           '他的爪子麻了一下，抬起来甩了甩。',
@@ -1973,11 +2098,12 @@ export const SCENES = {
       {
         text: '松手，去推开她',
         if: 'flag.y_02_glass && party.bura',
-        effects: ['damage 3d8', 'flag y_back_hurt'],
+        effects: [{ if: '!is.god', then: ['damage 3d8', 'flag y_back_hurt'] }],
         result: [
           '你松开手，一肩膀把她撞了出去。她滚下楼梯，一路滚一路骂，骂得全城都听得见。',
           '分针往回滑。你一口咬住它。',
-          '爪子落在你背上。你听见自己的骨头响了一声，又响了一声。眼前全是白的，你就记得一件事，牙不能松。七，六，五，有人在楼下哭着数。',
+          { if: '!is.god', text: '爪子落在你背上。你听见自己的骨头响了一声，又响了一声。眼前全是白的，你就记得一件事，牙不能松。七，六，五，有人在楼下哭着数。' },
+          { if: 'is.god', text: '爪子落在你背上，趾甲断了一根。他疼得直抽气，你没有回头，就记得一件事，牙不能松。七，六，五，有人在楼下哭着数。' },
           '你一格也没有让。绳子猛地一紧，你咬着分针，跟着它一起，往前走了最后一格。',
           { text: '咔。', cls: 'blow' },
         ],
@@ -1985,7 +2111,7 @@ export const SCENES = {
       },
       {
         text: '不松手，推过去',
-        if: 'flag.y_02_glass && party.bura',
+        if: 'flag.y_02_glass && party.bura && !is.god',
         effects: ['flag bura_dead', 'companion -bura gone'],
         result: [
           { speaker: '布拉', text: '别回头。推。' },
@@ -2028,7 +2154,7 @@ export const SCENES = {
       {
         text: '把背顶上去',
         if: 'flag.y_02_glass && !party.bura',
-        effects: ['damage 2d6', 'flag y_kin_arm'],
+        effects: [{ if: '!is.god', then: ['damage 2d6'] }, 'flag y_kin_arm'],
         result: [
           '你把背弓起来，等着挨这一下。一条铁胳膊从旁边伸过来，替你架住了。',
           { if: '!flag.mid_bullets', text: '是礼拜三。胳膊从肘那里断了，掉在碎玻璃里，手指头还动着。' },
@@ -2052,6 +2178,7 @@ export const SCENES = {
       '十点零七分，钟响了，整座城的灯朝着你一盏一盏亮过来。',
       '你活着。每年这一分钟，账要认一次许愿的人，今年它找到了你，三千台机器也就保住了。账从龙的肚子里往外跑。德希尔德捂着嘴退到了半空，光从他牙缝里往外冒，捂也捂不住，一团一团掉下来，落在谁家，谁家的灯就亮。',
       '街上有法师抱着自己的灯哭，亲了一口，烫得直叫。',
+      { if: '!(flag.crossed && flag.t_pin) && !flag.y_pin_out', text: '洛伦特大使领口那颗红宝石啪地裂成了两半。你一直没有喊那个死太后的名字，她等了六百年的这一分钟，过去了。' },
       { if: 'flag.bura_dead', text: '布拉躺在楼梯口。她的铁手还朝分针那边伸着。你走过去，把她的手放了下来，放在她胸口那枚徽章上。' },
       { if: 'flag.y_back_hurt', text: '你的背断了两根骨头，站不直。布拉一路骂着爬上楼来，拿肩膀顶住你的腋窝，把你架了起来。' },
       { if: 'flag.y_arm_hurt', text: '你的右胳膊挂在身上晃，一点知觉也没有。布拉扯下自己的腰带，把它给你捆在胸口上，捆得你直抽气。' },
@@ -2067,7 +2194,7 @@ export const SCENES = {
       '面包师波佩站在他影子的正当中，手上全是拉绳子磨出来的血。他仰着头看了看龙，又看了看你，扯开嗓子喊了一声。',
       { speaker: '波佩', text: '说！' },
       '他旁边的人跟着喊，后来整条街都在喊。他们喊的是：说！说！说！',
-      '{?flag.crossed:这条龙朝你的铜板开过枪，年年给你买靴子，天天说要吃你。|你这辈子只有过一个师父。他教你开枪，教你收账，年年给你买靴子，天天说要吃你。}他三十年没有飞过，这一次才飞了一个月，飞得真好看。',
+      '{?flag.crossed:这条龙年年给你买靴子，天天说要吃你。|你这辈子只有过一个师父。他教你开枪，教你收账，年年给你买靴子，天天说要吃你。}他三十年没有飞过，这一次才飞了一个月，飞得真好看。',
       { if: 'flag.bura_dead', text: '你看着地上的布拉，忽然一点也不难开口了。' },
       { if: '!flag.bura_dead', text: '你的嘴张开了，舌头像粘在那颗铜牙上。' },
       { if: 'is.god', text: '你伸手在那条街上空垫了一层软的，谁也砸不死。你没告诉他，也没告诉街上的人。你想看看他们敢不敢，也想看看他舍不舍得。' },
@@ -2155,7 +2282,7 @@ export const SCENES = {
     title: '最后一炮',
     loc: '旧斗兽场，砸出来的坑边',
     art: 'ev_aakhet_dragon_smug',
-    first: ['flag kin_awake', 'quest q_aakhet done', 'quest q_kin done', 'item -one_copper'],
+    first: ['flag kin_awake'],
     text: [
       // 第一步：喊得最响的那个，先算他的
       { if: '!flag.y_04_done', text: '火把塞进了你手里，三万人一齐喊：“点！”' },
@@ -2181,7 +2308,7 @@ export const SCENES = {
       // 巨魔湾
       { if: '!flag.y_04_done && origin == \'concord\'', text: '是你爹约拿。年初镇议会表决，四十一只手举起来，把你抵了四百金冠，第一只就是他的。今晚他又第一个举起了手，举得最高。' },
       { if: '!flag.y_04_done && origin == \'concord\'', speaker: '约拿', text: '点！我第一个同意！' },
-      { if: '!flag.y_04_done && origin == \'concord\'', text: '苦橡镇的人坐了一夜的船赶来，全挤在他周围，也都举着手。诺拉伸着指头，一只一只地数。你走过去，攥住你爹举着的那只手，一路把他攥到了坑边：“先算你的。”' },
+      { if: '!flag.y_04_done && origin == \'concord\'', text: '苦橡镇的人听说龙要吃人，半个月前就上船赶来看热闹，今天刚到，全挤在他周围，也都举着手。诺拉伸着指头，一只一只地数。你走过去，攥住你爹举着的那只手，一路把他攥到了坑边：“先算你的。”' },
       { if: '!flag.y_04_done && origin == \'concord\' && flag.co_marked', text: '你掏出那天当场记下来的名单，谁举的手，坐在第几排，一个也没有漏。周围那些手赶紧往下放。' },
       { if: '!flag.y_04_done && origin == \'concord\' && flag.pv_save', text: '你娘坐在最后一排，刚从马利安德的船上下来。她看着诺拉，拿手捂着嘴，还没敢走过来。' },
       { if: '!flag.y_04_done && origin == \'concord\' && flag.pv_deal', text: '你又抽出一张四百金冠的借条，上面按着约拿的鼻印。他一看见，鼻子先红了。' },
@@ -2210,7 +2337,7 @@ export const SCENES = {
       // 第二步：点，还是不点
       { if: 'flag.y_04_done', text: '火把只剩巴掌长了，火星掉在你手背上。水兵的娘还站在炮旁边，一步也没有挪。' },
       { if: 'flag.y_04_done', speaker: '水兵的娘', text: '他的算完了。该龙了。点。' },
-      { if: 'flag.y_04_done', text: '打得动他的炮弹就剩一发，弹壳上刻着苏拉·听炮，三十年前打下过他的那个炮手。苏拉把它推进炮膛，关上了炮闩。' },
+      { if: 'flag.y_04_done', text: '打得动他的炮弹就剩一发，弹壳上刻着苏拉·听炮，三十年前打下过他的那个炮手。{?origin == \'karshyr\':苏拉|独眼上将}把它推进炮膛，关上了炮闩。' },
       { if: 'flag.y_04_done && origin == \'anbennar\'', speaker: '德希尔德', text: '十九个名字，我替你数着呢。他一个也没漏。' },
       { if: 'flag.y_04_done && origin == \'lorent\'', speaker: '德希尔德', text: '那个盖章的，字真难看。' },
       { if: 'flag.y_04_done && origin == \'concord\'', speaker: '德希尔德', text: '四十一！我也数到四十一！' },
@@ -2226,7 +2353,7 @@ export const SCENES = {
       { if: 'flag.y_04_done && flag.y_told_refused', text: '他闭上眼睛：“我知道你没签。点吧，不怪你。”' },
       { if: 'flag.y_04_done && flag.truth3', text: '你问他，当年为什么非要卖掉别摇。别摇坐在你肩膀上，替他答了：“他想飞。真没出息。”她说完，把脸转了过去。' },
       { if: 'flag.y_04_done && flag.bura_dead', text: '两千老兵站在你背后，一个字也不喊。布拉的铁胳膊摆在炮架上，是他们放的。' },
-      { if: 'flag.y_04_done && party.bura', text: '布拉站在炮旁边，{?flag.y_bura_arm:左边袖子空着，铁胳膊还压在龙的爪子下面|肩膀上缠着绷带}：“你定。你点，我给你扶着炮。你不点，这帮人我拦着。”' },
+      { if: 'flag.y_04_done && party.bura', text: '布拉站在炮旁边，{?flag.y_bura_arm:左边袖子空着，铁胳膊还压在龙的爪子下面|那条铁胳膊压弯了，伸不直}：“你定。你点，我给你扶着炮。你不点，这帮人我拦着。”' },
       { if: 'flag.y_04_done && flag.y_back_hurt', text: '医生拿两块门板把你的背夹得笔直，你转头都得连身子一起转。' },
       { if: 'flag.y_04_done && flag.y_arm_hurt', text: '你的右胳膊还捆在胸口上，火把只能拿左手举着。' },
       { if: 'flag.y_04_done && flag.etta_dead', text: '看台上给你留了一把椅子，椅背上钉着矮人秘书埃塔的铜牌。她活着的时候总说，坐着谈，省鞋。' },
@@ -2271,7 +2398,7 @@ export const SCENES = {
         tag: '洛伦特',
         effects: [...PRIVATE_DONE, 'flag y_04_done'],
         result: [
-          '洛伦特的船还黑在港里，灯都在你嘴里。他写下第一个字，远处亮了一盏。甲板上的水兵愣了一下，齐声喊：“一！”',
+          '洛伦特派来接大使的四十条船还黑在港里，灯都在你嘴里。他写下第一个字，远处亮了一盏。甲板上的水兵愣了一下，齐声喊：“一！”',
           '写到你哥哥的名字，他停了笔，抬头问你是哪个字。埃米尔站在他背后，俯下身，握着他的手，一笔一笔写了上去。',
           { speaker: '埃米尔', text: '（平静。）烧死的那天，我也是这样写最后一封信的。' },
           '写到第四十个字，四十条船全亮了。他一辈子没有盖歪过一个印，这一个盖歪了。他看着那个歪印，肩膀抖了起来。你把平反书吹干，念给三万人听：此人并未发疯。',
@@ -2388,7 +2515,7 @@ export const SCENES = {
       {
         text: '点火',
         if: 'flag.y_04_done',
-        effects: ['flag dragon_dead', 'rep republic +2', 'rep partner -3'],
+        effects: ['flag dragon_dead', 'quest q_aakhet done', 'rep republic +2', 'rep partner -3'],
         result: [
           '你把火把按了下去。引线嘶嘶地响。他一直睁着眼，看着你，没有看炮。',
           { speaker: '德希尔德', text: '手稳。好。' },
@@ -2402,7 +2529,7 @@ export const SCENES = {
       {
         text: '不点，拿锚链把他锁进公司的地窖',
         if: 'flag.y_04_done',
-        effects: ['flag dragon_locked', 'rep charter +2'],
+        effects: ['flag dragon_locked', 'quest q_aakhet done', 'rep charter +2'],
         result: [
           '你把火把扔进沙子里。水兵的娘往你光着的脚上吐了一口，把两条黑布解下来，系在了你的手腕上：“那你天天看着它。”你没有解下来。',
           '六艘沉船的锚链，绕了他十一圈。两千个人把他拖过半座城，从大门塞不进去，拆了一面墙。',
@@ -2416,7 +2543,7 @@ export const SCENES = {
       {
         text: '不点。把铜板弹在他鼻子上：平手',
         if: 'flag.y_04_done',
-        effects: ['flag dragon_draw', 'rep partner +4'],
+        effects: ['flag dragon_draw', 'quest q_aakhet done', 'item -one_copper', 'rep partner +4'],
         result: [
           '你把火把扔在地上，拿碎石头压灭了。水兵的娘抬手给了你一耳光，打得你满嘴都是铜味。你没有躲。',
           '然后你转过身，掏出一枚铜板。龙悬赏抓你，出的就是一枚铜板。',
@@ -2432,9 +2559,9 @@ export const SCENES = {
       {
         text: '把炮口转向天上，点火',
         if: 'flag.y_04_done',
-        effects: ['flag dragon_draw'],
+        effects: ['flag dragon_draw', 'quest q_aakhet done'],
         result: [
-          '你拿肩膀顶住炮管，往上抬。它重得要命，抬到一半，有人过来搭了把手，是水兵的娘。然后又是一个。炮口慢慢指向了天。',
+          '你拿肩膀顶住炮管，往上抬。{?is.god:你抬得很慢，等着看有没有人来，|它重得要命，}抬到一半，有人过来搭了把手，是水兵的娘。然后又是一个。炮口慢慢指向了天。',
           '炮响了。最后一发屠龙弹在半空炸成一片，亮得像十年前那颗碎掉的彗星。水兵的娘望着天上的火光，喊了两个名字，那是她两个儿子。跟着，满场的人都朝天上喊起了自己家的名字。',
           { speaker: '德希尔德', text: '浪费。' },
           '三万人都仰着头，就他没有看天。他把右边那只爪子伸上坑沿，搁在你的光脚旁边，张开了。里面是一只靴子，他攥了一路，都捂热了。',
@@ -2446,13 +2573,14 @@ export const SCENES = {
   end_y: {
     id: 'end_y',
     title: '平手',
-    loc: '蜡烛铺楼上',
+    loc: '铸炉街，蜡烛铺楼上',
+    date: '1821年真霜月',
     enter: ['flag fin_y'],
-    first: [{ if: 'flag.mid_bullets', then: ['flag mid_back', 'companion +middlesday'] }],
+    first: ['quest q_kin done', { if: 'flag.mid_bullets', then: ['flag mid_back', 'companion +middlesday'] }],
     text: [
       '五国使臣一齐动手，把你的桌子掀了。',
       '这是第二年真霜月，交钱的最后一个晚上，铸炉街蜡烛铺的楼上。每国一成，今晚该到齐。五个人空着手来了，领头的是洛伦特新换的大使。',
-      { speaker: '洛伦特的新大使', text: '五国商量好了，今年不交！你们帝国春天就散了伙，三十几家诸侯各过各的，谁也不认谁的账，凭什么你的账还要认？' },
+      { speaker: '洛伦特的新大使', text: '五国商量好了，今年不交！你们安本纳尔帝国十年没有皇帝，今年春天三十几家诸侯散了伙，谁也不认谁的账。凭什么你的账还要认？' },
       '布西拉尔的胖公使抱着枕头，缩在最后面：“我、我是让他们拉来的！”',
       '今天也是发工钱的日子。三千台机器从你门口排下楼梯，一直排到街口。去年那一成，全花在磨成子弹的那一千多个人身上，一人一副新身子，他们也站在队伍里。',
       { if: 'flag.mid_bullets', text: '第一副新身子是礼拜三的。三百台机器一人从自己身上卸下一个零件，给它拼了副身子，你把十一颗子弹倒进它胸口里，它就坐了起来。现在它站在队伍最前面：“（高兴。）左手比以前好用。”' },
@@ -2461,6 +2589,7 @@ export const SCENES = {
       { if: 'flag.etta_dead', text: '埃塔那张椅子空着，你不许别人坐。你照她的规矩念了一遍：“收入，没有。支出，三千份工钱。少一个人。”屋里谁也没敢接话。' },
       { if: 'party.bura', speaker: '布拉', text: '共和国欠我十一个月军饷，元首雷昂一个人扛上来的，四十级楼梯。你们几位，腿断了？' },
       { if: 'party.bura', text: '雷昂坐在墙边那把硬椅子上等你叫号，扶着腰，点了点头。' },
+      { if: '!party.bura && !flag.bura_dead', text: '布拉也排在队伍里。钟楼那夜以后她没有回公司，今天是来领军饷的，雷昂把那十一个月扛到你这里来了。她搬了个凳子坐在你旁边：“我不是来看你的。”' },
       { if: 'party.bura && flag.love_bura && !flag.bura_dead', text: '她凑到你耳边：“咱们结婚的酒席钱也在里面。收不上来，你自己去跟蒂利的鼓队说。”' },
       { if: 'flag.bura_dead', text: '门上咣当响了一声。那里挂着布拉的铁胳膊，谁进来都得低着头从它下面过。城墙上两千个老兵开始敲鼓，咚，咚咚，咚，离十点零七分还差一刻钟。' },
       { if: 'origin == \'anbennar\'', text: '你娘玛尔塔堵在楼梯口，手里提着汤勺：“（陈述。）没交钱的，没有丸子。”胖公使哇地一声哭了：“我年年提前两天来的！”' },

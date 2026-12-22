@@ -48,6 +48,7 @@
   "a1_20",
   "end_away",
   "end_away_stay",
+  "end_away_stay_2",
   "end_away_go",
   "a2c_01",
   "a2c_02",
@@ -241,6 +242,7 @@
    "a1_20",
    "end_away",
    "end_away_stay",
+   "end_away_stay_2",
    "end_away_go"
   ],
   "act2_r1.js": [
@@ -772,6 +774,11 @@
   "gd_s_04_x",
   "a3w_02_x1",
   "a3w_02_x2",
+  "w_lost_count",
+  "w_lost_day",
+  "w_lost_mulan",
+  "w_policies_half",
+  "gdw_village",
   "a3w_05_x",
   "w_page_done",
   "rw_w_03_x1",
@@ -855,6 +862,7 @@
   "a3w_07_first",
   "rw_w_01_cel",
   "rw_w_01_wen",
+  "rw_w_01_back",
   "rw_w_02_chip",
   "rw_w_02_knock",
   "rw_w_03_f1",
@@ -868,6 +876,9 @@
   "rw_w_05_iou",
   "rw_w_05_kin",
   "gd_w_04_wind",
-  "away_went"
+  "away_went",
+  "away_nailed",
+  "away_arm",
+  "away_crooked"
  ]
 }

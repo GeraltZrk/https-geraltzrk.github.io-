@@ -15,7 +15,7 @@ export const SCENES = {
       'codex s1751_true_name'
     ],
     text: [
-      '你胳膊上那个口子淌了一夜，淌出来的不是血，是水。',
+      '你胳膊上那个口子淌了一夜的水，再淌半天，人就干了。',
       { if: '!flag.crossed', text: '昨天夜里，希纳加撕走你胳膊上那片龙鳞，把河里的龙整条吞了下去。烟河流了八千年，今天早上停了。' },
       { if: '!flag.crossed && flag.r_ask_spare', text: '你昏过去以前喊的最后一道令，是叫他别动你的同伴。他照办了，白苇和贝兰一根头发也没少，他临走还给他们盖了一条毯子。' },
       { if: 'visited.a2k_13', text: '你从庙里的排水道钻进河里，胳膊上那块旧疤一沾水，长出了一片鳞。看庙的有角食人魔希纳加就蹲在水道口，等着你。' },
@@ -165,7 +165,7 @@ export const SCENES = {
       { if: '(flag.t_r32) && (flag.p_spared_mist)', text: '船尾趴着一小团没被吞掉的蓝雾。你从前放过它一次，这次它一直跟着船，冲那个女人摇了摇，又冲你摇了摇。' },
       { if: 'flag.t_r32', text: '船上还捆着一个庙兵。他在桅杆下面醒了过来，看看那个女人，忽然笑出了声。' },
       { speaker: '庙兵', text: '是你啊！三年前我守后墙。半夜你从墙洞里领进来一个拿凿子的姑娘，出去的时候，你还在数钱！', if: 'flag.t_r32' },
-      { if: 'flag.t_r32', text: '拿凿子的姑娘是阿照，你师父的女儿。她替你坐进灯里，烧死在里面。' },
+      { if: 'flag.t_r32', text: '拿凿子的姑娘是阿照，你师父的女儿。她替你坐进灯里，死在了里面。' },
       { speaker: '你', text: '是你领她进去的？', if: 'flag.t_r32' },
       { speaker: '陌生女子', text: '是。', if: 'flag.t_r32' },
       { text: '救你命的女人，送了阿照的命。', cls: 'blow', if: 'flag.t_r32' },
@@ -220,7 +220,7 @@ export const SCENES = {
         result: [
           '庙兵等着看你们打起来。你卷起左边的袖子，露出胳膊上那两个字：信她。',
           { speaker: '你', text: '这是我自己刻的。为什么刻，我忘了。可是我不会害我自己。' },
-          { speaker: '庙兵', text: '她把人送去烧死，你还信她？' },
+          { speaker: '庙兵', text: '她把人送去等死，你还信她？' },
           { speaker: '你', text: '我信我。' },
           '她认得你的字。她看了一眼，跑到船尾蹲着，很久没有回来，肩膀上还带着那支箭。',
           '那天夜里你把船舱让给她睡，你睡门口。她半夜醒了，把你连人带被子拖了回去，自己又堵住了门。',
@@ -322,7 +322,7 @@ export const SCENES = {
         combat: {
           title: '九根桩子',
           intro: ['钻机把木栅栏全推平了，一个庙兵压在下面骂娘。', { speaker: '统领', text: '别管那台破机器！先杀桩子上的！' }],
-          enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }, { id: 's1751_temple_captain', name: '统领' }],
+          enemies: [{ id: 's1751_temple_veteran', n: 3, name: '庙兵', hpMult: 0.9 }, { id: 's1751_temple_captain', name: '统领', hpMult: 2 }],
           allies: [{ id: 'village_militia', n: 2, name: '跳下城墙的人' }],
           specials: [
             { id: 'cut_1', name: '砍断第一根绳子', desc: '放下来一个人，城墙上就跳下来一个帮手', success: { text: '绳子断了，卖豆腐的滑下来，抱着你的腿哭。城墙上有个老太太举着一只鞋就往下跳，是罗婆婆。庙兵全看傻了。', applyAll: { cond: 'stunned', turns: 1 } } },
@@ -339,11 +339,11 @@ export const SCENES = {
         text: '自己走过去：名册第一个是我，放了那九个',
         if: '!flag.r3_done',
         effects: ['hp -5'],
-        result: ['你一个人走下河床。箭射过来，扎在你腿上，你没有停，走到第一根桩子跟前。', { speaker: '你', text: '名册第一个是我。我来了，放了那九个。' }, '城墙上有人倒吸了一口气。陆承礼低头翻名册，朱笔悬在半空。', { speaker: '陆承礼', text: '您来了，就是十个。多一个……多一个，我得重算。' }],
+        result: ['你一个人走下河床。箭射过来，扎在你腿上，你没有停，走到第一根桩子跟前。', { speaker: '你', text: '名册第一个是我。我来了，放了那九个。' }, '城墙上看热闹的全站了起来。陆承礼低头翻名册，朱笔悬在半空。', { speaker: '陆承礼', text: '您来了，就是十个。多一个……多一个，我得重算。' }],
         combat: {
           title: '九根桩子',
           intro: ['你走进刀圈里，抬手割断了第一根桩子的绳结。', { speaker: '统领', text: '公公，这……砍不砍？' }],
-          enemies: [{ id: 's1751_temple_soldier', n: 4, name: '庙兵' }, { id: 's1751_temple_captain', name: '统领' }],
+          enemies: [{ id: 's1751_temple_veteran', n: 4, name: '庙兵', hpMult: 0.9 }, { id: 's1751_temple_captain', name: '统领', hpMult: 2 }],
           allies: [{ id: 'village_militia', n: 2, name: '跳下城墙的人' }],
           specials: [
             { id: 'cut_1', name: '砍断第一根绳子', desc: '放下来一个人，城墙上就跳下来一个帮手', success: { text: '绳子断了，卖豆腐的滑下来，抱着你的腿哭。城墙上有个老太太举着一只鞋就往下跳，是罗婆婆。庙兵全看傻了。', applyAll: { cond: 'stunned', turns: 1 } } },
@@ -368,7 +368,7 @@ export const SCENES = {
           combat: {
             title: '九根桩子',
             intro: ['几百个人翻过城墙往下跳，有一半庙兵扔了刀就跑。统领没有跑。', { speaker: '统领', text: '跳！跳下来一个，我砍一个！' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 2, name: '庙兵' }, { id: 's1751_temple_captain', name: '统领' }],
+            enemies: [{ id: 's1751_temple_veteran', n: 2, name: '庙兵', hpMult: 0.9 }, { id: 's1751_temple_captain', name: '统领', hpMult: 2 }],
             allies: [{ id: 'village_militia', n: 2, name: '跳下城墙的人' }],
             specials: [
               { id: 'cut_1', name: '砍断第一根绳子', desc: '放下来一个人，城墙上就跳下来一个帮手', success: { text: '绳子断了，卖豆腐的滑下来，抱着你的腿哭。城墙上有个老太太举着一只鞋就往下跳，是罗婆婆。庙兵全看傻了。', applyAll: { cond: 'stunned', turns: 1 } } },
@@ -386,7 +386,7 @@ export const SCENES = {
           combat: {
             title: '九根桩子',
             intro: ['城墙上只有你喊过的那句话还在响。统领自己也有点慌，先动了手。', { speaker: '统领', text: '喊什么喊！他们敢下来吗！' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 4, name: '庙兵' }, { id: 's1751_temple_captain', name: '统领' }],
+            enemies: [{ id: 's1751_temple_veteran', n: 4, name: '庙兵', hpMult: 0.9 }, { id: 's1751_temple_captain', name: '统领', hpMult: 2 }],
             allies: [{ id: 'village_militia', n: 2, name: '跳下城墙的人' }],
             specials: [
               { id: 'cut_1', name: '砍断第一根绳子', desc: '放下来一个人，城墙上就跳下来一个帮手', success: { text: '绳子断了，卖豆腐的滑下来，抱着你的腿哭。城墙上有个老太太举着一只鞋就往下跳，是罗婆婆。庙兵全看傻了。', applyAll: { cond: 'stunned', turns: 1 } } },
@@ -407,7 +407,7 @@ export const SCENES = {
         combat: {
           title: '九根桩子',
           intro: ['四个庙兵走了，剩下一个左看右看，也想走。', { speaker: '统领', text: '谁敢再退一步，我把他绑上去！' }],
-          enemies: [{ id: 's1751_temple_soldier', name: '庙兵' }, { id: 's1751_temple_captain', name: '统领' }],
+          enemies: [{ id: 's1751_temple_veteran', name: '庙兵', hpMult: 0.9 }, { id: 's1751_temple_captain', name: '统领', hpMult: 2 }],
           allies: [{ id: 'village_militia', n: 2, name: '跳下城墙的人' }],
           specials: [
             { id: 'cut_1', name: '砍断第一根绳子', desc: '放下来一个人，城墙上就跳下来一个帮手', success: { text: '绳子断了，卖豆腐的滑下来，抱着你的腿哭。城墙上有个老太太举着一只鞋就往下跳，是罗婆婆。庙兵全看傻了。', applyAll: { cond: 'stunned', turns: 1 } } },
@@ -490,6 +490,7 @@ export const SCENES = {
       '离你三步远，有个小兵叫破了嗓子，嘴角都是血，还在叫。他不敢停，因为没有人叫他停。',
       { if: 'origin == \'wuhyun\'', text: '跪着的人里有你骡子营的兵。他一边叫，一边冲你使劲摇头，让你快跑。' },
       '炮台上还站着几百个人，是炮手。他们打炮要塞住耳朵，棉花堵着，没听见那个字。诺里科也站着，脖子上空荡荡的。',
+      { if: '!flag.hansu_dead && !flag.crossed', text: '炮手里有一个是韩肃。三月他在天楼的水门上替你们挡了箭，就回了这里。他看见你跪着，手按在刀上，不敢出声。' },
       { speaker: '你', text: '你的牌子呢？' },
       { speaker: '诺里科', text: '三十年前就熔了，打了把勺子。' },
       { speaker: '你', text: '你给我们戴，自己不戴？' },
@@ -506,7 +507,7 @@ export const SCENES = {
           text: ['你把绳子在拳头上缠了两道，往下一扯，脖子上勒掉一圈皮。绳子断了。', '牌子掉在地上，自己翻了个身，一点一点往希纳加那边爬。', '你一脚踩住它，站了起来。三千个跪着的人里，就你一个站着。希纳加看见你了。'],
           combat: {
             title: '江口炮台',
-            intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+            intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
             enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
             allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
             rounds: 4,
@@ -518,7 +519,7 @@ export const SCENES = {
                 end: 'win',
                 text: [
                   '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                  { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                  { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                   { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
                 ]
               }
@@ -556,7 +557,7 @@ export const SCENES = {
           effects: ['hp -8'],
           combat: {
             title: '江口炮台',
-            intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+            intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
             enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
             allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
             rounds: 4,
@@ -568,7 +569,7 @@ export const SCENES = {
                 end: 'win',
                 text: [
                   '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                  { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                  { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                   { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
                 ]
               }
@@ -614,7 +615,7 @@ export const SCENES = {
         ],
         combat: {
           title: '江口炮台',
-          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
           enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
           allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
           rounds: 4,
@@ -626,7 +627,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                 { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
               ]
             }
@@ -672,7 +673,7 @@ export const SCENES = {
         ],
         combat: {
           title: '江口炮台',
-          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
           enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
           allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
           rounds: 4,
@@ -684,7 +685,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                 { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
               ]
             }
@@ -730,7 +731,7 @@ export const SCENES = {
         ],
         combat: {
           title: '江口炮台',
-          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
           enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
           allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
           rounds: 4,
@@ -742,7 +743,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                 { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
               ]
             }
@@ -791,7 +792,7 @@ export const SCENES = {
         ],
         combat: {
           title: '江口炮台',
-          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。这次没有人叫我们打。我们想看看，不用跪是什么样子。' }],
+          intro: ['三个有角食人魔从希纳加脚边站起来，挡在你前面。他们都是从鬼居来的，跪了一辈子。', { speaker: '领头的', text: '对不住。从前是别人下令，我们才打人。今天没有人下令，是我们自己要帮他。他成了，我们就不用跪了。您不能走。' }],
           enemies: [{ id: 's1751_oni_thrall', n: 3, name: '有角食人魔' }],
           allies: [{ id: 'man_at_arms', name: '塞着棉花的炮手' }],
           rounds: 4,
@@ -803,7 +804,7 @@ export const SCENES = {
               end: 'win',
               text: [
                 '诺里科一枪打在火药车上。轰的一声，黑烟盖住了整座炮台。',
-                { if: '!flag.hansu_dead', text: '韩肃也在炮位上，耳朵里塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
+                { if: '!flag.hansu_dead', text: '韩肃耳朵里也塞着棉花。他扛着大旗站在黑烟里断后，冲你吼了一个字：“走！”' },
                 { if: 'flag.hansu_dead', text: '骡子营的胖厨子罗大勺从烟里钻出来，拿锅盖挡着脸，一把揪住你的后领：“走！走啊！”' }
               ]
             }
@@ -846,80 +847,141 @@ export const SCENES = {
     loc: '芦苇荡',
     date: '1751年6月9日夜',
     text: [
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '韩肃的手又掐住了你的脖子，五个指头正好按在去年冬天那五个印子上。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '你们逃出炮台，躲在芦苇荡里烤火。他刚摘下手套，掏出耳朵里的棉花，说有句话要告诉你。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '河对岸站起来一个有角食人魔，举着铁皮喇叭，照着纸念。' },
-      { speaker: '拿喇叭的', text: '对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。', if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '名册上第一个就是你。四百个炮手耳朵里还塞着棉花，只有韩肃听见了。他当了二十六年兵，有令就照办。' },
-      { speaker: '韩肃', text: '跑。', if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { speaker: '你', text: '你先……松手……', if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { speaker: '韩肃', text: '松不开。', if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '他不想照办，手不听他的，越掐越紧。他眼睛都红了，把瞒着你的话一口气全倒了出来。' },
-      { speaker: '韩肃', text: '去年冬天那晚也是我。酒里的毒也是我下的。老元帅的帐子，也是我掀的。', if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '七年前老元帅死在帐子里，刺客是从里面放进去的。原来掀帐子的是他，掐你的是他，下毒的也是他。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '一张纸从他怀里掉出来，落在火堆旁边，是诺里科亲笔写的：查到名册的人，杀。他揣了半年，没有照办。' },
-      { if: '(!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10) && (flag.hansu_bowl)', speaker: '韩肃', text: '酒是她叫我下的。喝下去，是我自己的主意。' },
-      { if: '(!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10) && (flag.hansu_saved)', speaker: '韩肃', text: '你灌了我一夜的药。这张纸那时候就在我怀里。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '你眼前已经黑了一半。令上说别让你跑。死人最不会跑。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '韩肃的手掐住了你的脖子，五个指头正好按在去年冬天那五个旧印子上。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '去年冬天有人半夜从背后掐过你。你一直在找那只手，原来天天跟你走在一起。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '河对岸站着一个有角食人魔，举着铁皮喇叭，在念希纳加的令：“对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。”' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '名册上第一个就是你。你们刚从炮台逃到这片芦苇荡，四百个炮手耳朵里还塞着棉花，只有韩肃摘了。他戴了二十六年牌子，听见令，手自己就动。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '跑。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '你', text: '你先……松手……' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '松不开。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '他哭了。你认识他半年，从来没见过他掉眼泪。他拿左手抓起劈柴的斧头，塞进你手里。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '是我。元帅叫我杀你。那晚掐你，后来往酒里下毒，都是这只手。砍了它。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.hansu_bowl', speaker: '韩肃', text: '那碗毒酒，手倒的。喝下去，是我。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.hansu_saved', speaker: '韩肃', text: '你灌了我一夜的药。你救错了。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '一张纸从他怀里掉出来，落在火堆旁边，是元帅诺里科亲笔写的：查到名册的人，杀。他揣了半年，没有告诉你，也没有照办。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && origin == \'wuhyun\'', speaker: '韩肃', text: '还有老元帅。七年前，放刺客进帐的，也是它。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && origin == \'wuhyun\'', text: '老元帅遇刺那夜，守帐的是你。你替这件事背了七年的罪，套了七年的骡子挽具。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.love_hansu', text: '昨天夜里，这只手还替你掖过被子。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '砍啊！' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '你眼前已经黑了一半。斧头就在你手里。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '韩肃的左手掐住了你的脖子。他的右手前几天烧没了，只剩这一只，力气一点也没有小。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '你们逃出炮台，躲在芦苇荡里烤火。他刚掏出耳朵里的棉花，说有句话要告诉你。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '河对岸站起来一个有角食人魔，举着铁皮喇叭，照着纸念。' },
-      { speaker: '拿喇叭的', text: '对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。', if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '名册上第一个就是你。四百个炮手耳朵里还塞着棉花，只有韩肃听见了。他当了二十六年兵，有令就照办。' },
-      { speaker: '韩肃', text: '又是我。', if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { speaker: '你', text: '你先……松手……', if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { speaker: '韩肃', text: '松不开。', if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '掐过你，给你下过毒，这些他早就当着五万人认了。他说过再也不会有下一次。他眼泪掉在你脸上，手还在收紧。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '你眼前已经黑了一半。令上说别让你跑。死人最不会跑。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '河对岸站着一个有角食人魔，举着铁皮喇叭，在念希纳加的令：“对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。”' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '名册上第一个就是你。你们刚从炮台逃到这片芦苇荡，四百个炮手耳朵里还塞着棉花，只有韩肃摘了。他戴了二十六年牌子，听见令，手自己就动。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', speaker: '韩肃', text: '又是我。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', speaker: '你', text: '你先……松手……' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', speaker: '韩肃', text: '松不开。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '他从前奉命掐过你，这件事他当着五万人认了，说再也不会有下一次。他的眼泪掉在你脸上，手还在收紧。你眼前已经黑了一半。' },
       { if: '!flag.r4b_loose && flag.hansu_dead', text: '罗大勺两只胖手掐着你的脖子，一边掐一边哭，问你吃了没有。' },
-      { if: '!flag.r4b_loose && flag.hansu_dead', text: '他是骡子营的厨子，做了二十年饭，连鸡都是叫别人杀的。你们逃出炮台，躲在芦苇荡里烤火，他刚掏出耳朵里的棉花，要给你盛汤。' },
-      { if: '!flag.r4b_loose && flag.hansu_dead', text: '河对岸站起来一个有角食人魔，举着铁皮喇叭，照着纸念。' },
-      { speaker: '拿喇叭的', text: '对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。', if: '!flag.r4b_loose && flag.hansu_dead' },
-      { if: '!flag.r4b_loose && flag.hansu_dead', text: '名册上第一个就是你。四百个炮手耳朵里还塞着棉花，只有罗大勺听见了。他脖子上也挂着一块牌子。' },
-      { speaker: '罗大勺', text: '我不想掐！是手要掐！你倒是跑啊！', if: '!flag.r4b_loose && flag.hansu_dead' },
-      { speaker: '你', text: '你先……松手……', if: '!flag.r4b_loose && flag.hansu_dead' },
-      { speaker: '罗大勺', text: '松不开！它就跟粘锅上了一样！', if: '!flag.r4b_loose && flag.hansu_dead' },
-      { if: '!flag.r4b_loose && flag.hansu_dead', text: '他哭得鼻涕都掉在你脸上，手还在收紧。你眼前已经黑了一半。令上说别让你跑。死人最不会跑。' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', text: '他是骡子营的厨子，做了二十年饭，连鸡都是叫别人杀的。你们刚从炮台逃到这片芦苇荡，他掏出耳朵里的棉花，正要给你盛汤。' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', text: '河对岸站着一个有角食人魔，举着铁皮喇叭，在念希纳加的令：“对不住，我念了。凡是戴牌子的，按住名册上第一个，别让他跑。”' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', text: '名册上第一个就是你。罗大勺脖子上也挂着一块牌子，听见令，手自己就动。' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', speaker: '罗大勺', text: '我不想掐！是手要掐！你倒是跑啊！' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', speaker: '你', text: '你先……松手……' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', speaker: '罗大勺', text: '松不开！它就跟粘锅上了一样！' },
+      { if: '!flag.r4b_loose && flag.hansu_dead', text: '他的鼻涕掉在你脸上，手还在收紧。你眼前已经黑了一半。' },
       { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '你趴在地上咳，咳得直吐酸水。诺里科捡起那张纸，凑着火看完了，拔出了刀。' },
-      { speaker: '诺里科', text: '二十六年，就这一道令没办，还是我亲笔写的。抗令的，砍头。', if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '韩肃一个字也没有辩。他解开领子，跪下了。' },
-      { speaker: '你', text: '他刚才差点掐死我，那是照办！你要砍他，是因为他没照办？', if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { speaker: '诺里科', text: '对。照办掐死你，我还能再买一个。', if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10' },
-      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '四百个炮手围了过来，看着她的刀。刀已经举过了头顶。' },
-      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '你趴在地上咳，咳得直吐酸水。诺里科拔出了刀。' },
-      { speaker: '诺里科', text: '老元帅的帐子是他掀的，五万人都听见了。那天没来得及砍，今天补上。', if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '韩肃一个字也没有辩。他解开领子，跪下了。' },
-      { speaker: '你', text: '你的令他听了二十六年！', if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { speaker: '诺里科', text: '他今天也听了别人的。听谁的都行的兵，我不留。', if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10' },
-      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '四百个炮手围了过来，看着她的刀。刀已经举过了头顶。' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '诺里科', text: '我叫你杀他，你揣了半年不动手。抗令的，砍头。' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '韩肃一句也不辩。他解开领子，跪下了。' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '你', text: '他刚才差点掐死我，那是照办！你要砍他，是因为他没照办？' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '诺里科', text: '对。照办掐死你，我还能再买一个。' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', text: '你趴在地上咳，咳得直吐酸水。诺里科拔出了刀，韩肃解开领子，跪下了。' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', speaker: '你', text: '你的令他听了二十六年！' },
+      { if: 'flag.r4b_loose && !flag.hansu_dead && visited.a2s_10', speaker: '诺里科', text: '他今天也听了别人的。谁喊一声都听的兵，我不留。' },
       { if: 'flag.r4b_loose && flag.hansu_dead', text: '你趴在地上咳，咳得直吐酸水。诺里科拔出了刀。' },
-      { speaker: '诺里科', text: '一喊就掐自己人。这种兵，下次还得掐。砍了。', if: 'flag.r4b_loose && flag.hansu_dead' },
-      { if: 'flag.r4b_loose && flag.hansu_dead', text: '罗大勺解开领子，跪下了，围裙还系在身上。他先从怀里掏出一双皮手套，塞给你。' },
-      { speaker: '罗大勺', text: '韩肃的。他在桥头断后以前交给我，说你手冷的时候戴。我一直忘了给你，净忙着做饭了。', if: 'flag.r4b_loose && flag.hansu_dead' },
-      { if: 'flag.r4b_loose && flag.hansu_dead', text: '手套里面还是热的，他一直贴着肚子揣着。' },
-      { if: 'flag.r4b_loose && flag.hansu_dead', text: '四百个炮手围了过来，看着诺里科的刀。刀已经举过了头顶。' }
+      { if: 'flag.r4b_loose && flag.hansu_dead', speaker: '诺里科', text: '一喊就掐自己人。这种兵，下次还得掐。砍了。' },
+      { if: 'flag.r4b_loose && flag.hansu_dead', text: '罗大勺解开领子，跪下了，围裙还系在身上。他先从怀里掏出一双皮手套，塞给你。手套还是热的，他一直贴着肚子揣着。' },
+      { if: 'flag.r4b_loose && flag.hansu_dead', speaker: '罗大勺', text: '韩肃的。他在桥头断后以前交给我，说你手冷的时候戴。我一直忘了给你，净忙着做饭了。' },
+      { if: 'flag.r4b_loose', text: '四百个炮手围了过来。刀已经举过了头顶。' }
     ],
     choices: [
+      {
+        text: '接过斧头，砍断他那只手',
+        if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10',
+        effects: [
+          'companion +hansu',
+          'quest q_hansu stage 2',
+          'flag r_hansu_cut',
+          'unflag hansu_owed',
+          'flag hansu_forgiven',
+          'approval hansu +2'
+        ],
+        result: [
+          '他把手腕往木头上一压。你闭着眼睛，斧头砍了下去。',
+          { text: '手还掐着你，人松开了。', cls: 'blow' },
+          '你把那五根指头一根一根从自己脖子上掰下来。诺里科把刀在火里烧红，按在他的断腕上。他咬着衣领，一声也没有叫。',
+          { speaker: '韩肃', text: '轻了。' },
+          '他用左手捡起那只手，连脖子上的牌子一起扔进了火里。牌子滋地冒出一股腥气。',
+          { speaker: '韩肃', text: '往后有令，叫它自己去。' },
+          '诺里科看着火，又看看手里那张她自己写的纸，也扔了进去，扯下半幅披风给他裹胳膊。她裹得很紧，没有看他，也没有看你。',
+          '对岸的喇叭还在喊：“对不住，按住了没有？”韩肃站起来，用左手拔出了诺里科腰上的枪。喇叭响了一声，瘪了。',
+          '那个食人魔从水里蹚过来，两手捧着一张请帖，离韩肃远远地站住：“希纳加请您吃饭。他肚子里有人敲，两长一短，问您认不认得。”'
+        ],
+        goto: 'a3r_05'
+      },
+      {
+        text: '不挣了，让他掐着：你送我去见希纳加',
+        if: '!flag.r4b_loose',
+        effects: [
+          'hp -8',
+          'flag r_carried',
+          { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          { if: '!flag.hansu_dead', then: ['unflag hansu_forgiven', 'flag hansu_owed'] }
+        ],
+        result: [
+          '令上说按住你，没有说按在哪里。你不挣了，从喉咙里往外挤字。',
+          { if: '!flag.hansu_dead', text: '“韩肃……送我去……见他。”' },
+          { if: 'flag.hansu_dead', text: '“大勺……送我去……见他。”' },
+          '你要找的阿照在希纳加手里。打不进去，那就让他自己把你请进去。',
+          '诺里科举起了枪，你冲她摇了摇头。然后你眼前全黑了。',
+          { if: '!flag.hansu_dead', text: '他把你扛上肩膀，蹚进了河里，手还掐在你脖子上。走一步，他说一声对不住。你认识他半年，他加起来也没有说过这么多话。' },
+          { if: 'flag.hansu_dead', text: '他把你扛上肩膀，蹚进了河里，手还掐在你脖子上。他一路走一路哭，把会做的菜从头到尾给你报了一遍，求你别睡着。' },
+          '你最后听见的，是对岸的喇叭在喊里面的人：“对不住，今晚有客。加一副碗筷。”'
+        ],
+        goto: 'a3r_05'
+      },
       {
         text: '拿凿子割断他脖子上的牌子绳',
         if: '!flag.r4b_loose',
         check: { skill: 'sleight', dc: 14, mods: [{ if: 'class == \'rogue\'', n: 3, why: '这是你的老本行' }] },
-        ok: { text: ['你从腰上摸出阿照那把凿子，往他脖子旁边一挑。绳子断了，牌子掉进火堆里，滋地冒出一股腥气。', '他的手一下子没了力气，整个人跪在你旁边，喘得比你还厉害。', '他看着自己的手，把它压在膝盖下面，不敢再抬起来。'], goto: 'a3r_04b', effects: ['flag r4b_loose'] },
+        ok: {
+          text: ['你从腰上摸出阿照那把凿子，往他脖子旁边一挑。绳子断了，牌子掉进火堆里，滋地冒出一股腥气。', '他的手一下子没了力气，整个人跪在你旁边，喘得比你还厉害。', '他看着自己的手，把它压在膝盖下面，不敢再抬起来。'],
+          goto: 'a3r_04b',
+          effects: ['flag r4b_loose']
+        },
         fail: {
-          text: ['你摸到了凿子，手抖得对不准，绳子没有断，你先软了下去。', '诺里科抬手就是一枪。枪子擦着你的脸过去，打飞了牌子，也打掉了他半只耳朵。', { speaker: '诺里科', text: '再偏一寸就是你。别动，我只剩这一把枪。' }, '他捂着耳朵倒在你旁边。血流了一脸，他第一句话问的是你还喘不喘气。'],
+          text: [
+            '你摸到了凿子，手抖得对不准，绳子没有断，你先软了下去。',
+            '诺里科抬手就是一枪。枪子擦着你的脸过去，打飞了牌子，也打掉了他半只耳朵。',
+            { speaker: '诺里科', text: '再偏一寸就是你。别动，我只剩这一把枪。' },
+            '他捂着耳朵倒在你旁边。血流了一脸，他第一句话问的是你还喘不喘气。'
+          ],
           effects: ['flag r4b_loose', 'hp -8'],
           goto: 'a3r_04b'
         }
       },
       {
+        text: '扔了斧头，看着他说：这次你自己说了算',
+        if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10',
+        effects: ['flag r4b_loose', 'companion +hansu', 'approval hansu +2'],
+        result: [
+          '你把斧头扔进了水里。他瞪大了眼睛。',
+          { speaker: '你', text: '韩肃……这次，你自己说了算。' },
+          '手松不开，他就把自己的头往石头上撞。一下，两下，撞到第三下，人昏了，手也松了。',
+          '过了一会儿，他睁开眼，满脸是血。',
+          { speaker: '韩肃', text: '手听他的。头听我的。' },
+          '诺里科一脚把他脖子上的牌子踢进了火里。'
+        ],
+        goto: 'a3r_04b'
+      },
+      {
         text: '不挣了，看着他说：这次你自己说了算',
-        if: '!flag.r4b_loose',
+        if: '!flag.r4b_loose && (flag.hansu_dead || visited.a2s_10)',
         effects: ['flag r4b_loose', { if: '!flag.hansu_dead', then: ['companion +hansu', 'approval hansu +2'] }],
         result: [
           '你不挣了。你看着他的眼睛，从喉咙里往外挤字。',
           { if: '!flag.hansu_dead', speaker: '你', text: '韩肃……这次，你自己说了算。' },
           { if: 'flag.hansu_dead', speaker: '你', text: '大勺……这次，你自己说了算。' },
-          '他愣了一下。手松不开，他就把自己的头往石头上撞。一下，两下，撞到第三下，人昏了，手也松了。',
+          '手松不开，他就把自己的头往石头上撞。一下，两下，撞到第三下，人昏了，手也松了。',
           '过了一会儿，他睁开眼，满脸是血。',
           { if: '!flag.hansu_dead', speaker: '韩肃', text: '手听他的。头听我的。' },
           { if: 'flag.hansu_dead', speaker: '罗大勺', text: '手听他的。头……头是我自己的。我这颗头还挺硬。' },
@@ -961,7 +1023,12 @@ export const SCENES = {
         tag: '神',
         if: '!flag.r4b_loose && is.god',
         effects: ['flag r4b_loose'],
-        result: [{ speaker: '你', text: '这道令不算。' }, '河对岸的铁皮喇叭瘪成了一团。四百块牌子一起从脖子上掉下来，叮叮当当落了一地。', '他的手松开了。他低头看看自己的手，又看看你，往后退了两步，跪了下去。', '拿喇叭的那个站在对岸，捧着一团铁皮，很小声地问：“那……我还念吗？”'],
+        result: [
+          { speaker: '你', text: '这道令不算。' },
+          '河对岸的铁皮喇叭瘪成了一团。四百块牌子一起从脖子上掉下来，叮叮当当落了一地。',
+          '他的手松开了。他低头看看自己的手，又看看你，往后退了两步，跪了下去。',
+          '拿喇叭的那个站在对岸，捧着一团铁皮，很小声地问：“那……我还念吗？”'
+        ],
         goto: 'a3r_04b'
       },
       {
@@ -975,16 +1042,15 @@ export const SCENES = {
         result: [
           '你拿胳膊去挡。刀砍进你的小臂，卡在了骨头上。',
           { speaker: '你', text: '他归我，不归你。' },
-          { if: '!flag.hansu_dead', speaker: '诺里科', text: '他要杀你三次，你还替他挡刀？' },
-          { if: '!flag.hansu_dead', speaker: '你', text: '杀了三次都没杀成。这种废物，你也舍不得砍。' },
+          { if: '!flag.hansu_dead', speaker: '诺里科', text: '他掐了你两回，你还替他挡刀？' },
+          { if: '!flag.hansu_dead', speaker: '你', text: '两回都没掐死。这种废物，你也舍得砍？' },
           { if: 'flag.hansu_dead', speaker: '诺里科', text: '一个做饭的，值你一条胳膊？' },
           { if: 'flag.hansu_dead', speaker: '你', text: '值。明天谁给你做饭？' },
           { if: '!flag.hansu_dead && !visited.a2s_10', text: '韩肃扑上来捂你的伤口，两只手抖得捂不住。他掐你的时候，手也没有这么抖。' },
           { if: '!flag.hansu_dead && visited.a2s_10', text: '韩肃扑上来捂你的伤口。他只有一只手，捂不住，就把脸也压了上去。' },
-          { if: 'flag.love_hansu && !flag.hansu_dead', text: '那一夜他没有松手。你睡着以前，听见他很低地说了一句：“我欠你的。你别睡死了。”' },
+          { if: 'flag.love_hansu && !flag.hansu_dead', text: '他很低地说了一句：“我欠你的。你别睡死了。”' },
           { if: 'flag.hansu_dead', text: '罗大勺扯下围裙给你裹上，裹了一层又一层，裹得像个粽子。' },
-          { if: '!flag.hansu_dead && !visited.a2s_10', text: '诺里科拿那张纸擦了擦鼻血，团成一团，扔进泥里：“字看不清了。”' },
-          { if: '!(!flag.hansu_dead && !visited.a2s_10)', text: '诺里科把刀在靴子上蹭了蹭，插了回去：“刀钝了。”' },
+          '诺里科把刀拔了出来，在靴子上蹭了蹭，插了回去：“刀钝了。”',
           '对岸拿喇叭的那个还没走。他又掏出一张纸，凑到眼前。',
           { speaker: '拿喇叭的', text: '令念完了，还有一张请帖。“请您来吃饭。我肚子里有人敲，敲的是两长一短。您认得吗？”' }
         ],
@@ -993,7 +1059,10 @@ export const SCENES = {
       {
         text: '把刀拿过来，自己在他脖子上划一道',
         if: 'flag.r4b_loose',
-        effects: [{ if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] }, { if: '!flag.hansu_dead', then: ['unflag hansu_forgiven', 'flag hansu_owed'] }],
+        effects: [
+          { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          { if: '!flag.hansu_dead', then: ['unflag hansu_forgiven', 'flag hansu_owed'] }
+        ],
         result: [
           '你从诺里科手里把刀拿了过来，架在他脖子上。她没有拦。',
           '他闭上了眼睛。你贴着他的脖子划了一道，不深，跟你脖子上那几个印子一样长。',
@@ -1002,17 +1071,17 @@ export const SCENES = {
           { if: '!flag.hansu_dead', speaker: '你', text: '那就让别人看见。' },
           { if: 'flag.hansu_dead', speaker: '罗大勺', text: '我照的。我天天拿锅盖照。' },
           '他睁开眼，摸了一把脖子，看着手上的血，好像不相信就这么完了。',
-          { if: '!flag.hansu_dead && !visited.a2s_10', text: '诺里科拿那张纸擦了擦鼻血，团成一团，扔进泥里：“字看不清了。”' },
-          { if: '!(!flag.hansu_dead && !visited.a2s_10)', text: '诺里科把刀要了回去，擦干净，插进鞘里：“你划的，算你的。别赖我手软。”' },
-          '对岸拿喇叭的那个还没走。他又掏出一张纸，凑到眼前。',
-          { speaker: '拿喇叭的', text: '令念完了，还有一张请帖。“请您来吃饭。我肚子里有人敲，敲的是两长一短。您认得吗？”' }
+          '天快亮的时候，河上漂来一条小船，船上没有人，放着一桌热菜和一张请帖：“您不来，菜就凉了。我肚子里的姑娘也等着您，她敲两长一短。”'
         ],
         goto: 'a3r_05'
       },
       {
         text: '告诉诺里科：砍完了，大旗你自己扛',
         if: 'flag.r4b_loose',
-        effects: [{ if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] }, { if: '!flag.hansu_dead', then: ['unflag hansu_forgiven', 'flag hansu_owed'] }],
+        effects: [
+          { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          { if: '!flag.hansu_dead', then: ['unflag hansu_forgiven', 'flag hansu_owed'] }
+        ],
         result: [
           { if: '!flag.hansu_dead', speaker: '你', text: '砍吧。砍完了，大旗你自己扛。' },
           { if: 'flag.hansu_dead', speaker: '你', text: '砍吧。砍完了，大旗你自己扛，锅你自己背。' },
@@ -1021,26 +1090,29 @@ export const SCENES = {
           { speaker: '诺里科', text: '先记着。' },
           { if: '!flag.hansu_dead', text: '从这天起，韩肃走在你前面，不走在你后面。他说走在后面，信不过自己的手。' },
           { if: 'flag.hansu_dead', text: '罗大勺爬起来，先去看火，锅里的芦根已经糊了。他哭着给每个人盛了一碗。' },
-          { if: '!flag.hansu_dead && !visited.a2s_10', text: '诺里科拿那张纸擦了擦鼻血，团成一团，扔进泥里：“字看不清了。”' },
-          '对岸拿喇叭的那个还没走。他又掏出一张纸，凑到眼前。',
-          { speaker: '拿喇叭的', text: '令念完了，还有一张请帖。“请您来吃饭。我肚子里有人敲，敲的是两长一短。您认得吗？”' }
+          '对岸的喇叭又响了。',
+          { speaker: '拿喇叭的', text: '希纳加请名册上第一个去吃饭。天亮不到，我就接着念令。念到谁，谁掐谁。' }
         ],
         goto: 'a3r_05'
       },
       {
-        text: '按住她拿刀的手：你写的，念给他们听',
-        if: 'flag.r4b_loose && !visited.a2s_10',
-        effects: [{ if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] }, 'rep dragon +1', { if: '!flag.hansu_dead', then: ['unflag hansu_owed', 'flag hansu_forgiven'] }],
+        text: '把那张纸塞给她：你写的，念给他们听',
+        if: 'flag.r4b_loose && !visited.a2s_10 && !flag.hansu_dead',
+        effects: [
+          { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          'rep dragon +1',
+          { if: '!flag.hansu_dead', then: ['unflag hansu_owed', 'flag hansu_forgiven'] }
+        ],
         result: [
           '你按住她拿刀的手，把那张纸塞到她眼前。',
           { speaker: '你', text: '你写的，你念。叫他们都听听。' },
           '炮手们一个一个把棉花掏了出来。她看了你一眼，真的念了，声音很大。',
           { speaker: '诺里科', text: '查到名册的人，杀。诺里科。' },
-          '四百个人看着她。买你来查案的是她，要杀你的也是她。没有人出声。',
-          { speaker: '诺里科', text: '看什么？你知道自己值几门炮，还敢跟我对账，这种人我留不起。现在留得起了，六十门炮都让他吃了。' },
-          '有个炮手笑了一声，赶紧捂住嘴。她把刀插了回去。韩肃还跪着，是你把他拽起来的。',
-          { if: '!flag.hansu_dead && !visited.a2s_10', text: '诺里科拿那张纸擦了擦鼻血，团成一团，扔进泥里：“字看不清了。”' },
-          '对岸拿喇叭的那个还没走。他又掏出一张纸，凑到眼前。',
+          '四百个人看着她。花两门炮买你来查名册的是她，叫人半夜掐死你的也是她。',
+          { speaker: '你', text: '为什么？' },
+          { speaker: '诺里科', text: '名册里有我干的丑事，谁查到，我就叫他杀谁。如今六十门炮都让食人魔吃了，我就剩这四百个人。我还怕什么丑？' },
+          '有个炮手把脖子上的牌子摘下来，扔在她脚前。接着是第二个，第三个。四百块牌子堆成一堆。她站在旁边看着，脸白了，一句硬话也说不出来。',
+          '对岸的喇叭又念了一遍令，这边没有一个人动。拿喇叭的等了半天，只好换了一张纸。',
           { speaker: '拿喇叭的', text: '令念完了，还有一张请帖。“请您来吃饭。我肚子里有人敲，敲的是两长一短。您认得吗？”' }
         ],
         goto: 'a3r_05'
@@ -1048,7 +1120,10 @@ export const SCENES = {
       {
         text: '问诺里科：桥门是谁叫关的',
         if: 'flag.r4b_loose && visited.a2s_10',
-        effects: [{ if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] }, { if: '!flag.hansu_dead', then: ['unflag hansu_owed', 'flag hansu_forgiven'] }],
+        effects: [
+          { if: '!flag.hansu_dead', then: ['companion +hansu', 'quest q_hansu stage 2'] },
+          { if: '!flag.hansu_dead', then: ['unflag hansu_owed', 'flag hansu_forgiven'] }
+        ],
         result: [
           { speaker: '你', text: '桥门是谁叫关的？' },
           '她的刀停住了。四百个炮手一起转过脸来看她。那天夜里关在桥外面死掉的，有一多半是他们的同乡。',
@@ -1073,7 +1148,10 @@ export const SCENES = {
     date: '1751年6月10日',
     first: ['quest q_conspiracy done'],
     text: [
-      { if: '!flag.r5_asked', text: '希纳加正在请你喝酒，他的肚子里有人敲：两长一短。' },
+      { if: '!flag.r5_asked && !flag.r_carried', text: '希纳加正在请你喝酒，他的肚子里有人敲：两长一短。' },
+      { if: '!flag.r5_asked && flag.r_carried', text: '你躺在希纳加的饭桌上醒过来，脖子上还掐着{?flag.hansu_dead:罗大勺的两只手|韩肃的手}。{?flag.hansu_dead:他|韩肃}扛着你走了一夜，一次也没有松过。' },
+      { speaker: '希纳加', text: '松手吧。照办得真好。', if: '!flag.r5_asked && flag.r_carried' },
+      { if: '!flag.r5_asked && flag.r_carried', text: '那只手松开了。你坐起来咳，希纳加给你倒了一杯酒，跟你碰杯。杯子一响，他的肚子里有人敲了起来：两长一短。' },
       { if: '(!flag.r5_asked) && (!flag.r_heard_knock)', text: '那是阿照。她从小就这么敲你的窗户，意思是：我在。她没有死，她在他肚子里。' },
       { if: '(!flag.r5_asked) && (flag.r_heard_knock)', text: '是阿照。在炮台上你隔着肚皮听见过一次，这次敲得更急，也更轻了。' },
       { if: '!flag.r5_asked', text: '桌子是一扇城门，他坐着一条倒扣的战船。桌上的年糕堆得比你还高。' },
@@ -1268,7 +1346,7 @@ export const SCENES = {
         combat: {
           title: '木林狐祠',
           intro: ['狐狸们全退到了树下面，给你们腾地方。', { speaker: '林白蘅', text: '你连她叫什么都不知道，你护什么？' }, { speaker: '你', text: '知道她煮粥会糊。' }],
-          enemies: [{ id: 's1751_liho_guard', n: 2, name: '护阵兵' }],
+          enemies: [{ id: 's1751_liho_guard', n: 2, name: '护阵兵', hpMult: 1.5 }],
           beats: [{ when: 'round 2', text: [{ speaker: '陌生女子', text: '左边！' }, '你身子先动了，枪尖擦着你耳朵过去，扎进了树里。你忽然想，你跟这个人打过很多次仗。'] }],
           fleeable: false,
           win: { text: ['两个护阵兵趴在草里爬不起来。你也站不住了，坐在地上喘。', '陌生女子蹲下来给你包伤口，手很重，结打得很难看。她的眼泪掉在你手背上。'], goto: 'a3r_06', effects: ['flag t_r36'] },
@@ -1660,7 +1738,7 @@ export const SCENES = {
         combat: {
           title: '下游大堤',
           intro: [{ speaker: '贺老爷', text: '往死里打！打死算我的！' }, '家丁头子卷起袖子，从腰上抽出一把正经的刀。他是这里唯一当过兵的。'],
-          enemies: [{ id: 'village_militia', n: 4, name: '贺家家丁' }, { id: 'merc_captain', name: '家丁头子' }],
+          enemies: [{ id: 'village_militia', n: 4, name: '贺家家丁' }, { id: 'merc_captain', name: '家丁头子', hpMult: 1.6 }],
           specials: [
             {
               id: 'cart',
@@ -1772,7 +1850,7 @@ export const SCENES = {
         combat: {
           title: '第四座石座前',
           intro: ['他慢慢站起来，把脖子扭得咔咔响。那具身子挨了打不疼，也不流血。', { speaker: '诃利秣', text: '别打脸。朕还要用。' }],
-          enemies: [{ id: 's1751_harimar_host', name: '诃利秣' }],
+          enemies: [{ id: 's1751_harimar_host', name: '诃利秣', hpMult: 1.6 }],
           specials: [
             {
               id: 'pry',
@@ -1907,7 +1985,8 @@ export const SCENES = {
       { if: 'flag.r9_guns && var.r_eve == 1', text: '太阳又矮了一竿子。河滩上，八万人正在把铁链一条一条接起来。你还来得及办一件事。' },
       { if: 'flag.r9_guns && var.r_eve >= 2', text: '太阳压到了河口。没有工夫了。' },
       { if: '(flag.r9_guns && var.r_eve >= 2) && (!flag.hansu_dead)', text: '韩肃把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
-      { if: '(flag.r9_guns && var.r_eve >= 2) && (flag.hansu_dead)', text: '罗大勺把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' }
+      { if: '(flag.r9_guns && var.r_eve >= 2) && (flag.hansu_dead)', text: '罗大勺把主绳递到你手里。八万人攥着铁链，全站起来了，都在看你。' },
+      { if: 'flag.r9_guns && var.r_eve != 1 && !is.god && !(flag.r_inside && flag.r_foxes && flag.r_dykes)', cls: 'aside', text: '（一次拆光九座庙，眼下还不行。{?!flag.r_inside:凿子没有送到阿照手里。}{?!flag.r_foxes:狐狸们没有答应来帮忙。}{?!flag.r_dykes:下游三县不肯自己开闸。}）' }
     ],
     choices: [
       {
@@ -2012,8 +2091,8 @@ export const SCENES = {
           '白苇把一盏河灯放在沙子上，拿手推着走。河里没有水，灯走一步，停一步。',
           { speaker: '你', text: '没有水，漂不走的。' },
           { speaker: '白苇', text: '我知道。我替它推一段。' },
-          { speaker: '白苇', text: '你要是出不来，我就坐回狐狸那个空位子去，往后谁也不用记着你了。所以你得出来。' },
-          '她把匕首插进你的靴筒，想了想，又抽了出来，别回自己腰上。',
+          { speaker: '白苇', text: '你要是死在里面，我就坐回狐狸那个空位子，跟它们并成一只。那就没有我了，也就不用天天想你了。所以你得活着出来。' },
+          '她把匕首插进你的靴筒，插到一半，又抽了出来，别回自己腰上。',
           { speaker: '白苇', text: '不给你了。你回来，自己跟我要。' }
         ],
         goto: 'a3r_09'
@@ -2038,7 +2117,7 @@ export const SCENES = {
         once: true,
         effects: ['var r_eve +1', 'flag r_wrench_ready', 'item +s1751_dora_wrench', 'quest q_belan done'],
         result: [
-          '贝兰写字十个错八个，叫你替他写。信是给朵拉的，他老婆，埋在罗邑的钻道里好几年了。',
+          '贝兰写字十个错八个，叫你替他写。信是给朵拉的，他老婆，埋在罗邑的钻道里五十年了。',
           { if: 'flag.crossed', text: '他从前逢人就说，老婆跟人跑了。今天他说了实话：“她没跑。她在里面，洞塌了。”' },
           { speaker: '贝兰', text: '你写：朵拉，今天要拽一条龙。你肯定要骂我。' },
           { speaker: '贝兰', text: '你再写：那个钻头是我……是我画的。' },
@@ -2059,8 +2138,8 @@ export const SCENES = {
         result: [
           '韩肃在教三百个种地的拉绳子。他只教一句：“别松手。”教完，他把那双从来不摘的皮手套摘下来，递给你。',
           { speaker: '韩肃', text: '龙角滑。这个不滑。' },
-          { if: '!visited.a2s_10', text: '他光着两只手，拿主绳在自己手腕上打了个死结。' },
-          { if: 'visited.a2s_10', text: '他只剩一只左手，就拿牙咬着绳头，在手腕上打了个死结。' },
+          { if: '!visited.a2s_10 && !flag.r_hansu_cut', text: '他光着两只手，拿主绳在自己手腕上打了个死结。' },
+          { if: 'visited.a2s_10 || flag.r_hansu_cut', text: '他只剩一只左手，就拿牙咬着绳头，在手腕上打了个死结。' },
           { speaker: '你', text: '你这是干什么？' },
           { speaker: '韩肃', text: '你不出来，我进去。' },
           { if: 'flag.hansu_owed', speaker: '韩肃', text: '账还没算完。你得出来跟我算。' },
@@ -2218,7 +2297,7 @@ export const SCENES = {
       { speaker: '希纳加', text: '您松手吧。胳膊要断了。', if: 'flag.r1_done' },
       { speaker: '你', text: '断了我拿牙咬！', if: 'flag.r1_done' },
       { if: '(flag.r1_done) && ((origin == \'keeper\') && (flag.lu_lives))', text: '有人从人堆里挤了过来，鞋也丢了一只。是陆承礼。他手里举着一张旧纸，是你的卖身契。' },
-      { if: '(flag.r1_done) && ((origin == \'keeper\') && (!flag.lu_lives))', text: '有人从人堆里挤了过来。是沈砚。他手里举着一张旧纸，从陆承礼的柜子里翻出来的，是你的卖身契。' },
+      { if: '(flag.r1_done) && ((origin == \'keeper\') && (!flag.lu_lives))', text: '有人从人堆里挤了过来。是沈砚。{?flag.shenyan_left:他出卖过你一次，今天还是来了。}他手里举着一张旧纸，从陆承礼的柜子里翻出来的，是你的卖身契。' },
       { if: '(flag.r1_done) && (origin == \'keeper\')', text: '你小时候，庙里拿一两二钱把你买了进去。纸在谁手里，你这条命就归谁。' },
       { if: '(flag.r1_done) && ((origin == \'keeper\') && (flag.lu_lives))', speaker: '陆承礼', text: '一两二钱！这笔账今天销了，您不是庙里的人了！您亲手撕了它！' },
       { if: '(flag.r1_done) && ((origin == \'keeper\') && (!flag.lu_lives))', speaker: '沈砚', text: '一两二钱！这笔账今天销了，你不是庙里的人了！你亲手撕了它！' },
@@ -3163,7 +3242,7 @@ export const SCENES = {
           { speaker: '你', text: '叫一声。叫完，滚。' },
           { speaker: '希纳加', text: '这声我在朱阁还过了。', if: 'flag.r_barked' },
           { speaker: '你', text: '那是那次的。', if: 'flag.r_barked' },
-          { if: 'flag.r_barked', text: '他想了想，点点头，又叫了一声。' },
+          { if: 'flag.r_barked', text: '他点点头，又叫了一声。' },
           { if: '!flag.r_barked', text: '他趴在泥里，叫了一声。叫得很响，八万人都听见了。' },
           '有几个兵把脸转了过去。前几天，他们就是这么跪在炮台上叫的。',
           '他抹了一把脸，站起来，往北走，一直没有回头。',
@@ -3258,7 +3337,7 @@ export const SCENES = {
           text: [
             { speaker: '你', text: '等我数完三百个数！' },
             { speaker: '龙', text: '一。二。三。' },
-            '它停下来想了想。',
+            '它停下来，掰了掰爪子。',
             { speaker: '龙', text: '三后面没有了。' },
             '尾巴落了下来。你抢先冲进庙里，抠住第九座的裂缝，把岑九拽了出来，背在背上。',
             '东墙塌了，压坏了一条街。蓝雾扑了上去，一块砖一块砖往外刨人，刨到天亮，把最后一个也刨了出来。有的是抬出来的。'
@@ -3289,7 +3368,7 @@ export const SCENES = {
           text: [
             { speaker: '你', text: '等我数完三百个数！' },
             { speaker: '龙', text: '一。二。三。' },
-            '它停下来想了想。',
+            '它停下来，掰了掰爪子。',
             { speaker: '龙', text: '三后面没有了。' },
             '尾巴落了下来。你抢先冲进庙里，抠住第九座的裂缝，把岑九拽了出来，背在背上。',
             '东墙塌了，压坏了一条街。蓝雾扑了上去，一块砖一块砖往外刨人，刨到天亮，把最后一个也刨了出来。有的是抬出来的。'
@@ -3372,7 +3451,7 @@ export const SCENES = {
     first: ['flag fin_r', 'quest q_main done', 'quest q_accord done', 'quest q_temples done'],
     text: [
       '船底又裂了一道缝，对岸还有人在喊救命。',
-      '1759年夏天，烟河发了大水，水比房顶还高。庙拆了八年，你在下游开了个渡口。这一夜，你撑着船在浪里来回了二十六趟，桨断了四把。',
+      '1759年夏天，烟河发了大水，水比房顶还高。庙拆了八年，你在下游开了个渡口。庙一拆，满世界都是回来的灵，天黑以后没有人敢出门，你的船照开，活人也载，灵也载。这一夜，你撑着船在浪里来回了二十六趟，桨断了四把。',
       { if: 'flag.r_dykes', text: '三个县的人八年前就搬到了高处。他们没有睡，站在坡上替你举灯，整面山坡都是亮的。' },
       { if: '!flag.r_dykes', text: '三个县的人没有搬，水从他们屋顶上过去。你一家一家揭开瓦，把人往外拉。有的屋顶，你去晚了。' },
       { if: 'flag.r_boatmen', text: '跟你一起撑船的是那五十六个逃工，轮着班，手上全是血泡。' },
@@ -3395,7 +3474,7 @@ export const SCENES = {
         text: '告诉他：一碗饭，上岸吃',
         result: [
           { speaker: '你', text: '一碗饭。上岸吃。' },
-          '他愣了很久，把摸出来的几个铜板又揣了回去。',
+          '他看了你很久，把摸出来的几个铜板又揣了回去。',
           { speaker: '年轻的庙兵', text: '我射过你一箭。没射中。' },
           { speaker: '你', text: '那就一碗。射中了，收你两碗。上来！' },
           '一排人全上了船，水一下子涨到了船帮。贝兰坐在年糕上喊：“太沉了！再轻一百斤！”',
@@ -3422,8 +3501,8 @@ export const SCENES = {
       {
         text: '什么也不说，把桨分给他一把',
         result: [
-          '你什么也没有说，把手里的桨塞给了他。',
-          '他愣了一下，跳上船就划，划得比谁都使劲。后面那一排跟着跳了上来，没有桨，就摘下铁盔往外舀水。',
+          '你把手里的桨塞给了他。',
+          '他跳上船就划，划得比谁都使劲。后面那一排跟着跳了上来，没有桨，就摘下铁盔往外舀水。',
           '船划到河心，一个浪打过来，全船人都湿透了。他抬起胳膊抹脸，抹了一把，又抹了一把。',
           { speaker: '年轻的庙兵', text: '……是浪。' },
           { speaker: '你', text: '嗯，是浪。划你的。' }

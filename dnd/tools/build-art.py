@@ -58,7 +58,7 @@ def main():
         except Exception as e:
             problems.append(f'{os.path.basename(f)}: {e}'); continue
         w, h = im.size
-        top, bottom = int(h * 0.1725), int(h * 0.8275)
+        top, bottom = int(h * 0.1725), int(h * 0.7650)      # the English caption ribbon starts at 0.772
         band = im.crop((0, top, w, bottom)).resize((1280, round(1280 * (bottom - top) / w)), Image.LANCZOS)
         key = f'load_{n}'
         save_webp(band, os.path.join(out, 'art', key + '.webp'), 78)

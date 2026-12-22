@@ -17,7 +17,7 @@ export const ITEMS = {
   s1127_brand: { id: 's1127_brand', name: '烙铁', desc: '“弑君”两个反字。就是烙你脸的那一把。', value: 0, relic: true },
   s1127_ledger: { id: 's1127_ledger', name: '裁缝的账本', desc: '沈缄记了三十年。谁做过寿衣，谁改过肚围，谁半夜来补过血窟窿，满朝的丑事都在里面。', value: 0, relic: true },
   s1127_namebook: { id: 's1127_namebook', name: '老兵名册', desc: '瓦拉丹随身带的。三万个老兵的名字，六千户人家的住处，有些名字被他用指甲划掉了。', value: 0, relic: true },
-  s1127_kui_wine: { id: 's1127_kui_wine', name: '半壶偷来的酒', desc: '扫地的老葵偷的，塞给你垫后背用。喝一口就不疼了。恢复 3d4+3 点生命。', value: 0, relic: true, use: { target: 'ally', heal: '3d4+3', revive: true } },
+  s1127_kui_wine: { id: 's1127_kui_wine', name: '半壶偷来的酒', desc: '扫地的老葵偷的，塞给你止疼的。喝一口，背上就不疼了。恢复 3d4+3 点生命。', value: 0, relic: true, use: { target: 'ally', heal: '3d4+3', revive: true } },
   s1127_inverted_banner: { id: 's1127_inverted_banner', name: '倒旗', desc: '倒着举的凤凰旗，三个军团跟着你的记号。威吓 +2，豁免 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { intimidation: 2 }, saveBonus: 1 } },
   s1127_flag_quilt: { id: 's1127_flag_quilt', name: '三十七城的布条', desc: '每座城撕给你一条，系在胳膊上，打仗的时候哗啦啦响。游说 +2，护甲 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { persuasion: 2 }, ac: 1 } },
   s1127_inn_nail: { id: 's1127_inn_nail', name: '第一颗钉子', desc: '黄金大道第一间客栈，钉门板用的第一颗。提珊拔下来送你的。求生 +2，先攻 +1。', value: 0, relic: true, slot: 'trinket', passives: { skill: { survival: 2 }, init: 1 } },

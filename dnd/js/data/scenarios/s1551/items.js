@@ -5,7 +5,7 @@ export const ITEMS = {
   s1551_collar_note: {
     id: 's1551_collar_note',
     name: '衣领里的字条',
-    desc: '王后缝在你衣领里的一张小纸条，只有一行字：问她，一四四六年，是谁吃了谁。',
+    desc: '王后缝在你衣领里的一张小纸条，叫你当众问先知一句话：一四四六年，是谁吃了谁。',
     value: 0,
     quest: true,
   },

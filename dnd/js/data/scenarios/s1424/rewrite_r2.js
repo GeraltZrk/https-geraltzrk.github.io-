@@ -276,7 +276,7 @@ export const SCENES = {
     ],
     choices: [
       { text: '当着大家说定：我赢了，这条链子我拆了它', if: '!flag.x_rwm03_down && !flag.x_rwm02_left', once: true, effects: ['flag x_rwm03_down'],
-        combat: { title: '他自己动手', enemies: [{ id: 'gurukk', hpMult: 1.25 }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+        combat: { title: '他自己动手', enemies: [{ id: 'gurukk_bridge', hpMult: 1.25 }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           intro: [
             { speaker: '你', text: '我赢了，就把它拆了。四十只环，还给四十个头领，各管各的人。' },
             '十万人里嗡的一声。有三个大头领往前走了半步，自己都没发觉。古鲁克看见了那半步。',
@@ -290,7 +290,7 @@ export const SCENES = {
           win: { goto: 'rw_m_03', text: ['你一脚踩住矛杆，拿肩膀把他撞了出去。他坐在草地上，想站，腿不听使唤。', '链子从他手腕上滑下来一截。十万人伸长了脖子，看你怎么弯腰去拿。'] },
           lose: { effects: ['hp -10'], goto: 'rw_m_03', text: ['你平躺在地上，矛尖停在你喉咙上面一寸。古鲁克喘着气，等你认输。', '你抬手敲了一下铃。', '他耳朵里静了，眼睛里也空了，就空了一下。你拿脚勾住他的脚腕，使劲一拽，他仰面倒下去，你骑在了他身上。', '满场先是没声音，接着全在骂街，因为押错了钱。'] } } },
       { text: '说定：我赢了，这条链子我拆了它。然后盯住他左边', if: '!flag.x_rwm03_down && flag.x_rwm02_left', once: true, effects: ['flag x_rwm03_down'],
-        combat: { title: '他自己动手', enemies: [{ id: 'gurukk', hpMult: 1.25 }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+        combat: { title: '他自己动手', enemies: [{ id: 'gurukk_bridge', hpMult: 1.25 }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           intro: [
             { speaker: '你', text: '我赢了，就把它拆了。四十只环，还给四十个头领，各管各的人。' },
             '十万人里嗡的一声。古鲁克没有答话，把矛举平了。',
@@ -304,7 +304,7 @@ export const SCENES = {
           win: { goto: 'rw_m_03', text: ['你又往左跨了一步。矛扫空了，他那只左脚没跟上，整个人跪了下去。', '他藏了一辈子的旧伤，今晚十万人都看见了。他坐在草地上，链子从手腕上滑了下来。'] },
           lose: { effects: ['hp -10'], goto: 'rw_m_03', text: ['他防着左边，从右边一杆把你抽翻了。你平躺在地上，矛尖停在你喉咙上面一寸。', '你抬手敲了一下铃。', '他耳朵里静了，眼睛里也空了一下。你一脚蹬在他那只左脚上，他仰面倒了下去，你骑在了他身上。', { speaker: '科尔古斯', text: '左边！我说的！左边！' }] } } },
       { text: '说：我赢了，链子还给我兄弟', if: '!flag.x_rwm03_down', once: true, effects: ['flag x_rwm03_down'],
-        combat: { title: '他自己动手', enemies: [{ id: 'gurukk', hpMult: 1.25 }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+        combat: { title: '他自己动手', enemies: [{ id: 'gurukk_bridge', hpMult: 1.25 }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           intro: [
             { speaker: '你', text: '我不要。我赢了，它还给他。' },
             '你往后一指。科尔古斯看见你指他，咧开嘴，把两只拳头举过头顶晃了晃，有人跟着喊了一声好，喊完赶紧捂住嘴。',
@@ -318,7 +318,7 @@ export const SCENES = {
           win: { goto: 'rw_m_03', text: ['你把矛从他手里拧了下来，扔出三丈远。他坐在草地上，两只手空着，十根手指头还弯着，像还攥着东西。', { speaker: '科尔古斯', text: '赢了！我兄弟！看见没有！我兄弟！' }] },
           lose: { effects: ['hp -10'], goto: 'rw_m_03', text: ['你平躺在地上，矛尖停在你喉咙上面一寸。科尔古斯数到了八，声音都劈了。', '你抬手敲了一下铃。', '古鲁克耳朵里静了，眼睛里也空了一下。你拿脚勾住他的脚腕，把他拽倒，翻身骑了上去。', { speaker: '科尔古斯', text: '九！起来了！我说{ta}会起来！给钱！' }] } } },
       { text: '说：我赢了，你告诉我，那天为什么非要刻四行', if: '!flag.x_rwm03_down', once: true, effects: ['flag x_rwm03_down'],
-        combat: { title: '他自己动手', enemies: [{ id: 'gurukk', hpMult: 1.25 }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+        combat: { title: '他自己动手', enemies: [{ id: 'gurukk_bridge', hpMult: 1.25 }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           intro: [
             { speaker: '你', text: '前三行是买卖，刻在哪里都行。第四行要的是他的头。你为什么要把它刻在我背上？' },
             '古鲁克看了你一会儿。月亮照着他那只灰眼睛。',
@@ -404,7 +404,7 @@ export const SCENES = {
         '他数完这个数，闭上眼睛，让自己倒了下去。这只铃哄他睡过一整个夏天，今晚它赢了他。',
       ] },
       { text: '对它说：主帅在这里', if: 'flag.x_rwm04_hit && !flag.x_rwm04_mine', once: true, effects: ['flag x_rwm04_mine'],
-        combat: { title: '那三百个', enemies: [{ id: 'mad_orc', n: 4 }], allies: [{ id: 'goblin_fodder', n: 3 }, { id: 'bell_gang' }], rounds: 4, fleeable: false,
+        combat: { title: '那三百个', enemies: [{ id: 'mad_orc_vet', n: 4 }], allies: [{ id: 'goblin_fodder', n: 3 }, { id: 'bell_gang' }], rounds: 4, fleeable: false,
           intro: [
             { speaker: '你', text: '主帅在这里。门不开。一个都不许动。' },
             '那个声音停了。它等了一千四百年，第一次有人应它，它好像不会说下一句了。',
@@ -422,7 +422,7 @@ export const SCENES = {
           win: { goto: 'rw_m_04', text: ['最后一个疯了的跪在草地上，抱着脑袋。你把手按在他头顶上，他慢慢不抖了。', '你数了一遍，又数了一遍。三百个扑过来的，三百个都活着。你的人，一个没少。'] },
           lose: { effects: ['flag rwm_goblins'], goto: 'rw_m_04', text: ['一把斧子把你砍翻了，第二把跟着下来。没有落在你身上。', '一个地精趴在你背上，又一个趴在他背上。他们一层一层压上来，矮矮的，瘦瘦的，拿着削尖的木棍，谁也没跑。', '等那三百个全停下来，地精堆里站起来的人，比压上去的少了四百个。'] } } },
       { text: '对它说：主帅在这里。喊完了没有？喊完了吃饭', if: 'flag.x_rwm04_hit && !flag.x_rwm04_mine', once: true, effects: ['flag x_rwm04_mine'],
-        combat: { title: '那三百个', enemies: [{ id: 'mad_orc', n: 3 }], allies: [{ id: 'goblin_fodder', n: 3 }, { id: 'bell_gang' }], rounds: 4, fleeable: false,
+        combat: { title: '那三百个', enemies: [{ id: 'mad_orc_vet', n: 3 }], allies: [{ id: 'goblin_fodder', n: 3 }, { id: 'bell_gang' }], rounds: 4, fleeable: false,
           intro: [
             { speaker: '你', text: '主帅在这里。你喊了一千四百年了，喊完了没有？喊完了吃饭！' },
             '那个声音停了，停得很突然，像一个人喊到一半被问住了。',

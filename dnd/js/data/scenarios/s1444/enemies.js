@@ -214,7 +214,7 @@ export const ENEMIES = {
     ],
   },
   golem_ninth: {
-    id: 'golem_ninth', name: '第九道试炼的石像', type: 'construct', level: 6, desc: '它跟你一般高，自己的石头脑袋夹在胳膊底下，手里拿着石矛。缴下它的矛，它就认输，给赢了它的人跪着。', hp: 240,
+    id: 'golem_ninth', name: '第九道试炼的石像', type: 'construct', level: 6, desc: '它跟你一般高，自己的石头脑袋夹在胳膊下面，手里拿着石矛。缴下它的矛，它就认输，给赢了它的人跪着。', hp: 240,
     ac: 16, init: -1, saves: { str: 6, dex: -1, con: 6, int: 0, wis: 2, cha: 0 }, xp: 1200, ai: 'brute', traits: { boss: true },
     immune: ['poison', 'psychic'], condImmune: ['poisoned', 'frightened', 'charmed', 'asleep', 'paralyzed'],
     attacks: [
@@ -225,7 +225,7 @@ export const ENEMIES = {
       },
       {
         name: '平台一震', dmg: '4d6', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 14, half: true } },
-        apply: { cond: 'prone', turns: 1 }, recharge: 5, minRound: 2, weight: 6, text: '{name}把石矛往地上一顿，整个平台跟着一震，边上的雪全滑了下去。',
+        apply: { cond: 'prone', turns: 1 }, recharge: 5, minRound: 2, weight: 6, text: '{name}把石矛往地上一顿，整个平台跟着一震，四周的雪全滑了下去。',
       },
     ],
   },
@@ -287,7 +287,7 @@ export const ENEMIES = {
     ac: 16, init: 1, saves: { str: 7, dex: 1, con: 5, int: 4, wis: 3, cha: 5 }, xp: 3000, ai: 'brute', traits: { boss: true },
     condImmune: ['frightened', 'charmed'],
     attacks: [
-      { name: '抡斧子', hit: 10, dmg: '2d10+5', type: 'slashing', multi: 2, weight: 3 },
+      { name: '抡斧子', hit: 10, dmg: '2d10+5', type: 'slashing', multi: 3, weight: 3 },
       {
         name: '去吧，孩子', dmg: '4d8', type: 'psychic', aoe: { save: { abil: 'wis', dc: 16, half: true } }, apply: { cond: 'slowed', turns: 1 },
         recharge: 5, minRound: 2, weight: 6, text: '{name}说：“去吧，孩子，我看着呢。”这句话从四面八方一起响。',
@@ -303,7 +303,7 @@ export const ENEMIES = {
     ac: 17, init: 0, saves: { str: 4, dex: 0, con: 5, int: 6, wis: 5, cha: 7 }, xp: 3600, ai: 'caster', traits: { boss: true },
     resist: ['necrotic'], condImmune: ['frightened', 'charmed', 'prone'],
     attacks: [
-      { name: '黑羽毛', hit: 11, dmg: '2d10+5', type: 'necrotic', multi: 2, weight: 3 },
+      { name: '黑羽毛', hit: 11, dmg: '2d10+5', type: 'necrotic', multi: 3, weight: 3 },
       {
         name: '雷劈下来', dmg: '5d8', type: 'lightning', aoe: { save: { abil: 'dex', dc: 17, half: true } }, recharge: 5, minRound: 2, weight: 6,
         text: '{name}坐着抬起右手，一道雷从云里劈了下来。',
@@ -347,7 +347,7 @@ export const ENEMIES = {
       { name: '短剑和盾', hit: 7, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3 },
       {
         name: '拿盾顶人', hit: 7, dmg: '2d6+3', type: 'bludgeoning', recharge: 5, weight: 5,
-        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, text: '{name}缩在盾后面，一步一步把人往墙边上顶。',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, text: '{name}缩在盾后面，一步一步把人往墙边顶。',
       },
     ],
   },
@@ -387,7 +387,7 @@ export const ENEMIES = {
       },
       {
         name: '念判词', dmg: '3d8', type: 'necrotic', aoe: { save: { abil: 'wis', dc: 14, half: true } },
-        apply: { cond: 'frightened', turns: 1 }, recharge: 5, minRound: 2, weight: 6, text: '{name}一个字一个字念起了判词，听的人觉得脚底下有个坑。',
+        apply: { cond: 'frightened', turns: 1 }, recharge: 5, minRound: 2, weight: 6, text: '{name}一个字一个字念起了判词，听的人觉得脚下有个坑。',
       },
     ],
   },
@@ -409,7 +409,7 @@ export const ENEMIES = {
     init: 2, saves: { str: 6, dex: 2, con: 5, int: 4, wis: 3, cha: 5 }, xp: 3600, ai: 'brute', traits: { boss: true },
     condImmune: ['frightened', 'charmed'],
     attacks: [
-      { name: '威克斯大剑', hit: 11, dmg: '2d10+6', type: 'slashing', multi: 2, weight: 3, text: '{name}双手握剑，先是一劈，紧跟着往上一挑。' },
+      { name: '威克斯大剑', hit: 11, dmg: '2d10+6', type: 'slashing', multi: 3, weight: 3, text: '{name}双手握剑，先是一劈，紧跟着往上一挑。' },
       {
         name: '雷鸣斩', dmg: '4d8', type: 'thunder', aoe: { save: { abil: 'con', dc: 17, half: true } }, apply: { cond: 'prone', turns: 1 },
         recharge: 5, minRound: 2, weight: 6, text: '{name}一剑劈在地上，雷声贴着地面滚了过来。',
@@ -427,7 +427,7 @@ export const ENEMIES = {
       { name: '短剑', hit: 9, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3 },
       {
         name: '下黑手', hit: 9, dmg: '3d8+5', type: 'piercing', recharge: 5, weight: 5, apply: { cond: 'bleeding', turns: 2 },
-        text: '{name}左手撒了一把灰，右手的剑从底下捅了上来。',
+        text: '{name}左手撒了一把灰，右手的剑从下面捅了上来。',
       },
     ],
   },

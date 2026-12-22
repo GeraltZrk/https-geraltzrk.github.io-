@@ -15,12 +15,17 @@ import { SCENES as P9 } from './act3_r3.js';
 import { SCENES as P10 } from './rewrite_r1.js';
 import { SCENES as P11 } from './rewrite_r2.js';
 import { SCENES as P12 } from './rewrite_r3.js';
+import { RECAP as R0 } from './recap_0.js';
+import { RECAP as R1 } from './recap_1.js';
+import { RECAP as R2 } from './recap_2.js';
+import { RECAP as R3 } from './recap_3.js';
 
 export default {
   ...META,
   codex: CODEX,
   items: ITEMS,
   enemies: ENEMIES,
+  recap: { ...R0, ...R1, ...R2, ...R3 },
   scenes: {
     ...P0,
     ...P1,

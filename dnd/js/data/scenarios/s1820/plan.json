@@ -165,6 +165,7 @@
   "f_t_02",
   "f_t_03",
   "f_t_04",
+  "f_t_04b",
   "end_t",
   "rw_t_01",
   "rw_t_02",
@@ -179,6 +180,7 @@
   "gd_t_04",
   "gd_t_05",
   "gd_t_06",
+  "gd_t_06b",
   "gd_t_end"
  ],
  "parts": {
@@ -370,6 +372,7 @@
    "f_t_02",
    "f_t_03",
    "f_t_04",
+   "f_t_04b",
    "end_t"
   ],
   "rewrite_r3.js": [
@@ -386,6 +389,7 @@
    "gd_t_04",
    "gd_t_05",
    "gd_t_06",
+   "gd_t_06b",
    "gd_t_end"
   ]
  },
@@ -756,6 +760,8 @@
   "p_unowned_07_sold",
   "p_karshyr_01_done",
   "p_karshyr_04_chain",
+  "p_unowned_06_grum",
+  "p_unowned_06_hand",
   "p_karshyr_06_sold",
   "a1_02_out",
   "a1_04_dragon",
@@ -826,6 +832,8 @@
   "f_t_02_shut",
   "f_t_03_won",
   "f_t_04_paid",
+  "a3t_05b_done",
+  "a3t_05b_hogg",
   "f_t_04_kin",
   "rw_01nodoor",
   "rw_02a",
@@ -858,6 +866,26 @@
   "rw_t_06_name",
   "gd_t_04_told",
   "gd_t_06_thanks",
-  "gd_t_06_kin"
+  "gd_t_06_kin",
+  "gd_t_02_bura",
+  "gd_t_02_noname",
+  "gd_t_06_half",
+  "d_kin_kept",
+  "d_out100",
+  "d_jar_kept",
+  "d_07many",
+  "d_box_saved",
+  "d_box_torn",
+  "d_box26",
+  "d_09h",
+  "rw_03arm",
+  "rw_03tried",
+  "rw_03heard",
+  "gd_d_wishgone",
+  "gd_d_pinched",
+  "gd_d_gunner",
+  "gd_06hurt",
+  "gd_06spare",
+  "gd_06mine"
  ]
 }

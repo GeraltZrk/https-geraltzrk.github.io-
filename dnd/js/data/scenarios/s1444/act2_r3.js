@@ -159,7 +159,7 @@ export const SCENES = {
         '古尔赞蹲下来，从腰上解下凶器，两只手捧着，递还给你。',
         { if: "origin == 'corintar'", text: '是你那半截断矛。矛尖上的血他没有擦，拿一块干净的皮子包着。' },
         { if: "origin == 'sons'", text: '是你那截旗杆的铜尖。上面挂着一丝银线，他没舍得扯掉。' },
-        { if: "origin == 'wex'", text: '是你那支弩箭。箭杆上有五个指头印，是你当时徒手往下按的时候留的。' },
+        { if: "origin == 'wex'", text: '是你那支弩箭。箭尾上有个缺口，是你自己剪的，你的每支箭都这么剪。' },
         { if: "origin == 'grudge'", text: '是你那只锤头。锤面凹下去一小块，正好是剑柄那么大。' },
         { if: "origin == 'tide'", text: '是一节锁链，从前拴着你和马布格的那根。守门的马布格凑过来看了一眼。' },
         { if: "origin == 'tide'", speaker: '马布格', text: '这不是拴过我们两个的那根吗？谁塞给你的？你就是心太好，什么罪都替人顶。' },
@@ -1528,7 +1528,7 @@ export const SCENES = {
       { if: '!flag.c09_b && !flag.daras_alive', speaker: '送汤的老头', text: '趁热喝！不要钱！' },
       { if: '!flag.c09_b', text: '你现在一喊，外面三千个人往两扇门里挤，先踩死一百个。' },
       { if: 'flag.c09_b', text: '没有一个人跑。' },
-      { if: 'flag.c09_b', text: '全屋的人都低着头，看自己手里那只空碗。刚才每个人都喝了那桶汤，桶里装着够炸平这条通道的火药。' },
+      { if: 'flag.c09_b', text: '全屋的人都低着头，看自己手里那只空碗。刚才每个人都喝了那桶汤。桶有两层底，上面是汤，下面是够炸平这条通道的火药。' },
       { if: 'flag.c09_b', speaker: '矮人代表', text: '奥特拉克？他给我孙子吃过糖！' },
       { if: 'flag.c09_b', text: '一个抱着孩子的寡妇走到桌子前面。她丈夫死在绿潮里，身上还戴着孝。她把整只手拍进了墨里。' },
       { if: 'flag.c09_b', speaker: '寡妇', text: '有人想把我们炸死在一起，那我们就是一伙的。按！' },
@@ -2082,7 +2082,7 @@ export const SCENES = {
         combat: {
           title: '妮克西把你卖了',
           intro: '三个黑羽刺客守在水闸上，把闸轮卸下来扔进了水里。他们抽出刀，还是一句话也不说。',
-          enemies: [{ id: 'black_feather', n: 3 }],
+          enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
           allies: [{ id: 'gurzan' }],
           specials: [
             { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2149,7 +2149,7 @@ export const SCENES = {
         combat: {
           title: '妮克西把你卖了',
           intro: '三个黑羽刺客守在水闸上，把闸轮卸下来扔进了水里。他们抽出刀，还是一句话也不说。',
-          enemies: [{ id: 'black_feather', n: 3 }],
+          enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
           allies: [{ id: 'gurzan' }],
           specials: [
             { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2216,7 +2216,7 @@ export const SCENES = {
           combat: {
             title: '妮克西把你卖了',
             intro: '三个黑羽刺客守在水闸上，把闸轮卸下来扔进了水里。他们抽出刀，还是一句话也不说。',
-            enemies: [{ id: 'black_feather', n: 3 }],
+            enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
             allies: [{ id: 'gurzan' }],
             specials: [
               { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2283,7 +2283,7 @@ export const SCENES = {
           combat: {
             title: '妮克西把你卖了',
             intro: '三个黑羽刺客守在水闸上，把闸轮卸下来扔进了水里。他们抽出刀，还是一句话也不说。',
-            enemies: [{ id: 'black_feather', n: 3 }],
+            enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
             allies: [{ id: 'gurzan' }],
             specials: [
               { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2341,7 +2341,7 @@ export const SCENES = {
       },
       {
         text: '让妮克西从通风口钻过去，从里面拔门闩：你欠我的，现在就还',
-        effects: ['flag c_west', 'approval nixee +2'],
+        effects: ['approval nixee +2'],
         result: [
           '墙上有个通风口，只有地精钻得过去。',
           { speaker: '你', text: '里面有门闩。你欠我的，现在就还。' },
@@ -2353,7 +2353,7 @@ export const SCENES = {
         combat: {
           title: '妮克西把你卖了',
           intro: '三个黑羽刺客守在水闸上，把闸轮卸下来扔进了水里。他们抽出刀，还是一句话也不说。',
-          enemies: [{ id: 'black_feather', n: 3 }],
+          enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
           allies: [{ id: 'gurzan' }],
           specials: [
             { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2424,7 +2424,7 @@ export const SCENES = {
         combat: {
           title: '妮克西把你卖了',
           intro: '你把手抽出来，石门往下一沉，古尔赞的膝盖弯了，又一点一点直了回去。三个黑羽刺客还是一句话也不说。',
-          enemies: [{ id: 'black_feather', n: 3 }],
+          enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
           allies: [{ id: 'gurzan' }],
           specials: [
             { id: 'drown', name: '拽他下水', check: { skill: 'athletics', dc: 13 }, success: { text: '你抱住一个人的腰，往后一倒。水盖过了头顶，他先松的手。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他比你会憋气。你先呛了一口水，让他一脚蹬在了胸口上。', selfDmg: '1d8' } },
@@ -2496,7 +2496,7 @@ export const SCENES = {
         combat: {
           title: '妮克西把你卖了',
           intro: '三个黑羽刺客让水冲到了你脚下。他们爬起来，抽出刀，还是一句话也不说。',
-          enemies: [{ id: 'black_feather', n: 3 }],
+          enemies: [{ id: 'black_feather', n: 3, hpMult: 0.7 }],
           allies: [{ id: 'gurzan' }],
           specials: [
             { id: 'drown', name: '把他按进水洼里', check: { skill: 'athletics', dc: 13 }, success: { text: '你按住一个人的后脑勺，把他的脸压进了石缝里剩下的那摊水。他蹬了几下腿，刀先松了。', dmgAll: '3d8', type: 'bludgeoning' }, fail: { text: '他从你胳膊下面滑了出去，一脚蹬在你胸口上。', selfDmg: '1d8' } },

@@ -12,7 +12,7 @@ const on = (cond, list) => list.map((x) => (typeof x === 'string' ? { if: cond, 
 const FIGHT_01 = (intro, hpMult, first, win) => ({
   title: '第一栏',
   intro: [intro],
-  enemies: [{ id: 'brog_deadfang', hpMult }, { id: 'orc_raider' }],
+  enemies: [{ id: 'brog_deadfang', hpMult }, { id: 'orc_vet' }],
   rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
   beats: [
     ...first,
@@ -274,7 +274,7 @@ const T02_COMBAT2 = {
   intro: [
     '冲在最前面的几个骑士扭过马头，绕着你杀回来。两只灰狼一左一右护在你腿边。',
   ],
-  enemies: [{ id: 'knight', n: 2 }, { id: 'man_at_arms', n: 2 }],
+  enemies: [{ id: 'knight_vet', n: 2 }, { id: 'guardsman_vet', n: 2 }],
   allies: [{ id: 'warg', n: 2, name: '卡拉的狼' }],
   rounds: 5,
   fleeable: false,
@@ -287,7 +287,7 @@ const T02_COMBAT3 = {
   intro: [
     '骑士们调转马头，又冲了下来。两只灰狼一左一右护在你腿边，冲着马脖子龇牙。',
   ],
-  enemies: [{ id: 'knight', n: 2 }, { id: 'man_at_arms', n: 2 }],
+  enemies: [{ id: 'knight_vet', n: 2 }, { id: 'guardsman_vet', n: 2 }],
   allies: [{ id: 'warg', n: 2, name: '卡拉的狼' }],
   rounds: 5,
   fleeable: false,
@@ -335,7 +335,7 @@ const S02 = {
           intro: [
             '没摔下马的骑士红着眼睛朝你冲过来。两只灰狼抢在你前面，迎着马肚子就咬。',
           ],
-          enemies: [{ id: 'knight', n: 2 }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 'knight_vet', n: 2 }, { id: 'guardsman_vet', n: 2 }],
           allies: [{ id: 'warg', n: 2, name: '卡拉的狼' }],
           rounds: 5,
           fleeable: false,
@@ -359,7 +359,7 @@ const S02 = {
           intro: [
             '狼群撞进了马队。剩下的几个骑士带着伤朝你冲来，两只最老的狼守在你腿边。',
           ],
-          enemies: [{ id: 'knight', n: 2, hpMult: 0.6 }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 'knight_vet', n: 2, hpMult: 0.6 }, { id: 'guardsman_vet', n: 2 }],
           allies: [{ id: 'warg', n: 2, name: '卡拉的狼' }],
           rounds: 5,
           fleeable: false,
@@ -430,7 +430,7 @@ const S02 = {
           intro: [
             '没停下的骑士绕过那二十个人，直奔你来。两只灰狼一左一右护在你腿边。',
           ],
-          enemies: [{ id: 'knight', n: 2, hpMult: 0.8 }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 'knight_vet', n: 2, hpMult: 0.8 }, { id: 'guardsman_vet', n: 2 }],
           allies: [{ id: 'warg', n: 2, name: '卡拉的狼' }],
           rounds: 5,
           fleeable: false,
@@ -1567,7 +1567,7 @@ const S09 = {
           intro: [
             '你抢在他们前面跑到栏门口，转过身来。三个浑身是血的兽人朝你扑过来，嘴里连一句骂人的话都没有。',
           ],
-          enemies: [{ id: 'mad_orc', n: 3 }],
+          enemies: [{ id: 'mad_orc_vet', n: 3 }],
           rounds: 5,
           fleeable: false,
           beats: [T09_O0, { when: 'foe 50%', text: T09_b }],
@@ -1593,7 +1593,7 @@ const S09 = {
           intro: [
             '你把铃攥在手里使劲摇，{?var.rings >= 3:三只铁环撞着铃，又沉又响，|}一步一步往红着眼的人堆里走。前面三个转过了头。',
           ],
-          enemies: [{ id: 'mad_orc', n: 3 }],
+          enemies: [{ id: 'mad_orc_vet', n: 3 }],
           rounds: 5,
           fleeable: false,
           beats: [
@@ -1715,7 +1715,7 @@ const GATE_10 = (greet) => [
 const FIGHT_10 = (intro, hpMult) => ({
   title: '六十只箭垛',
   intro: [intro],
-  enemies: [hpMult ? { id: 'siegebreaker_guard', hpMult } : { id: 'siegebreaker_guard' }, { id: 'orc_raider' }],
+  enemies: [hpMult ? { id: 'siegebreaker_vet', hpMult } : { id: 'siegebreaker_vet' }, { id: 'orc_vet' }],
   rounds: 3, fleeable: false,
   beats: [{ when: 'round 2', text: [
     '城墙上第一支弩箭射下来，把车顶掀掉了一块。',
@@ -2384,7 +2384,7 @@ const S13 = {
             ...GOD_13,
             '古鲁克拔出矛，连看都没有看她一眼。织布的姑娘扶住了玛格达。你扑了上去，铃在你脖子上响成一片。',
           ],
-          enemies: [{ id: 'gurukk' }, { id: 'orc_raider' }],
+          enemies: [{ id: 'gurukk' }, { id: 'orc_vet' }],
           rounds: 3,
           noAwe: true,
           fleeable: false,

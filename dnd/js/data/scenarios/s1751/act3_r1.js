@@ -35,11 +35,12 @@ export const SCENES = {
       { if: '!flag.t_k31 && !flag.crossed', text: '师父临死前揪着你的衣领教过一句：你别喊名字，喊了他抢着答应。你问。问他叫什么，他答不上来。' },
       { if: '!flag.t_k31 && flag.crossed', speaker: '石头那边有人骂', text: '别喊！喊名字，那老虎抢着答应！你问，问他叫什么，他答不上来！' },
       { if: '!flag.t_k31 && flag.crossed', text: '是你师父岑九。这几天庙里乱，没有人看着第九座，他自己爬了进去，说多撑一天是一天。' },
-      { if: '!flag.t_k31 && flag.crossed', speaker: '岑九', text: '你知道他为什么养着你？别人的身子他穿几个月就烂。名字刻在石头上的活人，他能穿一辈子，全天下就你一个！我这盏灯六月十九日一灭，他就来穿你！' },
+      { if: '!flag.t_k31 && flag.crossed', speaker: '岑九', text: '你知道他为什么养着你？别人的身子他穿几个月就烂。阿照顶着你的名字烧死了，石头上你是死人，地上你是活人，这样的身子他能穿一辈子！我这盏灯六月十九日一灭，他就来穿你！' },
       { if: '!flag.t_k31 && visited.a2k_11 && !is.god', text: '你的喉咙让剑柄砸过，哑了十一天。你张开嘴，先咳出来一口血块。有声音了。' },
 
       { if: 'flag.t_k31', text: '椅子下面那张嘴不喝了。诃利秣的声音顺着石头传上来，还是那么客气。' },
-      { if: 'flag.t_k31', speaker: '诃利秣', text: '别问了，孩子。你闭嘴，朕让你师父多活半年。这个价，公道。' },
+      { if: 'flag.t_k31 && !flag.crossed', speaker: '诃利秣', text: '别问了，孩子。你师父的魂在朕手里，他还有半句话没跟你说完。你闭嘴，朕让他说完。这个价，公道。' },
+      { if: 'flag.t_k31 && flag.crossed', speaker: '诃利秣', text: '别问了，孩子。你闭嘴，朕让你师父多活半年。这个价，公道。' },
       { if: 'flag.t_k31', speaker: '周大有', text: '公道个屁！' },
       { if: 'flag.t_k31', text: '骂他的就是刚报了名字的那个挑水的。憋了一百多年，第一句就骂皇帝。黑暗里有人没忍住，笑了一声。' },
       { if: 'flag.t_k31', text: '周大有的两只手按在你手边，往外推。石头咯吱响了一下，松了头发丝那么宽。' },
@@ -220,7 +221,7 @@ export const SCENES = {
         combat: {
           title: '墙洞里',
           intro: ['四个庙兵挤在一条窄廊里，后面的推着前面的。', { speaker: '领头的庙兵', text: '死人还敢还手！砍了他，文书就不算错！' }],
-          enemies: [{ id: 's1751_temple_soldier', n: 4, name: '庙兵' }],
+          enemies: [{ id: 's1751_temple_veteran', n: 4, name: '庙兵' }],
           allies: [{ id: 'village_militia', n: 2, name: '洗衣妇' }],
           beats: [{ when: 'round 2', dmgFoes: '1d6', text: ['罗婆婆抡圆了胳膊，一棒槌敲飞了领头那个人的头盔。头盔滚出去老远，她追上去又补了一下：“这个洗不干净！”'] }],
           fleeable: false,
@@ -242,7 +243,7 @@ export const SCENES = {
           combat: {
             title: '墙洞里',
             intro: ['四个庙兵挤在一条窄廊里，后面的推着前面的。', { speaker: '领头的庙兵', text: '死人还敢还手！砍了他，文书就不算错！' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 4, name: '庙兵' }],
+            enemies: [{ id: 's1751_temple_veteran', n: 4, name: '庙兵' }],
             allies: [{ id: 'village_militia', n: 2, name: '洗衣妇' }],
             beats: [{ when: 'round 2', dmgFoes: '1d6', text: ['罗婆婆抡圆了胳膊，一棒槌敲飞了领头那个人的头盔。头盔滚出去老远，她追上去又补了一下：“这个洗不干净！”'] }],
             fleeable: false,
@@ -265,7 +266,7 @@ export const SCENES = {
           combat: {
             title: '墙洞里',
             intro: ['四个庙兵挤在一条窄廊里，后面的推着前面的。', { speaker: '领头的庙兵', text: '死人还敢还手！砍了他，文书就不算错！' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 4, name: '庙兵' }],
+            enemies: [{ id: 's1751_temple_veteran', n: 4, name: '庙兵' }],
             allies: [{ id: 'village_militia', n: 2, name: '洗衣妇' }],
             beats: [{ when: 'round 2', dmgFoes: '1d6', text: ['罗婆婆抡圆了胳膊，一棒槌敲飞了领头那个人的头盔。头盔滚出去老远，她追上去又补了一下：“这个洗不干净！”'] }],
             fleeable: false,
@@ -451,7 +452,7 @@ export const SCENES = {
           combat: {
             title: '两个皇帝的庙兵',
             intro: ['三个庙兵堵住了营门，刀举得老高，就是不敢往下砍。', { speaker: '校尉', text: '都别伤着圣上！哪个是圣上？' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }],
+            enemies: [{ id: 's1751_temple_veteran', n: 3, name: '庙兵' }],
             beats: [{ when: 'foe 50%', end: 'win', text: ['你一脚把一个庙兵踹进了马槽。校尉看见你踹人的样子，一屁股坐在地上：“停！停！万一他是真的呢！”三个人扔下刀就跪。'] }],
             fleeable: false,
             win: { text: ['九个人从跪着的庙兵中间跑了出去。买豆腐的那位还拎着豆腐，一块没碎。', '方汝霖没有派兵追，营里的兵现在谁的话也不敢听了。他站在泥地里冲你喊，喊得很高兴。',
@@ -537,7 +538,7 @@ export const SCENES = {
         combat: {
           title: '执政府的门前',
           intro: [{ speaker: '卫队长', text: '一人免十年税！谁把他的嘴堵上，朕免他全家十年税！' }, '他也歪着头，也只用右眼。罗婆婆拎着棒槌从人堆里钻了出来，站在你旁边。'],
-          enemies: [{ id: 's1751_harimar_host', name: '卫队长' }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
+          enemies: [{ id: 's1751_harimar_host', name: '卫队长', hpMult: 1.3 }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
           allies: [{ id: 'village_militia', name: '罗婆婆' }],
           specials: [
             {
@@ -590,7 +591,7 @@ export const SCENES = {
           combat: {
             title: '执政府的门前',
             intro: [{ speaker: '卫队长', text: '一人免十年税！谁把他的嘴堵上，朕免他全家十年税！' }, '他也歪着头，也只用右眼。罗婆婆拎着棒槌从人堆里钻了出来，站在你旁边。'],
-            enemies: [{ id: 's1751_harimar_host', name: '卫队长' }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
+            enemies: [{ id: 's1751_harimar_host', name: '卫队长', hpMult: 1.3 }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
             allies: [{ id: 'village_militia', name: '罗婆婆' }],
             specials: [
               {
@@ -640,7 +641,7 @@ export const SCENES = {
           combat: {
             title: '执政府的门前',
             intro: [{ speaker: '卫队长', text: '一人免十年税！谁把他的嘴堵上，朕免他全家十年税！' }, '他也歪着头，也只用右眼。罗婆婆拎着棒槌从人堆里钻了出来，站在你旁边。'],
-            enemies: [{ id: 's1751_harimar_host', name: '卫队长' }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
+            enemies: [{ id: 's1751_harimar_host', name: '卫队长', hpMult: 1.3 }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
             allies: [{ id: 'village_militia', name: '罗婆婆' }],
             specials: [
               {
@@ -692,7 +693,7 @@ export const SCENES = {
         combat: {
           title: '执政府的门前',
           intro: [{ speaker: '卫队长', text: '一人免十年税！谁把他的嘴堵上，朕免他全家十年税！' }, '他也歪着头，也只用右眼。罗婆婆拎着棒槌从人堆里钻了出来，站在你旁边。'],
-          enemies: [{ id: 's1751_harimar_host', name: '卫队长' }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
+          enemies: [{ id: 's1751_harimar_host', name: '卫队长', hpMult: 1.3 }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
           allies: [{ id: 'village_militia', name: '罗婆婆' }],
           specials: [
             {
@@ -743,7 +744,7 @@ export const SCENES = {
         combat: {
           title: '执政府的门前',
           intro: [{ speaker: '卫队长', text: '一人免十年税！谁把他的嘴堵上，朕免他全家十年税！' }, '他也歪着头，也只用右眼。罗婆婆拎着棒槌从人堆里钻了出来，站在你旁边。'],
-          enemies: [{ id: 's1751_harimar_host', name: '卫队长' }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
+          enemies: [{ id: 's1751_harimar_host', name: '卫队长', hpMult: 1.3 }, { id: 'man_at_arms', n: 2, name: '执政府卫兵' }],
           allies: [{ id: 'village_militia', name: '罗婆婆' }],
           specials: [
             {
@@ -817,6 +818,7 @@ export const SCENES = {
       '你把名册放在陆承礼膝上：“念。念出声。”',
       '管了五十年守灯人名册的大宦官，今天穿着一身卖针线的短褂。天没亮他挑着担子出城，名册压在担子下面，让摆摊的认了出来，满街的人要当场打死他。',
       { if: 'flag.shenyan_sent', text: '抓住他的是沈砚。沈砚光着脚盯了他两天，抱住他的腿，让他拖了半条街，膝盖全磨破了，没有松手。你扶他起来，罗婆婆把他丢在洞口的那双鞋掏了出来。洞口的事，谁也没有提。' },
+      '诃利秣躲进高庙，把结界关死了，你们一时打不进去。他在外面一具身子也没有了，今晚起只能装成死人去敲门，骗活人答应。所以谁家死了谁，今天得让全城听明白。',
       '册子上一万五千零四十八个名字，只有他对得上人。天黑以前得念完。天一黑，念名字就成了喊死人，喊一个，诃利秣多一具身子。',
       { speaker: '陆承礼', text: '我这辈子就这一本账。念完了，我还剩什么？' },
       { speaker: '罗婆婆', text: '还剩两个膝盖，跪着用。' },
@@ -1028,7 +1030,7 @@ export const SCENES = {
           combat: {
             title: '开动的钻机车顶',
             intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '一条街只够打一个照面。车颠得像筛子，南城墙一截一截往前长。'],
-            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
             noAwe: true,
             rounds: 4,
             roundsOutcome: 'lose',
@@ -1058,7 +1060,7 @@ export const SCENES = {
           combat: {
             title: '开动的钻机车顶',
             intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '一条街只够打一个照面。车颠得像筛子，南城墙一截一截往前长。'],
-            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
             noAwe: true,
             rounds: 4,
             roundsOutcome: 'lose',
@@ -1091,7 +1093,7 @@ export const SCENES = {
           combat: {
             title: '开动的钻机车顶',
             intro: [{ speaker: '枪手', text: '我不会开！我真不会开！你别过来，我害怕就想推！' }, '他把杆子一推到底，车蹦了起来。南城墙一截一截往前长。'],
-            enemies: [{ id: 's1751_drill_raider', name: '盗庙团枪手' }],
+            enemies: [{ id: 's1751_drill_raider', name: '盗庙团枪手', hpMult: 1.8 }],
             noAwe: true,
             rounds: 4,
             roundsOutcome: 'lose',
@@ -1120,7 +1122,7 @@ export const SCENES = {
           combat: {
             title: '开动的钻机车顶',
             intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '他装弹比你想的快。南城墙一截一截往前长。'],
-            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+            enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
             noAwe: true,
             rounds: 4,
             roundsOutcome: 'lose',
@@ -1157,7 +1159,7 @@ export const SCENES = {
         combat: {
           title: '开动的钻机车顶',
           intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '“那你倒是送啊！”陶景昀吐着喊。牌坊从左边过去，又从左边过来。'],
-          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
           noAwe: true,
           specials: [
             {
@@ -1186,7 +1188,7 @@ export const SCENES = {
         combat: {
           title: '开动的钻机车顶',
           intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '车慢下来了，你比刚才多一条街的时间。南城墙还是一截一截往前长。'],
-          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
           noAwe: true,
           rounds: 5,
           roundsOutcome: 'lose',
@@ -1218,7 +1220,7 @@ export const SCENES = {
         combat: {
           title: '开动的钻机车顶',
           intro: [{ speaker: '马蒂斯', text: '我收了钱的！收了钱就得送到，这是规矩！' }, '车慢下来了，你比刚才多一条街的时间。南城墙还是一截一截往前长。'],
-          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手' }],
+          enemies: [{ id: 's1751_drill_raider', n: 2, name: '盗庙团枪手', hpMult: 1.8 }],
           noAwe: true,
           rounds: 5,
           roundsOutcome: 'lose',
@@ -1311,7 +1313,7 @@ export const SCENES = {
           '你跑过他身边的时候，他已经不看你了。他攥着那把扳手，脸朝着黑地方，说话的声音很轻快。',
           { speaker: '贝兰', text: '朵拉，往旁边让让，给我腾个地方！' },
           '巷道在你背后塌了。你在街上坐了很久，帽子还扣在头上，小了两号。',
-          '常顺站在洞口，手里捏着一封信，贝兰昨天才托他寄的。收信的人写着：朵拉，罗邑。',
+          '信差常顺站在洞口，手里捏着一封信，贝兰昨天才托他寄的。收信的人写着：朵拉，罗邑。',
           { speaker: '常顺', text: '这封我不迟到。' },
           '他把信揣进怀里，掉头就走，当夜出了城。',
           '那边塌出来一个大窟窿。沈砚举着灯往里照，手一抖，灯差点掉了。',
@@ -1513,50 +1515,48 @@ export const SCENES = {
     date: '1751年6月18日傍晚',
     first: ['level 8', 'rest long', 'quest q_main stage 6', 'quest q_keep stage 4', 'quest q_hansu done', { if: 'visited.a2s_13 && !flag.hansu_dead', then: ['flag t_k39'] }],
     text: [
-      { if: '!flag.t_k39 || var.k_eve < 1', text: '太阳还有一指高，诃利秣已经把庙门打开了，等你进去。' },
-      { if: '!flag.t_k39 || var.k_eve < 1', text: '他还穿着裁缝，坐在门槛上，怀里抱着那件袍子，看见你，招了招手。门里站着四百个兵，等天黑。明天天亮以前，第九盏灯就灭。灯一灭，他喊满三声你的名字，你的身子就归他。' },
-      { if: '!flag.t_k39 && !flag.k_quiet_night', text: '门槛两边还坐着三个人，也歪着头。闭嘴那一夜你开了门，有三家跟着喊出了声，这三个就是那天夜里让他穿走的。' },
-      { if: '!flag.t_k39', text: '隔着一条街，你还不能喊他。喊满三声，他就滚回椅子上去，庙门一关，谁也进不去，你们只能站在外面等灯灭。' },
-      { if: '!flag.t_k39 && !flag.hansu_dead', text: '韩肃蹲在街对面，往火盆里放了一张纸。纸上盖着诺里科元帅的红印，是杀你的手令。他从去年冬天揣到现在，跟你说是借条。' },
-      { if: '!flag.t_k39 && !flag.hansu_dead', text: '纸烧完了。他摘下左手的手套。你认识他半年，没见他摘过。他把那只手放在自己脖子上，五根指头张开，比给你看。' },
+      { if: '!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)', text: '“朕来接人。”诃利秣跨出庙门，抱着给你缝的那件袍子，从大街那头朝你走了过来。' },
+      { if: '!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)', text: '他还穿着裁缝的身子，后面跟着四百个庙兵。明天天亮，第九盏灯就灭。灯一灭，他喊你三声，你答应三声，这身子就归他。' },
+      { if: '!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)', text: '你还不能喊他的名字赶他。喊满三声，他就滚回椅子上去，庙门一关，你们只能站在外面等灯灭。' },
+      { if: '(!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)) && flag.k_quiet_night', text: '闭嘴的那一夜，满城没有一家喊出死人的名字，他到今天只有裁缝这一具身子，所以他急了。' },
+      { if: '(!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)) && !flag.k_quiet_night', text: '他左右还走着三个人，也歪着头。闭嘴那一夜你开了门，有三家跟着喊出了声，这三个就是那天夜里让他穿走的。' },
+      { if: '!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)', text: '他走十步，停一停，看看你。离你还有四十步。' },
+      { if: '!flag.t_k39 && !flag.hansu_dead', text: '韩肃站在你和诃利秣中间。他忽然转过身，背对着那四百把刀，往火盆里扔了一张纸。纸上盖着诺里科元帅的红印，是杀你的手令。他从去年冬天揣到现在，跟你说是借条。' },
+      { if: '!flag.t_k39 && !flag.hansu_dead', text: '纸烧完了，他摘下左手的手套。你认识他半年，没见他摘过。他把那只手放在自己脖子上，五根指头张开，比给你看。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', speaker: '韩肃', text: '出事那天夜里，掐你脖子的是这只手。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', text: '你后颈上那五个指印早就没有了。你摸了摸，还知道它们在哪里，一个一个全对得上。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', speaker: '韩肃', text: '奉命杀你四次。第一次，你命大。后面三次，我下不去手。' },
       { if: '!flag.t_k39 && !flag.hansu_dead && flag.hansu_saved', speaker: '韩肃', text: '第二次是那碗酒。你灌了我一夜的药，手令就在我怀里。' },
-      { if: '!flag.t_k39 && !flag.hansu_dead', text: '他把腰刀解下来，刀柄朝着你，放在你脚边：“你说怎么算，就怎么算。”' },
+      { if: '!flag.t_k39 && !flag.hansu_dead', text: '他把腰刀解下来，刀柄朝着你，放在你脚边：“你说怎么算，就怎么算。快一点，他过来了。”' },
       { if: '!flag.t_k39 && flag.hansu_dead', text: '罗大勺端着一只手套走过来，两只手捧着，像捧一碗汤。是韩肃的，他死的时候也没肯摘。' },
-      { if: '!flag.t_k39 && flag.hansu_dead', speaker: '罗大勺', text: '他托我跟你说。出事那天夜里，掐你脖子的是这只手。奉命杀你四次，头，第一次是你命大，后面三次他下不去手。' },
+      { if: '!flag.t_k39 && flag.hansu_dead', speaker: '罗大勺', text: '他托我跟你说。出事那天夜里，掐你脖子的是这只手。奉命杀你四次，第一次是你命大，后面三次他下不去手。' },
       { if: '!flag.t_k39 && flag.hansu_dead', speaker: '罗大勺', text: '他还说，欠你四顿饭。我说这个我会做，我替他还。' },
-
-      { if: 'flag.t_k39 && var.k_eve < 1 && visited.a2s_13 && !flag.hansu_dead', text: '韩肃把绳子缠在那只好手上，走到你跟前。他当着五万人认过的事，没有再说第二遍，只问：“今晚用左手，行不行？”' },
-      { if: 'flag.t_k39 && var.k_eve < 1', text: '所有人围成一圈，把背冲着庙门，压低了声音。门槛上那位耳朵尖得很。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && !flag.hansu_dead', speaker: '韩肃', text: '他有四百个兵，一把椅子，一盏灯。砸了庙心，庙塌下来埋了他，他就完了。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && flag.hansu_dead', speaker: '罗大勺', text: '他有四百个兵，一把椅子，一盏灯。砸了庙心，庙塌下来埋了他，他就熟透了。' },
-      { if: 'flag.t_k39 && var.k_eve < 1', speaker: '沈砚', text: '可是结界也没了。河水要进城，四面八方的灵也要进来，往后得有人天天守着这座城，守多少年，不知道。' },
-      { if: 'flag.t_k39 && var.k_eve < 1', speaker: '沈砚', text: '还有一条路。灯律是他自己写的，一人坐一年。他多占了一千六百七十一年，该他还班。他不是想穿你吗？让他穿。身子是你的，你带着他走回那张椅子，坐下，把他留在里面当灯。' },
-      { if: 'flag.t_k39 && var.k_eve < 1', speaker: '你', text: '那我出得来吗？' },
-      { if: 'flag.t_k39 && var.k_eve < 1', text: '沈砚把灯律从头到尾想了一遍，没有答上来。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && flag.k_quiet_night', text: '闭嘴的那一夜，满城没有一家喊破。诃利秣到今天也只有裁缝这一具身子，所以他才急。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && flag.belan_dead', text: '巷道口的石头堆上放着贝兰的帽子，不知道谁往里面放了半根黄瓜。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && origin == \'keeper\'', text: '你把庙里那十一个买来的孩子从后门叫了出来，一人发了一把门钥匙。最小的那个问你什么时候还，你说不用还。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && origin == \'hunter\'', text: '你点起猎灵灯，挂在罗婆婆门口。{?race == \'human\':你娘|你养娘}站在街对面看着你，天快黑了，她不敢喊，举起篮子给你看，里面是鸡蛋。' },
-      { if: 'flag.t_k39 && var.k_eve < 1 && origin == \'wuhyun\'', text: '骡子营的四个老弟兄自己来了，肩上抬着你那副拉炮的挽具，擦得锃亮。' },
-      { if: 'flag.t_k39 && var.k_eve < 1', text: '太阳往下掉得很快。天黑以前，你还来得及办两件事。' },
-
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '“都过来听听！”诃利秣在门槛上站了起来，这一嗓子半条街都听见了。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', speaker: '诃利秣', text: '朕只要{ta}一个！{ta}自己走进来，庙不塌，河不涨，灯接着亮。你们回家吃饭，朕免你们十年税！' },
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '提着灯油的人全停住了。有个男人从人堆里挤出来，怀里抱着一个孩子，手里还牵着两个。他扯住你的袖子，不敢看你的脸。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', speaker: '抱孩子的男人', text: '就你一个人……你进去吧。我给你磕头。我三个孩子。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '他真的跪下了。他后面还站着七八个人，低着头，没有跪，也没有走开。你一个字也说不出来。这话不好听，可是他算得没有错。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '有人拎着他的后领，把他从地上提了起来。是老秦，儿子秦二去年让庙里送去点了灯的那个老头。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', speaker: '老秦', text: '去年他们也是这么跟我说的。就你儿子一个人。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '男人张了张嘴，抱着孩子哭了出来。那七八个人散了，去搬沙袋。门槛上的诃利秣骂了一句，坐了回去。' },
-      { if: 'flag.t_k39 && var.k_eve == 1', text: '太阳碰着城墙了。还来得及再办一件。' },
-
-      { if: 'flag.t_k39 && var.k_eve >= 2', text: '四百个庙兵一起拔刀，那一声从庙门里滚出来，满街的狗都不叫了。' },
-      { if: 'flag.t_k39 && var.k_eve >= 2', text: '诃利秣站起来，抖开袍子，两只手提着领口，隔着一条街冲你比了比长短。太阳只剩一条红边。' },
-      { if: 'flag.t_k39 && var.k_eve >= 2', speaker: '沈砚', text: '你定吧。砸庙心，把他埋了，往后我们守城。或者让他穿上你，你带他坐回椅子上当灯，你自己可能出不来。' },
-      { if: 'flag.t_k39 && var.k_eve >= 2', text: '所有人都看着你。' }
+      { if: 'flag.t_k39 && !flag.t_k39b && visited.a2s_13 && !flag.hansu_dead', text: '韩肃把绳子缠在那只好手上，走到你跟前。他当着五万人认过的事，没有再说第二遍，只问：“今晚用左手，行不行？”' },
+      { if: 'flag.t_k39 && !flag.t_k39b', text: '诃利秣又走了十步。他停在街当中，这一嗓子，两边屋里的人全听见了。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', speaker: '诃利秣', text: '朕只要{ta}一个！{ta}自己走过来，庙不塌，河不涨，灯接着亮。你们回家吃饭，朕免你们十年税！' },
+      { if: 'flag.t_k39 && !flag.t_k39b', text: '一扇门开了。有个男人跑到你跟前，怀里抱着一个孩子，手里还牵着两个。他扯住你的袖子，不敢看你的脸。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', speaker: '抱孩子的男人', text: '就你一个人……你过去吧。我给你磕头。我三个孩子。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', text: '他真的跪下了，怀里那个最小的还没有睡醒。他后面又站了七八个人，低着头，没有跪，也没有走开。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', text: '有人拎着他的后领，把他从地上提了起来。是牵驴的老秦，儿子秦二去年让庙里送去点了灯。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', speaker: '老秦', text: '去年他们也是这么跟我说的。就你儿子一个人。' },
+      { if: 'flag.t_k39 && !flag.t_k39b', text: '男人捂着脸哭，另一只手还是扯着你的袖子不放。满街的人都看着你。诃利秣离你三十步，也在等。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1', text: '诃利秣又走了十步。他离你还有二十步，哼起了小调。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1', text: '沈砚一把拽住你，压低了声音，说得飞快。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1', speaker: '沈砚', text: '两个办法。砸了庙心，庙塌下来埋了他，可是河水要进城，灵也要进来，往后我们得天天守着。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1', speaker: '沈砚', text: '要么让他穿你，你带他坐回他那张椅子，椅子咬住他，他就再也走不了。你自己可能也出不来。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1 && origin == \'keeper\'', text: '你把庙里那十一个买来的孩子从后门叫了出来，一人发了一把门钥匙。最小的那个问你什么时候还，你说不用还。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1 && origin == \'hunter\'', text: '{?race == \'human\':你娘|你养娘}站在街对面看着你。天快黑了，她不敢喊，举起篮子给你看，里面是鸡蛋。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1 && origin == \'wuhyun\'', text: '骡子营的四个老弟兄来了，肩上抬着你那副拉炮的挽具，擦得锃亮。领头的问你：“拉谁？”' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 1', text: '天黑以前，你还来得及办两件事。你办一件，他就走近十步。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve == 1', text: '十步。你已经看得清他手里那件袍子上的针脚了。他后面的庙兵一边走，一边把街两边的灯笼一盏一盏踢灭。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve == 1', speaker: '诃利秣', text: '办你的事，朕不催。朕等了一千六百年，不差这一碗饭的时间。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve == 1', text: '太阳碰着城墙了。还来得及再办一件。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2', text: '满街的狗一下子都不叫了。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2', text: '诃利秣已经站在你背后。', cls: 'blow' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2', text: '两只手从你肩膀后面伸过来，把那件袍子披在你身上，还替你理了理领子。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2', speaker: '诃利秣', text: '正合身。走吧。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2', text: '沈砚隔着他看你，急得直跺脚。砸庙心，还是坐椅子，你得定了。太阳只剩一条红边。' },
+      { if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2 && !is.god && !(flag.k_names && flag.k_heart && flag.k_seat)', text: '（带他坐回椅子上，眼下还不行。{?!flag.k_names:陆承礼的名册没有当众念完。}{?!flag.k_heart:庙心让人钻坏了。}{?!flag.k_seat:主座的靠背没有凿穿。}）', cls: 'aside' }
     ],
     choices: [
       {
@@ -1595,19 +1595,56 @@ export const SCENES = {
         goto: 'a3k_09'
       },
       {
+        text: '掰开他的手，自己朝诃利秣走过去',
+        if: 'flag.t_k39 && !flag.t_k39b',
+        effects: ['flag t_k39b', 'world folk +1'],
+        result: [
+          '你走了一步，两步。诃利秣笑了，把袍子抖开，两只手提着领口等你。',
+          '走到第五步，你的腰让人从后面死死抱住了。是那个男人。孩子放在了地上，他哭得话都说不清。',
+          { speaker: '抱孩子的男人', text: '回来！我说错了！你给我回来！' },
+          '低着头的那七八个人也冲了上来，拉胳膊的，拽衣裳的，把你一路拖了回去。诃利秣脸上的笑没有了，他把袍子又叠了起来。'
+        ],
+        goto: 'a3k_09'
+      },
+      {
+        text: '问他：明年轮到你家老大，你去跪谁',
+        if: 'flag.t_k39 && !flag.t_k39b',
+        effects: ['flag t_k39b', 'rep commons +1'],
+        result: [
+          '他愣住了，低头去看手里牵着的大孩子。那孩子八岁，正仰着脸看他。',
+          '他把三个孩子一个一个推进门里，自己再出来的时候，肩上扛着一根门闩，站到了老秦旁边。',
+          { speaker: '抱孩子的男人', text: '不跪了。' },
+          '那七八个人也散了，回屋去拿家伙。诃利秣喊的十年税，没有一个人再提。'
+        ],
+        goto: 'a3k_09'
+      },
+      {
+        text: '答应他：天亮守不住，我自己走过去，不用你跪',
+        if: 'flag.t_k39 && !flag.t_k39b',
+        effects: ['flag t_k39b', 'world folk +1'],
+        result: [
+          '男人松开你的袖子，抱着孩子跑回屋里，门关得很响。诃利秣隔着三十步冲你拱了拱手：“这话朕记下了。”',
+          '老秦气得脸都红了。他把驴牵过来，缰绳往你腰上一绕，打了个死结。',
+          { speaker: '老秦', text: '你敢往那边走一步试试！先拖着它走！' },
+          '驴冲着诃利秣叫了一声，叫得很难听。门缝里有人笑了。你解那个死结，解了半天。'
+        ],
+        goto: 'a3k_09'
+      },
+      {
         text: '去罗婆婆那里吃一碗面',
-        if: 'flag.t_k39 && var.k_eve < 2',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 2',
         once: true,
         effects: ['var k_eve +1', 'hp full'],
         result: ['她往你碗里卧了三个蛋，看着你连汤喝干。你站起来要走，她把那根洗衣棒槌塞进你手里，棒槌头上还沾着庙兵头盔的漆。', { speaker: '罗婆婆', text: '押金。明天来还。你不来，我可不答应。' }],
         goto: 'a3k_09'
       },
       {
-        text: '把绳子交给所有人一起拉',
-        if: 'flag.t_k39 && var.k_eve < 2',
+        text: '把拴在你腰上的绳子，交给所有人一起拉',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 2',
         once: true,
         effects: ['var k_eve +1', 'flag k_rope_all'],
         result: [
+          '你腰上拴着一根绳子，怕下去以后出不来，好有人往回拽。只有一个人拉，你不放心。',
           { if: '!flag.belan_dead', text: '绳扣是贝兰打的，他说这个扣连龙都挣不开。沈砚抄了一张名单，谁拉绳子谁签名，不会写的画圈。' },
           { if: 'flag.belan_dead', text: '绳扣是照贝兰教的法子打的，罗婆婆拿牙咬紧了。沈砚抄了一张名单，谁拉绳子谁签名，不会写的画圈。' },
           '二十三个人，签了二十三个名字。卖鸡蛋的画了个鸡蛋，找儿子的老秦写了两个，一个是他自己的，一个是秦二的。',
@@ -1617,7 +1654,7 @@ export const SCENES = {
       },
       {
         text: '给师父上一炷香',
-        if: 'flag.t_k39 && var.k_eve < 2 && !flag.crossed',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 2 && !flag.crossed',
         once: true,
         effects: ['var k_eve +1'],
         result: [
@@ -1630,7 +1667,7 @@ export const SCENES = {
       },
       {
         text: '隔着石头跟岑九说话',
-        if: 'flag.t_k39 && var.k_eve < 2 && flag.crossed',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 2 && flag.crossed',
         once: true,
         effects: ['var k_eve +1', 'flag k_crooked'],
         result: [
@@ -1642,7 +1679,7 @@ export const SCENES = {
       },
       {
         text: '去屋顶上找白苇',
-        if: 'flag.t_k39 && var.k_eve < 2',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve < 2',
         once: true,
         effects: ['var k_eve +1', 'approval baiwei +1'],
         result: [
@@ -1654,34 +1691,43 @@ export const SCENES = {
         goto: 'a3k_09'
       },
       {
-        text: '看一眼小满，听孩子们练那句话',
-        if: 'flag.t_k39 && var.k_eve < 2',
-        once: true,
-        effects: ['var k_eve +1', 'world folk +1'],
-        result: ['小满让一条街的孩子排好队，一个一个走到空水缸前面，冲着缸里喊：“你叫什么！”喊得不够响的，回去重排。', '有个三岁的喊完，趴在缸沿上等，等了半天，回头告诉小满：“他不说。”', '小满说：“对了，就是要他说不出来。”她自己最后一个喊，把缸喊裂了一条缝。'],
-        goto: 'a3k_09'
-      },
-      {
         text: '砸了庙心，把他埋在下面，往后我们自己守城',
-        if: 'flag.t_k39',
-        result: ['“砸。”你说，“守就守，这么多人，还守不住一座城？”老秦第一个扛起沙袋：“那还站着干什么？垒！”', '太阳落了山。四百个庙兵提着刀走出庙门，没有朝你来，散进街里去了。'],
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2',
+        result: [
+          '你一胳膊肘捣在他肚子上，把袍子扯下来，甩回他脸上。',
+          { speaker: '你', text: '砸庙心！往后这座城，我们自己守！' },
+          '老秦第一个扛起沙袋：“那还站着干什么？垒！”',
+          '诃利秣把袍子从脸上拿下来，叠好。他不笑了，回头冲四百个庙兵一挥手：“挨家挨户，叫他们喊死人的名字。喊一个，朕多一具身子。”',
+          '太阳落了山。庙兵提着刀，散进街里去了。'
+        ],
         goto: 'f_k_01'
       },
       {
         text: '不砸庙心。让他穿上我，我带他坐回那张椅子还班',
         tag: '改写',
-        if: 'flag.t_k39',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2',
         req: 'is.god || (flag.k_names && flag.k_heart && flag.k_seat)',
         reqText: '需要：陆承礼的名册当众念完了，庙心没被钻坏，主座的靠背已经凿穿',
-        result: ['“他想穿，就让他穿。”你把绳子在腰上又绕了一圈，“穿上容易，我看他怎么脱。”罗婆婆骂你疯了，骂完去把绳子那头拴在了自己腰上。', '沈砚刚进庙门去看灯，掉头就跑了出来，鞋都跑掉了一只。', { speaker: '沈砚', text: '第九盏灯在晃！他等不及天亮了！' }],
+        result: [
+          '你冲沈砚摇了摇头，庙心不砸了。沈砚看懂了，脸一下子白了。',
+          { speaker: '你', text: '明天太久了。你想穿，今晚就穿。' },
+          '诃利秣愣了一下，高兴得搓手：“你先走。朕回去换上自己的身子，好好迎你！”裁缝往地上一倒，醒了，问这是谁家。',
+          '罗婆婆骂你疯了，骂完把你那根绳子的另一头，牢牢拴在了自己腰上。',
+          '沈砚跑进庙门去看灯，掉头就往外跑，在门槛上绊了一跤，爬起来接着跑。',
+          { speaker: '沈砚', text: '第九盏灯在晃！他等不及天亮了！' }
+        ],
         goto: 'rw_k_01'
       },
       {
         text: '不砸也不坐，把九颗灯扔到天上去',
         tag: '神',
-        if: 'flag.t_k39 && is.god',
+        if: 'flag.t_k39 && flag.t_k39b && var.k_eve >= 2 && is.god',
         effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'flag gd_from_a3'],
-        result: ['“为什么非得点在地上？”你问。沈砚张了张嘴，律法里没有这一条。', '你从敞着的庙门走进去，四百个庙兵往两边让，让得比见了皇帝还快。你把手按在石龙上，它抖了一下，像一匹怕生的马。'],
+        result: [
+          '“为什么非得点在地上？”你问。沈砚张了张嘴，律法里没有这一条。',
+          '你反手把背后那位皇帝拎起来，放在路边的石墩子上，叫他坐好，自己往高庙走。四百个庙兵往两边让，让得比见了皇帝还快。',
+          '你把手按在石龙上，它抖了一下，像一匹怕生的马。'
+        ],
         goto: 'gd_k_01'
       }
     ]
@@ -1706,8 +1752,8 @@ export const SCENES = {
       { speaker: '你', text: '点灯！谁上来都别怕，问他叫什么！他答不上来！' },
       '下一条街是染坊街。你还没走到，小满已经踩着凳子把灯挂出来了。',
       { if: 'flag.widow_saved', text: '烟中镇那个寡妇也来了，拿一只茶碗装了油，点了一根灯芯。那是你救她那天，她端在手里的碗。' },
-      { if: 'flag.changshun_saved && !flag.belan_dead', text: '常顺背着油壶挨家送灯油，送到最后一家，抬头一看门牌：“哎，这是我家！”' },
-      { if: 'flag.belan_dead', text: '常顺从城外跑回来，一头栽在你脚边，靴子跑没了：“送到了，朵拉那封。没迟到。”他灌了半壶水，爬起来就去帮着点灯。' },
+      { if: 'flag.changshun_saved && !flag.belan_dead', text: '信差常顺背着油壶挨家送灯油，送到最后一家，抬头一看门牌：“哎，这是我家！”' },
+      { if: 'flag.belan_dead', text: '信差常顺从城外跑回来，一头栽在你脚边，靴子跑没了：“送到了，朵拉那封。没迟到。”他灌了半壶水，爬起来就去帮着点灯。' },
       { if: 'flag.crowd_saved', text: '码头上亮起来一大片。那天下河捡鱼让你喊上岸的人全来了，手里拿的是鱼叉。抱鸡的老太太还抱着那只鸡。' },
       { if: 'flag.cellar_spared', text: '巷口有人把着，是你从地窖里救回来的那个人，一手举灯一手举菜刀。看见你，先问饿不饿。' },
       { if: 'flag.cellar_killed', text: '有一家的门一直关着。那家的人死在地窖里，死在你剑下。你把灯挂在他家门口，站了一口气，走了。' },
@@ -1960,7 +2006,7 @@ export const SCENES = {
       { if: '!flag.t_kf2', text: '陆承礼把木匣放在你脚下，自己跪在旁边：“你要的东西，都在里面。”' },
       { if: '!flag.t_kf2', text: '高庙的门敞着。第九盏灯在石龙嘴边晃，火苗只剩豆子大。灯一灭，主座的门就开，你就得下去。你只有这一盏灯的时间，跟他算三年的账。' },
       { if: '!flag.t_kf2', text: '街上的人提着灯全跟来了，站满了台阶。没有人说话，都在看他的后脑勺。你等着他求饶。' },
-      { if: '!flag.t_kf2', speaker: '陆承礼', text: '我点了三条街，手一直抖。阿福替我坐了一年，坐死了。我想替他坐一天，走到门口，不敢。' },
+      { if: '!flag.t_kf2', speaker: '陆承礼', text: '我点了三条街，手一直抖。五十年前抽中点灯的是我，我家长工阿福替我去坐，坐死了。我想替他坐一天，走到门口，不敢。' },
       { if: '!flag.t_kf2 && flag.k_lu_carved', text: '他说一句，咳一口血，拿袖子接着，怕滴在你的匣子上。' },
       { if: '!flag.t_kf2', text: '你打开了匣子。' },
       { if: '!flag.t_kf2 && origin == \'keeper\'', text: '最上面是你的卖身契，八两银子。买主那一栏是他的亲笔，旁边一行小字：留作守灯人。你睡过的那张床，庙里花了十一两。' },
@@ -2126,7 +2172,7 @@ export const SCENES = {
           combat: {
             title: '主座前的第一声',
             intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
             beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
             fleeable: false,
             win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2139,7 +2185,7 @@ export const SCENES = {
           combat: {
             title: '主座前的第一声',
             intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
             beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
             fleeable: false,
             win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2154,7 +2200,7 @@ export const SCENES = {
         combat: {
           title: '主座前的第一声',
           intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
           beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
           fleeable: false,
           win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2175,7 +2221,7 @@ export const SCENES = {
         combat: {
           title: '主座前的第一声',
           intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
           beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
           fleeable: false,
           win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2189,7 +2235,7 @@ export const SCENES = {
         combat: {
           title: '主座前的第一声',
           intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
           beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
           fleeable: false,
           win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2208,7 +2254,7 @@ export const SCENES = {
         combat: {
           title: '主座前的第一声',
           intro: [{ speaker: '诃利秣', text: '别怕。朕穿衣裳很仔细，不会弄疼你。' }, '他绕着你走了一圈，爪子收在肉垫里，舍不得抓破你一点皮。宝石就在他脚边。'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.5 }],
+          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.68 }],
           beats: [{ when: 'hero 50%', text: ['他凑到你耳边，又念了一遍你的名字，念得很轻。你的剑自己垂了下去，手指头一根一根松开，你用另一只手把它们掰了回来。'] }],
           fleeable: false,
           win: { text: ['你一剑扎进他的脚背。他抬脚，你从他肚子下面滚了过去，把宝石抓在了手里。'], goto: 'f_k_03', effects: ['flag t_kf3'] },
@@ -2237,7 +2283,7 @@ export const SCENES = {
           combat: {
             title: '他没有名字可喊',
             intro: ['诃利秣张开嘴，要喊第三声。他张着嘴站了很久，喊不出来，石头上是平的。', { speaker: '诃利秣', text: '你……你叫什么？' }, '他问完，自己先愣住了。一千六百年，他第一次问别人这句话。你没有告诉他。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.6 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.81 }],
             noAwe: true,
             specials: [
               {
@@ -2266,7 +2312,7 @@ export const SCENES = {
           combat: {
             title: '他没有名字可喊',
             intro: ['诃利秣张开嘴，要喊第三声。他张着嘴站了很久，喊不出来，石头上是平的。', { speaker: '诃利秣', text: '你……你叫什么？' }, '他问完，自己先愣住了。一千六百年，他第一次问别人这句话。你没有告诉他。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.6 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.81 }],
             noAwe: true,
             specials: [
               {
@@ -2298,7 +2344,7 @@ export const SCENES = {
         combat: {
           title: '他没有名字可喊',
           intro: ['诃利秣张开嘴，要喊第三声。他张着嘴站了很久，喊不出来，石头上是平的。', { speaker: '诃利秣', text: '你……你叫什么？' }, '他问完，自己先愣住了。一千六百年，他第一次问别人这句话。你没有告诉他。'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.42 }],
+          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.57 }],
           noAwe: true,
           specials: [
             {
@@ -2330,7 +2376,7 @@ export const SCENES = {
           combat: {
             title: '他没有名字可喊',
             intro: ['诃利秣张开嘴，要喊第三声。他张着嘴站了很久，喊不出来，石头上是平的。', { speaker: '诃利秣', text: '你……你叫什么？' }, '他问完，自己先愣住了。一千六百年，他第一次问别人这句话。你没有告诉他。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.6 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.81 }],
             noAwe: true,
             specials: [
               {
@@ -2359,7 +2405,7 @@ export const SCENES = {
           combat: {
             title: '他没有名字可喊',
             intro: ['诃利秣张开嘴，要喊第三声。他张着嘴站了很久，喊不出来，石头上是平的。', { speaker: '诃利秣', text: '你……你叫什么？' }, '他问完，自己先愣住了。一千六百年，他第一次问别人这句话。你没有告诉他。'],
-            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.6 }],
+            enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.81 }],
             noAwe: true,
             specials: [
               {
@@ -2398,6 +2444,7 @@ export const SCENES = {
       { if: '!flag.t_kf4 && flag.k_heart', text: '庙心红得像炭，烫得他爪子冒烟，他把它搂在怀里，搂得更紧了。' },
       { if: '!flag.t_kf4 && !flag.k_heart', text: '庙心上有一道缝，是从巷道口滚下来那次磕的，光一缕一缕往外漏。他拿爪子捂着，捂住这头，漏了那头。' },
       { if: '!flag.t_kf4', speaker: '诃利秣', text: '砸了它，九座庙全完，四面八方的灵都进来。四百万人，你担得起吗？' },
+      { if: '!flag.t_kf4', speaker: '你', text: '不用我一个人担。街上的灯是他们自己点的，沙袋也是他们自己垒的。' },
       { if: '!flag.t_kf4', text: '你把凿子举了起来。你以为他要扑上来跟你拼命，他没有。抓着你脚踝的那只爪子抖得厉害，指甲都没敢往里收。' },
       { if: '!flag.t_kf4', speaker: '诃利秣', text: '别走。朕坐了一千六百年，一个人。你陪朕再坐一会儿。' },
       { if: '!flag.t_kf4', text: '墙里有人敲，两长一短。' },
@@ -2407,7 +2454,9 @@ export const SCENES = {
 
       { if: 'flag.t_kf4', text: '墙里又敲了一下。一下是“嗯”。' },
       { if: 'flag.t_kf4', text: '石头里一点声音也没有了，一万五千个人都憋着气。上次他们憋着，是怕诃利秣听见。这次是在等你。' },
-      { if: 'flag.t_kf4', text: '沈砚在上面喊快点，庙要塌了。诃利秣把庙心往怀里又搂了搂，抬头看着你，剩下的那只眼睛湿了。' }
+      { if: 'flag.t_kf4', text: '沈砚在上面喊快点，庙要塌了。诃利秣把庙心往怀里又搂了搂，抬头看着你，剩下的那只眼睛湿了。' },
+      { if: 'flag.t_kf4', speaker: '诃利秣', text: '粥是朕天天早起给你盛的，剑是朕教的。你就没有一天，当朕是你师父？' },
+      { if: 'flag.t_kf4', speaker: '你', text: '有。我还为你哭过。所以得我来砸。' }
     ],
     choices: [
       {

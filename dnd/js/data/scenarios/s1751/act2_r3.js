@@ -18,7 +18,7 @@ export const SCENES = {
       { if: 'origin == \'wuhyun\'', text: '你在这里拉过七年炮。三百张脸，有一半你叫得出名字。' },
       '四天前，元帅诺里科在要塌的地宫里放了你。你跟她走，为的是一件事：谁也不许再卖人。要管住卖人的将军，手里得有兵。她就给了你这三百个，全是判了拉炮拉到死的，一人脖子上一把血锁。离营太远，锁自己收紧，把人勒死。',
       { if: 'flag.rt_paid', speaker: '罗大勺', text: '哟，你脖子上也有一把？自己人。' },
-      '你原来的人也散了。营里的锁和钻头都是黑魔晶打的，白苇闻了站不住，捂着鼻子退到营门外，冲你喊：“小木头！你哪天变得跟她一样，我就回来咬死你！”',
+      '你原来的人散了一半。沈砚和贝兰背着铺盖跟进了营，韩肃也在，他本来就是诺里科的人。白苇进不来，营里的锁和钻头都是黑魔晶打的，她闻了站不住，捂着鼻子退到营门外，冲你喊：“小木头！你哪天变得跟她一样，我就回来咬死你！”',
       '穿着你师父岑九身子的那个死人石老六，自己从塌了的地宫里爬出来，跟到了营门口。宪兵当他是天楼的奸细，捆了就走。他歪着头，还替他们指了指大牢在哪边。',
       { if: 'flag.azhao_vow', text: '你怀里揣着阿照的凿子。她还坐在鳝鱼田的石座里，你发过誓，要亲手把那座庙打开。先得有人肯跟你走。' },
       '诺里科骑马过来，拿鞭子往黑石岭上一指。山头有十二个黑点。',
@@ -176,7 +176,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['波休提着炮刷和弯刀从炮架上跳下来，看清了你的脸，乐得直拍大腿。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -217,7 +217,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['波休提着炮刷和弯刀从炮架上跳下来，看清了你的脸，乐得直拍大腿。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -252,7 +252,7 @@ export const SCENES = {
           }
         }
       },
-      { text: '让贝兰点着山下的茅房，拿烟熏他们', if: '!flag.t_s22', effects: ['damage 1d8'], result: ['贝兰往一千人用了半个月的粪坑里扔了一包东西，抱着脑袋就跑：“别吸气！小李，三天之内都别吸气！”', '黄烟贴着山坡往上滚。山上先是骂，后是咳，最后哭成一片。他们闭着眼睛朝下面乱放炮，一块碎石头削过你的肩膀。你们拿尿布子捂着脸冲了上去，三百个人臭了三天。'], combat: { title: '黑石岭炮台', intro: ['波休从黄烟里钻出来，两只眼睛肿得像桃，还在笑。他扒开一只眼皮，凑过来看清了你。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }], enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }], allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }], specials: [{ id: 'turn_gun', name: '把炮掉头', desc: '抱住炮尾，让炮口冲着他们自己', check: { skill: 'athletics', dc: 14, adv: 'class == \'artificer\'' }, success: { text: '你抱住炮尾，脚蹬着石头，把炮口一寸一寸拧了过去。罗大勺把火绳往上一按，炮口前面的人全飞了出去。', dmgAll: '3d8', type: 'fire' }, fail: { text: '炮挪了半尺，卡在石头缝里。你抱着炮尾，脸贴着炮筒，烫得直抽气。' } }], beats: [{ when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['叛军的眼睛全肿成了一条缝，自己人撞自己人，有个兵抱着炮管吐，吐完接着抱。'] }, { when: 'foe:s1751_boxiu 50%', dmgParty: '1d8', dmgFoes: '2d8', type: 'fire', text: ['波休低头看看肚子上的血，笑得更响了，把火绳按在自己脚下那门炮上。', { speaker: '波休', text: '都别站着！' }, { text: '炮在他自己脚下炸了。', cls: 'blow' }] }], fleeable: false, win: { effects: ['flag t_s22', 'flag s_guns_won'], text: ['你把波休按在滚烫的炮筒上，刀顶着他的喉咙。骡子营的人把十二门炮拧过来，炮口全冲着他那一千个兵。', { speaker: '罗大勺', text: '谁先动？我正愁不会瞄准呢。' }, '一千支枪哗啦啦扔了一地。'], goto: 'a2s_02' }, lose: { effects: ['flag t_s22', 'hp -8'], text: ['你眼前一黑，栽倒在炮轮旁边。最后听见的是罗大勺的嗓子：“{ta}都没躲，你们躲什么！跟我上！”', '三百个人抡着挽具和炮绳，第二次冲了上来，从你身上跨了过去。'], goto: 'a2s_02' } } },
+      { text: '让贝兰点着山下的茅房，拿烟熏他们', if: '!flag.t_s22', effects: ['damage 1d8'], result: ['贝兰往一千人用了半个月的粪坑里扔了一包东西，抱着脑袋就跑：“别吸气！小李，三天之内都别吸气！”', '黄烟贴着山坡往上滚。山上先是骂，后是咳，最后哭成一片。他们闭着眼睛朝下面乱放炮，一块碎石头削过你的肩膀。你们拿尿布子捂着脸冲了上去，三百个人臭了三天。'], combat: { title: '黑石岭炮台', intro: ['波休从黄烟里钻出来，两只眼睛肿得像桃，还在笑。他扒开一只眼皮，凑过来看清了你。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }], enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }], allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }], specials: [{ id: 'turn_gun', name: '把炮掉头', desc: '抱住炮尾，让炮口冲着他们自己', check: { skill: 'athletics', dc: 14, adv: 'class == \'artificer\'' }, success: { text: '你抱住炮尾，脚蹬着石头，把炮口一寸一寸拧了过去。罗大勺把火绳往上一按，炮口前面的人全飞了出去。', dmgAll: '3d8', type: 'fire' }, fail: { text: '炮挪了半尺，卡在石头缝里。你抱着炮尾，脸贴着炮筒，烫得直抽气。' } }], beats: [{ when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['叛军的眼睛全肿成了一条缝，自己人撞自己人，有个兵抱着炮管吐，吐完接着抱。'] }, { when: 'foe:s1751_boxiu 50%', dmgParty: '1d8', dmgFoes: '2d8', type: 'fire', text: ['波休低头看看肚子上的血，笑得更响了，把火绳按在自己脚下那门炮上。', { speaker: '波休', text: '都别站着！' }, { text: '炮在他自己脚下炸了。', cls: 'blow' }] }], fleeable: false, win: { effects: ['flag t_s22', 'flag s_guns_won'], text: ['你把波休按在滚烫的炮筒上，刀顶着他的喉咙。骡子营的人把十二门炮拧过来，炮口全冲着他那一千个兵。', { speaker: '罗大勺', text: '谁先动？我正愁不会瞄准呢。' }, '一千支枪哗啦啦扔了一地。'], goto: 'a2s_02' }, lose: { effects: ['flag t_s22', 'hp -8'], text: ['你眼前一黑，栽倒在炮轮旁边。最后听见的是罗大勺的嗓子：“{ta}都没躲，你们躲什么！跟我上！”', '三百个人抡着挽具和炮绳，第二次冲了上来，从你身上跨了过去。'], goto: 'a2s_02' } } },
       {
         text: '举着白旗走上去：我来投降',
         if: '!flag.t_s22',
@@ -266,7 +266,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['波休捂着肚子跳开两步，从地上捡起炮刷和弯刀，乐得直拍大腿。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -311,7 +311,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['波休从翻倒的炮架下面爬出来，掸掸土，抄起炮刷和弯刀，乐得直拍大腿。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -356,7 +356,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['波休低头一看，你就蹲在他脚边，手里攥着十二截火绳。他乐得直拍大腿，一脚把你踹了出去。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -396,7 +396,7 @@ export const SCENES = {
           combat: {
             title: '黑石岭炮台',
             intro: ['他抄起炮刷和弯刀，凑近看清了你的脸，乐得直拍大腿。', { speaker: '波休', text: '你就是她拿两门破炮买的那个？亏了，亏了！' }],
-            enemies: [{ id: 's1751_boxiu', name: '波休' }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
+            enemies: [{ id: 's1751_boxiu', name: '波休', hpMult: 0.8 }, { id: 'hobgoblin_legionary', n: 2, name: '叛军' }],
             allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
             specials: [
               {
@@ -714,7 +714,7 @@ export const SCENES = {
       { if: 'flag.t_s24a && !flag.t_s24b && (flag.s_thief_freed)', text: '第二十七张上，丁阿谷的名字划掉了，旁边歪歪扭扭写着罗小勺。那个印是拿萝卜刻的，照着你的印刻的。' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '信徒哆哆嗦嗦，把墙上最大的一张念给你听。' },
       { if: 'flag.t_s24a && !flag.t_s24b', speaker: '信徒', text: '圣岛和约，第九条。每年九人，两国轮流出，送庙点灯。今年轮到龙令。' },
-      { if: 'flag.t_s24a && !flag.t_s24b && (flag.art9_half)', text: '你在圣岛档房里看过半行：每年……人。中间让韩肃的手指挡住的那个字，是九。' },
+      { if: 'flag.t_s24a && !flag.t_s24b && (flag.art9_half)', text: '这一条你在圣岛档房里看过。那天龙令的签名让韩肃吃了，你手里只抢到半枚官印。墙上这一张是全的，签名是诺里科·龙裔。' },
       { if: 'flag.t_s24a && !flag.t_s24b', speaker: '信徒', text: '元帅说，您的印最好用。您抓的都是坏人，没了也没有人来问。' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '你抓了七天坏人，全是在给她挑柴火。', cls: 'blow' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '灯座里的人睁开了眼睛。头发全白，脸皱得像八十岁，你认了很久。' },
@@ -742,7 +742,7 @@ export const SCENES = {
         combat: {
           title: '第七盏灯前面',
           intro: ['信徒袖子里滑出一截黑铁链子，链子另一头通进石座里，绷得很紧。', { speaker: '信徒', text: '轻点打。里面还烧着一个呢，别吵着他。' }],
-          enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒' }],
+          enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒', hpMult: 1.4 }],
           specials: [
             {
               id: 'cut_chain',
@@ -785,7 +785,7 @@ export const SCENES = {
           combat: {
             title: '第七盏灯前面',
             intro: ['信徒袖子里滑出一截黑铁链子，链子另一头通进石座里，绷得很紧。', { speaker: '信徒', text: '轻点打。里面还烧着一个呢，别吵着他。' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 1, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒' }],
+            enemies: [{ id: 's1751_temple_soldier', n: 1, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒', hpMult: 1.4 }],
             specials: [
               {
                 id: 'cut_chain',
@@ -825,7 +825,7 @@ export const SCENES = {
           combat: {
             title: '第七盏灯前面',
             intro: ['信徒袖子里滑出一截黑铁链子，链子另一头通进石座里，绷得很紧。', { speaker: '信徒', text: '轻点打。里面还烧着一个呢，别吵着他。' }],
-            enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒' }],
+            enemies: [{ id: 's1751_temple_soldier', n: 3, name: '庙兵' }, { id: 's1751_chain_acolyte', name: '守灯的信徒', hpMult: 1.4 }],
             specials: [
               {
                 id: 'cut_chain',
@@ -1213,7 +1213,7 @@ export const SCENES = {
           { if: '!flag.stele_copied', text: '沈砚给你抄过灯律，末尾有三个字的落款。你念了出来。' },
           '墙这边，墙那边，两个人一起站直了。',
           '“在。”',
-          '两张嘴，一个声音。那天在赌船上，石老六和庄家也是这样一起站起来，一起喊的。'
+          '两张嘴，一个声音。那天在圣岛的面摊上，石老六和赌摊的庄家也是这样，一起站起来，一起喊的。'
         ],
         goto: 'a2s_06'
       },
@@ -1286,8 +1286,8 @@ export const SCENES = {
       { if: 'flag.t_s27', speaker: '沈砚', text: '1744年抽签，元帅抽中了自己。当天夜里，亲兵松莉把元帅打晕，自己来了。三十六岁，她今年才三十六岁。' },
       { if: 'flag.t_s27 && (origin == \'wuhyun\')', text: '你认得这个名字。七年前她是黑头发，全营跑得最快，送信从来不骑马，嫌马慢。' },
       { if: 'flag.t_s27', text: '被抓来的人坐进灯里，几天就没了。松莉是自己愿意坐的，灯烧她烧得慢，一烧就是七年。' },
-      { if: 'flag.t_s27', text: '灯上刻的是你，坐进去的是别人，你的手就会一直凉。诺里科的手凉，是因为松莉替她坐着。' },
-      { if: 'flag.t_s27', text: '你的手凉，是因为阿照替你坐过。' },
+      { if: 'flag.t_s27', text: '这盏灯该诺里科来坐。松莉替她坐了，从那天起，诺里科的手就是冰的。' },
+      { if: 'flag.t_s27', text: '你的手也是冰的。鳝鱼田那盏灯本来该你去坐，阿照替你坐了，烧死在里面。' },
       { if: 'flag.t_s27', text: '你跟你最恨的人，欠着一模一样的债。', cls: 'blow' },
       { if: 'flag.t_s27', text: '松莉摸着你的手背，摸得很仔细。' },
       { if: 'flag.t_s27', speaker: '松莉', text: '今年还是只烧我一个，对吧？你答应过的。' },
@@ -1309,7 +1309,7 @@ export const SCENES = {
               name: '把石像引到塌了的地板上',
               desc: '它追着你走，你知道哪块砖是空的',
               check: { skill: 'sleight', dc: 13, adv: 'flag.belan_map' },
-              success: { text: '你在空砖边上跳了过去。石像没有跳，它不会。哗啦一声，它掉进了自己守了一千年的坑里。', dmgAll: '3d8' },
+              success: { text: '你从空砖旁边跳了过去。石像没有跳，它不会。哗啦一声，它掉进了自己守了一千年的坑里。', dmgAll: '3d8' },
               fail: { text: '你数错了一块砖。先掉下去的是你的一条腿。' }
             }
           ],
@@ -1355,7 +1355,7 @@ export const SCENES = {
                 name: '把石像引到塌了的地板上',
                 desc: '它追着你走，你知道哪块砖是空的',
                 check: { skill: 'sleight', dc: 13, adv: 'flag.belan_map' },
-                success: { text: '你在空砖边上跳了过去。石像没有跳，它不会。哗啦一声，它掉进了自己守了一千年的坑里。', dmgAll: '3d8' },
+                success: { text: '你从空砖旁边跳了过去。石像没有跳，它不会。哗啦一声，它掉进了自己守了一千年的坑里。', dmgAll: '3d8' },
                 fail: { text: '你数错了一块砖。先掉下去的是你的一条腿。' }
               }
             ],
@@ -1752,6 +1752,7 @@ export const SCENES = {
       { if: 'flag.t_s210a', text: '他绕到你背后，拿牙咬住左手的皮手套，扯了下来。五根手指，按在了你后脖子上。' },
       { if: 'flag.t_s210a', text: '你出事那天夜里，有人从背后掐你，留下五个青印子。他的五根手指，一根一根，正好对上。' },
       { if: 'flag.t_s210a && (flag.p_glove)', text: '那只皮手套，你记了五个月。你一直想着，有一天要把戴手套的人掐死。' },
+      { if: 'flag.t_s210a && (flag.p_red_thread)', text: '你怀里还留着一截红线，是你倒挂在桥下的时候，从这只手套上咬下来的。那天旗官一念到老元帅的帐门，这只手就发抖。' },
       { if: 'flag.t_s210a', speaker: '韩肃', text: '去年冬天，掐你的是我。下毒的也是我。' },
       { if: 'flag.t_s210a && (flag.hansu_bowl)', text: '“那碗酒，我自己喝了。”他说，“划不来。”' },
       { if: 'flag.t_s210a', text: '他从怀里掏出一张纸，揉得稀烂，举起来念给全场听。' },
@@ -1815,7 +1816,7 @@ export const SCENES = {
         combat: {
           title: '点将台',
           intro: ['你的右胳膊捆麻了，抬不起来。韩肃站到你右边，左手提着刀，替你挡着那一侧。', { speaker: '旗官', text: '元帅数到三了！放箭！连他们两个一起射！' }],
-          enemies: [{ id: 'hobgoblin_banneret', name: '旗官' }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
+          enemies: [{ id: 'hobgoblin_banneret', name: '旗官', hpMult: 1.5 }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
           allies: [{ id: 'man_at_arms', name: '老兵' }],
           specials: [
             {
@@ -1843,7 +1844,7 @@ export const SCENES = {
             text: [
               '旗官从台上滚了下去，旗子盖在他自己脸上。诺里科站在台上，没有喊追。她看着那九百个老兵，一个一个地看，像在点名。',
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1854,7 +1855,7 @@ export const SCENES = {
               '你跪了下去，眼前全是血。有人把你扛上了肩膀，肩膀硬得像门板。',
               { speaker: '李有田', text: '别睡！骂两句！骂她！' },
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1869,7 +1870,7 @@ export const SCENES = {
         combat: {
           title: '点将台',
           intro: ['他抢上一步，拿自己的肩膀替你接了第一刀：“还一点。”', { speaker: '旗官', text: '元帅数到三了！放箭！连他们两个一起射！' }],
-          enemies: [{ id: 'hobgoblin_banneret', name: '旗官' }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
+          enemies: [{ id: 'hobgoblin_banneret', name: '旗官', hpMult: 1.5 }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
           allies: [{ id: 'man_at_arms', name: '老兵' }],
           specials: [
             {
@@ -1897,7 +1898,7 @@ export const SCENES = {
             text: [
               '旗官从台上滚了下去，旗子盖在他自己脸上。诺里科站在台上，没有喊追。她看着那九百个老兵，一个一个地看，像在点名。',
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1908,7 +1909,7 @@ export const SCENES = {
               '你跪了下去，眼前全是血。有人把你扛上了肩膀，肩膀硬得像门板。',
               { speaker: '李有田', text: '别睡！骂两句！骂她！' },
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1929,7 +1930,7 @@ export const SCENES = {
         combat: {
           title: '点将台',
           intro: ['你们背靠着背。他一嘴的血，说话漏风：“左边三个。归我。”', { speaker: '旗官', text: '元帅数到三了！放箭！连他们两个一起射！' }],
-          enemies: [{ id: 'hobgoblin_banneret', name: '旗官' }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
+          enemies: [{ id: 'hobgoblin_banneret', name: '旗官', hpMult: 1.5 }, { id: 'hobgoblin_legionary', n: 2, name: '行刑的兵' }],
           allies: [{ id: 'man_at_arms', name: '老兵' }],
           specials: [
             {
@@ -1957,7 +1958,7 @@ export const SCENES = {
             text: [
               '旗官从台上滚了下去，旗子盖在他自己脸上。诺里科站在台上，没有喊追。她看着那九百个老兵，一个一个地看，像在点名。',
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1968,7 +1969,7 @@ export const SCENES = {
               '你跪了下去，眼前全是血。有人把你扛上了肩膀，肩膀硬得像门板。',
               { speaker: '李有田', text: '别睡！骂两句！骂她！' },
               '你们冲出了营门。九百个老兵，三百个拉炮的，全跟在后面，跑丢了一地的鞋。',
-              '脖子上的血锁勒着，谁也走不远。当夜，一千二百个人睡在城外的瓜地里，横七竖八，鼾声像打雷。',
+              '老兵的领子下面跟犯人一样，也扣着血锁，龙令当兵的人人都有。离开大营三里，锁就会收紧，谁也走不远。当夜，一千二百个人睡在营外的瓜地里，鼾声像打雷。',
               '半夜你起来解手，一只麻袋从头顶套了下来。'
             ],
             goto: 'a2s_11'
@@ -1992,6 +1993,8 @@ export const SCENES = {
       { if: '!flag.t_s211', speaker: '陆承礼', text: '元帅，东西用旧了呀。您看看，手上有疤，脖子上有印，还带着官司。一门，不能再多了。' },
       { if: '!flag.t_s211', speaker: '诺里科', text: '你看这胳膊！' },
       { if: '!flag.t_s211', speaker: '陆承礼', text: '您看这牙口。' },
+      { if: '!flag.t_s211', speaker: '诺里科', text: '嫌贵你别买。灯律上写着，座上没有人，第一个签字的去坐。1700年第一个签字的就是你。' },
+      { if: '!flag.t_s211', speaker: '陆承礼', text: '元帅小声些呀。那一页锁在圣岛，五十年没有人翻过。' },
       { if: '!flag.t_s211 && (flag.s_shoes_table)', text: '“{ta}往我桌上摆过二十七双鞋，”诺里科一脸嫌弃，“晦气。便宜你，一门半。”陆承礼掏出手帕捂住鼻子：“那更得减。”' },
       { if: '!flag.t_s211 && (race in [\'kobold\',\'gnome\'])', text: '陆承礼拿脚尖比了比你的个头，叹了口气：“这么小一只，得按斤算吧？”他真的叫人抬来一杆秤。' },
       { if: '!flag.t_s211', text: '你手脚都捆着，躺在两筐甜瓜中间。成了交，陆承礼连夜就把你送进庙，用不着等到六月十九。' },
@@ -2169,7 +2172,7 @@ export const SCENES = {
       { if: 'flag.t_s212 && origin == \'wuhyun\'', text: '判你通敌的是她，叫你拉了七年炮的也是她。她自己卖了师父，拿你去顶罪。' },
       { if: 'flag.t_s212', text: '韩肃的刀一下子出了鞘，压在她脖子上，压出了一道白印。' },
       { if: 'flag.t_s212', speaker: '韩肃', text: '我照办过你一次。害死了他。' },
-      { if: 'flag.t_s212', text: '谁都以为他要砍下去。他把刀收了回去，插了三次，才插进鞘里。' },
+      { if: 'flag.t_s212', text: '谁都以为他要砍下去。他把刀收了回去，手抖得对不准刀鞘，差点割了自己。' },
       { if: 'flag.t_s212 && flag.hansu_forgiven', speaker: '韩肃', text: '{pc}放过我。我也放你。就一次。' },
       { if: 'flag.t_s212 && flag.hansu_owed', speaker: '韩肃', text: '我欠{pc}两条命，还没还。你，先欠着。' },
       { if: 'flag.t_s212 && flag.s_shell_given', text: '她领子里滑出来一根绳子，绳子上拴着一枚子弹壳，就是你在朱阁庙门外放进她手心的那枚，松莉的。' },
@@ -2296,7 +2299,8 @@ export const SCENES = {
     date: '1751年6月3日夜',
     text: [
       { if: '!flag.t_s213a', text: '圣岛的桥门在你们面前关上了，一千二百个人，全关在外面。' },
-      { if: '!flag.t_s213a', text: '你们过桥来救诺里科说的那九个人。罗大勺说过，这像个套。你说万一是真的，那就是九条命。九百个老兵听完，都把鞋带系紧了。' },
+      { if: '!flag.t_s213a', text: '你们过桥来救诺里科说的那九个人。罗大勺说过，这像个套。你说万一是真的，那就是九条命。九百个老兵听完，没有一个肯留下看家，全跟来了。' },
+      { if: '!flag.t_s213a', text: '出了大营三里，脖子上的血锁就会收紧。你们算过，一个时辰打个来回，锁还来不及咬人。' },
       { if: '!flag.t_s213a', text: '驿站里没有人，桌上压着一张条子，是诺里科的字：“没有九个人。有一千二百个。”沈砚翻开账本，她给你的那九个名字，前年就烧死在灯里了。' },
       { if: '!flag.t_s213a', text: '等你们跑回桥边，铁门正往下落。最后一条缝里，你看见她亲手推着绞盘。' },
       { if: '!flag.t_s213a && origin == \'wuhyun\'', text: '那个绞盘是你修过的。你比谁都清楚，从外面打不开。' },
@@ -2347,7 +2351,7 @@ export const SCENES = {
               { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' },
               { speaker: '无面者', text: '陆大人说了，不要活的。' }
             ],
-            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 3, name: '庙兵' }],
+            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 3, name: '庙兵', hpMult: 1.3 }],
             allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }],
             rounds: 5,
             roundsOutcome: 'win',
@@ -2395,7 +2399,7 @@ export const SCENES = {
               { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' },
               { speaker: '无面者', text: '陆大人说了，不要活的。' }
             ],
-            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 3, name: '庙兵' }],
+            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 3, name: '庙兵', hpMult: 1.3 }],
             allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }],
             rounds: 5,
             roundsOutcome: 'win',
@@ -2446,7 +2450,7 @@ export const SCENES = {
               { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' },
               { speaker: '无面者', text: '陆大人说了，不要活的。' }
             ],
-            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 4, name: '庙兵' }],
+            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 4, name: '庙兵', hpMult: 1.3 }],
             allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }],
             rounds: 5,
             roundsOutcome: 'win',
@@ -2493,7 +2497,7 @@ export const SCENES = {
               { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' },
               { speaker: '无面者', text: '陆大人说了，不要活的。' }
             ],
-            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 4, name: '庙兵' }],
+            enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 4, name: '庙兵', hpMult: 1.3 }],
             allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }],
             rounds: 5,
             roundsOutcome: 'win',
@@ -2530,9 +2534,9 @@ export const SCENES = {
           }
         }
       },
-      { text: '让老兵站外圈，拉炮的站里圈，背靠背', if: '!flag.t_s213a && flag.s_27_freed', result: ['九百个老兵把外圈站满了，肩膀挨着肩膀。你要往外站，李有田一把将你推进了里圈。', { speaker: '李有田', text: '拉炮的站里面！你们拉了一辈子，今天歇歇！' }], combat: { title: '桥门外的一夜', intro: ['一千二百个人围成一个圆，矛尖全冲着外面。两千支火把压了过来。', '河滩上跑来二十六个光着脚的人，抬着门板和船板。是你从庙牢里放出来的那些人。军需官跑在最前面：“我的鞋还在你那里！你死了，我找谁要去！”他们拿木板给里圈搭了一道墙。', { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 3, name: '庙兵' }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
-      { text: '让老兵站外圈，拉炮的站里圈，背靠背', if: '!flag.t_s213a && !flag.s_27_freed', result: ['九百个老兵把外圈站满了，肩膀挨着肩膀。你要往外站，李有田一把将你推进了里圈。', { speaker: '李有田', text: '拉炮的站里面！你们拉了一辈子，今天歇歇！' }], combat: { title: '桥门外的一夜', intro: ['一千二百个人围成一个圆，矛尖全冲着外面。两千支火把压了过来。', { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 4, name: '庙兵' }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
-      { text: '叫波休带人去抢河滩', if: '!flag.t_s213a && flag.s_boxiu_lives', result: ['波休就是黑石岭上那个造反的副帅，你按着他的伤口救过他。昨天他翻墙逃出大牢，来投了你，肚子上还缠着布。他仰头冲桥头上哈哈大笑。', { speaker: '波休', text: '我早说过！叫你们去看看换俘的车！' }, '他抢过一面旗，带着一百来号人朝河滩冲了过去，把两排火把冲得七零八落。', '天快亮的时候，他一个人趴在一匹没有鞍的马上，从河滩另一头杀了出去，边跑边喊：“欠你一条命，我记着呢！”'], combat: { title: '桥门外的一夜', intro: ['波休那边杀声震天，扯走了一半的庙兵。剩下的一半，冲着你们来了。', { if: 'flag.s_27_freed', text: '河滩上跑来二十六个光着脚的人，抬着门板和船板。是你从庙牢里放出来的那些人。军需官跑在最前面：“我的鞋还在你那里！你死了，我找谁要去！”他们拿木板给里圈搭了一道墙。' }, { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者' }, { id: 's1751_temple_soldier', n: 2, name: '庙兵' }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
+      { text: '让老兵站外圈，拉炮的站里圈，背靠背', if: '!flag.t_s213a && flag.s_27_freed', result: ['九百个老兵把外圈站满了，肩膀挨着肩膀。你要往外站，李有田一把将你推进了里圈。', { speaker: '李有田', text: '拉炮的站里面！你们拉了一辈子，今天歇歇！' }], combat: { title: '桥门外的一夜', intro: ['一千二百个人围成一个圆，矛尖全冲着外面。两千支火把压了过来。', '河滩上跑来二十六个光着脚的人，抬着门板和船板。是你从庙牢里放出来的那些人。军需官跑在最前面：“我的鞋还在你那里！你死了，我找谁要去！”他们拿木板给里圈搭了一道墙。', { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 3, name: '庙兵', hpMult: 1.3 }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
+      { text: '让老兵站外圈，拉炮的站里圈，背靠背', if: '!flag.t_s213a && !flag.s_27_freed', result: ['九百个老兵把外圈站满了，肩膀挨着肩膀。你要往外站，李有田一把将你推进了里圈。', { speaker: '李有田', text: '拉炮的站里面！你们拉了一辈子，今天歇歇！' }], combat: { title: '桥门外的一夜', intro: ['一千二百个人围成一个圆，矛尖全冲着外面。两千支火把压了过来。', { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 4, name: '庙兵', hpMult: 1.3 }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
+      { text: '叫波休带人去抢河滩', if: '!flag.t_s213a && flag.s_boxiu_lives', result: ['波休就是黑石岭上那个造反的副帅，你按着他的伤口救过他。昨天他翻墙逃出大牢，来投了你，肚子上还缠着布。他仰头冲桥头上哈哈大笑。', { speaker: '波休', text: '我早说过！叫你们去看看换俘的车！' }, '他抢过一面旗，带着一百来号人朝河滩冲了过去，把两排火把冲得七零八落。', '天快亮的时候，他一个人趴在一匹没有鞍的马上，从河滩另一头杀了出去，边跑边喊：“欠你一条命，我记着呢！”'], combat: { title: '桥门外的一夜', intro: ['波休那边杀声震天，扯走了一半的庙兵。剩下的一半，冲着你们来了。', { if: 'flag.s_27_freed', text: '河滩上跑来二十六个光着脚的人，抬着门板和船板。是你从庙牢里放出来的那些人。军需官跑在最前面：“我的鞋还在你那里！你死了，我找谁要去！”他们拿木板给里圈搭了一道墙。' }, { if: 'origin == \'keeper\'', text: '庙兵里有个人你认得，小时候跟你睡一张通铺。你喊了他的名字。他愣了愣，把长矛扔进河里，跑了。' }, { if: 'origin == \'hunter\'', text: '无面者没有脚步声，可是你听了八年这种动静。你一转身，刀已经在左边等着了。' }, { speaker: '无面者', text: '陆大人说了，不要活的。' }], enemies: [{ id: 's1751_faceless', n: 2, name: '无面者', hpMult: 1.5 }, { id: 's1751_temple_soldier', n: 2, name: '庙兵', hpMult: 1.3 }], allies: [{ id: 'man_at_arms', n: 3, name: '外圈的老兵' }], rounds: 5, roundsOutcome: 'win', specials: [{ id: 'cookpot', name: '掀翻罗大勺的粥锅，泼过去', desc: '一百斤滚粥，躲不开', success: { text: '你跟罗大勺一人抬一边，把一百斤滚粥泼了出去，惨叫声连成一片。罗大勺红着眼睛骂：“糟蹋粮食！都给我舔干净再死！”', dmgAll: '2d8', type: 'fire' } }], beats: [{ when: 'round 3', dmgParty: '1d6', text: ['东边的天忽然黑了一块。朱阁的灯灭了，第八盏。石头地猛地一跳，把所有人都掀翻了。', { speaker: '沈砚', text: '松莉！松莉还在里面！' }, '桥头上，诺里科一把抓住了栏杆，朝东边喊了一声，喊的也是松莉。'] }, { when: 'round 5', text: ['外圈没有人了。', '李有田跟你背靠着背，你听见他呼哧呼哧地喘。一把刀从旁边捅过来，他扭过身子，替你挨了。', { speaker: '李有田', text: '孩子他娘！疼！疼啊！' }, '他喊完这一声，靠在你后背上，慢慢滑了下去。'] }], fleeable: false, win: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5'], text: ['庙兵退了下去。你站着，刀已经砍成了锯子，手松不开，血把手指粘在了刀柄上。', '火把又在远处聚成一片。他们只是去换一批人。'], goto: 'a2s_13' }, lose: { effects: ['flag t_s213a', 'level 6', 'world wards =1', 'world tide +2', 'rep dragon -2', 'quest q_temples stage 5', 'hp -10'], text: ['你倒了下去，有人倒在你身上，又有人倒在他身上。黑暗里，一把饭勺当当地敲着矛尖，罗大勺把你从死人堆里刨了出来。', '他一边刨一边骂你的祖宗，骂着骂着哭了。远处，火把又聚成了一片。'], goto: 'a2s_13' } } },
       {
         text: '走过去，把桥门从门框上卸下来',
         tag: '神',
@@ -2584,14 +2588,15 @@ export const SCENES = {
         goto: 'a3s_01'
       },
       {
-        text: '倒在路边睡着，自己走回了鳝鱼田',
+        text: '兵权不要了，回鳝鱼田高庙，去砸那张石座（改走护庙这条路）',
         tag: '换路',
         if: 'flag.t_s213b',
         effects: ['unflag rt_s', 'flag rt_k', 'flag crossed', 'rep dragon -1'],
         result: [
-          '你往前走，走着走着倒在了路边，睡着了。你的腿没有睡，它们自己站起来，接着走。',
-          '等你睁开眼睛，两只脚全是血泡，面前是鳝鱼田高庙，刻着你名字的那张石座。阿照就是在这里替你烧了三年。',
-          '你拿了三个月兵权，死了九百个人，这座庙一块砖也没有动。你想往后退，两条腿不听你的，转过身，往石座上坐了下去。'
+          { speaker: '你', text: '我拿了三个月兵权，死了九百个人，庙一块砖也没有动。我自己回去砸。' },
+          '你一个人往鳝鱼田走，走了一天一夜，实在撑不住，倒在路边睡着了。诃利秣等的就是这个。你一睡着，他就能使唤你的身子。',
+          '等你睁开眼睛，两只脚全是血泡，人已经站在鳝鱼田高庙里。面前是刻着你名字的那张石座，阿照就是在这里替你烧了三年。',
+          '你想往后退。两条腿不听你的，转过身，往石座上坐了下去。'
         ],
         goto: 'a3k_01'
       },

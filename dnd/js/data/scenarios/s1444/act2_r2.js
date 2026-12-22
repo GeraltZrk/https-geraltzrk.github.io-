@@ -24,7 +24,7 @@ export const SCENES = {
       { if: '!flag.t01_b', text: '咔嚓一声，石头夹碎了他的手骨。他嚎着滚下台阶，后面排队的三个领主掉头就走。' },
       { if: '!flag.t01_b', text: '这就是誓石。手按上去说真话，它就亮。说一句假话，它就夹碎你的手。它黑了四百二十四年，它亮了，山上的试炼才会开。' },
       { if: '!flag.t01_b', text: '一道一道打到山顶的人，能坐那把空了四百多年的椅子，当人类的皇帝。离新年第一天还有三十九天。' },
-      { if: '!flag.t01_b', speaker: '{pc}', text: '你先到的。你怎么不按？' },
+      { if: '!flag.t01_b', speaker: '你', text: '你先到的。你怎么不按？' },
       { if: '!flag.t01_b', speaker: '洛朗', text: '我手上有伤。你请。' },
       { if: '!flag.t01_b', text: '八千人举着火把，从断桥一路跟到这里，十个里有九个在喊洛朗的名字。他们不知道捅死科琳的就是他。' },
       { if: '!flag.t01_b', speaker: '洛朗', text: '我坐上去，三路大军就归一个人管。开春以前，世上就没有兽人了。' },
@@ -38,7 +38,7 @@ export const SCENES = {
       { if: '!flag.t01_b', text: '说哪一句，由你挑。得是真的。' },
       { if: 'flag.t01_b', text: '石头里有个声音，又老又干，问了你一句。' },
       { if: 'flag.t01_b', speaker: '誓石', text: '你杀过谁？' },
-      { if: 'flag.t01_b', speaker: '{pc}', text: '科尔古斯·杜坎森。兽人的大酋长。' },
+      { if: 'flag.t01_b', speaker: '你', text: '科尔古斯·杜坎森。兽人的大酋长。' },
       { if: 'flag.t01_b', text: '整座山亮了。从山脚到山顶，雪下面的旧路一条一条露了出来。' },
       { if: 'flag.t01_b', speaker: '誓石', text: '试炼开了。' },
       { if: 'flag.t01_b', text: '这句话你说了十二天，挨过二十军棍，当过圣手，又当过妖手。今天八千人第一次听进去了。' },
@@ -179,6 +179,7 @@ export const SCENES = {
     art: 'load_26',
     loc: '试炼山 · 第一道试炼，喊山',
     date: '1444年奈拉月24日',
+    first: ['world days =38'],
     text: [
       { if: '!flag.t02_b', speaker: '洛朗', text: '在吗？' },
       { if: '!flag.t02_b', text: '四百个死人一起答：“在。”' },
@@ -186,7 +187,7 @@ export const SCENES = {
       { if: '!flag.t02_b', text: '第一道试炼叫喊山。你站在山脚喊一声，得有守山的人应你。天黑以前没人应，你就滚下山去，椅子归洛朗。' },
       { if: '!flag.t02_b', text: '守山的人在半山腰的北要塞，一共八百个，守着一座没人要的山。四百年没人喊过他们，他们早就不听了。' },
       { if: '!flag.t02_b', speaker: '大酋长', text: '就喊一声？我当年喊一声，六万人应。' },
-      { if: '!flag.t02_b', speaker: '{pc}', text: '那你来。' },
+      { if: '!flag.t02_b', speaker: '你', text: '那你来。' },
       { if: '!flag.t02_b', speaker: '大酋长', text: '你先喊。我怕吓着他们。' },
       { if: '!flag.t02_b && origin == \'corintar\'', text: '四百个声音里有一个你认得。他跟你在一口锅里吃过一年饭，还欠你两顿酒。他应的是洛朗。' },
       { if: '!flag.t02_b && world.white >= 2', text: '你白了的那只手，天天让你听见别人求神。今天从早上起就有个胖嗓门在你耳朵里求：“求您保佑这锅别糊。”' },
@@ -348,6 +349,7 @@ export const SCENES = {
     art: 'ev_wex_precipice',
     loc: '试炼山 · 第二道试炼，石头堆',
     date: '1444年奈拉月26日',
+    first: ['world days =36'],
     text: [
       { if: '!flag.t03_b', text: '你抱着石头刚爬上第一层，脚脖子就被人攥住了。那人的另一只手里有刀。' },
       { if: '!flag.t03_b', text: '你拿石头去挡。石头劈成两半，滚下悬崖，过了很久才听见响。你踹开他，跳回堆脚，得重新挑一块。' },
@@ -388,7 +390,7 @@ export const SCENES = {
         if: '!flag.t03_b',
         effects: ['flag t_map_one', 'rep league -3', 'rep throne -1', 'flag t03_b', 'world word +1'],
         goto: 'a2t_03',
-        result: ['你先走到堆脚，把那几块刻着领主家徽的石头，一脚一块踢下了悬崖。', '皇帝的使者当场坐在了地上：“那是……那是陛下的！”', { speaker: '{pc}', text: '谁也没有单独的一块。都算。' }],
+        result: ['你先走到堆脚，把那几块刻着领主家徽的石头，一脚一块踢下了悬崖。', '皇帝的使者当场坐在了地上：“那是……那是陛下的！”', { speaker: '你', text: '谁也没有单独的一块。都算。' }],
       },
       {
         text: '冲罗吉尔伸手：把银月那块给我',
@@ -457,7 +459,7 @@ export const SCENES = {
       {
         text: '一手抱石头，一手拿剑，自己上',
         if: 'flag.t03_b',
-        result: ['你把石头夹在胳肢窝里，拔了剑。', { speaker: '领主的打手', text: '就一只手？' }, { speaker: '{pc}', text: '对付你们够了。' }],
+        result: ['你把石头夹在胳肢窝里，拔了剑。', { speaker: '领主的打手', text: '就一只手？' }, { speaker: '你', text: '对付你们够了。' }],
         combat: {
           title: '谁家的石头',
           intro: ['晨星会的两个刀手从左面扑过来，领主的两个打手从右面扑过来。石头堆在你们脚下咯吱咯吱地响。'],
@@ -539,7 +541,7 @@ export const SCENES = {
       { if: 'flag.t_map_human', text: '寡妇家那半块墓碑，挨着一嘴龇出来的獠牙。' },
       { if: 'flag.t_map_one', text: '那块什么也没刻的石头，挨着一嘴龇出来的獠牙。' },
       { speaker: '洛朗', text: '谁坐上椅子，就照谁那块算。你赢了照你的。我赢了，世上就没有兽人了。' },
-      { speaker: '{pc}', text: '这是谁？' },
+      { speaker: '你', text: '这是谁？' },
       { speaker: '洛朗', text: '血腐阶梯那天打鼓的。鼓声一响，我十二个弟兄就骑着马往河里走。我在岸上喊，他们听不见，只听得见鼓。' },
       '他前后找了一年，才把这颗头从河泥里挖出来。',
       '堆脚下忽然有人砸车板，砸得咚咚响。大酋长从尸车上坐了起来。',
@@ -547,7 +549,7 @@ export const SCENES = {
       { speaker: '大酋长', text: '我的鼓手！敲鼓老是慢半拍，我骂了他六年！鼓是我叫他敲的！洛朗，你有种来找我！' },
       '洛朗低头往下看。你认识他到现在，第一次在他脸上看见恨。',
       { speaker: '洛朗', text: '我会来的。你排在最后一个。' },
-      { if: 'origin == \'tide\'', text: '你认得慢半拍。你锁在战鼓车上三年，他天天夜里多舀一瓢水，放在你够得着的地方。血腐阶梯以后，车上换了一个打鼓的，没有人告诉你为什么。' },
+      { if: 'origin == \'tide\'', text: '你认得慢半拍。他在前面那辆战鼓车上打鼓，每天夜里都多舀一瓢水，放在你和马布格够得着的地方。血腐阶梯以后，那瓢水没有了，没有人告诉你们为什么。' },
       { if: 'world.white >= 2', text: '你耳朵里有个女人在求神：“求您把那面鼓从我男人耳朵里拿走。仗打完一年了，他夜里还往河边走。”' },
       { if: 'is.god', text: '你一眼看见了他活着的样子：缺一颗门牙，鼓槌上刻着他妹妹的名字。那天鼓一响，他自己也害怕，越怕敲得越快。' },
       '悬崖下面的风往上灌，头骨在石头上一晃一晃的，再来一阵就要掉下去了。洛朗没有扶。他在看你。',
@@ -559,7 +561,7 @@ export const SCENES = {
         goto: 'a2t_04',
         result: [
           { speaker: '洛朗', text: '他害死我十二个弟兄。你替他收尸？' },
-          { speaker: '{pc}', text: '我推尸车的。谁的我都收。' },
+          { speaker: '你', text: '我推尸车的。谁的我都收。' },
           '下面的大酋长骂了一声“多管闲事”，骂得嗓子都哑了。',
           '洛朗转身往下爬，边爬边回头看你。他没看脚下，一脚踩空了。他自己都没反应过来，他的左腿已经自己找到了落脚的石头，稳稳踩住了。',
         ],
@@ -590,7 +592,7 @@ export const SCENES = {
         goto: 'a2t_04',
         result: [
           { speaker: '洛朗', text: '我摸过。是我把他从泥里挖出来，拿河水洗干净的。洗的时候，我想过把他埋了。' },
-          { speaker: '{pc}', text: '那你怎么没埋？' },
+          { speaker: '你', text: '那你怎么没埋？' },
           { speaker: '洛朗', text: '我数了数。他一个，我十二个。' },
           '他把手抽回去，铁手套刮破了你的手背。他转身往下爬，一脚踩空了。他自己都没反应过来，他的左腿已经自己找到了落脚的石头，稳稳踩住了。',
         ],
@@ -603,8 +605,8 @@ export const SCENES = {
         goto: 'a2t_04',
         result: [
           { speaker: '洛朗', text: '你认识他？' },
-          { speaker: '{pc}', text: '他叫慢半拍。我锁在车上的时候，全军就他一个人给我水喝。' },
-          '洛朗看着那捧水，看了很久。他找了这颗头一年，到今天才知道这个人叫什么。',
+          { speaker: '你', text: '他叫慢半拍。我锁在车上三年，全军就他一个人给我们舀过水。' },
+          '洛朗看着那捧水，看了很久。他找这颗头找了一年，到今天才知道这个人叫什么。',
           '他转身往下爬，一脚踩空了。他自己都没反应过来，他的左腿已经自己找到了落脚的石头，稳稳踩住了。',
         ],
       },
@@ -617,12 +619,13 @@ export const SCENES = {
     art: 'ev_dark_forest',
     loc: '试炼山 · 第五道试炼上面的林子',
     date: '1444年奈拉月29日',
+    first: ['world days =33'],
     text: [
       { if: '!flag.t04_b', text: '洛朗坐在你的火堆旁边，正在替你磨剑。' },
       { if: '!flag.t04_b', text: '你的同伴都睡着了，贝尔格拉克还在打呼噜。洛朗把他的死人全留在了山下，一个也没带，腰上只挂着科琳的那只罐子。' },
       { if: '!flag.t04_b', speaker: '洛朗', text: '别起来。还差两下。' },
       { if: '!flag.t04_b', text: '三天里你们一前一后又过了三道试炼。第三道给守山的矮人打一件礼物，你打了一把粥勺，托人送给了厨子波利。第四道劝两个吵了一百年的林妖和好。第五道跟一头双足飞龙交朋友，它吐了你一身。' },
-      { if: '!flag.t04_b', speaker: '{pc}', text: '你半夜摸进来，就为了给我磨剑？' },
+      { if: '!flag.t04_b', speaker: '你', text: '你半夜摸进来，就为了给我磨剑？' },
       { if: '!flag.t04_b', speaker: '洛朗', text: '再往上，你我得死一个。我不想是你。你留在山脚，新年以后兽人死光了，椅子我让给你坐。' },
       { if: '!flag.t04_b', text: '他说得很诚恳，剑也磨得很好。他救过你，教过你剑，替你垫过医药钱。他也雇人活埋过你，还捅死了科琳。' },
       { if: '!flag.t04_b', text: '科琳的魂就在他腰上那只罐子里。你要抢她回来，只有今晚。明天再见他，就是四百个死人围着的。' },
@@ -828,7 +831,7 @@ export const SCENES = {
     text: [
       '洛朗满脸是血，第一个动作是去捂腰上的罐子。晚了，罐子磕在石头上，已经裂开了一条缝。',
       { speaker: '洛朗', text: '这条腿每天夜里都往那把椅子走。我拿皮带把自己捆在树上睡。今晚来见你，忘了捆。' },
-      { speaker: '{pc}', text: '你几天没睡了？' },
+      { speaker: '你', text: '你几天没睡了？' },
       { speaker: '洛朗', text: '换上它以后，就没睡过一个整觉。十八天。' },
       '林子里有人吹口哨，跑了调。',
       '四百个死人从树后面走了出来。没有人叫他们，他们自己找来接洛朗的。三把锈刀架上了阿坦的脖子。贝尔格拉克刚睡醒，胡子下面也多了一把。',
@@ -889,6 +892,7 @@ export const SCENES = {
     art: 'load_8',
     loc: '试炼山 · 第六道试炼，灰烬坑',
     date: '1444年真霜月2日',
+    first: ['world days =30'],
     text: [
       { if: '!flag.t05_b', text: '半夜你疼醒过来，你的左手正在火灰里写字，你没让它写。' },
       { if: '!flag.t05_b', text: '它一笔一笔划得很用力，指甲缝里全是灰。你拿右手去按它，它把你的右手拍开了。' },
@@ -1049,6 +1053,7 @@ export const SCENES = {
     art: 'ev_orc_with_axe',
     loc: '试炼山 · 第八道试炼，雪坡',
     date: '1444年真霜月5日',
+    first: ['world days =27'],
     text: [
       { if: '!flag.t06_b && race == \'human\'', text: '“左脚！左脚！你们人类埋人不行，爬山也不行！”大酋长趴在你背上，胸口那把剑的剑柄一下一下磕你的后脑勺。' },
       { if: '!flag.t06_b && (race == \'dwarf\' || is.small)', text: '“左脚！左脚！腿这么短，还敢背我！我的脚都拖到地了！”大酋长趴在你背上，胸口那把剑的剑柄一下一下磕你的后脑勺。' },
@@ -1179,7 +1184,7 @@ export const SCENES = {
       { speaker: '大酋长', text: '别吵。我就看看它。' },
       '他盯着你那只白手，看了很久，一句也没骂。',
       { speaker: '大酋长', text: '你当我能教你，是因为我打赢过那个石头大个子？我没赢。是这只手赢的。这只手也不是我的。' },
-      { speaker: '{pc}', text: '那是谁的？' },
+      { speaker: '你', text: '那是谁的？' },
       { speaker: '大酋长', text: '我八岁，在矿洞里背石头。石头缝里卡着一条胳膊，雪白的，手指头还在动。我抱着它睡了一夜，醒来它长在我身上了。' },
       '第二天，他一拳打死了监工。从那以后他打谁都赢，叫哪个兽人跪，哪个就跪。六万兽人就是这么跟着他出山的。',
       { speaker: '加莱尔', text: '别动！都别动！' },
@@ -1549,7 +1554,7 @@ export const SCENES = {
     art: 'ev_the_heroine',
     loc: '试炼山 · 北要塞',
     date: '1444年真霜月8日',
-    first: [{ if: '!flag.t_golem', then: ['flag t_golem'] }],
+    first: ['world days =24', { if: '!flag.t_golem', then: ['flag t_golem'] }],
     text: [
       { if: '!flag.t08_b && flag.gd_from_a2 && !is.god', text: '天没有应你，把你扔了回来。石像照样给你跪着。它把自己的矛在膝盖上磕成两截，扔给你一截：“公平。”又伸出石头指头，在你左手心里按了一下，烫得你直甩手。' },
       { if: '!flag.t08_b', speaker: '奥特拉克', text: '这九个字，是坐在你旁边的这位姑娘写的。' },
@@ -1632,7 +1637,7 @@ export const SCENES = {
           text: [
             '你坐着波利的锅盖冲下去，把她撞进了雪里。四支箭从你们头顶飞过，钉在树上。',
             { speaker: '加莱尔', text: '你怎么知道的？' },
-            { speaker: '{pc}', text: '他求神的声音太大了。' },
+            { speaker: '你', text: '他求神的声音太大了。' },
             '四个刺客一看是你，扔下弓就跑。',
           ],
           goto: 'a2t_08b',
@@ -1690,7 +1695,7 @@ export const SCENES = {
       '棺材盖上放着一碗汤，还冒着热气。奥特拉克刚走。他坐在这里，等着刺客把她送下来。',
       '看见科琳怎么死的人，他一个一个在杀。加莱尔看得最清楚，所以他亲自上山来骗。',
       { speaker: '加莱尔', text: '画没了。真的没了。' },
-      { speaker: '{pc}', text: '你还在。' },
+      { speaker: '你', text: '你还在。' },
       '你说不了假话。她看了你很久，拿炭黑的手抹了一把脸，抹成了花猫。',
       { if: 'flag.garaele_love', text: '她从棺材里坐起来，揪住你的领子，把花猫脸整个埋进你怀里，闷闷地骂了一句：“你跑下来不要命的啊。”' },
       { if: 'flag.t_truepage', text: '你怀里还揣着她刚写的那张真话。你把它拍了拍，她听见纸响，笑了一下。' },
@@ -2047,13 +2052,13 @@ export const SCENES = {
     art: 'ev_forge',
     loc: '试炼山 · 火道',
     date: '1444年真霜月18日',
-    first: ['rest short', { if: 'origin == \'grudge\' && !flag.own_turn', then: ['flag own_turn', 'quest q_o_grudge start', 'quest q_o_grudge stage 2'] }],
+    first: ['world days =14', 'rest short', { if: 'origin == \'grudge\' && !flag.own_turn', then: ['flag own_turn', 'quest q_o_grudge start', 'quest q_o_grudge stage 2'] }],
     text: [
       { if: '!flag.t10_b', speaker: '贝尔格拉克', text: '第一道往左拧！第二道往右拧！第三道别拧，跑！' },
       { if: '!flag.t10_b', text: '他刚喊完，第三道门就落了下来。' },
       { if: '!flag.t10_b', text: '你们在塌掉的山肚子里挖了十天，前两道门都过了。第三道三万斤，是他祖宗造的，讲究的就是一个也别放过去。' },
       { if: '!flag.t10_b', text: '你滚过了门槛。加莱尔拖着大酋长也滚过去了。贝尔格拉克卡在门当中，拿肩膀把三万斤石头顶住了。' },
-      { if: '!flag.t10_b && party.tan', text: '阿坦没过来。一块石头从顶上掉下来，砸断了他的腿，压着他。' },
+      { if: '!flag.t10_b && party.tan', text: '阿坦没过来。一块石头从顶上掉下来，压住了他的腿，他怎么抽也抽不出来。' },
       { if: '!flag.t10_b && !party.tan', text: '你们追了阿坦十天，在这最后一道门前面追上了。一块石头压着他的腿，他趴在地上，还想往前爬：“别、别管我。”' },
       { if: '!flag.t10_b', text: '岩浆从地缝里漫上来，已经舔到了台阶。' },
       { if: '!flag.t10_b', speaker: '贝尔格拉克', text: '我还能顶一百下心跳！一百！九十九！' },
@@ -2200,7 +2205,7 @@ export const SCENES = {
       { if: '!flag.t11_b', text: '那条腿不肯。椅子就在它跟前，它在皮带里一下一下地蹬，蹬得他整个人直晃。他咬着牙，勒紧了最后一个扣。' },
       { if: '!flag.t11_b', speaker: '洛朗', text: '我不想靠她赢你。' },
       { if: '!flag.t11_b', text: '他用右腿站着，剑尖一点也不晃。' },
-      { if: '!flag.t11_b', speaker: '{pc}', text: '你捅死了她，现在跟我讲规矩？' },
+      { if: '!flag.t11_b', speaker: '你', text: '你捅死了她，现在跟我讲规矩？' },
       { if: '!flag.t11_b', speaker: '洛朗', text: '捅她那次我没讲。所以这次要讲。' },
       { if: '!flag.t11_b', text: '山坡上八千人仰着头。最后一道试炼只有一句话：两个人上来，一个人坐上去。谁输了，谁的国就没了。他赢了，开春以前，世上一个兽人也不剩。' },
       { if: '!flag.t11_b && flag.t_x_watch', text: '他看着你，又说：“那天夜里，你替我看了两个时辰的腿。我还没谢你。”他是真的想谢你。' },
@@ -2209,7 +2214,8 @@ export const SCENES = {
       { if: '!flag.t11_b && !flag.korgus_wedge', speaker: '大酋长', text: '{m:小子|f:丫头}！打他好腿！' },
       { if: 'flag.t11_b', text: '你赢了。' },
       { if: 'flag.t11_b', text: '山坡上静了一下，然后炸了。八千人喊你的名字，帽子扔得满天都是。上个月他们还朝你吐口水。' },
-      { if: 'flag.t11_b && !flag.belgrak_dead', text: '贝尔格拉克抱着加莱尔转圈，两个人都哭了。' },
+      { if: 'flag.t11_b && !flag.belgrak_dead && !flag.tan_lost', text: '贝尔格拉克抱着加莱尔转圈，两个人都哭了。' },
+      { if: 'flag.t11_b && flag.tan_lost', text: '加莱尔搂着贝尔格拉克又跳又喊。老矮人只喊了一声就停了，扭头去看那道落下来的石门。阿坦还在门后面。' },
       { if: 'flag.t11_b && flag.belgrak_dead', text: '加莱尔抱着阿坦又跳又哭。阿坦戴着大酋长那顶帽子，帽子掉下来盖住了他的眼睛。' },
       { if: 'flag.t11_b', text: '洛朗跪在你面前，一直在喘。他腰上那只罐子里，科琳在喊什么，风太大，你听不清。' },
       { if: 'flag.t11_b', text: '空椅子离你二十步。你的剑在他脖子上。' },
@@ -2225,7 +2231,7 @@ export const SCENES = {
         combat: {
           title: '最后一剑',
           intro: ['雪停了。他先冲你行了一个礼，跟他教你剑那天一样。'],
-          enemies: [{ id: 'laurens_duel', hpMult: 0.25 }],
+          enemies: [{ id: 'laurens_duel', hpMult: 0.18 }],
           specials: [
             {
               id: 'half',
@@ -2262,7 +2268,7 @@ export const SCENES = {
         combat: {
           title: '最后一剑',
           intro: ['他红着脸行了一个礼，剑先到了。'],
-          enemies: [{ id: 'laurens_duel', hpMult: 0.25 }],
+          enemies: [{ id: 'laurens_duel', hpMult: 0.18 }],
           specials: [
             {
               id: 'half',
@@ -2299,7 +2305,7 @@ export const SCENES = {
         combat: {
           title: '最后一剑',
           intro: ['他把剑竖在鼻子前面，行了一个礼。'],
-          enemies: [{ id: 'laurens_duel', hpMult: 0.25 }],
+          enemies: [{ id: 'laurens_duel', hpMult: 0.18 }],
           specials: [
             {
               id: 'half',
@@ -2453,7 +2459,7 @@ export const SCENES = {
         combat: {
           title: '打一架',
           intro: ['她只有一条腿，跳着跟你打。每次出手以前，她都先喊一声。', { speaker: '科琳', text: '小心！我要打你左脸了！' }],
-          enemies: [{ id: 'corin_shade', hpMult: 0.4 }],
+          enemies: [{ id: 'corin_shade', hpMult: 0.25 }],
           beats: [{ when: 'foe 50%', text: ['她忽然举手喊停，跳过去捡起掉在地上的馅饼，吹了吹灰，咬了一大口。', { speaker: '科琳', text: '唔，好了，接着来。' }] }],
           fleeable: false,
           noAwe: true,
@@ -2479,7 +2485,7 @@ export const SCENES = {
         result: [
           '你们卡在门缝里，脸贴着脸。她一嘴馅饼渣，全喷在你鼻子上。',
           { speaker: '科琳', text: '你多久没洗澡了？' },
-          { speaker: '{pc}', text: '我死了。' },
+          { speaker: '你', text: '我死了。' },
           '一根绳子勒住她的腰，把她扯了回去。她坐在地上揉屁股：“六十三次了！洛朗那个罐子不开，我就出不去！”',
         ],
       },
@@ -2513,7 +2519,7 @@ export const SCENES = {
     text: [
       '门只剩一个人宽了。科琳把最后一口馅饼塞进嘴里，揪着你的领子就往门口拽。',
       { speaker: '科琳', text: '杀你的是个死人。死人当不了主人，手还是你的，所以你没死透。你走。' },
-      { speaker: '{pc}', text: '那你呢？' },
+      { speaker: '你', text: '那你呢？' },
       { if: 'flag.t_x_wait', speaker: '科琳', text: '你来接我啊！你上次说再撑几天，这都几天了！' },
       { if: '!flag.t_x_wait', speaker: '科琳', text: '你来接我啊！罐子在他那里，你去抢啊！' },
       '她喊得很响。喊完她低头看了看自己空着的左裤管，声音忽然小了。',
@@ -2542,7 +2548,7 @@ export const SCENES = {
         result: [
           '她整个人僵住了，过了一会儿，把下巴靠在你肩膀上。你摸到她背后有一个洞，她也摸到了你的。',
           { speaker: '科琳', text: '一样的地方。' },
-          { speaker: '{pc}', text: '同一个人干的。' },
+          { speaker: '你', text: '同一个人干的。' },
           '她笑得直抖，笑着笑着不笑了，把你的衣服攥得很紧。门缝只剩一拳宽。',
           '她松开你，抬起右脚，一脚把你踹出了门。',
           { speaker: '科琳', text: '替我揍洛朗！我的腿还在他那里呢！告诉蓝牙，剑归他！叫他们别拜我！' },
@@ -2567,7 +2573,7 @@ export const SCENES = {
         goto: 'a2t_13',
         result: [
           { speaker: '科琳', text: '出手之前，先喊你要打哪里。喊左脸，打右脸，次次都中！' },
-          { speaker: '{pc}', text: '我说不了假话。' },
+          { speaker: '你', text: '我说不了假话。' },
           '她愣了一下，眼睛更亮了：“那更好！你喊左脸，就真打左脸！他算得多，他肯定不信！”',
           '她抬起右脚，喊了一声“屁股”，一脚踹在你屁股上，把你踹出了门。',
           { speaker: '科琳', text: '看见没有！替我揍洛朗！我的腿还在他那里呢！告诉蓝牙，剑归他！叫他们别拜我！' },

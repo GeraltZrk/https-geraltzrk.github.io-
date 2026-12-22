@@ -6,7 +6,7 @@ export const ITEMS = {
   },
   s1751_azhao_letter: {
     id: 's1751_azhao_letter', name: '阿照的信', en: "Azhao's Letter", value: 0, quest: true,
-    desc: '信差常顺晚了三天送来的，师父的女儿阿照三年前写好的信，只有两行：收到这封信，我就死了。夜里别叫我名字，叫了，来的不是我。',
+    desc: '信差常顺晚了三天送来的，师父的女儿阿照三年前写好的信，只有两行：收到这封信，我就死了。夜里别喊我的名字。你一喊，就有死人冒充我来答应。',
   },
   s1751_deed: {
     id: 's1751_deed', name: '卖身契', en: 'Deed of Sale', value: 0, quest: true,

@@ -241,7 +241,7 @@ export const SCENES = {
         combat: {
           title: '三十七个聋兵',
           intro: ['你抡起一条板凳。三个聋兵把刀一扔，也抡起了板凳。', { speaker: '拿刀的兵', text: '用不着刀！我先来！你们排队！' }, '剩下三十四个坐在铺上看，还给你让出了一块地方。'],
-          enemies: [{ id: 'thug', n: 3, hpMult: 0.4, name: '抡板凳的聋兵' }],
+          enemies: [{ id: 'bench_brawler', n: 3 }],
           rounds: 3,
           fleeable: false,
           beats: [
@@ -378,7 +378,7 @@ export const SCENES = {
         combat: {
           title: '剥皮的人',
           intro: ['铺板一晃，三十七个人全坐了起来。他们听不见响，可是床一动，就知道出事了。', '三十七把菜刀，把剥皮的围在了当中。', { speaker: '剥皮的人', text: '打听的人没说他们醒得这么快！' }],
-          enemies: [{ id: 'flayer', hpMult: 0.7 }, { id: 'thug', hpMult: 0.5, name: '放风的帮手' }],
+          enemies: [{ id: 'flayer', hpMult: 0.5 }, { id: 'bench_brawler', name: '放风的帮手' }],
           allies: [{ id: 'bell_gang', n: 2 }],
           fleeable: false,
           beats: [{ when: 'round 2', text: [{ speaker: '剥皮的人', text: '我不想杀你！我收的是半价，皮到手才给另一半！' }] }, { when: 'foe 30%', end: 'win', text: ['老鲱鱼一把揪住他的袖子。他反手割断袖子，刀都不要了，往窗口扑。'] }],
@@ -394,7 +394,7 @@ export const SCENES = {
         combat: {
           title: '剥皮的人',
           intro: ['你扣住他的手腕，抱着他滚下铺，一路滚出了门。刀尖在你胳膊上拖出一道口子，没有碰着一个睡觉的人。', '铃在院子里响得更凶了。隔壁的哨兵把另一只靴子也扔了过来，正砸在剥皮的脑门上。', { speaker: '墙那边的哨兵', text: '还响！' }],
-          enemies: [{ id: 'flayer', hpMult: 0.7 }, { id: 'thug', hpMult: 0.5, name: '放风的帮手' }],
+          enemies: [{ id: 'flayer', hpMult: 0.5 }, { id: 'bench_brawler', name: '放风的帮手' }],
           rounds: 6,
           fleeable: false,
           beats: [{ when: 'round 2', text: [{ speaker: '剥皮的人', text: '我不想杀你！我收的是半价，皮到手才给另一半！' }] }, { when: 'foe 30%', end: 'win', text: ['你揪住了他的袖子。他反手割断袖子，刀都不要了，往墙头上蹿。'] }],
@@ -685,7 +685,7 @@ export const SCENES = {
         combat: {
           title: '兽人前哨',
           intro: ['你爬到投石机下面，把火折子塞进涂了油的绞盘。火一下子蹿上去，三架投石机烧成三支火把，半座山都亮了。', '头领睁开眼，第一眼看见的是火，第二眼看见的是你。', { speaker: '头领', text: '谁点的？站出来！我一个一个烧！' }],
-          enemies: [{ id: 'rot_chief', hpMult: 0.5 }, { id: 'orc_raider', n: 2, hpMult: 0.4 }],
+          enemies: [{ id: 'rot_chief', hpMult: 0.42 }, { id: 'orc_looter', n: 2 }],
           allies: [{ id: 'bell_gang', n: 2 }],
           fleeable: false,
           beats: [
@@ -720,7 +720,7 @@ export const SCENES = {
         combat: {
           title: '兽人前哨',
           intro: ['你拔掉木栏的门闩。村民们看见你脖子上的铃，缩在一起不敢动。你只好把最前面那个老头扛起来，扔了出去。后面的一窝蜂全跑了。', '头领给踩醒了。真的是踩醒的，有个女人从他肚子上跑了过去。', { speaker: '头领', text: '我的肉！我的肉跑了！' }],
-          enemies: [{ id: 'rot_chief', hpMult: 0.5 }, { id: 'orc_raider', n: 2, hpMult: 0.4 }],
+          enemies: [{ id: 'rot_chief', hpMult: 0.42 }, { id: 'orc_looter', n: 2 }],
           allies: [{ id: 'bell_gang', n: 2 }],
           fleeable: false,
           beats: [
@@ -761,7 +761,7 @@ export const SCENES = {
             '那口锅滚到坡底，撞在头领的盾牌上。',
             { speaker: '头领', text: '谁！哪个王八羔子半夜做饭！' },
           ],
-          enemies: [{ id: 'rot_chief', hpMult: 0.5 }, { id: 'orc_raider', n: 2, hpMult: 0.4 }],
+          enemies: [{ id: 'rot_chief', hpMult: 0.42 }, { id: 'orc_looter', n: 2 }],
           allies: [{ id: 'bell_gang', n: 2 }],
           fleeable: false,
           beats: [
@@ -803,7 +803,7 @@ export const SCENES = {
             { speaker: '头领', text: '那个谁，火怎么这么大？' },
             '他看清了你的脸。',
           ],
-          enemies: [{ id: 'rot_chief', hpMult: 0.5 }, { id: 'orc_raider', hpMult: 0.4 }],
+          enemies: [{ id: 'rot_chief', hpMult: 0.42 }, { id: 'orc_looter' }],
           allies: [{ id: 'bell_gang', n: 2 }],
           fleeable: false,
           beats: [

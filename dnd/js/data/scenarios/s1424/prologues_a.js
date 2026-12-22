@@ -303,7 +303,7 @@ export const SCENES = {
         combat: {
           title: '没有舌头的铃',
           intro: ['你一锤砸在铃壁上，虎口都麻了。', { speaker: '缺牙的兽人', text: '叫你别敲！' }, '他和另一个兽人一左一右扑了过来，座狼从中间直冲你的喉咙。上铺的弟兄和一个老兵挡在你旁边。'],
-          enemies: [{ id: 'orc_raider', name: '缺牙的兽人', hpMult: 0.4 }, { id: 'orc_raider', hpMult: 0.4 }, { id: 'warg', hpMult: 0.4 }],
+          enemies: [{ id: 'orc_looter', name: '缺牙的兽人', hpMult: 0.8 }, { id: 'orc_looter', hpMult: 0.7 }, { id: 'lean_warg' }],
           allies: [{ id: 'man_at_arms', name: '上铺的弟兄' }, { id: 'man_at_arms', name: '灰岩哨的老兵' }],
           rounds: 4, fleeable: false,
           specials: [
@@ -345,7 +345,7 @@ export const SCENES = {
         combat: {
           title: '没有舌头的铃',
           intro: ['你一锤砸在铃壁上，虎口都麻了。', { speaker: '缺牙的兽人', text: '叫你别敲！' }, '他和另一个兽人扑了过来，座狼从中间直冲你的喉咙。三个弟兄光着脚，提着刀，把你和铃围在了中间。'],
-          enemies: [{ id: 'orc_raider', name: '缺牙的兽人', hpMult: 0.4 }, { id: 'orc_raider', hpMult: 0.4 }, { id: 'warg', hpMult: 0.4 }],
+          enemies: [{ id: 'orc_looter', name: '缺牙的兽人', hpMult: 0.8 }, { id: 'orc_looter', hpMult: 0.7 }, { id: 'lean_warg' }],
           allies: [{ id: 'man_at_arms', name: '上铺的弟兄' }, { id: 'man_at_arms', n: 2, name: '灰岩哨的弟兄' }],
           rounds: 4, fleeable: false,
           specials: [
@@ -388,7 +388,7 @@ export const SCENES = {
         combat: {
           title: '狗洞',
           intro: ['两个孩子躲在菜筐后面，小的那个捂着大的那个的嘴。你把他们往狗洞一推，自己堵在台阶上，肩膀先挨了一斧。', { speaker: '缺牙的兽人', text: '那边有崽子！别让崽子跑下山！' }],
-          enemies: [{ id: 'orc_raider', name: '缺牙的兽人', hpMult: 0.4 }, { id: 'orc_raider', hpMult: 0.4 }, { id: 'warg', hpMult: 0.4 }],
+          enemies: [{ id: 'orc_looter', name: '缺牙的兽人', hpMult: 0.8 }, { id: 'orc_looter', hpMult: 0.7 }, { id: 'lean_warg' }],
           allies: [{ id: 'man_at_arms', name: '上铺的弟兄' }, { id: 'man_at_arms', name: '灰岩哨的老兵' }],
           rounds: 4, fleeable: false,
           specials: [
@@ -1204,15 +1204,15 @@ export const SCENES = {
         combat: {
           title: '断桥',
           intro: ['桥面只有两个人宽，两边都没有栏杆。你抡着大锤冲了上去。', { speaker: '补刀的兽人', text: '好！要打就好好打！' }],
-          enemies: [{ id: 'orc_raider', name: '补刀的兽人', hpMult: 0.5 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_looter', name: '补刀的兽人' }], rounds: 4, fleeable: false,
           specials: [
             { id: 'crawl', name: '从他胯下钻过去', desc: '不跟他们打，钻过去接着跑', check: { skill: 'acrobatics', dc: 10 },
               success: { text: '你往地上一扑，从他两条腿中间滑了过去。等他们转过身来，你已经跑远了。', end: 'win' },
               fail: { text: '他两腿一夹，把你的脑袋夹住了，还哈哈大笑。', selfDmg: '1d4' } },
           ],
           beats: [
-            { when: 'round 2', summon: [{ id: 'orc_raider', hpMult: 0.4 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
-            { when: 'round 3', summon: [{ id: 'siegebreaker_guard', name: '黑皮亲卫', hpMult: 0.5 }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
+            { when: 'round 2', summon: [{ id: 'orc_looter', hpMult: 0.6 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
+            { when: 'round 3', summon: [{ id: 'shield_orc', name: '黑皮亲卫' }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
           ],
           win: {
             goto: 'p_gate_03',
@@ -1229,15 +1229,15 @@ export const SCENES = {
         combat: {
           title: '断桥',
           intro: ['桥面只有两个人宽，两边都没有栏杆。你抡着大锤冲了上去，守门兵贴着你的后背。', { speaker: '补刀的兽人', text: '两个？两个也行！' }],
-          enemies: [{ id: 'orc_raider', name: '补刀的兽人', hpMult: 0.5 }], allies: [{ id: 'man_at_arms', name: '门楼上跑下来的守门兵' }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_looter', name: '补刀的兽人' }], allies: [{ id: 'man_at_arms', name: '门楼上跑下来的守门兵' }], rounds: 4, fleeable: false,
           specials: [
             { id: 'crawl', name: '从他胯下钻过去', desc: '不跟他们打，钻过去接着跑', check: { skill: 'acrobatics', dc: 10 },
               success: { text: '你往地上一扑，从他两条腿中间滑了过去。守门兵从后面一脚把他踹翻了。', end: 'win' },
               fail: { text: '他两腿一夹，把你的脑袋夹住了，还哈哈大笑。', selfDmg: '1d4' } },
           ],
           beats: [
-            { when: 'round 2', summon: [{ id: 'orc_raider', hpMult: 0.4 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
-            { when: 'round 3', summon: [{ id: 'siegebreaker_guard', name: '黑皮亲卫', hpMult: 0.5 }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾。守门兵背对着他，脚步声一点都没有听见。', '你扯着他的皮带，把他拽倒在地，重斧贴着他的头皮劈了过去。', { speaker: '守门兵', text: '谁！谁在后面！' }] },
+            { when: 'round 2', summon: [{ id: 'orc_looter', hpMult: 0.6 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
+            { when: 'round 3', summon: [{ id: 'shield_orc', name: '黑皮亲卫' }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾。守门兵背对着他，脚步声一点都没有听见。', '你扯着他的皮带，把他拽倒在地，重斧贴着他的头皮劈了过去。', { speaker: '守门兵', text: '谁！谁在后面！' }] },
           ],
           win: {
             goto: 'p_gate_03',
@@ -1260,9 +1260,9 @@ export const SCENES = {
           combat: {
             title: '断桥',
             intro: ['他还没有弄明白你是从哪里冒出来的。', { speaker: '补刀的兽人', text: '你！你会飞？' }],
-            enemies: [{ id: 'orc_raider', name: '补刀的兽人', hpMult: 0.6 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'orc_looter', name: '补刀的兽人', hpMult: 1.2 }], rounds: 4, fleeable: false,
             beats: [
-              { when: 'round 3', summon: [{ id: 'siegebreaker_guard', name: '黑皮亲卫', hpMult: 0.5 }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
+              { when: 'round 3', summon: [{ id: 'shield_orc', name: '黑皮亲卫' }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
             ],
             win: {
               goto: 'p_gate_03',
@@ -1283,15 +1283,15 @@ export const SCENES = {
           combat: {
             title: '断桥',
             intro: ['你躺在碎石堆上，抡起大锤，先砸了他的脚趾头。'],
-            enemies: [{ id: 'orc_raider', name: '补刀的兽人', hpMult: 0.5 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'orc_looter', name: '补刀的兽人' }], rounds: 4, fleeable: false,
             specials: [
               { id: 'crawl', name: '从他胯下钻过去', desc: '不跟他们打，钻过去接着跑', check: { skill: 'acrobatics', dc: 10 },
                 success: { text: '他抱着脚跳，你从他胯下爬了过去。等他们转过身来，你已经跑远了。', end: 'win' },
                 fail: { text: '他两腿一夹，把你的脑袋夹住了，还哈哈大笑。', selfDmg: '1d4' } },
             ],
             beats: [
-              { when: 'round 2', summon: [{ id: 'orc_raider', hpMult: 0.4 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
-              { when: 'round 3', summon: [{ id: 'siegebreaker_guard', name: '黑皮亲卫', hpMult: 0.5 }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
+              { when: 'round 2', summon: [{ id: 'orc_looter', hpMult: 0.6 }], text: ['桥那头又跑过来一个兽人，手里还拎着一只从矮人家里抢来的铜锅。他看见你，舍不得扔锅，拿锅当了盾牌。'] },
+              { when: 'round 3', summon: [{ id: 'shield_orc', name: '黑皮亲卫' }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '名单上的？名单上的往外走。往里走的，就不算数了。' }] },
             ],
             win: {
               goto: 'p_gate_03',
@@ -1309,7 +1309,7 @@ export const SCENES = {
         combat: {
           title: '断桥',
           intro: ['你喊得整座山都听见了。桥上的兽人全朝你转过身来。'],
-          enemies: [{ id: 'orc_raider', name: '补刀的兽人', hpMult: 0.5 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_looter', name: '补刀的兽人' }], rounds: 4, fleeable: false,
           specials: [
             { id: 'crawl', name: '从他胯下钻过去', desc: '不跟他们打，钻过去接着跑', check: { skill: 'acrobatics', dc: 10 },
               success: { text: '你往地上一扑，从他两条腿中间滑了过去。等他们转过身来，你已经跑远了。', end: 'win' },
@@ -1317,8 +1317,8 @@ export const SCENES = {
           ],
           beats: [
             { when: 'round 1', applyParty: { cond: 'inspired', turns: 2 }, text: ['黑坑那边有人回了一声，气得嗓子都劈了。', { speaker: '布兰玛', text: '喊什么喊，叫魂呢！' }, '你差点笑出来，眼泪也跟着下来了。她还活着。'] },
-            { when: 'round 2', summon: [{ id: 'orc_raider', hpMult: 0.4 }], text: ['又一个兽人顺着你的喊声跑上了桥，手里还拎着一只从矮人家里抢来的铜锅。他舍不得扔锅，拿锅当了盾牌。'] },
-            { when: 'round 3', summon: [{ id: 'siegebreaker_guard', name: '黑皮亲卫', hpMult: 0.5 }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '谁在喊？谁喊的，把舌头留下。' }] },
+            { when: 'round 2', summon: [{ id: 'orc_looter', hpMult: 0.6 }], text: ['又一个兽人顺着你的喊声跑上了桥，手里还拎着一只从矮人家里抢来的铜锅。他舍不得扔锅，拿锅当了盾牌。'] },
+            { when: 'round 3', summon: [{ id: 'shield_orc', name: '黑皮亲卫' }], text: ['一个披重甲的黑皮兽人踩着断石走上桥，举着一人高的大盾，把桥面全堵死了。', { speaker: '黑皮亲卫', text: '谁在喊？谁喊的，把舌头留下。' }] },
           ],
           win: {
             goto: 'p_gate_03',

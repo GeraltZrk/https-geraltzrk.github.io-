@@ -64,7 +64,7 @@ export const ENEMIES = {
     ai: 'cunning',
     xp: 2000,
     attacks: [
-      { name: '细剑', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3, text: '{name}说了句“失礼”，剑尖已经到了眼前。' },
+      { name: '细剑', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 3, weight: 3, text: '{name}说了句“失礼”，剑尖已经到了眼前。' },
       { name: '换作你娘', hit: 20, dmg: '3d8+4', type: 'piercing', recharge: 4, text: '{name}问：“换作你娘，她换不换？”没等人回答，剑就刺了过来，谁也没躲开。' },
       {
         name: '红宝石的光',
@@ -564,7 +564,7 @@ export const ENEMIES = {
     type: 'humanoid',
     level: 7,
     era: [1022],
-    desc: '渡鸦先知会内圈的老人，有一只眼睛是鸦眼。这一架他昨天晚上已经看过一遍，知道你第一下打哪里。把他那盆水打翻了，他就看不准了。',
+    desc: '渡鸦先知会内圈的老人，有一只眼睛是鸦眼。这一架他昨天晚上已经看过一遍，知道你第一下打哪里。想打中他，得做一件他昨晚没看见的事。',
     hp: 100,
     ac: 15,
     init: 4,

@@ -158,7 +158,7 @@ export const SCENES = {
             { speaker: '乌霍', text: '我押他赢！十个铜板！' },
             '乌霍冲你摊了摊手。她指的是工头。',
           ],
-          enemies: [{ id: 'vanguard_chief', hpMult: 0.7, name: '工头' }, { id: 'orc_raider' }],
+          enemies: [{ id: 'vanguard_chief', hpMult: 0.7, name: '工头' }, { id: 'orc_vet' }],
           rounds: 5,
           noAwe: true,
           fleeable: false,
@@ -415,7 +415,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_paid', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_march stage 4'],
+        effects: ['flag debt_paid', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_march stage 4'],
       },
       {
         text: '讨命：把他转过钥匙的那只手按在绞盘上，砸',
@@ -430,7 +430,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_paid', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
+        effects: ['flag debt_paid', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
       },
       {
         text: '讨命：掀了这桌菜，割下她的蓝披风扔进火盆',
@@ -445,7 +445,7 @@ export const SCENES = {
           '难怪她给你摆了一桌菜。旁边贴着你的通缉令，日子写的是同一天。她上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_paid', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
+        effects: ['flag debt_paid', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
       },
       {
         text: '算了：叫他一声哨长',
@@ -459,7 +459,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_forgiven', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_march stage 4'],
+        effects: ['flag debt_forgiven', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_march stage 4'],
       },
       {
         text: '算了：让布兰玛扇他一巴掌，这事就完',
@@ -474,7 +474,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_forgiven', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
+        effects: ['flag debt_forgiven', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
       },
       {
         text: '算了：坐下来，把那碗凉了的汤喝完',
@@ -488,7 +488,7 @@ export const SCENES = {
           '难怪她给你摆了一桌菜。旁边贴着你的通缉令，日子写的是同一天。她上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_forgiven', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
+        effects: ['flag debt_forgiven', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
       },
       {
         text: '给他一件活，拿命去干：满月那天，点灰岩哨的烽火',
@@ -503,7 +503,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_work', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_march stage 4'],
+        effects: ['flag debt_work', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_march stage 4'],
       },
       {
         text: '给他一件活，拿命去干：满月以后，从里面把狼门锁死',
@@ -518,7 +518,7 @@ export const SCENES = {
           '旁边贴着你的通缉令，日子写的是同一天。新统帅上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_work', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
+        effects: ['flag debt_work', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_gate stage 4'],
       },
       {
         text: '给她一件活：你欠阿尔莫斯家的那句话，自己去说',
@@ -532,7 +532,7 @@ export const SCENES = {
           '难怪她给你摆了一桌菜。旁边贴着你的通缉令，日子写的是同一天。她上任，第一个砍你。',
         ],
         goto: 'a3l_05',
-        effects: ['flag debt_work', 'companion +gerin', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
+        effects: ['flag debt_work', 'companion +gerin', 'flag gerin_back', 'quest q_gerin stage 2', 'quest q_eye stage 4'],
       },
     ],
   },
@@ -911,7 +911,7 @@ export const SCENES = {
         combat: {
           title: '两只铃',
           intro: ['他袖子里滑出一把刀，离科尔古斯的肋骨只有两步。你撞了过去。他带来的两个扈从也拔了剑。', { speaker: '凯罗', text: '让开！我哥哥死在你前面，这次轮到我！' }],
-          enemies: [{ id: 'caero_duel' }, { id: 'man_at_arms', n: 2, name: '凯罗的扈从' }],
+          enemies: [{ id: 'caero_vet' }, { id: 'guardsman_vet', n: 2, name: '凯罗的扈从' }],
           rounds: 5,
           noAwe: true,
           fleeable: false,
@@ -931,7 +931,7 @@ export const SCENES = {
         combat: {
           title: '两只铃',
           intro: ['两个破围者亲卫一左一右劈了下来，头领们在后面起哄下注。', { speaker: '破围者亲卫', text: '一个假的，一个闯圈子的。规矩是两个都砍！' }],
-          enemies: [{ id: 'siegebreaker_guard', n: 2 }],
+          enemies: [{ id: 'siegebreaker_elite', n: 2 }],
           rounds: 5,
           noAwe: true,
           fleeable: false,
@@ -951,7 +951,7 @@ export const SCENES = {
         combat: {
           title: '两只铃',
           intro: ['两个破围者亲卫一左一右劈了下来，头领们在后面起哄下注。', { speaker: '破围者亲卫', text: '一个假的，一个闯圈子的。规矩是两个都砍！' }],
-          enemies: [{ id: 'siegebreaker_guard', n: 2 }],
+          enemies: [{ id: 'siegebreaker_elite', n: 2 }],
           rounds: 5,
           noAwe: true,
           fleeable: false,
@@ -976,7 +976,7 @@ export const SCENES = {
           combat: {
             title: '两只铃',
             intro: ['你拦腰抱住他。他带来的两个扈从也拔了剑。', { speaker: '凯罗', text: '让开！我哥哥死在你前面，这次轮到我！' }],
-            enemies: [{ id: 'caero_duel' }, { id: 'man_at_arms', n: 2, name: '凯罗的扈从' }],
+            enemies: [{ id: 'caero_vet' }, { id: 'guardsman_vet', n: 2, name: '凯罗的扈从' }],
             rounds: 5,
             noAwe: true,
             fleeable: false,
@@ -1089,7 +1089,7 @@ export const SCENES = {
         combat: {
           title: '别关门',
           intro: ['你领着人往右边死命推，门卡死了。乌霍脸对着你，她的右边，是你的左边。', { speaker: '乌霍', text: '哦！是你那边！不是我这边！' }, '就耽误了这么一会儿，又爬上来一个亲卫，地下的铁门也裂了缝，钻出来两个疯的。'],
-          enemies: [{ id: 'siegebreaker_guard', n: 3, name: '亲卫' }, { id: 'mad_orc', n: 2 }],
+          enemies: [{ id: 'siegebreaker_elite', n: 3, name: '亲卫' }, { id: 'mad_orc_vet', n: 2 }],
           rounds: 5,
           fleeable: false,
           beats: [
@@ -1134,7 +1134,7 @@ export const SCENES = {
           combat: {
             title: '别关门',
             intro: ['亲卫队长带人扑了上来，脚下的铁门裂了缝，钻出来两个疯的。', { speaker: '亲卫队长', text: '停下！再推一寸，我连将军一起砍！' }],
-            enemies: [{ id: 'siegebreaker_guard', n: 2, name: '亲卫' }, { id: 'mad_orc', n: 2 }],
+            enemies: [{ id: 'siegebreaker_elite', n: 2, name: '亲卫' }, { id: 'mad_orc_vet', n: 2 }],
             rounds: 5,
             fleeable: false,
             beats: [
@@ -1172,7 +1172,7 @@ export const SCENES = {
           combat: {
             title: '别关门',
             intro: ['等你们换到左边，又爬上来一个亲卫，脚下的铁门裂了缝，钻出来两个疯的。', { speaker: '亲卫队长', text: '停下！再推一寸，我连将军一起砍！' }],
-            enemies: [{ id: 'siegebreaker_guard', n: 3, name: '亲卫' }, { id: 'mad_orc', n: 2 }],
+            enemies: [{ id: 'siegebreaker_elite', n: 3, name: '亲卫' }, { id: 'mad_orc_vet', n: 2 }],
             rounds: 5,
             fleeable: false,
             beats: [
@@ -1214,7 +1214,7 @@ export const SCENES = {
         combat: {
           title: '别关门',
           intro: ['{?flag.bolt_bent:狼门破的那夜，这根门闩就是你自己砸弯的，你闭着眼都知道往哪边别。|这扇门你守了九年，哪里弯，哪里卡，你闭着眼都知道。}往上一抬，往里一送，门动了。', { speaker: '亲卫队长', text: '这门还有人会关？' }],
-          enemies: [{ id: 'siegebreaker_guard', n: 2, name: '亲卫' }, { id: 'mad_orc', n: 2 }],
+          enemies: [{ id: 'siegebreaker_elite', n: 2, name: '亲卫' }, { id: 'mad_orc_vet', n: 2 }],
           rounds: 5,
           fleeable: false,
           beats: [
@@ -1261,7 +1261,7 @@ export const SCENES = {
             '一千个兽人掉头去看火，没等烧旺就把它踩灭了，可门轴旁边只剩下一个亲卫。',
             { speaker: '亲卫队长', text: '都回来！那是骗你们的！' },
           ],
-          enemies: [{ id: 'siegebreaker_guard', name: '亲卫' }, { id: 'mad_orc', n: 2 }],
+          enemies: [{ id: 'siegebreaker_elite', name: '亲卫' }, { id: 'mad_orc_vet', n: 2 }],
           rounds: 5,
           fleeable: false,
           beats: [
@@ -1629,7 +1629,7 @@ export const SCENES = {
         combat: {
           title: '她教过你的',
           intro: ['你往前抢了一步，肩膀贴上了她的肩膀。这是她教你的第一下。', { speaker: '科拉琳德', text: '对。就这么打。' }],
-          enemies: [{ id: 'coralinde', hpMult: 1.35 }],
+          enemies: [{ id: 'coralinde_last', hpMult: 1.35 }],
           rounds: 8,
           noAwe: true,
           fleeable: false,
@@ -1658,7 +1658,7 @@ export const SCENES = {
         combat: {
           title: '她教过你的',
           intro: ['你专挑她抬不起来的那条左胳膊，贴了上去。', { speaker: '科拉琳德', text: '专打伤处。对，我教的。' }],
-          enemies: [{ id: 'coralinde', hpMult: 1.2 }],
+          enemies: [{ id: 'coralinde_last', hpMult: 1.2 }],
           rounds: 8,
           noAwe: true,
           fleeable: false,
@@ -1688,7 +1688,7 @@ export const SCENES = {
         combat: {
           title: '她教过你的',
           intro: ['她一拳结结实实打在铃上。你胸口一麻，十万人跟着晃了晃。科尔古斯舒服得叹了口气。', { speaker: '科拉琳德', text: '拿铃挡拳头。这个我没教过。' }],
-          enemies: [{ id: 'coralinde', hpMult: 1.35 }],
+          enemies: [{ id: 'coralinde_last', hpMult: 1.35 }],
           rounds: 8,
           noAwe: true,
           fleeable: false,
@@ -1717,7 +1717,7 @@ export const SCENES = {
         combat: {
           title: '她教过你的',
           intro: [{ speaker: '科拉琳德', text: '我知道。我算过了。' }, '她说完，连眼皮都没有抬一下。你趁她开口，先动了手。'],
-          enemies: [{ id: 'coralinde', hpMult: 1.35 }],
+          enemies: [{ id: 'coralinde_last', hpMult: 1.35 }],
           rounds: 8,
           noAwe: true,
           fleeable: false,
@@ -1807,7 +1807,7 @@ export const SCENES = {
         once: true,
         combat: {
           title: '往龙嘴里爬',
-          enemies: [{ id: 'mad_orc', n: 4 }],
+          enemies: [{ id: 'mad_orc_vet', n: 4 }],
           rounds: 4,
           fleeable: false,
           intro: ['领头的疯子把斧子抡过头顶。他从前在工头手下抬龙头，前天还分过你半块饼。', { speaker: '工头', text: '别砍死他！他不认得你了！' }],
@@ -1834,7 +1834,7 @@ export const SCENES = {
         once: true,
         combat: {
           title: '往龙嘴里爬',
-          enemies: [{ id: 'mad_orc', n: 4 }],
+          enemies: [{ id: 'mad_orc_vet', n: 4 }],
           rounds: 4,
           fleeable: false,
           intro: ['盖林杀了十四年兽人，人人叫他裂兽者。他把箭头换成了钝的。', { speaker: '盖林', text: '一条腿一箭。别叫我射第二箭，我怕我手熟。' }],

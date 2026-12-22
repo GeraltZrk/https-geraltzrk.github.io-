@@ -8,8 +8,14 @@ const HOME = (n) => [
   { if: "origin == 'eye'", then: ['quest q_eye start', `quest q_eye stage ${n}`] },
 ];
 
+// 每个出身的序章里一定发生过的事
+const HOME_SEEN = [
+  { if: "origin == 'march'", then: ['flag tomar_trail'] },
+  { if: "origin == 'eye'", then: ['flag seal_broken'] },
+];
+
 const JUMP_BELL = [
-  'level 2', 'quest q_main start', 'quest q_main stage 2', 'flag belled', 'var lastword =4', ...HOME(1),
+  'level 2', 'quest q_main start', 'quest q_main stage 2', 'flag belled', 'var lastword =4', ...HOME(1), ...HOME_SEEN,
   { if: 'item.welded_bell < 1', then: ['item +welded_bell'] }, 'equip welded_bell',
   'codex gurukk', 'codex korgus', 'codex dead_carts', 'codex welded_bell', 'codex wynstan',
 ];
@@ -18,48 +24,50 @@ const JUMP_A1 = [...JUMP_BELL, 'flag knows_three', 'flag met_camp', 'quest q_mai
 
 const JUMP_A1_11 = [
   ...JUMP_A1, 'level 3', 'companion +gerin', 'companion +uho', 'flag cora_slip', 'flag met_caero', ...HOME(2),
+  'flag king_admits', 'flag seen_mad1', 'flag origin_clue', 'flag held_ring', 'var rings =1', 'flag dott_dead', 'flag fist1', 'flag trap_sprung', { if: 'item.armos_glove < 1', then: ['item +armos_glove'] },
   { if: 'item.skinner_strip < 1', then: ['item +skinner_strip'] },
   'quest q_gerin start', 'quest q_uho start', 'codex gerin', 'codex uho', 'codex caero', 'codex iron_ring',
 ];
 
 const JUMP_A1_20 = [
-  ...JUMP_A1_11, 'item -skinner_strip', 'companion +bronis', 'companion +caero', 'flag knows_seller', 'flag king_dead', 'flag dott_dead',
-  'flag knows_ringrule', 'world moon =2', 'world host =2', 'world bell =3',
+  ...JUMP_A1_11, 'item -skinner_strip', 'companion +bronis', 'companion +caero', 'flag knows_seller', 'flag king_dead',
+  'flag seen_mad2', 'flag nine_axes', 'flag dorn_joined', 'flag beat_letter', 'flag seen_mad3', { if: 'item.korgus_letters < 1', then: ['item +korgus_letters'] },
+  'flag knows_ringrule', 'world moon =2', 'world host =1', 'world bell =4', 'world alive =6', 'world tide =6',
   'quest q_main stage 4', 'quest q_bronis start', 'quest q_caero start',
   'codex bronis', 'codex coralinde', 'codex sapphire_eye', 'codex white_walls', 'codex dragonforge', 'codex ricain', 'codex ozarm_chadash',
 ];
 
-const JUMP_K2 = [...JUMP_A1_20, 'flag route_k'];
+const JUMP_K2 = [...JUMP_A1_20, 'flag route_k', { if: 'item.white_dragon_banner < 1', then: ['item +white_dragon_banner'] }];
 const JUMP_M2 = [...JUMP_A1_20, 'flag route_m'];
 const JUMP_L2 = [...JUMP_A1_20, 'flag route_l'];
 
-const NIGHT = ['level 6', 'flag knows_line4', 'flag forge_fallen', 'flag magda_dead', 'flag nor_dead', 'flag origin_met', 'world moon =3', 'world bell =5', 'world host =4', 'quest q_main stage 5', 'codex magda', ...HOME(3)];
+const NIGHT = ['level 6', 'flag knows_line4', 'flag forge_fallen', 'flag magda_dead', 'flag nor_dead', 'flag origin_met', 'world moon =3', 'quest q_main stage 5', 'codex magda', ...HOME(3)];
 
 const JUMP_K3 = [
   ...JUMP_K2, ...NIGHT, 'companion -uho', 'companion -bronis', 'flag told_receipt', 'flag cora_kept', 'flag iron_late', 'flag caero_stay', 'flag bell_crushed', 'flag ricain_fled', 'var punches =5',
+  'flag bell_void', 'flag fort_opened', 'flag fist2', 'flag sewer_won', 'quest q_gerin stage 2', 'quest q_bronis stage 2', 'quest q_caero stage 2',
   'item -welded_bell', { if: 'item.flat_bell < 1', then: ['item +flat_bell'] }, { if: 'item.white_dragon_banner < 1', then: ['item +white_dragon_banner'] },
-  'quest q_k start', 'quest q_k stage 2',
-];
+  'quest q_k start', 'quest q_k stage 2', 'world bell =7', 'world host =3', 'world alive =6', 'world tide =4'];
 const JUMP_M3 = [
   ...JUMP_M2, ...NIGHT, 'companion -gerin', 'companion -bronis', 'flag met_magda', 'flag pen3', 'flag sworn', 'flag offered_neck', 'flag back_burned', 'flag kin_saved', 'flag caero_stay', 'flag both_did_it', 'flag four_thousand', 'flag apron_up',
+  'flag pen1_full', 'flag khaara_in', 'flag pen2', 'flag gerin_gone', 'flag seen_mad4', 'flag korgus_broke', 'flag gurad_dropped', 'quest q_gerin stage 2', 'quest q_uho stage 2', 'quest q_caero stage 2',
   'companion +khaara', 'quest q_khaara start', 'codex khaara', 'codex dagor', 'codex three_pens',
-  { if: 'item.magda_apron < 1', then: ['item +magda_apron'] }, 'quest q_m start', 'quest q_m stage 2',
-];
+  { if: 'item.magda_apron < 1', then: ['item +magda_apron'] }, 'quest q_m start', 'quest q_m stage 2', 'world bell =4', 'world host =2', 'world alive =7', 'world tide =6'];
 const JUMP_L3 = [
   ...JUMP_L2, ...NIGHT, 'companion -gerin', 'companion -caero', 'flag ears_lost', 'flag l_fire', 'flag guru_ally', 'flag forged3', 'flag iron_door', 'flag rang_door', 'flag caero_doubt', 'flag cora_carried', 'flag pattern_saved',
+  'flag ruby_stolen', 'flag saw_map', 'flag met_dagor', 'flag letter3', 'flag seen_mad4', 'flag kept_bell', 'var lastsound =1', 'quest q_bronis stage 2', 'quest q_caero stage 2',
   'codex drowned_bands', 'codex dagor',
   { if: 'item.ruby_key < 1', then: ['item +ruby_key'] }, { if: 'item.nine_receipts < 1', then: ['item +nine_receipts'] }, { if: 'item.pattern_casket < 1', then: ['item +pattern_casket'] },
-  'quest q_l start', 'quest q_l stage 2',
-];
+  'quest q_l start', 'quest q_l stage 2', 'world bell =4', 'world host =2', 'world alive =8', 'world tide =5'];
 
-const LAST = ['level 8', 'flag knows_word', 'flag debt_forgiven', 'world moon =4', 'world bell =7', 'world host =7', 'quest q_main stage 6', 'codex the_voice', 'codex three_irons', ...HOME(4)];
+const LAST = ['level 8', 'flag knows_word', 'flag debt_forgiven', 'world moon =4', 'quest q_main stage 6', 'codex the_voice', 'codex three_irons', ...HOME(4)];
 const REBELL = ['item -flat_bell', { if: 'item.welded_bell < 1', then: ['item +welded_bell'] }, 'equip welded_bell', 'flag bell_round'];
 
-const JUMP_KF = [...JUMP_K3, ...REBELL, ...LAST, 'flag k_bells', 'flag camp_back', 'flag cora_wall', 'flag letter4', 'flag dagor_kept', 'companion +ricain', 'quest q_ricain start', 'flag ricain_bell', 'quest q_k stage 4'];
-const JUMP_MF = [...JUMP_M3, ...LAST, 'companion +gerin', 'flag m_brother', 'flag lead_poured', 'flag granary', 'flag khaara_lives', 'flag gerin_back', 'flag letter4', 'flag guru_has_chain', 'flag bridge_open', 'quest q_m stage 4'];
-const JUMP_LF = [...JUMP_L3, ...LAST, 'flag l_head', 'flag cora_unmasked', 'flag caero_back', 'flag letter4', 'companion +gerin', 'companion +caero', { if: 'item.letter_blank < 1', then: ['item +letter_blank'] }, 'quest q_l stage 4'];
+const JUMP_KF = [...JUMP_K3, ...REBELL, ...LAST, 'flag k_bells', 'flag camp_back', 'flag cora_wall', 'flag letter4', 'flag dagor_kept', 'companion +ricain', 'quest q_ricain start', 'flag ricain_bell', 'flag king_home', 'flag k_ringed', 'var rings =3', { if: 'item.ox_ring < 1', then: ['item +ox_ring'] }, 'quest q_k stage 4', 'world bell =9', 'world host =5', 'world alive =6', 'world tide =4'];
+const JUMP_MF = [...JUMP_M3, ...LAST, 'companion +gerin', 'flag m_brother', 'flag lead_poured', 'flag granary', 'flag khaara_lives', 'flag gerin_back', 'flag letter4', 'flag guru_has_chain', 'flag bridge_open', 'flag ricain_bell', 'flag m_goblins', 'flag m_chiefs', 'quest q_m stage 4', 'world bell =6', 'world host =4', 'world alive =9', 'world tide =5'];
+const JUMP_LF = [...JUMP_L3, ...LAST, 'flag l_head', 'flag three_days', 'flag gate_closed', 'flag cora_unmasked', 'flag caero_back', 'flag letter4', 'companion +gerin', 'companion +caero', { if: 'item.letter_blank < 1', then: ['item +letter_blank'] }, 'quest q_l stage 4', 'world bell =6', 'world host =4', 'world alive =8', 'world tide =4'];
 
-const JUMP_GD = (x, extra) => [...JUMP_A1_20, `flag route_${x}`, 'flag gd_from_a3', 'flag knows_line4', 'flag forge_fallen', 'flag magda_dead', 'flag nor_dead', 'flag knows_word', 'level 8', 'world moon =4', 'quest q_main stage 6', `quest q_${x} start`, `quest q_${x} stage 4`, 'codex the_voice', ...HOME(4), ...extra];
+const JUMP_GD = (all) => [...all, 'flag gd_from_a3', 'flag god_2', 'flag god_3'];
 
 export const META = {
   id: 's1424',
@@ -353,7 +361,7 @@ export const META = {
     { title: '序章 · 按住你肩膀的手', note: '1 级，一个人。灰岩哨，刻字那天夜里。', scene: 'p_march_01', if: "origin == 'march'" },
     { title: '序章 · 门闩', note: '1 级，一个人。狼门的主闸厅，围城第九年。', scene: 'p_gate_01', if: "origin == 'gate'" },
     { title: '序章 · 断枪', note: '1 级，一个人。福尔哈尔堡外的比武场，你在当见证官。', scene: 'p_eye_01', if: "origin == 'eye'" },
-    { title: '第一幕 · 刀落一半', note: '2 级，一个人。你跪在卡斯托纳斯的刑场上，刀已经举起来了。', scene: 'a1_01', effects: ['level 2', 'quest q_main start', 'quest q_main stage 2', ...HOME(1)] },
+    { title: '第一幕 · 刀落一半', note: '2 级，一个人。你跪在卡斯托纳斯的刑场上，刀已经举起来了。', scene: 'a1_01', effects: ['level 2', 'quest q_main start', 'quest q_main stage 2', ...HOME(1), ...HOME_SEEN] },
     { title: '第一幕 · 是我卖的', note: '3 级，盖林和乌霍在队。你抓到了刺客，他认得一个人的声音。', scene: 'a1_11', effects: JUMP_A1_11 },
     { title: '第一幕 · 领走一样', note: '3 级，四个同伴都在队。国王死了，白墙丢了，三个人各朝你伸出一只手。在这里选路线。', scene: 'a1_20', effects: JUMP_A1_20 },
     { title: '第二幕 · 守土', note: '4 级。你接过了白龙旗，带着败兵从兽人中间往回走。', scene: 'a2k_01', effects: JUMP_K2 },
@@ -365,12 +373,12 @@ export const META = {
     { title: '终章 · 守土', note: '8 级。满月，十万兽人围成一圈，科尔古斯站在圈子中间等你。', scene: 'f_k_01', effects: JUMP_KF },
     { title: '终章 · 护民', note: '8 级。满月，界桥，两万六千人只过了一半。', scene: 'f_m_01', effects: JUMP_MF },
     { title: '终章 · 存续', note: '8 级。满月，科尔古斯来砸龙炉，炉子里已经没有东西了。', scene: 'f_l_01', effects: JUMP_LF },
-    { title: '凡人改写 · 墙没有倒', note: '10 级，门槛都给足了。回到卡斯托纳斯城门口，当着满城的人把十拳打完。', scene: 'rw_k_01', effects: [...JUMP_KF, 'flag k_ringed', 'var rings =3', 'item +ox_ring'] },
-    { title: '凡人改写 · 打我一拳', note: '10 级，门槛都给足了。去把铁链从古鲁克手里抢过来。', scene: 'rw_m_01', effects: [...JUMP_MF, 'flag m_goblins', 'flag m_chiefs', 'flag korgus_freed'] },
+    { title: '凡人改写 · 墙没有倒', note: '10 级，门槛都给足了。回到卡斯托纳斯城门口，当着满城的人把十拳打完。', scene: 'rw_k_01', effects: JUMP_KF },
+    { title: '凡人改写 · 打我一拳', note: '10 级，门槛都给足了。去把铁链从古鲁克手里抢过来。', scene: 'rw_m_01', effects: [...JUMP_MF, 'flag korgus_freed'] },
     { title: '凡人改写 · 第一声鸟叫', note: '10 级，门槛都给足了。把铁龙架上狼门，让它吼一声。', scene: 'rw_l_01', effects: [...JUMP_LF, 'flag l_son'] },
-    { title: '神的改写 · 墙转了个身', note: '先在作弊菜单里升神，再跳到这里。守土路线，8 级。', scene: 'gd_k_01', effects: JUMP_GD('k', ['companion -uho', 'companion -bronis']) },
-    { title: '神的改写 · 一起上', note: '先在作弊菜单里升神，再跳到这里。护民路线，8 级。', scene: 'gd_m_01', effects: JUMP_GD('m', ['companion -gerin', 'companion -bronis']) },
-    { title: '神的改写 · 换一句话', note: '先在作弊菜单里升神，再跳到这里。存续路线，8 级。', scene: 'gd_l_01', effects: JUMP_GD('l', ['companion -gerin', 'companion -caero']) },
+    { title: '神的改写 · 墙转了个身', note: '先在作弊菜单里升神，再跳到这里。守土路线，8 级。', scene: 'gd_k_01', effects: JUMP_GD(JUMP_KF) },
+    { title: '神的改写 · 一起上', note: '先在作弊菜单里升神，再跳到这里。护民路线，8 级。', scene: 'gd_m_01', effects: JUMP_GD(JUMP_MF) },
+    { title: '神的改写 · 换一句话', note: '先在作弊菜单里升神，再跳到这里。存续路线，8 级。', scene: 'gd_l_01', effects: JUMP_GD(JUMP_LF) },
   ],
 
   flagNotes: {

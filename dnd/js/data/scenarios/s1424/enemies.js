@@ -123,7 +123,7 @@ export const ENEMIES = {
     hp: 230, ac: 17, init: 3, saves: S(8, 3, 7, 1, 4, 4), xp: 2700, ai: 'brute',
     traits: { boss: true }, condImmune: ['frightened', 'charmed'],
     attacks: [
-      { name: '缠链的拳头', hit: 8, dmg: '2d8+5', type: 'bludgeoning', multi: 2, weight: 4 },
+      { name: '缠链的拳头', hit: 9, dmg: '2d10+7', type: 'bludgeoning', multi: 3, weight: 4 },
       { name: '抓起来摔出去', hit: 8, dmg: '2d10+5', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 16 } }, weight: 2, text: '{name}一只手抓住对手的肩甲，把人抡过了头顶。' },
       { name: '砸地', dmg: '3d8', type: 'bludgeoning', aoe: { save: { abil: 'str', dc: 15, half: true } }, recharge: 5, minRound: 2, text: '{name}两拳一起砸在地上，圈里的人都站不稳了。' },
       { name: '杜坎的名字', buff: { cond: 'emboldened', turns: 2 }, uses: 1, text: '{name}朝着身后的几万人喊了一声杜坎，几万人跟着喊了回来。' },
@@ -292,4 +292,94 @@ export const ENEMIES = {
       { name: '骑枪冲锋', hit: 7, dmg: '2d10+5', type: 'piercing', uses: 1, weight: 6, text: '{name}喊了半句口号，又咽了回去，平端骑枪冲了过去。' },
     ],
   },
+
+  // ---- 序章和第一幕开头用的弱一档：主角一个人，1 到 2 级
+  orc_looter: {
+    id: 'orc_looter', name: '抢东西的兽人', en: 'Orc Looter', type: 'humanoid', level: 1,
+    desc: '落在大队后面的兽人，忙着翻死人的口袋。他急着去抢下一家，没有把你当回事。',
+    hp: 10, ac: 12, init: 0, saves: S(2, 0, 2, -2, -1, -1), xp: 25, ai: 'brute',
+    attacks: [
+      { name: '短斧', hit: 3, dmg: '1d6+1', type: 'slashing', weight: 3 },
+    ],
+  },
+  shield_orc: {
+    id: 'shield_orc', name: '黑皮亲卫', en: 'Shield-bearer', type: 'humanoid', level: 2,
+    desc: '古鲁克的重甲亲卫，举着一人高的大盾。他今天只管堵桥，懒得追人。',
+    hp: 14, ac: 14, init: -1, saves: S(3, -1, 3, 0, 1, 0), xp: 50, ai: 'brute',
+    attacks: [
+      { name: '拿大盾撞', hit: 4, dmg: '1d6+2', type: 'bludgeoning', weight: 3 },
+    ],
+  },
+  wolf_scout: {
+    id: 'wolf_scout', name: '骑狼的兽人', en: 'Wolf Scout', type: 'humanoid', level: 1,
+    desc: '走在大队前面的兽人斥候，骑一头瘦座狼。将军叫他别弄死蓝眼睛的人，他打起来有点放不开手。',
+    hp: 14, ac: 12, init: 2, saves: S(2, 2, 2, -1, 1, 0), xp: 50, ai: 'brute',
+    attacks: [
+      { name: '弯刀', hit: 3, dmg: '1d6+2', type: 'slashing', weight: 3 },
+      { name: '座狼撕咬', hit: 3, dmg: '1d6+1', type: 'piercing', weight: 2 },
+    ],
+  },
+  lean_warg: {
+    id: 'lean_warg', name: '瘦座狼', en: 'Lean Warg', type: 'beast', level: 1,
+    desc: '主人冲进屋里抢东西去了，它自己在院子里找吃的。肋骨一根一根看得见，见肉就咬。',
+    hp: 8, ac: 12, init: 2, saves: S(2, 2, 1, -3, 1, -2), xp: 25, ai: 'brute',
+    attacks: [
+      { name: '撕咬', hit: 3, dmg: '1d6+1', type: 'piercing', weight: 3 },
+    ],
+  },
+  bench_brawler: {
+    id: 'bench_brawler', name: '抡板凳的聋兵', en: 'Bench Brawler', type: 'humanoid', level: 1,
+    desc: '震聋了的守门兵，手里一条板凳。他们没有恶意，就是看不惯狗腿子。',
+    hp: 10, ac: 11, init: 0, saves: S(2, 0, 2, 0, 1, 0), xp: 25, ai: 'brute',
+    attacks: [
+      { name: '抡起来就打', hit: 3, dmg: '1d6+1', type: 'bludgeoning', weight: 3 },
+    ],
+  },
 };
+
+// ---- 第二幕往后的老兵：名字、来历跟上面一样，本事高一截。文字里认不出差别，打起来认得出。
+const vet = (id, from, over) => { ENEMIES[id] = { ...from, ...over, id }; };
+const hits = (from, first) => [{ ...from.attacks[0], ...first }, ...from.attacks.slice(1)];
+
+vet('siegebreaker_vet', ENEMIES.siegebreaker_guard, { level: 6, hp: 58, saves: S(6, 0, 5, 0, 2, 1), xp: 250, attacks: hits(ENEMIES.siegebreaker_guard, { hit: 7, dmg: '2d6+4' }) });
+vet('siegebreaker_elite', ENEMIES.siegebreaker_guard, { level: 8, hp: 80, ac: 17, saves: S(7, 1, 6, 0, 3, 1), xp: 450, attacks: hits(ENEMIES.siegebreaker_guard, { hit: 8, dmg: '2d8+5' }) });
+vet('hookpole_vet', ENEMIES.hookpole_orc, { level: 6, hp: 62, saves: S(6, 1, 5, 0, 1, 0), xp: 300, attacks: hits(ENEMIES.hookpole_orc, { hit: 7, dmg: '2d6+5' }) });
+vet('warg_vet', ENEMIES.warg_rider, {
+  level: 6, hp: 52, ac: 15, saves: S(5, 3, 4, -1, 2, 0), xp: 250,
+  attacks: [
+    { name: '骑枪冲刺', hit: 7, dmg: '2d10+4', type: 'piercing', extra: { dmg: '1d6', type: 'piercing' }, uses: 1, weight: 6, text: '{name}伏在座狼背上，平端骑枪冲了过来。' },
+    { name: '弯刀', hit: 7, dmg: '1d8+4', type: 'slashing', multi: 2, weight: 3 },
+    { name: '座狼撕咬', hit: 7, dmg: '2d6+4', type: 'piercing', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, weight: 2 },
+  ],
+});
+vet('mad_orc_vet', ENEMIES.mad_orc, { level: 6, hp: 55, ac: 12, saves: S(6, 0, 6, -4, -2, -2), xp: 250, attacks: hits(ENEMIES.mad_orc, { hit: 8, dmg: '1d10+5', multi: 2 }) });
+vet('orc_vet', {
+  id: '', name: '兽人劫掠者', en: 'Orc Raider', type: 'humanoid', ai: 'brute', init: 1,
+  desc: '跟着科尔古斯一路打过来的老兵，獠牙上套着铜环，斧刃上全是豁口。',
+  attacks: [
+    { name: '大斧', hit: 6, dmg: '1d12+4', type: 'slashing', multi: 2, weight: 3 },
+    { name: '冲锋', hit: 6, dmg: '1d8+4', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 13 } }, recharge: 5 },
+  ],
+}, { level: 5, hp: 42, ac: 14, saves: S(5, 1, 4, -1, 1, 0), xp: 200 });
+vet('knight_vet', {
+  id: '', name: '骑士', en: 'Knight', type: 'humanoid', ai: 'brute', init: 1, condImmune: ['frightened'],
+  desc: '打过仗的骑士，板甲上全是坑。他听惯了命令，叫他冲他就冲。',
+  attacks: [
+    { name: '长剑', hit: 8, dmg: '1d10+5', type: 'slashing', multi: 2, weight: 3 },
+    { name: '盾猛击', hit: 8, dmg: '2d6+5', type: 'bludgeoning', apply: { cond: 'dazed', turns: 1, save: { abil: 'con', dc: 14 } }, recharge: 5 },
+  ],
+}, { level: 7, hp: 66, ac: 18, saves: S(6, 1, 5, 0, 2, 3), xp: 400 });
+vet('guardsman_vet', {
+  id: '', name: '武装扈兵', en: 'Man-at-Arms', type: 'humanoid', ai: 'brute', init: 0,
+  desc: '领主家养的兵，锁子甲擦过油。他们不问对错，只看旗子。',
+  attacks: [
+    { name: '单手剑', hit: 6, dmg: '1d8+3', type: 'slashing', multi: 2, weight: 3 },
+    { name: '盾击', hit: 6, dmg: '1d6+3', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 13 } }, recharge: 5 },
+  ],
+}, { level: 4, hp: 36, ac: 16, saves: S(4, 1, 3, 0, 1, 0), xp: 150 });
+
+// 头目的最后一仗：跟他们第一次交手时不是一个打法
+vet('caero_vet', ENEMIES.caero_duel, { level: 7, hp: 95, attacks: hits(ENEMIES.caero_duel, { hit: 8, dmg: '1d8+6', multi: 3 }) });
+vet('brog_vet', ENEMIES.brog_deadfang, { level: 9, hp: 170, attacks: hits(ENEMIES.brog_deadfang, { hit: 8, dmg: '2d8+5', multi: 3 }) });
+vet('coralinde_last', ENEMIES.coralinde, { level: 11, hp: 250, ac: 18, attacks: hits(ENEMIES.coralinde, { hit: 11, dmg: '3d8+9', multi: 3 }) });
+vet('gurukk_bridge', ENEMIES.gurukk, { level: 11, hp: 240, attacks: hits(ENEMIES.gurukk, { hit: 11, dmg: '2d10+8', multi: 3 }) });

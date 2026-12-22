@@ -529,7 +529,7 @@ export const SCENES = {
           '他就那么抬着，等有人去抬另一头。斯劳骂他，拿剪子扎他的背，他没有松手。',
         ],
         combat: {
-          title: '缝尸铺', intro: ['斯劳气得直跺脚，六只手抓起六样家伙，另一个卫兵撞翻了柜台。', '马布格背对着你们，抬着大酋长，一步也没有动。别让他白抬。'], enemies: [{ id: 'slaugh', hpMult: 0.7 }, { id: 'stitched_guard', hpMult: 0.6 }],
+          title: '缝尸铺', intro: ['斯劳气得直跺脚，六只手抓起六样家伙，另一个卫兵撞翻了柜台。', '马布格背对着你们，抬着大酋长，一步也没有动。别让他白抬。'], enemies: [{ id: 'slaugh', hpMult: 0.55 }, { id: 'stitched_guard', hpMult: 0.45 }],
           specials: [
             {
               id: 'wall', name: '叫满墙的手揪住他的头发', check: { skill: 'persuasion', dc: 14 },
@@ -553,7 +553,7 @@ export const SCENES = {
           '你对自己说，天下断獠牙的兽人多了。你没敢再看他的脸。',
         ],
         combat: {
-          title: '缝尸铺', intro: ['两个半人半马的卫兵一左一右把你夹在中间。断獠牙的那个，每次劈下来以前都先把肩膀往下沉一沉，像要抬东西。'], enemies: [{ id: 'slaugh', hpMult: 0.7 }, { id: 'stitched_guard', n: 2, hpMult: 0.6 }],
+          title: '缝尸铺', intro: ['两个半人半马的卫兵一左一右把你夹在中间。断獠牙的那个，每次劈下来以前都先把肩膀往下沉一沉，像要抬东西。'], enemies: [{ id: 'slaugh', hpMult: 0.55 }, { id: 'stitched_guard', n: 2, hpMult: 0.45 }],
           specials: [
             {
               id: 'wall', name: '叫满墙的手揪住他的头发', check: { skill: 'persuasion', dc: 14 },
@@ -574,7 +574,7 @@ export const SCENES = {
         text: '迎着卫兵的刀冲上去', if: 'var.h_step == 1 && !flag.mabug_dead', effects: ['var h_step +1', 'flag h_korgus_back', 'flag korgus_here'],
         result: ['你从两把刀中间钻了过去。马蹄子在石板上打滑，两个卫兵撞在一起，掉头又追了上来。'],
         combat: {
-          title: '缝尸铺', intro: ['斯劳站到柜台上，六只手里六把家伙。两个半人半马的卫兵堵住了你的退路，马布格拿车堵住了他们的。'], enemies: [{ id: 'slaugh', hpMult: 0.7 }, { id: 'stitched_guard', n: 2, hpMult: 0.6 }],
+          title: '缝尸铺', intro: ['斯劳站到柜台上，六只手里六把家伙。两个半人半马的卫兵堵住了你的退路，马布格拿车堵住了他们的。'], enemies: [{ id: 'slaugh', hpMult: 0.55 }, { id: 'stitched_guard', n: 2, hpMult: 0.45 }],
           specials: [
             {
               id: 'wall', name: '叫满墙的手揪住他的头发', check: { skill: 'persuasion', dc: 14 },
@@ -984,7 +984,7 @@ export const SCENES = {
     text: [
       { if: 'var.h_step == 0', text: '古尔赞跪下来，把斧柄推到你手边。' },
       { if: 'var.h_step == 0', speaker: '古尔赞', text: '趁我醒着，你快一点。杀了我。' },
-      { if: 'var.h_step == 0', text: '他二十岁，个子像一扇门，跪着跟你坐着一般高。你的左手缝在他肩上，白得扎眼，正攥着他的后领往上提，不许他低头。' },
+      { if: 'var.h_step == 0', text: '他二十岁，个子像一扇门，跪着跟你坐着一般高。你的左手缝在他左肩上，白得扎眼，正攥着他的后领往上提，不许他低头。他自己的左胳膊垂在下面，已经废了。' },
       { if: 'var.h_step == 0', speaker: '古尔赞', text: '我三天没敢睡了。我一睡着，它就自己动。那天夜里我拿皮带捆着它，早上醒过来，皮带散在地上，乌格躺在我旁边，脖子上五个手指印。' },
       { if: 'var.h_step == 0 && !flag.crossed', text: '乌格是他从小一起长大的朋友，缺一颗门牙，唱歌没有一句在调上。你挂在银瀑上的那天夜里，就是乌格替你松了一扣铁链。' },
       { if: 'var.h_step == 0 && flag.crossed', speaker: '古尔赞', text: '乌格是我从小的朋友。他唱歌跑调，跑得很远。你没听过，可惜了。' },
@@ -1074,7 +1074,7 @@ export const SCENES = {
       {
         text: '扑上去抱住那条白胳膊，喊醒古尔赞：它要掐，冲我来！', if: 'var.h_step == 1 && !is.god', effects: ['damage 1d8', 'flag h_x_promise', 'flag gurzan_begged'],
         result: [
-          '它真的冲你来了。它扔下乌什卡，回手掐住你的喉咙，你眼前一黑，听见自己的颈骨响。然后那五根手指自己一根一根地松开了。',
+          '它真的冲你来了。它扔下乌什卡，回手掐住你的喉咙，你眼前一黑，听见自己的颈骨响。然后那五根手指自己松开了。',
           '古尔赞看见的第一样东西，是姐姐脖子上五个紫手指印，跟乌格脖子上的一模一样。他拿自己的头往地上撞，一下比一下重。撞到第三下，乌什卡把手垫了过去。',
           { speaker: '乌什卡', text: '没死。你再撞，我真揍你了。' },
           '那只白手这时候倒老实了。它慢慢爬过来，攥住了你右手的两根指头，像小孩在集市上怕走丢。手是你的，你没有点头送人，鸦王只能趁古尔赞睡着了偷着使。',
@@ -1619,7 +1619,7 @@ export const SCENES = {
       {
         text: '自己伸手把火把掐灭：不用等了', if: 'var.h_step == 1', effects: ['damage 1d4', 'flag h_moot'],
         result: [
-          '你伸出右手，把火苗攥在掌心里。皮肉嗤的一声。六万人一齐吸了一口气，火把一灭，斧子就该落了，你把剩下的时候全让给了它。',
+          '你伸出右手，把火苗攥在掌心里。皮肉嗤的一声。火把一灭，刽子手的斧子就该落下来。本来还能再等小半根火把，你一点也没有给自己留。',
           '斧子没有落。你等了一下，转过身。',
           { text: '你背后站着一排人。', cls: 'blow' },
           '挤得满满当当，肩膀挨着肩膀。古尔赞冲你摇头，是叫你别回头。你一回头，就输了。',
@@ -2163,7 +2163,7 @@ export const SCENES = {
           { if: 'flag.gurzan_hurt', speaker: '古尔赞', text: '他自己说过，喊的是你。你一心软，撒谎就撒得真差。' },
           { if: 'flag.gurzan_hurt', text: '他笑了一下，那点笑还没有收住，拳头已经过来了。' },
           { if: '!flag.gurzan_hurt', text: '他信了。他站在火圈中间，眼睛一下子红了，拿手背擦，越擦越多。' },
-          { if: '!flag.gurzan_hurt', text: '车上的大酋长张了张嘴，看看儿子，又闭上了。他这辈子第一次没有拆穿别人。' },
+          { if: '!flag.gurzan_hurt', text: '车上的大酋长张了张嘴，看看儿子，又闭上了。他最爱拆穿别人，今天他没有。' },
         ],
         goto: 'f_h_01',
       },
@@ -2212,7 +2212,7 @@ export const SCENES = {
         text: '动手：把断肩送过去，骗那只白手打空', if: 'var.h_step == 2 && flag.h_x_bait',
         effects: ['companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
-          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '洛朗教过你：断肩这边没有东西可打，他看见空袖子会忍不住往这边使劲。让他打空。'], enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '洛朗教过你：断肩这边没有东西可打，他看见空袖子会忍不住往这边使劲。让他打空。'], enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'bait', name: '让他打空，趁空勒他脖子', check: { skill: 'acrobatics', dc: 15 },
@@ -2235,7 +2235,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2256,7 +2256,7 @@ export const SCENES = {
         text: '动手：先踩死他的脚，他有三只手，只有两只脚', if: 'var.h_step == 2 && !flag.h_x_bait && flag.h_x_foot',
         effects: ['companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
-          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '洛朗教过你：三只手也好，四只手也好，他只有两只脚。踩死一只，他就使不上劲。'], enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '洛朗教过你：三只手也好，四只手也好，他只有两只脚。踩死一只，他就使不上劲。'], enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'foot', name: '踩住他的脚', check: { skill: 'athletics', dc: 15 },
@@ -2279,7 +2279,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2300,7 +2300,7 @@ export const SCENES = {
         text: '动手：先咬住他锁白手的那圈铁链', if: 'var.h_step == 2 && !flag.h_x_bait && !flag.h_x_foot && flag.h_x_teeth',
         effects: ['companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
-          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '古尔赞拿铁链锁着那只白手，链子的另一头缠在腰上。洛朗教过你：你少一只手，可你还有一张嘴。'], enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '古尔赞拿铁链锁着那只白手，链子的另一头缠在腰上。洛朗教过你：你少一只手，可你还有一张嘴。'], enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'teeth', name: '用牙咬住那圈铁链', check: { skill: 'athletics', dc: 15 },
@@ -2323,7 +2323,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2344,7 +2344,7 @@ export const SCENES = {
         text: '动手：一边打，一边喊他的名字', if: 'var.h_step == 2 && !flag.h_x_bait && !flag.h_x_foot && !flag.h_x_teeth',
         effects: ['companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
-          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '你一只手，他三只。没有什么招数好讲，只有一样他怕：你叫他的名字。'], enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          title: '火圈', intro: ['火圈里只剩你们两个，外加一只谁的话也不听的手。', '你一只手，他三只。没有什么招数好讲，只有一样他怕：你叫他的名字。'], enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'name', name: '喊他的名字', check: { skill: 'persuasion', dc: 15 },
@@ -2362,7 +2362,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2384,7 +2384,7 @@ export const SCENES = {
         effects: ['damage 1d8', 'companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
           title: '火圈', intro: ['你一头撞进他怀里，一只胳膊箍住他的腰。白手抡不开，就拿拳头捶你的后背，捶得你满嘴是血。', { speaker: '古尔赞', text: '别撒手！它够不着你的头！' }],
-          enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'headbutt', name: '拿额头撞他的断牙', check: { skill: 'athletics', dc: 14 },
@@ -2408,7 +2408,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2430,7 +2430,7 @@ export const SCENES = {
         effects: ['rep clans +1', 'companion -ushka', 'companion -belgrak', 'companion -nixee', 'var h_step +1'],
         combat: {
           title: '火圈', intro: ['你当着六万人把铁链扯断，扔出圈外。乌什卡在外面骂你疯了，骂得最难听的那句是兽人话。', '河滩静了一下，然后六万人拿斧柄砸起了盾。二十年来，他们没见过有人嫌对手的手不够多。'],
-          enemies: [{ id: 'gurzan_white', hpMult: 0.3 }],
+          enemies: [{ id: 'gurzan_white', hpMult: 0.17 }],
           specials: [
             {
               id: 'name', name: '喊他的名字', check: { skill: 'persuasion', dc: 15 },
@@ -2449,7 +2449,7 @@ export const SCENES = {
                 { if: "origin == 'corintar'", text: '你背后有人喊了一声，是洛朗的嗓子：“往前冲！她身后有我！”' },
                 { if: "origin == 'corintar'", text: '你一步也没有动。你回过身，把站在圈边的乌什卡扑倒在雪里。一支黑羽箭从你本来该冲到的地方穿了过去，钉在地上直晃。' },
                 { if: "origin == 'corintar'", speaker: '洛朗', text: '这次不是我喊的。' },
-                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。上次你跑开了六步，这次你一步也没有。你爬起来，回到圈里，接着打。' },
+                { if: "origin == 'corintar'", text: '他走进人堆，把学他说话的那个弓手拎了出来。大决斗那天你让人骗得跑开了六步，这次你一步也没有跑。你爬起来，回到圈里，接着打。' },
               ],
             },
             { when: 'foe 30%', text: ['他左脚绊右脚，自己把自己绊倒在你跟前，脸埋在雪里。', { speaker: '古尔赞', text: '快点赢！我按不住它了！' }] },
@@ -2471,7 +2471,7 @@ export const SCENES = {
         result: [
           { speaker: '古尔赞', text: '可他说我不配。' },
           { speaker: '你', text: '配不配，他说了不算。你是他儿子，这个他赖不掉。' },
-          '车上静了一会儿。大酋长第一次没有顶嘴。他把手里的碗放下，又端起来，又放下。',
+          '车上静了一会儿。大酋长没有顶嘴。他把手里的碗放下，又端起来，又放下。',
           '古尔赞用右手撑着膝盖站了起来，把手伸给你，拉你。',
           '他右手还攥着你的手。左边那只白手自己抡圆了，朝你脸上砸了下来。',
         ],
@@ -2490,7 +2490,7 @@ export const SCENES = {
       {
         text: '告诉他：跟我姓', if: 'var.h_step == 3',
         result: [
-          '他抬起头看着你，看了很久，眼圈红了，还是摇了摇头。',
+          '他抬起头看着你，眼圈红了，还是摇了摇头。',
           { speaker: '古尔赞', text: '那我还是别人的。……可是谢谢你肯给。' },
           '乌什卡在圈外骂了一句：“你想得美，他是我们家的。”她骂得很凶，声音却是哑的。他用右手撑着膝盖站起来，伸手拉你。',
           '他右手还攥着你的手。左边那只白手自己抡圆了，朝你脸上砸了下来。',
@@ -2537,7 +2537,7 @@ export const SCENES = {
       },
       {
         text: '松开他', if: 'var.h_step == 0', effects: ['var h_step +1', 'flag f_voice'],
-        result: ['它回过头，摸到古尔赞脖子上那圈锁它的铁链，解开了，放在雪地上，放得很轻。',
+        result: ['它转过去，在古尔赞胸口拍了两下，像哄一个孩子，然后自己去解缝在他肩上的线。断了的线掉在雪里。',
           '它慢慢张开五根手指，摸了摸你的脸。从额头摸到下巴，先左边，再右边，跟你每天早上洗脸一个顺序。',
           '六万人看着一只手认出了它的主人。',
           '你听见古尔赞吸气的声音。他右手抡起斧子，照着自己的左肩砍了下去，连着半条胳膊，把那只手砍了下来。',
@@ -2559,7 +2559,7 @@ export const SCENES = {
       },
       {
         text: '放下', if: 'var.h_step == 0', effects: ['var h_step +1', 'flag f_voice'],
-        result: ['它一根一根松开指头，垂了下去，像干了一天的活，刚到家。过了一会儿，它又自己抬了起来。',
+        result: ['它松开拳头，垂了下去，像干了一天的活，刚到家。过了一会儿，它又自己抬了起来。',
           '它慢慢张开五根手指，摸了摸你的脸。从额头摸到下巴，先左边，再右边，跟你每天早上洗脸一个顺序。',
           '六万人看着一只手认出了它的主人。',
           '你听见古尔赞吸气的声音。他右手抡起斧子，照着自己的左肩砍了下去，连着半条胳膊，把那只手砍了下来。',
@@ -2597,7 +2597,7 @@ export const SCENES = {
         result: [
           '你一只手推车，车还是往左拐，直往人堆里撞。',
           '跪着的第一个人伸出手，替你把轮子扶正了。第二个人也伸了手，第三个，第四个。他们站不起来，可是手还能动，一双一双传过去，车在六万人中间走得笔直。',
-          '你推了五十一天车，今天第一次没有歪。',
+          '这辆车往左歪了五十一天，今天没有歪。',
           '车上有人大骂了一声，骂得全河滩都听见了。',
           { speaker: '大酋长', text: '跪什么跪！裤子都湿了！' },
         ],
@@ -2677,7 +2677,7 @@ export const SCENES = {
           { speaker: '大酋长', text: '透气。' },
         ],
         combat: {
-          title: '鸦王的嘴', intro: ['鸦王提着古尔赞的斧子，不看大酋长，只看你。', { speaker: '古尔赞嘴里的鸦王', text: '一只手的孩子，让开。我跟我儿子说话。' }], enemies: [{ id: 'crow_mouth' }], allies: [{ id: 'korgus_ally' }],
+          title: '鸦王的嘴', intro: ['鸦王提着古尔赞的斧子，不看大酋长，只看你。', { speaker: '古尔赞嘴里的鸦王', text: '一只手的孩子，让开。我跟我儿子说话。' }], enemies: [{ id: 'crow_mouth', hpMult: 1.8 }], allies: [{ id: 'korgus_ally' }],
           beats: [
             {
               when: 'round 2', summon: [{ id: 'orc_berserker', n: 2, name: '跪昏了头的兽人' }], applyParty: { cond: 'slowed', turns: 1 },
@@ -2702,7 +2702,7 @@ export const SCENES = {
           '他站起来，背对着你，拿袖子在脸上抹了一把，说是风大。',
         ],
         combat: {
-          title: '鸦王的嘴', intro: ['鸦王把斧子举了起来，斧刃对着你们两个。', { speaker: '古尔赞嘴里的鸦王', text: '{ta}也配叫你爹？孩子，你的父亲是我。' }], enemies: [{ id: 'crow_mouth' }], allies: [{ id: 'korgus_ally' }],
+          title: '鸦王的嘴', intro: ['鸦王把斧子举了起来，斧刃对着你们两个。', { speaker: '古尔赞嘴里的鸦王', text: '{ta}也配叫你爹？孩子，你的父亲是我。' }], enemies: [{ id: 'crow_mouth', hpMult: 1.8 }], allies: [{ id: 'korgus_ally' }],
           beats: [
             {
               when: 'round 2', summon: [{ id: 'orc_berserker', n: 2, name: '跪昏了头的兽人' }], applyParty: { cond: 'slowed', turns: 1 },
@@ -2726,7 +2726,7 @@ export const SCENES = {
           '他这辈子没有夸过她。乌什卡鼻子一抽，使劲一拽，剑出来了。',
         ],
         combat: {
-          title: '鸦王的嘴', intro: ['鸦王听见了那句夸奖，歪过古尔赞的头，很感兴趣地看着乌什卡。', { speaker: '古尔赞嘴里的鸦王', text: '哦。原来你有女儿。' }, '大酋长的脸一下子变了，一拳砸了过去。'], enemies: [{ id: 'crow_mouth' }], allies: [{ id: 'korgus_ally' }],
+          title: '鸦王的嘴', intro: ['鸦王听见了那句夸奖，歪过古尔赞的头，很感兴趣地看着乌什卡。', { speaker: '古尔赞嘴里的鸦王', text: '哦。原来你有女儿。' }, '大酋长的脸一下子变了，一拳砸了过去。'], enemies: [{ id: 'crow_mouth', hpMult: 1.8 }], allies: [{ id: 'korgus_ally' }],
           beats: [
             {
               when: 'round 2', summon: [{ id: 'orc_berserker', n: 2, name: '跪昏了头的兽人' }], applyParty: { cond: 'slowed', turns: 1 },
@@ -2846,6 +2846,8 @@ export const SCENES = {
       // 第一步
       { if: 'var.h_step == 0', text: '大酋长说，先给我来盆肉，这次谁也别想说我是没吃早饭。' },
       { if: 'var.h_step == 0', text: '太阳快落山了。他盘腿坐在尸车上，怀里抱着一盆肉，嘴里塞得满满的。古尔赞的断臂扎好了，靠着车轮喝汤。' },
+      { if: 'var.h_step == 0', text: '老死语者把剥皮刀举过头顶，朝六万人喊：“圈里最后站着的是{pc}！二十个氏族，从今天起归{ta}！”六万把斧柄一起砸在盾牌上，震得城头往下掉雪。' },
+      { if: 'var.h_step == 0', text: '你赢了，如今你是大酋长。鸦王在古尔赞嘴里散成了一地羽毛，再也没有人替他说话。剩下的几笔账，今天要当众断完。' },
       { if: 'var.h_step == 0', text: '那只白手裹在布里，放在你膝盖上。大酋长吃一口肉，看它一眼。它接回他身上，他就能活过来，天下最能打的兽人，就差你点一下头。他没有问，你也没有说。' },
       { if: 'var.h_step == 0', speaker: '大酋长', text: '把人带上来。我吃完这盆以前断清楚。你说怎么办，就怎么办。' },
       { if: 'var.h_step == 0 && flag.ottrac_held', text: '第一个押上来的是元老奥特拉克。他把裤腿上的泥拍干净，坐在小凳子上，问大酋长胃口好不好。' },
@@ -2897,7 +2899,7 @@ export const SCENES = {
       {
         text: '把三摞信挂在奥特拉克脖子上，叫他去死者家里干活，一家一家还', if: 'var.h_step == 0', effects: ['flag ottrac_jailed', 'var h_step +1'],
         result: [
-          '三摞信拿麻绳串起来，往他脖子上一挂，压得他弯了腰。他这辈子第一次直不起背来。',
+          '三摞信拿麻绳串起来，往他脖子上一挂，压得他弯了腰。他体面了一辈子，这时候背也直不起来了。',
           { speaker: '奥特拉克', text: '要……要走多少家？' },
           '你说，你信里写着呢，碎心者，两千。先从那一家开始。',
           '碎心者的老太太把一只没刷的大锅放在他面前，又递给他一把刷子。他卷起雪白的袖子，手伸进冷水里，哆嗦了一下。大酋长看得很高兴，多添了一块肉。',
@@ -2910,7 +2912,7 @@ export const SCENES = {
         result: [
           { speaker: '洛朗', text: '你没算过？我出了这个河滩，谁都可能杀我。' },
           { speaker: '你', text: '算过。你走你的。河边还缺一个摆渡的，那条河你熟。' },
-          '他愣在那里，像是这辈子第一次算错了账。然后他把那副旧马鞍夹在胳膊下面当拐杖，走了一步，摔了，自己爬起来，又走了一步。乌什卡走过去，把自己的鼓槌塞给他一根，让他撑着。两个人谁也没有看谁。',
+          '他愣在那里，像是算错了一笔账。然后他把那副旧马鞍夹在胳膊下面当拐杖，走了一步，摔了，自己爬起来，又走了一步。乌什卡走过去，把自己的鼓槌塞给他一根，让他撑着。两个人谁也没有看谁。',
           { speaker: '罐子里的科琳', text: '左脚！哦，没有左脚。那就右脚！走快点，我看着呢！' },
           '大酋长笑得呛住了，一块肉掉回了盆里。',
         ],
@@ -3118,7 +3120,7 @@ export const SCENES = {
           '六万人哗地往后退，空出一大片雪地。他把右手背到身后想了想，又拿了出来：“你一只，我一只。公平。”',
         ],
         combat: {
-          title: '欠的那一架', intro: ['大决斗那天，他掐着你的脖子，问你叫什么名字。今天他不用问了。', { speaker: '大酋长', text: '{pc}！来！' }], enemies: [{ id: 'korgus_dead', hpMult: 0.3 }],
+          title: '欠的那一架', intro: ['大决斗那天，他掐着你的脖子，问你叫什么名字。今天他不用问了。', { speaker: '大酋长', text: '{pc}！来！' }], enemies: [{ id: 'korgus_dead', hpMult: 0.2 }],
           beats: [{ when: 'foe 50%', text: ['你一拳打在他胸口那个窟窿旁边，他退了一步，低头看看，眼睛亮了。', { speaker: '大酋长', text: '好！这才像杀过我的！' }] }],
           fleeable: false, noAwe: true,
           win: {
@@ -3226,11 +3228,12 @@ export const SCENES = {
     enter: ['flag fin_h', 'quest q_h done'],
     ending: 'elderlan',
     text: [
-      '灰是乌什卡撒的。风往北吹，吹过白墙，吹到他攻下来的那座城里去了，城里的人关上了窗户。你站在河滩上，只剩一只手，六万人在等你说话。你说：都别站着了，春天还要种地。',
+      '大酋长烧成了灰，鸦王够得着的那只手也烧了，再也没有人能叫兽人去死。六万人归你管，你带着他们去了北边的长者郡，有地，有房子。你在河滩上只说了一句：都别站着了，春天还要种地。',
+      '灰是乌什卡撒的。风吹过白墙，吹到大酋长攻下来的那座城里去了，城里的人关上了窗户。',
       '精灵编年史家加莱尔来问你要一个名字。她的书写到了大决斗那一页，空着一格：大酋长是谁杀的。',
-      '你从断桥那天起，一路要的就是这一句话。现在有人肯写了。',
-      '你没有让她写。六个人类领主出了赏格，要杀大酋长的人的脑袋，她写上你，雪一化，六路兵就到长者郡。你教过大家怎么说。加莱尔问谁，谁都是那一句：“古尔赞杀的。{?flag.gurzan_marshal:喏，就是他。|整条河滩都看见了。}”',
-      { speaker: '你', text: '你记在自己心里就行。反正我知道，他也知道。' },
+      '你从断桥那天起，一路要的就是这一句话。多米尼克当众认了错，六万人都听见了，现在也有人肯写进书里了。',
+      '你自己拿的主意，没有让她写。六个人类领主出了赏格，要杀大酋长的人的脑袋，她写上你，雪一化，六路兵就到长者郡。你教过大家怎么说，往后不管哪个领主派人来问，兽人都是那一句：“古尔赞杀的。{?flag.gurzan_marshal:喏，就是他。|整条河滩都看见了。}”',
+      { speaker: '你', text: '你记在自己心里就行。我的人都知道，他也知道。' },
       { if: 'flag.gurzan_marshal && !flag.h_x_name_bear', text: '史书上写，古尔赞独臂，兽人的新首领。加莱尔问他胳膊怎么没的，他说，写熊咬的。她真的写了。古尔赞管六万人的春耕，锄头已经不拿反了，每天天黑来跟你报一次账，报完了坐着不走，等你留他吃饭。' },
       { if: 'flag.gurzan_marshal && flag.h_x_name_bear', text: '史书上写，古尔赞独臂，兽人的新首领。加莱尔问他胳膊怎么没的，他说，写熊咬的。她问他姓什么，他自己接过笔，写了两个字：熊心。熊字少写一点，他又补上了。古尔赞管六万人的春耕，锄头已经不拿反了。' },
       { if: 'flag.gurzan_free', text: '古尔赞往北走了，没有人知道他在哪里种地。史书照样写着他的名字，六路领主就照着那个名字去北边找，找了一年，什么也没找到。每年开春，你门口会多一袋麦种，袋子上没有写谁送的，扎口的绳子是用牙系的。' },
@@ -3238,9 +3241,13 @@ export const SCENES = {
       { if: 'flag.h_x_blade_dead', text: '碎剑者的女酋长坐在离你最远的那张桌子上。她哥哥是你勒死的，她没有忘。可是春天分地那天有人要动你的房子，第一个拔斧子站到你门口的，是她。' },
       { if: '!flag.h_x_blade_dead', text: '碎剑者的酋长每顿饭都坐在你左手边，替你剥蒜，切肉，端碗。他嫌你吃得慢，又嫌你吃得多。有新来的问他怎么干这个，他说：“我是{ta}左手。”' },
       { if: 'flag.ushka_love', text: '乌什卡搬进了你屋里，搬进来的东西是一把骨刀，一把锤子，一张弓。你夜里翻身，她拿断肩那一边当枕头，说这边正好，不硌人。' },
-      { if: 'flag.laurens_walks && flag.h_drum', text: '血腐阶梯的河边有个拄拐的摆渡人，不收兽人的钱。每年冬天乌什卡去那里敲一次鼓，敲改过第七拍的那一支。他坐在船上从头听到尾。' },
-      { if: 'flag.laurens_walks && !flag.h_drum', text: '血腐阶梯的河边有个拄拐的摆渡人，不收兽人的钱。' },
+      { if: 'flag.laurens_walks && flag.h_drum', text: '洛朗拄着拐杖，在血腐阶梯的河边给人摆渡，不收兽人的钱。每年冬天乌什卡去那里敲一次鼓，敲改过第七拍的那一支。他坐在船上从头听到尾。' },
+      { if: 'flag.laurens_walks && !flag.h_drum', text: '洛朗拄着拐杖，在血腐阶梯的河边给人摆渡，不收兽人的钱。十二个弟兄淹死在那里，他每天从上面划过去。' },
       { if: 'flag.laurens_dead', text: '洛朗埋在血腐阶梯的河边，挨着他那十二个弟兄的空坟。你把十二片铜扣还给了他，一片一片，嵌在石头上。' },
+      { if: 'flag.h_deed_paid && !flag.nixee_cold', text: '科琳答应过妮克西一块地，这笔债你拿一整条街还清了。三百个地精在街下面挖好了洞，洞口挂着牌子，进门收一个铜板。你去串门，她照收，收完了留你吃饭。' },
+      { if: 'flag.nixee_cold', text: '你还欠着妮克西一块地。她在你屋子对面支了个棚子，每天早上当着你的面念一遍欠条，念完了问你早饭吃什么。' },
+      { if: 'flag.h_x_jib_alive', text: '过了年，吉布十八岁了，还给你站岗，见谁都问吃了没有。他如今管着伙房，问完了真的给人盛一碗。' },
+      { if: '!flag.crossed && !flag.belgrak_dead', text: '矮人贝尔格拉克为了护你，瞎了右眼。他回家以前，给长者郡的每间屋子都装了一扇门，挨家挨户试过，从里面从外面都推得开。' },
       { if: 'flag.h_x_slaugh_works', text: '缝尸匠斯劳送完了最后一只手，写了一百一十二张条子。他改行做裤子，生意很好，都是花的。' },
       { if: 'flag.mabug_dead', text: '马布格埋在你家后院。你修好了那辆车，车把上刻着他的名字，刻在抬那头的人扶的地方。' },
       { if: '!flag.mabug_dead', text: '马布格还在推那辆车，如今推的是麦子。他说一袋麦子一百来斤，跟人差不多，就是不骂人，怪闷的。' },

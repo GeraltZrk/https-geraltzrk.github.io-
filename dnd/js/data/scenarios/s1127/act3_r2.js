@@ -146,20 +146,29 @@ const NATH_OUT = [
 
 const PALACE_GATE = ['最后一个人过了桥。三十七座城的旗子涌进巨港城的大街，家家户户开了门，往你们手里塞饼，塞水，塞棍子。', '日升宫的大门自己开了。', '贾赫坐在台阶顶上，朝你招手。他坐的是阿穆的棺材。'];
 
-const VULZIN_DEAL = { speaker: '沃尔津', text: '先说好，大军半夜到。你天黑以前把他杀了，我就带他们回家。你杀不了，我还得接着替他打，我也没有办法。' };
+const NEPHEW_DEAL = { speaker: '沃尔津', text: '大军半夜到。天黑以前你把他杀了，我就带他们回家。这一剑本来该我去砍。我跪了他四十五年，我怕我手软。' };
 
-const VULZIN_OUT = ['沃尔津把枪往桥上一扔，坐了下来，光着一只脚。', { speaker: '沃尔津', text: '我脚疼，我不打了。' }, VULZIN_DEAL];
+const VULZIN_WORD = [
+  { speaker: '你', text: '天黑以前，贾赫死。他死了，你带十万人走。他没死，你亲手来砍我。' },
+  { speaker: '沃尔津', text: '……就到天黑！多一刻我都不等！' },
+];
 
 const VULZIN_NEPHEW_OUT = [
   '沃尔津把自己的披风解下来，裹在埃利扎尔身上。系带打了三次才打上，他的手一直在抖。',
   { speaker: '沃尔津', text: '你娘临死托我照看你。我照看了一个空坟，照看了四十五年。' },
   '他弯腰捡起枪，两只手一掰，折成两截，扔进了河里。',
-  VULZIN_DEAL,
+  NEPHEW_DEAL,
 ];
 
-const VULZIN_LOSE = ['铁链断了半边，桥面斜了过去。你抱住桥栏，看着身边的人一个一个滑进河里，伸手去抓，只抓住了一只鞋。', '你最后一个爬上岸。三百个人没有过来。', '沃尔津勒住马，看着河面，脸色也很难看。他没有再追。'];
+const OVER_THE_RAIL = [
+  '铁环断了。半截铁链像鞭子一样抽回来，桥板塌下去一角。沃尔津翻身上马，要冲回他自己那边。',
+  '你抄起断链子抡圆了，甩出去。链头缠上他的马脖子，绕了两圈。马往前一冲，你往后一坐。',
+  '桥栏咔嚓一声断了。马，人，链子，连你，一起翻了出去。',
+];
+const VULZIN_WIN = ['沃尔津的枪断了，铠甲裂了半边。他打不过你，干脆不打了，跳下马，抢过一把斧子，亲手砍在铁环上。', { speaker: '沃尔津', text: '桥断了，你后面的人就过不来！' }, ...OVER_THE_RAIL];
+const VULZIN_LOSE = ['他的枪杆横着扫过来，把你打趴在桥板上。他跳下马，从你身上跨过去，抢过一把斧子，亲手砍在铁环上。桥面斜了，三十七座城的人一个一个滑进河里，你伸手去抓，只抓住了一只鞋。', ...OVER_THE_RAIL];
 
-const VULZIN_INTRO = ['西军主帅沃尔津骑着马冲上桥来，胡子花白，一脸没睡醒的火气。', { speaker: '沃尔津', text: '我带十万人走了一万里，来给一个死人当差！结果他还没死！' }];
+const VULZIN_INTRO = ['西军主帅沃尔津骑着马冲上桥来，胡子花白，一脸没睡醒的火气。', { speaker: '沃尔津', text: '我带十万人走了一万里，脚都走烂了，来给一个死人当差！结果他还没死！' }];
 
 const VULZIN_CHAIN = [
   {
@@ -185,9 +194,34 @@ const BEAT_NEPHEW = {
 
 const BEAT_BOOT = {
   when: 'foe 50%',
-  applyFoes: { cond: 'slowed', turns: 2 },
-  text: ['打到一半，沃尔津忽然翻身下马，一屁股坐在桥栏上，把左脚的靴子脱了，揉。', { speaker: '沃尔津', text: '等一下，等一下，抽筋了。你们接着打，别管我。' }, '他的枪骑互相看了看，不知道该不该接着打。'],
+  dmgParty: '1d10',
+  applyFoes: { cond: 'exposed', turns: 1 },
+  text: ['你一刀磕开他的枪，踩住枪杆，刀尖顶到了他的胸甲上。', { speaker: '你', text: '贾赫把你当马使。你替他死在这里，他连你叫什么都不会问。' }, { speaker: '沃尔津', text: '我知道！可我替他打了四十五年！今天停手，那四十五年算什么！' }, '他一头撞在你脸上，把枪夺了回去。'],
 };
+
+// f_b_01《再过一次南桥》几个选项共用的结果
+const CHAIN_OK = ['你把链子在腰上绕了两圈，背过身，蹬住桥墩，往后一坐。', '链子绷得像琴弦，嗡嗡地响。三千人从你头顶上跑过去，有人往下掉东西，一只鞋，半块饼，还有人一边跑一边朝你喊谢谢。', '最后一双脚过去了，伽叶在对岸冲你敲了一下锅。你才敢喘气。后面的大队还等着过河，沃尔津的马先冲到了你面前。'];
+const CHAIN_FAIL = ['链子绷住了。你听见咔的一声，以为是链子，低头一看，是自己。断了两根肋骨。', '你没有松。你咬着袖子，一个一个数头顶上过去的人，数到两千多，数乱了，就只管咬着。', '那三千人过去了，后面还有大队。你从链子里爬出来，拿刀撑着站直，沃尔津的马已经到了你面前。'];
+const CHARGE = [{ speaker: '你', text: '顶住！我去让他们停手！' }, '你踩着桥栏往前跑，桥板在脚下一沉一沉的。伽叶举着锅挡在铁环前面，第一个斧手的斧子已经举过了她的头顶。你连人带斧把他撞下了河。', { speaker: '伽叶', text: '我自己能行！' }, { speaker: '你', text: '我知道！锅借我一口！' }, '第二个斧手看见你脸上那两个字，又看见你手里的锅，扔了斧子就跑。'];
+const BACK_DOOR = [
+  '你把纳撒琳那把钥匙扔给瓦拉丹。他点了三百个精灵老兵，从浮桥摸了过去。',
+  '你在桥上一刻一刻地熬。沃尔津的后队突然乱了，有人从宫墙西边的小门里冲出来，见了斧手就砍。',
+  { speaker: '瓦拉丹', text: '沃尔津！老东西！你后面没有人了！' },
+  '沃尔津回头骂了一句，分了一半人回去。',
+];
+const NIGHT_BOLT = [
+  '这座桥归宫门的值守管，你给它上过几年的夜闩。桥板下面藏着一根胳膊粗的铁闩，一放下来，没有链子桥也掉不下去。这件事，西边来的人不知道。',
+  '你翻下桥栏，头朝下吊在桥板下面，箭从你耳朵旁边嗖嗖地过。铁闩锈死了。你一脚，两脚，第三脚把靴子踢掉了，光着脚又是一脚。',
+  '哐当一声，铁闩落进了石槽。桥板稳稳当当地停住了。上面的斧手还在使劲砍，链子断了一根，桥没有动。他们拎着斧子，你看我，我看你。',
+  { speaker: '沃尔津', text: '砍啊！怎么不掉？' },
+];
+const DAMIR_BACK = [
+  '你掏出那只号，使劲吹。三年前在北渡港，你叫水师将军当众说出了他捅的是阿穆，没有杀他。这只号是他那天给你的。',
+  '没有回音。沃尔津在对岸笑出了声。',
+  '然后河湾里有人回了一声号。一条旗舰落了帆，顺水冲过来，一头钻进桥洞，桅杆顶住桥板，咔嚓一声弯成了一张弓。桥不往下沉了。',
+  { speaker: '水师将军', text: '我来了！踩着我的船过！快！它撑不了多久！' },
+  '三千人踩着船楼跑过了河。西军的箭全奔着他去了，他蹲在舵盘后面，抱着脑袋，抖得像筛子，一步也没有挪开。',
+];
 
 const LANCERS_TWO = '两个枪骑跟在他后面，枪尖放平了。';
 const LANCERS_ONE = '他身边只剩下一个枪骑，别的都调头看后面去了。';
@@ -201,8 +235,8 @@ const FIGHT_VULZIN = {
   allies: RIVER_FOLK,
   specials: VULZIN_CHAIN,
   beats: [BEAT_BOOT],
-  win: { goto: 'f_b_02', text: [...VULZIN_OUT, ...PALACE_GATE] },
-  lose: { goto: 'f_b_02', effects: ['damage 2d10'], text: [...VULZIN_LOSE, ...VULZIN_OUT, ...PALACE_GATE] },
+  win: { goto: 'f_b_01', effects: ['var b_hang =1'], text: VULZIN_WIN },
+  lose: { goto: 'f_b_01', effects: ['damage 2d10', 'var b_hang =1'], text: VULZIN_LOSE },
 };
 
 const FIGHT_VULZIN_NEPHEW = {
@@ -214,7 +248,7 @@ const FIGHT_VULZIN_NEPHEW = {
   specials: VULZIN_CHAIN,
   beats: [BEAT_NEPHEW],
   win: { goto: 'f_b_02', text: [...VULZIN_NEPHEW_OUT, ...PALACE_GATE] },
-  lose: { goto: 'f_b_02', effects: ['damage 2d10'], text: [...VULZIN_LOSE, ...VULZIN_OUT, ...PALACE_GATE] },
+  lose: { goto: 'f_b_01', effects: ['damage 2d10', 'var b_hang =1'], text: VULZIN_LOSE },
 };
 
 const FIGHT_VULZIN_ALONE = {
@@ -225,8 +259,8 @@ const FIGHT_VULZIN_ALONE = {
   allies: RIVER_FOLK,
   specials: VULZIN_CHAIN,
   beats: [BEAT_BOOT],
-  win: { goto: 'f_b_02', text: [...VULZIN_OUT, ...PALACE_GATE] },
-  lose: { goto: 'f_b_02', effects: ['damage 2d10'], text: [...VULZIN_LOSE, ...VULZIN_OUT, ...PALACE_GATE] },
+  win: { goto: 'f_b_01', effects: ['var b_hang =1'], text: VULZIN_WIN },
+  lose: { goto: 'f_b_01', effects: ['damage 2d10', 'var b_hang =1'], text: VULZIN_LOSE },
 };
 
 const FIGHT_VULZIN_ALONE_NEPHEW = {
@@ -238,7 +272,7 @@ const FIGHT_VULZIN_ALONE_NEPHEW = {
   specials: VULZIN_CHAIN,
   beats: [BEAT_NEPHEW],
   win: { goto: 'f_b_02', text: [...VULZIN_NEPHEW_OUT, ...PALACE_GATE] },
-  lose: { goto: 'f_b_02', effects: ['damage 2d10'], text: [...VULZIN_LOSE, ...VULZIN_OUT, ...PALACE_GATE] },
+  lose: { goto: 'f_b_01', effects: ['damage 2d10', 'var b_hang =1'], text: VULZIN_LOSE },
 };
 
 const FIGHT_JAHER = {
@@ -1471,7 +1505,7 @@ export const SCENES = {
           '你把下巴抬起来，脖子整个露给她。',
           { speaker: '你', text: '砍。明天贾赫找不着我，就再挑一个。他挑人，挑的都是谁？你猜他下一个让谁出来挡刀？' },
           '刀在你脖子上划开一道口子，停住了。',
-          '她答不出来，因为她知道。那个人今天晚上正睡不着觉。',
+          '她答不出来。贾赫再找人挡刀，第一个轮到的就是她护着的贾埃雷尔，今晚正睡不着觉的那个皇帝。她比谁都清楚。',
           '刀尖慢慢垂下去，扎进了你的枕头。',
           ...NATH_OUT,
         ],
@@ -1608,118 +1642,124 @@ export const SCENES = {
     art: 'load_10',
     loc: '巨港城 · 南桥',
     date: '1137年12月21日晨',
-    first: ['quest q_b stage 4', 'level 10', 'rest long', 'world days =0'],
+    first: ['quest q_b stage 4', 'level 10', 'rest long', 'world days =0', 'var b_hang =0'],
     text: [
-      { text: '余 0 日。第十个冬至。', cls: 'aside' },
-      '铁链正从你手里往外滑，桥上还有三千人。',
-      '桥那头，西军的斧手围着铁环，一斧接一斧地砍。每砍一下，桥板就往下沉一截，桥上的人就叫一声。',
-      '链子一断，桥面翻过去，三千人全得掉进冬天的河里。伽叶也在桥上，背着两口锅，跑在最前面。',
-      { if: '!flag.crossed', text: '同一座桥，同一根链子。上次你一斧砍断它，把贾赫的马队扔进了河里。这次你得让它绷住。' },
-      { if: 'flag.crossed', text: '石柱上有一大块黑印子，苏缇指给你看过。那年有个欠账的盐贩子，拿肩膀在这里顶这根链子，被马踩死了。血一直没有刮干净。' },
-      '领着先锋的是西军主帅沃尔津。他的十万人今天半夜到。他自己带着枪骑先来，要把你堵在河这边，堵到大军进城。',
-      { if: 'flag.b_army', text: '白洪幸的两万人压住了两岸，箭像下雨一样往对岸泼。斧手举着盾，还在砍。' },
-      { if: '!flag.b_army', text: '没有人替你压住对岸，箭都从那边飞过来。' },
-      { if: '!flag.b_folk', text: '河边的火把只来了一半，有些城没有给你开门。来的这一半，一个都没往后退。' },
-      '链子又滑了一截，掌心的皮留在了上面。你的脚后跟已经蹬到了桥墩。',
-      '苏缇扔了旗扑上来，抱住你手里的链子。两个人一起往前滑。',
-      { speaker: '苏缇', text: '我女儿在上面！你敢松手，我先捅死你！' },
-      '后面有人扑通一声跳进了水里。接着又是一声，接着是一片。',
-      { if: 'flag.hecheng_alive', text: '盐贩子何澄领着三十几个同行蹚过来，水没到胸口。他把肩膀塞到链子下面，往上一顶，脸憋成了紫色。' },
-      { if: 'flag.hecheng_alive', speaker: '何澄', text: '上次是你替我砍的！这次我替你顶！说清楚，这趟算利息，那一船盐还欠着！' },
-      { if: '!flag.hecheng_alive', text: '磨刀匠扔了拐，丁婆婆把棉袄一脱，领着坊里几十个人下了水。他们把肩膀塞到链子下面，往上一顶。' },
-      { if: '!flag.hecheng_alive', speaker: '丁婆婆', text: '老娘挑了六十年水，还挑不动它？起！' },
-      { text: '链子不滑了。', cls: 'blow' },
-      '伽叶在桥中间回头看了一眼。所有人都以为她会往回跑。她把锅往背上一甩，一个人朝那排斧手冲了过去。',
-      { speaker: '苏缇', text: '这个死丫头！' },
-      '斧手还在砍。沃尔津的马已经踏上了桥。',
+      { if: 'var.b_hang < 1', text: '余 0 日。第十个冬至。', cls: 'aside' },
+      { if: 'var.b_hang < 1', text: '铁链正从你手里往外滑，桥上还有三千人。' },
+      { if: 'var.b_hang < 1', text: '桥那头，西军的斧手围着铁环，一斧接一斧地砍。每砍一下，桥板就往下沉一截，桥上的人就叫一声。' },
+      { if: 'var.b_hang < 1', text: '链子一断，桥面翻过去，三千人全得掉进冬天的河里。伽叶也在桥上，背着两口锅，跑在最前面。' },
+      { if: 'var.b_hang < 1 && !flag.crossed', text: '同一座桥，同一根链子。六年前你一斧砍断它，把瓦拉丹的马队扔进了河里。这次你得让它绷住。' },
+      { if: 'var.b_hang < 1 && flag.crossed && !flag.hecheng_alive', text: '石柱上有一大块黑印子，苏缇指给你看过。六年前，盐贩子何澄拿肩膀在这里顶这根链子，被马踩死了。血一直没有刮干净。' },
+      { if: 'var.b_hang < 1', text: '领着先锋的是西军主帅沃尔津。他的十万人今天半夜到。他自己带着枪骑先来，要把你堵在河这边，堵到大军进城。' },
+      { if: 'var.b_hang < 1 && flag.b_army', text: '白洪幸的两万人压住了两岸，箭像下雨一样往对岸泼。斧手举着盾，还在砍。' },
+      { if: 'var.b_hang < 1 && !flag.b_army', text: '没有人替你压住对岸，箭都从那边飞过来。' },
+      { if: 'var.b_hang < 1 && !flag.b_folk', text: '河边的火把只来了一半，有些城没有给你开门。来的这一半，一个都没往后退。' },
+      { if: 'var.b_hang < 1', text: '链子又滑了一截，掌心的皮留在了上面。你的脚后跟已经蹬到了桥墩。苏缇扔了旗扑上来，抱住你手里的链子，两个人一起往前滑。' },
+      { if: 'var.b_hang < 1', speaker: '苏缇', text: '我女儿在上面！你敢松手，我先捅死你！' },
+      { if: 'var.b_hang < 1', text: '后面有人扑通一声跳进了水里。接着又是一声，接着是一片。' },
+      { if: 'var.b_hang < 1 && flag.hecheng_alive', text: '是何澄，那个为了躲抓私盐的兵，许了你一船盐、赖到今天没还的盐贩子。他领着三十几个同行蹚过来，把肩膀塞到链子下面，往上一顶，脸憋成了紫色。' },
+      { if: 'var.b_hang < 1 && flag.hecheng_alive', speaker: '何澄', text: '六年前就在这座桥上，马队差点踩死我，是你救的！今天换我替你顶！说清楚，这只算利息，那一船盐我还欠着！' },
+      { if: 'var.b_hang < 1 && !flag.hecheng_alive', text: '磨刀匠扔了拐，丁婆婆把棉袄一脱，领着坊里几十个人下了水。他们把肩膀塞到链子下面，往上一顶。' },
+      { if: 'var.b_hang < 1 && !flag.hecheng_alive', speaker: '丁婆婆', text: '老娘挑了六十年水，还挑不动它？起！' },
+      { if: 'var.b_hang < 1', text: '链子不滑了。', cls: 'blow' },
+      { if: 'var.b_hang < 1', text: '伽叶在桥中间回头看了一眼。所有人都以为她会往回跑。她把锅往背上一甩，一个人朝那排斧手冲了过去。' },
+      { if: 'var.b_hang < 1', speaker: '苏缇', text: '这个死丫头！' },
+      { if: 'var.b_hang < 1', text: '斧手还在砍。沃尔津的马已经踏上了桥。' },
+
+      { if: 'var.b_hang >= 1', text: '你和沃尔津挂在同一根铁链的两头，脚下是冬天的河。' },
+      { if: 'var.b_hang >= 1', text: '链子搭在半截桥栏上，这头缠着你的左手，那头绞在他的腰带里。马已经掉下去了，河面上只冒了几个泡。谁松手，谁砍链子，两个人就一起下去。' },
+      { if: 'var.b_hang >= 1', text: '桥上，你的人和他的枪骑刀对着刀，谁都想先来拉自己人，谁也不敢动。' },
+      { if: 'var.b_hang >= 1', speaker: '沃尔津', text: '你疯了！你也得死！' },
+      { if: 'var.b_hang >= 1', speaker: '你', text: '我知道。' },
+      { if: 'var.b_hang >= 1', text: '他手里还攥着那把斧子，眼睛往链子上瞟。桥栏又裂开一道缝，你们一起往下坠了半尺。' },
+      { if: 'var.b_hang >= 1', text: '他的十万人半夜就到，除了他，没有人喊得住。你要的不是他的命，是他一句话。' },
     ],
     choices: [
       {
         text: '把铁链缠在自己腰里，顶住',
-        if: 'flag.eliz_ours',
+        if: 'var.b_hang < 1 && flag.eliz_ours',
+        once: true,
         check: { skill: 'athletics', dc: 17, mods: [{ if: 'flag.hecheng_alive', n: 2, why: '何澄在下面顶着' }] },
-        ok: {
-          effects: ['world sun -1'],
-          combat: FIGHT_VULZIN_NEPHEW,
-          text: ['你把链子在腰上绕了两圈，背过身，蹬住桥墩，往后一坐。', '链子绷得像琴弦，嗡嗡地响。三千人从你头顶上跑过去，有人往下掉东西，一只鞋，半块饼，还有人一边跑一边朝你喊谢谢。', '最后一双脚过去了，伽叶在对岸冲你敲了一下锅。你才敢喘气。'],
-        },
-        fail: {
-          effects: ['damage 3d10'],
-          combat: FIGHT_VULZIN_NEPHEW,
-          text: ['链子绷住了。你听见咔的一声，以为是链子，低头一看，是自己。断了两根肋骨。', '你没有松。你咬着袖子，一个一个数头顶上过去的人，数到两千多，数乱了，就只管咬着。', '桥空了。你从链子里爬出来，拿刀撑着站直。'],
-        },
+        ok: { effects: ['world sun -1'], combat: FIGHT_VULZIN_NEPHEW, text: CHAIN_OK },
+        fail: { effects: ['damage 3d10'], combat: FIGHT_VULZIN_NEPHEW, text: CHAIN_FAIL },
       },
       {
         text: '把铁链缠在自己腰里，顶住',
-        if: '!flag.eliz_ours',
+        if: 'var.b_hang < 1 && !flag.eliz_ours',
+        once: true,
         check: { skill: 'athletics', dc: 17, mods: [{ if: 'flag.hecheng_alive', n: 2, why: '何澄在下面顶着' }] },
-        ok: {
-          effects: ['world sun -1'],
-          combat: FIGHT_VULZIN,
-          text: ['你把链子在腰上绕了两圈，背过身，蹬住桥墩，往后一坐。', '链子绷得像琴弦，嗡嗡地响。三千人从你头顶上跑过去，有人往下掉东西，一只鞋，半块饼，还有人一边跑一边朝你喊谢谢。', '最后一双脚过去了，伽叶在对岸冲你敲了一下锅。你才敢喘气。'],
-        },
-        fail: {
-          effects: ['damage 3d10'],
-          combat: FIGHT_VULZIN,
-          text: ['链子绷住了。你听见咔的一声，以为是链子，低头一看，是自己。断了两根肋骨。', '你没有松。你咬着袖子，一个一个数头顶上过去的人，数到两千多，数乱了，就只管咬着。', '桥空了。你从链子里爬出来，拿刀撑着站直。'],
-        },
+        ok: { effects: ['world sun -1'], combat: FIGHT_VULZIN, text: CHAIN_OK },
+        fail: { effects: ['damage 3d10'], combat: FIGHT_VULZIN, text: CHAIN_FAIL },
       },
       {
         text: '链子交给扛链的人，带队冲过去砍斧手',
+        if: 'var.b_hang < 1 && flag.eliz_ours',
+        once: true,
         effects: ['rep cities +1'],
-        result: [{ speaker: '你', text: '顶住！我去让他们停手！' }, '你踩着桥栏往前跑，桥板在脚下一沉一沉的。伽叶举着锅挡在铁环前面，第一个斧手的斧子已经举过了她的头顶。你连人带斧把他撞下了河。', { speaker: '伽叶', text: '我自己能行！' }, { speaker: '你', text: '我知道！锅借我一口！' }, '第二个斧手看见你脸上那两个字，又看见你手里的锅，扔了斧子就跑。'],
-        if: 'flag.eliz_ours',
+        result: CHARGE,
         combat: FIGHT_VULZIN_NEPHEW,
       },
       {
         text: '链子交给扛链的人，带队冲过去砍斧手',
+        if: 'var.b_hang < 1 && !flag.eliz_ours',
+        once: true,
         effects: ['rep cities +1'],
-        result: [{ speaker: '你', text: '顶住！我去让他们停手！' }, '你踩着桥栏往前跑，桥板在脚下一沉一沉的。伽叶举着锅挡在铁环前面，第一个斧手的斧子已经举过了她的头顶。你连人带斧把他撞下了河。', { speaker: '伽叶', text: '我自己能行！' }, { speaker: '你', text: '我知道！锅借我一口！' }, '第二个斧手看见你脸上那两个字，又看见你手里的锅，扔了斧子就跑。'],
-        if: '!flag.eliz_ours',
+        result: CHARGE,
         combat: FIGHT_VULZIN,
       },
       {
-        text: '派瓦拉丹带三百人从小门进去，背后捅一下',
-        if: 'flag.b_key && flag.eliz_ours',
-        effects: ['world sun -1'],
-        result: [
-          '你把纳撒琳那把钥匙扔给瓦拉丹。他点了三百个精灵老兵，从浮桥摸了过去。',
-          '你在桥上一刻一刻地熬。沃尔津的后队突然乱了，有人从宫墙西边的小门里冲出来，见了斧手就砍。',
-          { speaker: '瓦拉丹', text: '沃尔津！老东西！你后面没有人了！' },
-          '沃尔津回头骂了一句，分了一半人回去。',
-        ],
+        text: '吹响水师将军给你的那只号',
+        if: 'var.b_hang < 1 && var.b_dm == 3 && flag.eliz_ours',
+        once: true,
+        effects: ['var b_dm =4', 'world sun -1', 'world phoenix -1'],
+        result: DAMIR_BACK,
         combat: FIGHT_VULZIN_ALONE_NEPHEW,
       },
       {
-        text: '派瓦拉丹带三百人从小门进去，背后捅一下',
-        if: 'flag.b_key && !flag.eliz_ours',
-        effects: ['world sun -1'],
-        result: [
-          '你把纳撒琳那把钥匙扔给瓦拉丹。他点了三百个精灵老兵，从浮桥摸了过去。',
-          '你在桥上一刻一刻地熬。沃尔津的后队突然乱了，有人从宫墙西边的小门里冲出来，见了斧手就砍。',
-          { speaker: '瓦拉丹', text: '沃尔津！老东西！你后面没有人了！' },
-          '沃尔津回头骂了一句，分了一半人回去。',
-        ],
+        text: '吹响水师将军给你的那只号',
+        if: 'var.b_hang < 1 && var.b_dm == 3 && !flag.eliz_ours',
+        once: true,
+        effects: ['var b_dm =4', 'world sun -1', 'world phoenix -1'],
+        result: DAMIR_BACK,
         combat: FIGHT_VULZIN_ALONE,
       },
       {
-        text: '冲桥那边喊夜里换岗的口令',
-        tag: '宫门',
-        if: "origin == 'gate' && flag.eliz_ours",
+        text: '派瓦拉丹带三百人从小门进去，背后捅一下',
+        if: 'var.b_hang < 1 && flag.b_key && flag.eliz_ours',
+        once: true,
         effects: ['world sun -1'],
-        result: ['你在这座城守过四年的门。你扯开嗓子，喊的是夜里换岗的口令：“天楼无事！换人歇手！”', '斧手听了一辈子这句话，手比脑子快，斧子一扔，排成一队，转身就往后走。走出十几步，才有人停下来问：“谁喊的？”', '链子保住了。沃尔津气得在马上直拍大腿。'],
+        result: BACK_DOOR,
         combat: FIGHT_VULZIN_ALONE_NEPHEW,
       },
       {
-        text: '冲桥那边喊夜里换岗的口令',
-        tag: '宫门',
-        if: "origin == 'gate' && !flag.eliz_ours",
+        text: '派瓦拉丹带三百人从小门进去，背后捅一下',
+        if: 'var.b_hang < 1 && flag.b_key && !flag.eliz_ours',
+        once: true,
         effects: ['world sun -1'],
-        result: ['你在这座城守过四年的门。你扯开嗓子，喊的是夜里换岗的口令：“天楼无事！换人歇手！”', '斧手听了一辈子这句话，手比脑子快，斧子一扔，排成一队，转身就往后走。走出十几步，才有人停下来问：“谁喊的？”', '链子保住了。沃尔津气得在马上直拍大腿。'],
+        result: BACK_DOOR,
+        combat: FIGHT_VULZIN_ALONE,
+      },
+      {
+        text: '钻到桥板下面，踢下守门人夜里用的铁闩',
+        tag: '宫门',
+        if: "var.b_hang < 1 && origin == 'gate' && flag.eliz_ours",
+        once: true,
+        effects: ['world sun -1', 'damage 1d10'],
+        result: NIGHT_BOLT,
+        combat: FIGHT_VULZIN_ALONE_NEPHEW,
+      },
+      {
+        text: '钻到桥板下面，踢下守门人夜里用的铁闩',
+        tag: '宫门',
+        if: "var.b_hang < 1 && origin == 'gate' && !flag.eliz_ours",
+        once: true,
+        effects: ['world sun -1', 'damage 1d10'],
+        result: NIGHT_BOLT,
         combat: FIGHT_VULZIN_ALONE,
       },
       {
         text: '这一仗我不打了，抬上阿穆回家（故事到此结束）',
+        if: 'var.b_hang < 1',
         goto: 'end_home',
         effects: ['flag walked_away', 'flag home_f'],
         result: [
@@ -1732,10 +1772,83 @@ export const SCENES = {
       {
         text: '走到旗杆下面，喊他的名字',
         tag: '神',
-        if: 'is.god',
+        if: 'var.b_hang < 1 && is.god',
         goto: 'gd_b_01',
         effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_a3', 'flag gd_from_f'],
         result: ['你松开链子，链子自己停在了半空。斧手砍下去，斧子崩成了两半。', '你从桥上走过去，沃尔津的马给你让路，沃尔津也给你让路。你走到日升宫的旗杆下面，抬起头，喊了一声贾赫的名字。', '宫里有人把椅子碰倒了，跑着出来的。'],
+      },
+      {
+        text: '你砍，我们俩一起下去。你停手，天黑前我给你结果',
+        if: 'var.b_hang >= 1',
+        goto: 'f_b_02',
+        effects: ['damage 2d10', 'var b_hand =1'],
+        result: [
+          '沃尔津举着斧子，看着你缠在链子上的那只左手。链子越勒越紧，咔的一声，断了一根手指。又是一声。',
+          '你没有松。你也没有喊，就那么看着他。',
+          { speaker: '沃尔津', text: '你要什么！你说！' },
+          ...VULZIN_WORD,
+          '斧子从他手里掉了下去，过了很久，下面才响了一声。两边的人一起扑上来，把你们俩拽回了桥上。',
+          '苏缇拿剪刀撬了半天，才把链子从你手上撬下来。这只手往后再也握不紧东西了。沃尔津坐在旁边看着，一声不吭地撕了自己的披风，扔给她包。',
+          ...PALACE_GATE,
+        ],
+      },
+      {
+        text: '松开链子，抱住他一起跳进河里',
+        if: 'var.b_hang >= 1',
+        check: { skill: 'athletics', dc: 17, alt: ['acrobatics'] },
+        ok: { goto: 'f_b_02', effects: ['damage 1d10', 'rep legion +1'], text: [
+          '你荡过去，薅住他的胡子，松了手。两个人一起砸进了冬天的河里。',
+          '他一身铁甲，沉得像块石头。你憋着气，一条一条割断他的甲带，拽着胡子把他拖出了水面。',
+          { speaker: '沃尔津', text: '你、你先把我扔下来，又捞我干什么！' },
+          { speaker: '你', text: '你欠我一条命了。拿十万人来还。' },
+          ...VULZIN_WORD,
+          '他趴在河滩上直哆嗦，靴子里倒出来半条河。他的枪骑蹲在岸边看着他，没有一个人再去捡枪。',
+          ...PALACE_GATE,
+        ] },
+        fail: { goto: 'f_b_02', effects: ['damage 3d10'], text: [
+          '你们砸进了河里。冷得像有人拿锤子敲你的胸口，你喝了两口水，什么也看不见了。',
+          '你是让鱼叉钩着领子拖上来的，断了两根肋骨。旁边躺着沃尔津，丁婆婆骑在他肚子上，苏缇的剪刀顶着他的喉咙。',
+          { speaker: '苏缇', text: '你的人动一下，我就剪一下。' },
+          '你爬过去，牙齿磕得咯咯响，把那句话跟他说完了。',
+          ...VULZIN_WORD,
+          ...PALACE_GATE,
+        ] },
+      },
+      {
+        text: '冲桥上的枪骑喊：想回家的，把枪扔下来！',
+        if: 'var.b_hang >= 1',
+        check: { skill: 'persuasion', dc: 16, alt: ['performance'], mods: [{ if: 'flag.b_army', n: 2, why: '两万白洪幸兵的箭对着他们' }] },
+        ok: { goto: 'f_b_02', effects: ['rep legion +2'], text: [
+          '桥上静了一下。有个枪骑忽然喊：“我闺女都三岁了！我走的时候，她还没生！”',
+          '第一杆枪从桥上掉下来，擦着你的耳朵落进河里。接着是第二杆，第三杆，像下雨一样。',
+          '沃尔津仰着头看，看着看着，举斧子的那条胳膊慢慢垂了下来。他带了这些人一辈子，今天才知道他们早就不想打了。',
+          ...VULZIN_WORD,
+          '第一个伸手来拉你的，就是那个有闺女的枪骑。',
+          ...PALACE_GATE,
+        ] },
+        fail: { goto: 'f_b_02', effects: ['damage 2d10'], text: [
+          '有个枪骑朝你捅了一枪，扎穿了你的肩膀，把你钉在桥桩上。',
+          '你疼得眼前发黑，低头看了看，笑了。',
+          { speaker: '你', text: '好了，这下我掉不下去了。你呢？' },
+          '沃尔津那头的链子猛地往下一滑。他扔了斧子，两只手一起抓，指甲都翻了。',
+          ...VULZIN_WORD,
+          '他一答应，两边的人才敢扑上来，先拽他，再拔枪。',
+          ...PALACE_GATE,
+        ] },
+      },
+      {
+        text: '松开手，站在半空里，拎住他的领子',
+        tag: '神',
+        if: 'var.b_hang >= 1 && is.god',
+        goto: 'f_b_02',
+        effects: ['world fear +2', 'world sun -1'],
+        result: [
+          '你松了手，没有往下掉。你在半空里走了两步，拎住沃尔津的后领，像拎一只鸡。斧子从他手里滑了下去。',
+          '桥上的枪骑一个一个跪下了。',
+          ...VULZIN_WORD,
+          '他说完，低头看了看脚下，又小声补了一句：“……能不能先把我放下来？”',
+          ...PALACE_GATE,
+        ],
       },
     ],
   },
@@ -1759,8 +1872,12 @@ export const SCENES = {
       { if: '!flag.b_steps && !flag.b_down', text: '三十七城的人挤满了广场，抬头看着你们俩。' },
       { if: '!flag.b_steps && !flag.b_down', speaker: '你', text: '你再说一遍。' },
       { if: '!flag.b_steps && !flag.b_down', speaker: '贾赫', text: '我要找个人替我挨刀，个子得跟我差不多。挑人的是尚衣局的沈缄，把你们养大的那个。他挑的是你。' },
-      { if: '!flag.b_steps && !flag.b_down', text: '你想起那天夜里，你睡得很死。早上起来，椅子上的衣服没有了。' },
-      { if: '!flag.b_steps && !flag.b_down', text: '阿穆在门外听见了。他没有叫醒你。他把你的衣服穿在自己身上，对沈缄说：“我去。”', cls: 'reveal' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'gate'", text: '你想起那天夜里。贾赫来敲宫门，借走了你的号衣，赏了你一杯酒。酒里下了药，你一觉睡到天亮。' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'court'", text: '你想起那年冬天。你把自己的厚袍捎给了阿穆，领口绣着你的名字。宫里召你进宫的文书，你从来没有收到过。' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'river'", text: '你想起那天夜里。阿穆在船上把你的棉袄扒下来，自己穿上，说：“你歇着，我替你去领。”他说宫里要发赏钱。' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'gate'", text: '阿穆在门外听见了。他没有叫醒你。他把你的号衣穿在自己身上，对沈缄说：“我去。”', cls: 'reveal' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'court'", text: '阿穆在门外听见了。他把召你的文书藏了起来，把你的厚袍穿在自己身上，对沈缄说：“我去。”', cls: 'reveal' },
+      { if: "!flag.b_steps && !flag.b_down && origin == 'river'", text: '阿穆在门外听见了。根本没有赏钱，他骗了你。他穿着你的棉袄，对沈缄说：“我去。”', cls: 'reveal' },
       { if: '!flag.b_steps && !flag.b_down && party.zhulin', text: '朱林在你身后开了口，嗓子是哑的。当年第七刀是他捅的。' },
       { if: '!flag.b_steps && !flag.b_down && party.zhulin', speaker: '朱林', text: '我捅的时候，他一声都没喊。我还想，这皇帝真硬气。' },
       { if: '!flag.b_steps && !flag.b_down && !party.zhulin', text: '你想起捅第七刀的朱林说过的话：他一声都没喊。' },
@@ -1770,12 +1887,16 @@ export const SCENES = {
       { if: '!flag.b_steps && !flag.b_down', text: '你骂了他四年。你当他开门放刺客，当他自己跑了，每年冬至挨完鞭子，就对着空屋子骂他。' },
       { if: '!flag.b_steps && !flag.b_down', speaker: '贾赫', text: '对，就是这个脸色。这样打起来才有意思。' },
       { if: '!flag.b_steps && !flag.b_down && flag.b_doc', text: '宫门上面，瓦妮展开了那张洒了墨的纸，一个字一个字往下念，全城都听得见：“死者阿穆，十七岁，伤十九处。先帝贾赫，没有死。”' },
+      { if: '!flag.b_steps && !flag.b_down && var.b_dm >= 3', text: '人群后面有个哑嗓子喊了起来，是水师将军。三年前你在北渡港放了他一命，叫他到宫门口来，当着全城再认一遍。他来了。' },
+      { if: '!flag.b_steps && !flag.b_down && var.b_dm >= 3', speaker: '水师将军', text: '第十一刀是我捅的！他叫阿穆！他喊疼，我听见了，我还是捅了！' },
       { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead', text: '有人从你身边走了过去，是瑟兰，捅第十九刀的那个精灵。他拔出剑，往台阶上走。' },
       { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead', speaker: '瑟兰', text: '他断气以前，让我别告诉你。我憋了十年。' },
-      { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead', speaker: '瑟兰', text: '我们十二个将军，一人捅了他一刀。那十一个都不肯还，我替他们还。' },
+      { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead && var.b_dm < 3', speaker: '瑟兰', text: '我们十二个将军，一人捅了他一刀。那十一个都不肯还，我替他们还。' },
+      { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead && var.b_dm >= 3', speaker: '瑟兰', text: '我们十二个将军，一人捅了他一刀。敢当众认的只有他一个，剩下的都不肯还，我替他们还。' },
       { if: '!flag.b_steps && !flag.b_down && !flag.seran_dead', text: '他打不过贾赫。他自己也知道。' },
       { if: 'flag.b_steps && !flag.b_down', text: '贾赫甩掉剑上的血，看着你，两只眼睛亮得吓人。' },
       { if: 'flag.b_steps && !flag.b_down', speaker: '贾赫', text: '好了，闲人走开。该我们了。' },
+      { if: 'var.b_hand >= 1 && !flag.b_down && flag.b_steps', text: '你的左手还缠着沃尔津的披风，五根手指握不拢。你拿右手去摸刀。' },
       { if: '!flag.b_steps && !flag.b_down && flag.seran_dead', speaker: '贾赫', text: '问完了？那动手吧。我等了十年了。' },
       { if: 'flag.b_down', text: '贾赫躺在台阶最下面，胳膊折了，一身的雪。没有人扶他。' },
       { if: 'flag.b_down', text: '太阳已经偏西了。三十七座城的人围成一圈，中间空出一块地方，刚好够站两个人。' },
@@ -1993,8 +2114,8 @@ export const SCENES = {
           text: [
             { speaker: '你', text: '你练了三十多遍，就用今天这一次。倒下去，躺好，别动。半夜从小门走。' },
             '他抱着那件血衣，摸着上面的洞，摸了很久。',
-            { speaker: '贾埃雷尔', text: '旗倒了，我还算是我自己拿的主意吗？' },
-            { speaker: '你', text: '活着，也是个主意。' },
+            { speaker: '贾埃雷尔', text: '我说过不降。我把旗留给你，自己跑了，这还叫不降吗？' },
+            { speaker: '你', text: '旗是我抢走的，不是你降的。你去活着就行。' },
             '他走到旗杆前面，当着宫门外几千双眼睛，往后一倒，倒得又惨又好看。外面轰的一声，全信了。',
             '这件衣服害死过一个人，今天放走了一个。',
           ],

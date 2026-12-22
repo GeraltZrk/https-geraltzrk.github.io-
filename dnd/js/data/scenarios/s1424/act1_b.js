@@ -125,7 +125,7 @@ const RINGOFF_16 = {
   ],
 };
 const FIGHT_16 = (intro, two, win) => ({
-  title: '东墙镇', intro: [...intro, ...CHIEF_16], enemies: [{ id: 'rot_chief' }, { id: 'warg_rider', n: 2 }], rounds: 6, fleeable: false,
+  title: '东墙镇', intro: [...intro, ...CHIEF_16], enemies: [{ id: 'rot_chief', hpMult: 1.2 }, { id: 'warg_vet', n: 2, hpMult: 0.8 }], rounds: 6, fleeable: false,
   beats: [{ when: 'round 2', text: two }, RINGOFF_16],
   win: { goto: 'a1_16', text: win },
   lose: {
@@ -168,7 +168,7 @@ const FIGHT_17 = (raiders) => ({
     s('卢西安', '我比武……从来没有赢过。'),
     s('你', '今天不比武。今天打架。'),
   ],
-  enemies: [{ id: 'siegebreaker_guard' }, { id: 'orc_raider', n: raiders }], allies: [{ id: 'man_at_arms', name: '卢西安' }], rounds: 5, fleeable: false,
+  enemies: [{ id: 'siegebreaker_vet' }, { id: 'orc_vet', n: raiders, hpMult: 0.8 }], allies: [{ id: 'man_at_arms', name: '卢西安' }], rounds: 5, fleeable: false,
   beats: [{
     when: 'round 3',
     text: [
@@ -215,7 +215,7 @@ const MAD_19 = {
   ],
 };
 const FIGHT_19 = (intro, guards, win, extra = {}) => ({
-  title: '愚猎谷', intro: [...intro, ...SAVED_19], enemies: [{ id: 'siegebreaker_guard', n: guards }, { id: 'hookpole_orc' }],
+  title: '愚猎谷', intro: [...intro, ...SAVED_19], enemies: [{ id: 'siegebreaker_vet', n: guards, hpMult: 0.9 }, { id: 'hookpole_vet' }],
   ...(extra.allies ? { allies: extra.allies } : {}), rounds: 6, fleeable: false, beats: [MAD_19],
   win: { goto: 'a1_19', text: win },
   lose: {
@@ -809,7 +809,7 @@ export const SCENES = {
             '笑声没了。',
             '里凯恩解下披风，往地上一摔。他的扈从也跟着拔了剑，两个人一左一右朝你围过来。',
           ],
-          enemies: [{ id: 'knight', name: '里凯恩' }, { id: 'knight', name: '元帅的扈从', hpMult: 0.7 }], allies: [{ id: 'bell_gang', n: 2 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'knight_vet', name: '里凯恩' }, { id: 'knight_vet', name: '元帅的扈从', hpMult: 0.7 }], allies: [{ id: 'bell_gang', n: 2 }], rounds: 4, fleeable: false,
           beats: [{
             when: 'round 2',
             text: [

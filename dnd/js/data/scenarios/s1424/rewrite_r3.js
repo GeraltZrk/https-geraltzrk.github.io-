@@ -263,7 +263,7 @@ export const SCENES = {
           '你往右一摆。两千匹马跟着你往右一拐，全灌进了旁边那条死谷，一头扎到底。科拉琳德在坡上把手都快挥断了，没有一个人回头看她。',
         ],
           combat: { title: '她来拆', intro: '死谷口还剩下最后几个。他们离得近，看清了披风里那张脸，勒住马，拔了剑。你和里凯恩一左一右，把谷口堵上了。',
-            enemies: [{ id: 'griffon_knight' }, { id: 'knight', n: 2 }], allies: [{ id: 'ricain_ally' }], rounds: 6,
+            enemies: [{ id: 'griffon_knight' }, { id: 'knight_vet', n: 2 }], allies: [{ id: 'ricain_ally' }], rounds: 6,
             fleeable: false, beats: [{ when: 'round 2', text: ['狮鹫骑士从半空扎下来，掀开面甲，冲着谷里两千个同伴大喊。乌霍蹲在石头后面，给你学他的样子。', { speaker: '狮鹫骑士', text: '那是假的！她的人从来不笑！' }, '你扭头一看，三十六个聋兵站成一排，全咧着嘴。'] }, { when: 'round 3', text: [{ if: 'flag.caero_back', text: '一个瘦高个从石头上跳了下去，抱住了狮鹫的脖子。是凯罗，他本来就是骑士，知道狮鹫哪里最怕痒。狮鹫歪着翅膀，一头栽进了草里。' }, { if: '!flag.caero_back', text: '佩林把蓝披风甩上去，正好蒙住狮鹫的头。狮鹫歪着翅膀转了两圈，一头栽进了草里。骑士摔下来，第一句话你看懂了：我的鸟！' }, '里凯恩拿剑面抽在一个骑士的屁股上，把他抽进了谷里。那是他亲自教出来的学生。'] }], win: { goto: 'rw_l_03', text: [
               '最后一个骑士被你拎着后领扔进了谷里。你一脚踹掉垫木，滚石一块压着一块砸下来，把死谷封得严严实实。尘土落定，两千个骑士牵着马，在里面一圈一圈地转，一个都没有死。',
               '科拉琳德码了一夜的石头，是拿来堵死十万兽人的，全用来堵了她自己的兵。山谷两头从此敞着，坡下那四千三百个孩子，往哪边都跑得出去。',
@@ -281,7 +281,7 @@ export const SCENES = {
           '你打的是“吃饭”。前两排愣了愣，真的下了马，有人已经在解干粮袋。后面的收不住，连人带马撞上来，两千个人滚成一团，顺着斜坡全滑进了旁边那条死谷。',
         ],
           combat: { title: '她来拆', intro: '有几个骑士没有饿到那个份上。他们从人堆里爬出来，看看手里的饼，看看你，把饼一扔，拔了剑。',
-            enemies: [{ id: 'griffon_knight' }, { id: 'knight', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6,
+            enemies: [{ id: 'griffon_knight' }, { id: 'knight_vet', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6,
             fleeable: false, beats: [{ when: 'round 2', text: ['狮鹫骑士从半空扎下来，掀开面甲，冲着谷里两千个同伴大喊。乌霍蹲在石头后面，给你学他的样子。', { speaker: '狮鹫骑士', text: '那是假的！她的人从来不笑！' }, '你扭头一看，三十六个聋兵站成一排，全咧着嘴。'] }, { when: 'round 3', text: [{ if: 'flag.caero_back', text: '一个瘦高个从石头上跳了下去，抱住了狮鹫的脖子。是凯罗，他本来就是骑士，知道狮鹫哪里最怕痒。狮鹫歪着翅膀，一头栽进了草里。' }, { if: '!flag.caero_back', text: '佩林把蓝披风甩上去，正好蒙住狮鹫的头。狮鹫歪着翅膀转了两圈，一头栽进了草里。骑士摔下来，第一句话你看懂了：我的鸟！' }, '里凯恩拿剑面抽在一个骑士的屁股上，把他抽进了谷里。那是他亲自教出来的学生。'] }], win: { goto: 'rw_l_03', text: [
               '最后一个骑士被你拎着后领扔进了谷里。你一脚踹掉垫木，滚石一块压着一块砸下来，把死谷封得严严实实。尘土落定，两千个骑士牵着马，在里面一圈一圈地转，一个都没有死。',
               '科拉琳德码了一夜的石头，是拿来堵死十万兽人的，全用来堵了她自己的兵。山谷两头从此敞着，坡下那四千三百个孩子，往哪边都跑得出去。',
@@ -301,7 +301,7 @@ export const SCENES = {
           { speaker: '里凯恩', if: '!flag.ricain_night && flag.ricain_dug', text: '你把我从土里挖出来的。这次换我挖个坑，请他们下去。' },
           { speaker: '里凯恩', if: '!flag.ricain_night && !flag.ricain_dug', text: '手怎么摆？左？我现在举的是左吗？' },
           '他腰一挺，跑到了最前面。骑士们从小看着这个背影长大，想都没想就跟了上去。两千匹马跟着他，一口气冲进了旁边的死谷。最后几个骑士在谷口勒住了马，他们看见元帅在哭。',
-        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
+        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight_vet', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
           beats: [{ when: 'round 2', text: ['狮鹫骑士从半空扎下来，掀开面甲，冲着谷里两千个同伴大喊。乌霍蹲在石头后面，给你学他的样子。', { speaker: '狮鹫骑士', text: '那是假的！她的人从来不笑！' }, '你扭头一看，三十六个聋兵站成一排，全咧着嘴。'] }, { when: 'round 3', text: [{ if: 'flag.caero_back', text: '一个瘦高个从石头上跳了下去，抱住了狮鹫的脖子。是凯罗，他本来就是骑士，知道狮鹫哪里最怕痒。狮鹫歪着翅膀，一头栽进了草里。' }, { if: '!flag.caero_back', text: '佩林把蓝披风甩上去，正好蒙住狮鹫的头。狮鹫歪着翅膀转了两圈，一头栽进了草里。骑士摔下来，第一句话你看懂了：我的鸟！' }, '里凯恩拿剑面抽在一个骑士的屁股上，把他抽进了谷里。那是他亲自教出来的学生。'] }], win: { goto: 'rw_l_03', text: [
               '最后一个骑士被你拎着后领扔进了谷里。你一脚踹掉垫木，滚石一块压着一块砸下来，把死谷封得严严实实。尘土落定，两千个骑士牵着马，在里面一圈一圈地转，一个都没有死。',
               '科拉琳德码了一夜的石头，是拿来堵死十万兽人的，全用来堵了她自己的兵。山谷两头从此敞着，坡下那四千三百个孩子，往哪边都跑得出去。',
@@ -320,7 +320,7 @@ export const SCENES = {
           '三十七个人散开，一起跳，一起摇。你什么都听不见，只看见两千匹马同时竖起耳朵，翻着白眼往后坐。三路人撞成了一路，满坡都是蹶子和尘土，谁也看不见科拉琳德在哪里。',
           '佩林爬到最高的石头上，披着蓝披风，收着小指，往旁边的死谷一指。两千个人松了口气，全跟着去了。',
           '坡下的营地也乱了。十万兽人也听见了铃，科尔古斯捂着耳朵站起来，朝你这边走了三步，自己拿拳头把自己砸得坐了回去。他撑不到天黑了。',
-        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
+        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight_vet', n: 3 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
           beats: [
             { when: 'round 1', applyFoes: { cond: 'dazed', turns: 1 }, text: '最后几个骑士的马还在原地打转。你又摇了一下，马把骑士甩进了草里。' },
             { when: 'round 2', text: ['狮鹫骑士从半空扎下来，掀开面甲，冲着谷里两千个同伴大喊。乌霍蹲在石头后面，给你学他的样子。', { speaker: '狮鹫骑士', text: '那是假的！她的人从来不笑！' }, '你扭头一看，三十六个聋兵站成一排，全咧着嘴。'] },
@@ -344,7 +344,7 @@ export const SCENES = {
           '你六岁的时候，科拉琳德抱你坐在马鞍前面，拿着你的手教你：往左，往右，停。那时候你手小，她就把自己的小指收起来，说这样咱们俩一样。',
           '你跑到队伍最前面，收起小指，举起右手，跟她一模一样。连她的副官都冲你敬了个礼。你往右一摆，两千匹马拐进了旁边的死谷。',
           '科拉琳德在坡上看着。她的手举到一半，自己放下了。谷口剩下最后两个认得你的骑士，拔出了剑。',
-        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight', n: 2 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
+        ], enemies: [{ id: 'griffon_knight' }, { id: 'knight_vet', n: 2 }], allies: [{ id: 'ricain_ally' }], rounds: 6, fleeable: false,
           beats: [{ when: 'round 2', text: ['狮鹫骑士从半空扎下来，掀开面甲，冲着谷里两千个同伴大喊。乌霍蹲在石头后面，给你学他的样子。', { speaker: '狮鹫骑士', text: '那是假的！她的人从来不笑！' }, '你扭头一看，三十六个聋兵站成一排，全咧着嘴。'] }, { when: 'round 3', text: [{ if: 'flag.caero_back', text: '一个瘦高个从石头上跳了下去，抱住了狮鹫的脖子。是凯罗，他本来就是骑士，知道狮鹫哪里最怕痒。狮鹫歪着翅膀，一头栽进了草里。' }, { if: '!flag.caero_back', text: '佩林把蓝披风甩上去，正好蒙住狮鹫的头。狮鹫歪着翅膀转了两圈，一头栽进了草里。骑士摔下来，第一句话你看懂了：我的鸟！' }, '里凯恩拿剑面抽在一个骑士的屁股上，把他抽进了谷里。那是他亲自教出来的学生。'] }], win: { goto: 'rw_l_03', text: [
               '最后一个骑士被你拎着后领扔进了谷里。你一脚踹掉垫木，滚石一块压着一块砸下来，把死谷封得严严实实。尘土落定，两千个骑士牵着马，在里面一圈一圈地转，一个都没有死。',
               '科拉琳德码了一夜的石头，是拿来堵死十万兽人的，全用来堵了她自己的兵。山谷两头从此敞着，坡下那四千三百个孩子，往哪边都跑得出去。',
@@ -405,7 +405,7 @@ export const SCENES = {
             { if: '!flag.l_son', speaker: '古鲁克', text: '替我儿子。他在下面，你们别踩着他。' },
             '副将的眼睛一点一点红了。他把盾又举了起来。',
           ],
-          enemies: [{ id: 'siegebreaker_guard', n: 3 }],
+          enemies: [{ id: 'siegebreaker_elite', n: 3 }],
           allies: [{ id: 'gurukk_ally' }],
           rounds: 5,
           fleeable: false,
@@ -592,7 +592,7 @@ export const SCENES = {
           '她躺在那里笑了。',
           { speaker: '科拉琳德', text: '四十个人里，你学得最慢。' },
         ],
-          combat: { title: '舌头', intro: '她拿刀柄一撑，翻身坐了起来，刀尖对着你脖子上那圈锯了一半的铁。', enemies: [{ id: 'coralinde', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
+          combat: { title: '舌头', intro: '她拿刀柄一撑，翻身坐了起来，刀尖对着你脖子上那圈锯了一半的铁。', enemies: [{ id: 'coralinde_last', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
             beats: [
               { when: 'round 1', applyFoes: { cond: 'prone', turns: 1 }, text: '她的右腿使不上劲，第一下没有站起来。' },
               { when: 'round 3', text: '她一刀砍偏，砍断了一颗龙牙。那颗牙有半人高，从你们两个中间掉了下去。你们都低头去看，很久，才看见它在谷底砸起一小团灰。' },
@@ -613,7 +613,7 @@ export const SCENES = {
           '你矮身抢进去，她等的就是这一下。她抓住你的手腕一转身，你的脸就撞在了龙牙上，嘴里全是血和铁锈味。',
           { speaker: '科拉琳德', text: '四十个人，都先用这招。' },
         ],
-          combat: { title: '舌头', intro: '你扶着龙牙爬起来，吐掉嘴里的血。她没有追，她退了半步，把后背让给了悬崖，好盯住你的脚。', enemies: [{ id: 'coralinde', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
+          combat: { title: '舌头', intro: '你扶着龙牙爬起来，吐掉嘴里的血。她没有追，她退了半步，把后背让给了悬崖，好盯住你的脚。', enemies: [{ id: 'coralinde_last', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
             beats: [{ when: 'round 3', text: '她一刀砍偏，砍断了一颗龙牙。那颗牙有半人高，从你们两个中间掉了下去。你们都低头去看，很久，才看见它在谷底砸起一小团灰。' }, { when: 'foe 50%', text: ['她一只手按着肋下，血从指头缝里往外冒。她冲你喊，喊得满脸是泪。', { speaker: '科拉琳德', text: '让开！我不想推你下去！' }, { if: 'is.god', text: '她一刀扎在铃上。铃没有碎，刀化成了水，从她指缝里往下滴。她看着自己空了的手。' }] }], win: { goto: 'rw_l_04', text: [
               '她的右腿先撑不住了。她往后一滑，从断了的龙牙中间掉了出去，一只手扒住龙下巴，挂在了一百多尺的半空里。',
               '你顾不上她。你抓起锯子，对着自己脖子上那圈铁来回地拉，火星子烫得你直咧嘴。最后一下，铁圈断成两半，掉在脚边。你戴了一路的铃，躺在你手心里。',
@@ -631,7 +631,7 @@ export const SCENES = {
           '你退到龙喉咙口，拿后背把那只钩子挡得严严实实，两条胳膊抱住头。她的刀落下来，一下，两下，三下。你没有还手，你只是不走。',
           { speaker: '科拉琳德', text: '让开！你这样会死的！' },
           '第四刀砍下来以前，她先喘了一口气。她五十岁了，瘸着一条腿，爬了一下午的山。',
-        ], enemies: [{ id: 'coralinde', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
+        ], enemies: [{ id: 'coralinde_last', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 1', applyFoes: { cond: 'weakened', turns: 2 }, text: '她的刀慢了。你看见她握刀的手在抖，虎口上全是砍在铁圈上震出来的血。' },
             { when: 'round 3', text: '她一刀砍偏，砍断了一颗龙牙。那颗牙有半人高，从你们两个中间掉了下去。你们都低头去看，很久，才看见它在谷底砸起一小团灰。' },
@@ -655,7 +655,7 @@ export const SCENES = {
           '她的嘴张开，又合上。那双算了一辈子死人的眼睛往坡下看了一眼。坡下有个兽人女人正把孩子往自己袍子里塞，怕自己等会儿疯了，先咬到他。',
           { speaker: '科拉琳德', text: '来不及问了。' },
           '刀还是砍了下来，可是慢了半拍。你先动了手。',
-        ], enemies: [{ id: 'coralinde', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
+        ], enemies: [{ id: 'coralinde_last', hpMult: 1.6 }], rounds: 6, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [{ when: 'round 3', text: '她一刀砍偏，砍断了一颗龙牙。那颗牙有半人高，从你们两个中间掉了下去。你们都低头去看，很久，才看见它在谷底砸起一小团灰。' }, { when: 'foe 50%', text: ['她一只手按着肋下，血从指头缝里往外冒。她冲你喊，喊得满脸是泪。', { speaker: '科拉琳德', text: '让开！我不想推你下去！' }, { if: 'is.god', text: '她一刀扎在铃上。铃没有碎，刀化成了水，从她指缝里往下滴。她看着自己空了的手。' }] }], win: { goto: 'rw_l_04', text: [
               '她的右腿先撑不住了。她往后一滑，从断了的龙牙中间掉了出去，一只手扒住龙下巴，挂在了一百多尺的半空里。',
               '你顾不上她。你抓起锯子，对着自己脖子上那圈铁来回地拉，火星子烫得你直咧嘴。最后一下，铁圈断成两半，掉在脚边。你戴了一路的铃，躺在你手心里。',
@@ -1676,7 +1676,9 @@ export const SCENES = {
         result: [
           "你把东西一样一样放在她面前。她刚放下的那把短刀，是照着你的手打的。她给过你的那条蓝披风，你一直没舍得扔。",
           { speaker: '你', text: '你救过我一命。我把你想杀的人，一遍一遍全拨回来了。清了。' },
-          '你转身就走。走出去很远，她在你背后喊了一声。{?origin == \'eye\':她喊的是你的小名，你小时候跑太远，她就站在马场门口这么喊你。|她喊的是你的名字，不是罪名，也不是绰号，是{pc}。}',
+          '你转身就走。走出去很远，她在你背后喊了一声。',
+          { if: "origin == 'eye'", text: '她喊的是你的小名，你小时候跑太远，她就站在马场门口这么喊你。' },
+          { if: "origin != 'eye'", text: '她喊的是你的名字，不是罪名，也不是绰号，是{pc}。' },
           '你没有回头，举起手，朝后面摆了摆。',
         ] },
       { text: '拿起铲子，替托马尔把坑填平', tag: '边军', if: "flag.x_gd_l_05_cora && origin == 'march'", goto: 'gd_l_end',

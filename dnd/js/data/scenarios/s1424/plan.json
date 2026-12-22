@@ -2,6 +2,7 @@
  "scenes": [
   "p_march_01",
   "p_march_02",
+  "p_march_02b",
   "p_march_03",
   "p_march_04",
   "p_march_05",
@@ -31,6 +32,7 @@
   "a1_08",
   "a1_09",
   "a1_10",
+  "a1_10b",
   "a1_11",
   "a1_12",
   "a1_13",
@@ -111,7 +113,9 @@
   "f_m_04",
   "end_m",
   "rw_m_01",
+  "rw_m_01b",
   "rw_m_02",
+  "rw_m_02b",
   "rw_m_03",
   "rw_m_04",
   "rw_m_05",
@@ -135,6 +139,7 @@
   "a2l_10",
   "a2l_11",
   "a2l_12",
+  "a2l_12b",
   "a2l_13",
   "a3l_01",
   "a3l_02",
@@ -168,6 +173,7 @@
   "prologues_a.js": [
    "p_march_01",
    "p_march_02",
+   "p_march_02b",
    "p_march_03",
    "p_march_04",
    "p_march_05",
@@ -200,7 +206,8 @@
    "a1_07",
    "a1_08",
    "a1_09",
-   "a1_10"
+   "a1_10",
+   "a1_10b"
   ],
   "act1_b.js": [
    "a1_11",
@@ -259,6 +266,7 @@
    "a2l_10",
    "a2l_11",
    "a2l_12",
+   "a2l_12b",
    "a2l_13"
   ],
   "act3_r1.js": [
@@ -326,7 +334,9 @@
   ],
   "rewrite_r2.js": [
    "rw_m_01",
+   "rw_m_01b",
    "rw_m_02",
+   "rw_m_02b",
    "rw_m_03",
    "rw_m_04",
    "rw_m_05",
@@ -859,6 +869,14 @@
   "x_gd_l_05_bed",
   "x_gd_l_05_ear",
   "x_gd_l_05_cora",
-  "fin_newword"
+  "fin_newword",
+  "x_a1_01_east",
+  "x_a3k04_chain",
+  "x_a3l_07_girl",
+  "x_rw_l_01_toes",
+  "x_rw_l_02_early",
+  "x_rw_l_03_fingers",
+  "x_rw_l_03_hand",
+  "x_rw_l_04_coradeaf"
  ]
 }

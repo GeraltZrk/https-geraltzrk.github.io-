@@ -28,7 +28,7 @@ export const ENEMIES = {
     hp: 30, ac: 13, init: 1, saves: S(2, 1, 2, 0, 0, 0), xp: 75, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '撬棍', hit: 5, dmg: '1d6+2', type: 'bludgeoning', multi: 2, weight: 3 },
+      { name: '撬棍', hit: 6, dmg: '1d8+3', type: 'bludgeoning', multi: 2, weight: 3 },
     ],
   },
   s1751_chamber_guard: {
@@ -37,19 +37,19 @@ export const ENEMIES = {
     hp: 35, ac: 14, init: 0, saves: S(3, 0, 3, -2, 0, -2), xp: 100, ai: 'brute',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '石臂', hit: 5, dmg: '1d8+3', type: 'bludgeoning', multi: 1, weight: 3, text: '{name}的残轴咯吱响了一声，石臂抡了过来。' },
-      { name: '残轴横扫', dmg: '2d6+2', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 12, half: true } }, recharge: 5, minRound: 2, text: '{name}的上半身整个转了一圈。' },
+      { name: '石臂', hit: 6, dmg: '1d10+4', type: 'bludgeoning', multi: 2, weight: 3, text: '{name}的残轴咯吱响了一声，石臂抡了过来。' },
+      { name: '残轴横扫', dmg: '3d6+2', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 12, half: true } }, recharge: 5, minRound: 2, text: '{name}的上半身整个转了一圈。' },
     ],
   },
   s1751_drill_raider: {
     id: 's1751_drill_raider', name: '盗庙团枪手', en: 'Temple Raider Gunman', type: 'humanoid', level: 4,
     desc: '盗庙团里拿火绳枪的人，替钻机守路。离得远就开枪，凑近了拔短刃。',
-    hp: 35, ac: 14, init: 2, saves: S(1, 3, 2, 1, 1, 0), xp: 150, ai: 'cunning',
+    hp: 35, ac: 15, init: 2, saves: S(1, 3, 2, 1, 1, 0), xp: 150, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '火绳枪', hit: 5, dmg: '1d8+3', type: 'piercing', multi: 1, weight: 3, text: '{name}吹了吹火绳，端起枪来。' },
+      { name: '火绳枪', hit: 6, dmg: '1d10+4', type: 'piercing', multi: 2, weight: 3, text: '{name}吹了吹火绳，端起枪来。' },
       { name: '近身短刃', hit: 5, dmg: '1d6+2', type: 'slashing', multi: 2, weight: 2 },
-      { name: '霰弹', dmg: '2d6', type: 'piercing', aoe: { save: { abil: 'dex', dc: 12, half: true } }, recharge: 6, minRound: 2, text: '{name}往枪管里塞了一把碎铁，朝人堆放了一枪。' },
+      { name: '霰弹', dmg: '3d6', type: 'piercing', aoe: { save: { abil: 'dex', dc: 12, half: true } }, recharge: 6, minRound: 2, text: '{name}往枪管里塞了一把碎铁，朝人堆放了一枪。' },
     ],
   },
   s1751_chain_acolyte: {
@@ -59,7 +59,7 @@ export const ENEMIES = {
     resist: [], immune: [], traits: {},
     attacks: [
       { name: '血索', hit: 6, dmg: '2d6+3', type: 'necrotic', multi: 1, lifesteal: true, weight: 2, text: '{name}甩出锁链，链节一下子红了。' },
-      { name: '锁链抽打', hit: 6, dmg: '2d6+3', type: 'bludgeoning', multi: 2, weight: 3 },
+      { name: '锁链抽打', hit: 7, dmg: '2d8+4', type: 'bludgeoning', multi: 2, weight: 3 },
       { name: '收链', dmg: '2d6', type: 'necrotic', aoe: { save: { abil: 'con', dc: 13, half: true } }, recharge: 5, minRound: 2, text: '{name}把锁链往回一收，近处的人都觉得身上一冷。' },
     ],
   },
@@ -69,7 +69,7 @@ export const ENEMIES = {
     hp: 60, ac: 15, init: 2, saves: S(2, 3, 3, 1, 3, 1), xp: 300, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '长矛', hit: 6, dmg: '2d6+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '长矛', hit: 7, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3 },
     ],
   },
   s1751_blood_priest: {
@@ -115,13 +115,42 @@ export const ENEMIES = {
   },
   // ---- 新本子的杂兵（ROUTES.md 第 8.1 节）
   s1751_temple_guard: {
-    id: 's1751_temple_guard', name: '庙丁', en: 'Temple Bailiff', type: 'humanoid', level: 2,
+    id: 's1751_temple_guard', name: '庙丁', en: 'Temple Bailiff', type: 'humanoid', level: 1,
     desc: '天楼高庙看门抓人的差役，铁盔短刀，见钱办事。抓不到人回去要挨板子，所以追得很紧。',
-    hp: 14, ac: 13, init: 1, saves: S(2, 1, 1, 0, 0, 0), xp: 50, ai: 'cunning',
+    hp: 11, ac: 12, init: 1, saves: S(2, 1, 1, 0, 0, 0), xp: 30, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '短刀', hit: 4, dmg: '1d6+2', type: 'slashing', multi: 1, weight: 3, text: '{name}矮着身子，一刀朝腿上砍来。' },
-      { name: '甩绳套', hit: 4, dmg: '1d4', type: 'bludgeoning', apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 11 } }, recharge: 5, weight: 1, text: '{name}甩出套人的绳圈。' },
+      { name: '短刀', hit: 3, dmg: '1d6+1', type: 'slashing', multi: 1, weight: 3, text: '{name}矮着身子，一刀朝腿上砍来。' },
+      { name: '甩绳套', hit: 3, dmg: '1d3', type: 'bludgeoning', apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 11 } }, recharge: 5, weight: 1, text: '{name}甩出套人的绳圈。' },
+    ],
+  },
+  s1751_provost: {
+    id: 's1751_provost', name: '宪兵', en: 'Camp Provost', type: 'humanoid', level: 1,
+    desc: '龙令大营里管抓人的兵。平时抓醉鬼，今晚奉命抓教过自己的老兵。',
+    hp: 12, ac: 12, init: 1, saves: S(2, 1, 1, 0, 0, 0), xp: 30, ai: 'brute',
+    resist: [], immune: [], traits: {},
+    attacks: [
+      { name: '腰刀', hit: 3, dmg: '1d6+1', type: 'slashing', multi: 1, weight: 3, text: '{name}把刀举过头顶，劈了下来。' },
+      { name: '盾牌拍人', hit: 3, dmg: '1d4', type: 'bludgeoning', recharge: 5, weight: 1, text: '{name}拿盾牌往前一拍。' },
+    ],
+  },
+  s1751_knifeman: {
+    id: 's1751_knifeman', name: '刀手', en: 'Hired Knifeman', type: 'humanoid', level: 1,
+    desc: '陆承礼花钱雇的人，在饭铺里装吃面的客人。',
+    hp: 14, ac: 12, init: 1, saves: S(2, 1, 1, 0, 0, 0), xp: 40, ai: 'brute',
+    resist: [], immune: [], traits: {},
+    attacks: [
+      { name: '短刀', hit: 4, dmg: '1d6+1', type: 'slashing', multi: 1, weight: 3, text: '{name}踩着凳子扑过来，一刀砍下。' },
+    ],
+  },
+  s1751_knife_waiter: {
+    id: 's1751_knife_waiter', name: '跑堂的', en: 'The Waiter with a Knife', type: 'humanoid', level: 2,
+    desc: '陆承礼派来的刺客头子，搭着抹布，袖子里藏着刀。',
+    hp: 28, ac: 13, init: 3, saves: S(1, 3, 1, 1, 1, 0), xp: 100, ai: 'cunning',
+    resist: [], immune: [], traits: {},
+    attacks: [
+      { name: '袖里刀', hit: 4, dmg: '1d6+2', type: 'piercing', multi: 1, weight: 3, text: '{name}抹布一甩，刀从袖子里滑了出来。' },
+      { name: '捅后腰', hit: 4, dmg: '2d6+2', type: 'piercing', recharge: 6, minRound: 2, weight: 2, text: '{name}矮身绕到背后，照着后腰就是一刀。' },
     ],
   },
   s1751_cen_ally: {
@@ -139,8 +168,28 @@ export const ENEMIES = {
     hp: 32, ac: 14, init: 1, saves: S(3, 1, 2, 0, 1, 0), xp: 150, ai: 'brute',
     resist: [], immune: [], traits: { packTactics: true },
     attacks: [
-      { name: '长矛', hit: 5, dmg: '1d8+3', type: 'piercing', multi: 1, weight: 3, text: '{name}跟着旁边的人一起迈步，长矛捅了过来。' },
-      { name: '盾撞', hit: 5, dmg: '1d6+2', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 12 } }, recharge: 5, weight: 1, text: '{name}把盾往前一顶。' },
+      { name: '长矛', hit: 6, dmg: '1d8+4', type: 'piercing', multi: 1, weight: 3, text: '{name}跟着旁边的人一起迈步，长矛捅了过来。' },
+      { name: '盾撞', hit: 6, dmg: '1d8+3', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 12 } }, recharge: 5, weight: 1, text: '{name}把盾往前一顶。' },
+    ],
+  },
+  s1751_temple_veteran: {
+    id: 's1751_temple_veteran', name: '老庙兵', en: 'Veteran Temple Soldier', type: 'humanoid', level: 6,
+    desc: '陆承礼从九座庙里挑出来的老兵，专守天楼高庙，下手比一般庙兵狠得多。',
+    hp: 50, ac: 15, init: 2, saves: S(4, 2, 3, 0, 1, 0), xp: 250, ai: 'brute',
+    resist: [], immune: [], traits: { packTactics: true },
+    attacks: [
+      { name: '长矛', hit: 7, dmg: '1d10+4', type: 'piercing', multi: 2, weight: 3, text: '{name}不喊不叫，跟旁边的人一起迈步，长矛捅了过来。' },
+      { name: '盾撞', hit: 7, dmg: '2d6+3', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, recharge: 5, weight: 1, text: '{name}把盾往前一顶。' },
+    ],
+  },
+  s1751_dragon_cavalry: {
+    id: 's1751_dragon_cavalry', name: '龙令马队', en: 'Command Cavalry', type: 'humanoid', level: 8,
+    desc: '诺里科身边的精锐，跟她打了二十年仗，到今天也没有想过军令可以不照办。',
+    hp: 85, ac: 17, init: 2, saves: S(4, 2, 4, 1, 2, 1), xp: 500, ai: 'brute',
+    resist: [], immune: [], traits: { packTactics: true },
+    attacks: [
+      { name: '马刀', hit: 8, dmg: '2d8+5', type: 'slashing', multi: 2, weight: 3, text: '{name}催马冲到跟前，马刀从上往下劈。' },
+      { name: '纵马撞人', dmg: '4d6', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 14, half: true } }, recharge: 6, minRound: 2, text: '{name}一夹马肚子，连人带马撞了过来。' },
     ],
   },
   s1751_temple_captain: {
@@ -149,7 +198,7 @@ export const ENEMIES = {
     hp: 35, ac: 14, init: 1, saves: S(4, 1, 3, 0, 1, 2), xp: 150, ai: 'brute',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '大刀', hit: 5, dmg: '1d10+3', type: 'slashing', multi: 1, weight: 3, text: '{name}吼了一声，抡圆了大刀。' },
+      { name: '大刀', hit: 6, dmg: '1d10+4', type: 'slashing', multi: 2, weight: 3, text: '{name}吼了一声，抡圆了大刀。' },
       { name: '喊人敲钟', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, minRound: 2, weight: 2, text: '{name}扯着嗓子喊：敲钟！都给我上来！' },
     ],
   },
@@ -159,8 +208,8 @@ export const ENEMIES = {
     hp: 50, ac: 15, init: 3, saves: S(1, 4, 2, 2, 2, 0), xp: 250, ai: 'cunning',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '窄刀', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 1, weight: 3, text: '{name}没有出声，刀已经到了。' },
-      { name: '黑石灯笼', dmg: '2d6', type: 'necrotic', aoe: { save: { abil: 'con', dc: 13, half: true } }, apply: { cond: 'dazed', turns: 1 }, recharge: 5, minRound: 2, text: '{name}举起灯笼，灯是黑的，照到的人胸口都闷了一下。' },
+      { name: '窄刀', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3, text: '{name}没有出声，刀已经到了。' },
+      { name: '黑石灯笼', dmg: '3d6', type: 'necrotic', aoe: { save: { abil: 'con', dc: 13, half: true } }, apply: { cond: 'dazed', turns: 1 }, recharge: 5, minRound: 2, text: '{name}举起灯笼，灯是黑的，照到的人胸口都闷了一下。' },
     ],
   },
   s1751_tomb_tiger: {
@@ -169,7 +218,7 @@ export const ENEMIES = {
     hp: 65, ac: 15, init: 2, saves: S(4, 2, 4, -3, 1, -2), xp: 350, ai: 'brute',
     resist: ['slashing'], immune: ['poison'], traits: {}, condImmune: ['frightened', 'poisoned'],
     attacks: [
-      { name: '石爪', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3, text: '{name}的爪子在地砖上刮出四道沟。' },
+      { name: '石爪', hit: 7, dmg: '2d6+4', type: 'slashing', multi: 3, weight: 3, text: '{name}的爪子在地砖上刮出四道沟。' },
       { name: '借墙一扑', hit: 6, dmg: '3d6+3', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, recharge: 5, weight: 2, text: '墙转了过来，{name}从墙后面扑出来。' },
     ],
   },
@@ -189,7 +238,7 @@ export const ENEMIES = {
     hp: 85, ac: 15, init: 0, saves: S(5, 0, 4, 0, 1, 1), xp: 500, ai: 'brute',
     resist: [], immune: [], traits: {},
     attacks: [
-      { name: '拳头', hit: 7, dmg: '2d8+4', type: 'bludgeoning', multi: 2, weight: 3, text: '{name}说了声对不住，一拳砸下来。' },
+      { name: '拳头', hit: 8, dmg: '2d10+5', type: 'bludgeoning', multi: 2, weight: 3, text: '{name}说了声对不住，一拳砸下来。' },
       { name: '跺脚', dmg: '3d6', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 14, half: true } }, recharge: 6, minRound: 2, text: '{name}喊了一声“您站稳”，一脚跺在地上。' },
     ],
   },
@@ -199,7 +248,7 @@ export const ENEMIES = {
     hp: 90, ac: 16, init: 2, saves: S(4, 2, 4, 1, 2, 1), xp: 600, ai: 'cunning',
     resist: [], immune: [], traits: { packTactics: true },
     attacks: [
-      { name: '长枪', hit: 7, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3, text: '{name}一声不响地刺了过来。' },
+      { name: '长枪', hit: 8, dmg: '2d8+5', type: 'piercing', multi: 3, weight: 3, text: '{name}一声不响地刺了过来。' },
       { name: '排枪', dmg: '3d6', type: 'piercing', aoe: { save: { abil: 'dex', dc: 14, half: true } }, recharge: 6, minRound: 2, text: '{name}举手，身后的人放了一排枪。' },
     ],
   },
@@ -219,21 +268,21 @@ export const ENEMIES = {
   s1751_harimar_host: {
     id: 's1751_harimar_host', name: '借身的诃利秣', en: 'Harimar in a Borrowed Body', type: 'humanoid', level: 6,
     desc: '开国的老虎皇帝诃利秣穿着别人的身子。他不知道疼，招式全是教过你的那几招。把他打出去，那个人就能醒。',
-    hp: 120, ac: 16, init: 4, saves: S(4, 4, 5, 3, 3, 4), xp: 1000, ai: 'cunning',
+    hp: 150, ac: 16, init: 4, saves: S(4, 4, 5, 3, 3, 4), xp: 1000, ai: 'cunning',
     resist: [], immune: [], traits: { boss: true }, condImmune: ['frightened', 'poisoned', 'bleeding'],
     attacks: [
-      { name: '教过你的那一剑', hit: 7, dmg: '2d6+4', type: 'slashing', multi: 2, weight: 3, text: '{name}歪着头，只用右眼看着你，照教你的样子刺了一剑。' },
-      { name: '掐脖子', hit: 7, dmg: '2d6+4', type: 'bludgeoning', apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 14 } }, recharge: 5, weight: 2, text: '{name}丢了剑，伸手来掐喉咙。' },
-      { name: '喊死人的名字', dmg: '3d6', type: 'psychic', aoe: { save: { abil: 'wis', dc: 14, half: true } }, recharge: 5, minRound: 2, text: '{name}用你认识的人的嗓子，叫了一声你的名字。' },
+      { name: '教过你的那一剑', hit: 9, dmg: '3d6+6', type: 'slashing', multi: 3, weight: 3, text: '{name}歪着头，只用右眼看着你，照教你的样子刺了一剑。' },
+      { name: '掐脖子', hit: 8, dmg: '4d6+5', type: 'bludgeoning', apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 14 } }, recharge: 5, weight: 2, text: '{name}丢了剑，伸手来掐喉咙。' },
+      { name: '喊死人的名字', dmg: '6d6', type: 'psychic', aoe: { save: { abil: 'wis', dc: 14, half: true } }, recharge: 5, minRound: 2, text: '{name}用你认识的人的嗓子，叫了一声你的名字。' },
     ],
   },
   s1751_guard_general: {
     id: 's1751_guard_general', name: '索曾·狮裔', en: 'Sozeng Lionborn', type: 'humanoid', level: 8,
     desc: '京里亲军的统领。铠甲穿得整整齐齐，里面的人烂了一个月。诃利秣还穿着他，使一杆长枪。',
-    hp: 185, ac: 17, init: 2, saves: S(5, 2, 5, 2, 2, 3), xp: 1800, ai: 'brute',
+    hp: 210, ac: 17, init: 2, saves: S(5, 2, 5, 2, 2, 3), xp: 1800, ai: 'brute',
     resist: ['necrotic'], immune: ['poison'], traits: { boss: true }, condImmune: ['frightened', 'poisoned', 'bleeding'],
     attacks: [
-      { name: '长枪', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3, text: '{name}的胳膊发出不对劲的响声，枪尖还是稳稳到了。' },
+      { name: '长枪', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 3, weight: 3, text: '{name}的胳膊发出不对劲的响声，枪尖还是稳稳到了。' },
       { name: '枪杆横扫', dmg: '4d8', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 15, half: true } }, recharge: 5, minRound: 2, text: '{name}抡开枪杆扫了一圈，掉下来两片甲。' },
       { name: '捡起胳膊接着打', heal: '3d8+4', uses: 1, minRound: 3, weight: 2, text: '{name}弯腰捡起自己的左胳膊，按回了肩膀上。' },
     ],
@@ -263,33 +312,33 @@ export const ENEMIES = {
   s1751_harimar: {
     id: 's1751_harimar', name: '诃利秣', en: 'Harimar', type: 'undead', level: 10,
     desc: '烟州的开国皇帝，三米高的老虎，左眼是空的。他在自己的椅子上坐了一千六百年，靠吃守灯人的命活着。他最怕的就是死。',
-    hp: 280, ac: 18, init: 3, saves: S(7, 3, 7, 5, 4, 6), xp: 3600, ai: 'brute',
+    hp: 360, ac: 18, init: 3, saves: S(7, 3, 7, 5, 4, 6), xp: 3600, ai: 'brute',
     resist: ['necrotic', 'cold'], immune: ['poison'], traits: { boss: true }, condImmune: ['frightened', 'poisoned', 'charmed'],
     attacks: [
-      { name: '虎爪', hit: 9, dmg: '2d10+5', type: 'slashing', multi: 2, weight: 3, text: '{name}一爪拍下来，石板裂成了两半。' },
-      { name: '点名', dmg: '3d8', type: 'psychic', aoe: { save: { abil: 'int', dc: 16, half: true } }, apply: { cond: 'dazed', turns: 1 }, recharge: 5, minRound: 2, text: '{name}挨个叫你们的名字：“到了没有？”没忍住答应的人，手脚就不听自己的了。' },
-      { name: '再给朕一年', hit: 9, dmg: '2d10+5', type: 'necrotic', lifesteal: true, recharge: 5, minRound: 2, weight: 2, text: '{name}抓住你的胳膊不放：“就一年。你给朕一年。”' },
+      { name: '虎爪', hit: 9, dmg: '2d10+5', type: 'slashing', multi: 3, weight: 3, text: '{name}一爪拍下来，石板裂成了两半。' },
+      { name: '点名', dmg: '5d8', type: 'psychic', aoe: { save: { abil: 'int', dc: 16, half: true } }, apply: { cond: 'dazed', turns: 1 }, recharge: 5, minRound: 2, text: '{name}挨个叫你们的名字：“到了没有？”没忍住答应的人，手脚就不听自己的了。' },
+      { name: '再给朕一年', hit: 9, dmg: '4d10+5', type: 'necrotic', lifesteal: true, recharge: 5, minRound: 2, weight: 2, text: '{name}抓住你的胳膊不放：“就一年。你给朕一年。”' },
     ],
   },
   s1751_kasira_river: {
     id: 's1751_kasira_river', name: '吞了烟河的希纳加', en: 'Kasira Who Drank the River', type: 'giant', level: 10,
     desc: '希纳加把整条烟河的龙吞进了肚子，长到五丈高。炮弹打进去，跟着水一起从他身上漏出来。',
-    hp: 300, ac: 17, init: 0, saves: S(9, 0, 8, 3, 4, 5), xp: 3600, ai: 'brute',
+    hp: 380, ac: 17, init: 0, saves: S(9, 0, 8, 3, 4, 5), xp: 3600, ai: 'brute',
     resist: ['bludgeoning', 'cold'], immune: [], traits: { boss: true }, condImmune: ['frightened', 'prone'],
     attacks: [
-      { name: '一脚踩下来', hit: 9, dmg: '2d10+5', type: 'bludgeoning', multi: 2, weight: 3, text: '{name}抬起脚，天黑了一下。' },
-      { name: '跪下', dmg: '3d8', type: 'psychic', aoe: { save: { abil: 'str', dc: 16, half: true } }, apply: { cond: 'prone', turns: 1 }, recharge: 5, minRound: 2, text: '{name}说：“跪下。”两边河岸上的人全跪了，你的膝盖也在往下弯。' },
-      { name: '合嘴一咬', hit: 9, dmg: '3d10+5', type: 'piercing', recharge: 5, minRound: 2, weight: 2, text: '{name}低下头，两排牙合了下来。' },
+      { name: '一脚踩下来', hit: 9, dmg: '2d10+5', type: 'bludgeoning', multi: 3, weight: 3, text: '{name}抬起脚，天黑了一下。' },
+      { name: '跪下', dmg: '4d8', type: 'psychic', aoe: { save: { abil: 'str', dc: 16, half: true } }, apply: { cond: 'prone', turns: 1 }, recharge: 5, minRound: 2, text: '{name}说：“跪下。”两边河岸上的人全跪了，你的膝盖也在往下弯。' },
+      { name: '合嘴一咬', hit: 9, dmg: '4d10+5', type: 'piercing', recharge: 5, minRound: 2, weight: 2, text: '{name}低下头，两排牙合了下来。' },
     ],
   },
   s1751_hekong: {
     id: 's1751_hekong', name: '赫孔·象裔', en: 'Hekong Elephantborn', type: 'humanoid', level: 10,
     desc: '大元帅派来的特使，骑在战象上喝茶，枪打得极准。他腰上挂着血锁的总钥匙，拧一下，一里地以内戴锁的人全倒。',
-    hp: 260, ac: 18, init: 3, saves: S(5, 4, 6, 4, 4, 4), xp: 3600, ai: 'cunning',
+    hp: 300, ac: 18, init: 3, saves: S(5, 4, 6, 4, 4, 4), xp: 3600, ai: 'cunning',
     resist: [], immune: [], traits: { boss: true }, condImmune: ['frightened', 'prone'],
     attacks: [
-      { name: '长管火枪', hit: 9, dmg: '2d10+5', type: 'piercing', multi: 2, weight: 3, text: '{name}放下茶杯，瞄了瞄，扣了扳机。又一面旗掉了下来。' },
-      { name: '战象冲撞', dmg: '4d8', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 16, half: true } }, recharge: 5, minRound: 2, text: '{name}拿脚后跟磕了磕，战象低着头冲了过来。' },
+      { name: '长管火枪', hit: 10, dmg: '2d10+6', type: 'piercing', multi: 3, weight: 3, text: '{name}放下茶杯，瞄了瞄，扣了扳机。又一面旗掉了下来。' },
+      { name: '战象冲撞', dmg: '6d8', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 16, half: true } }, recharge: 5, minRound: 2, text: '{name}拿脚后跟磕了磕，战象低着头冲了过来。' },
       { name: '拧一下钥匙', hit: 9, dmg: '2d10', type: 'necrotic', apply: { cond: 'prone', turns: 1, save: { abil: 'con', dc: 16 } }, recharge: 5, weight: 2, text: '{name}摸出总钥匙，拧了半圈，满地都是铁箍收紧的声音。' },
     ],
   },

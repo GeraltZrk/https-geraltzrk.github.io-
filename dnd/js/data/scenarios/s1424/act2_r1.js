@@ -143,7 +143,7 @@ export const SCENES = {
             '三千人挤成一团，跟着旗跑了起来。一个黑皮亲卫横着斧子挡住了路，两头座狼从坡上扑下来。',
             { speaker: '黑皮亲卫', text: '我昨天给你让过路。今天不让了。' },
           ],
-          enemies: [{ id: 'siegebreaker_guard' }, { id: 'warg_rider', n: 2 }],
+          enemies: [{ id: 'siegebreaker_vet' }, { id: 'warg_vet', n: 2 }],
           rounds: 5,
           fleeable: false,
           beats: [{
@@ -217,7 +217,7 @@ export const SCENES = {
               '兽人涌上来了。骑士们这才想起来该砍谁，可是队伍已经散了。一个黑皮亲卫踩着地上的人，直奔你的铃来。',
               { speaker: '黑皮亲卫', text: '我昨天给你让过路。今天不让了。' },
             ],
-            enemies: [{ id: 'siegebreaker_guard' }, { id: 'warg_rider', n: 2 }],
+            enemies: [{ id: 'siegebreaker_vet' }, { id: 'warg_vet', n: 2 }],
             rounds: 5,
             fleeable: false,
             beats: [{
@@ -431,7 +431,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '你先。你小。' },
             '你使足了劲，一拳打在他肚子上，疼的是你自己的手腕。',
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 1', applyParty: { cond: 'shielded', turns: 1 }, text: [
               { speaker: '凯罗', text: '看他的脚！左脚先落地，拳头才到！' },
@@ -483,7 +483,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '能！自己爬起来就算站着，爬多久我都等。你先，你小。' },
             '你一拳打在他肋下，他身子都没晃，低头看了看你打的那个地方，点点头。',
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 2', text: [
               '第一拳你没看清，人已经坐在了地上。你坐着想了想，看见的只有他那只左脚，左脚先踩下来，拳头才到。你爬了起来。',
@@ -531,7 +531,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '这个会站起来。留着，长大了再打。下一个，你先，你小。' },
             '你一拳打在他肚子上，他低头看了看，点点头。',
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 2', text: [
               '凯罗趴着替你看，他刚才看清楚了：脚！看左脚！左脚落地，拳头才到！你照他说的往旁边偏了半个身子，拳头擦着骨头过去了。',
@@ -580,7 +580,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '你先。你小。' },
             '城头上，科拉琳德把两只胳膊抱在胸前。你打他的时候，她的肩膀跟着动了一下。',
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 3, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 1', applyFoes: { cond: 'weakened', turns: 1 }, text: '他胳膊伸不直，拳头磕在你肩膀上，劲只到了一半。你低着头，看见的全是他的脚。左脚先落地，拳头才到。' },
             { when: 'round 2', text: [
@@ -820,7 +820,7 @@ export const SCENES = {
             { speaker: '拿刀的兽人', text: '老太婆疼女儿，一喊就开！你挡什么挡！' },
             '他踩着你的背，举起了刀。沟里的也爬了上来。',
           ],
-          enemies: [{ id: 'orc_raider', n: 3 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_vet', n: 3 }], rounds: 4, fleeable: false,
           beats: [
             { when: 'round 2', text: [{ speaker: '薇拉', text: '外面打什么？谁跟谁打？' }, '没有人有空答她。门缝里的弩一会儿指东，一会儿指西，不知道该射谁。'] },
             { when: 'round 3', text: '姑娘从地上爬起来，拿手上的铁镣从背后套住一个兽人的脖子，整个人挂了上去，两只脚都离了地。' },
@@ -847,7 +847,7 @@ export const SCENES = {
             '沟里的兽人看藏不住了，全站了起来。拿刀的那个朝你走过来。',
             { speaker: '拿刀的兽人', text: '老太婆疼女儿，一喊就开！就差这一声！你多什么嘴！' },
           ],
-          enemies: [{ id: 'orc_raider', n: 3 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_vet', n: 3 }], rounds: 4, fleeable: false,
           beats: [
             { when: 'round 2', text: [{ speaker: '薇拉', text: '外面打什么？谁跟谁打？' }, '门缝里射出来一箭，扎在沟沿一个兽人的屁股上。她还是谁都不信，可是她分得清哪边人多。'] },
             { when: 'round 3', text: '姑娘趁拿刀的回头，拿手上的铁镣从背后套住了他的脖子，整个人挂了上去，两只脚都离了地。' },
@@ -874,7 +874,7 @@ export const SCENES = {
             '他一巴掌扇过去，拿刀的那个横着飞进了沟里。薇拉隔着门缝全看见了，弩没有放。',
             { speaker: '科尔古斯', text: '剩下的归你。我说了看热闹。' },
           ],
-          enemies: [{ id: 'orc_raider', n: 2 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'orc_vet', n: 2 }], rounds: 4, fleeable: false,
           beats: [
             { when: 'round 2', text: [{ speaker: '薇拉', text: '兽人打兽人？外面到底怎么了？' }, '科尔古斯在后面替你叫好，叫完又替那两个叫好。'] },
             { when: 'round 3', text: '姑娘拿手上的铁镣从背后套住一个兽人的脖子，整个人挂了上去，两只脚都离了地。科尔古斯给她鼓掌。' },
@@ -1076,7 +1076,7 @@ export const SCENES = {
             '你一口吹灭了蜡烛，拿后背堵住窗口。屋里黑得看不见手，只听得见两个人喘气。',
             { speaker: '副官', text: '元帅只叫我听，没叫我杀你。你让开！' },
           ],
-          enemies: [{ id: 'knight', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
+          enemies: [{ id: 'knight_vet', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
           beats: [
             { when: 'round 1', applyParty: { cond: 'inspired', turns: 1 }, text: [{ speaker: '科尔古斯', text: '他在你左边！左边！出拳！一！哎，打偏了！' }] },
             { when: 'round 2', text: '管子里又喊：打肚子！人类肚子软！副官扭头冲着管子骂：你闭嘴！' },
@@ -1102,7 +1102,7 @@ export const SCENES = {
           combat: {
             title: '房梁上的人',
             intro: [{ speaker: '副官', text: '放开！元帅只叫我听，没叫我杀你！你这被子多久没洗了！' }],
-            enemies: [{ id: 'knight', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
+            enemies: [{ id: 'knight_vet', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
             beats: [
               { when: 'round 1', applyFoes: { cond: 'dazed', turns: 1 }, text: '他裹着被子转了半圈，一头撞在床柱上。管子里问：什么声音？你们在干什么？' },
               { when: 'round 2', text: '管子里喊：打肚子！人类肚子软！' },
@@ -1123,7 +1123,7 @@ export const SCENES = {
           combat: {
             title: '房梁上的人',
             intro: ['满屋子都是鸡毛。管子里问：什么声音？你们在干什么？'],
-            enemies: [{ id: 'knight', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
+            enemies: [{ id: 'knight_vet', name: '里凯恩的副官' }], rounds: 3, fleeable: false,
             beats: [{ when: 'round 2', text: '管子里喊：打肚子！人类肚子软！副官低头看了一眼自己的肚子。' }],
             win: { goto: 'a2k_07', text: [
               '他低头的那一下，你一拳打在他下巴上。他撞破窗户跳了下去，头发上沾着鸡毛，靴子掉了一只。',
@@ -1146,7 +1146,7 @@ export const SCENES = {
             '你抢先冲到窗口，举着蜡烛朝外面晃了三下。楼下的院子里，老鲱鱼正起来给聋兵们热粥。她看见了，抄起平底锅就往楼上跑，后面跟着多特和半拉。',
             { speaker: '副官', text: '元帅只叫我听，没叫我杀你。你让开！' },
           ],
-          enemies: [{ id: 'knight', name: '里凯恩的副官' }], rounds: 2, fleeable: false,
+          enemies: [{ id: 'knight_vet', name: '里凯恩的副官' }], rounds: 2, fleeable: false,
           beats: [{ when: 'round 2', text: '管子里喊：打肚子！人类肚子软！楼梯上咚咚咚全是脚步声，多特一个人的两只铃响得最急。' }],
           win: { goto: 'a2k_07', text: [
             '老鲱鱼一锅拍在副官背上，粥溅了他一脖子。他烫得嗷了一声，撞破窗户跳了下去，丢了一只靴子。',
@@ -1205,7 +1205,7 @@ export const SCENES = {
             '你们两个背靠背站到缺口正中间，一人管一边。凯罗的后背在抖，你的也在抖，抖到一起，反倒站稳了。',
             { speaker: '凯罗', text: '来了来了来了！' },
           ],
-          enemies: [{ id: 'hookpole_orc', n: 2 }, { id: 'siegebreaker_guard' }], rounds: 5, fleeable: false,
+          enemies: [{ id: 'hookpole_vet', n: 2 }, { id: 'siegebreaker_vet' }], rounds: 5, fleeable: false,
           beats: [
             { when: 'round 2', text: [{ speaker: '卡莱昂', text: '还差两辆车！顶住！' }, '街垒后面有孩子在哭，哭得比打仗的还响。'] },
             { when: 'round 3', end: 'win', text: '一柄钩锤从背后钩住你的领子，往下一扯，上衣从领子一直裂到腰。你被扯得转了半圈，光着的后背正对着那个兽人，他的锤子已经举过了头顶。' },
@@ -1239,7 +1239,7 @@ export const SCENES = {
             { speaker: '凯罗', text: '骑士不扔砖头！' },
             '他喊完，自己也弯腰抱起了一块。',
           ],
-          enemies: [{ id: 'hookpole_orc', n: 2, hpMult: 0.8 }, { id: 'siegebreaker_guard' }], rounds: 5, fleeable: false,
+          enemies: [{ id: 'hookpole_vet', n: 2, hpMult: 0.8 }, { id: 'siegebreaker_vet' }], rounds: 5, fleeable: false,
           beats: [
             { when: 'round 2', text: [{ speaker: '卡莱昂', text: '还差两辆车！顶住！' }, '街垒后面有人往前递砖头，一个递一个，一直递到你手边，最前面递砖的是那个卖饼的。'] },
             { when: 'round 3', end: 'win', text: '你弯腰去抱砖，一柄钩锤钩住了你的后领，往下一扯，上衣从领子一直裂到腰。光着的后背正对着那个兽人，他的锤子已经举过了头顶。' },
@@ -1950,7 +1950,7 @@ export const SCENES = {
             { speaker: '你', text: '要出去，先打赢我。你连我都打不过，去他那里就是送肉。' },
             '他先敬了个礼，敬得一丝不苟，然后一剑捅了过来。',
           ],
-          enemies: [{ id: 'caero_duel' }], rounds: 4, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'caero_vet' }], rounds: 4, noAwe: true, fleeable: false, pcMustStand: true,
           beats: [
             { when: 'round 2', text: [{ speaker: '凯罗', text: '让开！我求你了，让开！' }, '他一剑劈在石像的脚趾上，剑崩了个口子。'] },
             { when: 'foe 30%', end: 'win', text: '他扔了剑，换成了拳头，打得毫无章法，一边打，一边喊他哥哥的名字。你没有挡，让他打。' },
@@ -2097,7 +2097,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['满山的火把都转了过来。你拐进一条干河沟，大队的狼骑从你头顶上跑了过去，只有两头闻着味跳了下来。'],
-            enemies: [{ id: 'warg_rider', n: 2 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 2, hpMult: 0.8 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['你把骑手从狼背上拽下来，按在沟底，按到他不动了。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['你被狼叼着后领拖出了河沟，拖了半里地，领子断了，你滚进一丛荆棘里。骑手找了两圈，骂着走了。', ...HILL_TAIL] },
@@ -2114,7 +2114,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['你还在想那袋干粮，三头座狼已经从坡后面兜了上来，把你堵在一块麦田里。'],
-            enemies: [{ id: 'warg_rider', n: 3 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 3, hpMult: 0.75 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['麦田踩平了一大片，狼倒了两头，剩下的那头叼起骑手的靴子跑了，骑手光着脚在后面追。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['一枪杆扫在你后脑勺上，你趴在麦子里装死。狼凑过来闻，你憋住气，铃压在肚子下面。它走了。', ...HILL_TAIL] },
@@ -2131,7 +2131,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['两头座狼从对岸蹚水过来，背上的骑手平端着枪。水没到狼的肚子，它们跑不快。'],
-            enemies: [{ id: 'warg_rider', n: 2 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 2, hpMult: 0.8 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['你把最后一个骑手按进水里，他的狼游到对岸，抖了抖毛，自己跑了。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['你被一枪捅进了河里，冲出去半里地，撞在一棵倒树上才停。他们以为你淹死了。', ...HILL_TAIL] },
@@ -2142,7 +2142,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['你还没有爬上岸，三头座狼已经蹲在岸上等你了，背上的骑手拿枪杆逗你。'],
-            enemies: [{ id: 'warg_rider', n: 3 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 3, hpMult: 0.75 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['你拽着狼的后腿把它拖进水里，自己爬上了岸。骑手们掉头去捞同伴。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['你被一枪捅回了河里，冲出去半里地，撞在一棵倒树上才停。他们以为你淹死了。', ...HILL_TAIL] },
@@ -2162,7 +2162,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['两个骑手好不容易拽住了自己的狼，骂骂咧咧朝你冲过来，狼还在往旁边扭。'],
-            enemies: [{ id: 'warg_rider', n: 2 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 2, hpMult: 0.8 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['骑手趴在地上，他的狼蹲在旁边看着你，冲你摇了一下尾巴。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['你被撞翻在地。压在你身上的那头狼闻了闻你的铃，夹着尾巴跑了，把骑手也拖走了。', ...HILL_TAIL] },
@@ -2174,7 +2174,7 @@ export const SCENES = {
           combat: {
             title: '羊铃',
             intro: ['你拿铃砸在老狼鼻子上，它松了口。三个骑手已经围了上来。'],
-            enemies: [{ id: 'warg_rider', n: 3 }], rounds: 4, fleeable: false,
+            enemies: [{ id: 'warg_vet', n: 3, hpMult: 0.75 }], rounds: 4, fleeable: false,
             beats: WEST_BEATS,
             win: { goto: 'a2k_11', text: ['骑手倒了，那头老狼蹲在旁边舔牙床，一直没有再上来。', ...HILL_TAIL] },
             lose: { goto: 'a2k_11', text: ['你被撞翻在地。他们围着你转了一圈，听见远处大酋长在喊，掉头走了。', ...HILL_TAIL] },
@@ -2191,7 +2191,7 @@ export const SCENES = {
             '五千个人要走得稳，兽人就得全看着你。你爬上最高的那个坡，两条胳膊抡圆了摇铃，四面八方的火把都朝这边涌过来。一支箭扎进你的后腰，你没有停。',
             { if: '!flag.caero_dead', speaker: '凯罗', text: '够了吧？全天下都看见了！' },
           ],
-          enemies: [{ id: 'warg_rider', n: 3 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'warg_vet', n: 3, hpMult: 0.75 }], rounds: 4, fleeable: false,
           beats: WEST_BEATS,
           win: { goto: 'a2k_11', text: ['你打翻了最后一个骑手，又爬回坡顶上，接着摇。', ...HILL_TAIL] },
           lose: { goto: 'a2k_11', text: ['你从坡顶上滚了下去，滚到坡底，趴在地上，手还在摇。', ...HILL_TAIL] },
@@ -2208,7 +2208,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '就三百个？行，给你。' },
             ...FIVE_START,
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           beats: FIVE_BEATS,
           win: { goto: 'a2k_12', text: [
             ...FIFTH_WIN,
@@ -2236,7 +2236,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '……你可真会挑。行。' },
             ...FIVE_START,
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           beats: FIVE_BEATS,
           win: { goto: 'a2k_12', text: [
             ...FIFTH_WIN,
@@ -2264,7 +2264,7 @@ export const SCENES = {
             { speaker: '科尔古斯', text: '这个我本来就想问。' },
             ...FIVE_START,
           ],
-          enemies: [{ id: 'korgus_play' }, { id: 'orc_raider' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
+          enemies: [{ id: 'korgus_play' }, { id: 'orc_vet' }], rounds: 5, noAwe: true, fleeable: false, pcMustStand: true,
           beats: FIVE_BEATS,
           win: { goto: 'a2k_12', text: [...FIFTH_WIN, ...ASK_GURU, ...CRUSH] },
           lose: { goto: 'a2k_12', text: [...FIFTH_LOSE, ...ASK_GURU, ...CRUSH] },
@@ -2320,7 +2320,7 @@ export const SCENES = {
         combat: {
           title: '龙炉之夜',
           intro: ['你扑到后沿，照着第一只搭上来的手踩下去，听见骨头响。那个人单手挂着，另一只手把斧子抡了上来。第二个已经站直了。', { speaker: '黑皮亲卫', text: '你的铃呢？不响了？' }],
-          enemies: [{ id: 'siegebreaker_guard', n: 2 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'siegebreaker_vet', n: 2, hpMult: 0.7 }], rounds: 4, fleeable: false,
           beats: [{ when: 'round 3', text: ['下面的炉门轰地响了一声。', { speaker: '科拉琳德', text: '快点！我这里就一扇门！' }] }],
           win: { goto: 'a2k_12', text: ['你一脚把最后一个踹了下去，他掉了很久才落地。你趴在后沿喘气，忽然觉得不对。坡道上没有脚步声了。'] },
           lose: { goto: 'a2k_12', text: [
@@ -2337,7 +2337,7 @@ export const SCENES = {
         combat: {
           title: '龙炉之夜',
           intro: [{ speaker: '你', text: '先别拉！下面是我们的人！谁也别碰这根杆子！' }, { speaker: '诺尔本', text: '那你站稳了。我在你后面。' }, '你拿后背抵住闸杆，铁烫得你闻见了自己衣服的焦味。两个亲卫一左一右走了过来。'],
-          enemies: [{ id: 'siegebreaker_guard', n: 2 }], rounds: 4, fleeable: false,
+          enemies: [{ id: 'siegebreaker_vet', n: 2, hpMult: 0.7 }], rounds: 4, fleeable: false,
           beats: [
             { when: 'round 1', applyParty: { cond: 'shielded', turns: 1 }, text: '诺尔本举起一块炉门上拆下来的铁板，替你挡了第一斧。他两百多岁了，胳膊还是比你的粗。' },
             { when: 'round 3', text: ['下面的炉门轰地响了一声。', { speaker: '科拉琳德', text: '快点！我这里就一扇门！' }] },

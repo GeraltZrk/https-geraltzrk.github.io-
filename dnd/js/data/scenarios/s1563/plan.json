@@ -52,6 +52,7 @@
   "a1_20",
   "a1_21",
   "end_away",
+  "end_away_01b",
   "end_away_02",
   "a2b_01",
   "a2b_02",
@@ -133,6 +134,7 @@
   "f_c_04",
   "f_c_04b",
   "f_c_04c",
+  "f_c_05",
   "end_c",
   "a3g_01",
   "a3g_02",
@@ -147,6 +149,9 @@
   "f_g_02",
   "f_g_03",
   "f_g_04",
+  "f_g_04b",
+  "f_g_04c",
+  "f_g_05",
   "end_g",
   "rw_b_01",
   "rw_b_02",
@@ -171,6 +176,7 @@
   "gd_c_01",
   "gd_c_02",
   "gd_c_03",
+  "gd_c_03b",
   "gd_c_04",
   "gd_c_05",
   "gd_c_end",
@@ -251,6 +257,7 @@
    "a1_20",
    "a1_21",
    "end_away",
+   "end_away_01b",
    "end_away_02"
   ],
   "act2_r1.js": [
@@ -342,6 +349,7 @@
    "f_c_04",
    "f_c_04b",
    "f_c_04c",
+   "f_c_05",
    "end_c"
   ],
   "act3_r3.js": [
@@ -358,6 +366,9 @@
    "f_g_02",
    "f_g_03",
    "f_g_04",
+   "f_g_04b",
+   "f_g_04c",
+   "f_g_05",
    "end_g"
   ],
   "rewrite_r1.js": [
@@ -386,6 +397,7 @@
    "gd_c_01",
    "gd_c_02",
    "gd_c_03",
+   "gd_c_03b",
    "gd_c_04",
    "gd_c_05",
    "gd_c_end"
@@ -628,6 +640,7 @@
   "maru_broken",
   "c_bram",
   "own_oath_c",
+  "c_berta_dead",
   "c_colonel",
   "c_note",
   "kayd_told",
@@ -698,6 +711,8 @@
   "ring_refused",
   "ring_warmed",
   "ring_seized",
+  "c_stabbed",
+  "t_maid_ok",
   "kol_back",
   "god_fire",
   "fin_glove",

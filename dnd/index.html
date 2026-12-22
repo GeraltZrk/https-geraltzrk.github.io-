@@ -21,8 +21,16 @@
 <div id="app"><div class="title-screen"><div class="logo"><div class="over">正在展开卷轴……</div></div></div></div>
 <noscript><p style="padding:2em;color:#eee">这个游戏需要启用 JavaScript。</p></noscript>
 <script type="module">
-import { boot } from './js/app.js';
-boot();
+import('./js/app.js').then((m) => m.boot()).catch((err) => {
+  console.warn(err);
+  // Without this a start with no network, or with one missing file, would stop at the line above for ever.
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="title-screen"><div class="logo"><div class="over">游戏没有载入完整</div></div><p id="boot-why" style="max-width:320px;line-height:1.7"></p><button class="btn primary" type="button">重新载入</button></div>';
+  document.getElementById('boot-why').textContent = navigator.onLine === false
+    ? '现在没有网，这台设备上也没有完整的离线包。连上网以后点“重新载入”，再到“离线游玩”里下载离线包。存档不受影响。'
+    : '网络中断，或者有文件没有下载下来。点“重新载入”再试一次。存档不受影响。';
+  app.querySelector('button').onclick = () => location.reload();
+});
 </script>
 </body>
 </html>

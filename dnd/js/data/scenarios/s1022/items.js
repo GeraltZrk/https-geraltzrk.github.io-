@@ -1,202 +1,83 @@
-// s1022 / items.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1022《无冕之年》的物品。
 export const ITEMS = {
- "witness_seal": {
-  "id": "witness_seal",
-  "name": "监誓印",
-  "en": "Witness's Seal",
-  "quest": true,
-  "slot": "trinket",
-  "value": 0,
-  "desc": "一枚铜柄的蜡印，印面刻着条约的纹样，柄上缠了几圈麻绳。和约派你去看着人发誓，凭的就是这枚印。挂在身上，说服 +1。",
-  "passives": {
-   "skill": {
-    "persuasion": 1
-   }
-  }
- },
- "moon_badge": {
-  "id": "moon_badge",
-  "name": "王宫腰牌",
-  "en": "Palace Badge",
-  "quest": true,
-  "value": 0,
-  "desc": "达梅里斯堡的银腰牌，背面刻着一弯月亮。有了它，国王的内室和军需库都进得去。"
- },
- "ioriel_letter": {
-  "id": "ioriel_letter",
-  "name": "太后的私信",
-  "en": "Ioriel's Letter",
-  "quest": true,
-  "value": 0,
-  "desc": "洛伦特太后伊奥瑞尔的信，封的是玫瑰色的蜡，里面只写了一句话，问的是克雷格·达梅里斯刺死她丈夫的那一枪。"
- },
- "legion_token": {
-  "id": "legion_token",
-  "name": "军团牌",
-  "en": "Legion Token",
-  "quest": true,
-  "value": 0,
-  "desc": "黑卡斯塔诺军团的铁牌，一面铸着乌霜家的黑龙，另一面是番号。沉睡的老兵认它，沼泽堡的守军认它，连死了的皇帝也认它。"
- },
- "ibenion_writ": {
-  "id": "ibenion_writ",
-  "name": "亲王的手令",
-  "en": "Ibenion's Writ",
-  "quest": true,
-  "value": 0,
-  "desc": "伊贝尼昂亲笔写在船帆布上的手令，折了三折。精灵的使者见了它，都得先站起身。"
- },
- "ledger_page": {
-  "id": "ledger_page",
-  "name": "大墓地的账页",
-  "en": "Necropolis Ledger Page",
-  "quest": true,
-  "value": 0,
-  "desc": "福尔卡德亲手抄下来的一页账，记的是屠夫原那四百零六座坟。一行一个名字，名字后面注着束腰发了没有。"
- },
- "holy_oil": {
-  "id": "holy_oil",
-  "name": "圣油",
-  "en": "Holy Oil",
-  "quest": true,
-  "value": 0,
-  "desc": "一小瓶行涂油礼用的油，瓶口拿蜡封着。往额头上一抹，一次即位也好，一纸判词也好，神就算认了。只有这一瓶。"
- },
- "lance_ledger": {
-  "id": "lance_ledger",
-  "name": "比武会的开销账",
-  "en": "Tourney Accounts",
-  "quest": true,
-  "value": 0,
-  "desc": "大捷比武会的开销账，是红宝石矮人记的，哪天换了几根枪、是谁领走的，一笔都没落下。"
- },
- "lunatein_plank": {
-  "id": "lunatein_plank",
-  "name": "月火号的船板",
-  "en": "Plank of the Lunateín",
-  "quest": true,
-  "slot": "trinket",
-  "value": 0,
-  "desc": "巴掌大的一块船板，早就被海盐浸透了，摸上去凉凉的。带在身上，同精灵说话时说服检定 +1。"
- },
- "nerat_candle": {
-  "id": "nerat_candle",
-  "name": "奈拉特烛",
-  "en": "Nerat's Flame",
-  "value": 20,
-  "desc": "瓦洛森和大墓地都有卖的葬礼蜡烛，蜡是黑的，烛芯是红的。点着以后的两轮里，死人都会绕着拿蜡烛的人走（被攻击时对方劣势）。",
-  "use": {
-   "target": "self",
-   "apply": {
-    "cond": "blurred",
-    "turns": 2
-   },
-   "combat": true
-  }
- },
- "ebonsteel_crown": {
-  "id": "ebonsteel_crown",
-  "name": "乌钢冠",
-  "en": "Ebonsteel Crown of Castanor",
-  "quest": true,
-  "relic": true,
-  "value": 0,
-  "desc": "卡斯塔诺皇帝的乌钢冠，冠圈里侧已经磨得发亮。这顶冠不能随便戴，想戴它的人，得先过十道试炼。"
- },
- "oathstone_chip": {
-  "id": "oathstone_chip",
-  "name": "誓石碎片",
-  "en": "Chip of the Oathstone",
-  "quest": true,
-  "relic": true,
-  "value": 0,
-  "desc": "指甲盖大的一块灰石头，在手里握久了会发烫。只要带着它，你许下的诺就都得兑现，全队的欺瞒检定劣势。"
- },
- "lab_samples": {
-  "id": "lab_samples",
-  "name": "实验室的罐子",
-  "en": "Laboratory Samples",
-  "quest": true,
-  "value": 0,
-  "desc": "几只封了蜡的陶罐，都贴着坎雷克亲笔写的签。拿稻草裹好，千万别摔了。"
- },
- "jaher_letter": {
-  "id": "jaher_letter",
-  "name": "贾赫的回信",
-  "en": "Jaher's Letter",
-  "quest": true,
-  "value": 0,
-  "desc": "太阳王的回信，在路上走了半年才到，写得很短。拿给科乌里亚的总督看，说服 +2。"
- },
- "silversong": {
-  "id": "silversong",
-  "name": "银歌",
-  "en": "Silversong",
-  "relic": true,
-  "value": 0,
-  "desc": "阿德蕾西娅的剑，剑身很窄，挥起来会带出一声细细的响。命中和伤害 +2。",
-  "weapon": {
-   "dmg": "1d8",
-   "type": "slashing",
-   "props": [
-    "versatile"
-   ],
-   "bonus": 2
-  }
- },
- "stew_spoon": {
-  "id": "stew_spoon",
-  "name": "守砖人的勺子",
-  "en": "Tile-keeper's Spoon",
-  "quest": true,
-  "value": 0,
-  "desc": "一把木勺，勺柄常用来敲地砖，都磨出一道沟了。什么用处也没有。"
- },
- "roll_copies": {
-  "id": "roll_copies",
-  "name": "三本名册",
-  "en": "The Three Rolls",
-  "quest": true,
-  "value": 0,
-  "desc": "大墓地的账、黑卡斯塔诺军团的花名册和达梅里亚 994 年的阵亡名单，各抄了一份，用麻绳捆在一起。坎雷克的名册上有的名字，这三本里都找得到。"
- },
- "canrec_page": {
-  "id": "canrec_page",
-  "name": "坎雷克那一页",
-  "en": "Canrec's Page",
-  "quest": true,
-  "value": 0,
-  "desc": "从名册上撕下来的一页，写的是坎雷克自己的生平，写到 1025 年银现月 27 日为止。这一页就是他的命匣。纸已经发脆，上面的字一天比一天淡。"
- },
- "page_knife": {
-  "id": "page_knife",
-  "name": "裁页刀",
-  "en": "The Page Knife",
-  "relic": true,
-  "value": 0,
-  "desc": "坎雷克桌上裁纸用的骨柄小刀，四十五年里只裁过他那一本书。刃口很薄。命中和伤害 +2。",
-  "weapon": {
-   "dmg": "1d4",
-   "type": "piercing",
-   "props": [
-    "finesse",
-    "light"
-   ],
-   "bonus": 2
-  }
- },
- "pact_seal": {
-  "id": "pact_seal",
-  "name": "誓约印",
-  "en": "Seal of the Oathstone Accord",
-  "quest": true,
-  "slot": "trinket",
-  "value": 0,
-  "desc": "《誓石之约》用的新印，印面是一块缺了一角又补上的石头。在约上签过字的各家都认它。挂在身上，说服 +2。",
-  "passives": {
-   "skill": {
-    "persuasion": 2
-   }
-  }
- }
+  witness_seal: {
+    id: 'witness_seal',
+    name: '监誓印',
+    en: 'Witness’s Seal',
+    quest: true,
+    slot: 'trinket',
+    passives: { skill: { intimidation: 1 } },
+    value: 0,
+    desc: '一块红石头磨的印，摸着是热的，像刚从谁手里接过来。绳子系的是活扣，可是谁也解不开。挂在脖子上，威吓 +1。',
+  },
+  marion_iou: { id: 'marion_iou', name: '二十金冠的欠条', en: 'Marion’s IOU', quest: true, value: 0, desc: '达梅里亚国王马里昂亲手写的：欠监誓人二十金冠，打赌输的，赌他踢不满一百下。画了押，字歪得像在船上写的。' },
+  roen_boots: {
+    id: 'roen_boots',
+    name: '罗恩的靴子',
+    en: 'Roen’s Boots',
+    slot: 'trinket',
+    passives: { skill: { acrobatics: 1 } },
+    value: 30,
+    desc: '从恩特本领主罗恩脚上赢来的，小牛皮，鞋跟钉了银钉。穿上跑得快，就是走到哪里都响。特技 +1。',
+  },
+  moon_badge: { id: 'moon_badge', name: '王宫腰牌', en: 'Palace Badge', quest: true, value: 0, desc: '达梅里亚王宫下人的银腰牌，背面刻着一弯月亮。你养父柯温也有一块，编号挨着你的。' },
+  ioriel_letter: { id: 'ioriel_letter', name: '太后的私信', en: 'Ioriel’s Letter', quest: true, value: 0, desc: '伊奥瑞尔太后写给你的信，封着玫瑰色的蜡。里面只有一句话：在牢里两年，你想过枪头是谁换的吗？' },
+  lance_tip: {
+    id: 'lance_tip',
+    name: '换下来的枪头',
+    en: 'The Swapped Lance-Tip',
+    quest: true,
+    value: 0,
+    desc: '比武会那天该装上去的钝枪头，有人把它拆了下来，换成了尖的。柄上沾着一道红漆，和太后绣旗上用的一模一样。老马夫格里莫把它藏了两年。',
+  },
+  legion_token: { id: 'legion_token', name: '军团牌', en: 'Legion Token', quest: true, value: 0, desc: '母亲的铁牌，一面铸着乌霜家的黑龙，一面刻着她的名字。七年前军团把它寄回来，告诉你人死了。' },
+  ibenion_writ: { id: 'ibenion_writ', name: '亲王的手令', en: 'Ibenion’s Writ', quest: true, value: 0, desc: '伊贝尼昂亲王写在船帆布上的手令，调你回月火号当差。你的名字写在最上面一行，是他亲笔写的。' },
+  sister_knot: {
+    id: 'sister_knot',
+    name: '姐姐的绳结',
+    en: 'Sister’s Knot',
+    quest: true,
+    value: 0,
+    desc: '姐姐菲莉娜拉扎头发的那截绳子，打的是靠岸用的活扣，一拉就紧，一抖就开。发到你手里的那包遗物，石头是假的，只有这截绳子是真的。',
+  },
+  ledger_page: {
+    id: 'ledger_page',
+    name: '大墓地的账页',
+    en: 'Necropolis Ledger Page',
+    quest: true,
+    value: 0,
+    desc: '福尔卡德大祭司账本上的一页，八年前那天夜里的：洗衣女内尔，无人认领，怀里有一条空的襁褓。你花了三枚铜子请他撕下来给你。',
+  },
+  oathstone_chip: { id: 'oathstone_chip', name: '誓石碎片', en: 'Chip of the Oathstone', quest: true, relic: true, value: 0, desc: '试炼山誓石崩掉的那一角，指甲盖大。谁把它握在手里说瞎话，舌头就会打结。' },
+  ebonsteel_crown: { id: 'ebonsteel_crown', name: '乌钢冠', en: 'The Ebonsteel Crown', quest: true, relic: true, value: 0, desc: '卡斯塔诺皇帝的王冠，乌沉沉的。里面那圈皮衬让一只山羊嚼掉了一半。' },
+  stew_spoon: {
+    id: 'stew_spoon',
+    name: '守砖人的勺子',
+    en: 'The Tile-Keeper’s Spoon',
+    quest: true,
+    weapon: { dmg: '1d8', type: 'bludgeoning', props: ['light'], bonus: 1 },
+    value: 0,
+    desc: '废驿站的守砖老头别在腰里的大铁勺，盛过汤，敲过地砖，也敲过狼。打狼很疼。',
+  },
+  premier_robe: { id: 'premier_robe', name: '首相的袍子', en: 'The First Minister’s Robe', quest: true, value: 0, desc: '老皇帝赏给你的首相官袍，黑底金线。你穿着它在城头念完了那张处决名单。' },
+  rose_bottles: { id: 'rose_bottles', name: '太后的两只瓶子', en: 'The Queen Mother’s Bottles', quest: true, value: 0, desc: '伊奥瑞尔太后给的两只小瓶，红的那只要命，白的那只救命。她说别拿错，她自己从来不拿错。' },
+  calindal: {
+    id: 'calindal',
+    name: '卡林达尔',
+    en: 'Calindal',
+    quest: true,
+    relic: true,
+    weapon: { dmg: '2d6', type: 'slashing', props: ['versatile'], bonus: 3 },
+    value: 0,
+    desc: '克拉丽蒙德在石阶上交给你的剑。它刺死过一个替别人背了三十七年骂名的人，这次她要你刺对。命中和伤害 +3，砍在老皇帝身上格外疼。',
+  },
+  holy_oil: { id: 'holy_oil', name: '圣油', en: 'Holy Oil', quest: true, value: 0, desc: '大墓地给死人涂额头用的油，瓶口拿蜡封着。涂在死人咬过的伤口上，能把黑线烧回去。' },
+  nerat_candle: {
+    id: 'nerat_candle',
+    name: '奈拉特烛',
+    en: 'Nerat’s Candle',
+    value: 20,
+    use: { target: 'self', apply: { cond: 'blurred', turns: 2 }, combat: true },
+    desc: '葬礼上点的蜡烛，黑蜡，红芯。点着以后的两轮里，死人看不清拿蜡烛的人。',
+  },
 };

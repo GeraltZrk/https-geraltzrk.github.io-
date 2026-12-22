@@ -116,6 +116,7 @@ async function play(page, steps) {
       }
       if (document.querySelector('.ending-head')) return 'end';
       if (document.querySelector('.combat')) {
+        if (q('.beat-wrap .btn')) return click([...document.querySelectorAll('.beat-wrap .btn')].pop());   // a story card in the middle of the fight
         if (q('.combat .continue-row .btn')) return click(q('.combat .continue-row .btn'));
         const atk = q('.actions .btn', '攻击');
         if (atk) { atk.click(); const t = q('.unit.target'); if (t) t.click(); return true; }
@@ -475,6 +476,7 @@ if (ONLY.includes('single')) {
       check(`${label}: clear notice`, await page.locator('.title-warn').isVisible());
       await shot(page, 'single-no-storage');
       await playThree(page, w, label, [2]);
+      await page.evaluate(() => { for (let i = 0; i < 6; i++) { const b = document.querySelector('.beat-wrap .btn'); if (b) b.click(); } });   // the walk may have stopped at a story card
       await page.locator('.bottom-nav button', { hasText: '系统' }).click();
       await page.locator('.modal-box .tabs button', { hasText: '存档' }).click();
       await page.locator('.btn', { hasText: '带走全部存档' }).click();

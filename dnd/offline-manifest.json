@@ -1,4 +1,4 @@
-{"format":1,"version":"30c5c12be905","date":"2026-12-22","total":24116343,"files":[
+{"format":1,"version":"167e5f50e92c","date":"2026-12-22","total":24116333,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1234,7 +1234,7 @@
 {"p":"js/data/scenarios/s1750/enemies.js","s":16897,"h":"94d53afadde4653c899a31a3a1809ecd5ff1a4a74ef64b894694950cc20d23be"},
 {"p":"js/data/scenarios/s1750/index.js","s":1144,"h":"f0a170e480bde81af6ece63e0a170635b6d1d8489fbda13118851bf5872c7db6"},
 {"p":"js/data/scenarios/s1750/items.js","s":5577,"h":"24f0fb16aa5ddf7a02b61c830d773511489d4b71ec9868265da66641c2a42aa7"},
-{"p":"js/data/scenarios/s1750/meta.js","s":137409,"h":"ef130ad9ece85e50a6cd5995f9d1786bb729fd3e65b083769ef4b7dfe9488f90"},
+{"p":"js/data/scenarios/s1750/meta.js","s":137399,"h":"6febf1c2a83ebfde35ab8ba821a69ad11da6928c727787e2e33b9d5d1c898ab6"},
 {"p":"js/data/scenarios/s1750/prologues_a.js","s":104428,"h":"880d0cdf5fad8f3a1d1576ec0f82efbe558ba69cc3c00eebdaa6d668b73c873c"},
 {"p":"js/data/scenarios/s1750/prologues_b.js","s":92350,"h":"a7c4a6cb527af6ea050b9f3fa3dffcab33e1e749bdc06a8f1c569d0487c7bd12"},
 {"p":"js/data/scenarios/s1750/recap_0.js","s":12011,"h":"f4bbb7706eac57da1ca9b8b99a0e8075f64f623d35281e171f6ea840120dea5c"},

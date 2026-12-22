@@ -215,7 +215,10 @@ function advance(ctx) {
     c.turn = 0;
     c.round += 1;
     logLine(c, `第 ${c.round} 轮。`, 'round');
-    if (c.enc.rounds && c.round > c.enc.rounds) { finish(ctx, c.enc.roundsOutcome || 'win'); }
+    if (c.enc.rounds && c.round > c.enc.rounds) {
+      const end = c.enc.roundsOutcome || 'win';
+      finish(ctx, end === 'lose' && ctx.state.cheats.ascended && c.enc.win ? 'win' : end);   // a god is never beaten by the clock
+    }
     checkOver(ctx);
   }
 }

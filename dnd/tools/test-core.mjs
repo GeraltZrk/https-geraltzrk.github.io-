@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import * as R from '../js/core/rules.js';
 import { evaluate, identifiers } from '../js/core/expr.js';
-import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProblem, heroOf } from '../js/core/state.js';
+import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProblem, heroOf, setAscended } from '../js/core/state.js';
 import { applyEffects, parseEffect, levelUp } from '../js/core/effects.js';
 import { Engine } from '../js/core/engine.js';
 import * as Combat from '../js/core/combat.js';
@@ -361,6 +361,18 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   const bad = validateScenario({ ...sc, recap: { nowhere: '没有这一场。', r1: '{没有}' } }, db);
   assert.ok(bad.errors.some((x) => /recap nowhere: no such scene/.test(x)) && bad.errors.some((x) => /recap r1: unknown token/.test(x)) && bad.warnings.some((x) => /recap: 3 scene\(s\) without a line/.test(x)), `${bad.errors} ${bad.warnings}`);
 }
+// --- a fight that the clock ends as lost: a mortal loses it, a god does not
+{
+  const enc = { title: '三下', enemies: [{ id: Object.keys(db.enemies)[0], hpMult: 50 }], rounds: 1, roundsOutcome: 'lose', win: { goto: 'z2' }, lose: { goto: 'z3' } };
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '打', combat: enc }] }, z2: { id: 'z2', text: ['赢'], choices: [{ text: '走', goto: 'z1' }] }, z3: { id: 'z3', text: ['输'], choices: [{ text: '走', goto: 'z1' }] } } };
+  for (const god of [false, true]) {
+    const st = newGame(db, scenario, { originId: 'lorent', character: wz }); if (god) setAscended(st, db, true); else st.cheats.god = true;
+    const e = new Engine(db, sc, st); e.enter('z1'); e.choose(0);
+    for (let i = 0; i < 40 && !e.state.combat.over; i++) { Combat.endTurn(e.ctx); Combat.runUntilPlayer(e.ctx, false); }
+    assert.equal(e.state.combat.over, god ? 'win' : 'lose', god ? 'a god is not beaten by the clock' : 'the clock beats a mortal');
+  }
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

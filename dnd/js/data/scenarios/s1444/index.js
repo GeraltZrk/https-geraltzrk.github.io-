@@ -1,22 +1,30 @@
-// Assembles the s1444 campaign bundle from its parts (see docs/CONTENT_GUIDE.md §0).
+// s1444《送神》：把十三个分册拼成一部剧本。
 import { META } from './meta.js';
 import { CODEX } from './codex.js';
-import { ENEMIES } from './enemies.js';
 import { ITEMS } from './items.js';
-import { SCENES as PROLOGUES_A } from './prologues_a.js';
-import { SCENES as PROLOGUES_B } from './prologues_b.js';
-import { SCENES as ACT1 } from './act1.js';
-import { SCENES as ACT2 } from './act2.js';
-import { SCENES as ACT3 } from './act3.js';
-import { SCENES as ACT4 } from './act4.js';
-import { SCENES as FINALE } from './finale.js';
-import { SCENES as REWRITE_MORTAL } from './rewrite_mortal.js';
-import { SCENES as REWRITE_GOD } from './rewrite_god.js';
-
+import { ENEMIES } from './enemies.js';
+import { SCENES as P0 } from './prologues_a.js';
+import { SCENES as P1 } from './prologues_b.js';
+import { SCENES as P2 } from './act1_a.js';
+import { SCENES as P3 } from './act1_b.js';
+import { SCENES as P4 } from './act2_r1.js';
+import { SCENES as P5 } from './act3_r1.js';
+import { SCENES as P6 } from './rewrite_r1.js';
+import { SCENES as P7 } from './act2_r2.js';
+import { SCENES as P8 } from './act3_r2.js';
+import { SCENES as P9 } from './rewrite_r2.js';
+import { SCENES as P10 } from './act2_r3.js';
+import { SCENES as P11 } from './act3_r3.js';
+import { SCENES as P12 } from './rewrite_r3.js';
+import { RECAP as R0 } from './recap_0.js';
+import { RECAP as R1 } from './recap_1.js';
+import { RECAP as R2 } from './recap_2.js';
+import { RECAP as R3 } from './recap_3.js';
 export default {
   ...META,
   codex: CODEX,
-  enemies: ENEMIES,
   items: ITEMS,
-  scenes: { ...PROLOGUES_A, ...PROLOGUES_B, ...ACT1, ...ACT2, ...ACT3, ...ACT4, ...FINALE, ...REWRITE_MORTAL, ...REWRITE_GOD },
+  enemies: ENEMIES,
+  scenes: { ...P0, ...P1, ...P2, ...P3, ...P4, ...P5, ...P6, ...P7, ...P8, ...P9, ...P10, ...P11, ...P12 },
+  recap: { ...R0, ...R1, ...R2, ...R3 },
 };

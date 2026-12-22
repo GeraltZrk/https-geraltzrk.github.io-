@@ -1,7 +1,7 @@
 // Write down one whole playthrough exactly as a player reads it: every paragraph, the options on screen, what was picked,
 // the dice, the story lines inside fights, the ending and the after-story cards. For proofreading in playing order.
 //
-//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early | --jump=2]] [--cross=yes|no] [--start=<n>] [--tries=4000] [--out=file]
+//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early | --jump=2]] [--cross=yes|no] [--race=<id>] [--start=<n>] [--tries=4000] [--out=file]
 //
 // It plays with random picks (never an option that says the story ends here) until a run reaches the wanted ending.
 // A god plays all acts; with --early he takes the first option that leads straight to the closing chapter,
@@ -15,7 +15,7 @@ import { playOnce } from './lib-play.mjs';
 const args = process.argv.slice(2);
 const scId = args.find((a) => !a.startsWith('--'));
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const wanted = opt('ending', null), asGod = args.includes('--god'), early = args.includes('--early'), jumpAct = opt('jump', null), cross = opt('cross', null);
+const wanted = opt('ending', null), asGod = args.includes('--god'), early = args.includes('--early'), jumpAct = opt('jump', null), cross = opt('cross', null), race = opt('race', null);
 const TRIES = +opt('tries', 4000), START = +opt('start', 0);
 
 /** Look at everything new first, never walk out of the story, leave a hub after a few looks. */
@@ -82,7 +82,7 @@ async function main() {
     const facs = (sc.factions || []).filter((f) => !f.origins || f.origins.includes(origin.id));
     const fac = facs.length ? facs[Math.floor(i / origins.length) % facs.length] : null;
     const seed = 700001 + i * 7919;
-    const go = (tell) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, pick, tell });
+    const go = (tell) => playOnce(db, sc, origin, fac, seed, { god: asGod, ascended: asGod, race, pick, tell });
     const res = go(null);
     if (res.problem) continue;
     reached[res.ending] = (reached[res.ending] || 0) + 1;

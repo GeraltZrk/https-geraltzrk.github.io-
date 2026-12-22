@@ -7,14 +7,15 @@ import * as Combat from '../js/core/combat.js';
 
 export const STEP_LIMIT = 4000;
 
-export function makeCharacter(db, sc, origin, rnd) {
+export function makeCharacter(db, sc, origin, rnd, wantedRace = null) {
   const pre = (sc.premades || []).filter((p) => !p.origins || p.origins.includes(origin.id));
-  if (pre.length && rnd() < 0.4) return buildCharacter(db, Object.assign({ abilFinal: true }, pre[Math.floor(rnd() * pre.length)]));
+  if (pre.length && rnd() < 0.4 && !wantedRace) return buildCharacter(db, Object.assign({ abilFinal: true }, pre[Math.floor(rnd() * pre.length)]));
   const classes = Object.keys(db.classes).filter((c) => !sc.classes || sc.classes.includes(c));
   const races = Object.keys(db.races).filter((c) => !sc.races || sc.races.includes(c));
   const bgs = Object.keys(db.backgrounds).filter((c) => !sc.backgrounds || sc.backgrounds.includes(c));
   const cls = classes[Math.floor(rnd() * classes.length)];
-  const race = races[Math.floor(rnd() * races.length)];
+  const dice = races[Math.floor(rnd() * races.length)];
+  const race = wantedRace || dice;
   const def = db.classes[cls];
   const order = def.abilOrder || R.ABILS;
   const vals = [15, 14, 13, 12, 10, 8];
@@ -70,7 +71,7 @@ const words = (o) => (Array.isArray(o) ? o.flatMap(words) : o && typeof o === 'o
 export function playOnce(db, sc, origin, faction, seed, opts = {}) {
   const rnd = R.seededRng(seed);
   R.setRng(rnd);
-  const ch = makeCharacter(db, sc, origin, rnd);
+  const ch = makeCharacter(db, sc, origin, rnd, opts.race);
   const cheats = defaultCheats();
   if (opts.god) { cheats.god = true; }
   const state = newGame(db, sc, { originId: origin.id, factionId: faction ? faction.id : null, character: ch, difficulty: 'normal', cheats });

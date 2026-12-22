@@ -441,6 +441,14 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   assert.ok(said.includes('新任务：找井') && said.includes('任务更新：找井') && !said.includes('别的'), said.slice(0, 600));
 }
 
+// --- a hero with four legs wears no boots, everybody else keeps his own
+{
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['他低头看你的靴子，又看看自己的靴子。', '有人拽了拽你的裤脚。你翻身上马。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的靴子也是。”', { speaker: '{pc}', text: '脱了你的鞋。' }], choices: [{ text: '把纸塞进靴子', goto: 'z1' }] } } };
+  const read = (race) => { const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: { ...wz, race, subrace: null } })); const v = e.enter('z1'); return [...v.paragraphs.map((p) => p.text), v.choices[0].text]; };
+  assert.deepEqual(read('centaur'), ['他低头看你的蹄铁，又看看自己的靴子。', '有人拽了拽你的尾巴。你撒开四蹄。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的蹄铁也是。”', '脱了你的鞋。', '把纸塞进鞍袋里']);
+  assert.deepEqual(read('human'), ['他低头看你的靴子，又看看自己的靴子。', '有人拽了拽你的裤脚。你翻身上马。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的靴子也是。”', '脱了你的鞋。', '把纸塞进靴子']);
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

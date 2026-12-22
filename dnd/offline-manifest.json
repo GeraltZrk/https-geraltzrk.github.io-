@@ -1,4 +1,4 @@
-{"format":1,"version":"11edb3947954","date":"2026-12-22","total":43333546,"files":[
+{"format":1,"version":"46a8db5d4a4a","date":"2026-12-22","total":43341111,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1062,9 +1062,10 @@
 {"p":"css/main.css","s":40115,"h":"0c2f22d1e725a5149f0eabd96225d943fde0619828fa3a0215ea58f080dc73bd"},
 {"p":"index.html","s":2227,"h":"6ed9884bd16abb587b153dffc31ef0a9cb61c527bbda4dcb32b91bebd28a9f03"},
 {"p":"js/app.js","s":6838,"h":"46ac7d8500a6f85f2a409bb5bdbed9d1e3c778abbcd8d581075478610dcbbb0c"},
+{"p":"js/core/body.js","s":7372,"h":"61768270230208728bdedabd3d89d1a1b3bd8bd81345f6f2bf84402460dd3839"},
 {"p":"js/core/combat.js","s":50051,"h":"5d238755bdaafcca4ec3b737adcb4c4a0b7a80743934ecc9a4bb715cf2aac7af"},
 {"p":"js/core/effects.js","s":14338,"h":"49543eb595f5772503c622d5d283cb9bcc4ca1dabe08484e05705d14694d194a"},
-{"p":"js/core/engine.js","s":21470,"h":"267ad182de4b54b6974fa6ea537d86146cc3f0167c8e8c9e0415c6ea36988e93"},
+{"p":"js/core/engine.js","s":21663,"h":"c2d4fe9c8e63a281a3d2d0fb48f8fd79956983f1b1945a49ddd0a98e0ff6eb0e"},
 {"p":"js/core/expr.js","s":6055,"h":"516ef68bc06767df29e8c6980071a881e8857aeaad63fed9edab2c8424697d0e"},
 {"p":"js/core/rules.js","s":14114,"h":"94ad99218716965e525ac092bb650b682409a31772d8df3c06acd10ba8f924cc"},
 {"p":"js/core/state.js","s":17526,"h":"f543d24a4cd8cfbaf0b73d6856a9174f02d6bb9121c76121f38842ab9bf02b62"},

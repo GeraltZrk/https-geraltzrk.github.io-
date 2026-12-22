@@ -214,7 +214,7 @@ rw_g_02: {
           '{?flag.gurzan_dead:瑟那抹掉鼻血，从桥板上爬了起来。|哈兹格吐掉半颗牙，瑟那抹掉鼻血，两个人一前一后爬了起来。}',
           { speaker: '凯德', text: '一起上。省时辰。' },
         ],
-        enemies: [{ id: 's1563_kayd' }],
+        enemies: [{ id: 's1563_kayd', hpMult: 2.6 }],
         specials: [
           {
             id: 'sp1',
@@ -366,7 +366,7 @@ rw_g_03: {
       combat: {
         title: '冰墙',
         intro: ['莉希尔拿剑往桥板上一顿，两个两人高的冰甲兵从河里爬了上来。', { speaker: '莉希尔', text: '我信不过话。你要过，就打过去。' }],
-        enemies: [{ id: 's1563_ice_guard', n: 2 }],
+        enemies: [{ id: 's1563_ice_guard', n: 2, hpMult: 2.0 }],
         allies: [{ id: 's1563_feeder', n: 2, name: '跟着你的怪物' }],
         specials: [
           {
@@ -450,7 +450,7 @@ rw_g_03: {
       combat: {
         title: '着火的桥',
         intro: ['你抓住马嚼子一拧，西克雷奥连人带账本摔在桥板上，抬手就是两枪。', { speaker: '西克雷奥', text: '打掉他！一个人头，十金冠！' }],
-        enemies: [{ id: 's1563_sicrheior' }, { id: 'man_at_arms', n: 2 }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 2.4 }, { id: 'man_at_arms', n: 2, hpMult: 3 }],
         specials: [
           {
             id: 'sp1',
@@ -924,7 +924,7 @@ rw_g_06: {
     { if: "flag.t_rw_g_06_2 && !flag.first_call_pv && origin == 'chain'", text: '你爬上码头的木桩，当着全城喊出了自己的真名。林子边哼着的歌停了。母亲莎玟走过来，听你把那支歌唱完，说：那个音，是你听错了二十年。' },
     { if: "flag.t_rw_g_06_2 && !flag.first_call_pv && origin == 'coast'", text: '你吹了三长一短。十一个苇湾人从雪里站起来，朝哨声走。瑟那看着他们一个一个走到，拔出刀来，在你掌心划了一道，低头喝了一口：难喝死了。清了。' },
     { if: "flag.t_rw_g_06_2 && origin != 'coast'", text: '瑟那发过誓要喝你一口血。她在你手掌上咬了一小口，呸了出来：难喝死了。清了。' },
-    { if: 'flag.t_rw_g_06_2 && flag.love_talren', text: '塔尔伦走过来，把那把锁自己用的铁锁放在你膝盖上。天黑了大半夜，他还是人。他把脸埋进你脖子里，半天才说了一句：钥匙不用给你了，人给你。' },
+    { if: 'flag.t_rw_g_06_2 && flag.love_talren && !flag.talren_dead', text: '塔尔伦走过来，把那把锁自己用的铁锁放在你膝盖上。天黑了大半夜，他还是人。他把脸埋进你脖子里，半天才说了一句：钥匙不用给你了，人给你。' },
     { if: 'flag.t_rw_g_06_2 && !flag.talren_dead && !flag.love_talren', text: '守林人塔尔伦站在灯下，一遍一遍看自己的手。从前他天一黑就咬人，夜夜把自己锁在树上。他把那把锁扔进了河里。' },
     { if: 'flag.t_rw_g_06_2', text: '最后剩下一只，蹲在雪里，没有一家来认。全城你问我，我问你，谁也不认得。' },
     { if: 'flag.t_rw_g_06_2', text: '卡拉桑杜尔从人堆里挤了出来，胳膊下面还夹着那只小板凳。' },
@@ -1044,9 +1044,10 @@ rw_g_end: {
     { if: 'flag.first_call_kid', text: '那个缝围裙的小女孩每年下雪都来找你，要你陪她喊一声妈妈。她妈妈就站在她旁边，每次都答应。' },
     { if: 'flag.first_call_shaniya && !flag.shaniya_dead', text: '莎妮亚天天来给你送饭，剩一口都不行。她说全城她最先叫你的名字，算起来你还欠她一嗓子。' },
     { if: 'flag.first_call_shaniya && flag.shaniya_dead', text: '莎妮亚的丈夫接过了她的锅。每天开饭以前，他都先盛满一只豁口的碗，再喊第一声。' },
-    { if: 'flag.love_talren', text: '塔尔伦搬了过来。天一黑他就点灯，点完灯坐到你旁边，再也不用把自己锁上。第一个月他夜夜都要问你一句：我还是我吧？' },
-    { if: 'flag.maru_free', text: '哈兹格的妹妹玛茹来河口唱过一次歌，唱的是她哥哥怎么找了她十五年。哈兹格躲在船舱里不出来，满船的人都听见他在擤鼻涕。' },
-    { if: 'flag.kayd_forgiven', text: '开春的时候，凯德给你送来一件新斗篷，里子上什么也没绣，干干净净。' },
+    { if: 'flag.love_talren && !flag.talren_dead', text: '塔尔伦搬了过来。天一黑他就点灯，点完灯坐到你旁边，再也不用把自己锁上。第一个月他夜夜都要问你一句：我还是我吧？' },
+    { if: 'flag.maru_free && flag.gurzan_dead', text: '哈兹格的妹妹玛茹来河口唱过一次歌，唱的是她哥哥怎么找了她十五年。唱完她把归潮号的舵柄擦了一遍，满船的人都摘了帽子。' },
+    { if: 'flag.maru_free && !flag.gurzan_dead', text: '哈兹格的妹妹玛茹来河口唱过一次歌，唱的是她哥哥怎么找了她十五年。哈兹格躲在船舱里不出来，满船的人都听见他在擤鼻涕。' },
+    { if: 'flag.kayd_guard || flag.kayd_walks || flag.kayd_forgiven', text: '开春的时候，凯德给你送来一件新斗篷，里子上什么也没绣，干干净净。' },
     '春天真的来了。河口的木牌上刻了三条规矩，最后一条是瑟那刻的，刻得最深：冬天谁敲门，都得开。',
     '那天夜里再也没有人在你耳边问话。隔着一堵墙，艾莉莎睡着了，打着呼噜。',
   ],

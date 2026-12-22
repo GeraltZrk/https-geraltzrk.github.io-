@@ -157,10 +157,10 @@ export const ENEMIES = {
     immune: [],
     traits: {  },
     attacks: [
-      { name: '剁骨刀', hit: 4, dmg: '1d6+2', type: 'slashing', multi: 1, weight: 3 },
+      { name: '剁骨刀', hit: 3, dmg: '1d6+1', type: 'slashing', multi: 1, weight: 3 },
       {
         name: '撒盐',
-        hit: 4,
+        hit: 3,
         dmg: '1d4',
         type: 'piercing',
         multi: 1,
@@ -186,8 +186,8 @@ export const ENEMIES = {
     immune: [],
     traits: {  },
     attacks: [
-      { name: '咬', hit: 3, dmg: '1d6+1', type: 'piercing', multi: 1, weight: 3, text: '{name}咬了下来，嘴里还在喊：对不住，对不住。' },
-      { name: '乱抓', hit: 3, dmg: '1d4+1', type: 'slashing', multi: 1, weight: 2 },
+      { name: '咬', hit: 2, dmg: '1d6+1', type: 'piercing', multi: 1, weight: 3, text: '{name}咬了下来，嘴里还在喊：对不住，对不住。' },
+      { name: '乱抓', hit: 2, dmg: '1d4+1', type: 'slashing', multi: 1, weight: 2 },
     ],
   },
   s1563_hand_police: {

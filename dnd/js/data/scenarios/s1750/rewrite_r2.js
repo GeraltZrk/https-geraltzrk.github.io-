@@ -261,7 +261,7 @@ export const SCENES = {
             { speaker: '辛陀', text: '跟你说好的那个人，五十一年前就该死了。' },
             { if: 'flag.s_sinda_trick', text: '他后背往你背上一靠，枪杆压低了三寸。你也压低了三寸。这一手是他教你的，两杆枪同时出去，一左一右放倒了两个。' },
           ],
-          enemies: [{ id: 's1750_deck_gunner', name: '带队的军官' }, { id: 's1750_company_marine', n: 3 }],
+          enemies: [{ id: 's1750_gunner_vet', name: '带队的军官' }, { id: 's1750_marine_vet', n: 3 }],
           allies: [{ id: 's1750_ally_sinda' }],
           fleeable: false,
           specials: [

@@ -368,6 +368,7 @@ export const META = {
       title: '第二幕 · 焚契 · 轮到我们用你',
       scene: 'a2b_01',
       effects: [
+        'date 1564年头场雪',
         'level 4',
         'flag rt_b',
         'companion +varila',
@@ -457,6 +458,7 @@ export const META = {
       title: '终章 · 焚契 · 他替你烧',
       scene: 'f_b_01',
       effects: [
+        'date 1567年11月',
         'level 8',
         'flag rt_b',
         'flag glass_hand',
@@ -475,6 +477,7 @@ export const META = {
       title: '终章 · 夺冠 · 就一次，替我按',
       scene: 'f_c_01',
       effects: [
+        'date 1567年秋',
         'level 8',
         'flag rt_c',
         'flag c_crown',
@@ -495,6 +498,7 @@ export const META = {
       title: '终章 · 还林 · 隔着河叫名字',
       scene: 'f_g_01',
       effects: [
+        'date 1567年11月',
         'level 8',
         'flag rt_g',
         'flag g_names',
@@ -557,6 +561,7 @@ export const META = {
       title: '凡人改写 · 雪停了',
       scene: 'rw_g_01',
       effects: [
+        'date 1567年11月',
         'level 8',
         'flag rt_g',
         'flag g_names',
@@ -574,9 +579,9 @@ export const META = {
         'quest q_talren start',
       ],
     },
-    { title: '神的改写 · 谁说的谁担', scene: 'gd_b_01', effects: ['flag rt_b', 'flag gd_from_a3', 'quest q_main_b start'] },
-    { title: '神的改写 · 还进港吗', scene: 'gd_c_01', effects: ['flag rt_c', 'flag gd_from_a3', 'quest q_main_c start'] },
-    { title: '神的改写 · 回家的树', scene: 'gd_g_01', effects: ['flag rt_g', 'flag gd_from_a3', 'quest q_main_g start'] },
+    { title: '神的改写 · 谁说的谁担', scene: 'gd_b_01', effects: ['date 1567年11月', 'level 8', 'flag rt_b', 'flag gd_from_a3', 'flag glass_hand', 'flag know_elissa', 'companion +varila', 'companion +nikki', 'companion +gurzan', 'world rings =1', 'quest q_main_b start', 'quest q_varila start', 'quest q_nikki start', 'quest q_gurzan start'] },
+    { title: '神的改写 · 还进港吗', scene: 'gd_c_01', effects: ['date 1567年秋', 'level 8', 'flag rt_c', 'flag gd_from_a3', 'flag c_crown', 'flag c_army', 'flag glove_off', 'flag know_elissa', 'companion +kayd', 'companion +nikki', 'companion +gurzan', 'flag met_kayd', 'world rings =1', 'quest q_main_c start', 'quest q_nikki start', 'quest q_gurzan start'] },
+    { title: '神的改写 · 回家的树', scene: 'gd_g_01', effects: ['date 1567年11月', 'level 8', 'flag rt_g', 'flag gd_from_a3', 'flag g_names', 'flag g_emperor', 'flag lith_ally', 'flag know_elissa', 'companion +sena', 'companion +gurzan', 'companion +talren', 'flag met_sena', 'world rings =1', 'quest q_main_g start', 'quest q_gurzan start', 'quest q_talren start'] },
   ],
   flagNotes: {
     origin_craft: '出身是回迁工坊',

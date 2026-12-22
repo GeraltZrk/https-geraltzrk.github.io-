@@ -330,7 +330,7 @@ rw_b_03: {
           { speaker: '西克雷奥', text: '唔！放！放呜呜！' },
           '他的贴身亲兵等不及了，挺着枪扑了上来。',
         ],
-        enemies: [{ id: 's1563_sicrheior' }, { id: 's1563_gate_guard', n: 2 }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 2.0 }, { id: 's1563_gate_guard', n: 2, hpMult: 1.1 }],
         specials: [
           {
             id: 'sp1',
@@ -379,7 +379,7 @@ rw_b_03: {
           { speaker: '西克雷奥', text: '我不喊。我自己来，我用的又不是矛！' },
           '他拔出两把短枪，三个亲兵跟着扑了上来。',
         ],
-        enemies: [{ id: 's1563_sicrheior' }, { id: 's1563_gate_guard', n: 3 }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 2.0 }, { id: 's1563_gate_guard', n: 3, hpMult: 1.1 }],
         specials: [
           {
             id: 'sp1',
@@ -432,7 +432,7 @@ rw_b_03: {
         combat: {
           title: '排队的广场',
           intro: ['三个亲兵挺枪扑过来。西克雷奥举着那只红手，一脚把离他最近的那个踹翻了。', { speaker: '西克雷奥', text: '造反？军饷是我发的！虽然我没发过！' }],
-          enemies: [{ id: 's1563_gate_guard', n: 3 }],
+          enemies: [{ id: 's1563_gate_guard', n: 3, hpMult: 1.1 }],
           allies: [{ id: 's1563_sicrheior' }],
           fleeable: false,
           beats: [
@@ -469,7 +469,7 @@ rw_b_03: {
         combat: {
           title: '排队的广场',
           intro: ['他先冲天开了一枪，震得满广场的鸽子全飞了。', { speaker: '西克雷奥', text: '那就按人头结账。先结你的。' }],
-          enemies: [{ id: 's1563_sicrheior' }, { id: 's1563_gate_guard', n: 3 }],
+          enemies: [{ id: 's1563_sicrheior', hpMult: 2.0 }, { id: 's1563_gate_guard', n: 3, hpMult: 1.1 }],
           specials: [
             {
               id: 'sp1',
@@ -522,7 +522,7 @@ rw_b_03: {
           '他的牙掉了下来。替他说了两年神谕的圣女玛茹站在前面，头也没回：“早该说了。大点声。”他又说了一遍，这次一万人都听见了。',
           '信徒哄的一声全站了起来，扔神像的，哭的，要钱的，广场乱成一锅粥。西克雷奥趁乱跳上桌子，喊了一声放箭。',
         ],
-        enemies: [{ id: 's1563_sicrheior' }, { id: 's1563_gate_guard', n: 3 }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 2.0 }, { id: 's1563_gate_guard', n: 3, hpMult: 1.1 }],
         specials: [
           {
             id: 'sp1',
@@ -678,7 +678,7 @@ rw_b_04: {
           { text: '坐。', cls: 'blow' },
           '他坐下去了。他脸上先是害怕，然后是舒服，舒服得差点哭出来。接着，獠牙顶破了他的嘴唇。他抡起椅子站了起来，嘴里还在背名字。',
         ],
-        enemies: [{ id: 's1563_cala' }, { id: 's1563_gate_guard' }],
+        enemies: [{ id: 's1563_cala', hpMult: 0.9 }, { id: 's1563_gate_guard' }],
         fleeable: false,
         beats: [
           { when: 'round 3', dmgFoes: '2d6', dmgParty: '1d6', text: ['塔顶的木栏断了。他抱着你一起往外滑，满城的灯火在你脚下转。椅子横过来卡在石头缝里，正好把他拦腰卡住，你抓着椅子腿才没有掉下去。'] },
@@ -1202,6 +1202,7 @@ gd_b_01: {
   chapter: '神的改写 · 谁说的谁担',
   text: [
     { if: 'is.god && flag.gd_from_f', text: '王宫的屋顶正着着火。你抬了抬手，火苗缩回炉子里，自己把炉门关上了。守宫门的弩手吓得一起扣了扳机。' },
+    { if: 'is.god && flag.gd_from_a3', text: '你出了大殿，绕到宫后面那座院子。名册就锁在院子最里面。你刚拐过墙角，弩手就放了箭。' },
     { if: 'is.god', text: '四十支箭飞到你眼前停住了，慢慢掉过头，对准了喊放箭的队长。' },
     { if: 'is.god && flag.gd_from_a1', text: '你刚从皇帝的国葬上走出来，直接走到了王宫门口。三天前卡拉桑杜尔还是个管名册的军需官，给你端过一碗热汤，他说这么冷的天，手别冻坏了。' },
     { if: 'is.god', text: '你要进去拿一样东西：红手的名册，四千片玻璃，一片一个替大人物按手印的穷人。大人物说话不算数，变怪物的是他们。三道铁门，四十个弩手，全是来拦你的。' },

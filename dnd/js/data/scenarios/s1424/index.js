@@ -5,17 +5,36 @@ import { ENEMIES } from './enemies.js';
 import { ITEMS } from './items.js';
 import { SCENES as PROLOGUES_A } from './prologues_a.js';
 import { SCENES as PROLOGUES_B } from './prologues_b.js';
-import { SCENES as ACT1 } from './act1.js';
-import { SCENES as ACT2 } from './act2.js';
-import { SCENES as ACT3 } from './act3.js';
-import { SCENES as FINALE } from './finale.js';
-import { SCENES as REWRITE_MORTAL } from './rewrite_mortal.js';
-import { SCENES as REWRITE_GOD } from './rewrite_god.js';
+import { SCENES as ACT1_A } from './act1_a.js';
+import { SCENES as ACT1_B } from './act1_b.js';
+import { SCENES as ACT2_R1 } from './act2_r1.js';
+import { SCENES as ACT2_R2 } from './act2_r2.js';
+import { SCENES as ACT2_R3 } from './act2_r3.js';
+import { SCENES as ACT3_R1 } from './act3_r1.js';
+import { SCENES as ACT3_R2 } from './act3_r2.js';
+import { SCENES as ACT3_R3 } from './act3_r3.js';
+import { SCENES as REWRITE_R1 } from './rewrite_r1.js';
+import { SCENES as REWRITE_R2 } from './rewrite_r2.js';
+import { SCENES as REWRITE_R3 } from './rewrite_r3.js';
 
 export default {
   ...META,
   codex: CODEX,
   enemies: ENEMIES,
   items: ITEMS,
-  scenes: { ...PROLOGUES_A, ...PROLOGUES_B, ...ACT1, ...ACT2, ...ACT3, ...FINALE, ...REWRITE_MORTAL, ...REWRITE_GOD },
+  scenes: {
+    ...PROLOGUES_A,
+    ...PROLOGUES_B,
+    ...ACT1_A,
+    ...ACT1_B,
+    ...ACT2_R1,
+    ...ACT2_R2,
+    ...ACT2_R3,
+    ...ACT3_R1,
+    ...ACT3_R2,
+    ...ACT3_R3,
+    ...REWRITE_R1,
+    ...REWRITE_R2,
+    ...REWRITE_R3,
+  },
 };

@@ -1677,7 +1677,7 @@ a1_21: {
       combat: {
         title: '西侧城门',
         intro: ['守门的兵认出了你，把长枪横了过来。', { speaker: '河防队长', text: '证手！按规矩，我不认得你！' }],
-        enemies: [{ id: 's1563_river_guard' }, { id: 'man_at_arms', n: 2 }],
+        enemies: [{ id: 's1563_river_guard', hpMult: 1.1 }, { id: 'man_at_arms', n: 2 }],
         fleeable: false,
         beats: [
           {

@@ -1175,7 +1175,7 @@ export const SCENES = {
         text: '打刀手',
         combat: {
           title: '三号仓的看守',
-          enemies: [{ id: 's1750_hired_blade', n: 2 }],
+          enemies: [{ id: 's1750_hired_blade', n: 2, hpMult: 1.5 }],
           intro: [{ speaker: '刀手', text: '偷棺材的？你们有病吧？' }, '多林抱着锁往你背后一躲，说他只会造锁，不会挨刀。'],
           specials: [
             {

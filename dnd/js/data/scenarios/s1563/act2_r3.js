@@ -585,7 +585,7 @@ a2g_05b: {
   combat: {
     title: '断流营 · 笼子前面',
     intro: '最前面的看守抡起铁钩，嘴里还在提醒同伴：“别伤着手！手值钱！”你抢过伙夫的大勺挡了一下，勺子弯了。',
-    enemies: [{ id: 's1563_hand_police', n: 2 }, { id: 'man_at_arms', n: 2, name: '断流营的看守' }],
+    enemies: [{ id: 's1563_hand_police', n: 2, hpMult: 1.8 }, { id: 'man_at_arms', n: 2, name: '断流营的看守', hpMult: 1.6 }],
     allies: [{ id: 's1563_feeder', n: 2, name: '穿军装的怪物' }],
     specials: [
       {
@@ -630,7 +630,7 @@ a2g_05c: {
       combat: {
         title: '断流营 · 大锅旁边',
         intro: '三个看守隔着大锅跟你转圈。跑在前面的踩到一块羊骨头，差点一头栽进汤里。上尉在后面急得直喊：“别打下士！打那个军士！军士是假的！”',
-        enemies: [{ id: 's1563_hand_police', n: 2 }, { id: 'man_at_arms', name: '断流营的看守' }],
+        enemies: [{ id: 's1563_hand_police', n: 2, hpMult: 1.8 }, { id: 'man_at_arms', name: '断流营的看守', hpMult: 1.6 }],
         allies: [{ id: 's1563_feeder', n: 2, name: '穿军装的怪物' }],
         specials: [
           {
@@ -823,7 +823,7 @@ a2g_06: {
       combat: {
         title: '伞下面',
         intro: '西克雷奥一脚踢翻汤锅，从桌子下面抽出刀：“我这条命值四万金冠！你赔得起吗！”他身边只留了一只怪物兵，头盔扣得最紧。',
-        enemies: [{ id: 's1563_sicrheior' }, { id: 's1563_beast_soldier' }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 1.6 }, { id: 's1563_beast_soldier', hpMult: 1.3 }],
         allies: [{ id: 's1563_feeder', n: 2, name: '跟着你的怪物' }],
         specials: [
           {
@@ -1127,7 +1127,7 @@ a2g_09: {
       combat: {
         title: '对岸',
         intro: '你从水里爬上来，浑身冒着白气。领头的举着灯照你的脸，声音都劈了：“是那只不会变的红手！别让上岸！推下去！”',
-        enemies: [{ id: 's1563_zealot', n: 3, name: '钻船的信徒' }, { id: 'man_at_arms', name: '雇来的刀手' }],
+        enemies: [{ id: 's1563_zealot', n: 3, name: '钻船的信徒', hpMult: 1.3 }, { id: 'man_at_arms', name: '雇来的刀手', hpMult: 1.3 }],
         specials: [
           {
             id: 'sp1',
@@ -1369,7 +1369,7 @@ a2g_10b: {
   combat: {
     title: '草棚门口',
     intro: '达瓦尔看见你过来，把铁杖抡圆了。两个信徒护在他左右，脸上的太阳让汗冲花了一半。',
-    enemies: [{ id: 's1563_dahvar' }, { id: 's1563_zealot', n: 2 }],
+    enemies: [{ id: 's1563_dahvar', hpMult: 0.75 }, { id: 's1563_zealot', n: 2, hpMult: 0.6 }],
     specials: [
       {
         id: 'sp1',
@@ -1505,7 +1505,7 @@ a2g_12: {
       combat: {
         title: '东边的出口',
         intro: '你跑出去十几步，回了一次头。塔尔伦看见你回头，朝你点了点头。大树刚让怪物拖开一条缝，凯德的老兵就从缝外面捅进刀来：“人出来！怪物留下！”',
-        enemies: [{ id: 's1563_old_blade', hpMult: 0.4 }, { id: 'man_at_arms', n: 2, hpMult: 0.5, name: '凯德的老兵' }],
+        enemies: [{ id: 's1563_old_blade', hpMult: 0.35 }, { id: 'man_at_arms', n: 2, name: '凯德的老兵', hpMult: 0.4 }],
         allies: [{ id: 's1563_feeder', n: 2, name: '拖树的怪物', hpMult: 1.8 }],
         specials: [
           {

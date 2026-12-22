@@ -306,7 +306,7 @@ a2b_03: {
           '砍到最后一条，验手官带着三个打手跳了上来。船屋猛地一沉，屋里有个婴儿哭了。',
           { speaker: '验手官', text: '证手的价我记得！右手三百，胳膊连着手算三百六！伙计们，往肩膀上砍，多两成！' },
         ],
-        enemies: [{ id: 's1563_hand_police' }, { id: 'thug', n: 3 }],
+        enemies: [{ id: 's1563_hand_police', hpMult: 1.6 }, { id: 'thug', n: 3, hpMult: 1.4 }],
         specials: [
           {
             id: 'sp1',
@@ -588,7 +588,7 @@ a2b_04: {
           intro: [
             '军官扑过来的时候还在用人的嗓子喊：“躲开！都躲开！”一百多个人朝前门挤，两个宫里兵举着刀，正堵在那里。',
           ],
-          enemies: [{ id: 's1563_perjurer' }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 's1563_perjurer', hpMult: 1.6 }, { id: 'man_at_arms', n: 2, hpMult: 1.3 }],
           specials: [
             {
               id: 'sp1',
@@ -649,7 +649,7 @@ a2b_04: {
           intro: [
             '你被他撞翻在被告席上，后背正压着莫雷尔。莫雷尔在你下面尖叫：“别压我！咬他！咬他！”两个宫里兵拔刀堵住了门。',
           ],
-          enemies: [{ id: 's1563_perjurer' }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 's1563_perjurer', hpMult: 1.6 }, { id: 'man_at_arms', n: 2, hpMult: 1.3 }],
           specials: [
             {
               id: 'sp1',
@@ -727,7 +727,7 @@ a2b_04: {
           intro: [
             '他的肩膀在你手下面拱了起来，撑破了军服。红手小兵哭着喊长官。两个宫里兵对看一眼，拔出刀，要把屋里的人一个不留。',
           ],
-          enemies: [{ id: 's1563_perjurer' }, { id: 'man_at_arms', n: 2 }],
+          enemies: [{ id: 's1563_perjurer', hpMult: 1.6 }, { id: 'man_at_arms', n: 2, hpMult: 1.3 }],
           specials: [
             {
               id: 'sp1',
@@ -788,7 +788,7 @@ a2b_04: {
           { speaker: '莫雷尔', text: '拿开！拿开！我按过一次了，我就剩木头的了！我招！' },
           '军官听见这句话，跟两个宫里兵一起扑向被告席，要赶在他开口之前掐死他。扑到一半，军官的指甲从手套里顶了出来。',
         ],
-        enemies: [{ id: 's1563_perjurer' }, { id: 'man_at_arms', n: 2 }],
+        enemies: [{ id: 's1563_perjurer', hpMult: 1.6 }, { id: 'man_at_arms', n: 2, hpMult: 1.3 }],
         specials: [
           {
             id: 'sp1',
@@ -1064,7 +1064,7 @@ a2b_06: {
     { if: 'is.god', text: '雪落到你头顶就化了。扫地的一直不敢看你，这时候忽然问：“听人说您什么都办得到。您能不能让我先划完这一趟？”' },
     '商船的帆鼓了起来。还有十丈。',
   ],
-  first: ['rest short', { if: 'world.rings > 2', then: ['world rings -1'] }, 'quest q_main_b stage 2'],
+  first: ['date 1565年头场雪', 'rest short', { if: 'world.rings > 2', then: ['world rings -1'] }, 'quest q_main_b stage 2'],
   choices: [
     {
       text: '让他把船撞上去，你跳帮杀上甲板',
@@ -1076,7 +1076,7 @@ a2b_06: {
           '你抓着破木板翻上甲板。商人往箱子后面一躲，举起了怀里的红盏。',
           { speaker: '洛伦特商人', text: '砍他！等等，别往这边砍！碗！碗！' },
         ],
-        enemies: [{ id: 's1563_red_smuggler', n: 3 }],
+        enemies: [{ id: 's1563_red_smuggler', n: 3, hpMult: 1.6 }],
         specials: [
           {
             id: 'sp1',

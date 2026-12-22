@@ -341,7 +341,7 @@ a3h_03: {
           { speaker: '军官', text: '陛下有令，犯人跟劫狱的，死活不论！' },
           { if: 'is.caster', text: '你抬手一道法术打出去，黑石头墙把它原样弹了回来，燎掉你半边眉毛。菲塞给你一块砖头：“用这个。”' },
         ],
-        enemies: [{ id: 'link_officer', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
+        enemies: [{ id: 'link_officer_vet', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -414,7 +414,7 @@ a3h_03: {
           { speaker: '军官', text: '陛下有令，犯人跟劫狱的，死活不论！' },
           { if: 'is.caster', text: '你抬手一道法术打出去，黑石头墙把它原样弹了回来，燎掉你半边眉毛。菲塞给你一块砖头：“用这个。”' },
         ],
-        enemies: [{ id: 'link_officer', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
+        enemies: [{ id: 'link_officer_vet', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -488,7 +488,7 @@ a3h_03: {
           { speaker: '军官', text: '陛下有令，犯人跟劫狱的，死活不论！' },
           { if: 'is.caster', text: '你抬手一道法术打出去，黑石头墙把它原样弹了回来，燎掉你半边眉毛。菲塞给你一块砖头：“用这个。”' },
         ],
-        enemies: [{ id: 'link_officer', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
+        enemies: [{ id: 'link_officer_vet', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -562,7 +562,7 @@ a3h_03: {
           { speaker: '军官', text: '陛下有令，犯人跟劫狱的，死活不论！' },
           { if: 'is.caster', text: '你抬手一道法术打出去，黑石头墙把它原样弹了回来，燎掉你半边眉毛。菲塞给你一块砖头：“用这个。”' },
         ],
-        enemies: [{ id: 'link_officer', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
+        enemies: [{ id: 'link_officer_vet', name: '守塔军官' }, { id: 'royal_fusilier', n: 3 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -1343,7 +1343,7 @@ a3h_08: {
           '四面山上的人听见这个字，一起冲了下来。军官的刀总算落下去了，喊的是“拦住{ta}”。',
           { if: "class == 'barbarian' || is.centaur", text: '你冲在最前面，枪手先看见的是一张咧到耳朵根的嘴，有两个扔下枪就跑。' },
         ],
-        enemies: [ { id: 'linked_grenadier', n: 3 }, { id: 'link_officer' } ],
+        enemies: [ { id: 'linked_grenadier_vet', n: 3 }, { id: 'link_officer' } ],
         allies: [ { id: 'ungulan_aux' } ],
         fleeable: false,
         noAwe: true,
@@ -1368,7 +1368,7 @@ a3h_08: {
             applyFoes: { cond: 'frightened', turns: 2 },
           },
           {
-            when: 'foe:link_officer 50%',
+            when: 'foe:link_officer_vet 50%',
             text: [
               '军官捂着肩膀往后退，撞在自己人身上。没有人扶他。',
               { speaker: '军官', text: '陛下说了没有人会来！陛下亲耳听见的！' },
@@ -1416,7 +1416,7 @@ a3h_08: {
           '四面山上的人听见这个字，一起冲了下来。军官的刀总算落下去了，喊的是“拦住{ta}”。',
           { if: "class == 'barbarian' || is.centaur", text: '你冲在最前面，枪手先看见的是一张咧到耳朵根的嘴，有两个扔下枪就跑。' },
         ],
-        enemies: [ { id: 'linked_grenadier', n: 2 }, { id: 'link_officer' } ],
+        enemies: [ { id: 'linked_grenadier_vet', n: 2 }, { id: 'link_officer' } ],
         allies: [ { id: 'ungulan_aux' } ],
         fleeable: false,
         noAwe: true,
@@ -1441,7 +1441,7 @@ a3h_08: {
             applyFoes: { cond: 'frightened', turns: 2 },
           },
           {
-            when: 'foe:link_officer 50%',
+            when: 'foe:link_officer_vet 50%',
             text: [
               '军官捂着肩膀往后退，撞在自己人身上。没有人扶他。',
               { speaker: '军官', text: '陛下说了没有人会来！陛下亲耳听见的！' },
@@ -1489,7 +1489,7 @@ a3h_08: {
           '四面山上的人听见这个字，一起冲了下来。军官的刀总算落下去了，喊的是“拦住{ta}”。',
           { if: "class == 'barbarian' || is.centaur", text: '你冲在最前面，枪手先看见的是一张咧到耳朵根的嘴，有两个扔下枪就跑。' },
         ],
-        enemies: [ { id: 'linked_grenadier', n: 2 }, { id: 'link_officer' } ],
+        enemies: [ { id: 'linked_grenadier_vet', n: 2 }, { id: 'link_officer' } ],
         allies: [ { id: 'ancardian_rifle', n: 2 } ],
         fleeable: false,
         noAwe: true,
@@ -1514,7 +1514,7 @@ a3h_08: {
             applyFoes: { cond: 'frightened', turns: 2 },
           },
           {
-            when: 'foe:link_officer 50%',
+            when: 'foe:link_officer_vet 50%',
             text: [
               '军官捂着肩膀往后退，撞在自己人身上。没有人扶他。',
               { speaker: '军官', text: '陛下说了没有人会来！陛下亲耳听见的！' },
@@ -1562,7 +1562,7 @@ a3h_08: {
           '四面山上的人听见这个字，一起冲了下来。军官的刀总算落下去了，喊的是“拦住{ta}”。',
           { if: "class == 'barbarian' || is.centaur", text: '你冲在最前面，枪手先看见的是一张咧到耳朵根的嘴，有两个扔下枪就跑。' },
         ],
-        enemies: [ { id: 'linked_grenadier', n: 3 }, { id: 'link_officer' } ],
+        enemies: [ { id: 'linked_grenadier_vet', n: 3 }, { id: 'link_officer' } ],
         allies: [ { id: 'ancardian_rifle', n: 2 } ],
         fleeable: false,
         noAwe: true,
@@ -1587,7 +1587,7 @@ a3h_08: {
             applyFoes: { cond: 'frightened', turns: 2 },
           },
           {
-            when: 'foe:link_officer 50%',
+            when: 'foe:link_officer_vet 50%',
             text: [
               '军官捂着肩膀往后退，撞在自己人身上。没有人扶他。',
               { speaker: '军官', text: '陛下说了没有人会来！陛下亲耳听见的！' },
@@ -1654,7 +1654,7 @@ a3h_08: {
           '四面山上的人听见这个字，一起冲了下来。军官的刀总算落下去了，喊的是“拦住{ta}”。',
           { if: "class == 'barbarian' || is.centaur", text: '你冲在最前面，枪手先看见的是一张咧到耳朵根的嘴，有两个扔下枪就跑。' },
         ],
-        enemies: [ { id: 'linked_grenadier' }, { id: 'link_officer' } ],
+        enemies: [ { id: 'linked_grenadier_vet' }, { id: 'link_officer' } ],
         allies: [ { id: 'ancardian_rifle', n: 2 } ],
         fleeable: false,
         noAwe: true,
@@ -1679,7 +1679,7 @@ a3h_08: {
             applyFoes: { cond: 'frightened', turns: 2 },
           },
           {
-            when: 'foe:link_officer 50%',
+            when: 'foe:link_officer_vet 50%',
             text: [
               '军官捂着肩膀往后退，撞在自己人身上。没有人扶他。',
               { speaker: '军官', text: '陛下说了没有人会来！陛下亲耳听见的！' },
@@ -2176,7 +2176,7 @@ f_h_02: {
           { speaker: '鲁丹', text: '你们一走，他身边就一个人都没有了。我不走。' },
           '他举起盾牌。身后三个营的刺刀一起放平，可是有一半的刀尖在往下垂。',
         ],
-        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier', n: 2 }],
+        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier_vet', n: 2 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -2247,7 +2247,7 @@ f_h_02: {
           { speaker: '鲁丹', text: '你们一走，他身边就一个人都没有了。我不走。' },
           '他举起盾牌。身后三个营的刺刀一起放平，可是有一半的刀尖在往下垂。',
         ],
-        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier', n: 2 }],
+        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier_vet', n: 2 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -2318,7 +2318,7 @@ f_h_02: {
           { speaker: '鲁丹', text: '你们一走，他身边就一个人都没有了。我不走。' },
           '他举起盾牌。身后三个营的刺刀一起放平，可是有一半的刀尖在往下垂。',
         ],
-        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier', n: 2 }],
+        enemies: [{ id: 'ludan' }, { id: 'linked_grenadier_vet', n: 2 }],
         fleeable: false,
         noAwe: true,
         specials: [

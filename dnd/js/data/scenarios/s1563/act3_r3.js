@@ -121,7 +121,7 @@ a3g_01: {
       combat: {
         title: '灯灭了',
         intro: '他身后还有一只。瘦的。眼睛通红。它盯着他的后颈，已经张开了嘴。他没有看见。你扑过去，先撞灭了灯。黑地里，他什么也看不见，它也只闻得到你。',
-        enemies: [{ id: 's1563_frenzied', hpMult: 0.7 }],
+        enemies: [{ id: 's1563_frenzied', hpMult: 0.42 }],
         specials: [
           {
             id: 'sp1',
@@ -638,7 +638,7 @@ a3g_04: {
       combat: {
         title: '界碑中间',
         intro: '你把地契塞给瑟那，叫她接着念，自己跳过界碑冲了上去。西克雷奥从伞下站起来，拔剑的时候还在算账：你这条命，宫里出三百。成本太高，我亲自来。',
-        enemies: [{ id: 's1563_sicrheior' }, { id: 'crossbowman', n: 2 }, { id: 'man_at_arms' }],
+        enemies: [{ id: 's1563_sicrheior', hpMult: 0.9 }, { id: 'crossbowman', n: 2 }, { id: 'man_at_arms' }],
         specials: [
           {
             id: 'sp1',
@@ -1030,7 +1030,7 @@ a3g_07: {
       combat: {
         title: '夺锯子',
         intro: '你一脚踹在锯条上，锯子弹起来，抽了头子一个嘴巴。他吐出半颗牙，拔了刀：价钱不满意你说啊！',
-        enemies: [{ id: 'merc_captain' }, { id: 'sellsword', n: 3 }],
+        enemies: [{ id: 'merc_captain', hpMult: 1.5 }, { id: 'sellsword', n: 3, hpMult: 1.5 }],
         allies: [{ id: 's1563_emperor', name: '戴半顶王冠的怪物' }],
         specials: [
           {
@@ -1588,7 +1588,7 @@ f_g_02: {
       combat: {
         title: '桥中间',
         intro: '你把斗篷解下来，扔还给他。他接住，披上，里子朝外，满身都是名字。{?flag.gurzan_dead:巴恩|哈兹格}从河里爬了上来，瑟那拔出短刀，你的人又站到了你旁边。凯德看了看你们：都来。省得我一个一个等。',
-        enemies: [{ id: 's1563_kayd' }],
+        enemies: [{ id: 's1563_kayd', hpMult: 2.6 }],
         specials: [
           {
             id: 'sp1',

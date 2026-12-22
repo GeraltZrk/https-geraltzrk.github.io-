@@ -758,7 +758,7 @@ export const SCENES = {
             '你砍断车辕，二十桶酒翻在门口，酒漫过了脚面。跋多扯着嗓子喊人，四个刀手从楼梯上冲了下来。',
             { speaker: '领头的刀手', text: '老爷说了，酒比你金贵。' },
           ],
-          enemies: [{ id: 's1750_hired_blade', n: 4 }],
+          enemies: [{ id: 's1750_hired_blade', n: 4, hpMult: 1.8 }],
           specials: [
             {
               id: 'barrels', name: '撞开酒桶垛', desc: '肩膀顶住最下面那只桶，让整垛酒塌到他们身上',
@@ -883,7 +883,7 @@ export const SCENES = {
           combat: {
             title: '营门口的奴兵',
             intro: ['三百个人往后退开，给你们让出了一块空地。', { speaker: '奴兵', text: '送蛋糕的，你把箱子放下！' }],
-            enemies: [{ id: 's1750_bond_guard', n: 2 }],
+            enemies: [{ id: 's1750_bond_guard', n: 2, hpMult: 1.4 }],
             specials: [
               {
                 id: 'dates', name: '大声念出他们俩的日期', desc: '从箱子里翻出他们的契，当着三百个人念',
@@ -921,7 +921,7 @@ export const SCENES = {
         combat: {
           title: '营门口的奴兵',
           intro: ['三百个人乱成一锅粥，有人在抢蛋糕，有人在翻墙。', { speaker: '奴兵', text: '砸人喜事的，拦住！' }],
-          enemies: [{ id: 's1750_bond_guard', n: 2 }],
+          enemies: [{ id: 's1750_bond_guard', n: 2, hpMult: 1.4 }],
           specials: [
             {
               id: 'dates', name: '大声念出他们俩的日期', desc: '从箱子里翻出他们的契，当着三百个人念',
@@ -1540,7 +1540,7 @@ export const SCENES = {
         combat: {
           title: '烧街的兵',
           intro: ['两个奴兵翻过了那张床，后面跟着一个公司炮手，肩上扛着火药桶。雷诺从桥上退下来，后背贴住了你的后背。', { speaker: '副官', text: '我说过，只说一次。' }],
-          enemies: [{ id: 's1750_bond_guard', n: 2 }, { id: 's1750_deck_gunner' }],
+          enemies: [{ id: 's1750_bond_guard', n: 2, hpMult: 1.4 }, { id: 's1750_deck_gunner', hpMult: 1.4 }],
           specials: [
             {
               id: 'water', name: '把一街的井水泼上去', desc: '掀翻堆在街口的几十只水桶，冲垮他们脚下',

@@ -581,7 +581,7 @@ export const SCENES = {
             '石头把你堵在舵轮和鼓架中间，拳头捏得咯咯响。二十几条汉子围成一圈，嘴里还在唱。',
             { speaker: '石头', text: '船长说是老鼠，就是老鼠！' },
           ],
-          enemies: [{ id: 's1750_dock_thug', name: '大副石头' }],
+          enemies: [{ id: 's1750_dock_thug', name: '大副石头', hpMult: 0.75 }],
           specials: [
             {
               id: 'stamp_code',

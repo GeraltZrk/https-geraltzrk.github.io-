@@ -227,7 +227,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -294,7 +294,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 2, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 2, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -361,7 +361,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -428,7 +428,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -494,7 +494,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 2, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 2, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -560,7 +560,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -626,7 +626,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 5, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 5, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -693,7 +693,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 3, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',
@@ -760,7 +760,7 @@ export const SCENES = {
         combat: {
           title: '投石机下面',
           intro: ['二十架投石机一字排开，旁边码着成桶的灯油。炮队校尉光着一只脚从帐篷里冲出来，手里的刀已经亮了。', { speaker: '炮队校尉', text: '是圣骨看守！抓活的！统帅说了，{ta}身上少一块肉，我们赔一个脑袋！' }],
-          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
+          enemies: [{ id: 'jaddari_lightbringer', name: '炮队校尉' }, { id: 'man_at_arms', hpMult: 0.6, n: 4, name: '军团炮兵' }, { id: 'archer', name: '军团弓手' }],
           specials: [
             {
               id: 'oil',

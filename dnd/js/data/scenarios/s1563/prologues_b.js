@@ -33,7 +33,7 @@ p_chain_05: {
           { speaker: '莫雷尔', text: '打腿！别打手！' },
           { speaker: '看守', text: '老爷，{ta}拿手挡着腿呢！' },
         ],
-        enemies: [{ id: 's1563_yard_guard', n: 2 }],
+        enemies: [{ id: 's1563_yard_guard', n: 2, hpMult: 0.7 }],
         allies: [{ id: 'orc', name: '哈兹格' }],
         specials: [
           {
@@ -89,7 +89,7 @@ p_chain_05: {
           { speaker: '莫雷尔', text: '打腿！别打手！' },
           { speaker: '看守', text: '老爷，{ta}拿手挡着腿呢！' },
         ],
-        enemies: [{ id: 's1563_yard_guard', n: 3 }],
+        enemies: [{ id: 's1563_yard_guard', n: 3, hpMult: 0.7 }],
         allies: [{ id: 'orc', name: '哈兹格' }],
         specials: [
           {
@@ -601,11 +601,11 @@ p_coast_01: {
           '你冲回桥头，把刀横在两百个人前面。最前面的两个斧手互相看了一眼，都笑了。',
           { speaker: '清林队斧手', text: '让开，带路的。工钱照发。' },
         ],
-        enemies: [{ id: 's1563_hired_thug', n: 2, name: '清林队斧手' }],
+        enemies: [{ id: 's1563_hired_thug', n: 2, name: '清林队斧手', hpMult: 0.45 }],
         fleeable: false,
         beats: [
           {
-            when: 'round 2',
+            when: 'round 3',
             end: 'lose',
             text: [
               '一只手从背后捏住你的手腕，拧了半圈。你的刀到了他手里。他连自己的刀都没有拔。',
@@ -626,7 +626,7 @@ p_coast_01: {
         lose: {
           goto: 'p_coast_02',
           text: [
-            '他把你的刀插在桥头，自己走过去了。两百双靴子跟着他踩过独木桥，没有人再看你一眼。',
+            '凯德把你的刀插在桥头，自己走过去了。两百双靴子跟着他踩过独木桥，没有人再看你一眼。',
             '有个年轻的斧手经过时，还拍了拍你的肩膀，像是在谢你带路。',
             '你想拔刀，右手一碰刀柄，刀柄上的皮子焦了。你的手在冒烟。誓坏了。天亮以前，变怪物的该是你。',
           ],
@@ -881,7 +881,7 @@ p_coast_03: {
         intro: [
           '你从背后箍住他的脖子，两个人一起沉进泥水里。他挣得很凶，嘴里咕嘟咕嘟冒着泡，每个泡都像是在说对不住。',
         ],
-        enemies: [{ id: 's1563_kol' }],
+        enemies: [{ id: 's1563_kol', hpMult: 0.65 }],
         fleeable: false,
         beats: [
           {

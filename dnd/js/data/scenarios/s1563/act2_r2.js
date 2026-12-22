@@ -549,7 +549,7 @@ a2c_04: {
           '还剩最后十几只，营门让人一脚踹开了。副将带着人站在门口，数了数满地的空头盔。',
           { speaker: '西克雷奥的副将', text: '一副甲四十金冠！里面那条命二十！你一晚上放跑了我一万八！' },
         ],
-        enemies: [{ id: 'merc_captain', name: '西克雷奥的副将' }, { id: 'sellsword', n: 3 }],
+        enemies: [{ id: 'merc_captain', name: '西克雷奥的副将', hpMult: 0.8 }, { id: 'sellsword', n: 3, hpMult: 0.7 }],
         specials: [
           {
             id: 'sp1',
@@ -1017,7 +1017,7 @@ a2c_07: {
           '你跳上旗舰，排枪齐刷刷对着你。领头的陆战兵看了看你的右手。',
           { speaker: '洛伦特陆战兵', text: '就是这只手？上将说了，手留着，人扔海里！' },
         ],
-        enemies: [{ id: 's1563_marine', n: 2, hpMult: 0.6 }, { id: 'archer', n: 2 }],
+        enemies: [{ id: 's1563_marine', n: 2, hpMult: 0.4 }, { id: 'archer', n: 2, hpMult: 0.7 }],
         specials: [
           {
             id: 'sp1',
@@ -1614,7 +1614,7 @@ a2c_11: {
           '冰甲兵转过来，头盔里是空的，莉希尔的声音从里面传出来。',
           { speaker: '冰甲兵', text: '用我教你的那招。左脚，又忘了左脚。' },
         ],
-        enemies: [{ id: 's1563_ice_guard', n: 2 }],
+        enemies: [{ id: 's1563_ice_guard', n: 2, hpMult: 0.45 }],
         specials: [
           {
             id: 'sp1',

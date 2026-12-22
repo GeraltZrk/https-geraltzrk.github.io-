@@ -201,7 +201,7 @@ export const SCENES = {
           combat: {
             title: '贝拉的海盗',
             intro: ['三个海盗踩着钩索翻了过来，贝拉叉着腰，站在自己的桅杆下面。', { speaker: '贝拉', text: '留口气！船上总得有人掌舵！' }],
-            enemies: [{ id: 's1750_pirate', n: 3 }],
+            enemies: [{ id: 's1750_pirate', n: 3, hpMult: 1.4 }],
             specials: [
               {
                 id: 'mast',
@@ -265,7 +265,7 @@ export const SCENES = {
         combat: {
           title: '贝拉的海盗',
           intro: ['你砍断了第一根钩索。第二根上已经爬着三个海盗，嘴里咬着刀。', { speaker: '贝拉', text: '这个会打！留口气，船上总得有人掌舵！' }],
-          enemies: [{ id: 's1750_pirate', n: 3 }],
+          enemies: [{ id: 's1750_pirate', n: 3, hpMult: 1.4 }],
           specials: [
             {
               id: 'mast',
@@ -1515,7 +1515,7 @@ export const SCENES = {
           combat: {
             title: '国王派来的人',
             intro: ['雷诺一步抢到你左边，三个枪手举着佩剑压了上来。', { speaker: '雷诺', text: '脚站稳。左边归我。' }],
-            enemies: [{ id: 's1750_royal_guard', n: 3 }],
+            enemies: [{ id: 's1750_royal_guard', n: 3, hpMult: 1.6 }],
             allies: [{ id: 's1750_ally_renaud' }],
             specials: [
               {
@@ -1570,7 +1570,7 @@ export const SCENES = {
         combat: {
           title: '国王派来的人',
           intro: ['你转过身，把后背贴上了他的后背。他僵了一下。', { speaker: '雷诺', text: '你还敢把后背给我？' }, { speaker: '你', text: '你再拽我一次试试。' }],
-          enemies: [{ id: 's1750_royal_guard', n: 3 }],
+          enemies: [{ id: 's1750_royal_guard', n: 3, hpMult: 1.6 }],
           allies: [{ id: 's1750_ally_renaud' }],
           specials: [
             {

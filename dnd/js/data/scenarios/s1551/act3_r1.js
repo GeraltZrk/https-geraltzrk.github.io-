@@ -1327,6 +1327,8 @@ export const SCENES = {
       { if: '!flag.a3l_09_asked && !flag.kalesh_wait', speaker: '先知', text: '仗停那天，让不让我自己说我是谁？你先答我，再去理那个胖子。' },
       { if: 'flag.a3l_09_asked', text: '帘子拉上了，先知在后面没有了声音。阇耶僧还坐在你的铺上，拿手指敲着膝盖。' },
       { if: 'flag.a3l_09_asked', speaker: '阇耶僧', text: '跟谁嘀咕呢？我的船在等。明天正午，右翼八千人，走，还是不走？你点个头就行，又不用你说话。' },
+      { if: 'flag.a3l_09_asked && !is.god && !(flag.own_name && flag.one_line && flag.king_proof)', text: '你想过河去劝国王收兵，可是要用的三样东西没有凑齐。{?flag.own_name:|豺狼人还不认得你的名字。}{?flag.one_line:|精灵和豺狼人还不肯站成一排。}{?flag.king_proof:|阇耶僧毒死王后的凭据，你没有拿到。}明天只能在这片河滩上打。' },
+      { if: 'flag.a3l_09_asked && !is.god && flag.own_name && flag.one_line && flag.king_proof', text: '豺狼人认得你的名字，精灵肯跟他们站一排，毒死王后的凭据就在你怀里。你可以过河去劝国王收兵，这一仗能叫它打不起来。' },
     ],
     choices: [
       {
@@ -1358,7 +1360,7 @@ export const SCENES = {
       {
         text: '扶他上船，告诉贾希德：明天不打，我去找国王喝酒',
         req: 'is.god || (flag.own_name && flag.one_line && flag.king_proof)',
-        reqText: '三万豺狼人认得你的名字，精灵和豺狼人肯站成一排，你手里有阇耶僧毒死王后的凭据',
+        reqText: '三样缺一不可：三万豺狼人认得你的名字，精灵和豺狼人肯站成一排，你手里有阇耶僧毒死王后的凭据',
         result: [
           '你笑着点头，亲手扶他上了船，还替他把披风掖好。阇耶僧拍拍你的脸，说跟哑巴做买卖最省心。船一离岸，你的笑就收了。他忘了问你，你点的是什么头。',
           { speaker: '你', text: '明天，不打了。天亮我过河，找国王喝酒。' },
@@ -1515,7 +1517,7 @@ export const SCENES = {
         combat: {
           title: '沙暴里撞过来的骑兵',
           intro: ['三匹披甲的战马从沙子里冒出来，骑手闭着眼睛，见什么砍什么。你看见他们时，他们已经到了脸上。'],
-          enemies: [{ id: 's1551_rider', n: 3, name: '罗阇骑兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, n: 3, name: '罗阇骑兵' }],
           beats: [{ when: 'round 1', applyParty: { cond: 'blinded', turns: 2 }, text: ['一把沙子糊了你满脸。你们谁也看不见谁，只听见马在喘。'] }],
           fleeable: false,
           win: {
@@ -1903,7 +1905,7 @@ export const SCENES = {
         goto: 'f_l_04',
       },
       {
-        text: '不打了，把骨头卖给贾希德',
+        text: '不打了，把骨头卖给贾希德（故事到此结束）',
         if: 'flag.f_lost',
         effects: ['flag walked_away'],
         result: [

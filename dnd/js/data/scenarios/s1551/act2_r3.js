@@ -685,7 +685,7 @@ export const SCENES = {
         combat: {
           title: '关楼屋顶',
           intro: ['你们一人踩着屋脊的一头。风从关墙外面灌上来，瓦片在脚下咔咔地响。', { speaker: '毗罗阇', text: '脚！我说了八年了，左脚！' }],
-          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.4 }],
+          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.28 }],
           specials: [
             {
               id: 'tiles',
@@ -765,7 +765,7 @@ export const SCENES = {
           combat: {
             title: '关楼屋顶',
             intro: ['你们一人踩着屋脊的一头。风从关墙外面灌上来，瓦片在脚下咔咔地响。', { speaker: '毗罗阇', text: '脚！我说了八年了，左脚！' }],
-            enemies: [{ id: 's1551_viraj_foe', hpMult: 0.35 }],
+            enemies: [{ id: 's1551_viraj_foe', hpMult: 0.27 }],
             specials: [
               {
                 id: 'tiles',
@@ -843,7 +843,7 @@ export const SCENES = {
           combat: {
             title: '关楼屋顶',
             intro: ['你们一人踩着屋脊的一头。风从关墙外面灌上来，瓦片在脚下咔咔地响。', { speaker: '毗罗阇', text: '脚！我说了八年了，左脚！' }],
-            enemies: [{ id: 's1551_viraj_foe', hpMult: 0.4 }],
+            enemies: [{ id: 's1551_viraj_foe', hpMult: 0.28 }],
             specials: [
               {
                 id: 'tiles',
@@ -924,7 +924,7 @@ export const SCENES = {
         combat: {
           title: '关楼屋顶',
           intro: ['你们一人踩着屋脊的一头。风从关墙外面灌上来，瓦片在脚下咔咔地响。', { speaker: '毗罗阇', text: '脚！我说了八年了，左脚！' }],
-          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.3 }],
+          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.24 }],
           specials: [
             {
               id: 'tiles',

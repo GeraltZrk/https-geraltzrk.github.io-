@@ -1,4 +1,4 @@
-/* 《余日》：除场景、图鉴、敌人、物品以外的全部定义。结局正文的第一段是占位，写手写完结局场景以后照着换。后日谈只有通用卡片，三条线的专属卡片由写结局的人补。 */
+/* 《余日》：除场景、图鉴、敌人、物品以外的全部定义。后日谈先放每个结局的专属卡片（读 fin_*），后面是按人分的通用卡片。 */
 export const META = {
   rev: 1,
   id: 's1127',
@@ -220,6 +220,7 @@ export const META = {
         'flag clock_on',
         'flag twelve_known',
         'flag rt_k',
+        'flag loan_alive',
         'unflag rt_b',
         'unflag rt_h',
         'unflag crossed',
@@ -244,6 +245,7 @@ export const META = {
         'flag twelve_known',
         'unflag rt_k',
         'flag rt_b',
+        'flag hecheng_alive',
         'unflag rt_h',
         'unflag crossed',
         { if: '!flag.seran_dead && !flag.seran_sworn && !flag.seran_exposed', then: ['flag seran_forgiven'] },
@@ -268,6 +270,7 @@ export const META = {
         'unflag rt_k',
         'unflag rt_b',
         'flag rt_h',
+        'flag shi_alive',
         'unflag crossed',
         { if: '!flag.seran_dead && !flag.seran_sworn && !flag.seran_exposed', then: ['flag seran_forgiven'] },
         'companion -vani',
@@ -291,6 +294,7 @@ export const META = {
         'flag kui_known',
         'flag jaher_out',
         'flag rt_k',
+        'flag loan_alive',
         'unflag rt_b',
         'unflag rt_h',
         'unflag crossed',
@@ -309,6 +313,7 @@ export const META = {
         'flag jaher_out',
         'unflag rt_k',
         'flag rt_b',
+        'flag hecheng_alive',
         'unflag rt_h',
         'unflag crossed',
         { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
@@ -327,6 +332,7 @@ export const META = {
         'unflag rt_k',
         'unflag rt_b',
         'flag rt_h',
+        'flag shi_alive',
         'unflag crossed',
         { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
         { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
@@ -342,6 +348,7 @@ export const META = {
         'flag kui_known',
         'flag jaher_out',
         'flag rt_k',
+        'flag loan_alive',
         'unflag rt_b',
         'unflag rt_h',
         'companion +vani',
@@ -367,6 +374,7 @@ export const META = {
         'flag jaher_out',
         'unflag rt_k',
         'flag rt_b',
+        'flag hecheng_alive',
         'unflag rt_h',
         'companion +vani',
         'companion +zhulin',
@@ -394,6 +402,7 @@ export const META = {
         'unflag rt_k',
         'unflag rt_b',
         'flag rt_h',
+        'flag shi_alive',
         'companion +vani',
         'companion +zhulin',
         'companion -seran',
@@ -417,6 +426,7 @@ export const META = {
         'flag kui_known',
         'flag jaher_out',
         'flag rt_k',
+        'flag loan_alive',
         'unflag rt_b',
         'unflag rt_h',
         'companion +vani',
@@ -447,6 +457,7 @@ export const META = {
         'flag jaher_out',
         'unflag rt_k',
         'flag rt_b',
+        'flag hecheng_alive',
         'unflag rt_h',
         'companion +vani',
         'companion +zhulin',
@@ -479,6 +490,7 @@ export const META = {
         'unflag rt_k',
         'unflag rt_b',
         'flag rt_h',
+        'flag shi_alive',
         'companion +vani',
         'companion +zhulin',
         'companion -seran',
@@ -507,6 +519,7 @@ export const META = {
         'flag kui_known',
         'flag jaher_out',
         'flag rt_k',
+        'flag loan_alive',
         'unflag rt_b',
         'unflag rt_h',
         'unflag gd_from_a1',
@@ -537,6 +550,7 @@ export const META = {
         'flag jaher_out',
         'unflag rt_k',
         'flag rt_b',
+        'flag hecheng_alive',
         'unflag rt_h',
         'unflag gd_from_a1',
         'unflag gd_from_a2',
@@ -569,6 +583,7 @@ export const META = {
         'unflag rt_k',
         'unflag rt_b',
         'flag rt_h',
+        'flag shi_alive',
         'unflag gd_from_a1',
         'unflag gd_from_a2',
         'unflag gd_from_f',
@@ -592,40 +607,40 @@ export const META = {
   endings: {
     second_death: {
       title: '第二次死', subtitle: '你杀了他，史书记在十年前', art: 'load_12',
-      text: ['贾赫第二次死的时候，没有人敲钟。你坐在他坐过的那张床旁边，把剑上的血擦在他的袍子上。天亮以后，将军们走进来，一个一个跪下。跪的不是死人，是你。'],
+      text: ['史书上写着，皇帝贾埃雷尔死在1137年冬至，凤凰帝国从此散了。它没写的是，贾赫也死在那一夜，死在你手里。', '扔过你骨头的将军，都跪着叫过你大人。巨港城归你管，城外的兵也听你的。你弟弟的仇，报完了。'],
     },
     sunrise: {
       title: '日升', subtitle: '第二把椅子，一样高', art: 'load_11',
-      text: ['半夜的钟敲完了，贾埃雷尔还活着。他摸了摸自己的脖子，又摸了摸，蹲在冰上哭得像个孩子。十年前全天下都知道他会死在今天，只有你不同意。'],
+      text: ['史书本来要写，贾埃雷尔死在1137年冬至，帝国跟着散了，东洲到处杀精灵。这三件事，一件也没有发生。', '死人名单上有十四个名字，头一个是他，最后一个是你。你拿一把斧子拦住了十万人，又在冰面上打赢了贾赫。他现在天天放一碗面在你桌上，烦得很。'],
     },
     nineteenth: {
       title: '第十九刀', subtitle: '他们说的贾赫是谁？', art: 'load_17', divine: true,
-      text: ['阿穆吃了四碗面。他说十年没吃东西了，又问你为什么老成这样。满城的人还跪在外面，他趴在窗口看了看，回头说：“{m:哥|f:姐}，叫他们起来吧，膝盖疼。”'],
+      text: ['你替阿穆挨了十九刀，把他从棺材里叫了起来。贾赫没有当上神，新皇帝没有死，帝国没有散，后来那几十年的仗也没有了。', '你是天下最大的神。每天早上，你管的头一件事，是掀开弟弟的被子，叫他起来吃面。'],
     },
-    phoenix_falls: { title: '凤凰落地', subtitle: '最后一面旗，你亲手扯下来', art: 'load_32', text: ['旗掉下来的时候很轻。你在旗杆上挂了一会儿，听见下面没有声音，然后三十七座城一座接一座敲锅。'] },
+    phoenix_falls: { title: '凤凰落地', subtitle: '最后一面旗，你亲手扯下来', art: 'load_32', text: ['凤凰旗在东洲挂了几十年。1137年12月21日，你爬上旗杆，亲手扯下了最后一面。贾赫也在那天死了，死在日升宫门前的台阶上。', '三十七座城，从此自己管自己的门。你把那面旗缝成一床被子，盖在了你弟弟身上。'] },
     counter_march: {
       title: '反征', subtitle: '十个月，打到她家门口', art: 'ev_surakes_sun_garden',
-      text: ['你把凤凰旗还给她的时候，上面还有十年前的箭眼。她接过去，看了半天，说：“他信里说，这面旗能盖住整个世界。”你说：“我量过，盖不住一条街。”'],
+      text: ['史书本来要写，1140年杰西丝在布勒瓦尔称帝，建起第二个凤凰帝国，带兵打回东洲。你比她早到了两年，把旗还给了她，把仗打完了。', '从那以后，东边没有皇帝，西边也没有。你走了一万里，不要城，不要地，回家种瓜。'],
     },
     phoenix_flown: {
       title: '凤凰飞了', subtitle: '十万面白布，谁也说不出在替谁打仗', art: 'load_12', divine: true,
-      text: ['凤凰飞走以后，十万军团当天就散了。军营空了，岸上只剩一垛一垛叠整齐的白布。有个老兵抱着自己那面旗不撒手，你问他舍不得什么，他说：“这布结实，够给我孙女做两件衣裳。”'],
+      text: ['你把旗上的凤凰全放跑了。贾赫喊破了嗓子，也没有一个兵认得出该替谁打仗。凤凰帝国的旗、皇帝和军队，一天之内都没了，没有死一个人。', '你是拔旗的神。东洲求你保佑的人不多，来问你晚上吃什么的人不少。'],
     },
     two_gates: {
       title: '两扇门', subtitle: '四万人，一个没关在外面', art: 'load_26',
-      text: ['开春的时候，贾赫还在石门关外面。军队散了，马吃完了，他每天早上起来扫雪，扫到关门前面就停住。你打开门上那扇小窗，递出去一碗面，把窗关上。'],
+      text: ['1137年冬至，贾埃雷尔死了，凤凰帝国散了，东洲到处杀精灵。你在那一天关上石门关，把贾赫和十万追兵关在门外，把几万个逃命的人送进了两座城。', '史书记了死掉的人。活下来的这几万人，都认得给他们开门的是谁。'],
     },
     one_banner: {
       title: '一面旗', subtitle: '十万张弓，没有一张拉开', art: 'ev_elephants_and_peasants',
-      text: ['贾赫背着棺材走完了三百里。到家那天他把棺材放在最后一间客栈的后院里，没有人扶他。他对着棺材站了很久，说：“阿穆。”你说：“大声点，他睡着呢。”'],
+      text: ['你带着六千个空着手的女人走进贾赫的军队，把她们的丈夫一个一个领了回来。十万张弓对着你们，没有一张拉开。史书上那个冬天的屠杀，没有发生。', '贾赫把你弟弟的棺材背了三百里，背回了家。黄金大道归你，旗下面谁也不许动手。'],
     },
     war_unarrived: {
       title: '走不到的仗', subtitle: '每往前一步，刀重一倍', art: 'load_8', divine: true,
-      text: ['后来的人还是会打架，拿拳头打，打完了去客栈吃面。刀都插在路边，开着花，谁也拔不出来。每年春天有个没耳朵的老头去拔一次，拔不动，就在花下面坐一会儿。'],
+      text: ['你让想杀人的人拿不动刀。贾赫拖着他那把越来越重的剑，走到你面前就再也抬不起来了，十万人的刀枪也都长在了路边。东洲那几十年的仗，一场也没有打成。', '你是这条路上的神。过路的人不用磕头，把刀放下，进来吃面就行。'],
     },
     take_him_home: {
       title: '带阿穆回家', subtitle: '面要宽的', art: 'ev_elephants_and_peasants',
-      text: ['你把阿穆埋在你们小时候偷糖的那棵树下面，在树旁边支了一口锅。第一碗面放在坟前。第二碗有人伸手来端。是个没耳朵的老头，破毡帽，吃完了一抹嘴：“你弟弟叫什么名字来着？”'],
+      text: ['贾埃雷尔死了，凤凰帝国散了，史书上写了好几页，没有一页提到你。', '你把弟弟从皇帝的棺材里抬了出来，带回了家。全天下的人都朝那口棺材磕过头，只有你知道，躺在里面的人爱吃宽面。'],
     },
   },
   endingScenes: {
@@ -642,17 +657,262 @@ export const META = {
   },
   epilogues: [
     {
-      if: 'flag.vani_slip', title: '瓦妮',
+      if: 'flag.fin_second_death', title: '管事的在堂上',
+      text: [
+        '1140年，西边来了个商人，问巨港城的皇帝在哪里。街上的人告诉他：“皇帝没有了。管事的在堂上，脸上有两个字的那个。你去排队。”',
+      ],
+    },
+    {
+      if: 'flag.fin_second_death', title: '没有人来打的城',
+      text: [
+        '帝国东边只剩下巨港城这一圈地。别的城打来打去，打了几十年，没有一支兵走到你城下。有个带兵的说了实话：“守城那个人杀过一个皇帝。我还不是皇帝呢。”',
+      ],
+    },
+    {
+      if: 'flag.fin_second_death', title: '添油的',
+      text: [
+        '香灰总管贝洛斯给贾埃雷尔的坟添了三十年灯油，灯只灭过一次。那天刮大风，他举着蜡烛在坟边站了一夜，天亮来领罚。你叫他回去睡觉。',
+      ],
+    },
+    {
+      if: 'flag.fin_sunrise', title: '两把椅子',
+      text: [
+        '1140年，西边的使者来递国书，看见朝堂上两把椅子一样高，不知道该递给谁。他递给贾埃雷尔，贾埃雷尔推给你，你又推了回去。最后是小满接的，那年他管大印。',
+      ],
+    },
+    {
+      if: 'flag.fin_sunrise', title: '混居街的喜酒',
+      text: [
+        '1137年冬天，混居街本来要被烧光。1200年，街口还是那棵树，有户人家办喜事，新郎是人，新娘是精灵。客人里没有一个听说过，这两种人从前不能坐一张桌子。',
+      ],
+    },
+    {
+      if: 'flag.fin_sunrise', title: '贾赫后来怎么样',
+      text: [
+        { if: 'flag.jaher_sweeps', text: '第十一年冬天，扫地的老头念完牌子去打水，打了水回来，没有低头看，就说了出来：“阿穆，十七岁。”那天他把院子扫了两遍。' },
+        { if: 'flag.jaher_given', text: '贾赫在塔里住了九年。有一天埃利扎尔去送饭，里面没有人骂他。他在门口坐到天黑，第二天叫人来，把那座塔的门全拆了。' },
+        { if: 'flag.jaher_killed', text: '海边那块木板让浪冲走过两回，都是街上的酒馆掌柜凑钱重新立的。他们说，人死了，酒钱还欠着，得有个地方去骂。' },
+      ],
+    },
+    {
+      if: 'flag.fin_sunrise', title: '别躲',
+      text: [
+        '贾赫的小女儿杰西丝二十岁那年从西边写信来，问父亲那一剑要怎么躲。你回她两个字：别躲。她写了三页纸骂你，第二年自己带着剑来了，住了三个月，输了四十一场，走的时候学会了煮面。',
+      ],
+    },
+    {
+      if: 'flag.fin_sunrise', title: '改了一个词',
+      text: [
+        '六百年后，东洲的孩子还在背贾赫那首诗。原来那句是“再没有世界可以征服”，现在书上印的是“再没有世界需要征服”。先生说，是冰面上那一仗打完以后改的。',
+      ],
+    },
+    {
+      if: 'flag.fin_nineteenth', title: '国书上的称呼',
+      text: [
+        '外国的使者问你算什么官，守门的小兵说：“那是阿穆的{m:哥|f:姐}。”使者照原样抄在了国书上。往后一百年，各国来信，开头写的都是这几个字。',
+      ],
+    },
+    {
+      if: 'flag.fin_nineteenth', title: '一首跑调的歌',
+      text: [
+        '当兵的都回了家，路上没有抢过一粒米。他们一路唱着老葵从前扫地时哼的歌，跑调的。后来全东洲唱这首歌都跑那个调，唱准了，反倒有人说你唱错。',
+      ],
+    },
+    {
+      if: 'flag.fin_nineteenth', title: '杰西丝来看父亲',
+      text: [
+        '1140年，杰西丝没有在西边称帝。她走了一万里来看父亲，看见他在扫地，站了半天，抢过扫帚替他扫完了。阿穆背着手看了一圈，说她也没扫干净。',
+      ],
+    },
+    {
+      if: 'flag.fin_nineteenth', title: '阿穆的门槛',
+      text: [
+        '六百年后，旭日殿翻修过三次，嵌着断剑的那道门槛没有人敢换。来看的人排着队，跨过去的时候都要喊一声阿穆。喊错名字的，回去重新排。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_falls', title: '收税的来了',
+      text: [
+        '第二年，还是有个收凤凰税的官走到了三十六坊。他抬头看见旗杆是空的，站了一会儿，自己把账本撕了，在城里留下来卖豆腐。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_falls', title: '敲锅',
+      text: [
+        '三十七座城没有了皇帝，各管各的，隔几年就要吵一回，有两回连刀都拿出来了。每次都有人跑到城头敲锅。听见锅响，别的城就得派人来，坐下把话说完才许走。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_falls', title: '最后一个皇帝',
+      text: [
+        { if: 'flag.jaerel_gone', text: '海边有个卖盐的，客气得吓人，天一黑就点灯。有人说他长得像死掉的皇帝。他连连摆手：“不敢当，不敢当。听说那位死得很有骨气。”' },
+        { if: 'flag.jaerel_dead', text: '三十六坊的孩子玩打仗，谁都不肯扮皇帝。只有一个怕黑的孩子肯。他说旗杆下面埋着的那个皇帝也怕黑，可是他没有跑。' },
+      ],
+    },
+    {
+      if: 'flag.fin_counter_march', title: '他们去干什么',
+      text: [
+        '东洲的史书有一章叫“反征”，写六万人扛着一面旗走了一万里，打下一座大城，没有要，又走了回来。学生总要问，那他们去干什么？先生说：“还旗。”',
+      ],
+    },
+    {
+      if: 'flag.fin_counter_march', title: '进门先报名字',
+      text: [
+        '杰西丝的宫殿改成了学堂，门口的石头上刻着两种话，意思是一样的：进来先报你自己的名字，不用报你爹的。',
+      ],
+    },
+    {
+      if: 'flag.fin_counter_march', title: '第十九家客栈',
+      text: [
+        '往后每年开春，都有东洲的老头老太太沿着你走过的路，去西边看外孙。沙漠里的水边开了十九家客栈，头一家的掌柜，就是当年那个牵驴的老太太。',
+      ],
+    },
+    {
+      if: 'flag.fin_counter_march', title: '杰西丝',
+      text: [
+        { if: 'flag.jexis_came', text: '杰西丝在你家隔壁住了三年，学会了煮面、排队和骂街。第四年她回布勒瓦尔修水闸去了，走的时候顺走了你的擀面杖。' },
+        { if: '!flag.jexis_came', text: '杰西丝修了一辈子水闸。她三十岁那年布勒瓦尔发大水，城里没有淹死一个人。有人要给她立像，她只提了一条：脸上的疤不许抹掉。' },
+      ],
+    },
+    {
+      if: 'flag.fin_counter_march', title: '瓦拉丹的院子',
+      text: [
+        '最先捅阿穆的那个将军瓦拉丹，在那户没有人的屋里住了下来，替那个死在路上的兵守着家。邻居的孩子管他叫爷爷，他教他们放羊，一次也没有教过刀。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_flown', title: '军旗布',
+      text: [
+        '那年冬天，东洲新生的孩子都裹着白军旗。这布扯不烂，有一块传了四代人，最后改成一只面口袋，还是没有破。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_flown', title: '三百亩葱',
+      text: [
+        '巨港城外的军营空了，邻国的老皇帝勒芒卡送来种子，里面种了三百亩葱。有过路的人问，从前守在这里的兵呢？拔葱的直起腰来：“我就是。”',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_flown', title: '杰西丝的旗',
+      text: [
+        '1140年，杰西丝在西边做了一面新的凤凰旗，准备称帝。当天夜里，旗上的凤凰飞走了。她追出去三里地，没有追上，坐在田埂上笑了半天。后来她养鸟，养得很好。',
+      ],
+    },
+    {
+      if: 'flag.fin_phoenix_flown', title: '布不够分吗',
+      text: [
+        '六百年后，学堂里的孩子念到“军旗”两个字，问先生那是什么。先生说，就是一块布，从前的人为它打仗。孩子想了想：“布不够分吗？”',
+      ],
+    },
+    {
+      if: 'flag.fin_two_gates', title: '门口的碗',
+      text: [
+        '两百年后，阿兹卡雷和鸦老克林的街上，家家门口挂着一只空碗。外乡人问挂碗干什么，他们说，祖上是逃难来的，有人开了门，还给盛了一碗面。',
+      ],
+    },
+    {
+      if: 'flag.fin_two_gates', title: '关门外面',
+      text: [
+        { if: '!flag.varadan_sent', text: '贾赫在关门外面扫了七年地。第八年开春，你打开小窗，没有人来接面。扫帚靠在门边，地扫得干干净净。你把那碗面放在了扫帚旁边。' },
+        { if: 'flag.varadan_sent', text: '瓦拉丹把贾赫埋在关门外面，自己在旁边搭了间棚子住下。每天早上他也扫门口的雪，扫完敲敲小窗要一碗面，每一碗都给钱。' },
+      ],
+    },
+    {
+      if: 'flag.fin_two_gates', title: '柜台上的刀',
+      text: [
+        '当兵的路过石门关，都得先把刀押在柜台上，换一块竹牌，走的时候凭牌来取。有三拨人吃完面忘了取。那几把刀现在挂在厨房里，切葱很快。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '活下来的人',
+      text: [
+        '那年冬天本来该死的精灵，后来有人数过，有好几万。这几万人活了下来，开了铺子，生了孩子。其中一个当了先生，写了一本书，讲一个背棺材的皇帝。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '弑君旗',
+      text: [
+        '六百年后，黄金大道上每隔三十里还立着一面旗，上面写着“弑君”。外地人吓一跳，本地人说别怕，那两个字的意思是：这里不许打架。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '爹教的话',
+      text: [
+        '三万个老兵做了上门女婿。二十年以后，东洲有一半的孩子生起气来，骂的都是西边话。问跟谁学的，全说是爹。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '一只羊',
+      text: [
+        '贾赫又活了十六年，每天早上念一遍阿穆，再念一遍伽延，一天也没有落下。他死的那天，苏缇牵了一只羊来送他，站了一会儿，说：“行了，羊不用赔了。”',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '她来接父亲',
+      text: [
+        '1140年，杰西丝派人来东洲，接父亲回去当皇帝。来的人看见他在扫鸡粪，说认错人了，回去了。第二年她自己来了，在客栈里坐下，要了一碗面，问：“扫地的那个，脾气还大不大？”',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '开花的路',
+      text: [
+        '从那以后，黄金大道改了名，叫开花的路。春天走一趟，人人身上都是粉的。官差想板着脸收税，头上顶着花瓣，没有人怕他。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '沙漠里的花',
+      text: [
+        '1140年，杰西丝带着二十万人从西边打过来，走到沙漠里，刀一把比一把重。二十万人只好把刀插在沙子上，自己走回家。那片沙漠，现在年年开花。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '改行打锅',
+      text: [
+        '东洲的铁匠不打刀了，全改打锅。锅打得太多，卖不出去，谁家娶亲都要收到七八口。有个新娘子嫁过去一看，屋里没有床，全是锅。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '花架子',
+      text: [
+        '六百年后，有个做学问的从路边挖出一根长矛，琢磨了半辈子，写了三本书，说这是古人搭的花架子。没有一个人反驳他。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '一碗八个铜板',
+      text: [
+        '面摊开了四十年，招牌换过两块，价钱没有涨过。外面打了几十年仗，走到这棵树下的兵，都先把刀靠在外面，再进来吃面。这是你定的规矩，没有一个人问过凭什么。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '空凳子',
+      text: [
+        '每年冬至，有张凳子不许别人坐。有个孩子问那是谁的位子。你说：“一个没耳朵的老头，叫贾赫。他年年问我弟弟叫什么，年年记不住。”孩子说：“我记住了。叫阿穆。”',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '缺一颗门牙',
+      text: [
+        '那条街上的孩子没有一个见过阿穆，可是人人都说得出来：十七岁，缺一颗门牙，爱吃宽面，偷过一包糖。问他们怎么知道的，他们说，卖面的天天讲。',
+      ],
+    },
+    {
+      if: 'is.immortal && !flag.fin_sunrise && !flag.fin_nineteenth && !flag.fin_counter_march && !flag.fin_phoenix_flown', title: '一百年以后',
+      text: [
+        '一百年以后，认得你的人都不在了，你一点没有变。每年冬至你还是下两碗面，一碗放在阿穆坟前，一碗自己吃。你活了这么久，补袜子还是补得歪。',
+      ],
+    },
+    {
+      title: '瓦妮',
       text: [
         {
           if: 'flag.vani_kept && !flag.rw_won && !flag.gd_won',
-          text: '1139年，巨港城有了第一个虎人大法官。上任那天，瓦妮把自己签过的第一份假文书裱起来，挂在公堂正中，来告状的人都得先看一眼。',
+          text: '瓦妮是东洲第一个虎人大法官。她把自己签过的第一份假文书裱起来，挂在公堂正中，来告状的人都得先看一眼。',
         },
         {
-          if: 'flag.k_court_done && !flag.vani_kept && !flag.rw_won && !flag.gd_won',
+          if: '(flag.k_court_done || flag.fin_second_death) && !flag.vani_kept && !flag.rw_won && !flag.gd_won',
           text: '瓦妮还是判官。她见了你就站起来，叫一声“大人”，坐下接着吃饼。她再没叫过你的名字。',
         },
-        { if: '!flag.k_court_done && !flag.rw_won && !flag.gd_won', text: '瓦妮把官帽还了，在妹妹缇娜的染坊隔壁租了一间屋，替人写状子。一张两文，管饭就免。' },
+        { if: '!flag.k_court_done && !flag.vani_kept && !flag.fin_second_death && !flag.rw_won && !flag.gd_won', text: '瓦妮把官帽还了，在妹妹缇娜的染坊隔壁租了一间屋，替人写状子。一张两文，管饭就免。' },
         { if: 'flag.rw_won', text: '瓦妮判到第两千件案子那天，请全街吃饼。第一件案子她自己重新判了一遍，被告是她，罚俸十年。' },
         { if: 'flag.gd_won', text: '瓦妮见过神以后，照样每天审偷鸡的。有人问她神长什么样，她说：“欠我三顿饭，没还。”' },
       ],
@@ -660,18 +920,18 @@ export const META = {
     {
       title: '瑟兰',
       text: [
-        { if: 'flag.seran_dead && flag.b_steps', text: '瑟兰死在日升宫的台阶。抬他的人掰不开他的手，只好连刀一起埋了。' },
+        { if: 'flag.seran_dead && flag.b_steps', text: '瑟兰死在日升宫的台阶上。抬他的人掰不开他的手，只好连刀一起埋了。' },
         { if: 'flag.seran_dead && flag.seran_corridor && !flag.b_steps', text: '瑟兰死在日升宫的长廊里，身上十一处刀伤。他说过他还差十一刀没还。' },
         { if: 'flag.seran_dead && !flag.seran_corridor && !flag.b_steps', text: '瑟兰的坟在巨港城外，碑是朝廷立的，写着“殉职”。每年有人在碑前面放一把生锈的刀。' },
-        { if: '!flag.seran_dead && !flag.gd_k_won && !flag.amu_woke', text: '每年冬至，瑟兰去给阿穆扫坟。从早上站到天黑，坟边有个石凳，他一次没坐过。' },
-        { if: '!flag.seran_dead && !(!flag.gd_k_won && !flag.amu_woke)', text: '阿穆醒了以后，瑟兰在他门口站了三天，不敢进去。第四天阿穆端了一碗面出来，叫他坐下吃。他坐下了。' },
+        { if: '!flag.seran_dead', text: '瑟兰找铁匠把当年捅第十九刀的那把刀打成了一把铲子，每年开春出去种树。种到第十九棵，他停了一天，又接着种。' },
       ],
     },
     {
       if: 'flag.zl_pact || flag.rt_k || flag.rt_b || flag.rt_h || flag.walked_away', title: '朱林',
       text: [
-        { if: 'flag.zl_dead', text: '朱林的坟上写着他自己的名字。苏缇叫人重新画了一张像贴在碑上，这次鼻子画对了。' },
-        { if: '!flag.zl_dead', text: '朱林在巨港城开了一间面摊，墙上贴着第七个刺客的通缉令，谁认出画的是他，白吃一碗。开了十年，只送出去两碗。' },
+        { if: 'flag.zl_dead && !flag.fin_phoenix_flown', text: '朱林的坟上写着他自己的名字。苏缇叫人重新画了一张像贴在碑上，这次鼻子画对了。' },
+        { if: 'flag.zl_dead && flag.fin_phoenix_flown', text: '朱林的坟上写着他自己的名字，不写第七个刺客。苏缇每年给他烧一件棉袄，尺寸是照他量的。' },
+        { if: '!flag.zl_dead', text: '第七个刺客朱林再也没有拿弓对着人。他那张通缉令传到后来，成了街上小孩学画画的样子，鼻子一年比一年画得大。' },
       ],
     },
     {
@@ -679,9 +939,9 @@ export const META = {
       text: [
         { if: 'flag.maira_love && flag.maira_back', text: '迈拉把信筒挂在你们家的墙上，里面插着葱。她每天早上唱歌，唱得很好听，做饭很难吃。' },
         { if: 'flag.maira_sold && !flag.maira_back', text: '每年冬天你都会收到一封没有落款的信，里面只有一句话：对不起。字是迈拉的。' },
-        { if: 'flag.maira_free && !flag.maira_back', text: '迈拉把信筒砸了，沿着黄金大道唱歌卖艺。有人出一百两请她送一封密信，她把那个人踹进了水沟。' },
+        { if: 'flag.maira_free && !flag.maira_back && !flag.fin_phoenix_falls && !flag.fin_counter_march && !flag.fin_phoenix_flown', text: '迈拉把信筒砸了，沿着黄金大道唱歌卖艺。有人出一百两请她送一封密信，她把那个人踹进了水沟。' },
         {
-          if: '(flag.maira_back && !flag.maira_love) || (!flag.maira_back && !flag.maira_free && !flag.maira_sold)',
+          if: '(flag.maira_back && !flag.maira_love) || (!flag.maira_back && !flag.maira_free && !flag.maira_sold) || (flag.maira_free && !flag.maira_back && (flag.fin_phoenix_falls || flag.fin_counter_march || flag.fin_phoenix_flown))',
           text: '迈拉还在送信，只送家书。信封口开着，她说看一眼里面写的是平安，她才肯跑。',
         },
       ],
@@ -690,7 +950,8 @@ export const META = {
       if: 'flag.eliz_ours || flag.k_dummy_done || flag.k_camp_done || flag.eliz_fed', title: '埃利扎尔',
       text: [
         { if: 'flag.eliz_ours || flag.k_dummy_done', text: '埃利扎尔不戴面具了。脸上全是铁刺扎的疤，小孩见了就哭。后来他学会了做鬼脸，小孩见了就笑。' },
-        { if: '!flag.eliz_ours && !flag.k_dummy_done', text: '埃利扎尔又回了塔里，自己把门锁上，钥匙挂在门外面的钉子上。送饭的说，他现在会说谢谢了。' },
+        { if: '!flag.eliz_ours && !flag.k_dummy_done && !flag.gd_won', text: '埃利扎尔又回了塔里，自己把门锁上，钥匙挂在门外面的钉子上。送饭的说，他现在会说谢谢了。' },
+        { if: '!flag.eliz_ours && !flag.k_dummy_done && flag.gd_won', text: '塔上的铁链断了，疯皇子埃利扎尔自己走了下来，走到海边，把铁面具扔进水里。他蹲在那里看自己的脸，看了一下午，说：“我以为更丑。”' },
       ],
     },
     { title: '达拉', text: ['达拉写好的十九封抚恤信，一封也没有寄。她拿来点火烤了一只羊。领过的棺材钱早就喝光了，讨债的上门，她说：“人没死，你叫我赔什么？”'] },
@@ -716,7 +977,7 @@ export const META = {
       text: [
         { if: 'flag.suti_truth', text: '苏缇的剪刀还挂在脖子上。儿子伽延的墓碑是她自己刻的：偷过一只羊，没有杀过人。' },
         { if: 'flag.suti_lied && !flag.suti_truth', text: '你哄苏缇说，她儿子死的时候一点没疼。她信了很多年。后来有一天她问你：“你那天是哄我的吧？”又说：“没事，我爱听。”' },
-        { if: 'flag.jiayan_alive', text: '每年开春，有个放羊的年轻人从下游来看苏缇，住三天就走。街坊问是谁，她说是远房侄子。那孩子长得跟她一模一样。' },
+        { if: 'flag.jiayan_alive && !flag.walked_away && !flag.fin_second_death && !flag.fin_one_banner && !flag.fin_war_unarrived', text: '每年开春，有个放羊的年轻人从下游来看苏缇，住三天就走。街坊问是谁，她说是远房侄子。那孩子长得跟她一模一样。' },
         '伽叶当了城里的弓箭教头。每天黄昏她领着一群孩子从桥头跑到城门，三百步，后面没有人放箭。',
       ],
     },
@@ -724,11 +985,15 @@ export const META = {
       title: '塔塔卡',
       text: [
         {
-          if: 'flag.jaerel_dead || (flag.walked_away && !flag.jaerel_gone)',
+          if: '(flag.jaerel_dead && !flag.fin_two_gates) || (flag.walked_away && !flag.jaerel_gone)',
           text: '贾埃雷尔死后，塔塔卡把满手的戒指一个一个摘下来，换了三十条船，走了。她舱里那盏灯一夜一夜亮着，因为他怕黑。',
         },
         {
-          if: '!flag.jaerel_dead && !(flag.walked_away && !flag.jaerel_gone)',
+          if: 'flag.fin_two_gates',
+          text: '塔塔卡用三十条船把粮送进两座城，船钱一文没要。她在石门旁边住了下来，每天天黑去给贾埃雷尔点灯。有一年风大，灯吹灭了，她骂了他半夜，又给点上了。',
+        },
+        {
+          if: '!flag.jaerel_dead && !flag.fin_two_gates && !(flag.walked_away && !flag.jaerel_gone)',
           text: '塔塔卡还是一生气就摘戒指砸人。贾埃雷尔额头上一共有七个印子，他能说出每一个是哪年砸的。',
         },
       ],
@@ -740,13 +1005,14 @@ export const META = {
     {
       title: '勒芒卡',
       text: [
-        '1140年，白洪幸的老皇帝勒芒卡死在自己的葱地里，手里还攥着一把葱。他没有留下继承人，大臣们为那把椅子打了起来，把葱全踩坏了。',
+        { if: '!flag.gd_b_won && !flag.gd_h_won', text: '1140年，白洪幸的老皇帝勒芒卡死在自己的葱地里，手里还攥着一把葱。他没有留下继承人，大臣们为那把椅子打了起来，把葱全踩坏了。' },
+        { if: 'flag.gd_b_won || flag.gd_h_won', text: '1140年，白洪幸的老皇帝勒芒卡死在自己的葱地里，手里还攥着一把葱。他没有留下继承人，大臣们想打也打不起来，吵了三天，先去把葱收了。' },
         { if: 'flag.b_army', text: '死以前一个月，他派人来叫你，跟你摔了第二跤。他赢了。' },
       ],
     },
     { if: '!flag.rw_won && !flag.gd_won', title: '杰西丝', text: ['1140年，杰西丝在布勒瓦尔称帝，国号还叫凤凰。那年她二十岁。史书后来叫她“烧死的女皇”。'] },
     { if: 'flag.loan_alive', title: '洛安', text: ['洛安不当殿卫了，在巨港城弹棉花。他说往人背上塞了四年，手艺练出来了。'] },
-    { if: 'flag.hecheng_alive', title: '何澄', text: ['何澄终于把欠你的一船盐送来了，晚了十几年，还少了三袋。他说那三袋算利息，你问他利息怎么还倒着算。'] },
+    { if: 'flag.hecheng_alive', title: '何澄', text: ['盐贩子何澄娶了亲。喜酒请你坐上席，礼单上你的名字后面写着：免收。他说，这就算还了你半袋盐。'] },
     { if: 'flag.shi_alive', title: '石奶奶', text: ['石奶奶的面摊又支起来了，豁口的大碗换了一只新的。她用不惯，自己拿石头磕了个口子。'] },
     {
       if: '(flag.rt_k || flag.rt_b || flag.rt_h) && !(flag.loan_alive && flag.hecheng_alive && flag.shi_alive)',

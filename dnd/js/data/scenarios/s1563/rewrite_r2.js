@@ -152,7 +152,7 @@ rw_c_02: {
           { speaker: '德·塞尔', text: '我吃饭的时候不谈打仗。打仗的时候倒是可以吃饭。' },
           '他左手拿着叉子，右手拔出剑，叉子上的肉一口也没有掉。',
         ],
-        enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine', n: 3 }],
+        enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', n: 3, hpMult: 1.2 }],
         specials: [
           {
             id: 'sp1',
@@ -242,7 +242,7 @@ rw_c_02: {
         combat: {
           title: '上将的餐桌',
           intro: [{ speaker: '德·塞尔', text: '你陪我吃饭，是在等这个！' }, '他一把扯掉餐巾，剑已经出了鞘。帘子后面的陆战兵让撞船甩下去两个，只剩一个还抱着枪。'],
-          enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine' }],
+          enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', hpMult: 1.2 }],
           specials: [
             {
               id: 'sp1',
@@ -324,7 +324,7 @@ rw_c_02: {
             { speaker: '德·塞尔', text: '我吃饭的时候不谈打仗。打仗的时候倒是可以吃饭。' },
             '他左手拿着叉子，右手拔出剑。炮手们正在装第二轮。',
           ],
-          enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine', n: 3 }],
+          enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', n: 3, hpMult: 1.2 }],
           specials: [
             {
               id: 'sp1',
@@ -403,7 +403,7 @@ rw_c_02: {
           '欠过你人情的费利安上校，把自己的船一头扎进了旗舰的腰。旗舰歪了半边，一百二十门炮全灌满了海水。山上那一炮，打不出来了。',
           { speaker: '德·塞尔', text: '费利安！你结结巴巴十年，今天倒痛快！' },
         ],
-        enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine', n: 3 }],
+        enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', n: 3, hpMult: 1.2 }],
         specials: [
           {
             id: 'sp1',
@@ -501,7 +501,7 @@ rw_c_02: {
         combat: {
           title: '上将的餐桌',
           intro: [{ speaker: '德·塞尔', text: '疯子。我喜欢疯子，疯子都死得早。' }, '他左手拿着叉子，右手拔出剑，绕过桌角朝你走来。副官端着枪跟在他旁边，枪口在抖。'],
-          enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine' }],
+          enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', hpMult: 1.2 }],
           specials: [
             {
               id: 'sp1',
@@ -583,7 +583,7 @@ rw_c_02: {
             { speaker: '德·塞尔', text: '我吃饭的时候不谈打仗。打仗的时候倒是可以吃饭。' },
             { speaker: '德·塞尔', text: '可是你动了我的鱼。' },
           ],
-          enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine', n: 3 }],
+          enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', n: 3, hpMult: 1.2 }],
           specials: [
             {
               id: 'sp1',
@@ -663,7 +663,7 @@ rw_c_02: {
           '半瓶治马便秘的药。帘子后面的陆战兵吃的是上将剩下的，已经有人捂着肚子蹲了下去。',
           { speaker: '德·塞尔', text: '十二年了，还没有人敢动我的鱼！' },
         ],
-        enemies: [{ id: 's1563_admiral' }, { id: 's1563_marine', n: 3 }],
+        enemies: [{ id: 's1563_admiral', hpMult: 1.5 }, { id: 's1563_marine', n: 3, hpMult: 1.2 }],
         specials: [
           {
             id: 'sp1',
@@ -888,7 +888,7 @@ rw_c_04: {
           '她笑出了声。剑跟着笑声一起到了。',
           { if: 'party.kayd || party.gurzan || party.varila || party.talren || party.sena', text: '有人从船上跳下来，站到了你身后。莉希尔扫了一眼：“一起来也行，省得我一个一个教。”' },
         ],
-        enemies: [{ id: 's1563_lithiel' }],
+        enemies: [{ id: 's1563_lithiel', hpMult: 1.5 }],
         specials: [
           {
             id: 'sp1',
@@ -983,7 +983,7 @@ rw_c_04: {
             '她的脸刷地白了。你往前迈了一步，她第一次往后退了一步。',
             { if: 'party.kayd || party.gurzan || party.varila || party.talren || party.sena', text: '有人从船上跳下来，站到了你身后。莉希尔扫了一眼：“一起来也行，省得我一个一个教。”' },
           ],
-          enemies: [{ id: 's1563_lithiel' }],
+          enemies: [{ id: 's1563_lithiel', hpMult: 1.5 }],
           specials: [
             {
               id: 'sp1',
@@ -1060,7 +1060,7 @@ rw_c_04: {
             '你没有躺下。',
             { if: 'party.kayd || party.gurzan || party.varila || party.talren || party.sena', text: '有人从船上跳下来，站到了你身后。莉希尔扫了一眼：“一起来也行，省得我一个一个教。”' },
           ],
-          enemies: [{ id: 's1563_lithiel' }],
+          enemies: [{ id: 's1563_lithiel', hpMult: 1.5 }],
           specials: [
             {
               id: 'sp1',
@@ -1140,7 +1140,7 @@ rw_c_04: {
           '老兵把她赏的那枚勋章摘下来，放在了冰上。',
           { if: 'party.kayd || party.gurzan || party.varila || party.talren || party.sena', text: '有人从船上跳下来，站到了你身后。莉希尔扫了一眼：“一起来也行，省得我一个一个教。”' },
         ],
-        enemies: [{ id: 's1563_lithiel' }],
+        enemies: [{ id: 's1563_lithiel', hpMult: 1.5 }],
         specials: [
           {
             id: 'sp1',

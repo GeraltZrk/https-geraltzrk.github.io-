@@ -1306,7 +1306,7 @@ export const SCENES = {
       },
       {
         text: '海没有动。回去想别的办法',
-        if: '!is.god',
+        if: '!is.god && !flag.gd_from_a1 && !flag.gd_from_a2 && !flag.gd_from_f',
         effects: ['unflag gd_from_a3'],
         result: [
           '塞莉娜在岸上等着你，把一条干毯子砸在你脸上。',

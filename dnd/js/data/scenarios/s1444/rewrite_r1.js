@@ -1,90 +1,627 @@
 // s1444《送神》承嗣的凡人改写《二十氏族之父》和神的改写《断链》。
-// 骨架：正文都是“（待写）”，写手只改文字。选项、旗标、出口按 ROUTES.md 和 SCENES_*.md，改动见 ROUTES.md 末尾的“骨架说明”。
+// 分步的场用 var.h_step 换正文和选项，写在 { if } 里。
 export const SCENES = {
   rw_h_01: {
     id: 'rw_h_01', title: '别在圈里打', chapter: '改写 · 承嗣', art: 'ev_orc_with_axe', loc: '卡斯托纳斯白墙外 · 火圈', date: '1445年卡斯坦月1日',
-    first: ['level 9', 'rest long', 'world days =0'],
-    text: ['（待写）'],
+    first: ['level 9', 'rest long', 'world days =0', 'var h_step =0', { if: '!party.ushka', then: ['companion +ushka'] }],
+    text: [
+      // 第一步：火圈
+      { if: 'var.h_step == 0', text: '你走进火圈，从古尔赞身边走了过去，一直走到圈子另一头，抬起右手，指着那座城。' },
+      { if: 'var.h_step == 0', text: '今天是新年第一天，日子到了。六万兽人等着看你们两个打，活着出圈的那个当大酋长。' },
+      { if: 'var.h_step == 0', text: '古尔赞是大酋长的小儿子。你的左手就是他砍的，现在还缝在他肩上。他把斧子往雪里一插，两手空着，把脖子伸了过来。' },
+      { if: 'var.h_step == 0 && flag.gurzan_begged', speaker: '古尔赞', text: '那天夜里我求你杀我，你不肯。今天六万人看着，你总得肯了。' },
+      { if: 'var.h_step == 0 && !flag.gurzan_begged', speaker: '古尔赞', text: '打啊。你赢，手还你。我不躲。' },
+      { if: 'var.h_step == 0', speaker: '你', text: '不打。' },
+      { if: 'var.h_step == 0', text: '老死语者举起了剥皮刀。兽人开大会都由他当裁判，他说砍谁，就砍谁。' },
+      { if: 'var.h_step == 0', speaker: '老死语者', text: '进了圈不动手，两个都砍。' },
+      { if: 'var.h_step == 0', speaker: '你', text: '砍完了呢？剩下的人往哪里去？开春六路领主的骑兵就到，你们连一扇关得上的门都没有。' },
+      { if: 'var.h_step == 0', text: '六万人里没有一个接得上话。后排有个孩子在咳嗽，咳了一冬天了。' },
+      { if: 'var.h_step == 0', text: '你转过来，对着古尔赞。' },
+      { if: 'var.h_step == 0', speaker: '你', text: '你想死，去那道墙下面死，死在有床的地方。我们两个谁先上墙，谁当大酋长。' },
+      { if: 'var.h_step == 0 && is.god', text: '太阳正好从城那边升起来，照得六万人一齐眯起了眼。没有人往你身上想，都说今天是个好天气。' },
+      { if: 'var.h_step == 0', text: '你以为他会发火。他低头看了看锁着自己左手的铁链，又看了看那道白墙，看了很久。' },
+      { if: 'var.h_step == 0', speaker: '古尔赞', text: '里面，真的有床？', cls: 'blow' },
+      { if: 'var.h_step == 0', text: '兽人占过这座城，占了二十年，没有一个人睡过里面的床。鸦王装成他们的神，天天在大酋长耳朵里说：睡惯了床，就不肯打仗了。' },
+      { if: 'var.h_step == 0 && flag.crossed && flag.rt_t', speaker: '古尔赞', text: '试炼山你都上去过。墙比山矮。' },
+      { if: 'var.h_step == 0', text: '他在等你一句话。刽子手的斧子也还举着。' },
+      // 第二步：白墙下面
+      { if: 'var.h_step == 1', text: '鼓响了。' },
+      { if: 'var.h_step == 1', text: '敲鼓的是乌什卡，大酋长的女儿。去年在血腐阶梯，她就是用这支鼓把人类的骑兵迷进了河里。淹死的十二个人，全是洛朗的弟兄。' },
+      { if: 'var.h_step == 1 && flag.h_drum', text: '今天敲的还是那支，改过第七拍的。冰河那一夜，她就是靠这一拍把洛朗叫了回来。' },
+      { if: 'var.h_step == 1 && !flag.h_drum', text: '今天她敲的还是那支，只改了第七拍。' },
+      { if: 'var.h_step == 1', text: '从前听见它的人往水里走。今天六万人听着它，往城墙走。' },
+      { if: 'var.h_step == 1', text: '洛朗从你的车尾站了起来。他就是捅死科琳的那个骑士，手上还戴着镣铐。他牵着一匹空鞍的马，走到鼓旁边。' },
+      { if: 'var.h_step == 1', speaker: '洛朗', text: '这支鼓，这次是往前走的？' },
+      { if: 'var.h_step == 1', speaker: '乌什卡', text: '往前。你上不上马？' },
+      { if: 'var.h_step == 1 && flag.h_drum', text: '他看了她一会儿，翻身上了马，走在鼓旁边，再也没有落下。' },
+      { if: 'var.h_step == 1 && !flag.h_drum', text: '他没有答，牵着马，远远地跟在后面。' },
+      { if: 'var.h_step == 1', text: '太阳升到树顶的时候，白墙到了。城头上一万张弓拉得齐齐整整，一个老贵族端着茶杯探出头来。' },
+      { if: 'var.h_step == 1', speaker: '卡莱昂', text: '早啊。神殿里有人说我是神王转世，我天天照镜子。你们站得远，帮我看看，爪子和尾巴长出来没有？' },
+      { if: 'var.h_step == 1', text: '这是卡莱昂·黑塔，替人类守这道墙的老伯爵。他爱拿自己开玩笑。他这辈子没有守丢过一道墙。' },
+      { if: 'var.h_step == 1', text: '他往下看了一眼。从墙根到河滩，黑压压的全是人，还有抱着锅的，背着孩子的。他脸上的笑慢慢没了。' },
+      { if: 'var.h_step == 1', speaker: '卡莱昂', text: '现在掉头，我送你们三车面。再往前走一步，我就得当真了。' },
+    ],
     choices: [
-      { text: '把他的斧子拔出来，扔还给他', result: ['（待写）'], goto: 'rw_h_02' },
-      { text: '露出断肩：我一只手都敢去，你两只手不敢？', result: ['（待写）'], goto: 'rw_h_02' },
-      { text: '叫大酋长骂他两句', result: ['（待写）'], goto: 'rw_h_02' },
-      { text: '对老死语者说：圈子我画，从这里一直画到城那头，谁先到头谁赢', effects: ['rep clans +1'], result: ['（待写）'], goto: 'rw_h_02' },
+      // 第一步
+      {
+        text: '把他的斧子拔出来，扔还给他', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '斧子在半空转了一圈，他用右手接住了。肩上那只白手也伸过去抢，他一脚踩住铁链，把它踩回了雪里。',
+          { speaker: '古尔赞', text: '你别动。今天我自己来。' },
+          '他第一个跨出火圈，朝着城走了。刽子手举着斧子左看右看，不知道还该砍谁。',
+        ],
+        goto: 'rw_h_01',
+      },
+      {
+        text: '露出断肩：我一只手都敢去，你两只手不敢？', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '你扯开领子，让风吹在断口上。古尔赞想了想，很认真地把左肩上那只白手也拎起来，数了一遍。',
+          { speaker: '古尔赞', text: '你数错了。你一只，我一只，它一只。三只手。' },
+          '六万人里有人先笑了一声，笑声一路传到了河滩。刽子手也笑了，笑完发现自己把斧子放下了。',
+        ],
+        goto: 'rw_h_01',
+      },
+      {
+        text: '叫大酋长骂他两句', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '大酋长躺在尸车上，胸口插着科琳的剑，早就憋坏了。',
+          { speaker: '大酋长', text: '熊崽子！那座城我攻进去过，踩着滚油进去的！你爹进得去，你进不去？' },
+          { speaker: '古尔赞', text: '你那次带了九万人。' },
+          { speaker: '大酋长', text: '你带了我！' },
+          '古尔赞张着嘴，答不上来。他拔起斧子就往城那边走，走得比谁都快。',
+        ],
+        goto: 'rw_h_01',
+      },
+      {
+        text: '对老死语者说：规矩没说圈子多大，我把它画到城那头去', if: 'var.h_step == 0', effects: ['rep clans +1', 'var h_step +1'],
+        check: {
+          skill: 'persuasion', dc: 15, alt: ['intimidation'],
+          mods: [{ if: "origin == 'tide'", n: 2, why: '你在鼓车上听了三年兽人的规矩' }, { if: 'flag.h_moot', n: 2, why: '二十个酋长站在你身后' }],
+        },
+        ok: {
+          text: [
+            '老头拿刀尖在雪上比了比，比到城墙，又比到城墙后面。',
+            { speaker: '老死语者', text: '规矩里是没写。我当了六十年裁判，没有一个人问过我。' },
+            '他把手里的火把递给你。你拖着火把往城那边走，火星落了一路。六万人跟在后面，全都还在圈里。',
+          ],
+          goto: 'rw_h_01',
+        },
+        fail: {
+          effects: ['damage 1d6'],
+          text: [
+            { speaker: '老死语者', text: '规矩里写了。要改圈子，得拿自己的血画。画断了，砍头。' },
+            '他一刀划开你的手心。你攥着拳头往城那边走，血一滴一滴落在雪里。',
+            '走出两百步，血快冻住了。老头自己跟了上来，拿脚把滴得太稀的地方踩实，冲后面喊：“没断！我看着呢，没断！”',
+          ],
+          goto: 'rw_h_01',
+        },
+      },
+      {
+        text: '喊出科琳最后一道命令：饶了他们', tag: '科琳的队伍', if: "var.h_step == 0 && origin == 'corintar'", effects: ['rep clans +1', 'var h_step +1'],
+        result: [
+          '科琳倒下以前喊的最后一句，全军都听见了，没有一个人照办：饶了那些俘虏。',
+          { speaker: '你', text: '她叫我饶了你们。我今天把这道命令办完。不光饶，还给你们开门。' },
+          { speaker: '老死语者', text: '她砍过我两个徒弟。' },
+          '他想了一会儿，把剥皮刀插回了腰里。',
+          { speaker: '老死语者', text: '她说话算数。你走前面。' },
+        ],
+        goto: 'rw_h_01',
+      },
+      {
+        text: '告诉他们：我们达梅里亚人，也没有地方回', tag: '达梅里亚之子', if: "var.h_step == 0 && origin == 'sons'", effects: ['rep clans +1', 'var h_step +1'],
+        result: [
+          { speaker: '你', text: '我的国没了，旗也丢了。半夜醒过来，想不起自己睡在哪里，这滋味我尝了两年。' },
+          { speaker: '古尔赞', text: '那你怎么不哭？' },
+          { speaker: '你', text: '忙着找地方住。' },
+          '他把斧子拔了出来。后排那个咳嗽的孩子被他爹举到了肩膀上，指着白墙，喊得嗓子都劈了：“那里！”',
+        ],
+        goto: 'rw_h_01',
+      },
+      // 第二步
+      {
+        text: '对卡莱昂说：开门，我们进去住，不杀人', if: 'var.h_step == 1',
+        result: [
+          { speaker: '卡莱昂', text: '我信你。' },
+          '他答得很痛快，然后抬起下巴，指了指你身后。',
+          { speaker: '卡莱昂', text: '我不信六万个二十年没吃饱的人。我女儿就住在第三条街。换了你，你开不开？' },
+          '你答不上来。他冲你举了举茶杯，退到垛口后面去了。鼓又响了一遍，你身后的六万人开始跑。',
+        ],
+        goto: 'rw_h_02',
+      },
+      {
+        text: '叫洛朗先骑马去看看壕沟', if: 'var.h_step == 1', effects: ['flag h_x_wedge'],
+        result: [
+          '他沿着壕沟走了一个来回，箭就插在他的靴子旁边，他没有低头看。',
+          { speaker: '洛朗', text: '闸门新上过油，第一道壕沟里一个兵也没有。我算过的，这是个套。' },
+          { speaker: '你', text: '有没有别的路？' },
+          { speaker: '洛朗', text: '没有。往闸槽里塞两根圆木，能少死几个。' },
+          '圆木刚塞进去，后面的人已经等不及了。鼓一响，六万人冲了出去。',
+        ],
+        goto: 'rw_h_02',
+      },
+      {
+        text: '说：面先放下来，我考虑考虑', if: 'var.h_step == 1', effects: ['rep clans +1'],
+        result: [
+          '三车面真的从城头上吊了下来。有人当场抓了一把塞进嘴里，呛得满脸雪白。',
+          { speaker: '卡莱昂', text: '考虑好了没有？' },
+          { speaker: '你', text: '考虑好了。里面还有没有？' },
+          '城头上有人笑出了声。卡莱昂也笑了，笑完，把茶杯递给了旁边的人。',
+          { speaker: '卡莱昂', text: '有。进来拿。' },
+          '六万人吼了一声，冲过了第一道壕沟。',
+        ],
+        goto: 'rw_h_02',
+      },
+      {
+        text: '一句话不说，举起右手，往前一挥', if: 'var.h_step == 1', effects: ['approval ushka +1'],
+        result: [
+          '六万双眼睛盯着你那只右手。二十年来替他们挥手的，一直是一只白色的左手，那只手一挥，他们就笑着往前走，拦都拦不住。',
+          '你挥了下去。这次没有一个人笑，他们是骂着娘往前冲的。',
+          { speaker: '乌什卡', text: '这才像活人。' },
+        ],
+        goto: 'rw_h_02',
+      },
     ],
   },
   rw_h_02: {
-    id: 'rw_h_02', title: '白墙', art: 'ev_wex_precipice', loc: '卡斯托纳斯 · 白墙下', date: '1445年卡斯坦月1日',
+    id: 'rw_h_02', title: '白墙', art: 'ev_high_temple_city', loc: '卡斯托纳斯 · 白墙下', date: '1445年卡斯坦月1日',
     first: ['var h_step =0'],
-    text: ['（待写）'],
+    text: [
+      // 第一步
+      { if: 'var.h_step == 0', text: '第一道壕沟没有人守。你们冲了过去，身后的闸门落了下来。' },
+      { if: 'var.h_step == 0', text: '前面是第二道壕沟，再往前才是墙。六万人挤在两道沟中间，三十架梯子，一次只有三十个人够得着墙。' },
+      { if: 'var.h_step == 0', speaker: '卡莱昂', text: '三十个，正好。后面的排队。' },
+      { if: 'var.h_step == 0', text: '滚石，热油，狮鹫，三样轮着来。他连剑都没有拔，靠在垛口上喝茶，喝一口，报一个数，城头就换一样往下扔。' },
+      { if: 'var.h_step == 0 && flag.h_x_wedge', text: '闸槽里的两根圆木把闸门卡在了半截。后排的人趴在地上，从那条缝里一个一个往外爬。' },
+      { if: 'var.h_step == 0 && flag.horn_told', text: '城头左边那一段没有放箭。站在那里的是独眼的老霍恩，你告诉过他，他儿子埋在哪里。他领着边区兵回城上值，能还你的只有这一样：不拉弓。' },
+      { if: 'var.h_step == 0', text: '一刻钟，倒下四百人。' },
+      { if: 'var.h_step == 0', speaker: '{?flag.h_x_blade_dead:碎剑者的女酋长|碎剑者的酋长}', text: '天黑以前上不去，就得饿死在沟里！我们只带了上墙的干粮！' },
+      { if: 'var.h_step == 0 && is.god', text: '箭射到你身上变成了麦秆，落了你一肩。这道墙你一根手指就推得倒，可是墙后面就是下城的房子，住着三万人。你要的是一座能住人的城。' },
+      // 第二步
+      { if: 'var.h_step == 1 && !flag.h_x_803_up', text: '两刻钟，死了八百零三个人。还能动的都退到了两道沟中间，抱着头蹲在盾牌下面。' },
+      { if: 'var.h_step == 1 && !flag.h_x_803_up', text: '卡莱昂在城头上摘下帽子，用兽人话喊了一句：“走好。”用的是敬语，兽人只对死去的好汉这么说。你连恨他都使不上劲。' },
+      { if: 'var.h_step == 1 && flag.h_x_803_up', text: '卡莱昂还没有想好怎么办，有人先急了。' },
+      { if: 'var.h_step == 1', text: '古尔赞忽然站直了。他的嘴张开来，说话的不是他。' },
+      { if: 'var.h_step == 1', speaker: '鸦王', text: '叫他们跪着往上爬，孩子。爬到墙上的箭射完，就上去了。死一万个，换一座城，便宜。' },
+      { if: 'var.h_step == 1', text: '古尔赞收过鸦王的信，照信上说的砍了你的手，鸦王就借得了他的嘴。他自己拼命摇头，眼泪都甩了出来，左肩那只白手却高高举了起来。' },
+      { if: 'var.h_step == 1', text: '大酋长从前就是这样把它一举，一挥，兽人就往前冲，冲了二十年。六万人看见那只手，一个接一个跪了下去。' },
+      { if: 'var.h_step == 1', text: '手一落，就是一万条命。', cls: 'blow' },
+    ],
     choices: [
       // 第一步
       {
-        text: '第一个爬梯子', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
+        text: '第一个爬梯子', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '你右手抓横档，牙咬着绳子，一格一格往上爬。爬到一半，墙头探出三张脸，看见你只有一只手，都笑了。',
+          { speaker: '墙兵', text: '一只手也来爬墙？' },
+          { speaker: '你', text: '让你们一只。' },
+        ],
         combat: {
-          title: '白墙', intro: '（待写）', enemies: [{ id: 'carleon_guard', n: 3 }],
-          beats: [{ when: 'round 2', text: ['（待写）'] }, { when: 'round 3', text: ['（待写）'] }], fleeable: false, rounds: 3, roundsOutcome: 'lose',
-          win: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
-          lose: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
+          title: '白墙', intro: '三支长矛从垛口后面一齐伸了出来。', enemies: [{ id: 'carleon_guard', n: 3 }], noAwe: true,
+          specials: [{
+            id: 'rope', name: '拿牙咬住绳子荡过去', desc: '荡到他们侧面，一脚踹过去', check: { skill: 'acrobatics', dc: 15 },
+            success: { text: '你荡了出去，两脚正踹在一面盾牌上，后面三个人摔成了一堆。', dmgAll: '3d6', type: 'bludgeoning', applyAll: { cond: 'prone', turns: 1 } },
+            fail: { text: '绳子冻得太滑，你撞在墙上，牙都松了。', selfDmg: '1d8' },
+          }],
+          beats: [
+            {
+              when: 'round 2',
+              text: [
+                '城头右边忽然停了手。蓝牙认出了你。他是科琳的大团长，你杀大酋长那天，救的就是他。',
+                '他转过身去，拿后背对着你。他那一队人看看他，也一个一个把弓放下了。',
+                { if: 'flag.tusk_told', speaker: '蓝牙', text: '这条命，我还{ta}了！' },
+              ],
+            },
+            { when: 'round 3', dmgParty: '1d8 fire', text: ['卡莱昂喝了一口茶，报了个“二”。', '一锅热油兜头浇了下来。'] },
+          ],
+          fleeable: false, rounds: 3, roundsOutcome: 'lose',
+          win: {
+            effects: ['damage 1d8'],
+            text: [
+              '你一脚踹开最后一个墙兵，站上了墙头。你只站了一眨眼的时间。',
+              '墙后面还有一道墙，比这道高，上面也站满了人。',
+              { speaker: '卡莱昂', text: '我五十四了，不打漂亮仗，我只打算赢。' },
+              '梯子从你脚下抽走了。你从墙头摔下去，一根骨头也没有断。下面垫着的死人太多了。',
+            ],
+            goto: 'rw_h_02',
+          },
+          lose: {
+            effects: ['damage 1d8'],
+            text: [
+              '两支长矛叉住梯子，往外一推。',
+              '梯子带着你和你后面的十一个人，直挺挺地往后倒。天在你眼前转了半圈。',
+              '你摔在死人堆上。那十一个人，爬起来的只有五个。',
+            ],
+            goto: 'rw_h_02',
+          },
         },
       },
       {
-        text: '护着伤兵往回退', if: 'var.h_step == 0', effects: ['rep clans +1', 'var h_step +1'], result: ['（待写）'],
+        text: '护着伤兵往回退', if: 'var.h_step == 0', effects: ['rep clans +1', 'var h_step +1'],
+        result: [
+          '你把梯子让给后面的人，转身去拖地上的。拖到第三个，墙根的暗门开了，一队墙兵冲出来抓活的，正好撞上你。',
+          { speaker: '墙兵', text: '就是{ta}！一只手的那个！抓活的！' },
+        ],
         combat: {
-          title: '白墙', intro: '（待写）', enemies: [{ id: 'carleon_guard', n: 3 }],
-          beats: [{ when: 'round 2', text: ['（待写）'] }, { when: 'round 3', text: ['（待写）'] }], fleeable: false, rounds: 3, roundsOutcome: 'lose',
-          win: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
-          lose: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
+          title: '白墙', intro: '三个墙兵堵在你和伤兵中间，后面的石头还在往下砸。', enemies: [{ id: 'carleon_guard', n: 3 }], noAwe: true,
+          specials: [{
+            id: 'drag', name: '把他们引到滚石下面', desc: '听着城头报数，掐准了往旁边一闪', check: { skill: 'perception', dc: 15 },
+            success: { text: '城头报了个“一”，你往旁边一滚。磨盘大的石头砸下来，砸的是他们自己人。', dmgAll: '4d6', type: 'bludgeoning' },
+            fail: { text: '你闪早了，石头贴着你的脚后跟滚了过去。', selfDmg: '1d8' },
+          }],
+          beats: [
+            {
+              when: 'round 2',
+              text: [
+                '你抬头看见了蓝牙，科琳的大团长。你杀大酋长那天，救的就是他。他拉满的弓正对着你的后背。',
+                '他认出你了。他把弓一转，箭射进了没有人的雪地里。他那一队人，跟着全射偏了。',
+                { if: 'flag.tusk_told', speaker: '蓝牙', text: '这条命，我还{ta}了！' },
+              ],
+            },
+            { when: 'round 3', dmgParty: '1d6 fire', text: ['热油从你头顶泼过去，浇在你们退回去的路上。你闻见自己的头发焦了。'] },
+          ],
+          fleeable: false, rounds: 3, roundsOutcome: 'lose',
+          win: {
+            effects: ['damage 1d8'],
+            text: [
+              '你把他们打回了暗门里，门在你面前砰地关死了。你一趟一趟地往回背，背出来十一个。',
+              '第十二个很年轻，趴在你背上，嘴贴着你的耳朵问：“城里有没有井？”',
+              { speaker: '你', text: '有。' },
+              { if: '!is.god', text: '走了十步，他没有再问。你把他放下来，他的眼睛还朝着城。' },
+              { if: 'is.god', text: '他从你背上滑下来，摸了摸自己胸口的洞，洞没有了。他挠挠头，自己跑回去背第十三个了。' },
+            ],
+            goto: 'rw_h_02',
+          },
+          lose: {
+            effects: ['damage 1d8'],
+            text: [
+              '他们把你按倒在泥里。碎剑者的人一拥而上，拿梯子把他们砸回了暗门。你爬起来接着背，背出来十一个。',
+              '第十二个很年轻，趴在你背上，嘴贴着你的耳朵问：“城里有没有井？”',
+              { speaker: '你', text: '有。' },
+              { if: '!is.god', text: '走了十步，他没有再问。你把他放下来，他的眼睛还朝着城。' },
+              { if: 'is.god', text: '他从你背上滑下来，摸了摸自己胸口的洞，洞没有了。他挠挠头，自己跑回去背第十三个了。' },
+            ],
+            goto: 'rw_h_02',
+          },
         },
       },
       {
-        text: '朝城头喊：下来跟我单挑！', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
+        text: '朝城头喊：下来跟我单挑！', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          { speaker: '卡莱昂', text: '我打不过你，所以我不下去。' },
+          '城头上一片笑声。你身后也有人笑了，笑完接着往上爬，接着死。',
+          { speaker: '卡莱昂', text: '我给你换三个年轻的。' },
+          '吊桥放下来半截，走出三个黑塔家的老兵。没有一个年轻的。',
+        ],
         combat: {
-          title: '白墙', intro: '（待写）', enemies: [{ id: 'carleon_guard', n: 3 }],
-          beats: [{ when: 'round 2', text: ['（待写）'] }, { when: 'round 3', text: ['（待写）'] }], fleeable: false, rounds: 3, roundsOutcome: 'lose',
-          win: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
-          lose: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
+          title: '白墙', intro: '三个老兵并排站在吊桥上，盾牌挨着盾牌。', enemies: [{ id: 'carleon_guard', n: 3 }], noAwe: true,
+          specials: [{
+            id: 'bridge', name: '猛踩吊桥这一头', desc: '让另一头翘起来，把他们颠下去', check: { skill: 'athletics', dc: 15 },
+            success: { text: '桥板一翘，三个老兵的盾牌阵散了，有一个半截身子挂在桥外面。', dmgAll: '3d6', type: 'bludgeoning', applyAll: { cond: 'exposed', turns: 2 } },
+            fail: { text: '桥板没动，你的脚后跟麻到了腰。', selfDmg: '1d6' },
+          }],
+          beats: [
+            {
+              when: 'round 2',
+              text: [
+                { speaker: '卡莱昂', text: '右边那队，怎么不射了？' },
+                '右边领队的是蓝牙，科琳的大团长。你杀大酋长那天，救的就是他。他看着你，慢慢转过身去，背对着城下。他那一队人也都转了过去。',
+                { if: 'flag.tusk_told', speaker: '蓝牙', text: '这条命，我还{ta}了！' },
+              ],
+            },
+            { when: 'round 3', dmgParty: '1d8 fire', text: ['卡莱昂叹了口气，报了个“二”。', '热油从你头顶倒了下来，连他自己的老兵也往后跳了一步。'] },
+          ],
+          fleeable: false, rounds: 3, roundsOutcome: 'lose',
+          win: {
+            effects: ['damage 1d8'],
+            text: [
+              '三个老兵都躺下了。吊桥贴着你的脚尖收了上去。',
+              { speaker: '卡莱昂', text: '打得好！下一批！' },
+              '吊桥又放下来，又是三个。他有一万个兵，可以跟你这样玩到天黑。',
+            ],
+            goto: 'rw_h_02',
+          },
+          lose: {
+            effects: ['damage 1d8'],
+            text: [
+              '三面盾牌一起顶上来，把你顶进了沟里。',
+              '矛尖已经对着你的喉咙了。城头上有人喊了一声。',
+              { speaker: '卡莱昂', text: '收！让人抬{ta}回去。一只手打我三个，你们都看见了。' },
+              '他饶了你一命。这比挨一矛还难受。',
+            ],
+            goto: 'rw_h_02',
+          },
         },
       },
       {
-        text: '叫莫古妮娅还人情', if: 'var.h_step == 0 && flag.h_x_maug_free', effects: ['var h_step +1'], result: ['（待写）'],
+        text: '叫莫古妮娅还人情', if: 'var.h_step == 0 && flag.h_x_maug_free', effects: ['var h_step +1'],
+        result: [
+          '灰烬玫瑰的女团长莫古妮娅就在山坡上看热闹。几天前她来抢你的城，被你从马上拽下来，又放走了。你朝她吼：“欠我的，还！”',
+          { speaker: '莫古妮娅', text: '我的人只冲一次，仆役。一次，就算两清。' },
+          '她带着两百残兵冲开了侧门。冲进去一半，侧门的闸也落了。你带人去砸闸，墙兵从两边围了上来。',
+        ],
         combat: {
-          title: '白墙', intro: '（待写）', enemies: [{ id: 'carleon_guard', n: 3 }],
-          beats: [{ when: 'round 2', text: ['（待写）'] }, { when: 'round 3', text: ['（待写）'] }], fleeable: false, rounds: 3, roundsOutcome: 'lose',
-          win: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
-          lose: { effects: ['damage 1d8'], text: ['（待写）'], goto: 'rw_h_02' },
+          title: '白墙', intro: '闸门那一边，莫古妮娅的马在惨叫。你这一边，三个墙兵已经到了眼前。', enemies: [{ id: 'carleon_guard', n: 3 }], noAwe: true,
+          specials: [{
+            id: 'gate', name: '让莫古妮娅从闸缝里捅', desc: '把他们逼到闸门前面', check: { skill: 'intimidation', dc: 15 },
+            success: { text: '你把他们逼得背靠闸门，三支骑枪从铁条缝里捅了出来。', dmgAll: '4d6', type: 'piercing' },
+            fail: { text: '骑枪捅早了，差点扎着你。那边传来一句：“仆役，别挡路！”', selfDmg: '1d6' },
+          }],
+          beats: [
+            {
+              when: 'round 2',
+              text: [
+                '蓝牙带着一队人赶到了侧门上面。他是科琳的大团长，你杀大酋长那天，救的就是他。',
+                '他看见是你，把手里的石头放回了墙上，转过身去。他那一队人也都转了过去。',
+                { if: 'flag.tusk_told', speaker: '蓝牙', text: '这条命，我还{ta}了！' },
+              ],
+            },
+            { when: 'round 3', dmgParty: '1d8 fire', text: ['城头报了个“二”。热油顺着墙根流过来，流到了你的靴子下面。'] },
+          ],
+          fleeable: false, rounds: 3, roundsOutcome: 'lose',
+          win: {
+            effects: ['damage 1d8'],
+            text: [
+              '你把闸门撬开了一条缝，莫古妮娅的人从缝里滚出来，马一匹也没剩。她最后一个出来，头盔歪着，脸上全是血。',
+              { speaker: '莫古妮娅', text: '里面还有一道墙。我试过了，仆役。两清！' },
+              '她朝你敬了个礼，走了。这是她第一次给兽人的头领敬礼。',
+            ],
+            goto: 'rw_h_02',
+          },
+          lose: {
+            effects: ['damage 1d8'],
+            text: [
+              '墙兵把你从闸门跟前打退了二十步。里面的喊杀声一点一点小了下去。',
+              { speaker: '莫古妮娅', text: '我试过了，仆役！两清！' },
+              '声音是从墙里面传出来的，还是那么傲。她的人被俘了，她是自己走进牢里去的，谁也不许碰她。',
+            ],
+            goto: 'rw_h_02',
+          },
         },
+      },
+      {
+        text: '叫倒下的八百零三个人都起来', tag: '神', if: 'var.h_step == 0 && is.god', effects: ['flag h_x_803_up', 'rep clans +2', 'var h_step +1'],
+        result: [
+          '梯子断光的时候，沟里躺着八百零三个人。卡莱昂把茶杯搁在垛口上，叫城上停手。',
+          { speaker: '卡莱昂', text: '抬回去埋了吧。我不射抬尸首的。' },
+          { speaker: '你', text: '用不着抬。' },
+          '你拍了拍手。八百零三个人坐了起来。有人把箭从胸口拔出来看了看，有人问是不是开饭了。',
+          '城头上掉下来一张弓，接着又是一张。一万个弓手，没有几个还握得住。',
+          { speaker: '卡莱昂', text: '……他们起得比我射得快。' },
+          '你没有往前走。你站在墙下面，等他自己把门打开。',
+        ],
+        goto: 'rw_h_02',
       },
       // 第二步
-      { text: '抱住那只手，整个人吊在上面', if: 'var.h_step == 1', result: ['（待写）'], goto: 'rw_h_03' },
-      { text: '对古尔赞喊：那是吉布他们死以前笑的样子，你看看后面！', if: 'var.h_step == 1 && visited.a2h_04', result: ['（待写）'], goto: 'rw_h_03' },
-      { text: '对古尔赞喊：你看看他们的脸！', if: 'var.h_step == 1 && !visited.a2h_04', result: ['（待写）'], goto: 'rw_h_03' },
-      { text: '跑到鼓边敲退兵的号', if: 'var.h_step == 1', result: ['（待写）'], goto: 'rw_h_03' },
+      {
+        text: '抱住那只手，整个人吊在上面', if: 'var.h_step == 1',
+        result: [
+          '它带着你往下挥，把你整个人抡离了地。你死死抱着不放，脸贴在手背上。',
+          '挥到一半，它停住了。它认出你来了，你才是它的主人。五根手指松开，在你头发上按了一下。',
+          '六万人跪在雪里，不知道还该不该爬。古尔赞扑过来，拿铁链把它捆了三道。',
+          '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，胸口插着剑，一直望着墙头。',
+          { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+        ],
+        goto: 'rw_h_03',
+      },
+      {
+        text: '对古尔赞喊：吉布他们死以前就是这样笑的，你看看后面！', if: 'var.h_step == 1 && visited.a2h_04',
+        check: {
+          skill: 'persuasion', dc: 15,
+          mods: [{ if: 'flag.gurzan_begged', n: 2, why: '他跪着求过你' }, { if: 'flag.h_x_worthy', n: 2, why: '你对他说过：你配' }, { if: 'flag.h_x_song', n: 1, why: '你陪他唱完了那支歌' }],
+        },
+        ok: {
+          text: [
+            '他回过头。前排已经有几十个人笑了起来。吉布听了你一句气话，抹了自己的脖子，那天夜里他脸上就是这个笑。',
+            '古尔赞一口咬住了自己的左手腕，血从牙缝里往下淌。那只手抖了几下，垂了下去。',
+            '前排有个笑着的兵愣住了，摸摸自己的脸，哇地哭了出来。',
+            '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，胸口插着剑，一直望着墙头。',
+            { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+          ],
+          goto: 'rw_h_03',
+        },
+        fail: {
+          effects: ['damage 1d8'],
+          text: [
+            '他听见了，一口咬下去，晚了半步。那只手挥下来一半，前排四十个人笑着往墙下面爬。',
+            '你和古尔赞追上去，一人揪一个后领往回拖，箭就插在你们两个中间。拖回来三十八个。另外两个到死都在笑。',
+            '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，全看见了。',
+            { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+          ],
+          goto: 'rw_h_03',
+        },
+      },
+      {
+        text: '对古尔赞喊：你看看他们的脸！', if: 'var.h_step == 1 && !visited.a2h_04',
+        check: { skill: 'persuasion', dc: 15, mods: [{ if: 'flag.gurzan_begged', n: 2, why: '他跪着求过你' }, { if: 'flag.h_x_song', n: 1, why: '你陪他唱完了那支歌' }] },
+        ok: {
+          text: [
+            '他回过头。前排几十个人跪在雪里，都在笑，笑得一模一样，像是有人给他们一人发了一张脸。',
+            '古尔赞一口咬住了自己的左手腕，血从牙缝里往下淌。那只手抖了几下，垂了下去。',
+            '有个笑着的兵愣住了，摸摸自己的脸，哇地哭了出来。',
+            '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，胸口插着剑，一直望着墙头。',
+            { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+          ],
+          goto: 'rw_h_03',
+        },
+        fail: {
+          effects: ['damage 1d8'],
+          text: [
+            '他回头看了一眼，吓得忘了咬。那只手挥下来一半，前排四十个人笑着往墙下面爬。',
+            '你和古尔赞追上去，一人揪一个后领往回拖，箭就插在你们两个中间。拖回来三十八个。另外两个到死都在笑。',
+            '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，全看见了。',
+            { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+          ],
+          goto: 'rw_h_03',
+        },
+      },
+      {
+        text: '跑到鼓旁边，敲退兵的号', if: 'var.h_step == 1',
+        result: [
+          '你抢过鼓槌，一只手敲出了退兵的号。六万人听见这个号，浑身一激灵，膝盖离了地。那只白手举在半空，没有人再看它。',
+          '只有三个人还在往前走。那三个鼓手早就震聋了，鸦王的话听不见，退兵的号也听不见。',
+          '箭一支一支插在他们脚跟后面。你扔下鼓槌追上去，把他们一个一个扛了回来。',
+          { speaker: '聋鼓手老大', text: '怎么不打了？刚走热乎！' },
+          '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，胸口插着剑，笑得直咳嗽。笑完，他望着墙头。',
+          { speaker: '大酋长', text: '他每次都这样，先让你输光，再来跟你谈价钱。把我扛上去。我有句话，得站高了说。' },
+        ],
+        goto: 'rw_h_03',
+      },
+      {
+        text: '用鼓车上的号子喊他们站起来', tag: '退潮的人', if: "var.h_step == 1 && origin == 'tide'", effects: ['rep clans +1'],
+        result: [
+          '大酋长的鼓车上有一支号子，拉车上坡的奴隶喊的。你锁在车上三年，喊了上万遍：别停！停了没命！',
+          '今天你扯着嗓子，反过来喊：“停！停了才有命！”',
+          '最先站起来的，是当年跟你锁在同一条链子上的那一排人。他们一边哭一边喊，一排接一排，六万人全站了起来。那只白手举在半空，没有人再看它。',
+          '{?flag.h_x_803_up:大酋长躺在尸车上|大酋长躺在八百个死人中间}，听着这支号子，半天没有动。',
+          { speaker: '大酋长', text: '你们拉车的时候，喊的是这个？……把我扛上去。我有句话，得站高了说。' },
+        ],
+        goto: 'rw_h_03',
+      },
     ],
   },
   rw_h_03: {
-    id: 'rw_h_03', title: '背他上墙', art: 'ev_castellos_is_dead', loc: '卡斯托纳斯 · 白墙上', date: '1445年卡斯坦月1日',
+    id: 'rw_h_03', title: '背他上墙', art: 'ev_high_temple_city', loc: '卡斯托纳斯 · 白墙上', date: '1445年卡斯坦月1日',
     first: ['var h_step =0'],
-    text: ['（待写）'],
+    text: [
+      // 第一步：怎么爬
+      { if: 'var.h_step == 0', text: '你把大酋长捆在背上。他说：“别捆那么紧，我又不会跑。”' },
+      { if: 'var.h_step == 0', text: '他胸口还插着那把剑，只能背靠背地捆。你脸朝着墙，他脸朝着天，剑柄直直地戳在半空。' },
+      { if: 'var.h_step == 0', speaker: '大酋长', text: '我爬过这道墙。倒着爬，这是头一回。' },
+      { if: 'var.h_step == 0', text: '他要站到墙头最高的地方说三句话，说给六万兽人听，也说给墙上的一万人听。鸦王怕的就是这三句话。' },
+      { if: 'var.h_step == 0', text: '你原来以为，要靠六万人才上得了这道墙。现在你们只上去四个：你，古尔赞，乌什卡，还有背上这一个。人少，城头看不见。' },
+      { if: 'var.h_step == 0', text: '你只有右手。古尔赞也只敢用右手，左边那只白手拿铁链锁着，还在一下一下地挣。两个人凑起来，正好一双手。' },
+      { if: 'var.h_step == 0', text: '铁链挣断了一节。' },
+      { if: 'var.h_step == 0', text: '六万人肩膀一抖，全都抬起了头。那个声音又在他们耳朵里说话了：“别听死人的，孩子。”' },
+      { if: 'var.h_step == 0', speaker: '古尔赞', text: '快。我最多还能管住它一顿饭的工夫。它再举起来一次，他们就笑着往上爬了。' },
+      // 第二步：上了墙
+      { if: 'var.h_step == 1', text: '你翻过垛口，一脚踩翻了一只炭盆。' },
+      { if: 'var.h_step == 1', text: '火星溅了一地。整段墙的守军都回过头来，看见一个独臂的人背着一个死人，左边一个独眼的兽人，右边一个拿锤子的姑娘。' },
+      { if: 'var.h_step == 1', speaker: '白墙的守军', text: '大酋长！大酋长自己上来了！' },
+      { if: 'var.h_step == 1', text: '喊这一声的老兵，嗓子都岔了。二十年前大酋长就是从这一段墙进的城。他们以为今天又要死一回。' },
+      { if: 'var.h_step == 1 && is.god', speaker: '大酋长', text: '你本来可以飞上来。你爬的。' },
+      { if: 'var.h_step == 1 && is.god', speaker: '你', text: '飞上来的，他们不信。' },
+      { if: 'var.h_step == 1', text: '他在你背后拍了拍你的肚子，叫你往前走。前面两步就是垛口最高的那一块石头。四个守军举着盾，已经堵在了石头前面。' },
+      { if: 'var.h_step == 1', speaker: '大酋长', text: '三句话。我一句一句喊，你一句一句替我挡着。别让他们碰着我，我一倒，嘴就朝天了。' },
+      // 第三步：喊完了
+      { if: 'var.h_step == 2', text: '三句话都喊完了。' },
+      { if: 'var.h_step == 2', text: '墙上一万人，墙下六万人，中间只有风。白墙底下那只被踩漏的锅，还在往外滴汤。' },
+      { if: 'var.h_step == 2', text: '一个女人先哭了出来。她儿子二十年前跟着那只白手往前冲，再也没有回家。她一直以为那是神叫他去的。' },
+      { if: 'var.h_step == 2', text: '她的脸变了颜色，从灰变成青，又从青变成一种很深的绿。兽人的皮肤本来一辈子都在变，大酋长死的那天起停住了，停了五十一天。' },
+      { if: 'var.h_step == 2', text: '颜色从她身上传给旁边的人，一片一片往外传。六万人站在雪里哭，每个人的颜色都不一样。' },
+      { if: 'var.h_step == 2', text: '一万张弓慢慢放了下去。城头的弓手练了一辈子，没有练过怎么射一支在哭的军队。' },
+      { if: 'var.h_step == 2', text: '古尔赞没有哭。他把斧子倒过来，斧柄递到你手里，指着自己的左肩。' },
+      { if: 'var.h_step == 2', speaker: '古尔赞', text: '砍了。它在我身上多待一天，那个骗子就能多借我的嘴一天。我把你的东西还你。' },
+    ],
     choices: [
       // 第一步
-      { text: '走排水沟的石缝，你在前面', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_03' },
-      { text: '让古尔赞踩着你的肩膀，再拉你上去', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_03' },
       {
-        text: '叫妮克西把三百口锅系成一串当梯子', if: 'var.h_step == 0 && flag.h_deed_paid && !flag.nixee_cold', effects: ['var h_step +1'],
-        result: ['（待写）'], goto: 'rw_h_03',
+        text: '走排水沟的石缝，你在前面', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        check: { skill: 'athletics', dc: 15, alt: ['acrobatics'], mods: [{ if: 'flag.h_x_blade_hand', n: 1, why: '碎剑者的人在下面给你搭了头一段人梯' }] },
+        ok: {
+          text: [
+            '石缝里全是青苔，手指头抠进去就往下滑。大酋长在你耳边数砖。',
+            { speaker: '大酋长', text: '左边那块松的，别踩。二十年前我踩过，摔死了我最好的旗手。' },
+            '你踩了右边那块，稳稳当当地上去了。',
+          ],
+          goto: 'rw_h_03',
+        },
+        fail: {
+          effects: ['damage 2d6'],
+          text: [
+            { speaker: '大酋长', text: '左边那块松的，我踩过！' },
+            '他说晚了。砖掉了下去，你整个人挂在一只右手上，背上还有三百斤。古尔赞在下面拿脑袋顶住了你的脚。',
+            { speaker: '古尔赞', text: '上。别谢我，也别放屁。' },
+            '你踩着他的头爬了上去，指甲掉了两片。',
+          ],
+          goto: 'rw_h_03',
+        },
       },
       {
-        text: '加二十个金冠，叫妮克西把三百口锅系成一串当梯子', if: 'var.h_step == 0 && flag.nixee_cold', effects: ['gold -20', 'var h_step +1'], result: ['（待写）'],
+        text: '让古尔赞踩着你的肩膀，再拉你上去', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '他踩着你的断肩上去了，骑在垛口上，朝下伸出手。那只白手也挣开铁链伸了下来，不拉你，直往大酋长的喉咙上掐。',
+          '古尔赞一口咬住白手的袖子，把它扯到了背后。他拿右手抓住你，连你带他父亲，一下子提了上去。',
+          { speaker: '大酋长', text: '好牙口。像我。' },
+        ],
+        goto: 'rw_h_03',
+      },
+      {
+        text: '叫妮克西把三百口锅系成一串当梯子', if: 'var.h_step == 0 && flag.h_deed_paid && !flag.nixee_cold', effects: ['var h_step +1'],
+        result: [
+          { speaker: '妮克西', text: '一口锅一个铜板，三百口就是三百个，踩漏了照价赔呀。算了，今天不收。你敢死在半道上，我就全收！' },
+          '三百口锅拿绳子串着，一路叮叮当当上了墙。全城都听见了，没有一个守军想得到，那是有人在爬墙。',
+          { speaker: '守军', text: '哪家娘们儿半夜刷锅？' },
+          '这时候是正午。',
+        ],
+        goto: 'rw_h_03',
+      },
+      {
+        text: '加二十个金冠，叫妮克西把三百口锅系成一串当梯子', if: 'var.h_step == 0 && flag.nixee_cold', effects: ['gold -20', 'var h_step +1'],
+        result: [
+          '妮克西还记着你欠她的那块地。她把二十个金冠一个一个咬过去，咬完了，才朝后面招手。',
+          { speaker: '妮克西', text: '锅借你，路上摔死的不退钱。亲兄弟，明算账，嘛啦。' },
+          '三百口锅叮叮当当上了墙，城头没有人想得到那是梯子。你翻过垛口的时候往下看了一眼，她在底下仰着脸，两只手死死攥着绳子。',
+        ],
         goto: 'rw_h_03',
       },
       // 第二步
       {
-        text: '把他放在垛口上，守在他前面', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'],
+        text: '把他放在垛口上，守在他前面', if: 'var.h_step == 1', effects: ['var h_step +1'],
+        result: [
+          '乌什卡一刀割断绳子，跟你一起把他抬上了最高那块石头。他两只脚踩着雪，胸口插着剑，风吹得他直晃。她拿肩膀顶住他的腰。',
+          { speaker: '乌什卡', text: '阿爸，喊。' },
+        ],
         combat: {
-          title: '背他上墙', intro: '（待写）', enemies: [{ id: 'wall_guard', n: 4 }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'round 2', text: ['（待写）'] }, { when: 'round 3', text: ['（待写）'] }],
-          fleeable: false, rounds: 3, roundsOutcome: 'win', win: { text: ['（待写）'], goto: 'rw_h_03' },
-          lose: { text: ['（待写）'], goto: 'rw_h_03' },
+          title: '背他上墙', intro: '四面盾牌朝你压了过来。你身后是大酋长，再往后就是六万人。', enemies: [{ id: 'wall_guard', n: 4 }], noAwe: true,
+          specials: [{
+            id: 'tell', name: '朝守军喊：听他说完再打！', desc: '叫他们自己竖起耳朵', check: { skill: 'persuasion', dc: 15 },
+            success: { text: '举盾的老兵停了一步。旁边的人撞在他背上，盾牌叠成了一堆。', dmgAll: '2d6', type: 'bludgeoning', applyAll: { cond: 'dazed', turns: 2 } },
+            fail: { text: '他们喊得比你响：“别听他的！把那死人推下去！”', selfDmg: '1d6' },
+          }],
+          beats: [
+            {
+              when: 'round 1',
+              text: [
+                { speaker: '大酋长', text: '我不是杜坎的儿子！' },
+                '杜坎是兽人的神。六万人听了二十年，都说他是神的儿子。墙下面轰的一声，像塌了一座山。',
+                '最前面那个守军也听愣了，盾牌垂到了膝盖上。',
+              ],
+            },
+            {
+              when: 'round 2',
+              text: [
+                { speaker: '大酋长', text: '二十年来跟我说话的，是个骗子！他叫鸦王！叫你们去死的是他！' },
+                '第二个守军往后退了一步，把剑尖指着地。他弟弟二十年前死在兽人手里，他恨错了人。',
+              ],
+            },
+            {
+              when: 'round 3',
+              text: [
+                '鸦王急了。古尔赞的嘴猛地张开，喊得四面都是回声：“别听死人的，孩子！往上冲！”',
+                '古尔赞拿自己的右拳，一拳打在自己嘴上。',
+                { if: "origin == 'corintar'", text: '城头上有人冲你喊：“往前冲啊！你身后有我！”科琳死的那天，洛朗喊的就是这一句，你信了，冲了出去。' },
+                { if: "origin == 'corintar'", text: '今天你一步也没有动，后背紧紧靠着乌什卡的后背。一支黑羽箭钉在你前面一步远的砖上，箭杆还在抖。你要是冲了，它就在你的脖子上。' },
+              ],
+            },
+          ],
+          fleeable: false, rounds: 3, roundsOutcome: 'win',
+          win: {
+            text: [
+              '大酋长吸饱了气，把最后一句喊了出来。',
+              { speaker: '大酋长', text: '你们现在听见的那个，也是他！谁也别再替他死了！', cls: 'reveal' },
+              '第三个守军把盾牌放在了地上。第四个看看左右，也放下了，顺手扶了大酋长一把，因为他真的要倒了。',
+            ],
+            goto: 'rw_h_03',
+          },
+          lose: {
+            text: [
+              '一面盾牌把你撞倒在地上。最年轻的守军从你身上跨过去，枪尖顶住了大酋长的喉咙。',
+              '大酋长看都没有看那支枪。他朝着墙下面，把最后一句喊了出来，每喊一个字，喉咙就在枪尖上碰一下。',
+              { speaker: '大酋长', text: '你们现在听见的那个，也是他！谁也别再替他死了！', cls: 'reveal' },
+              '年轻人听完了。他把枪收回来，靠在墙上，蹲下去把你拉了起来。',
+            ],
+            goto: 'rw_h_03',
+          },
         },
       },
       // 第三步
@@ -96,7 +633,14 @@ export const SCENES = {
           'world word +3',
           { if: "origin == 'corintar' && !flag.own_done", then: ['flag own_done', 'quest q_o_corintar stage 3', 'quest q_o_corintar done'] },
         ],
-        result: ['（待写）'], goto: 'rw_h_04',
+        result: [
+          '他一口咬住了你的空袖子。你抡下去，只用了一斧。他没有喊，袖子咬穿了。',
+          '那只白手掉在雪里，翻了个身，自己爬到你脚边，拽了拽你的裤腿。你把它捡起来，揣进怀里。',
+          '卡莱昂从人堆里走过来，手里没有茶杯。他把一把大铁钥匙递给你，白墙里面还有一道城墙，城门上的闸只有这把钥匙升得起来。',
+          { speaker: '卡莱昂', text: '我打了一辈子胜仗，没有听见过一个敌人认错。进去吧。' },
+          '你的手刚碰到钥匙，一支黑羽箭从城门楼上射下来，穿过了他的手掌。钥匙在垛口上弹了一下，掉进了护城河。',
+        ],
+        goto: 'rw_h_04',
       },
       {
         text: '摇头，把斧子推回去：你自己来', if: 'var.h_step == 2',
@@ -106,7 +650,15 @@ export const SCENES = {
           'world word +3',
           { if: "origin == 'corintar' && !flag.own_done", then: ['flag own_done', 'quest q_o_corintar stage 3', 'quest q_o_corintar done'] },
         ],
-        result: ['（待写）'], goto: 'rw_h_04',
+        result: [
+          '他看看斧子，看看你，点了头。你的手是他砍的，这一下也该他自己来。他自己抡的，抡得太狠，连着他自己半截肩膀一起下来了。',
+          { speaker: '古尔赞', text: '还你。' },
+          '他把断手递过来，两条腿一软。乌什卡扯下自己的围巾，一边骂他一边给他扎。',
+          '卡莱昂走过来，把一把大铁钥匙递给你。白墙里面还有一道城墙，城门上的闸只有这把钥匙升得起来。',
+          { speaker: '卡莱昂', text: '我打了一辈子胜仗，没有听见过一个敌人认错。进去吧。' },
+          '你的手刚碰到钥匙，一支黑羽箭从城门楼上射下来，穿过了他的手掌。钥匙在垛口上弹了一下，掉进了护城河。',
+        ],
+        goto: 'rw_h_04',
       },
       {
         text: '对那只手说：下来', if: 'var.h_step == 2',
@@ -116,55 +668,370 @@ export const SCENES = {
           'world word +3',
           { if: "origin == 'corintar' && !flag.own_done", then: ['flag own_done', 'quest q_o_corintar stage 3', 'quest q_o_corintar done'] },
         ],
-        result: ['（待写）'], goto: 'rw_h_04',
+        result: [
+          '它停住了。然后两根手指捏住线头，一针一针，把缝着自己的线全拆了。',
+          '拆完了，它没有马上走。它在古尔赞肩膀上拍了两下，像大人拍小孩那样，这才跳进你怀里。',
+          { speaker: '古尔赞', text: '……它掐死了我最好的朋友。它还拍我。' },
+          '卡莱昂走过来，把一把大铁钥匙递给你。白墙里面还有一道城墙，城门上的闸只有这把钥匙升得起来。',
+          { speaker: '卡莱昂', text: '我打了一辈子胜仗，没有听见过一个敌人认错。进去吧。' },
+          '你的手刚碰到钥匙，一支黑羽箭从城门楼上射下来，穿过了他的手掌。钥匙在垛口上弹了一下，掉进了护城河。',
+        ],
+        goto: 'rw_h_04',
       },
     ],
   },
   rw_h_04: {
     id: 'rw_h_04', title: '钥匙', art: 'ev_far_and_wide', loc: '卡斯托纳斯 · 护城河边', date: '1445年卡斯坦月1日',
-    first: [{ if: '!flag.horn_told', then: ['flag horn_told'] }, 'rest short', 'var h_step =0'],
-    text: ['（待写）'],
+    first: [{ if: '!flag.horn_told', then: ['flag horn_told', 'var h_horn_late =1'] }, 'rest short', 'var h_step =0'],
+    text: [
+      // 第一步：岸上
+      { if: 'var.h_step == 0', text: '钥匙沉在三丈深的冰水里，离天黑还有一顿饭的工夫，你只有一口气，一只手。' },
+      { if: 'var.h_step == 0', speaker: '卡莱昂', text: '钥匙只有这一把。没有它，闸升不起来。' },
+      { if: 'var.h_step == 0', text: '老伯爵拿帽子裹着射穿的手，说话还是那么客气。他肯开门，城门楼上那个人不肯。' },
+      { if: 'var.h_step == 0', text: '那是上城区世家的公子哥。你推尸车的头几天，就是他指着城墙根的狗洞，叫你们拉着死人从那里钻过去。' },
+      { if: 'var.h_step == 0', text: '他今天带着一队黑羽弓手，趴在垛口后面。人是跟元老奥特拉克借的，杀人收现钱，大酋长那三句话，他们一个字也没往心里去。' },
+      { if: 'var.h_step == 0', speaker: '公子哥', text: '天一黑，城头就换成我们自己家的兵！你们慢慢捞，本少爷等着看浮上来几个！' },
+      { if: 'var.h_step == 0', text: '六万人还挤在两道壕沟中间，没有一块地方能躲。换了他的兵，今晚就是射一夜的靶子。' },
+      { if: 'var.h_step == 0 && var.h_horn_late >= 1', text: '河边有个独眼的老兵，一直在问人。他叫老霍恩，边区兵的头，见一个问一个：有没有见过我儿子的靴子？' },
+      { if: 'var.h_step == 0 && var.h_horn_late >= 1', speaker: '你', text: '小威尔。我埋的，在河滩那棵白桦树下面。他一直攥着你给他的信。' },
+      { if: 'var.h_step == 0 && var.h_horn_late >= 1', text: '老霍恩站着没动。过了一会儿，他弯下腰，开始解靴子。' },
+      { if: 'var.h_step == 0 && !(var.h_horn_late >= 1)', text: '老霍恩站在河边，就是你把他儿子埋在哪里告诉他的那个独眼老兵。他一句话也没有说，弯下腰，开始解靴子。' },
+      { if: 'var.h_step == 0', text: '一支箭钉在你两脚中间。', cls: 'blow' },
+      // 第二步：水底
+      { if: 'var.h_step == 1', text: '钥匙在你手里了。' },
+      { if: 'var.h_step == 1', text: '水黑得像墨，冷得像有人拿锤子敲你的牙。你抬起头，看见冰面上一个亮的圆洞，只有盘子那么大。' },
+      { if: 'var.h_step == 1', text: '一根绳子从亮洞里放了下来，就在你头顶上晃。乌什卡放的，绳头上还系着她的围巾。' },
+      { if: 'var.h_step == 1', text: '你伸手去抓。手里有钥匙。' },
+      { if: 'var.h_step == 1', text: '你只有这一只手。攥着钥匙，就抓不住绳子。抓绳子，就得松开钥匙。', cls: 'aside' },
+      { if: 'var.h_step == 1', text: '你这口气已经用完了，耳朵里咚咚地响。上面那六万人，在等你手里这块铁。' },
+      // 第三步：卡莱昂跪下
+      { if: 'var.h_step == 2 && !flag.h_x_drew', text: '钥匙插进锁眼，拧了三圈。二十年没有全升起来过的大闸，一寸一寸离了地。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew', text: '卡莱昂·黑塔走到你面前，摘下帽子，露出满头的白头发，跪在了雪里。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew && !flag.h_x_803_up', speaker: '卡莱昂', text: '八百零三个，是我下的令，我数过。拿我的头，别动城里的人。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew && flag.h_x_803_up', speaker: '卡莱昂', text: '八百零三个，是我下的令，我数过。他们站起来了，那是你的本事，不是我手软。拿我的头，别动城里的人。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew && !flag.h_x_803_up', text: '人堆让开一条路。一个兽人女人提着斧子走了出来，她丈夫是第一架梯子上的，早上还活着。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew && flag.h_x_803_up', text: '人堆让开一条路。一个兽人女人提着斧子走了出来。她丈夫早上在梯子上死过一回，这时候跟在她后面，胸甲上三个窟窿。' },
+      { if: 'var.h_step == 2 && !flag.h_x_drew', text: '她走到卡莱昂跟前，把斧子往地上一顿，看着你。六万人都看着你。他们认你当大酋长，头一件事，就是等你断这个案子。' },
+      { if: 'var.h_step == 2 && flag.h_x_drew', text: '卡莱昂又跪了下去，这次是累的。他喘得说不出整句话，脸上倒比早上红润。' },
+      { if: 'var.h_step == 2 && flag.h_x_drew', speaker: '卡莱昂', text: '打完了，账还没算。来吧，别让人家等。' },
+      { if: 'var.h_step == 2 && flag.h_x_drew', text: '那个兽人女人还拄着斧子站在原地，等你一句话。' },
+      // 第四步：输给了他
+      { if: 'var.h_step == 3', text: '卡莱昂当真把帽子和外套叠好，放在雪地上，站直了。' },
+      { if: 'var.h_step == 3', text: '队伍排出去半里地。有人上去打一拳，有人啐一口，有人走到他面前，抡起胳膊，又放下了，抹着眼睛走开。' },
+      { if: 'var.h_step == 3', text: '他一下也没有躲。打到第四十几个，提斧子的女人走到了跟前。她把丈夫的头盔扣在他头上，拿拳头在盔顶上重重敲了一下。' },
+      { if: 'var.h_step == 3', speaker: '提斧子的女人', text: '戴着。别让人打傻了，后面还有七百多家。' },
+      { if: 'var.h_step == 3', text: '城门就在你面前，闸已经升到了顶。' },
+    ],
     choices: [
       // 第一步
-      { text: '迎着箭一头扎进去', if: 'var.h_step == 0', effects: ['damage 2d6', 'var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      { text: '抱着大酋长跳下去，死人沉得快', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      { text: '叫妮克西的五个地精连成一串，你打头', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      // 第二步
-      { text: '攥死钥匙，不抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      { text: '拿牙咬住钥匙，去抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      { text: '把钥匙塞进空袖子，打个死结，再抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_04' },
-      // 第三步
-      { text: '扶他起来：门你守得好，往后接着守', if: 'var.h_step == 2', effects: ['flag carleon_yield', 'rep clans -1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '把斧子接过来，自己砍', if: 'var.h_step == 2', effects: ['flag carleon_dead', 'rep clans +1'], result: ['（待写）'], goto: 'rw_h_05' },
       {
-        text: '对他说：你今天一次也没有拔剑。拔一次', if: 'var.h_step == 2 && !flag.h_x_drew', effects: ['flag h_x_drew'], result: ['（待写）'],
+        text: '迎着箭一头扎进去', if: 'var.h_step == 0', effects: ['damage 2d6', 'var h_step +1'],
+        result: [
+          '两支箭跟着你进了水，一支擦着你的脸沉了下去。',
+          '河底全是烂泥。你摸到一只旧靴子，又摸到一个硬东西，是半块马蹄铁。第三把抓下去，才是钥匙。',
+          '岸上有人在数数，数你下去了多久。你听不见。他们已经数到一百了。',
+        ],
+        goto: 'rw_h_04',
+      },
+      {
+        text: '抱着大酋长跳下去，死人沉得快', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          { speaker: '大酋长', text: '你敢！我不会水！' },
+          '你抱着他跳了下去。三百斤，一口气才用掉一半，就到了底。他在水里吐着泡骂你，一个字也听不清。',
+          '你在他身边摸了一圈，什么也没有。他翻了个白眼，往旁边挪了挪屁股。钥匙就在他屁股下面。',
+        ],
+        goto: 'rw_h_04',
+      },
+      {
+        text: '叫妮克西的地精连成一串，你打头', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '五个地精手拉着手，一头拴在岸边的树上，一头攥着你的脚脖子。妮克西站在岸上收钱，按一口气一个铜板算。',
+          '数到六十，她不数了。数到八十，她把自己的围巾也系上去，绳子又长了三尺。',
+          '第八十一下，你的手指碰到了铁。地精的手冻僵了，一松，你脚上一轻，沉到了底。',
+        ],
+        goto: 'rw_h_04',
+      },
+      {
+        text: '叫河水让开', tag: '神', if: 'var.h_step == 0 && is.god', effects: ['var h_step =2'],
+        result: [
+          '河水往两边让开，立成两道墙，鱼在墙里面看着你。钥匙躺在河底的泥里，谁都看得见。',
+          '你弯腰去捡，老霍恩已经下去了。他踩着泥走过去，自己捡起来，不要你递。',
+          { speaker: '老霍恩', text: '你埋了我儿子。这个我来。' },
+          '城门楼上，黑羽弓手一起拉弓，弓弦一根接一根自己断了，抽得他们满脸血印子。边区兵走过去，一人拎起一个，扔进了河里。河水这时候正好合上。',
+        ],
+        goto: 'rw_h_04',
+      },
+      // 第二步
+      {
+        text: '攥死钥匙，不抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'],
+        result: [
+          '绳子从你眼前晃过去，围巾擦了一下你的脸，越升越高，不见了。你攥着钥匙往下沉，心里想的是闸门应该往左拧还是往右拧。',
+          '头顶上的冰炸开了。有人穿着全套的甲跳了下来，一把揪住你的空袖子，拿脚蹬着河底往上窜。是老霍恩。',
+          '他把你扔在岸上，自己挡在你前面，冻得牙齿打架，冲着城头喊。',
+          { speaker: '老霍恩', text: '我儿子叫小威尔！{pc}把他的名字还给了我！要射，先射我！' },
+          '城头上，他的边区兵一个一个站了起来。他们把黑羽弓手从垛口后面拎出来，扔进了河里。公子哥扔下帽子，钻进城门楼里不见了。',
+        ],
+        goto: 'rw_h_04',
+      },
+      {
+        text: '拿牙咬住钥匙，去抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'],
+        result: [
+          '你抓住了绳子。牙冻得合不上，钥匙从嘴角滑了出去，打着转往下沉。你松开绳子，掉头又追了下去。',
+          '你追上了。绳子已经没有了，气也没有了。你把钥匙按在胸口，嘴一张，灌进来的全是水。',
+          '一只大手从上面伸下来，揪住了你的空袖子。老霍恩连甲都没脱就跳了下来，独眼瞪得溜圆，硬是把你拖出了水。',
+          '上了岸，他挡在你前面，冻得牙齿打架，冲着城头喊。',
+          { speaker: '老霍恩', text: '我儿子叫小威尔！{pc}把他的名字还给了我！要射，先射我！' },
+          '城头上，他的边区兵一个一个站了起来。他们把黑羽弓手从垛口后面拎出来，扔进了河里。公子哥扔下帽子，钻进城门楼里不见了。',
+        ],
+        goto: 'rw_h_04',
+      },
+      {
+        text: '把钥匙塞进空袖子，打个死结，再抓绳子', if: 'var.h_step == 1', effects: ['var h_step +1'],
+        result: [
+          '你拿牙咬着袖口，一只手打了个死结。这个结你练了半个月，洛朗教的，他说一只手的人早晚用得上。',
+          '结打好了，手也冻僵了。绳子到了你手里，从指头缝里滑了出去。',
+          '冰面炸开，老霍恩连甲都没脱就跳了下来，一把揪住那只空袖子往上拽。死结勒得紧紧的，钥匙在里面硌着他的手。他笑了一下，喝了一大口水。',
+          '上了岸，他挡在你前面，冻得牙齿打架，冲着城头喊。',
+          { speaker: '老霍恩', text: '我儿子叫小威尔！{pc}把他的名字还给了我！要射，先射我！' },
+          '城头上，他的边区兵一个一个站了起来。他们把黑羽弓手从垛口后面拎出来，扔进了河里。公子哥扔下帽子，钻进城门楼里不见了。',
+        ],
+        goto: 'rw_h_04',
+      },
+      // 第三步
+      {
+        text: '扶他起来：门你守得好，往后接着守', if: 'var.h_step == 2', effects: ['flag carleon_yield', 'rep clans -1'],
+        result: [
+          '六万人里起了一片嗡嗡声。有人把斧子扔在了地上，走开了。你扶着他的胳膊，没有松手。',
+          '提斧子的女人看着你，看了很久。然后她走上前，把丈夫那顶带着三个箭眼的头盔，塞进了卡莱昂怀里。',
+          { speaker: '提斧子的女人', text: '那你替我擦。天天擦。' },
+          { speaker: '卡莱昂', text: '……好。' },
+          '他抱着头盔，这辈子头一次没有说笑话。你转过身，城门开了一条缝。门缝里跪着一排绸缎衣裳，最前面是奥特拉克，双手捧着一罐汤，还冒着热气。{?flag.ottrac_held:你明明把他捆在车尾，他自己解了绳子，走过去跪在了那里。|}',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '把斧子接过来，自己砍', if: 'var.h_step == 2', effects: ['flag carleon_dead', 'rep clans +1'],
+        result: [
+          '卡莱昂自己解开了领子，把白头发往旁边拨了拨。',
+          { speaker: '卡莱昂', text: '手稳一点。我怕疼，这件事没几个人知道。' },
+          '你只有一只手，还是一下就砍断了。老霍恩把脸转了过去。',
+          '城门里跑出来一个姑娘，是他女儿。她把滚在雪里的帽子捡起来，拍干净，戴在自己头上，走回去，一个人把城门推开了一条缝。',
+          { speaker: '卡莱昂的女儿', text: '他说过，说话要算话。进去。' },
+          '门缝里跪着一排绸缎衣裳，最前面是奥特拉克，双手捧着一罐汤，还冒着热气。{?flag.ottrac_held:你明明把他捆在车尾，他自己解了绳子，走过去跪在了那里。|}',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '对他说：你今天一次也没有拔剑。拔一次', if: 'var.h_step == 2 && !flag.h_x_drew', effects: ['flag h_x_drew'],
+        result: [
+          '他抬起头，愣了一下，然后拿那只没受伤的手撑着膝盖，慢慢站了起来。',
+          { speaker: '卡莱昂', text: '我就怕你这么说。让我的侍从也来，行不行？我一只手，你也一只手，公平。' },
+        ],
         combat: {
-          title: '拔一次剑', intro: '（待写）', enemies: [{ id: 'carleon', hpMult: 0.55 }, { id: 'carleon_guard', hpMult: 0.6 }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'round 2', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }],
-          fleeable: false, win: { text: ['（待写）'], goto: 'rw_h_04' },
-          lose: { effects: ['flag carleon_yield', 'var h_step +1'], text: ['（待写）'], goto: 'rw_h_04' },
+          title: '拔一次剑', intro: '卡莱昂拔出了剑。剑上一个缺口也没有，他打仗从来用不着它。',
+          enemies: [{ id: 'carleon', hpMult: 0.55 }, { id: 'carleon_guard', hpMult: 0.6, name: '卡莱昂的侍从' }], noAwe: true,
+          specials: [{
+            id: 'tea', name: '把他往冰上引', desc: '护城河边的冰薄，他眼神不好', check: { skill: 'deception', dc: 15 },
+            success: { text: '他追着你踩上了薄冰，一条腿掉了进去，还不忘说一句：“好主意！我怎么没想到！”', dmgAll: '4d6', type: 'cold', applyAll: { cond: 'slowed', turns: 2 } },
+            fail: { text: '他站在冰边上不动了。“我在这条河边住了五十四年，孩子。”说完就是一剑。', selfDmg: '2d6' },
+          }],
+          beats: [
+            { when: 'round 1', text: ['他第一剑就把你逼退了三步。', { speaker: '卡莱昂', text: '左边空着呢。你少一只手，得学会把左边藏起来。' }] },
+            {
+              when: 'round 2',
+              text: [
+                '你又退了三步，脚后跟踩到了河边的冰。古尔赞想上来帮忙，被大酋长一把揪住了耳朵。',
+                { speaker: '卡莱昂', text: '我五十四了，还是能打你两个！' },
+              ],
+            },
+            {
+              when: 'foe 50%',
+              text: [
+                '他喘得像一只破风箱，胡子上全是汗，忽然哈哈大笑起来。',
+                { speaker: '卡莱昂', text: '痛快！我早该下来打！站在上面扔石头，我一夜一夜睡不着！' },
+              ],
+            },
+          ],
+          fleeable: false,
+          win: {
+            text: [
+              '你把他的剑磕飞了，剑掉进了河里。',
+              { speaker: '卡莱昂', text: '那是我祖父的。……算了，他也没用过几次。' },
+              '城头上一万个守军看着自己的老伯爵输了，有人先敲起了盾牌。兽人那边，也有人跟着敲。',
+            ],
+            goto: 'rw_h_04',
+          },
+          lose: {
+            effects: ['flag carleon_yield', 'var h_step +1'],
+            text: [
+              '剑尖停在你胸口，点了一下，收了回去。',
+              { speaker: '卡莱昂', text: '行了，我赢了，气也出了。该别人出气了。' },
+              '他把剑插回鞘里，转过身，对着六万人张开了两只胳膊。',
+              { speaker: '卡莱昂', text: '八百零三家，人人想打我。排队，一家一下，我站着挨！' },
+            ],
+            goto: 'rw_h_04',
+          },
         },
       },
       // 第四步
-      { text: '推着大酋长往城门走', if: 'var.h_step == 3', result: ['（待写）'], goto: 'rw_h_05' },
+      {
+        text: '推着大酋长往城门走', if: 'var.h_step == 3',
+        result: [
+          '车轮碾过吊桥，吱呀吱呀地响。这辆尸车你推了五十多天，头一次推着它走正门。',
+          { speaker: '大酋长', text: '推稳点。我要坐着进去。' },
+          '城门开了一条缝。门缝里跪着一排绸缎衣裳，最前面是奥特拉克，双手捧着一罐汤，还冒着热气。{?flag.ottrac_held:你明明把他捆在车尾，他自己解了绳子，走过去跪在了那里。|}',
+        ],
+        goto: 'rw_h_05',
+      },
     ],
   },
   rw_h_05: {
-    id: 'rw_h_05', title: '正门', art: 'ev_diverse_court', loc: '卡斯托纳斯 · 上城区正门', date: '1445年卡斯坦月1日',
+    id: 'rw_h_05', title: '正门', art: 'ev_multi_racial_merc', loc: '卡斯托纳斯 · 上城区正门', date: '1445年卡斯坦月1日',
     first: ['level 10', 'var h_step =0'],
-    text: ['（待写）'],
+    text: [
+      // 第一步：门
+      { if: 'var.h_step == 0', text: '世家只开了半扇门，旁边那个狗洞还在，洞口结着冰。' },
+      { if: 'var.h_step == 0', text: '六万人举着火把停在门外。绸缎衣裳们跪在门里，跪得整整齐齐，嘴也没闲着，后排有人在小声商量。' },
+      { if: 'var.h_step == 0', speaker: '世家的人', text: '六万个，一下子进来，地板要踩坏的。能不能分几天？白天走洞，晚上……晚上也走洞？' },
+      { if: 'var.h_step == 0', text: '你推着尸车钻过那个洞。大酋长的肩膀卡在里面，剑柄刮着石头，公子哥蹲在旁边，揪着他的耳朵说要割一只挂在床头。' },
+      { if: 'var.h_step == 0', text: '一个兽人小孩拉着他母亲的手，已经朝狗洞走过去了。他弯下腰，看了看里面。没有人教过他，他自己就觉得该走这边。' },
+      { if: 'var.h_step == 0', speaker: '乌什卡', text: '回来。站直。' },
+      { if: 'var.h_step == 0', text: '孩子回头看你。今晚他从哪个门进去，往后他的孩子就从哪个门进去。' },
+      // 第二步：那个声音
+      { if: 'var.h_step == 1', text: '门开了。最前面的人刚抬起脚，奥特拉克张开了嘴，说话的不是他。' },
+      { if: 'var.h_step == 1', text: '奥特拉克是世家的元老，替鸦王写了二十年假信。他答应过鸦王，鸦王就借得了他的嘴。' },
+      { if: 'var.h_step == 1', speaker: '鸦王', text: '孩子，你比我挑的哪一个都强。全天下的兽人，我都送给你。' },
+      { if: 'var.h_step == 1', speaker: '鸦王', text: '今天还没有过完。你上山，在那把椅子上坐一会儿，就一会儿。坐完了，下来吃饭。' },
+      { if: 'var.h_step == 1', text: '你坐上去，他就能借你的嘴当神王，叫全天下的人去死。大酋长在墙头上已经把他的底揭了，这是他最后一次开价。' },
+      { if: 'var.h_step == 1', text: '六万人停在门口，没有一个跪下。这个声音他们听了二十年，从前一听见膝盖就软。今天他们站着，全在看你怎么答。' },
+      { if: 'var.h_step == 1 && is.god', speaker: '鸦王', text: '你什么都有了。你为什么不自己坐？' },
+      { if: 'var.h_step == 1 && is.god', speaker: '你', text: '家里等着吃饭。' },
+      // 第三步：奥特拉克
+      { if: 'var.h_step == 2', text: '六万人从奥特拉克两边走进城去，踩得地都在抖。那个声音还在说，孩子，孩子，说给一条又一条走过去的腿听。没有一个人停下。' },
+      { if: 'var.h_step == 2', text: '说到后来，声音没有了。奥特拉克自己醒了过来，跪在空荡荡的门口，汤洒了一裤子。' },
+      { if: 'var.h_step == 2', speaker: '奥特拉克', text: '……汤还有半罐。天冷，您趁热。' },
+      { if: 'var.h_step == 2', text: '他的手很稳，声音很温和，跟第一次给你送汤的时候一样。那几个看见你杀大酋长的人，是他派黑羽刺客一个一个杀掉的，每一家出殡，他都送了一罐这样的汤。' },
+      { if: 'var.h_step == 2 && party.belgrak', speaker: '贝尔格拉克', text: '罐子边上有白粉。这罐也下了药。' },
+      { if: 'var.h_step == 2', speaker: '大酋长', text: '你的城，你的案子。快断，我饿了。' },
+      // 第四步：去焦塔的路上
+      { if: 'var.h_step == 3', text: '去焦塔的路上，还有几笔账自己找了过来。' },
+      { if: 'var.h_step == 3', text: '冈瑟扛着两具尸首从你旁边跑过去。钴蓝兵团的团长，嫌你的尸车臭，一脚踹翻过它。{?flag.gunther_hid:他在茅坑里藏过以后，自己也不嫌臭了，|}今天墙下死的人多，他一趟一趟地扛，没敢停下来跟你说话。' },
+      { if: 'var.h_step == 3', text: '路边站着祭司多米尼克。二十军棍是他判的，“科琳杀了他，我什么也没做”是他逼你念的。他把“冒功”那块木牌挂在自己脖子上，见一个人喊一遍。' },
+      { if: 'var.h_step == 3', speaker: '多米尼克', text: '我冤枉了人！大酋长是{pc}杀的！我，多米尼克，冤枉了人！' },
+      // 出身私事
+      { if: "var.h_step == 3 && origin == 'corintar' && !flag.own_done", text: '科琳的弟兄们从人群里挤过来，一个接一个，把拳头放在你的后背上。这一次，你身后真的有人。' },
+      { if: "var.h_step == 3 && origin == 'sons'", text: '罗吉尔抱着一卷旧布挤了过来，流亡的达梅里亚王子，眼圈是青的。那是你们的银月旗，藏了两年。' },
+      { if: "var.h_step == 3 && origin == 'sons'", speaker: '罗吉尔', text: '我们没有国了。这面旗，能不能……挂在兽人的城里？' },
+      { if: "var.h_step == 3 && origin == 'sons'", speaker: '你', text: '挂高点。' },
+      { if: "var.h_step == 3 && origin == 'wex'", text: '一个侏儒书记双手捧着皇帝的信，是蒂尔达。信封上的抬头涂掉了一次，又重写了一次。' },
+      { if: "var.h_step == 3 && origin == 'wex'", speaker: '蒂尔达', text: '致二十氏族之父（原来写的是“致我的弓手”，陛下改了主意（改得很快））。陛下问，您还回不回去当差？' },
+      { if: "var.h_step == 3 && origin == 'wex'", text: '你妹妹莉泽从你胳膊底下伸出手，把信接过去，折成一只船，放进了路边的水沟。' },
+      { if: "var.h_step == 3 && origin == 'grudge'", text: '基尔杜姆捧着矮人的账本在等你。二十年前，玛瑙之门的门是你父亲关的，一千三百个自己人死在了门外。他要在你父亲名字后面写上“关门者”。' },
+      { if: "var.h_step == 3 && origin == 'grudge'", text: '你把账本铺在一张兽人的饭桌上，拿过笔，在前面加了两个字，“奉命”，又在最前面写上了国王的名字。墨迹旁边沾了一滴肉汤。' },
+      { if: "var.h_step == 3 && origin == 'grudge'", speaker: '基尔杜姆', text: '这……这得重抄一页。……我来抄。' },
+      { if: "var.h_step == 3 && origin == 'tide'", text: '三百个当年跟你锁在一起的俘虏，站在路口不敢动。他们在这座城里挨过二十年的打。今天古尔赞让六万人停下来，叫他们先挑房子。' },
+      { if: "var.h_step == 3 && origin == 'tide' && flag.mabug_dead", text: '他们给马布格挑了一间，门最宽的那间。你把他的木牌挂在了门上。' },
+      { if: "var.h_step == 3 && origin == 'tide' && !flag.mabug_dead", text: '马布格挑了门最宽的那间。他把那把磨了五十多天，本来要剐你的刀，插在门框上当了挂钩。' },
+      // 洛朗
+      { if: 'var.h_step == 3', text: '最后来的是洛朗。他打开了腰上的魂罐，科琳的声音从里面传了出来。他跪下去，朝罐子低下头，左腿从他身上掉了下来，那本来是科琳的腿。' },
+      { if: 'var.h_step == 3', speaker: '科琳', text: '烧了吧，跟那老东西一起烧。我用不着走路了。有没有馅饼？' },
+      { if: 'var.h_step == 3', speaker: '洛朗', text: '我捅的她。我算过的，该我还。你动手，我不躲。' },
+      { if: 'var.h_step == 3', text: '他拄着马鞍跪在雪里，等你点头。' },
+      // 第五步：焦塔下
+      { if: 'var.h_step == 4', text: '焦塔下面有一块空地。五十多天以前，你就是在这里捅死了大酋长。' },
+      { if: 'var.h_step == 4', text: '他今天是坐着车从正门进来的，一路上跟每一个看热闹的人打招呼，把城里的狗都吓哑了。到了这里，他自己从车上爬下来，站住了。' },
+      { if: 'var.h_step == 4', speaker: '大酋长', text: '{m:小子|f:丫头}，手给我。' },
+      { if: 'var.h_step == 4', text: '你怀里那只白手动了一下。手到了他身上，他就能活过来，站起来，天下还是没有人打得过他。古尔赞抬起了头，乌什卡也抬起了头。' },
+      { if: 'var.h_step == 4', speaker: '大酋长', text: '可是手在我身上，那个骗子就在我耳朵里。我活一天，他骗你们一天。所以我拿了就走。柴堆好了没有？' },
+      { if: 'var.h_step == 4', text: '柴是墙上那一万个守军抱来的。堆得很高，因为他个子大。' },
+    ],
     choices: [
       // 第一步
-      { text: '开大点，后面还有六万人', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '叫那个守门的公子哥：你从那个洞里出来迎', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '让马布格先进', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
+      {
+        text: '开大点，后面还有六万人', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '没有一个绸缎衣裳敢动。那个往狗洞里看的小孩走了回来，两只手按在门板上，使劲推。他母亲也去推，后面的人都去推。',
+          '两扇门全开了。门轴二十年没转到底过，响得像杀猪，全城都听见了。',
+          '有人在里面点上了灯。门洞里一下子亮堂堂的，照见地上一条直路，一直通到城当中。',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '叫那个公子哥：你从那个洞里出来迎', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          '他趴下就钻，钻得飞快，帽子掉在洞里也不要了。一抬头，正对着一辆尸车的轮子。',
+          '大酋长从车上弯下腰，捏住了他的耳朵。',
+          { speaker: '大酋长', text: '割一只，挂我床头？' },
+          '公子哥嘴唇哆嗦，一个字也说不出来。大酋长松了手，在他脑袋上拍了拍。他爬起来，自己跑过去，把另外半扇门推到了底。',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '让马布格先进', if: 'var.h_step == 0', effects: ['var h_step +1'],
+        result: [
+          { if: 'flag.mabug_dead', text: '马布格是跟你推车的兄弟，替你挡了一斧子死的。你把他的木牌搁在抬尸首的木板上，抬起了一头。另一头空着。' },
+          { if: 'flag.mabug_dead', speaker: '你', text: '你抬那头。' },
+          { if: 'flag.mabug_dead', text: '木板没有掉下来。古尔赞站在那一头，拿一只手托住了。马布格就是他砍死的。他走得很慢，一路没有抬头，把那块牌子抬过了门槛。' },
+          { if: '!flag.mabug_dead', text: '马布格是跟你推车的兄弟。他把尸车连着大酋长一起扛在肩上，走在六万人最前面，走到门当中，停下来，左右比了比。' },
+          { if: '!flag.mabug_dead', speaker: '马布格', text: '门真大，不用转弯。' },
+          '后面的人笑出了声。绸缎衣裳们赶紧爬起来，把另外半扇门也推开了。',
+        ],
+        goto: 'rw_h_05',
+      },
       // 第二步
-      { text: '对他说：他们不归我，他们住我家', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '问他：你送给我？那你先说，进门的第一个人叫什么', if: 'var.h_step == 1', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '把三摞信塞进他怀里：念你自己写的', if: 'var.h_step == 1 && flag.h_letters', effects: ['var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
+      {
+        text: '对他说：他们不归我，他们住我家', if: 'var.h_step == 1', effects: ['var h_step +1'],
+        result: [
+          { speaker: '鸦王', text: '孩子，你不懂。他们没有人管，会……' },
+          '后面有个扛着锅的大个子等得不耐烦了，拿锅沿捅了捅前面的人。',
+          { speaker: '扛锅的兽人', text: '听见没有？让让，我家到了！' },
+          '队伍动了。他从奥特拉克身边挤过去，锅底蹭了奥特拉克一脸黑灰。',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '问他：你送给我？那你先说，进门的第一个人叫什么', if: 'var.h_step == 1', effects: ['var h_step +1', 'world word +1'],
+        result: [
+          '排在第一个的是个老兵，没有腿，坐在一块带轮子的木板上。他仰着脸，等着。',
+          { speaker: '鸦王', text: '……孩子。' },
+          { speaker: '老兵', text: '我跟了你二十年。你叫我去死，我去了两回。' },
+          { speaker: '鸦王', text: '孩子，孩子……' },
+          '老兵等够了，两手一撑地，滑进了门。',
+          { speaker: '老兵', text: '我叫灰耳！我要朝南那间！' },
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '把三摞信塞进他怀里：念你自己写的', if: 'var.h_step == 1 && flag.h_letters', effects: ['var h_step +1', 'world word +1'],
+        result: [
+          '这三摞信是鸦王二十年来发的命令，全是奥特拉克的字。你把第一封打开，举到他眼前。',
+          { speaker: '鸦王', text: '“我的孩子碎剑者，叫你的四百人去填河。”……“我的孩子死齿，叫你的六百人去堵门。”……' },
+          '第三封没有名字，只有数。九百，一千二，三千。他念不下去了。',
+          '六万人听着这些数，慢慢都听懂了，这里面有自己的爹，自己的哥。一个女人走过来，把信从他手里抽走，塞进了门洞的火盆。',
+        ],
+        goto: 'rw_h_05',
+      },
       // 第三步
-      { text: '叫奥特拉克把那罐汤喝干', if: 'var.h_step == 2', effects: ['flag ottrac_dead', 'var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
-      { text: '叫奥特拉克去给他送过人的那些家干活', if: 'var.h_step == 2', effects: ['flag ottrac_jailed', 'var h_step +1'], result: ['（待写）'], goto: 'rw_h_05' },
+      {
+        text: '叫奥特拉克把那罐汤喝干', if: 'var.h_step == 2', effects: ['flag ottrac_dead', 'var h_step +1'],
+        result: [
+          '他看看你，又看看汤，笑了，笑得还是那么和气。',
+          { speaker: '奥特拉克', text: '应该的。我这一辈子，没有浪费过一口汤。' },
+          '他一口一口喝干了，拿手帕擦了嘴，靠着门洞坐下来，像是走累了歇一会儿。',
+          '罐子从他手里滚了出去，滚到街当中。一个兽人小孩捡起来闻了闻，被他母亲一巴掌打掉了。',
+        ],
+        goto: 'rw_h_05',
+      },
+      {
+        text: '叫奥特拉克去给他害死的那些人家里干活', if: 'var.h_step == 2', effects: ['flag ottrac_jailed', 'var h_step +1'],
+        result: [
+          '他脸上的笑头一次没了。他不怕死，怕这个。',
+          { speaker: '奥特拉克', text: '我……不会劈柴。' },
+          { speaker: '古尔赞', text: '我也不会。我爹说，劈坏一百根就会了。' },
+          '两个死了丈夫的女人走过来，一边一个，架着他的胳膊走了。走出老远，还听见一个在问他：“你家那汤到底搁了什么？”',
+        ],
+        goto: 'rw_h_05',
+      },
       // 第四步
       {
         text: '朝洛朗点头：腿还了，你走吧', if: 'var.h_step == 3',
@@ -177,7 +1044,13 @@ export const SCENES = {
           { if: "origin == 'grudge' && !flag.own_done", then: ['flag own_done', 'quest q_o_grudge stage 3', 'quest q_o_grudge done'] },
           { if: "origin == 'tide' && !flag.own_done", then: ['flag own_done', 'quest q_o_tide stage 3', 'quest q_o_tide done'] },
         ],
-        result: ['（待写）'], goto: 'rw_h_05',
+        result: [
+          '你一剑砍断了他的镣铐。他跪着没有起来，等着第二剑。',
+          { speaker: '科琳', text: '叫你走你就走！你那条好腿还能站，别跪坏了！' },
+          '一个兽人老头递给他一根拐杖。他二十年来杀兽人，杀了数不清多少，接拐杖的时候，手抖得拿不住。',
+          { speaker: '洛朗', text: '这个……我没有算到。' },
+        ],
+        goto: 'rw_h_05',
       },
       {
         text: '朝洛朗点头：他求你动手，你动手', if: 'var.h_step == 3',
@@ -190,13 +1063,36 @@ export const SCENES = {
           { if: "origin == 'grudge' && !flag.own_done", then: ['flag own_done', 'quest q_o_grudge stage 3', 'quest q_o_grudge done'] },
           { if: "origin == 'tide' && !flag.own_done", then: ['flag own_done', 'quest q_o_tide stage 3', 'quest q_o_tide done'] },
         ],
-        result: ['（待写）'], goto: 'rw_h_05',
+        result: [
+          '他自己把护颈解了，放得端端正正。',
+          { speaker: '洛朗', text: '罐子盖别拧太紧。她嫌闷。' },
+          '你动了手。他倒下去的时候，还伸着一只手护着那只罐子，没有让它磕在石头上。',
+          { speaker: '科琳', text: '……笨蛋。骑兵里最笨的一个。' },
+          '乌什卡把他的马牵了过来，拿鞍毯盖住了他。',
+        ],
+        goto: 'rw_h_05',
       },
       // 第五步
       {
         text: '把手还给大酋长，看着他自己走进火里', if: 'var.h_step == 4',
         effects: ['flag korgus_burned', 'unflag korgus_here', 'quest q_korgus done', 'item +corin_sword', 'flag gurzan_marshal'],
-        result: ['（待写）'], goto: 'rw_h_end',
+        result: [
+          '手接回他肩上，自己长牢了。他活动了一下肩膀，骨头咔咔地响，比你记得的还高了一头。他握住胸口的剑，一把拔出来，扔给了你。',
+          '你听不见那个声音，可是你看见他的脸变了。他把两根手指塞进自己的耳朵，塞得死死的，走到了柴堆跟前。',
+          '他回过头，先看古尔赞。',
+          { speaker: '大酋长', text: '你配。' },
+          { if: 'flag.h_x_louder', speaker: '古尔赞', text: '……大点声。后排没听见。' },
+          { if: '!flag.h_x_louder', speaker: '古尔赞', text: '……再说一遍。' },
+          { speaker: '大酋长', text: '你配！' },
+          '然后他看乌什卡。',
+          { speaker: '大酋长', text: '我有女儿。' },
+          '乌什卡搭上那支缠红线的箭，点着了，拉满了弓。她的手没有抖。他走了进去。',
+          '火烧到半夜。古尔赞搬来一把椅子，放在你左边，坐下了。',
+          { speaker: '古尔赞', text: '我不是你儿子。我是你元帅。' },
+          '有人跑来问，城主府的灯还点不点。',
+          { speaker: '古尔赞', text: '点。我想看看雪从里面往外看，是什么样子。' },
+        ],
+        goto: 'rw_h_end',
       },
     ],
   },
@@ -204,146 +1100,29 @@ export const SCENES = {
     id: 'rw_h_end', title: '二十氏族之父', chapter: '结局', art: 'ev_orc_with_axe', loc: '卡斯托纳斯', date: '1445年卡斯坦月',
     enter: ['flag fin_rw_h', 'quest q_h done'],
     ending: 'father_of_clans',
-    text: ['（待写）'],
-  },
-  gd_h_01: {
-    id: 'gd_h_01', title: '神走进火圈', chapter: '神的改写 · 承嗣', art: 'ev_big_star_in_sky', loc: '兽人营地 · 火圈',
-    first: ['companion +ushka'],
-    text: ['（待写）'],
-    choices: [
-      { text: '都起来，地上凉', if: 'is.god', result: ['（待写）'], goto: 'gd_h_02' },
-      { text: '先治伤', if: 'is.god', result: ['（待写）'], goto: 'gd_h_02' },
-      { text: '问古尔赞：你疼不疼', if: 'is.god', result: ['（待写）'], goto: 'gd_h_02' },
-      { text: '让老死语者拿骨头杖敲你试试', if: 'is.god', result: ['（待写）'], goto: 'gd_h_02' },
-      {
-        text: '回到一万人中间', if: '!is.god && flag.gd_from_a1', effects: ['unflag rt_h', 'unflag rt_t', 'unflag rt_c', 'unflag gd_from_a1'],
-        goto: 'a1_18',
-      },
-      { text: '接着走原来的路', if: '!is.god && flag.gd_from_a2', goto: 'a2h_06' },
-      { text: '回去打你的仗', if: '!is.god && flag.gd_from_f', goto: 'f_h_02' },
-      { text: '回到决战前夜', if: '!is.god', goto: 'a3h_09' },
+    text: [
+      '第一个在卡斯托纳斯城里开伙的，是一个碎心者的老太太。她把锅架在焦塔下面那块空地上，正好是大酋长倒下去的地方。旁边人说这里不吉利。她说：吉利不吉利，先把汤烧开。你端着碗排在第十一个。',
+      '灶台不够，一条街四家合一口锅。头三天天天有人为了谁先煮打架，兽人打人类，人类打兽人。第四天，有个卖鱼的寡妇和一个嗜血者的大汉打着打着，发现锅糊了，两个人一起骂起了烧火的。',
+      '白墙朝南的那一段最晒得到太阳，墙根下面晾满了衣裳。两边的人为了抢晾绳吵得脸红脖子粗。你站在旁边听了一会儿。不到一个月以前，三十架梯子就架在那里。',
+      '古尔赞第一夜没有睡。他坐在城墙上看雪，从里面往外看。看到天亮，他下来跟你说了一句话。',
+      { speaker: '古尔赞', text: '跟从外面看是一样的。就是不冷。' },
+      '他有了一张床。他睡了三天地板，第四天才肯躺上去，躺上去以后，谁也叫不醒他。{?flag.h_x_name_bear:名册上他写的名字是熊心，写在你下面一行。|}',
+      '城墙根那个狗洞没有堵。孩子们拿它当球门，兽人孩子和人类孩子分两边，踢一只扎紧的羊尿泡。大人进出都走正门，正门白天黑夜都开着。',
+      '老霍恩领了那把大钥匙，挂在自己家门口的钉子上，旁边挂着他儿子的靴子。每天早上他把两样都擦一遍。',
+      { if: 'flag.carleon_yield && !flag.carleon_dead', text: '卡莱昂还住在城墙边的小屋里。他隔三天来找你借一次盐，每次都说家里的吃完了。后来你去他家，看见架子上摆着十一罐盐，桌子当中放着一顶擦得锃亮的头盔，上面有三个箭眼。' },
+      { if: 'flag.carleon_dead', text: '卡莱昂的女儿搬进了父亲的小屋，戴着他那顶帽子上墙值夜。头一个月她见了你就转过头去。第二个月，她敲开你的门，说家里的盐吃完了，问你借不借。' },
+      { if: 'flag.laurens_walks', text: '洛朗拄着拐杖住在河边。{?flag.h_drum:乌什卡每天傍晚去那里敲一通鼓，他就坐在旁边听，听完两个人一起回来吃饭，谁也不提从前。|有一天乌什卡扛着鼓走过去，把鼓放在他面前，说皮松了，你绷。他绷了一下午。}' },
+      { if: 'flag.laurens_dead', text: '洛朗埋在河边，跟他淹死的十二个弟兄挨着。乌什卡有时候扛着鼓去，一个人敲一通，敲完了坐一会儿。' },
+      { if: 'flag.h_x_blade_hand', text: '碎剑者的酋长每次在街上碰见你，都伸出左手来跟你握右手。他走到哪里都要跟人讲，全城只有你们两个这么握，别人学不会。' },
+      { if: 'flag.h_fort', text: '你们过冬的那座城还给了北边的百姓。临走的时候，兽人把那里的屋顶都补了一遍，补得很难看，一滴也不漏。' },
+      { if: 'flag.ushka_love', text: '乌什卡搬来跟你住。她带来一面鼓，一把锤子，一张弓，没有带枕头，因为她说枕头你有。她夜里枕着你那只空袖子睡，袖子每天早上都是皱的。' },
+      { if: "origin == 'corintar'", text: '有一天你站在焦塔下面，就是科琳倒下去的那个地方。有人从你背后走过去，脚步很重。你没有回头看是谁，因为用不着。' },
+      { if: "origin == 'sons'", text: '城门上挂着两面旗，一面是二十氏族的，一面是银月，银月在左边。达梅里亚来的难民走到城下，抬头看见那面旗，坐在路上哭了一场，然后爬起来，问哪里可以领锅。' },
+      { if: "origin == 'wex'", text: '莉泽在正门旁边开了一家信铺，替不会写字的兽人写家书。她收一个铜板一封，字又歪又大。有个老兵让她给死了二十年的弟弟写了一封，她写完，没有收钱，问他弟弟爱吃什么，又添了一行。' },
+      { if: "origin == 'grudge'", text: '银锤堡来了一队矮人，拿尺子把正门量了三遍。领头的说，比玛瑙之门窄，比玛瑙之门好，因为开着。他们在门槛旁边凿了一个小小的名字，是你父亲的。' },
+      { if: "origin == 'tide'", text: '你家门口挂着一截锁链，就是从前锁你的那一条。现在它拴着水桶。{?flag.mabug_dead:隔壁那间宽门的房子没有人住，你每天早上去开一次窗。|马布格住在隔壁，每天早上打水，都故意把链子甩得哗啦响，叫你起床。}' },
+      '史书上本来写着，二十八年以后，兽人会再来打一次卡斯托纳斯，六万人死在白墙下面。这一仗再也没有打。那六万人里有一多半活到了抱孙子的年纪，他们跟孙子说起白墙，说的都是晾衣裳的事。',
+      '老太太的汤盛到第十个人，前面那个人端着碗回过头来，上上下下打量了你一遍。他是昨天才进城的，不认得你。',
+      { speaker: '前面那个人', text: '新来的？往后站，有的是。' },
     ],
   },
-  gd_h_02: {
-    id: 'gd_h_02', title: '没人敢去的那一层', art: 'ev_dwarven_dungeon_ongoing', loc: '灰岩山底 · 胡尔-乔卡德第四层',
-    first: ['var h_step =0', 'quest q_proof done', 'quest q_corin done'],
-    text: ['（待写）'],
-    choices: [
-      // 第一步
-      {
-        text: '叫他们放下刀', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '没人敢去的那一层', intro: '（待写）', enemies: [{ id: 'black_orc_raider', n: 3 }],
-          beats: [{ when: 'round 1', end: 'win', text: ['（待写）'] }], fleeable: false, win: { text: ['（待写）'], goto: 'gd_h_02' },
-          lose: { text: ['（待写）'], goto: 'gd_h_02' },
-        },
-      },
-      {
-        text: '先问：你们守的是谁', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '没人敢去的那一层', intro: '（待写）', enemies: [{ id: 'black_orc_raider', n: 3 }],
-          beats: [{ when: 'round 1', end: 'win', text: ['（待写）'] }], fleeable: false, win: { text: ['（待写）'], goto: 'gd_h_02' },
-          lose: { text: ['（待写）'], goto: 'gd_h_02' },
-        },
-      },
-      {
-        text: '站着让他们砍，砍够了再说话', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '没人敢去的那一层', intro: '（待写）', enemies: [{ id: 'black_orc_raider', n: 3 }],
-          beats: [{ when: 'round 1', end: 'win', text: ['（待写）'] }], fleeable: false, win: { text: ['（待写）'], goto: 'gd_h_02' },
-          lose: { text: ['（待写）'], goto: 'gd_h_02' },
-        },
-      },
-      // 第二步
-      { text: '告诉他们：换班了，上去晒太阳', if: 'var.h_step == 1', effects: ['flag gd_x_black'], result: ['（待写）'], goto: 'gd_h_03' },
-      { text: '问他们叫什么，一个一个', if: 'var.h_step == 1', effects: ['flag gd_x_black'], result: ['（待写）'], goto: 'gd_h_03' },
-      { text: '叫乌什卡和古尔赞上前认亲', if: 'var.h_step == 1', effects: ['flag gd_x_black'], result: ['（待写）'], goto: 'gd_h_03' },
-    ],
-  },
-  gd_h_03: {
-    id: 'gd_h_03', title: '造你们的人', art: 'ev_dwarven_rail', loc: '灰岩山底 · 崖边',
-    first: ['var h_step =0', 'codex ducaniel'],
-    text: ['（待写）'],
-    choices: [
-      // 第一步
-      { text: '朝他敬个礼：报告将军，打赢了', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'gd_h_03' },
-      { text: '比他还大声：立正！', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'], goto: 'gd_h_03' },
-      {
-        text: '说实话：仗早就打完了，没有人记得你。你的兵队伍后面跟着三百个孩子，正往崖下走', if: 'var.h_step == 0', effects: ['flag h_x_sorry', 'var h_step +1'],
-        result: ['（待写）'], goto: 'gd_h_03',
-      },
-      { text: '把古尔赞推到他眼前：看看他的脸，你给他取过名字吗？', if: 'var.h_step == 0', effects: ['flag h_x_sorry', 'var h_step +1'], result: ['（待写）'], goto: 'gd_h_03' },
-      // 第二步
-      { text: '让古尔赞砍', if: 'var.h_step == 1', result: ['（待写）'], goto: 'gd_h_04' },
-      { text: '把钉子拔出来：你自己走过去指给我看', if: 'var.h_step == 1', result: ['（待写）'], goto: 'gd_h_04' },
-      { text: '把钉子往里推一寸：说', if: 'var.h_step == 1', result: ['（待写）'], goto: 'gd_h_04' },
-    ],
-  },
-  gd_h_04: {
-    id: 'gd_h_04', title: '扯断它', art: 'ev_god_fragment', loc: '灰岩山底 · 崖边',
-    first: ['var h_step =0'],
-    text: ['（待写）'],
-    choices: [
-      // 第一步
-      {
-        text: '攥住链子这一头，把六万把刀一起捏弯', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '扯断它', intro: '（待写）', enemies: [{ id: 'crow_king' }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }], fleeable: false, noAwe: true,
-          win: { text: ['（待写）'], goto: 'gd_h_04' }, lose: { text: ['（待写）'], goto: 'gd_h_04' },
-        },
-      },
-      {
-        text: '把链子变成一条河', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '扯断它', intro: '（待写）', enemies: [{ id: 'crow_king' }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }], fleeable: false, noAwe: true,
-          win: { text: ['（待写）'], goto: 'gd_h_04' }, lose: { text: ['（待写）'], goto: 'gd_h_04' },
-        },
-      },
-      {
-        text: '一脚踹翻他的椅子：站着说话', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '扯断它', intro: '（待写）', enemies: [{ id: 'crow_king' }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }], fleeable: false, noAwe: true,
-          win: { text: ['（待写）'], goto: 'gd_h_04' }, lose: { text: ['（待写）'], goto: 'gd_h_04' },
-        },
-      },
-      {
-        text: '把他学来的嗓子收走：你父亲的，拿来', if: 'var.h_step == 0', effects: ['var h_step +1'], result: ['（待写）'],
-        combat: {
-          title: '扯断它', intro: '（待写）', enemies: [{ id: 'crow_king' }],
-          beats: [{ when: 'round 1', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }], fleeable: false, noAwe: true,
-          win: { text: ['（待写）'], goto: 'gd_h_04' }, lose: { text: ['（待写）'], goto: 'gd_h_04' },
-        },
-      },
-      // 第二步
-      { text: '扯断', if: 'var.h_step == 1', effects: ['flag gd_won', 'flag gd_h_won'], result: ['（待写）'], goto: 'gd_h_05' },
-      { text: '先让古尔赞和乌什卡一人攥一头，三个人一起扯', if: 'var.h_step == 1', effects: ['flag gd_won', 'flag gd_h_won'], result: ['（待写）'], goto: 'gd_h_05' },
-      { text: '轻轻拽一下试试', if: 'var.h_step == 1', effects: ['flag gd_won', 'flag gd_h_won'], result: ['（待写）'], goto: 'gd_h_05' },
-    ],
-  },
-  gd_h_05: {
-    id: 'gd_h_05', title: '两份祷告', art: 'ev_piety', loc: '兽人营地',
-    first: [
-      { if: "origin == 'corintar' && !flag.own_done", then: ['flag own_done', 'quest q_o_corintar stage 3', 'quest q_o_corintar done'] },
-      { if: "origin == 'sons' && !flag.own_done", then: ['flag own_done', 'quest q_o_sons stage 3', 'quest q_o_sons done'] },
-      { if: "origin == 'wex' && !flag.own_done", then: ['flag own_done', 'quest q_o_wex stage 3', 'quest q_o_wex done'] },
-      { if: "origin == 'grudge' && !flag.own_done", then: ['flag own_done', 'quest q_o_grudge stage 3', 'quest q_o_grudge done'] },
-      { if: "origin == 'tide' && !flag.own_done", then: ['flag own_done', 'quest q_o_tide stage 3', 'quest q_o_tide done'] },
-    ],
-    text: ['（待写）'],
-    choices: [
-      { text: '让他睡，自己去跟三千家说为什么', effects: ['flag gd_x_sleep'], result: ['（待写）'], goto: 'gd_h_end' },
-      { text: '让他醒着，替三千家干一百年的活，古尔赞陪着', effects: ['flag gd_x_work'], result: ['（待写）'], goto: 'gd_h_end' },
-      { text: '把刀给她们，让她们自己定', effects: ['flag gd_x_knife'], result: ['（待写）'], goto: 'gd_h_end' },
-      { text: '让他活过来，一家一家去磕头', effects: ['flag gd_x_kneel'], result: ['（待写）'], goto: 'gd_h_end' },
-    ],
-  },
-  gd_h_end: {
-    id: 'gd_h_end', title: '断链', chapter: '结局', art: 'ev_big_star_in_sky', loc: '兽人营地', date: '1445年春',
-    enter: ['flag fin_gd_h', 'quest q_h done', 'quest q_korgus done'],
-    ending: 'chainbreaker',
-    text: ['（待写）'],
-  },
-};

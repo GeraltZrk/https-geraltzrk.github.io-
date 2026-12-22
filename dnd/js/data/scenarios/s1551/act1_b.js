@@ -641,7 +641,7 @@ export const SCENES = {
             { speaker: '卫兵队长', text: '王后救过我娘的命！抓活的，打断腿也算活的！' },
             '他带着人踩碎瓦片冲了上来，后面一个弓手正往弦上搭箭。'
           ],
-          enemies: [{ id: 'man_at_arms', name: '卫兵队长' }, { id: 'man_at_arms', name: '宫廷卫兵' }, { id: 'archer', name: '宫廷弓手' }],
+          enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '卫兵队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '宫廷卫兵' }, { id: 'archer', hpMult: 1.5, name: '宫廷弓手' }],
           specials: [
             {
               id: 'roof_tiles',
@@ -703,7 +703,7 @@ export const SCENES = {
             { speaker: '卫兵队长', text: '王后救过我娘的命！抓活的，打断腿也算活的！' },
             '四个卫兵踩着瓦片散开，把屋顶两头都堵死了。后面还有一个弓手，正往弦上搭箭。'
           ],
-          enemies: [{ id: 'man_at_arms', name: '卫兵队长' }, { id: 'man_at_arms', n: 3, name: '宫廷卫兵' }, { id: 'archer', name: '宫廷弓手' }],
+          enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '卫兵队长' }, { id: 'man_at_arms', hpMult: 1.5, n: 3, name: '宫廷卫兵' }, { id: 'archer', hpMult: 1.5, name: '宫廷弓手' }],
           specials: [
             {
               id: 'roof_tiles',
@@ -764,7 +764,7 @@ export const SCENES = {
             { speaker: '卫兵队长', text: '王后救过我娘的命！抓活的，打断腿也算活的！' },
             '他带着人踩碎瓦片冲了上来，后面一个弓手正往弦上搭箭。'
           ],
-          enemies: [{ id: 'man_at_arms', name: '卫兵队长' }, { id: 'man_at_arms', name: '宫廷卫兵' }, { id: 'archer', name: '宫廷弓手' }],
+          enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '卫兵队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '宫廷卫兵' }, { id: 'archer', hpMult: 1.5, name: '宫廷弓手' }],
           specials: [
             {
               id: 'roof_tiles',
@@ -824,7 +824,7 @@ export const SCENES = {
             { speaker: '卫兵队长', text: '王后救过我娘的命！抓活的，打断腿也算活的！' },
             '四个卫兵踩着瓦片散开，把屋顶两头都堵死了。后面还有一个弓手，正往弦上搭箭。'
           ],
-          enemies: [{ id: 'man_at_arms', name: '卫兵队长' }, { id: 'man_at_arms', n: 3, name: '宫廷卫兵' }, { id: 'archer', name: '宫廷弓手' }],
+          enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '卫兵队长' }, { id: 'man_at_arms', hpMult: 1.5, n: 3, name: '宫廷卫兵' }, { id: 'archer', hpMult: 1.5, name: '宫廷弓手' }],
           specials: [
             {
               id: 'roof_tiles',
@@ -1045,7 +1045,7 @@ export const SCENES = {
               '门板倒了下来。领头的搜兵举着画像，看看画，又看看你。',
               { speaker: '搜兵头子', text: '就是这张脸！五百金币，谁也别跟我抢！' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '搜兵头子' }, { id: 'man_at_arms', name: '搜兵' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '搜兵头子' }, { id: 'man_at_arms', name: '搜兵' }],
             specials: [
               {
                 id: 'clay_idol',
@@ -1104,7 +1104,7 @@ export const SCENES = {
               '门板倒了下来。领头的搜兵举着画像，看看画，又看看你。',
               { speaker: '搜兵头子', text: '就是这张脸！五百金币，谁也别跟我抢！' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '搜兵头子' }, { id: 'man_at_arms', name: '搜兵' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '搜兵头子' }, { id: 'man_at_arms', name: '搜兵' }],
             specials: [
               {
                 id: 'clay_idol',
@@ -1423,7 +1423,7 @@ export const SCENES = {
               '老营长埃兰多从破口钻进来接应。他是三千老兵的头，左边只剩半条眉毛，待你像儿子。他把你从坑里拎出来，拍了拍你身上的马血。',
               { speaker: '埃兰多', text: '腿断了没有？没断就站直了，孩子。' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', name: '山剌守军' }, { id: 'archer', n: 2, name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, n: 2, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',
@@ -1483,7 +1483,7 @@ export const SCENES = {
               '老营长埃兰多从破口钻进来接应。他是三千老兵的头，左边只剩半条眉毛，待你像儿子。他看见你手里那只手套，替你摘下来，揣进自己怀里。',
               { speaker: '埃兰多', text: '哭等会儿再哭。先站直了，孩子。' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', name: '山剌守军' }, { id: 'archer', n: 2, name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, n: 2, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',
@@ -1547,7 +1547,7 @@ export const SCENES = {
               '老营长埃兰多从断梯子下面爬出来，翻进了墙。他是三千老兵的头，左边只剩半条眉毛，待你像儿子。他一瘸一拐跑到你跟前，先摸你的胳膊腿。',
               { speaker: '埃兰多', text: '绳子断了！摔死我了！你没伤着吧，孩子？' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', name: '山剌守军' }, { id: 'archer', name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',
@@ -1608,7 +1608,7 @@ export const SCENES = {
               '埃兰多没有再看你。他走到你左边，把盾举了起来，替你挡住半边身子。',
               { speaker: '埃兰多', text: '有话回去再说。站直了，孩子。' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', name: '山剌守军' }, { id: 'archer', name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',
@@ -1672,7 +1672,7 @@ export const SCENES = {
             '墙外面，老营长埃兰多正从破口往里钻，跟你的马撞了个脸对脸。他是三千老兵的头，左边只剩半条眉毛，待你像儿子。',
             { speaker: '埃兰多', text: '三条腿的马你也骑？下来！站直了，孩子！' }
           ],
-          enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', n: 2, name: '山剌守军' }, { id: 'archer', n: 2, name: '山剌弓手' }],
+          enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, n: 2, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, n: 2, name: '山剌弓手' }],
           specials: [
             {
               id: 'fodder_cart',
@@ -1737,7 +1737,7 @@ export const SCENES = {
               { speaker: '埃兰多', text: '我这个营的。' },
               { speaker: '守军队长', text: '关门！一个都别放走！' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'archer', name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'archer', hpMult: 1.5, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',
@@ -1799,7 +1799,7 @@ export const SCENES = {
               '老营长埃兰多从破口钻进来接应。他是三千老兵的头，左边只剩半条眉毛，待你像儿子。他一把折断你胳膊上的箭杆。',
               { speaker: '埃兰多', text: '你那口罗阇话，跟骡子学的？站直了，孩子。' }
             ],
-            enemies: [{ id: 'man_at_arms', name: '守军队长' }, { id: 'man_at_arms', name: '山剌守军' }, { id: 'archer', n: 2, name: '山剌弓手' }],
+            enemies: [{ id: 'man_at_arms', hpMult: 2.2, name: '守军队长' }, { id: 'man_at_arms', hpMult: 1.5, name: '山剌守军' }, { id: 'archer', hpMult: 1.5, n: 2, name: '山剌弓手' }],
             specials: [
               {
                 id: 'fodder_cart',

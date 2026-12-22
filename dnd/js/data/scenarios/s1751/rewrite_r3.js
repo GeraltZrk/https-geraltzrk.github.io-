@@ -3,249 +3,404 @@ export const SCENES = {
     id: 'rw_s_01',
     title: '总锁',
     chapter: '改写 · 铁律 · 公审',
-    art: 'ev_undead_army',
+    art: 'ev_war_elephant',
     loc: '圣岛平原',
     date: '1751年6月18日夜',
-    first: ['level 10', 'quest q_main stage 6', 'quest q_steel stage 5'],
-    text: ['（待写）'],
+    first: [
+      'level 10',
+      'quest q_main stage 6',
+      'quest q_steel stage 5',
+      { if: '!flag.s_order', then: ['flag t_w1_order', 'flag s_order', 'flag kasira_free'] },
+      { if: '!flag.s_songli', then: ['flag t_w1_songli', 'flag s_songli'] },
+      { if: '!flag.s_names', then: ['flag t_w1_names', 'flag s_names'] }
+    ],
+    text: [
+      '诺里科刚喊完推炮，坐在炮筒上吃饭的八百个有角食人魔忽然全站了起来。',
+      '他们没有去推炮。他们端着碗，看着她的背后。',
+      { text: '六万亲军到了。', cls: 'blow' },
+      '黑旗黑甲，从天边这头排到那头。你带着三百个人、一百桶饭走到阵前，本来只想跟诺里科说一句话：这一仗不打了，皇帝和你，都上台受审。这句话你才说了一半。',
+      { if: 'flag.t_w1_order', text: '（鬼居人听话靠的那道旧令，昨夜希纳加自己上山烧了。所以她喊破嗓子，也没有人推炮。）', cls: 'aside' },
+      { if: 'flag.t_w1_songli', text: '（替诺里科坐了七年灯的松莉，昨夜你抬抬手就从朱阁接了出来，正裹着毯子在粮车上抽烟。）', cls: 'aside' },
+      { if: 'flag.t_w1_names', text: '（账本上那些被送去点灯的兵，昨夜你念了一遍，七个大营同时听见了。）', cls: 'aside' },
+      '走在最前面的是一头战象。象背上坐着大元帅的特使赫孔·象裔，正在喝茶。',
+      { speaker: '赫孔', text: '大元帅有令。交出{pc}，交出诺里科，其余的回营吃饭。今晚有肉。' },
+      { speaker: '诺里科', text: '我的人犯了军法，我自己会办。你算老几？' },
+      '赫孔从怀里掏出一把铜钥匙。',
+      { speaker: '赫孔', text: '血锁有一把总钥匙，在京里存了两百年，从来没有人用过。我也想知道它灵不灵。' },
+      '他拧了一下。',
+      '第六营一千一百个人，喘一口气的时间，全倒在了地上。',
+      { speaker: '赫孔', text: '灵的。' },
+      '别的营前几天都让铁匠砸开了血锁，只有第六营的营官说锁是军法，把铁匠赶了出去。现在他趴在最前面，十个指头抠着自己的脖子，抠出了血。',
+      { speaker: '赫孔', text: '一袋烟的时间，他们就憋死了。你们慢慢商量。' },
+      '骡子营的胖厨子罗大勺不跟他商量。他拽住一个倒地的兵就往回拖，拖过一棵歪柳树，那个兵忽然喘上了气，张嘴吐了他一身。',
+      { speaker: '罗大勺', text: '活的！过了这棵树就是活的！他那把破钥匙，只管得到一里地！' },
+      { if: 'race == \'hobgoblin\'', speaker: '赫孔', text: '你也是大地精？上来喝一杯，我给你讲讲规矩。' },
+      '从第六营到歪柳树，还有两百步。一千一百个人，一袋烟。'
+    ],
     choices: [
       {
         text: '把一百桶饭全倒在地上，拿饭车拉人',
-        check: { skill: 'athletics', dc: 16 },
+        check: {
+          skill: 'athletics',
+          dc: 16,
+          mods: [{ if: 'origin == \'wuhyun\'', n: 3, why: '你拉了七年炮' }, { if: 'flag.s_names', n: 1, why: '六个营都来搭手' }]
+        },
         ok: {
-          text: ['（待写）'],
-          combat: {
-            title: '歪柳树下',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-            allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-            rounds: 4,
-            roundsOutcome: 'win',
-            beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
+          text: ['罗大勺心疼得直叫，还是第一个踢翻了桶。白米饭铺了一地，一百辆饭车碾着米往前冲，三趟，一车一车的人滚过柳树。', '最后拉过来的是那个营官。他抱着车轮，一边喘一边冲你磕头。一千一百个，一个不少。'],
+          goto: 'rw_s_01b'
         },
         fail: {
-          text: ['（待写）'],
+          text: ['前两趟都顺。第三趟，最后一辆车翻在半路，车上十一个人的脸已经紫了。', '你钻到车辕下面，把车连人扛了起来。肩膀响了一声，你听见了，没有停。十一个人滚过柳树，有一个醒过来，第一句话是问你疼不疼。'],
           effects: ['hp -8'],
-          combat: {
-            title: '歪柳树下',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-            allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-            rounds: 4,
-            roundsOutcome: 'win',
-            beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
+          goto: 'rw_s_01b'
         }
       },
       {
-        text: '求推炮的有角食人魔：你们愿意帮我扛人吗',
-        if: 'flag.s_order || is.god',
-        result: ['（待写）'],
-        combat: {
-          title: '歪柳树下',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-          allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-          rounds: 4,
-          roundsOutcome: 'win',
-          beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'rw_s_02' },
-          lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-        }
+        text: '求那八百个推炮的：你们愿意帮我扛人吗',
+        effects: ['rep spirits +1'],
+        result: [
+          '八百个有角食人魔互相看了看。从来没有人问过他们愿不愿意。',
+          { speaker: '推炮的大个子', text: '一人扛两个，行吗？' },
+          '他把碗往炮筒上一放，跑了起来。八百个人跟着他跑，地抖得赫孔的茶洒了半杯。他们一边一个夹着人往回跑，嘴里还在问夹疼了没有。'
+        ],
+        goto: 'rw_s_01b'
       },
       {
-        text: '骑马直冲赫孔的大象，把他的枪引到自己身上',
+        text: '骑马直冲赫孔的大象，叫他来打我',
         effects: ['hp -12'],
-        result: ['（待写）'],
-        combat: {
-          title: '歪柳树下',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-          allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-          rounds: 4,
-          roundsOutcome: 'win',
-          beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'rw_s_02' },
-          lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-        }
+        result: [
+          '赫孔放下茶杯，端起了长枪。他拧钥匙的也是这只手。',
+          '枪响了，你的左耳垂没了，血灌进领子里。',
+          { speaker: '赫孔', text: '可惜，风大了一点。' },
+          '你绕着大象跑了三圈，他打了三枪，枪枪擦着你的头皮。等他想起那把钥匙，第六营的人已经被拖得一个都不剩了。'
+        ],
+        goto: 'rw_s_01b'
       },
       {
         text: '举着手走出去：抓我，松开他们',
-        check: { skill: 'deception', dc: 16 },
-        ok: {
-          text: ['（待写）'],
-          combat: {
-            title: '歪柳树下',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-            allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-            rounds: 4,
-            roundsOutcome: 'win',
-            beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
-        },
+        check: { skill: 'deception', dc: 16, mods: [{ if: 'origin == \'keeper\'', n: 2, why: '你从小在陆承礼眼皮下面撒谎' }] },
+        ok: { text: ['赫孔松了半圈。一千一百个人同时吸进一口气，那声音像风刮过麦田。', '你走得很慢，走三步停一下，说脚崴了。等身后最后一个人过了柳树，你转身就跑。赫孔愣了愣，在象背上笑出了声。'], goto: 'rw_s_01b' },
         fail: {
-          text: ['（待写）'],
+          text: [{ speaker: '赫孔', text: '你手上有汗，脚下没有。你在数步子。' }, '他一枪打在你脚前，碎石头崩了你一腿。可是他忙着看穿你，忘了看别人。罗大勺带着三百个人，已经把第六营拖过了树，正跳着脚骂你逞能。'],
           effects: ['damage 2d8'],
-          combat: {
-            title: '歪柳树下',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
-            allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
-            rounds: 4,
-            roundsOutcome: 'win',
-            beats: [{ when: 'round 3', dmgFoes: '1d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
+          goto: 'rw_s_01b'
         }
+      },
+      { text: '爬上象背，喝他那杯茶，拖住他的手', tag: '大地精', if: 'race == \'hobgoblin\'', result: [ '赫孔真的给你倒了一杯。倒茶要两只手，他把钥匙放在了膝盖上。', { speaker: '赫孔', text: '好茶吧？京里带来的。' }, { speaker: '你', text: '再来一杯。' }, '你喝了六杯，肚子胀得发疼。喝到第七杯，他往下看了一眼，第六营躺着的地方只剩下一千一百顶帽子。你把杯子扣在他手上，跳了下去。' ], goto: 'rw_s_01b' },
+      {
+        text: '把第六营脚下那块地端起来，挪到柳树后面',
+        tag: '神',
+        if: 'is.god',
+        effects: ['world folk +2', 'rep dragon +2'],
+        result: [
+          '赫孔的茶杯停在嘴边。他看着你弯下腰，十个指头插进土里，把一千一百个人连着地皮端了起来，走了两百步，轻轻放在歪柳树后面。',
+          '一千一百个人一起喘上了气。赫孔把钥匙拧到底，咔的一声，铜齿断了。他低头看了看，又从怀里掏出一把。',
+          { speaker: '赫孔', text: '京里备了两把。' },
+          '他说得很稳，茶全倒在了自己裤子上。诺里科骑马过来，看看那个大坑，又看看你。',
+          { speaker: '诺里科', text: '你一个人挡得住，他们挡不住。五万人要墙，要饭。先进江都。' },
+          '五万人连夜进了城。赫孔在后面把你们扔下的一百门大炮，一门一门转过来，对准了城墙。'
+        ],
+        goto: 'rw_s_02'
       }
     ]
+  },
+
+  rw_s_01b: {
+    id: 'rw_s_01b',
+    title: '歪柳树下',
+    loc: '圣岛平原',
+    date: '1751年6月18日夜',
+    text: [
+      '人是拖过来了，六万亲军也压过来了。',
+      '诺里科的五万人开始往后退。他们脖子上早就没有锁了，可是一看见那把钥匙，腿自己就往后走。后面是河，再退两百步，就得往水里跳。',
+      '你带着骡子营守在歪柳树下，让背着人的先跑。',
+      { if: 'party.hansu', speaker: '韩肃', text: '守一会儿。够他们跑远。' },
+      { if: 'party.belan', speaker: '贝兰', text: '小张，你踩着我的炸药了！那是留着打井的！' },
+      '枪尖已经到了眼前。前排那个亲军一边往前刺，一边压低声音求你。',
+      { speaker: '亲军', text: '让开点，求你了。他一拧钥匙，我们的锁也紧。' },
+      '他不想杀你。他后面还有五万九千九百九十九个人，个个都不想，个个都在往前走。'
+    ],
+    combat: {
+      title: '歪柳树下',
+      intro: ['三杆长枪一起捅了过来。', { speaker: '罗大勺', text: '守住这棵树！树后面躺着一千一百个，腿还是软的！' }],
+      enemies: [{ id: 's1751_ninyu', n: 3, name: '亲军' }],
+      allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }],
+      rounds: 4,
+      roundsOutcome: 'win',
+      specials: [
+        {
+          id: 'tub',
+          name: '把滚烫的饭桶踢过去',
+          desc: '一百桶饭刚出锅，还冒着气',
+          check: { skill: 'athletics', dc: 14 },
+          success: { text: '饭桶滚进亲军脚下，烫得前排直跳。有个兵跳完了，蹲下去抓了一把塞进嘴里。', dmgAll: '3d6', type: 'fire' },
+          fail: { text: '桶太沉，翻在自己脚边，烫着了你。罗大勺骂你糟蹋粮食。', selfDmg: '1d6' }
+        }
+      ],
+      beats: [
+        {
+          when: 'round 3',
+          dmgFoes: '1d8',
+          text: [
+            '一匹马从你头顶上跳了过去，撞翻了前排。诺里科跳下来，提着刀，站到了你旁边。',
+            { speaker: '诺里科', text: '我的兵，我自己会骂，轮不到他杀。' },
+            '她回过头，冲着往河里退的五万人吼。',
+            { speaker: '诺里科', text: '退什么！江都有城墙，往那边退！排好队，谁跑我抽谁！' },
+            '五万人停住了脚。'
+          ]
+        }
+      ],
+      fleeable: false,
+      win: {
+        goto: 'rw_s_02',
+        text: [
+          '第六营最后一个兵被人背着，从你身边跑了过去。守住了。',
+          '诺里科身后跟着一辆车。车上坐着九个新人，是明天要送去点灯的，手上的绳子已经割断了。',
+          { speaker: '诺里科', text: '看什么。明天没有和约可签了，还绑着他们干什么。' },
+          { speaker: '你', text: '你还是得上台受审。' },
+          { speaker: '诺里科', text: '我听见了。先让我把人带进城。到时候给我找把硬椅子，软的我坐不惯。' },
+          '天快亮的时候，江都的城门在你们背后关上了。赫孔没有追。他让人把你们扔在平原上的一百门大炮，一门一门转过来，对准了城墙。'
+        ]
+      },
+      lose: {
+        effects: ['hp -8'],
+        goto: 'rw_s_02',
+        text: [
+          '一枪杆打在你后脑勺上。等你看清楚东西，你正横趴在诺里科的马鞍上，脸贴着马肚子。',
+          { speaker: '诺里科', text: '别乱动。两门旧炮买的，摔坏了我心疼。' },
+          '后面跟着一辆车，车上是明天要送去点灯的九个新人，绳子她已经割了。你说你还是得审她。她说听见了，叫你先把血擦干净，别弄脏她的马。',
+          '天快亮的时候，江都的城门在你们背后关上了。城外，赫孔把你们扔下的一百门大炮一门一门转过来，对准了城墙。'
+        ]
+      }
+    }
   },
 
   rw_s_02: {
     id: 'rw_s_02',
     title: '这次没有人命令我',
-    art: 'ev_oni_fortress',
+    art: 'ev_elephant_king',
     loc: '江都城下',
     date: '1751年6月24日',
     first: ['rest short'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_ws2a', text: '江都的城墙塌了一段，赫孔的战象正往缺口里走。' },
+      { if: '!flag.t_ws2a', text: '围城第五天，城里的米只够再吃一顿。罗大勺的骡子营把菜板绑在胳膊上，拿人堵着缺口，菜板上全是枪眼。' },
+      { if: '!flag.t_ws2a && party.hansu && flag.hansu_hand', text: '韩肃左手拿刀，站在最前面。他的右手在桥上攥灭过引信，废了。他说左手也一样。' },
+      { if: '!flag.t_ws2a && party.hansu && !flag.hansu_hand', text: '韩肃站在最前面，刀口砍卷了，换了一把，又砍卷了。' },
+      { if: '!flag.t_ws2a && flag.hansu_dead', text: '罗大勺戴着韩肃留下的那双皮手套，站在最前面。手套太小，线都让他撑开了。' },
+      { if: '!flag.t_ws2a', text: '赫孔坐在象背上打旗。打落一面，喝一杯茶。今天已经打落十一面了。' },
+      { if: '!flag.t_ws2a', speaker: '诺里科', text: '他那壶茶能倒十二杯。喝完，他就叫人把城轰平。' },
+      { if: '!flag.t_ws2a', text: '城里还怕另一件事。六月十九那天，最后一盏灯灭了，没有人被送进去，河水从那天起一天涨一点。每天早上都有人跑去看河。' },
+      { if: '!flag.t_ws2a', text: '没有援兵。你连求援的信都没有写，因为不知道寄给谁。' },
+      { if: '!flag.t_ws2a', text: '然后，北边山上的树倒了一片。' },
+      { if: '!flag.t_ws2a', text: '一万多个有角食人魔从山上冲了下来，系着围裙的，扛着锅的，举着铁锤的。跑在最前面的是希纳加。' },
+      { if: '!flag.t_ws2a', speaker: '你', text: '我没有叫你来！' },
+      { if: '!flag.t_ws2a', speaker: '希纳加', text: '这次没有人命令我！', cls: 'blow' },
+      { if: '!flag.t_ws2a', text: '他一锤砸在战象的前腿上。大象跪了下去，满城的瓦都跳了一下。赫孔在象背上晃了晃，茶没有洒。血锁的总钥匙就挂在他腰上，离地一丈多高。' },
+      { if: 'flag.t_ws2a && !flag.t_ws2b', text: '钥匙在你手里，只有半个巴掌长，还是热的。' },
+      { if: 'flag.t_ws2a && !flag.t_ws2b', text: '仗忽然停了。六万亲军全站在原地，六万双眼睛盯着你的手。前排有个兵把眼睛闭上了，等着你拧。' },
+      { if: 'flag.t_ws2a && !flag.t_ws2b', speaker: '赫孔', text: '往左半圈，他们全听你的。往右半圈，他们全死。六万人，归你了。' },
+      { if: 'flag.t_ws2a && !flag.t_ws2b', speaker: '诺里科', text: '六万人。半个月就能打进京城。' },
+      { if: 'flag.t_ws2a && !flag.t_ws2b', text: '她说完，自己先骂了一句娘，把脸转了过去。' },
+      { if: 'flag.t_ws2b', text: '赫孔从地上爬起来，扶正帽子，冲着身后还剩下的三百门炮喊：“推炮！把城给我轰了！”' },
+      { if: 'flag.t_ws2b', text: '推炮的也是有角食人魔，京里带来的，从小听令。没有人告诉过他们，山上那道旧令已经烧了。希纳加走了过去。' },
+      { if: 'flag.t_ws2b', speaker: '希纳加', text: '那张纸没有了。你们试试，说一声不。' },
+      { if: 'flag.t_ws2b', text: '个子最大的那个憋了很久，小声说：“不……”说完他抬起头，等着天打雷。天上什么也没有。' },
+      { if: 'flag.t_ws2b', text: '他又说了一遍：“不！”', cls: 'blow' },
+      { if: 'flag.t_ws2b', text: '他坐在炮筒上哭了起来，三米高的个子，哭得像个丢了鞋的孩子。希纳加塞给他一个饭团。' },
+      { if: 'flag.t_ws2b', text: '有个老亲军摸着自己的脖子，走到赫孔面前。' },
+      { if: 'flag.t_ws2b', speaker: '老亲军', text: '我现在走，是不是不会死？' },
+      { if: 'flag.t_ws2b', text: '赫孔答不上来。老亲军把枪靠在墙根，走了。走出十几步，他开始跑。接着是第二个，第十个，一整排。天黑以前，六万人走得只剩一头大象。' },
+      { if: 'flag.t_ws2b', text: '赫孔坐在大象旁边，倒了一杯茶，喝了一口，又吐了出来。茶凉了。' }
+    ],
     choices: [
       {
         text: '问希纳加：你愿不愿意把我扔上去',
         if: '!flag.t_ws2a',
         effects: ['hp -6'],
-        result: ['（待写）'],
-        combat: {
-          title: '象背上',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }],
-          allies: [{ id: 's1751_oni_thrall', name: '希纳加' }],
-          beats: [{ when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: ['（待写）'] }],
-          fleeable: false,
-          win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], text: ['（待写）'], goto: 'rw_s_02' },
-          lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], text: ['（待写）'], goto: 'rw_s_02' }
-        }
+        result: [
+          { speaker: '希纳加', text: '这个我愿意。{?is.small:您这个分量，正好。|您收一收腿。}' },
+          '他拎起你的腰带，掂了掂，抡圆了胳膊。',
+          '你飞过六排亲军的头顶，砸在象背上，脸先到的。赫孔低头看看你流血的鼻子，把茶壶往旁边挪了挪。'
+        ],
+        goto: 'rw_s_02a'
       },
       {
         text: '从塌了的城墙上往下跳',
         if: '!flag.t_ws2a',
-        check: { skill: 'acrobatics', dc: 16 },
-        ok: {
-          text: ['（待写）'],
-          combat: {
-            title: '象背上',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }],
-            allies: [{ id: 's1751_oni_thrall', name: '希纳加' }],
-            beats: [
-              { when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['（待写）'] },
-              { when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: ['（待写）'] }
-            ],
-            fleeable: false,
-            win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
-        },
+        check: { skill: 'acrobatics', dc: 16, mods: [{ if: 'origin == \'hunter\'', n: 2, why: '你在船帮上跳了八年' }] },
+        ok: { text: ['你助跑三步，跳了出去。风灌了一耳朵，然后你两条腿骑在了赫孔的脖子上。', '他的茶这次洒了。'], effects: ['flag t_ws2hit'], goto: 'rw_s_02a' },
         fail: {
-          text: ['（待写）'],
+          text: ['你跳短了一截，挂在了象牙上。大象甩了三次头，没有甩掉你，倒把你甩上了它的脑门。', { speaker: '赫孔', text: '上来坐。下次走楼梯。' }],
           effects: ['damage 2d6'],
-          combat: {
-            title: '象背上',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }],
-            allies: [{ id: 's1751_oni_thrall', name: '希纳加' }],
-            beats: [{ when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
+          goto: 'rw_s_02a'
         }
       },
       {
         text: '让诺里科的骑兵从后面冲，你从前面爬',
         if: '!flag.t_ws2a',
-        check: { skill: 'athletics', dc: 15 },
+        check: { skill: 'athletics', dc: 15, mods: [{ if: 'flag.s_duel_won', n: 2, why: '你跟她交过手，知道她多快' }] },
         ok: {
-          text: ['（待写）'],
-          combat: {
-            title: '象背上',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }],
-            allies: [{ id: 's1751_oni_thrall', name: '希纳加' }],
-            beats: [
-              { when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['（待写）'] },
-              { when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: ['（待写）'] }
-            ],
-            fleeable: false,
-            win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
+          text: [{ speaker: '诺里科', text: '我数到十就冲。你爬快点，我数数快。' }, '她数到四就冲了。赫孔回头去打她的旗，你抓着象耳朵翻了上去，离他的后脖子只有一臂远。'],
+          effects: ['flag t_ws2hit'],
+          goto: 'rw_s_02a'
         },
-        fail: {
-          text: ['（待写）'],
-          combat: {
-            title: '象背上',
-            intro: ['（待写）'],
-            enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }],
-            allies: [{ id: 's1751_oni_thrall', name: '希纳加' }],
-            beats: [{ when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: ['（待写）'] }],
-            fleeable: false,
-            win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], text: ['（待写）'], goto: 'rw_s_02' },
-            lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], text: ['（待写）'], goto: 'rw_s_02' }
-          }
-        }
+        fail: { text: ['你爬到一半，枪响了。第十二面旗掉了下来，是你背上插的那面。', '赫孔喝完了最后一杯茶，把空杯子倒扣在桌上，冲你招招手，叫你上来。'], goto: 'rw_s_02a' }
       },
-      { text: '自己掰断总钥匙', if: 'flag.t_ws2a && !flag.t_ws2b', effects: ['flag t_ws2b', 'item -s1751_master_key'], result: ['（待写）'], goto: 'rw_s_02' },
       {
-        text: '扔给刚才小声说话的那个亲军，让他来掰',
+        text: '徒手抱住象牙，把大象按在地上',
+        tag: '蛮力',
+        if: '!flag.t_ws2a && class in [\'barbarian\',\'monk\']',
+        effects: ['flag t_ws2hit'],
+        result: [
+          '希纳加在你旁边让开半步，看得很认真。',
+          '大象刚要站起来，你抱住两根象牙往下一拧。它的脑袋歪了，肩膀歪了，整个身子侧着倒了下去，压塌了半条街。赫孔连人带桌子滑到了你面前。',
+          { speaker: '希纳加', text: '您早饭吃的什么？' }
+        ],
+        goto: 'rw_s_02a'
+      },
+      {
+        text: '走上象背，把他的茶壶盖上',
+        tag: '神',
+        if: '!flag.t_ws2a && is.god',
+        effects: ['flag t_ws2a', 'item +s1751_master_key'],
+        result: [
+          '赫孔一枪打在你胸口，又一枪打在你眼睛上。两颗弹头掉在象背上，叮叮当当滚了下去。',
+          '你在他对面坐下，把茶壶盖子盖上了。',
+          { speaker: '你', text: '别喝了，凉了。' },
+          '他低头一看，腰上空了，钥匙在你手里。',
+          { speaker: '赫孔', text: '我打了四十年枪，从来没有打偏过。' },
+          { speaker: '你', text: '你没有打偏。' },
+          '他把枪放在桌上，放得很慢，两只手都举了起来。'
+        ],
+        goto: 'rw_s_02'
+      },
+      {
+        text: '自己掰断总钥匙',
         if: 'flag.t_ws2a && !flag.t_ws2b',
-        effects: ['flag t_ws2b', 'item -s1751_master_key'],
-        result: ['（待写）'],
+        effects: ['flag t_ws2b', 'item -s1751_master_key', 'world folk +1'],
+        result: [
+          '你两只手一用力，铜钥匙断成了两截。',
+          '先是一声，然后是一片。六万把血锁一起松开，掉在地上，响得像下冰雹。闭着眼睛的那个兵等了很久，睁开眼，摸了摸脖子，一屁股坐在地上。',
+          '缺口后面，第六营一千一百个人扒着墙头看完了，有人先鼓起了掌。'
+        ],
+        goto: 'rw_s_02'
+      },
+      {
+        text: '扔给刚才小声求你的那个亲军，让他来掰',
+        if: 'flag.t_ws2a && !flag.t_ws2b',
+        effects: ['flag t_ws2b', 'item -s1751_master_key', 'world folk +1'],
+        result: [
+          '他接住钥匙，像接住一块烧红的炭。全军都看着他。',
+          { speaker: '亲军', text: '我……我可以吗？' },
+          { speaker: '你', text: '你问我干什么。' },
+          '他的手抖得厉害，掰了三次才断。六万把锁一起掉在地上。他捧着半截钥匙哭了起来，旁边的人一个接一个过来拍他的背，那个队伍排了半里地。'
+        ],
         goto: 'rw_s_02'
       },
       {
         text: '先问赫孔：你自己拧一下，敢不敢？再掰断',
         if: 'flag.t_ws2a && !flag.t_ws2b',
-        effects: ['flag t_ws2b', 'item -s1751_master_key'],
-        result: ['（待写）'],
+        effects: ['flag t_ws2b', 'item -s1751_master_key', 'world folk +1'],
+        result: [
+          '你把钥匙递到他面前。他没有接，先整了整自己的领子。',
+          { if: 'flag.s_guard_doubt', text: '亲军里有人喊了起来。你认得他，在圣岛城外牵来三百匹马放你们走的老兵。' },
+          { if: '!flag.s_guard_doubt', text: '亲军里有个老兵喊了起来。' },
+          { speaker: '老兵', text: '他脖子上没有锁！他跟我们不一样！' },
+          '六万人这时候才全看见。赫孔的领口里白白净净，连一道印子都没有。你把钥匙掰断，扔在他脚下。六万把锁跟着掉了一地，前排有人捡起自己那把，朝象背上砸了过去。'
+        ],
+        goto: 'rw_s_02'
+      },
+      {
+        text: '往左拧半圈，叫六万人向后转',
+        if: 'flag.t_ws2a && !flag.t_ws2b',
+        effects: ['flag t_ws2b', 'item -s1751_master_key', 'rep dragon +1'],
+        result: [
+          '六万人一齐向后转，齐得像一个人。你手心里那块铜热了起来，这种感觉很好。你自己都吓了一跳。',
+          '前排有个兵慢了半步，脖子上立刻勒出了血。他没有喊疼，先冲你道歉。',
+          { speaker: '慢半步的兵', text: '对不住，长官，我脚麻了。' },
+          '你把钥匙掰断了。六万把锁掉在地上，他还站得笔直，在等你准他动。你走过去，把他领口上的血擦了。'
+        ],
         goto: 'rw_s_02'
       },
       {
         text: '押赫孔进城，给他一把椅子旁听',
         if: 'flag.t_ws2b',
-        effects: ['unflag hekong_dead', 'flag hekong_lives', 'companion -shenyan'],
-        result: ['（待写）'],
-        goto: 'rw_s_03'
+        effects: ['unflag hekong_dead', 'flag hekong_lives'],
+        result: [
+          { speaker: '赫孔', text: '椅子有靠背吗？' },
+          '罗大勺给了他一把三条腿的凳子，放在第六营营官旁边。营官看了他一眼，往他那边挪了挪，两个人的膝盖顶在一起。',
+          '往后几天，赫孔一口茶都没敢喝，他怕要上茅房，得从那一千一百个人中间走过去。'
+        ],
+        goto: 'rw_s_02b'
       },
       {
         text: '把赫孔交给第六营那一千一百个人',
         if: 'flag.t_ws2b',
-        effects: ['unflag hekong_lives', 'flag hekong_dead', 'companion -shenyan'],
-        result: ['（待写）'],
-        goto: 'rw_s_03'
+        effects: ['unflag hekong_lives', 'flag hekong_dead'],
+        result: [
+          { speaker: '赫孔', text: '用刀还是用绳子？' },
+          '第六营的营官没有拿刀。他从赫孔自己的行李里翻出一把新血锁，扣在他脖子上，指了指京城的方向。',
+          { speaker: '第六营营官', text: '回去吧，长官。' },
+          '血锁离营太远会自己收紧，这条规矩是京里定的。赫孔整了整领子，自己往北走了，没有回头。他走出去三里地。'
+        ],
+        goto: 'rw_s_02b'
       },
       {
         text: '把茶壶还给赫孔，叫他等着当证人',
         if: 'flag.t_ws2b',
-        effects: ['unflag hekong_dead', 'flag hekong_lives', 'companion -shenyan'],
-        result: ['（待写）'],
-        goto: 'rw_s_03'
+        effects: ['unflag hekong_dead', 'flag hekong_lives'],
+        result: [
+          { speaker: '赫孔', text: '你就不怕我跑？' },
+          { speaker: '你', text: '钥匙断在你手上，你回京是什么下场？' },
+          '他想了想，把凉茶倒在地上，重新点上了炉子。',
+          { speaker: '赫孔', text: '那我说句实话。这把钥匙两百年没人用过，是因为历任大元帅都怕它不灵。大家要是早知道他们怕，早就散了。' }
+        ],
+        goto: 'rw_s_02b'
       }
+    ]
+  },
+
+  rw_s_02a: {
+    id: 'rw_s_02a',
+    title: '象背上',
+    loc: '江都城下，象背上',
+    date: '1751年6月24日',
+    text: [
+      '象背上只有一张小桌，一把茶壶，一杆长枪，一个人。',
+      { speaker: '赫孔', text: '我十四岁进京，打了四十年仗，没有恨过谁。你知道为什么？' },
+      { speaker: '你', text: '因为死的不是你。' },
+      '赫孔端着杯子想了想。',
+      { speaker: '赫孔', text: '对。' },
+      '他放下杯子，拿起了枪。总钥匙在他腰上晃。拿到它，六万人就不用再往前走了。拿不到，他喝完这杯就轰城。'
+    ],
+    choices: [
+      { text: '趁他还没回头，先砸他拿枪的手', if: 'flag.t_ws2hit', combat: { title: '象背上', intro: ['他还没转过身，你一拳砸在他拿枪的手上。长枪飞了出去，他顺手从桌子下面又抽出一杆。', { speaker: '赫孔', text: '你手挺快。茶还没凉，我们快一点。' }], enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }], allies: [{ id: 's1751_oni_thrall', name: '希纳加' }], specials: [ { id: 'teapot', name: '抄起茶壶砸他的手', desc: '他宁可丢枪，也不肯丢这把壶', check: { skill: 'sleight', dc: 15, alt: ['athletics'] }, success: { text: '他伸手去接壶，忘了自己还拿着枪。滚茶浇了他一胳膊。', dmgAll: '4d6', type: 'fire' }, fail: { text: '他用枪管把壶轻轻接住，放回桌上，顺手抽了你一下。', selfDmg: '1d8' } } ], beats: [ { when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['两个爬上来救他的亲军扑了个空，跟他撞成一团。'] }, { when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: [ { speaker: '赫孔', text: '往前走！倒下的算阵亡，家里有抚恤！' }, '他摸出钥匙，拧的是自己人的锁。两个亲军捂着脖子跪了下去，还在用膝盖往前挪。', { if: 'flag.s_guard_doubt', text: '下面有个老兵吼了起来：“他拧我们！他拧的是我们！”' }, '希纳加在下面又给了大象一锤。象背一歪，赫孔第一次没有坐稳。' ] } ], fleeable: false, win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], goto: 'rw_s_02', text: ['你一把扯断了他的腰带。两个人连着桌子一起滚下象背，他摔在茶叶里，你摔在他身上。', '你先爬了起来。钥匙在你手里。'] }, lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], goto: 'rw_s_02', text: ['赫孔的枪管顶住了你的喉咙。然后他的手停住了，因为希纳加的手从下面伸上来，把他的手整个包在了里面。', { speaker: '希纳加', text: '对不住。您先拿钥匙，我快把他捏碎了。' }, '你把钥匙从他指缝里抠了出来。'] } } },
+      { text: '一把抓向他腰上的钥匙', if: '!flag.t_ws2hit', combat: { title: '象背上', intro: ['枪口顶上了你的脑门。你一偏头，子弹擦着头发过去，身后又一面旗掉了。', { speaker: '赫孔', text: '茶还没凉。动作快一点。' }], enemies: [{ id: 's1751_hekong', name: '赫孔' }, { id: 's1751_ninyu', n: 2, name: '亲军' }], allies: [{ id: 's1751_oni_thrall', name: '希纳加' }], specials: [ { id: 'teapot', name: '抄起茶壶砸他的手', desc: '他宁可丢枪，也不肯丢这把壶', check: { skill: 'sleight', dc: 15, alt: ['athletics'] }, success: { text: '他伸手去接壶，忘了自己还拿着枪。滚茶浇了他一胳膊。', dmgAll: '4d6', type: 'fire' }, fail: { text: '他用枪管把壶轻轻接住，放回桌上，顺手抽了你一下。', selfDmg: '1d8' } } ], beats: [ { when: 'foe:s1751_hekong 50%', dmgFoes: '2d8', text: [ { speaker: '赫孔', text: '往前走！倒下的算阵亡，家里有抚恤！' }, '他摸出钥匙，拧的是自己人的锁。两个亲军捂着脖子跪了下去，还在用膝盖往前挪。', { if: 'flag.s_guard_doubt', text: '下面有个老兵吼了起来：“他拧我们！他拧的是我们！”' }, '希纳加在下面又给了大象一锤。象背一歪，赫孔第一次没有坐稳。' ] } ], fleeable: false, win: { effects: ['flag t_ws2a', 'item +s1751_master_key'], goto: 'rw_s_02', text: ['你一把扯断了他的腰带。两个人连着桌子一起滚下象背，他摔在茶叶里，你摔在他身上。', '你先爬了起来。钥匙在你手里。'] }, lose: { effects: ['flag t_ws2a', 'item +s1751_master_key', 'hp -15'], goto: 'rw_s_02', text: ['赫孔的枪管顶住了你的喉咙。然后他的手停住了，因为希纳加的手从下面伸上来，把他的手整个包在了里面。', { speaker: '希纳加', text: '对不住。您先拿钥匙，我快把他捏碎了。' }, '你把钥匙从他指缝里抠了出来。'] } } }
+    ]
+  },
+
+  rw_s_02b: {
+    id: 'rw_s_02b',
+    title: '点名',
+    loc: '江都城头',
+    date: '1751年6月24日夜',
+    first: ['companion -shenyan'],
+    text: [
+      '天一黑，沈砚背着铺盖来跟你告辞。他要一个人去天楼，去那座庙里。',
+      { speaker: '沈砚', text: '灯全灭了，诃利秣没有东西吃，就在庙里啃庙心，所以河才一天天涨。得把他叫出来受审。他一出来，庙就空了，我去守着庙心，每天给您量一次水。' },
+      { speaker: '你', text: '你要是在路上碰见他呢？' },
+      { speaker: '沈砚', text: '……律文上没有写。' },
+      '他腿在抖，还是走了。走出十几步又跑回来，塞给你一页纸，上面用红笔圈了一句。',
+      { text: '点名必到，三声不到者斩，朕也一样。', cls: 'letter' },
+      '这是诃利秣当皇帝的时候，给自己的军队立的规矩。一千六百年了，他没有废掉它。',
+      { speaker: '罗大勺', text: '你叫他来就来？那帮偷庙心的钻队，我还出了双倍工钱才雇来打井呢。' },
+      '你站上城头，朝着天楼的方向。河对岸黑着，一点灯火都没有。'
+    ],
+    choices: [
+      { text: '喊满三声：诃利秣，来受审！', result: [ '第一声，没有动静。第二声，对岸的狗全叫了起来，又一条一条趴下去，不叫了。', '第三声喊完，对岸有个摸黑收网的老渔夫直起了腰。他歪着头，用右眼看着你，声音从河面上平平地传过来。', { speaker: '诃利秣', text: '在。' }, { speaker: '诃利秣', text: '给朕留个背风的位子。' } ], goto: 'rw_s_03' },
+      { text: '冲着对岸喊：诃利秣，你饿不饿？', result: [ '对岸很久没有声音。罗大勺刚要说他聋了，一个摸黑收网的老渔夫站了起来，歪着头，只睁着右眼。', { speaker: '诃利秣', text: '饿。' }, { speaker: '你', text: '来江都。二十万人等着见你，你当面跟他们说。' }, { speaker: '诃利秣', text: '……在。朕来。' }, '老渔夫一头栽进网里，打起了呼噜。城头上的人往后退了一大片，只有你站在原地。' ], goto: 'rw_s_03' },
+      { text: '问他：点名必到，你自己写的字，还算不算数', result: [ '狗不叫了，河面也静了。对岸一个收网的老渔夫慢慢站起来，歪着头，拿右眼瞧你。', { speaker: '诃利秣', text: '{?flag.s_trial_lesson:这招是朕教你的。|谁教你这么问的？}' }, { speaker: '你', text: '算不算？' }, { speaker: '诃利秣', text: '算。' }, '他叹了一口气，冲着城头站直了，像当年校场上的兵。', { speaker: '诃利秣', text: '在。' } ], goto: 'rw_s_03' }
     ]
   },
 
@@ -256,30 +411,223 @@ export const SCENES = {
     loc: '江都城外，公审台',
     date: '1751年7月2日',
     first: ['rest long'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_ws3a', text: '诃利秣坐在被告席上，听完一万五千条罪状，问：“念完了？轮到我问了吗？”' },
+      { if: '!flag.t_ws3a', text: '九盏灯灭了十三天，没有人喂他，这只三米高的老虎饿得只剩一把骨头。六十四个有角食人魔把他连人带椅子抬来的，他一路没敢下地。希纳加收了他一两银子轿钱，因为这次不是命令，是生意。' },
+      { if: '!flag.t_ws3a', text: '台下坐着二十万人，龙令的，天楼的，种地的，打鱼的。你是原告。你要他们判他有罪，叫他从那把椅子上站起来。' },
+      { if: '!flag.t_ws3a', text: '台上另有一把证人椅，椅背拴着一条寇拉希打的链子。坐上去的人每说一句假话，链子就紧一圈。' },
+      { if: '!flag.t_ws3a', speaker: '诃利秣', text: '规矩要一样。原告先坐。' },
+      { if: '!flag.t_ws3a', text: '你坐了上去，链子扣住了你的脖子，冰凉的。' },
+      { if: '!flag.t_ws3a && race == \'harimari\'', speaker: '诃利秣', text: '朕的子孙也来了。你坐哪一边？' },
+      { if: '!flag.t_ws3a', speaker: '诃利秣', text: '年初在芦苇荡，有五十六个逃工跪着求你救命。那时候你喊什么，希纳加就得办什么。你冲他喊了一句什么？' },
+      { if: '!flag.t_ws3a', text: '台下二十万张脸一起转向你。' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b', text: '诃利秣把爪子搭在扶手上，往前探了探身子。' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '诃利秣', text: '第二问。有个姑娘叫阿照，替你坐了三年灯，烧干了。你知道了以后，去换她了没有？' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '岑九', text: '那是我女儿！你问我！名字是我刻的，你问{ta}干什么！' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '诃利秣', text: '别急，你也有份。' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b && visited.a2s_04', speaker: '诃利秣', text: '还有一件。你在龙令当军法官，抓了二十七个人，全送去点灯了。那二十七张纸上，盖的是谁的印？' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b', text: '链子贴着你的喉咙，等你开口。' },
+      { if: 'flag.t_ws3b', text: '他不问你了。他抬起头，问台下。' },
+      { if: 'flag.t_ws3b', speaker: '诃利秣', text: '第三排那个戴草帽的。你家的田在哪里？' },
+      { if: 'flag.t_ws3b', speaker: '戴草帽的', text: '……河边。' },
+      { if: 'flag.t_ws3b', speaker: '诃利秣', text: '收成好不好？天楼四百年没有淹过，靠的是什么？' },
+      { if: 'flag.t_ws3b', text: '戴草帽的人把草帽摘下来，捂住了脸。' },
+      { if: 'flag.t_ws3b', speaker: '诃利秣', text: '那个抱孩子的。你爷爷给庙里磕过头没有？求的什么？' },
+      { if: 'flag.t_ws3b', speaker: '抱孩子的', text: '求……求别选上我们家。' },
+      { if: 'flag.t_ws3b', speaker: '诃利秣', text: '那年选上了谁家，你爷爷问过没有？' },
+      { if: 'flag.t_ws3b', text: '没有一个人敢抬头。' },
+      { if: 'flag.t_ws3b', speaker: '诃利秣', text: '朕是坐着吃的，你们是端饭的。要判，一起判。' },
+      { if: 'flag.t_ws3b && !flag.lu_dead', text: '大宦官陆承礼戴着镣铐坐在第一排，他管了四十五年名册，这时候笑出了声。' },
+      { if: 'flag.t_ws3b && !flag.lu_dead', speaker: '陆承礼', text: '老臣早就算过。一年九个，合算。' },
+      { if: 'flag.t_ws3b', text: '后排有人站起来，往外走了。再走几个，这场审判就散了。' }
+    ],
     choices: [
-      { text: '认：我喊的是别让他们回来', if: '!flag.t_ws3a && flag.order_lost', effects: ['flag t_ws3a'], result: ['（待写）'], goto: 'rw_s_03' },
+      {
+        text: '认：我喊的是别让他们回来',
+        if: '!flag.t_ws3a && flag.order_lost',
+        effects: ['flag t_ws3a'],
+        result: [
+          '链子一动不动。那五十六个人没有一个回来。台下有三家人站了起来，走了，最小的孩子回头看了你一眼。',
+          { speaker: '希纳加', text: '{ta}喊的时候，不知道我会怎么办。是我办的。' },
+          { speaker: '诃利秣', text: '你喊一句，他照办。朕喊一句，他们照办。你跟朕差在哪里？' }
+        ],
+        goto: 'rw_s_03'
+      },
       {
         text: '撒谎：是希纳加听错了',
         if: '!flag.t_ws3a && flag.order_lost',
         effects: ['flag t_ws3a', 'hp -6', 'flag s_lied'],
-        result: ['（待写）'],
+        result: [
+          '链子咯吱一声，勒进了肉里。你张着嘴吸不进气，二十万人全看见了。希纳加坐在台下，两只大手盖住了自己的耳朵。',
+          '你只好从牙缝里再说一遍：我喊的是，别让他们回来。链子松开了。',
+          { speaker: '诃利秣', text: '早说不就好了。你看，你跟朕一样，先赖，赖不掉才认。' }
+        ],
         goto: 'rw_s_03'
       },
-      { text: '告诉他：我喊的是护着他们，谁也不许死', if: '!flag.t_ws3a && flag.order_safe', effects: ['flag t_ws3a'], result: ['（待写）'], goto: 'rw_s_03' },
+      {
+        text: '告诉他：我喊的是护着他们，谁也不许死',
+        if: '!flag.t_ws3a && flag.order_safe',
+        effects: ['flag t_ws3a', 'world folk +1'],
+        result: [
+          '链子一动不动。台下哗的一声，五十六个人一起站了起来，个个脖子上带着一圈旧疤。',
+          { speaker: '五十六个逃工', text: '我们在这里！' },
+          '诃利秣数了一遍，皱起了眉头。他一千六百年没有算错过数，这次他以为一个都没活。',
+          { speaker: '诃利秣', text: '好。这一问，朕输了。' }
+        ],
+        goto: 'rw_s_03'
+      },
       {
         text: '认：我喊的是滚，后来怎么样我没有去问',
         if: '!flag.t_ws3a && !flag.order_lost && !flag.order_safe',
         effects: ['flag t_ws3a'],
-        result: ['（待写）'],
+        result: [
+          '链子一动不动。',
+          { speaker: '诃利秣', text: '没有去问。' },
+          '他点了点头，像碰见了一个老熟人。',
+          { speaker: '诃利秣', text: '朕也没有去问。你一次没问，朕一万五千次没问。我们差的是个数目。' }
+        ],
         goto: 'rw_s_03'
       },
-      { text: '说：没有去换她，我怕死', if: 'flag.t_ws3a && !flag.t_ws3b', effects: ['flag t_ws3b'], result: ['（待写）'], goto: 'rw_s_03' },
-      { text: '说：是我的印，我认', if: 'flag.t_ws3a && !flag.t_ws3b && visited.a2s_04', effects: ['flag t_ws3b'], result: ['（待写）'], goto: 'rw_s_03' },
-      { text: '说：她不让', if: 'flag.t_ws3a && !flag.t_ws3b', effects: ['flag t_ws3b', 'hp -3'], result: ['（待写）'], goto: 'rw_s_03' },
-      { text: '站到台前挡住：问我，别问他们', if: 'flag.t_ws3b', result: ['（待写）'], goto: 'rw_s_04' },
-      { text: '拿他教的办法问他：你自己坐了几年', if: 'flag.t_ws3b && flag.s_trial_lesson', result: ['（待写）'], goto: 'rw_s_04' },
-      { text: '冲台下喊：谁家有人去坐过灯，站起来', if: 'flag.t_ws3b', effects: ['world folk +1'], result: ['（待写）'], goto: 'rw_s_04' }
+      {
+        text: '说：没有去换她，我怕死',
+        if: 'flag.t_ws3a && !flag.t_ws3b',
+        effects: ['flag t_ws3b'],
+        result: [
+          '链子一动不动。这句话说出来，比勒着还难受。',
+          { speaker: '诃利秣', text: '朕也是。朕就是怕死。' },
+          '台下第一排，岑九骂了起来，骂的是你。',
+          { speaker: '岑九', text: '说这个干什么！{ta}去了又怎么样，多死一个！老子就剩这一个了！' }
+        ],
+        goto: 'rw_s_03'
+      },
+      {
+        text: '说：是我的印，我认',
+        if: 'flag.t_ws3a && !flag.t_ws3b && visited.a2s_04',
+        effects: ['flag t_ws3b'],
+        result: [
+          '链子一动不动。台下骡子营的人跳了起来。',
+          { speaker: '罗大勺', text: '{ta}是让人骗的！元帅拿{ta}的印去卖人！' },
+          '诺里科在旁听席上说了一句：“是我。”',
+          { speaker: '诃利秣', text: '骗的。这句话好用，朕也可以这么说。那年他们告诉朕，坐一年，天下就太平了。' }
+        ],
+        goto: 'rw_s_03'
+      },
+      {
+        text: '说：她不让',
+        if: 'flag.t_ws3a && !flag.t_ws3b',
+        effects: ['flag t_ws3b', 'hp -3'],
+        result: ['链子紧了半圈，停住了。它也拿不准。', '阿照确实不让，她把凿子塞进你手里，松了手。可是你没有再伸手去抓第二次，这也是真的。', { speaker: '诃利秣', text: '半真半假。朕这辈子，听得最多的就是这种话。' }],
+        goto: 'rw_s_03'
+      },
+      {
+        text: '反问他：你呢，你去换过谁没有',
+        if: 'flag.t_ws3a && !flag.t_ws3b',
+        effects: ['flag t_ws3b', 'hp -3'],
+        result: [
+          '链子紧了一下，它嫌你没有回答。诃利秣倒是答了。',
+          { speaker: '诃利秣', text: '没有。第一年有个种地的进来换朕，朕说，你先坐，朕歇一歇。' },
+          '他停了停。',
+          { speaker: '诃利秣', text: '后来就没有起来。你是第一个问的。' }
+        ],
+        goto: 'rw_s_03'
+      },
+      {
+        text: '站到台前挡住：问我，别问他们',
+        if: 'flag.t_ws3b',
+        effects: ['approval belan +1', 'approval hansu +1'],
+        result: [
+          { speaker: '诃利秣', text: '好，你替他们答。那太平米，你吃了没有？' },
+          { speaker: '你', text: '吃了。' },
+          '链子还挂在你脖子上，它没有动。',
+          { speaker: '你', text: '我吃了二十多年，我认。认完了，我接着告你。' },
+          '走到半路的那几个人停住了，又坐了回去。诃利秣看了你很久，第一次没有接上话。'
+        ],
+        goto: 'rw_s_03b'
+      },
+      { text: '拿他教的办法问他：你自己坐了几年', if: 'flag.t_ws3b && flag.s_trial_lesson', result: [ '一人一年，是他自己写的律。', { speaker: '诃利秣', text: '一千六百七十二年。朕认，朕早就认了。' }, '他把爪子一摊，指了指台下。', { speaker: '诃利秣', text: '他们认不认？你问问，有哪一个肯认？' }, '你在地牢里跟他学来的那一招，他当着二十万人，原样还给了你。' ], goto: 'rw_s_03b' },
+      {
+        text: '冲台下喊：谁家有人去坐过灯，站起来',
+        if: 'flag.t_ws3b',
+        effects: ['world folk +1'],
+        result: [
+          '第一个站起来的是个老太太。接着是她旁边的，再旁边的。站起来了两千多个，白头发的多，都在哭，没有一个说得出一句整话。',
+          '戴草帽的农夫抬起头，看见自己前面、后面、左边，全站着人。四百年的好收成，是从这些人家里拿的。他把草帽扔在地上，踩了一脚。'
+        ],
+        goto: 'rw_s_03b'
+      },
+      {
+        text: '把他的话编成两句，领着台下唱',
+        tag: '吟游诗人',
+        if: 'flag.t_ws3b && class == \'bard\'',
+        effects: ['world folk +1'],
+        result: [
+          '你张口就唱：“你说坐一年，屁股粘上边，粘了一千六，还要添碗饭。”',
+          '台下先是一愣，然后有个孩子笑出了声，跟着唱了第二遍。唱到第三遍，二十万人都在唱，把往外走的人又唱了回来。',
+          { speaker: '诃利秣', text: '唱得不错。朕那时候要是有你，早就笑得坐不住了。' }
+        ],
+        goto: 'rw_s_03b'
+      },
+      { text: '问他：你一共吃了多少人，自己算过没有', tag: '法师', if: 'flag.t_ws3b && is.arcane && class != \'bard\'', result: [ { speaker: '诃利秣', text: '你们读书人会算，你替朕算。' }, { speaker: '你', text: '一万五千零四十八个。' }, '他歪着头想了想。', { speaker: '诃利秣', text: '有这么多。朕还以为，也就几千个。' }, '台下有人把凳子砸了上来。诃利秣躲都没有躲，那凳子砸在他肩膀上，骨头响了一声。' ], goto: 'rw_s_03b' }
+    ]
+  },
+
+  rw_s_03b: {
+    id: 'rw_s_03b',
+    title: '一年一个',
+    loc: '江都城外，公审台',
+    date: '1751年7月2日夜',
+    text: [
+      '太阳落山的时候，诃利秣让了一步。',
+      { speaker: '诃利秣', text: '朕饿了，也老了。九个不要了。' },
+      { text: '往后一年一个。就一个。', cls: 'blow' },
+      '散场的时候没有人骂他。二十万人往外走，一半的人在小声商量。你听见的全是同一句话。',
+      { speaker: '走过去的人', text: '一年一个，也行啊。' },
+      { speaker: '走过去的人', text: '二十万人里抽一个，哪里就轮到我了。' },
+      '有人已经找来了一只木箱，正在裁抽签的条子。',
+      '诺里科靠在台柱上，看着他们。',
+      { speaker: '诺里科', text: '看见没有。我当年就是这么算的，一步一步，算到了一年九个。' },
+      { speaker: '诺里科', text: '光骂他没有用，他们怕水。明天你得叫他们亲眼看见，不烧人，庙也不会塌。沈砚的水量完了没有？' },
+      '沈砚还没有回来。离天亮只剩一夜，你只来得及做一件事。'
+    ],
+    choices: [
+      {
+        text: '抢过那只抽签箱，问写条子的人：第一张写了谁',
+        effects: ['world folk +1'],
+        result: [
+          '写条子的是个卖布的。他把第一张往袖子里塞，你攥住他的手腕，把条子抖了出来。',
+          '上面写的是他隔壁的寡妇。',
+          { speaker: '卖布的', text: '她……她没有孩子。她没了，也没有人哭。' },
+          '那个寡妇就在后面排队。她走过来，把条子拿过去看了看，还给了他，跟他说：“你家的水，是我天天挑的。”',
+          '旁边正在商量的人都不商量了。你回头，粮车上有人冲你招手，是松莉：“明天我来说。给几支烟？”'
+        ],
+        goto: 'rw_s_04'
+      },
+      {
+        text: '端一碗饭，去台上找诃利秣',
+        effects: ['approval belan +1'],
+        result: [
+          '他一个人坐在黑地里，听见脚步声，先缩了一下。你把饭放在扶手上。他低头闻了闻，推开了。',
+          { speaker: '诃利秣', text: '朕吃不下这个。一千六百年没吃过饭了。' },
+          { speaker: '你', text: '你就没有想过站起来？' },
+          { speaker: '诃利秣', text: '想过。第二年春天，有一天想站起来出去走走。那天下雨，就算了。' },
+          '你站在那里，后背一阵一阵发凉。一万五千条命，是因为那天下雨。',
+          '你下了台，连夜去粮车上找松莉。她听完，把烟掐了：“我去说。”'
+        ],
+        goto: 'rw_s_04'
+      },
+      {
+        text: '连夜去找松莉，求她明天坐一回证人椅',
+        effects: ['approval hansu +1'],
+        result: [
+          '松莉裹着毯子躺在粮车上，替诺里科烧了七年灯，瘦得只剩一把骨头。她听你说完，先问了一句别的。',
+          { speaker: '松莉', text: '明天元帅也在？' },
+          { speaker: '你', text: '在。她也得受审。' },
+          { speaker: '松莉', text: '那我得洗个头。' },
+          '罗大勺烧了水。你给她洗头，白头发一把一把地掉，她说没事，没了再长。洗完她伸出两根手指要烟，手抖得夹不住。',
+          { speaker: '松莉', text: '那老东西要是问我愿不愿意，我就说愿意。你别急，等我说完。' }
+        ],
+        goto: 'rw_s_04'
+      }
     ]
   },
 
@@ -290,170 +638,229 @@ export const SCENES = {
     loc: '江都城外，公审台',
     date: '1751年7月3日',
     first: ['companion +shenyan'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_ws4', text: '最后一个证人是松莉，两个人抬上来的，三十六岁，满头白发，进门先问：“有烟吗？”' },
+      { if: '!flag.t_ws4', text: '她替元帅诺里科坐了七年灯，眼睛烧坏了，人还活着。罗大勺给她卷了一支。她把链子往自己脖子上一扣，动作熟得很。' },
+      { if: '!flag.t_ws4', speaker: '诃利秣', text: '你去坐灯，有人逼你没有？' },
+      { if: '!flag.t_ws4', speaker: '松莉', text: '没有。我把元帅敲晕了，自己跑去的。' },
+      { if: '!flag.t_ws4', text: '链子没有动。诃利秣摊开两只爪子，给台下看。' },
+      { if: '!flag.t_ws4', speaker: '诃利秣', text: '你们听。总有人愿意的。一年一个，不难找。' },
+      { if: '!flag.t_ws4', text: '台下嗡的一声。有人已经把抽签的箱子搬来了。' },
+      { if: '!flag.t_ws4', speaker: '松莉', text: '我还没说完，老东西。' },
+      { if: '!flag.t_ws4', speaker: '松莉', text: '我愿意，是因为有人跟我说，只能这样。你告诉大宦官，大宦官告诉元帅，元帅告诉我。七年里没有一个人跟我说过，也可以不烧。' },
+      { if: '!flag.t_ws4', text: '诃利秣笑了一下，刚要开口，人堆后面乱了起来。沈砚满身是泥，手里举着八张纸，从二十万人中间挤了过来，跑丢了一只鞋。' },
+      { if: '!flag.t_ws4', speaker: '沈砚', text: '他离开庙八天了！灯全黑着，一个人都没有烧！庙没有塌！' },
+      { if: '!flag.t_ws4', speaker: '沈砚', text: '河退了！退了三寸！他在庙里的时候一天涨一点，他一走，天天往下退！我量了八天！' },
+      { if: '!flag.t_ws4 && flag.shenyan_cursed', text: '他把八张纸塞进你手里，还是不敢看你。你没有原谅过他，他也没有求你。' },
+      { if: '!flag.t_ws4 && flag.shenyan_forgiven', text: '他把八张纸塞进你手里，累得抱住你的胳膊才站稳。' },
+      { if: '!flag.t_ws4 && flag.s_trial_lesson', text: '诃利秣先看了你一眼，才去看那些纸。他教过你，撒谎的人开口以前，都要先看看审他的人信不信。' },
+      { if: '!flag.t_ws4', speaker: '诃利秣', text: '小孩子，量错了。不烧人，庙会塌的。' },
+      { if: 'flag.t_ws4', text: '诃利秣又坐回了自己的椅子里。那个卫兵躺在台阶上，摸着脑袋问：我睡了多久？' },
+      { if: 'flag.t_ws4 && origin == \'keeper\'', text: '你认得这把椅子。你还小的时候，每天天不亮就去给它擦灰，擦了那么多年，从来不知道上面坐着人。' },
+      { if: 'flag.t_ws4', text: '他坐着，就不会死。站起来，他就是个普通的老头。这件事他自己最清楚，所以一千六百七十二年没有站起来过。' },
+      { if: 'flag.t_ws4', text: '抽签的箱子让人踢翻了，条子撒了一地，没有人捡。二十万人看着你。' },
+      { if: 'flag.t_ws4', speaker: '诃利秣', text: '你判吧。' }
+    ],
     choices: [
+      { text: '把链子套在他脖子上问：不烧人，庙会不会塌', if: '!flag.t_ws4', result: [ '松莉自己摘下链子递给你。你套在了他的脖子上。', { speaker: '诃利秣', text: '会。' }, '链子紧了一圈。', { speaker: '诃利秣', text: '会！' }, '又紧了一圈，铁箍咬进毛里，他的舌头伸了出来，两只爪子把扶手抠出了沟。', { speaker: '诃利秣', text: '……不会。' }, '链子松了。' ], goto: 'rw_s_04a' },
+      { text: '问台下二十万人：这八天，谁家淹了，举手', if: '!flag.t_ws4', result: [ '二十万人你看我，我看你。没有一只手举起来。', '你又问，这八天，有谁家的人被送去点灯了，举手。还是没有。', '那个戴草帽的农夫慢慢站了起来，声音发抖：“那以前……以前那些……”他说不下去了。诃利秣看着台下，自己先低了头。', { speaker: '诃利秣', text: '不会塌。没有淹。' } ], goto: 'rw_s_04a' },
+      { text: '把八张水位条递给陆承礼，叫他念', if: '!flag.t_ws4', result: [ '陆承礼念得字正腔圆。念到第三张，他的声音开始发抖。', { speaker: '陆承礼', text: '四十五年……我填了四百个名字……用不着？' }, '他回过头去看诃利秣，镣铐响成一片。', { speaker: '陆承礼', text: '你说话啊！我替你填了四百个！你说话啊！' }, '诃利秣没有看他。', { speaker: '诃利秣', text: '用不着。' } ], goto: 'rw_s_04a' },
       {
-        text: '把链子套在他脖子上问：不烧人，庙会不会塌',
-        if: '!flag.t_ws4',
-        result: ['（待写）'],
-        combat: {
-          title: '诃利秣往城门跑',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_harimar_host', name: '被他抢去的卫兵' }],
-          rounds: 2,
-          roundsOutcome: 'win',
-          specials: [
-            {
-              id: 'call_1',
-              name: '喊他的名字：第一声',
-              desc: '冲着他喊诃利秣',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_2',
-              name: '喊他的名字：第二声',
-              desc: '再喊一声，他已经站不直了',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_3',
-              name: '喊他的名字：第三声',
-              desc: '喊完这一声，他就得出来',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            }
-          ],
-          beats: [{ when: 'round 2', dmgFoes: '4d8', type: 'radiant', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'rw_s_04', effects: ['flag t_ws4'] },
-          lose: { effects: ['flag t_ws4', 'hp -15'], text: ['（待写）'], goto: 'rw_s_04' }
-        }
+        text: '伸手一指，叫二十万人自己看看那座庙',
+        tag: '神',
+        if: '!flag.t_ws4 && is.god',
+        effects: ['world folk +1'],
+        result: [
+          '你指了指西边。云让开了，山也让开了，二十万人一起看见了天楼的高庙。',
+          '灯全黑着，门开着，一片瓦也没有掉。有只猫蹲在门槛上舔爪子，舔完了，换了一只。',
+          '二十万人看着那只猫。诃利秣也看着，看了很久。',
+          { speaker: '诃利秣', text: '……不会塌。朕骗你们的。' }
+        ],
+        goto: 'rw_s_04a'
       },
-      {
-        text: '问台下二十万人：这八天，谁家淹了，举手',
-        if: '!flag.t_ws4',
-        result: ['（待写）'],
-        combat: {
-          title: '诃利秣往城门跑',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_harimar_host', name: '被他抢去的卫兵' }],
-          rounds: 2,
-          roundsOutcome: 'win',
-          specials: [
-            {
-              id: 'call_1',
-              name: '喊他的名字：第一声',
-              desc: '冲着他喊诃利秣',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_2',
-              name: '喊他的名字：第二声',
-              desc: '再喊一声，他已经站不直了',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_3',
-              name: '喊他的名字：第三声',
-              desc: '喊完这一声，他就得出来',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            }
-          ],
-          beats: [{ when: 'round 2', dmgFoes: '4d8', type: 'radiant', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'rw_s_04', effects: ['flag t_ws4'] },
-          lose: { effects: ['flag t_ws4', 'hp -15'], text: ['（待写）'], goto: 'rw_s_04' }
-        }
-      },
-      {
-        text: '把八张水位条递给陆承礼，叫他念',
-        if: '!flag.t_ws4',
-        result: ['（待写）'],
-        combat: {
-          title: '诃利秣往城门跑',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_harimar_host', name: '被他抢去的卫兵' }],
-          rounds: 2,
-          roundsOutcome: 'win',
-          specials: [
-            {
-              id: 'call_1',
-              name: '喊他的名字：第一声',
-              desc: '冲着他喊诃利秣',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_2',
-              name: '喊他的名字：第二声',
-              desc: '再喊一声，他已经站不直了',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'call_3',
-              name: '喊他的名字：第三声',
-              desc: '喊完这一声，他就得出来',
-              check: { abil: 'con', save: true, dc: 13 },
-              success: { text: '（待写）', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            }
-          ],
-          beats: [{ when: 'round 2', dmgFoes: '4d8', type: 'radiant', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'rw_s_04', effects: ['flag t_ws4'] },
-          lose: { effects: ['flag t_ws4', 'hp -15'], text: ['（待写）'], goto: 'rw_s_04' }
-        }
-      },
-      { text: '判他：站起来', if: 'flag.t_ws4', result: ['（待写）'], goto: 'rw_s_04b' },
-      { text: '走到他跟前伸出手：站起来，我扶你', if: 'flag.t_ws4', result: ['（待写）'], goto: 'rw_s_04b' },
-      { text: '判他先说出一个他吃过的人叫什么，再站起来', if: 'flag.t_ws4', result: ['（待写）'], goto: 'rw_s_04b' }
+      { text: '判他：站起来', if: 'flag.t_ws4', result: [ { text: '站起来。', cls: 'blow' }, '他撑着扶手，腿抖得厉害。骨头一节一节地响，两只爪子在木头上抓出两道深沟。他站起来了。', '他走下台阶，一步，两步，像个刚学走路的孩子。没有人动手，前排的人让开了一条路。他走到第十步，走进太阳里，眯起了那只右眼。', { speaker: '诃利秣', text: '外面一直这么亮吗？' }, '没有人答他。他倒了下去，落地的时候已经是一堆骨头，很轻，风一吹就散了一半。', '被告席空了出来。诺里科从旁听席上站起来，走下台阶，自己坐了进去。' ], goto: 'rw_s_04b' },
+      { text: '走到他跟前伸出手：站起来，我扶你', if: 'flag.t_ws4', result: [ '他看了看你的手，没有接，自己撑着扶手站了起来。站起来以后腿一软，他还是抓住了你。', { speaker: '诃利秣', text: '你的手怎么是热的？' }, { speaker: '你', text: '没有人替我坐灯了。' }, '你扶着他走下台阶。三米高的老虎，轻得像一捆柴。他走到第十步，走进太阳里，眯起了那只右眼。', { speaker: '诃利秣', text: '朕第二年就该起来的。' }, '他的爪子从你手里滑了下去。他倒在太阳里，没有人动手。', '被告席空了出来。诺里科从旁听席上站起来，走下台阶，自己坐了进去。' ], goto: 'rw_s_04b' },
+      { text: '判他先说出一个他吃过的人叫什么，再站起来', if: 'flag.t_ws4', result: [ '他想了很久。二十万人等着他。', { speaker: '诃利秣', text: '朕没有问过。' }, '说完，他自己撑着扶手站了起来，走下台阶。他走到第十步，走进太阳里，眯起了那只右眼。那个问他话的老太太就站在他面前，只到他的膝盖。', { speaker: '诃利秣', text: '你儿子叫什么？' }, { speaker: '老太太', text: '冬生。' }, { speaker: '诃利秣', text: '冬生。' }, '他念得很认真，像小孩子认字。念完，他倒了下去，没有人动手。', '被告席空了出来。诺里科从旁听席上站起来，走下台阶，自己坐了进去。' ], goto: 'rw_s_04b' }
     ]
+  },
+
+  rw_s_04a: {
+    id: 'rw_s_04a',
+    title: '那我儿子呢',
+    loc: '江都城外，公审台',
+    date: '1751年7月3日',
+    text: [
+      '这句话出口，诃利秣像是一下子老了。他靠在椅背上，自己全说了。',
+      { speaker: '诃利秣', text: '庙靠庙心撑着，庙心不吃人。人是朕吃的。灯灭了，朕饿，朕就去啃庙心，庙是让朕啃坏的。', cls: 'reveal' },
+      { speaker: '诃利秣', text: '一个都不用烧。从来都不用。', cls: 'reveal' },
+      '二十万人没有一点声音。风把一张写好的抽签条子吹上了台。',
+      '前排有个老太太站了起来。',
+      { if: 'origin == \'hunter\'', text: '你认得她。她是南禾村的，住在你娘隔壁，她儿子比你大两岁。' },
+      { speaker: '老太太', text: '那我儿子，是为了什么？' },
+      '诃利秣张了张嘴。他审过天下，也被天下人审了两天，每一句都接得上。这一句他找了很久。',
+      { speaker: '诃利秣', text: '……朕饿。' },
+      '下一刻，台下炸了。凳子、鞋、石头，全朝台上飞了过来。',
+      '椅子上那副老虎骨头忽然塌成一堆。台边一个卫兵的脖子歪了过去，只睁着右眼，拔腿就往城门跑，跑出来的声音是诃利秣的。',
+      { speaker: '诃利秣', text: '朕要回去！朕不站！朕饿！' },
+      '回到庙里，他又能坐上一千年。你跳下台，追了上去。'
+    ],
+    combat: {
+      title: '诃利秣往城门跑',
+      intro: [
+        '他在城门洞里转过身，举起卫兵的刀，用的全是教过你的招式。',
+        { if: 'origin == \'wuhyun\'', text: '你的六个老弟兄扑上来，抱住了他的腿。当年一起拉炮的人，抱住什么都不撒手。' },
+        { speaker: '诃利秣', text: '让开。你也怕死，你最懂朕。' }
+      ],
+      enemies: [{ id: 's1751_harimar_host', name: '被他抢去的卫兵' }],
+      rounds: 2,
+      roundsOutcome: 'win',
+      specials: [
+        {
+          id: 'call_1',
+          name: '喊他的名字：第一声',
+          desc: '冲着他喊诃利秣',
+          check: { abil: 'con', save: true, dc: 13 },
+          success: { text: '“诃利秣！”他咬住嘴唇，脚钉在了地上。卫兵自己的左眼睁开了一条缝。', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
+          fail: { text: '他一把捂住了你的嘴，手心里全是汗。', selfDmg: '1d6' }
+        },
+        {
+          id: 'call_2',
+          name: '喊他的名字：第二声',
+          desc: '再喊一声，他已经站不直了',
+          check: { abil: 'con', save: true, dc: 13 },
+          success: { text: '“诃利秣！”他的嘴唇咬穿了，那声“在”从牙缝里漏了出来。', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
+          fail: { text: '他掐住你的喉咙，把那三个字掐了回去。', selfDmg: '1d6' }
+        },
+        {
+          id: 'call_3',
+          name: '喊他的名字：第三声',
+          desc: '喊完这一声，他就得出来',
+          check: { abil: 'con', save: true, dc: 13 },
+          success: { text: '“诃利秣！”那张嘴自己张开了：“在！”', dmgAll: '4d8', type: 'radiant', applyAll: { cond: 'stunned', turns: 1 } },
+          fail: { text: '他撞翻了你。你趴在地上，还是把那三个字喊了出来，声音不够大。' }
+        }
+      ],
+      beats: [
+        {
+          when: 'round 2',
+          dmgFoes: '4d8',
+          type: 'radiant',
+          text: ['你背后有个老太太喊了起来：“诃利秣！”', '接着是戴草帽的农夫，抱孩子的女人，第六营的营官。二十万人一起喊，喊得城门上的铜钉都在跳。', { text: '诃利秣！', cls: 'blow' }]
+        }
+      ],
+      fleeable: false,
+      win: { effects: ['flag t_ws4'], goto: 'rw_s_04', text: ['卫兵两眼一翻，倒了下去。台上那堆骨头哗啦一声立了起来，重新坐回了椅子里。', '二十万人把城门堵得严严实实。他哪里也去不了了。'] },
+      lose: {
+        effects: ['flag t_ws4', 'hp -15'],
+        goto: 'rw_s_04',
+        text: ['他把你撞在墙上，从你身上跨了过去。', '然后他停住了。城门外面站满了人，一眼看不到头，都在喊他的名字。喊到第三声，卫兵两眼一翻倒了下去，台上那堆骨头哗啦一声立起来，重新坐回了椅子里。']
+      }
+    }
   },
 
   rw_s_04b: {
     id: 'rw_s_04b',
     title: '元帅坐进去',
-    art: 'ev_the_heroine',
     loc: '江都公审台',
     date: '1751年7月3日',
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_ws4b', text: '诺里科把链子套上自己的脖子，说：“1744年，老元帅是我卖的。”链子没有动。' },
+      { if: '!flag.t_ws4b', speaker: '诺里科', text: '他叫吉扎，是我师父。他要带兵进庙放人，天楼说他敢进庙，明天就开战。我就把他睡哪顶帐子告诉了陆承礼。' },
+      { if: '!flag.t_ws4b', speaker: '诺里科', text: '往后每年九个人，是我送的。圣岛桥门是我关的，外面死了九百个。' },
+      { if: '!flag.t_ws4b', text: '链子一动不动。' },
+      { if: '!flag.t_ws4b && origin == \'wuhyun\'', text: '她转过脸来看你，又加了一条：“七年前我判错过一个人。{ta}顶了我的罪，拉了七年炮。”' },
+      { if: '!flag.t_ws4b && flag.s_page_kept', text: '沈砚举起1744年那一页账，念了一遍，一个字不差。' },
+      { if: '!flag.t_ws4b && !flag.s_page_kept && party.hansu', text: '韩肃站了起来：“她没撒谎。老元帅的帐子，是我奉命掀的。”' },
+      { if: '!flag.t_ws4b && !flag.s_page_kept && !party.hansu', text: '1744年那一页没有留住。沈砚把账本背了出来，背到那一行，她点了头。' },
+      { if: '!flag.t_ws4b', speaker: '诺里科', text: '我不后悔。' },
+      { if: '!flag.t_ws4b', text: '链子猛地紧了一圈，勒得她脸都青了。她愣了愣，笑出了声。' },
+      { if: '!flag.t_ws4b', speaker: '诺里科', text: '这破玩意真准。' },
+      { if: '!flag.t_ws4b', text: '台下的老兵已经分成了两边。三百个从桥门外活下来的，要她死。四百个是她从死人堆里背出来的，拿身子挡在台前。两边的刀都出了鞘。' },
+      { if: '!flag.t_ws4b', speaker: '挡在台前的老兵', text: '她背了我十一里地！谁动她，先过我！' },
+      { if: '!flag.t_ws4b', speaker: '桥门外的老兵', text: '我哥就死在桥门外面！她站在上面看着的！' },
+      { if: '!flag.t_ws4b', text: '你判得让一边不服，今天还得再死几百个人。' },
+      { if: 'flag.t_ws4b', text: '台下的刀没有收，也没有人再往前走。' },
+      { if: 'flag.t_ws4b', speaker: '诺里科', text: '判吧。快一点，我明天……' },
+      { if: 'flag.t_ws4b', text: '她想说明天还有操练。她停了停，把话咽了回去。' },
+      { if: 'flag.t_ws4b && origin == \'wuhyun\'', text: '她先从怀里掏出帅印，放在你手里：“你那张判决，自己盖。无罪。早七年就该盖了。”' },
+      { if: 'flag.t_ws4b && class == \'paladin\'', text: '沈砚搬来法官的椅子。你没有坐，你站到了她对面，跟她站得一样高。' },
+      { if: 'flag.t_ws4b && flag.s_called_noriko', text: '人堆里有人喊了一声诺里科，跟河滩上那一夜一样。她头也不回：“在。烦死了。”喊的人哭了。' }
+    ],
     choices: [
-      { text: '先请罗大勺说话', if: '!flag.t_ws4b', effects: ['flag t_ws4b'], result: ['（待写）'], goto: 'rw_s_04b' },
-      { text: '先请松莉说话', if: '!flag.t_ws4b', effects: ['flag t_ws4b'], result: ['（待写）'], goto: 'rw_s_04b' },
-      { text: '先请李有田的女人说话', if: '!flag.t_ws4b', effects: ['flag t_ws4b'], result: ['（待写）'], goto: 'rw_s_04b' },
+      {
+        text: '先请罗大勺说话',
+        if: '!flag.t_ws4b',
+        effects: ['flag t_ws4b'],
+        result: [
+          '罗大勺拿着饭勺站了很久。',
+          { speaker: '罗大勺', text: '我给她做过六年饭，她爱吃咸的。' },
+          { speaker: '罗大勺', text: '那天夜里我在桥门外面喊，元帅，开门，我给你做过饭。她听见了。她在上面站了一夜，哪怕她走开呢。' },
+          '他坐下去，拿饭勺挡住了脸。四百个老兵的刀低下去了一半。'
+        ],
+        goto: 'rw_s_04b'
+      },
+      {
+        text: '先请松莉说话',
+        if: '!flag.t_ws4b',
+        effects: ['flag t_ws4b'],
+        result: [
+          '松莉让人把自己抬到诺里科面前，伸手摸到她的脸，照着就是一巴掌。',
+          { speaker: '松莉', text: '元帅，你说一年就烧我一个。你骗我。九个，年年九个。' },
+          '她喘了一会儿，把手里那半支烟递了过去。',
+          { speaker: '松莉', text: '我还没骂够。你别急着死。' },
+          '三百个老兵里，有人把脸转开了。'
+        ],
+        goto: 'rw_s_04b'
+      },
+      {
+        text: '先请李有田的女人说话',
+        if: '!flag.t_ws4b',
+        effects: ['flag t_ws4b'],
+        result: [
+          '李有田是死在桥门外的老伍长。他女人走上台，手里还抱着他那只饭碗。{?flag.s_answered_dead:你在河滩上替他答应过她一声，她先冲你点了点头。|}',
+          { speaker: '李有田的女人', text: '他死的时候，疼不疼？' },
+          { speaker: '诺里科', text: '疼。后半夜才死的，他喊了你。' },
+          { speaker: '李有田的女人', text: '喊我什么？' },
+          { speaker: '诺里科', text: '喊你，别等他吃饭。' },
+          '女人抱着碗蹲了下去。两边的老兵，没有一个再骂。'
+        ],
+        goto: 'rw_s_04b'
+      },
       {
         text: '判她死',
         if: 'flag.t_ws4b',
         effects: ['unflag noriko_jailed', 'unflag noriko_pardoned', 'flag noriko_dead'],
-        result: ['（待写）'],
+        result: [
+          { speaker: '诺里科', text: '行。地方我自己挑，桥门外面。' },
+          '四百个老兵哭着把刀插回了鞘里。松莉摸索着，把自己那半支烟塞进了她嘴里，又替她点上。',
+          '她抽完那半支烟，把链子解下来，递还给你。',
+          { speaker: '诺里科', text: '秋天再毙。我先把秋操的册子交代完。纸呢？第九条作废了，总得写个新的。' }
+        ],
         goto: 'rw_s_05'
       },
       {
         text: '判她坐牢，松莉管钥匙',
         if: 'flag.t_ws4b',
         effects: ['unflag noriko_dead', 'unflag noriko_pardoned', 'flag noriko_jailed'],
-        result: ['（待写）'],
+        result: [
+          { speaker: '诺里科', text: '管饭吗？' },
+          { speaker: '松莉', text: '看我心情。' },
+          '两边的老兵都愣了，然后有人憋不住，笑了一声，笑完又哭。松莉把牢门钥匙拴在自己裤腰带上，打了三个死结。',
+          '诺里科解下链子，递还给你。',
+          { speaker: '诺里科', text: '纸呢？第九条作废了，总得写个新的。' }
+        ],
         goto: 'rw_s_05'
       },
       {
         text: '判她脱了军装去种菜，每天背一遍九百个名字',
         if: 'flag.t_ws4b',
         effects: ['unflag noriko_dead', 'unflag noriko_jailed', 'flag noriko_pardoned'],
-        result: ['（待写）'],
+        result: [
+          '三百个人里，有一半转身就走，走的时候把刀扔在了台阶上。罗大勺没有走。',
+          { speaker: '罗大勺', text: '菜种出来，先送我这里。要是苦的，我就知道你没背。' },
+          '诺里科把军装脱下来，叠好，放在椅子上，手放在上面，过了一会儿才拿开。',
+          { speaker: '诺里科', text: '第一个，李有田。我现在就会背。纸呢？第九条作废了，总得写个新的。' }
+        ],
         goto: 'rw_s_05'
       }
     ]
@@ -479,50 +886,202 @@ export const SCENES = {
       { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
       { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }
     ],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_ws5a', text: '笔刚蘸上墨，城外有人喊：“水来了！”二十万人全跑了起来。' },
+      { if: '!flag.t_ws5a', text: '桌上铺着新约。前面九条都谈完了，只剩第十条，就一句话：谁也不许拿人去换东西，签字的人第一个守。' },
+      { if: '!flag.t_ws5a', text: '河面上起了一道白线，从这岸拉到那岸，正朝江都压过来。' },
+      { if: '!flag.t_ws5a', text: '天楼的使者把笔一扔，冲到粮车旁边。那里坐着诺里科从平原上带回来的九个新人，本来是要送去点灯的，半个月前才松的绑。他抓住里面最小的姑娘，往车上塞。' },
+      { speaker: '使者', text: '快！送一个人进灯，水就退了！' },
+      { if: '!flag.t_ws5a', text: '不烧人，水也不会来。昨天刚当着他们的面审明白，一慌，全忘了。没有一个人拦他，还有人帮着推车。' },
+      { if: '!flag.t_ws5a', speaker: '推车的人', text: '就一个！就这一次！' },
+      { if: '!flag.t_ws5a', text: '姑娘没有哭，也没有喊。她两只手扒着车板，正在找谁能看她一眼。' },
+      { if: '!flag.t_ws5a', text: '她要是上了路，第十条就是一张废纸，明年又是九个。车轮已经转了。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '车停了，那道白线没有停。你一个人朝它走了过去，得有人去看看那到底是什么。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '白线越来越高，高过了城墙。你闭上眼睛，走了进去。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '鞋是干的。', cls: 'blow' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '来的是蓝雾。雾里站着人，一排接一排，一万五千个，全是一千六百年里在灯里烧死的。走在最前面的那个站得笔直，像在点名。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', speaker: '雾里的兵', text: '猪令三队，刘二柱，1709年。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '报完，他冲你点了点头，散了。后面的接着报。他们是来告别的，河水一寸也没有涨。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '使者跪在城门口，脸贴着地，听他们一个一个报过去。听到后半截，他忽然抬起头，喊了一声：“爹！”' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '雾里有个人停了停，答应他：“哎。”答应完，也散了。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '太阳偏西的时候，人都回到了桌边。第十条下面第一个名字是你的，墨已经干了。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b && (race == \'kobold\' || race == \'gnome\')', text: '你是站在凳子上签的，凳子是诺里科搬来的。她搬完还用脚踩了踩，怕它晃。' },
+      { if: 'flag.t_ws5a && !flag.t_ws5b', text: '没有人动。二十万人都在看，第二个签字的是谁。' },
+      { if: 'flag.t_ws5b', text: '后面的人挤着抢笔。抢不到的拿大拇指蘸红泥，往纸上按，按得桌子腿都歪了。' },
+      { if: 'flag.t_ws5b && flag.hekong_lives', text: '赫孔排在最后。他签完字，看了看手里的茶壶，把茶全倒在了地上：“往后我自己烧水。”' },
+      { if: 'flag.t_ws5b && party.baiwei', text: '隐泉来的狐狸按了个爪印。白苇嫌它按得不好看，在旁边画了一条尾巴。' },
+      { if: 'flag.t_ws5b && !party.baiwei', text: '隐泉来的狐狸按了个爪印，按完把整盒红泥叼走了。' },
+      { if: 'flag.t_ws5b', text: '一匹快马从天楼跑来，马上的人还没落地就喊：“九盏灯自己亮了！座上没有人！”没有人再啃庙心，灯就用不着烧人。' },
+      { if: 'flag.t_ws5b && origin == \'keeper\'', text: '然后是你自己的账。沈砚从案卷里抽出你那张卖身契，铺在桌上。你拿起“作废”两个字的大印，盖了一下，没盖清楚，又盖了一下。' },
+      { if: 'flag.t_ws5b && origin == \'keeper\'', text: '一共盖了十一下。没有人催你。' },
+      { if: 'flag.t_ws5b && origin == \'hunter\'', text: '然后是你自己的账。你把那张报丧帖钉在公审台上，罚陆承礼站在旁边，来一个人就说一遍：“这是假的，人还活着。”你娘排在第一个。她听他说完，掉头就喊你的名字。' },
+      { if: 'flag.t_ws5b && origin == \'hunter\'', text: '以前都是你在雾里喊她。这次是她喊，你答应：“哎！”' },
+      { if: 'flag.t_ws5b && origin == \'wuhyun\'', text: '然后是你自己的账。诺里科套上你那副骡子挽具，把你拉了七年的两门旧炮，从城门口拉上了公审台。她拉了一个时辰，中间摔了两跤，不让人扶。' },
+      { if: 'flag.t_ws5b && origin == \'wuhyun\'', speaker: '诺里科', text: '七年前那个案子，判错了。{pc}，无罪。……这玩意你拉了七年？' },
+      { if: 'flag.t_ws5b && party.hansu && !flag.hansu_forgiven && !flag.hansu_owed', text: '韩肃摘下左手的手套，五个指头往你后颈上一按，正好对上那五个旧印子。年初掐你的是他。诺里科给过他一道手令，叫他杀你，他没有照办，纸揣在怀里都揣烂了。' },
+      { if: 'flag.t_ws5b && party.hansu && !flag.hansu_forgiven && !flag.hansu_owed', speaker: '韩肃', text: '第十条管不管以前的？' },
+      { if: 'flag.t_ws5b && party.hansu && !flag.hansu_forgiven && !flag.hansu_owed', speaker: '你', text: '管。罚你活着，活到我说够了为止。' },
+      { if: 'flag.t_ws5b && party.belan && !flag.belan_dora', text: '贝兰爬上桌子，冲着河面大喊了一声：“朵拉！”那是他老婆，五十年前死在他自己的钻机旁边。他逢人就说她跟人跑了，夜里咬着布，怕自己喊出来。这次他是大白天喊的，喊完抹抹脸，下来签字。' },
+      { if: 'flag.t_ws5b && party.belan && flag.belan_dora', text: '贝兰爬上桌子，冲着河面大喊了一声：“朵拉！”他夜里咬着布，怕喊出这个名字，咬了五十年。这次他是大白天喊的。' },
+      { if: 'flag.t_ws5b', text: '人散开了一些，岑九从后面走过来，两只手并在一起，伸到你面前。' },
+      { if: 'flag.t_ws5b', speaker: '岑九', text: '灯里那些名字都是我刻的。绑了吧。' },
+      { if: 'flag.t_ws5b', text: '他是你师父，也是阿照的爹。' }
+    ],
     choices: [
-      { text: '抢过笔，第一个签上自己的名字：来抓我', if: '!flag.t_ws5a', effects: ['flag t_ws5a'], result: ['（待写）'], goto: 'rw_s_05' },
-      { text: '跳上车抱住那个姑娘，问使者：她叫什么', if: '!flag.t_ws5a', effects: ['flag t_ws5a'], result: ['（待写）'], goto: 'rw_s_05' },
-      { text: '问希纳加：你愿不愿意替我护着她', if: '!flag.t_ws5a', effects: ['flag t_ws5a'], result: ['（待写）'], goto: 'rw_s_05' },
-      { text: '第二个叫那个使者，当着秋穗的面签', if: 'flag.t_ws5a && !flag.t_ws5b', effects: ['flag t_ws5b'], result: ['（待写）'], goto: 'rw_s_05' },
-      { text: '第二个叫希纳加', if: 'flag.t_ws5a && !flag.t_ws5b', effects: ['flag t_ws5b'], result: ['（待写）'], goto: 'rw_s_05' },
       {
-        text: '第二个叫陆承礼：1700年那张你签过，再签一回',
+        text: '抢过笔，第一个签上自己的名字：来抓我',
+        if: '!flag.t_ws5a',
+        effects: ['flag t_ws5a'],
+        result: [
+          '你在第十条下面写上自己的名字，墨甩了一袖子，踩着桌子举给所有人看。',
+          { speaker: '你', text: '座上没有人！按你们的老规矩，谁签字谁去坐！我签了，来抓我！' },
+          '二十万人停了脚。你站在桌子上等着，等了很久，没有一个人过来。推车的人先把手缩了回去，接着，使者的手自己松开了。姑娘从车上跳下来，跑到你桌子后面蹲着。她叫秋穗，十四岁。'
+        ],
+        goto: 'rw_s_05'
+      },
+      {
+        text: '跳上车抱住那个姑娘，问使者：她叫什么',
+        if: '!flag.t_ws5a',
+        effects: ['flag t_ws5a'],
+        result: [
+          { speaker: '你', text: '她叫什么？你说得出来，我就让你送。' },
+          '使者张着嘴，看看你，看看她。推车的有七八个人，你一个一个看过去，谁也答不上来。',
+          { speaker: '秋穗', text: '我叫秋穗。十四了。' },
+          '推车的人把手缩了回去，有一个往自己脸上抽了一巴掌。你抱着她走回桌边，拿起笔，第一个签了字。'
+        ],
+        goto: 'rw_s_05'
+      },
+      {
+        text: '问希纳加：你愿不愿意替我护着她',
+        if: '!flag.t_ws5a',
+        effects: ['flag t_ws5a'],
+        result: [
+          { speaker: '希纳加', text: '愿意。' },
+          '他把姑娘往肩膀上一放。三米高，谁也够不着。使者跳了两下，抓到了她一只鞋。',
+          { speaker: '秋穗', text: '我叫秋穗。鞋还我。' },
+          '使者拿着那只小小的鞋，看了一会儿，蹲下去，替她穿上了。你走回桌边，拿起笔，第一个签了字。'
+        ],
+        goto: 'rw_s_05'
+      },
+      {
+        text: '第二个叫那个使者，当着秋穗的面签',
+        if: 'flag.t_ws5a && !flag.t_ws5b',
+        effects: ['flag t_ws5b'],
+        result: [
+          '使者的手抖得写不成字，纸也跟着抖。秋穗走过去，两只手替他按住了纸。',
+          { speaker: '秋穗', text: '你写吧，我按着呢。' },
+          '他写完，把笔放下，在她面前跪了下去。秋穗吓了一跳，也跟着他跪下了，两个人谁也不敢先起来。'
+        ],
+        goto: 'rw_s_05'
+      },
+      {
+        text: '第二个叫希纳加',
+        if: 'flag.t_ws5a && !flag.t_ws5b',
+        effects: ['flag t_ws5b'],
+        result: [
+          { speaker: '希纳加', text: '我不会写字。两百年，都是别人替我写。' },
+          '他把整只手蘸进墨里，按了下去。手印有锅盖那么大，把第九条都盖住了。',
+          { speaker: '希纳加', text: '按重了。要不要重来？' },
+          { speaker: '你', text: '不用。第九条本来就作废了。' }
+        ],
+        goto: 'rw_s_05'
+      },
+      {
+        text: '第二个叫陆承礼：1700年那张你签过，再签一次',
         if: 'flag.t_ws5a && !flag.t_ws5b',
         effects: ['flag t_ws5b', 'unflag lu_dead', 'flag lu_lives'],
-        result: ['（待写）'],
+        result: [
+          '1700年两国卖人的那张约，天楼一边签的就是他。他戴着镣铐走上来，字还是写得那么好看。写完，他趴在桌上起不来了。',
+          { speaker: '陆承礼', text: '杀了老臣吧。' },
+          { speaker: '你', text: '四百家。你一家一家去，走到了就说，是我。' },
+          '四百家走完，要走到他死。他想了想，问你能不能把名册带上，他怕漏了谁。'
+        ],
         goto: 'rw_s_05'
       },
       {
         text: '罚岑九把九颗宝石上的名字一个一个刮干净',
         if: 'flag.t_ws5b',
         effects: ['unflag cen_jailed', 'flag cen_pardoned', 'flag azhao_goodbye'],
-        result: ['（待写）'],
-        goto: 'rw_s_end'
+        result: [
+          { speaker: '岑九', text: '手抖，刮得慢。' },
+          { speaker: '你', text: '慢慢刮。' },
+          '他的手还伸着，不知道该往哪里放。你往他手里塞了一把刮刀，他攥住了，攥得指节发白。',
+          { speaker: '岑九', text: '……刮完了呢？' },
+          { speaker: '你', text: '刮完了回来吃饭。' }
+        ],
+        goto: 'rw_s_05b'
       },
       {
         text: '判岑九坐牢，五年',
         if: 'flag.t_ws5b',
         effects: ['unflag cen_pardoned', 'flag cen_jailed', 'flag azhao_goodbye'],
-        result: ['（待写）'],
-        goto: 'rw_s_end'
+        result: [
+          '他松了一口气，腰一下子直了。你从来没有见过他站得这么直。',
+          { speaker: '岑九', text: '早该判了。' },
+          { speaker: '你', text: '我每天给你送饭。' },
+          { speaker: '岑九', text: '别送。你送的饭都是凉的。' },
+          '他自己往牢里走，走错了方向，又折回来问路。'
+        ],
+        goto: 'rw_s_05b'
       }
+    ]
+  },
+
+  rw_s_05b: {
+    id: 'rw_s_05b',
+    title: '热热再吃',
+    loc: '江都城外',
+    date: '1751年7月4日夜',
+    text: [
+      '天黑了，雾里的人报完名字，散得只剩一小团，停在桌子旁边不肯走。',
+      '你腰上那把凿子，自己敲了起来。两长一短。',
+      '你认得。阿照在灯里敲了三年，敲的就是这个。两长一短，意思是：我在。',
+      '你站着没敢动，怕一动它就散了。',
+      { speaker: '岑九', text: '……阿照？' },
+      '那一小团雾绕着他转了一圈，在他白头发上停了停，又飘回桌子边，围着那一桌没有人动过的菜。二十万人忙着签字，谁也没有顾上吃。',
+      { text: '阿照：饭凉了，热热再吃。', cls: 'blow' },
+      '岑九蹲了下去，抱着头，哭得像个孩子。他等了三年，以为她要骂他，要问他为什么把她的名字刻上去。她只说了这么一句。',
+      '雾越来越淡，风一吹就要没有了。你还来得及跟她说一句话。'
+    ],
+    choices: [
+      { text: '告诉她：灯亮了，座上没有人', result: [ { speaker: '阿照', text: '我知道。我刚才吹了一下，没有吹灭。' }, '她笑了一声，还是那种憋不住的笑法。', { speaker: '阿照', text: '那你们往后天黑了，别省灯油。' }, '河面上最后一点蓝色没有了。凿子停在你手心里，慢慢变凉。罗大勺吸了吸鼻子，把桌上的菜一盘一盘端回锅里。', { speaker: '罗大勺', text: '都别愣着。人家说了，热热再吃。' } ], goto: 'rw_s_end' },
+      { text: '跟她说对不起，我没有去换你', result: [ { speaker: '阿照', text: '你要是来了，我就把你踢出去。' }, '她停了停。', { speaker: '阿照', text: '那座位硬死了，两个人坐不下。' }, '你又想哭又想笑，鼻涕流到了嘴里。雾在你脸上碰了一下，凉凉的，散了。罗大勺背过身去，把桌上的菜一盘一盘端回锅里。', { speaker: '罗大勺', text: '都别愣着。人家说了，热热再吃。' } ], goto: 'rw_s_end' },
+      { text: '什么都不说，拿凿子敲回去：两长一短', result: [ '你敲得不准，第二下重了。', { speaker: '阿照', text: '第二下重了。教了你多少遍了。' }, '你又敲了一遍。这次对了。那团雾晃了晃，像有人端着碗跑过去带起的风，然后就没有了。', '罗大勺拿袖子擦了一把脸，把桌上的菜一盘一盘端回锅里。', { speaker: '罗大勺', text: '都别愣着。人家说了，热热再吃。' } ], goto: 'rw_s_end' }
     ]
   },
 
   rw_s_end: {
     id: 'rw_s_end',
-    title: '第十条',
+    title: '谁管事',
     chapter: '结局 · 第十条',
     art: 'ev_high_temple_city',
     loc: '江都',
     date: '1751年以后',
     first: ['flag fin_s', 'flag fin_rw_s', 'quest q_main done', 'quest q_steel done'],
-    text: ['（待写）'],
+    text: [
+      '1751年夏天，命令秩序最好的六万亲军在江都城下各走各的，因为他们脖子上的锁开了，走掉不会死了。7月4日，龙令宣布往后自己的事自己议，比史书早了三十二年。',
+      '九盏灯自己亮着，座上没有人，诸界撕裂没有来，1759年的大水没有来，1762年退到汊津的那一仗也没有人去打。',
+      '新约的第十条只有一句话：谁也不许拿人去换东西，签字的人第一个守。',
+      { if: 'origin == \'keeper\'', text: '卖身契是你自己收着的，它如今是第十条的第一号证物，锁在江都的玻璃柜里，下面写着：此物作废。' },
+      { if: 'origin == \'hunter\'', text: '南禾村来了一百多人听审，你娘在最后一排。司仪喊你的名字，你还没开口，她先替你答应了：“在！我孩子在！”二十万人都笑了。' },
+      { if: 'origin == \'wuhyun\'', text: '你的案子重审了，念了一整页，最后两个字是无罪。你在台下没有动，念的人又念了一遍，你才站起来。那副骡子挽具跟诺里科拉过的两门炮一起摆在台上，老兵们排着队来摸。' },
+      '1752年春天，江都菜市上来了个外乡客商，手里牵着三个人。绳子一头在他手上，一头在他们脖子上。',
+      { speaker: '客商', text: '两个姑娘，一个老头，换一门旧炮！不还价！' },
+      '那天你正蹲在罗大勺的摊子上吃面。沈砚坐在你旁边，贝兰坐在他旁边，三个人的筷子一起停了。这条街太平了大半年，第十条贴在城门口，太阳晒得纸都黄了，谁也不知道它灵不灵。',
+      '对面卖菜的老太太把秤放下了。去年夏天在公审台前面，问儿子是为了什么死的，就是她。',
+      '她走过去，站在客商面前。',
+      { if: 'flag.noriko_pardoned', text: '隔壁菜摊上有人比她还快。诺里科挽着袖子，手上全是泥，拎着一把锄头站到了客商身后。她一句话也没有讲，客商回头看了一眼，汗就下来了。' },
+      '接着是杀猪的，拎着刀。接着是卖布的，修鞋的，挑水的寡妇。最后，整条街都站了过来，把客商围在中间，一点声音都没有。',
+      '客商见过世面，他笑了笑，掏出钱袋。',
+      { speaker: '客商', text: '你们这里谁管事？我懂规矩。' },
+      '老太太伸出大拇指，举到他鼻子跟前。指头上还有一点红，是去年按手印留下的，洗了大半年没有洗掉。',
+      { text: '老太太：签了字的都管。', cls: 'blow' },
+      '一条街的大拇指全举了起来。他的钱袋举在半空，不知道该塞给谁。'
+    ],
     choices: [
-      { text: '嘴里还塞着面，跟着伸出大拇指', result: ['（待写）'], goto: 'rw_s_end_b' },
-      { text: '走过去，亲手给那三个人解开绳子', result: ['（待写）'], goto: 'rw_s_end_b' },
-      { text: '请客商也去罗大勺摊上吃一碗', result: ['（待写）'], goto: 'rw_s_end_b' }
+      { text: '嘴里还塞着面，跟着伸出大拇指', result: [ '你嘴里塞得太满，说不出话，汤顺着下巴往下淌。客商看看你的大拇指，又看看你的脸，认出来了。告示上第一个名字就是你。', '他松开绳子，撒腿就跑，钱袋都不要了。', { if: 'flag.kasira_free', text: '跑到街口，他撞上了希纳加。希纳加把他的马车翻了个底朝天，很有礼貌地问他：“您愿不愿意自己拉回去？”' } ], goto: 'rw_s_end_b' },
+      { text: '走过去，亲手给那三个人解开绳子', result: [ { if: 'origin == \'keeper\'', text: '是个死扣，越挣越紧。你一看就知道怎么解，当年拴你的，也是这种扣。' }, { if: 'origin != \'keeper\'', text: '是个死扣，越挣越紧。你解了很久，指甲都劈了。' }, { if: 'party.hansu && !flag.hansu_dead', text: '韩肃蹲下来，左手递给你一把小刀。' }, '老头一直低着头，绳子掉了，他还保持着被牵着的样子。', { speaker: '老头', text: '那我……往哪边走？' }, { speaker: '你', text: '都行。' }, '他往左走了两步，又往右走了两步，蹲在街当中哭了。' ], goto: 'rw_s_end_b' },
+      { text: '请客商也去罗大勺摊上吃一碗', result: [ '客商端着碗，被一条街的人看着，吃得满头大汗。他吃完了要付钱，罗大勺不收。', { speaker: '罗大勺', text: '不要钱。你把那三根绳子解了。你自己系的，自己解。' }, '他蹲在地上解。系的时候顺手，解的时候手抖，解了小半个时辰。解完他小声问，自己小时候也是这么让人卖出来的，这个找谁去告。', '沈砚把碗放下，从怀里掏出了纸笔。' ], goto: 'rw_s_end_b' }
     ]
   },
 
@@ -530,8 +1089,21 @@ export const SCENES = {
     id: 'rw_s_end_b',
     title: '第十条',
     loc: '江都',
-    date: '1751年以后',
-    text: ['（待写）'],
+    date: '1752年春天，和以后的许多年',
+    text: [
+      '那天的事传得很快。到了秋天，烟河两岸都知道了：在江都卖人，不用等官府来，买菜的先围你。',
+      '后来又有人试过。1755年有人半夜走水路，让两个打鱼的扣在了网里。1770年有人改了个说法，不叫卖，叫“送去享福”。村里的小孩问他：“那你怎么不去？”',
+      '沈砚接着量水，每天一次，量满了四十本。老了以后，他学生问他，既然水不会来，还量它干什么。他说，量给不信的人看。',
+      '贝兰在江都城外打了一百零七口井，用的全是当年准备炸人的炸药。每口井都刻了名字，全叫朵拉，他说好找。',
+      { if: 'party.hansu && !flag.hansu_dead', text: '韩肃一直用左手拿刀，后来改成拿筷子。他欠你的那笔账，每年还你一顿酒，淡的，因为你喝不了烈的。' },
+      { if: 'flag.hansu_dead', text: '韩肃那双手套，罗大勺一直戴着，端锅不烫手。每年六月初三，他摘下来洗干净，摆在桌上，给它倒一碗酒。' },
+      '松莉的眼睛没有好，头发倒是长回来了，黑的。她逢人就叫人家摸，说你摸摸，是不是黑的。',
+      '第十条那张纸换过三次，旧的让人摸烂了。每次换新的，都要重新按一遍手印。1783年那次按了两百万个，光红泥就用掉了六船。',
+      { if: 'is.immortal', text: '你没有老。往后一百年，每逢有人不信，说从前哪有把人送去烧的事，你就带他去看那张按满手印的旧纸，指给他看第一个名字。' },
+      { if: '!is.immortal', text: '你也老了，头发白了，在街上走，没有几个人认得你。有个小孩指着纸上第一个名字问你，这是谁。你说，一个爱吃面的。' },
+      '不过那都是后来的事。',
+      '1752年春天那个中午，客商走了，菜市上又吵了起来。那三个人坐在罗大勺的摊子上，吃了五碗面。绳子拿去捆柴了。'
+    ],
     ending: 'article_ten'
   },
 
@@ -539,129 +1111,260 @@ export const SCENES = {
     id: 'gd_s_01',
     title: '凭什么',
     chapter: '神 · 铁律 · 没有人听她的',
-    art: 'ev_god_fragment',
-    loc: '圣岛',
-    date: '1751年',
+    loc: '圣岛，帅帐',
+    date: '1751年6月',
     first: ['level 10', 'quest q_main stage 6', 'quest q_steel start', 'quest q_steel stage 5'],
-    text: ['（待写）'],
+    text: [
+      '诺里科下令处死你，你坐在她的桌边没有动，说：“不行。”',
+      { if: 'flag.gd_from_a2', text: '你是从桥门进来的。门闩自己断了，你领着桥外那三百个人，从她的炮口前面走过来，进了她的帅帐，拉开椅子坐下了。' },
+      { if: '!flag.gd_from_a2', text: '你是走进来的。帐外站着四十个卫兵，没有一个人记得要拦你。' },
+      '你只跟她说了一件事：每年送九个活人去天楼点灯，换两国不开战，这笔买卖今年停了。',
+      '她是龙令的元帅，手里有五万人。七年来，她说什么就是什么。',
+      { speaker: '诺里科', text: '拖出去，砍了。' },
+      '传令兵撒腿就跑。外面一片拔刀的声音，从帐门口一直响到营门口。',
+      { if: 'flag.gd_from_a1', text: '你倒是不怕。可是你身后还站着一个胖厨子，叫罗大勺，正好进来送饭。他端着饭勺，不知道该往哪边躲。' },
+      { if: '!flag.gd_from_a1', text: '你倒是不怕。可是罗大勺站在你身后，端着饭勺，脸都白了。他是跟着你进来的，谁也没有叫他来。' },
+      { if: 'is.god', text: '刽子手是个聋子，没有听见你说不行。他抡圆了胳膊，一刀砍在你脖子上。' },
+      { if: 'is.god && origin == \'wuhyun\'', text: '那把刀你认得。七年前判你通敌那天，它就挂在诺里科背后的墙上。' },
+      { if: 'is.god', text: '刀口卷得像片菜叶。他看看刀，看看你，脸红了，拿手比划：对不住，没听见。' },
+      { if: 'is.god', text: '外面拔刀的声音停了。那道命令正在往下传，第一个兵说的是“拖出去砍了”，传到第十个，剩下“砍了”，传到第二营，剩下一个“砍”。传过第三营，传话的人张着嘴，忘了自己要说什么。' },
+      { if: 'is.god', text: '传令兵跑了回来，满头是汗。' },
+      { speaker: '传令兵', text: '元帅，弟兄们让我问您一句。' },
+      { if: 'is.god', speaker: '传令兵', text: '凭什么？', cls: 'blow' },
+      { if: 'is.god', text: '诺里科当了七年元帅，没有人问过她这个。她张了三次嘴，没有答上来。' },
+      { if: 'is.god && origin == \'wuhyun\'', text: '她看了看地上那把卷了口的刀，也认出来了。她弯腰捡起来，扔进了炉子。' },
+      { if: 'is.god', text: '她把帅印解下来，放在你面前。' },
+      { speaker: '诺里科', text: '好，你管。明天早上，谁给这五万人发饭？你答。' },
+      { if: '!is.god', text: '刽子手的刀举了起来。你这才想起，自己如今是个会死的人，那句“不行”，谁也没有听进去。' },
+      { if: '!is.god', text: '一锅热汤从旁边泼了过来，浇了刽子手一脸。' },
+      { speaker: '罗大勺', text: '跑啊！你还坐着！' },
+      { if: '!is.god', text: '他拽着你的后领子，从帐篷后面钻了出去。背后全是脚步声。' }
+    ],
     choices: [
-      { text: '指着身后的胖厨子：他', tag: '神', if: 'is.god', effects: ['unflag gd_s_noriko', 'flag gd_s_dashao'], result: ['（待写）'], goto: 'gd_s_02' },
-      { text: '把帅印推回去：你接着发，先问他们想吃什么', tag: '神', if: 'is.god', effects: ['unflag gd_s_dashao', 'flag gd_s_noriko'], result: ['（待写）'], goto: 'gd_s_02' },
-      { text: '掀开帐帘，叫五万人自己选', tag: '神', if: 'is.god', effects: ['unflag gd_s_noriko', 'flag gd_s_dashao'], result: ['（待写）'], goto: 'gd_s_02' },
-      { text: '跟着罗大勺，跑回桥外那口锅旁边', if: '!is.god && flag.gd_from_a2', result: ['（待写）'], goto: 'a3s_01' },
-      { text: '跟着罗大勺，跑回饭桶旁边', if: '!is.god && flag.gd_from_a3', result: ['（待写）'], goto: 'f_s_01' },
-      { text: '跟着罗大勺，跑进骡子营', if: '!is.god && !flag.gd_from_a2 && !flag.gd_from_a3', result: ['（待写）'], goto: 'a2s_01' }
+      {
+        text: '指着身后的胖厨子：他',
+        tag: '神',
+        if: 'is.god',
+        effects: ['unflag gd_s_noriko', 'flag gd_s_dashao'],
+        result: [
+          '罗大勺手里的饭勺掉在了地上。',
+          { speaker: '罗大勺', text: '我？我就会煮饭。' },
+          { speaker: '诺里科', text: '我就是不会煮饭，才打了七年仗。' },
+          '她弯腰替他捡起饭勺，擦了擦，跟帅印一起塞进他手里。罗大勺抱着帅印，问这东西能不能拿来砸蒜。'
+        ],
+        goto: 'gd_s_02'
+      },
+      {
+        text: '把帅印推回去：你接着发，先问他们想吃什么',
+        tag: '神',
+        if: 'is.god',
+        effects: ['unflag gd_s_dashao', 'flag gd_s_noriko'],
+        result: [
+          '她看着你，像看一个疯子。',
+          { speaker: '诺里科', text: '五万个人，一个一个问？' },
+          { speaker: '你', text: '他们都问你凭什么了，你总得先问他们点什么。' },
+          '她拿起本子，真的出去了。第一个兵说随便，她把人家骂了一顿，叫他想好了再说。那天她问到天黑，问回来三千多个答案，没有一个是随便。'
+        ],
+        goto: 'gd_s_02'
+      },
+      {
+        text: '掀开帐帘，叫五万人自己选',
+        tag: '神',
+        if: 'is.god',
+        effects: ['unflag gd_s_noriko', 'flag gd_s_dashao'],
+        result: ['五万人吵了整整半天，打了十一架，最后选出来的是罗大勺。', '问他们为什么，有个老兵说，七年里只有他没有扣过谁的肉。', '诺里科得了四十票。她把那四十张票要了过去，一张一张看完，折好，放进了怀里。'],
+        goto: 'gd_s_02'
+      },
+      { text: '跟着罗大勺，跑回桥外那口锅旁边', if: '!is.god && flag.gd_from_a2', result: ['你们从桥墩旁边滑下去，摔进了烂泥里。罗大勺爬起来先看锅，锅还在，底漏了。', { speaker: '罗大勺', text: '下次你要当神，挑个吃完饭的时候。' }], goto: 'a3s_01' },
+      { text: '跟着罗大勺，跑回饭桶旁边', if: '!is.god && flag.gd_from_a3', result: ['一百桶饭还在原来的地方冒气。罗大勺一屁股坐在桶盖上，喘了很久，往你手里塞了一只扁担。', { speaker: '罗大勺', text: '会挑吗？不会就学。神不行，还有饭。' }], goto: 'f_s_01' },
+      { text: '跟着罗大勺，跑进骡子营', if: '!is.god && !flag.gd_from_a2 && !flag.gd_from_a3', result: ['他把你塞进一堆草料里，自己往上一坐。追兵问他看见人没有，他说看见了，往北跑了，跑得比骡子还快。', { speaker: '罗大勺', text: '起来吧。会拉车不会？' }], goto: 'a2s_01' }
     ]
   },
 
   gd_s_02: {
     id: 'gd_s_02',
     title: '二十万人一张脸',
-    art: 'ev_undead_army',
+    art: 'load_32',
     loc: '圣岛平原',
-    date: '1751年，三天以后',
+    date: '1751年6月18日夜',
     first: ['codex s1751_harimar'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '帐外的哨兵喊了一声：“河那边来人了！”过了一会儿，他又喊：“怎么全长着一张脸？”' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '来了二十万人。种地的，打鱼的，抱着孩子的，全歪着头，全只睁着一只右眼。二十万双脚一起落地，水缸里的水跳了出来。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted && !flag.s_named', text: '沈砚的嘴唇白了。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted && !flag.s_named', speaker: '沈砚', text: '是诃利秣，一千六百年前的开国皇帝。教您剑法的那个石老六，就是他。灯里烧活人，烧出来的命全是喂他的。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted && flag.s_named', text: '那只右眼你认得。是诃利秣，靠吃灯里的人活了一千六百年的老皇帝。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '你叫龙令不听令，他管不了当兵的了，就去找没有当兵的。昨天夜里，两岸的人全梦见了自己死去的爹娘，在梦里喊了名字。答应他们的，全是他。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', speaker: '诃利秣', text: '跪下。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '二十万张嘴一起说，天上的云散了。他抬起二十万只手，月亮没有了。黑地里，他往前迈了一步，踩住了你的影子。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '你的膝盖弯了下去。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '神，跪下去了一条腿。', cls: 'blow' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', speaker: '诃利秣', text: '令行禁止，朕比你早一千六百年。来，你下令，朕也下令，看扯坏的是谁。' },
+      { if: '!flag.t_gd2_cmd && !flag.gd_s_shouted', text: '人堆里有个孩子，光着脚站在碎石头上，脚底全是血，脸上还是那副笑。你要把这二十万人，一个一个还给他们自己。' },
+      { if: 'flag.t_gd2_cmd || flag.gd_s_shouted', text: '你还跪着一条腿。二十万张脸全朝着你，全在笑。' },
+      { if: 'flag.t_gd2_cmd', text: '刚才往回扯的那些人还没有站稳，有个老太太扶着腰，疼得直掉眼泪，嘴里还在替他说话。' },
+      { if: 'flag.gd_s_shouted', text: '你喊掉下来的那三万人坐在地上，互相问，我叫什么来着。' },
+      { if: 'flag.t_gd2_cmd || flag.gd_s_shouted', speaker: '诃利秣', text: '还有什么本事？朕等着。' },
+      { if: 'flag.t_gd2_cmd || flag.gd_s_shouted', text: '没有一个人是自己想来的。也没有一个人，记得自己是谁。' }
+    ],
     choices: [
-      { text: '命令二十万人：回家', once: true, effects: ['hp -10'], result: ['（待写）'], goto: 'gd_s_02' },
-      { text: '喊他的名字，三声', once: true, effects: ['flag gd_s_shouted'], result: ['（待写）'], goto: 'gd_s_02' },
       {
-        text: '问那二十万人：你们自己叫什么',
-        if: 'flag.gd_s_shouted',
-        result: ['（待写）'],
-        combat: {
-          title: '他从二十万张嘴里摔出来',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.7 }],
-          noAwe: true,
-          specials: [
-            {
-              id: 'neck',
-              name: '捏住他的后颈',
-              desc: '他已经比你高不了多少了',
-              check: { skill: 'athletics', dc: 13, alt: ['sleight'] },
-              success: { text: '（待写）', dmgAll: '6d8' },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'pot',
-              name: '拿罗大勺的锅扣住他',
-              desc: '锅还是热的',
-              check: { skill: 'athletics', dc: 13, alt: ['sleight'] },
-              success: { text: '（待写）', dmgAll: '4d8', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            }
-          ],
-          beats: [{ when: 'foe 80%', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'gd_s_03' },
-          lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'gd_s_03' }
-        }
+        text: '命令二十万人：回家',
+        once: true,
+        effects: ['hp -10', 'flag t_gd2_cmd'],
+        result: [
+          '二十万人的上半身往回转，腿还在往前走。骨头响成一片，那个孩子疼得哭出了声，哭的是诃利秣的嗓子。',
+          { speaker: '诃利秣', text: '扯啊。使劲。' },
+          '你先松了口。松口的那一下全弹回你自己身上，你吐了一口血，是金色的。'
+        ],
+        goto: 'gd_s_02'
       },
       {
-        text: '问那二十万人：你们自己叫什么',
-        if: '!flag.gd_s_shouted',
-        result: ['（待写）'],
-        combat: {
-          title: '他从二十万张嘴里摔出来',
-          intro: ['（待写）'],
-          enemies: [{ id: 's1751_harimar', name: '诃利秣' }],
-          noAwe: true,
-          specials: [
-            {
-              id: 'neck',
-              name: '捏住他的后颈',
-              desc: '他已经比你高不了多少了',
-              check: { skill: 'athletics', dc: 13, alt: ['sleight'] },
-              success: { text: '（待写）', dmgAll: '6d8' },
-              fail: { text: '（待写）' }
-            },
-            {
-              id: 'pot',
-              name: '拿罗大勺的锅扣住他',
-              desc: '锅还是热的',
-              check: { skill: 'athletics', dc: 13, alt: ['sleight'] },
-              success: { text: '（待写）', dmgAll: '4d8', applyAll: { cond: 'stunned', turns: 1 } },
-              fail: { text: '（待写）' }
-            }
-          ],
-          beats: [{ when: 'foe 80%', text: ['（待写）'] }, { when: 'foe 50%', text: ['（待写）'] }],
-          fleeable: false,
-          win: { text: ['（待写）'], goto: 'gd_s_03' },
-          lose: { effects: ['hp -8'], text: ['（待写）'], goto: 'gd_s_03' }
-        }
-      }
+        text: '喊他的名字，三声',
+        once: true,
+        effects: ['flag gd_s_shouted'],
+        result: [
+          '你每喊一声，就有一万个人掉出来，一屁股坐在地上发呆。三声喊完，掉出来三万，剩下的十七万人往中间靠了靠。',
+          { speaker: '诃利秣', text: '朕有二十万个身子。你喊，你喊到哪一年？' },
+          '不过他的声音，比刚才小了一点。'
+        ],
+        goto: 'gd_s_02'
+      },
+      { text: '问那二十万人：你们自己叫什么', if: 'flag.gd_s_shouted', result: [ '你没有再下令。你走到最近的一个老头跟前，问他自己叫什么。', '老头的嘴唇动了很久，像要把一颗牙吐出来。', { speaker: '老头', text: '老葛……不对。我是老葛他弟。' }, '说完，他的脸变了，左眼睁开了，皱纹也对了。旁边一个女人跟着说了一个名字。接着是第三个，第一百个。二十万张嘴各说各的，吵得像赶集。', { if: 'origin == \'hunter\'', text: '人堆里有个声音你听了二十年。你娘先报了自己的名字，又报了你的，报得比自己的还响。' }, { if: 'origin == \'keeper\'', text: '四十个小师弟抢着报。有两个报错了，报成了对方的，当场打了起来。' }, { if: 'origin == \'wuhyun\'', text: '六个拉炮的老弟兄报完了名字，又把营号、伙食欠账一起报了。' }, { speaker: '诃利秣', text: '别说了！都是朕！你们都是朕！' }, '没有人听他的。他在二十万张嘴里再也站不住，被一口一口吐了出来，摔在平原上。' ], combat: { title: '他从二十万张嘴里摔出来', intro: ['他摔在地上，还有两丈高，毛掉了一半。你刚才那三声，喊掉了他三万个身子。', { speaker: '诃利秣', text: '朕没有名字，也咬得死你！' }], enemies: [{ id: 's1751_harimar', name: '诃利秣', hpMult: 0.7 }], noAwe: true, specials: [ { id: 'neck', name: '捏住他的后颈', desc: '他每报丢一个人，就小一圈', check: { skill: 'athletics', dc: 13, alt: ['sleight'] }, success: { text: '你捏住他后颈那层皮，往上一提。一千六百年没有人敢这么拎他，他四只爪子一起缩了起来。', dmgAll: '6d8' }, fail: { text: '他一扭头，咬了你一嘴毛。是他自己的毛。' } }, { id: 'pot', name: '拿罗大勺的锅扣住他', desc: '锅还是热的，里面有半锅面汤', check: { skill: 'athletics', dc: 13, alt: ['sleight'] }, success: { text: '你把锅整个扣在他头上，罗大勺抡起饭勺，照着锅底就是一下。', dmgAll: '4d8', applyAll: { cond: 'stunned', turns: 1 } }, fail: { text: '他一口把锅沿咬掉了一块。罗大勺心疼得骂娘。' } } ], beats: [ { when: 'foe 80%', text: ['人堆里又有几万人想起了自己叫什么，喊得一声比一声高。他身上的毛一片一片往下掉，掉一片，矮一尺。', { speaker: '诃利秣', text: '别喊了！你们叫什么，朕从来没有问过！' }] }, { when: 'foe 50%', text: [ '他跟你一样高了。他低头看看自己的爪子，愣了一下，接着骂。', { speaker: '诃利秣', text: '朕统一烟州的时候，你还没有生出来！' }, { speaker: '罗大勺', text: '那你吃了没有？' }, { speaker: '诃利秣', text: '没有！' }, { if: 'flag.s_trial_lesson', text: '他骂到一半，看见了你的脸，忽然想起来了：“问名字，要本人自己答……这是朕教你的。”想起来得晚了。' } ] } ], fleeable: false, win: { goto: 'gd_s_03', text: ['你最后伸出一根手指，在他脑门上弹了一下。他滚出去三个跟头，再站起来的时候，只剩一只老猫那么大。', '他弓着背，冲二十万人哈气。没有一个人后退，有个小孩还想摸他。', '你拎着他的后颈，把他提起来，对二十万人说了一句：“散了吧。”'] }, lose: { effects: ['hp -8'], goto: 'gd_s_03', text: [ '他把你按在地上，张嘴要咬。有人从后面踢了他一脚，是老葛的弟弟。', '接着是第二脚，第三脚。二十万人排着队，一人踢了他一脚，踢到后来，他只剩一只老猫那么大，抱着头喊：“朕错了！别踢尾巴！”', '你爬起来，拎着他的后颈，对二十万人说了一句：“散了吧。”' ] } } },
+      { text: '问那二十万人：你们自己叫什么', if: '!flag.gd_s_shouted', result: [ '你没有再下令。你走到最近的一个老头跟前，问他自己叫什么。', '老头的嘴唇动了很久，像要把一颗牙吐出来。', { speaker: '老头', text: '老葛……不对。我是老葛他弟。' }, '说完，他的脸变了，左眼睁开了，皱纹也对了。旁边一个女人跟着说了一个名字。接着是第三个，第一百个。二十万张嘴各说各的，吵得像赶集。', { if: 'origin == \'hunter\'', text: '人堆里有个声音你听了二十年。你娘先报了自己的名字，又报了你的，报得比自己的还响。' }, { if: 'origin == \'keeper\'', text: '四十个小师弟抢着报。有两个报错了，报成了对方的，当场打了起来。' }, { if: 'origin == \'wuhyun\'', text: '六个拉炮的老弟兄报完了名字，又把营号、伙食欠账一起报了。' }, { speaker: '诃利秣', text: '别说了！都是朕！你们都是朕！' }, '没有人听他的。他在二十万张嘴里再也站不住，被一口一口吐了出来，摔在平原上。' ], combat: { title: '他从二十万张嘴里摔出来', intro: ['他摔在地上，足有三丈高，一爪子拍碎了诺里科的帅帐。', { speaker: '诃利秣', text: '朕没有名字，也咬得死你！' }], enemies: [{ id: 's1751_harimar', name: '诃利秣' }], noAwe: true, specials: [ { id: 'neck', name: '捏住他的后颈', desc: '他每报丢一个人，就小一圈', check: { skill: 'athletics', dc: 13, alt: ['sleight'] }, success: { text: '你捏住他后颈那层皮，往上一提。一千六百年没有人敢这么拎他，他四只爪子一起缩了起来。', dmgAll: '6d8' }, fail: { text: '他一扭头，咬了你一嘴毛。是他自己的毛。' } }, { id: 'pot', name: '拿罗大勺的锅扣住他', desc: '锅还是热的，里面有半锅面汤', check: { skill: 'athletics', dc: 13, alt: ['sleight'] }, success: { text: '你把锅整个扣在他头上，罗大勺抡起饭勺，照着锅底就是一下。', dmgAll: '4d8', applyAll: { cond: 'stunned', turns: 1 } }, fail: { text: '他一口把锅沿咬掉了一块。罗大勺心疼得骂娘。' } } ], beats: [ { when: 'foe 80%', text: ['人堆里又有几万人想起了自己叫什么，喊得一声比一声高。他身上的毛一片一片往下掉，掉一片，矮一尺。', { speaker: '诃利秣', text: '别喊了！你们叫什么，朕从来没有问过！' }] }, { when: 'foe 50%', text: [ '他跟你一样高了。他低头看看自己的爪子，愣了一下，接着骂。', { speaker: '诃利秣', text: '朕统一烟州的时候，你还没有生出来！' }, { speaker: '罗大勺', text: '那你吃了没有？' }, { speaker: '诃利秣', text: '没有！' }, { if: 'flag.s_trial_lesson', text: '他骂到一半，看见了你的脸，忽然想起来了：“问名字，要本人自己答……这是朕教你的。”想起来得晚了。' } ] } ], fleeable: false, win: { goto: 'gd_s_03', text: ['你最后伸出一根手指，在他脑门上弹了一下。他滚出去三个跟头，再站起来的时候，只剩一只老猫那么大。', '他弓着背，冲二十万人哈气。没有一个人后退，有个小孩还想摸他。', '你拎着他的后颈，把他提起来，对二十万人说了一句：“散了吧。”'] }, lose: { effects: ['hp -8'], goto: 'gd_s_03', text: [ '他把你按在地上，张嘴要咬。有人从后面踢了他一脚，是老葛的弟弟。', '接着是第二脚，第三脚。二十万人排着队，一人踢了他一脚，踢到后来，他只剩一只老猫那么大，抱着头喊：“朕错了！别踢尾巴！”', '你爬起来，拎着他的后颈，对二十万人说了一句：“散了吧。”' ] } } }
     ]
   },
 
   gd_s_03: {
     id: 'gd_s_03',
     title: '不许照办',
-    art: 'ev_great_spirit_yanhe_plain',
-    loc: '平原上',
-    date: '1751年，当夜',
-    text: ['（待写）'],
+    loc: '烟河边',
+    date: '1751年6月18日半夜',
+    text: [
+      '你说了一句“散了吧”，二十万人一起转身，走进了河里。',
+      '你本来是叫他们回家。可是河就在前面，你没有说绕着走。',
+      { speaker: '你', text: '停！' },
+      '二十万人停在齐胸深的水里，眼睛都不眨。',
+      { speaker: '你', text: '我不是那个意思，你们随便吧。' },
+      '二十万人随便坐下了，坐成了一个样子。水没过了最前面一排人的下巴。',
+      { speaker: '你', text: '站起来！' },
+      '哗的一声，全站了起来。',
+      '诃利秣变成了猫，管不了他们了。现在，他们听你的。',
+      '有个年轻母亲抱着孩子站在水里。孩子冷，哭得脸都紫了。她低头看看孩子，又抬头看看你。',
+      { text: '她在等你准她哄。', cls: 'blow' },
+      '希纳加走到你身边，三米高的个子，声音压得很低。',
+      { speaker: '希纳加', text: '您现在，就是我们身上那道誓。' },
+      { if: 'flag.kasira_dignity', text: '“您别急。”他又说，“当年别人都是下令，您是先问我的。您就照那个样子，再来一次。”' },
+      { if: 'flag.kasira_laughed', text: '“您当年叫我学狗叫，”他又说，“我也是这么站着的，眼睛也是这么看您的。”' },
+      { speaker: '你', text: '你们别听我的！' },
+      { text: '二十万人：是。', cls: 'blow' },
+      '你闭上了嘴。水里全是孩子，你每说错一个字，二十万人跟着错。你得想个办法，让他们里面有一个人，敢不听你的。'
+    ],
     choices: [
-      { text: '说一句明摆着的蠢话，看谁先笑', effects: ['unflag gd_s_beg', 'unflag gd_s_voice', 'flag gd_s_joke'], result: ['（待写）'], goto: 'gd_s_04' },
-      { text: '跪在水里求他们帮你洗碗，他们可以不答应', effects: ['unflag gd_s_joke', 'unflag gd_s_voice', 'flag gd_s_beg'], result: ['（待写）'], goto: 'gd_s_04' },
-      { text: '把自己的声音摘下来，交给罗大勺保管一年', effects: ['unflag gd_s_joke', 'unflag gd_s_beg', 'flag gd_s_voice'], result: ['（待写）'], goto: 'gd_s_04' }
+      {
+        text: '说一句明摆着的蠢话，看谁先笑',
+        effects: ['unflag gd_s_beg', 'unflag gd_s_voice', 'flag gd_s_joke'],
+        result: [
+          { speaker: '你', text: '太阳是我昨天煮的鸡蛋。' },
+          '二十万人点头：“是。”',
+          { speaker: '你', text: '煮老了，对不住。' },
+          '“是。”',
+          '那个哭着的孩子才两岁，听不懂什么叫令。他打了个嗝，咯咯笑了起来。他母亲没有看你，低头亲了他一下。旁边的人噗的一声，接着是一片，二十万人站在水里，笑得直拍水。',
+          '笑完，有人骂了一句真他娘的冷，自己上了岸。'
+        ],
+        goto: 'gd_s_04'
+      },
+      {
+        text: '跪在水里求他们帮你洗碗，他们可以不答应',
+        effects: ['unflag gd_s_joke', 'unflag gd_s_voice', 'flag gd_s_beg'],
+        result: [
+          '你跪进水里，水一直淹到胸口。',
+          { speaker: '你', text: '我手酸。求你们，谁来帮我洗洗碗。不来也行。' },
+          '很长时间没有人动。后来，有个老汉小声开了口。',
+          { speaker: '老汉', text: '不去。我腰疼。' },
+          '他说完，吓得捂住了嘴，等着天塌下来。你说：好，谢谢你。',
+          '那个母亲听见了，抱着孩子转身就上了岸，一眼都没有看你。接着是第二个，第三个，满河都是“不去”。'
+        ],
+        goto: 'gd_s_04'
+      },
+      {
+        text: '把自己的声音摘下来，交给罗大勺保管一年',
+        effects: ['unflag gd_s_joke', 'unflag gd_s_beg', 'flag gd_s_voice'],
+        result: [
+          '你把手伸进喉咙，摸到一个热的东西，摘了下来，塞进罗大勺手里。',
+          '你再张嘴，没有声音了。年轻母亲等着，等了又等，等不到你的话。孩子哭得快背过气去，她一咬牙，自己低头哄了起来。',
+          '有一个人动，就有第二个。罗大勺想喊一声好，刚咳嗽了一下，二十万人唰地站直了。他吓得一口把那个东西咽了下去，把锅扣在了自己头上。'
+        ],
+        goto: 'gd_s_04'
+      }
     ]
   },
 
   gd_s_04: {
     id: 'gd_s_04',
     title: '钥匙',
-    art: 'ev_invasion_allies',
+    art: 'ev_war_elephant',
     loc: '圣岛平原',
-    date: '1751年，第二天',
-    text: ['（待写）'],
+    date: '1751年6月19日清晨',
+    text: [
+      { if: '!flag.t_gs4', text: '岸上吵了半夜。有人骂你踩了他家的田，叫你赔，你高高兴兴地赔了。天一亮，来了一个不吵的。' },
+      { if: '!flag.t_gs4', text: '命令秩序的大元帅带着六万亲军，在平原上排开。天下所有大地精的军队都归他管。他骑在马上，跟你说的第一句话是：“跪下。”' },
+      { if: '!flag.t_gs4', text: '他腰上挂着三百把钥匙，走一步，响一片。天下每一支军队，脖子上都有一把血锁，钥匙全在他这里。没有人敢走近他三步。' },
+      { if: '!flag.t_gs4', text: '他当着你的面拧了一把。前排一千个亲军扑通倒下，抠着自己的脖子。那是他自己的人，他看都没有看。' },
+      { if: '!flag.t_gs4', speaker: '大元帅', text: '下一把，是你背后那五万人。' },
+      { if: '!flag.t_gs4 && flag.s_locks', text: '他拧了，什么也没有发生。他又拧了一遍。龙令那五万把锁，早就让汊津的铁匠砸光了。罗大勺在你身后打了个响亮的饱嗝。' },
+      { if: '!flag.t_gs4 && !flag.s_locks', text: '你背后，五万人一起捂住了脖子。你动作再快，也快不过他两根手指。' },
+      { if: '!flag.t_gs4 && flag.s_locks', text: '他的脸沉了下来，手滑到了另外两百九十九把上。那是别处的两百九十九支军队，几十万个人，正在吃早饭，什么都不知道。' },
+      { if: '!flag.t_gs4 && flag.s_guard_doubt', text: '亲军里有个老兵喊了起来：“上个月死的那个统领，脖子烂了一个月！他知道！他看着他烂的！”' },
+      { if: '!flag.t_gs4 && flag.s_nine_hundred', text: '桥门外活下来的三百个人走了出来，把九百只空碗，一只一只摆在他的马前面。马不肯往前走了。' },
+      { if: '!flag.t_gs4', text: '六月天，太阳刚出来就晒人。大元帅的领子扣得死紧，汗顺着下巴往下滴，他也不解。' },
+      { if: 'flag.t_gs4', text: '大元帅急了。他把三百把钥匙攥成一把，一起拧了下去。' },
+      { if: 'flag.t_gs4', text: '六万把锁咯吱一声，一起收紧，又一起松开了，掉了一地。他再拧。钥匙变得滚烫，烫得他手心冒烟，他还在拧。' },
+      { if: 'flag.t_gs4', text: '{?flag.gd_s_voice:你冲他摊开手掌，摇了摇头。|你说：“别拧了，它们不听你的了。”}' },
+      { if: 'flag.t_gs4', text: '他从马上滑下来，把钥匙一把一把放进你手里，手抖得钥匙响成一片。放到最后，还剩一把，他攥着不肯给。' },
+      { if: 'flag.t_gs4', text: '你伸手解开了他的领子。' },
+      { if: 'flag.t_gs4', text: '他自己脖子上，也有一把锁。', cls: 'reveal' },
+      { if: 'flag.t_gs4', speaker: '大元帅', text: '上一任给我戴的。他死了，钥匙没有找着。三十一年了，我不敢离开京城一百里。这次出来，我是算着日子走的。' },
+      { if: 'flag.t_gs4 && origin == \'wuhyun\'', text: '你把自己的领子也解开，给他看那道印子。他看了很久，把脸转开了。' },
+      { if: 'flag.t_gs4', text: '锁已经咬进了肉里，周围一圈全是烂的。他离京太远，它正在收紧。' }
+    ],
     choices: [
-      { text: '一个人走过去，伸出手：钥匙', if: '!flag.t_gs4', effects: ['flag t_gs4'], result: ['（待写）'], goto: 'gd_s_04' },
-      { text: '跪下去，给倒下的一千个人一把一把捏开', if: '!flag.t_gs4', effects: ['flag t_gs4', 'world folk +1'], result: ['（待写）'], goto: 'gd_s_04' },
-      { text: '问那六万人：你们想不想戴着', if: '!flag.t_gs4', effects: ['flag t_gs4'], result: ['（待写）'], goto: 'gd_s_04' },
-      { text: '两根手指一捏，替他把脖子上那把也捏开', if: 'flag.t_gs4', result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '叫前排那个刚倒下的兵来替他开', if: 'flag.t_gs4', result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '不开，叫他自己去汊津排队', if: 'flag.t_gs4', result: ['（待写）'], goto: 'gd_s_05' }
+      {
+        text: '一个人走过去，伸出手：钥匙',
+        if: '!flag.t_gs4',
+        effects: ['flag t_gs4'],
+        result: [
+          '{?flag.gd_s_voice:你没有声音，只伸出一只手，朝他走过去。|你说了两个字：“钥匙。”说完就朝他走过去。}',
+          '六万杆长枪对着你，走到哪里，哪里的枪尖就垂了下去。没有人下令，他们的手自己不想举了。你一直走到他马前，三步，两步，一步。三十一年来，没有人离他这么近过。'
+        ],
+        goto: 'gd_s_04'
+      },
+      {
+        text: '跪下去，给倒下的一千个人一把一把捏开',
+        if: '!flag.t_gs4',
+        effects: ['flag t_gs4', 'world folk +1'],
+        result: [
+          { speaker: '大元帅', text: '早跪不就好了。' },
+          '他笑了起来。笑着笑着，不笑了，因为你跪的不是他。你跪在第一个倒下的兵旁边，两根手指一捏，锁开了。然后是第二个。',
+          '你在泥里跪着挪了一千步。你挪过的地方，人一个一个坐了起来，坐起来就去扶旁边的那个。六万人看着，没有一个拦你。'
+        ],
+        goto: 'gd_s_04'
+      },
+      {
+        text: '问那六万人：你们想不想戴着',
+        if: '!flag.t_gs4',
+        effects: ['flag t_gs4'],
+        result: [
+          '{?flag.gd_s_voice:你指指自己的脖子，指指他们。罗大勺捂着嘴，小小声替你问：“他问你们，想不想戴着？”|你的声音不大，六万人都听见了。}',
+          '没有人敢答。风吹着旗子响。',
+          '最小的那个号手，十三四岁，站在最外面一排。他轻轻摇了摇头，摇得比眨眼还轻。六万人都看见了。',
+          '接着，第二个头摇了起来，像风吹过麦田，一直摇到天边。'
+        ],
+        goto: 'gd_s_04'
+      },
+      { text: '两根手指一捏，替他把脖子上那把也捏开', if: 'flag.t_gs4', result: [ '咔的一声，很轻。', '他一屁股坐在地上，两只手摸着自己的脖子，摸了一圈，又摸了一圈，哭得喘不上气。哭完，他站起来往家的方向走了几步，又折了回来。', { speaker: '大元帅', text: '我现在走，不用请示谁？' }, '罗大勺往他手里塞了一个馒头：“不用。你先坐下吃，吃完还有事问你。”' ], goto: 'gd_s_05' },
+      { text: '叫前排那个刚倒下的兵来替他开', if: 'flag.t_gs4', result: [ '那个兵的脖子上还有一圈紫印子。他站在大元帅面前，恨恨地看着他，手攥成了拳头。', '看了很久，他蹲了下去，两只手抓住那把锁，掰得脸都红了，掰开了。', { speaker: '刚倒下的兵', text: '往后别这样了。' }, { speaker: '大元帅', text: '……我现在走，不用请示谁？' }, { speaker: '刚倒下的兵', text: '你问我？我哪知道。我自己也不知道。' } ], goto: 'gd_s_05' },
+      { text: '不开，叫他自己去汊津排队', if: 'flag.t_gs4', result: [ '你抬了抬手，把他连人带马搁在了汊津城门口。那里有四百个铁匠，打锁的是他们，如今砸锁的也是他们，谁来都得排队。', '前面有七百多个小兵，没有一个让他。他捂着脖子站在太阳里，轮到他的时候已经是中午。铁匠一锤子砸开，头也没抬，问他是哪个营的。', { speaker: '大元帅', text: '……没有营了。' }, '他摸着脖子回来找你，问的第一句话是：“我现在走，不用请示谁？”' ], goto: 'gd_s_05' }
     ]
   },
 
@@ -669,7 +1372,7 @@ export const SCENES = {
     id: 'gd_s_05',
     title: '有一把没人领',
     art: 'ev_forge',
-    loc: '圣岛平原',
+    loc: '圣岛平原，河边',
     date: '1751年6月19日',
     first: [
       'flag gd_won',
@@ -684,41 +1387,214 @@ export const SCENES = {
       { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
       { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }
     ],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.t_gs5a', text: '第一个领到钥匙的将军打开自己的锁，转身就扣在了一个俘虏的脖子上。' },
+      { if: '!flag.t_gs5a', text: '吃过午饭，你抬了抬手，把天下三百支军队的将军都接到了河边，三百把钥匙一人一把，叫他们自己开锁，开完扔河里，命令秩序当天散伙。' },
+      { if: '!flag.t_gs5a', text: '你以为最难的是从大元帅手里把钥匙要过来。' },
+      { if: '!flag.t_gs5a', speaker: '将军', text: '他去年杀了我弟弟。我戴了十年，该他戴了。' },
+      { if: '!flag.t_gs5a', text: '俘虏跪在地上，没有求饶。将军的手指搭在钥匙上，再转半圈，这个人就没有了。' },
+      { if: '!flag.t_gs5a', text: '后面二百九十九个将军手里都攥着钥匙，全在看他锁不锁得成。他们每个人，都有一个想锁的人。' },
+      { if: '!flag.t_gs5a', text: '他要是锁成了，天黑以前，三百把锁全会换一个脖子接着锁。你还不能下令。昨天半夜在河里，你刚见识过下令是什么样子。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b', text: '有了第一把，就有第二把。剩下的人两个两个站好，你开我的，我开你的。到了傍晚，满河都是扑通扑通的声音，有个小兵拿锁打水漂，打了七下。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && flag.hansu_dead', text: '龙令那把钥匙，是罗大勺戴着韩肃留下的手套上去领的。他说，这双手该领一把。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b', text: '命令秩序就这么散了。大元帅找老乡买了把锄头，扛在肩上，回家种地去了。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && race == \'hobgoblin\'', text: '他走以前，朝你敬了个礼。你没有回礼，给了他一双草鞋。他问你回家的路怎么走，他忘了。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b', text: '天楼的使者送来一张和约，还是老样子，第九条写着每年九个人。你拿笔把第九条划掉，叫两边坐下重写。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && origin == \'keeper\'', text: '大宦官陆承礼跟着使者来的，双手把你的卖身契举过头顶。走到半路，上面的字一个一个掉在了地上，等走到你面前，他举着的是一张白纸。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && origin == \'hunter\'', text: '{?flag.gd_s_voice:你想喊一声娘，喊不出来，只好踮着脚满场找。后面有人扯了扯你的袖子：“找谁呢？我在你背后站半天了。”|你朝人堆里喊了一声娘。她答应得又快又响：“哎！别喊了，就在你背后！”}' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && origin == \'wuhyun\'', text: '诺里科来找你要那副骡子挽具。她套在自己身上，去拉那两门旧炮，拉到太阳落山，才拉出去二里地。三百个拉过炮的人坐在路边看，没有一个人笑。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && !flag.s_songli', speaker: '诺里科', text: '我去接松莉。她替我在灯里坐了七年，我背她回来。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b && flag.s_songli', text: '诺里科走到粮车旁边。松莉替她在灯里坐了七年，眼睛烧坏了，正裹着毯子抽烟。诺里科蹲下来，说：“上来，我背你去看打水漂。”松莉说，我看不见。诺里科说，那我讲给你听。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b', text: '岑九站在一边，两只手抖着，等人都走开了才过来。他是你师父，灯里那些名字，全是他刻的，连他女儿阿照的也是。' },
+      { if: 'flag.t_gs5a && !flag.t_gs5b', speaker: '岑九', text: '我呢？我该领个什么罪？' },
+      { if: 'flag.t_gs5b', text: '诃利秣一直蹲在桌子下面，尾巴缠着桌腿，以为你把他忘了。' },
+      { if: 'flag.t_gs5b', text: '{?flag.gd_s_voice:你指指他，指指那一堆二十万人吃过的碗。罗大勺立刻懂了。|你判他给二十万人洗碗，洗到有人肯跟他说话为止。}' },
+      { if: 'flag.t_gs5b', speaker: '诃利秣', text: '朕不会洗。' },
+      { if: 'flag.t_gs5b', text: '罗大勺踢过来一只盆。盆比他还大，他扒着盆沿往里看，掉了进去。' },
+      { if: 'flag.t_gs5b', text: '天快黑了。桌上还剩一把钥匙，没有人来领。' },
+      { if: 'flag.t_gs5b', text: '它比别的都旧，柄上刻着天楼高庙的门。那是石座的钥匙。一千六百年，坐上去的人就是让它锁在里面，烧到死为止。' },
+      { if: 'flag.t_gs5b', text: '阿照也是。她替你坐上去的，坐了三年。' },
+      { if: 'flag.t_gs5b', text: '你把它拿在手里，它不重，凉得扎手。' }
+    ],
     choices: [
-      { text: '把锁扣在自己脖子上，钥匙塞给他：来，锁我', if: '!flag.t_gs5a', effects: ['flag t_gs5a'], result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '问那个俘虏：他弟弟死的时候，你在不在旁边', if: '!flag.t_gs5a', effects: ['flag t_gs5a'], result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '请大元帅过来说一句话', if: '!flag.t_gs5a', effects: ['flag t_gs5a'], result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '给岑九一把刮刀，叫他把石头上的名字刮干净', if: 'flag.t_gs5a && !flag.t_gs5b', effects: ['flag t_gs5b'], result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '给岑九一只碗，叫他先吃饭', if: 'flag.t_gs5a && !flag.t_gs5b', effects: ['flag t_gs5b'], result: ['（待写）'], goto: 'gd_s_05' },
-      { text: '自己掰断最后那把钥匙', if: 'flag.t_gs5b', effects: ['flag azhao_goodbye'], result: ['（待写）'], goto: 'gd_s_end' },
-      { text: '把钥匙递给岑九，让他掰', if: 'flag.t_gs5b', effects: ['flag azhao_goodbye'], result: ['（待写）'], goto: 'gd_s_end' },
-      { text: '把钥匙放在凿子旁边，等一等', if: 'flag.t_gs5b', effects: ['flag azhao_goodbye'], result: ['（待写）'], goto: 'gd_s_end' }
+      {
+        text: '把锁扣在自己脖子上，钥匙塞给他：来，锁我',
+        if: '!flag.t_gs5a',
+        effects: ['flag t_gs5a'],
+        result: [
+          '你从俘虏脖子上把锁捏下来，扣在自己脖子上，把钥匙塞回将军手里。',
+          '{?flag.gd_s_voice:你指指钥匙，指指自己的脖子，冲他点头。|你说：“来。转半圈就行。”}',
+          '将军的手抖得钥匙直响。他张着嘴，憋了很久，憋出来一句话。',
+          { speaker: '将军', text: '我就想让我弟弟回来。' },
+          '{?flag.gd_s_voice:你摇了摇头。这个你办不到。|你说：“这个我办不到。”}',
+          '他一边哭，一边把锁从你脖子上打开，抡圆了胳膊，扔进了河里。'
+        ],
+        goto: 'gd_s_05'
+      },
+      {
+        text: '问那个俘虏：他弟弟死的时候，你在不在旁边',
+        if: '!flag.t_gs5a',
+        effects: ['flag t_gs5a'],
+        result: [
+          '{?flag.gd_s_voice:你比划了半天，罗大勺才看明白，蹲下去替你问了。|俘虏低着头，盯着地上的土。}',
+          { speaker: '俘虏', text: '在。他说冷，我把袄子给他盖上了。' },
+          '将军愣住了。弟弟抬回来的时候，身上盖着一件别人的旧袄子，领口缝着一块蓝布。他留了一年，一直不知道是谁的。',
+          { speaker: '将军', text: '领口上那块蓝布……' },
+          { speaker: '俘虏', text: '我娘缝的。' },
+          '将军把锁打开，扔进了河里。过了一会儿，他把自己的外套脱下来，扔在俘虏身上，走开了。'
+        ],
+        goto: 'gd_s_05'
+      },
+      {
+        text: '请大元帅过来说一句话',
+        if: '!flag.t_gs5a',
+        effects: ['flag t_gs5a'],
+        result: [
+          '大元帅嘴里还嚼着馒头。他走过来，站到将军面前，把领子扯开，让他看那一圈烂肉。',
+          { speaker: '大元帅', text: '我手里有过三百把钥匙，自己也戴了三十一年。没有睡过一个整觉。' },
+          { speaker: '将军', text: '……怕什么？' },
+          { speaker: '大元帅', text: '怕有人也有一把。' },
+          '将军看了看自己手里的钥匙，像看见了一条蛇。他把锁打开，连钥匙一起扔进了河里。'
+        ],
+        goto: 'gd_s_05'
+      },
+      {
+        text: '给岑九一把刮刀，叫他把石头上的名字刮干净',
+        if: 'flag.t_gs5a && !flag.t_gs5b',
+        effects: ['flag t_gs5b'],
+        result: [
+          '岑九接过刮刀，在手里翻了个面。他刻了一辈子字，没有刮过字。',
+          { speaker: '岑九', text: '刮干净，得好几年。' },
+          '{?flag.gd_s_voice:你伸出一只手，拍了拍他的肩膀，又指了指锅。|你说：“刮你的。饭给你留着。”}',
+          { speaker: '岑九', text: '……别留软的。' },
+          '他把刮刀别在腰上，手还在抖，人倒是站直了。'
+        ],
+        goto: 'gd_s_05'
+      },
+      {
+        text: '给岑九一只碗，叫他先吃饭',
+        if: 'flag.t_gs5a && !flag.t_gs5b',
+        effects: ['flag t_gs5b'],
+        result: [
+          '他捧着碗，不敢坐。',
+          { speaker: '岑九', text: '你没听清楚？那些名字是我刻的！' },
+          '{?flag.gd_s_voice:你把他按在凳子上，往他碗里夹了一块肉。|你说：“听清楚了。先吃饭。”}',
+          '他低头扒了一口，嚼着嚼着，眼泪掉进了碗里。他骂了一句：“咸了。”罗大勺说没放盐。'
+        ],
+        goto: 'gd_s_05'
+      },
+      {
+        text: '自己掰断最后那把钥匙',
+        if: 'flag.t_gs5b',
+        effects: ['flag azhao_goodbye'],
+        result: ['你两只手一用力。它撑了一会儿，咔的一声断了。', '脚下的地跳了一下。三百里外，天楼高庙那把石座，从中间裂成了两半。守在门口的庙兵说，裂开的时候，里面吹出来一股风，是热的，有饭味。'],
+        goto: 'gd_s_05b'
+      },
+      {
+        text: '把钥匙递给岑九，让他掰',
+        if: 'flag.t_gs5b',
+        effects: ['flag azhao_goodbye'],
+        result: ['岑九看着钥匙，又看看你，把两只手在裤子上擦了擦。', '他的手没有抖。阿照坐上去那天起，这是三年来第一次。他掰断了，又把两截合在一起，再掰了一次。', '脚下的地跳了一下。三百里外，天楼高庙那把石座，从中间裂成了两半。'],
+        goto: 'gd_s_05b'
+      },
+      {
+        text: '把钥匙放在凿子旁边，等一等',
+        if: 'flag.t_gs5b',
+        effects: ['flag azhao_goodbye'],
+        result: [
+          '阿照留给你的那把凿子，跟钥匙并排躺在桌上。你等着，谁也没有动它。',
+          '凿子自己跳了起来，照着钥匙就是一下，没有敲断。它气得又跳起来，当，当，当，把钥匙敲成了两截，还多敲了两下。',
+          '脚下的地跳了一下。三百里外，天楼高庙那把石座，从中间裂成了两半。'
+        ],
+        goto: 'gd_s_05b'
+      }
+    ]
+  },
+
+  gd_s_05b: {
+    id: 'gd_s_05b',
+    title: '明天吃什么',
+    loc: '圣岛平原，河边',
+    date: '1751年6月19日夜',
+    text: [
+      '石座一裂，桌上的凿子响了。两长一短。你认得，阿照在灯里敲了三年，敲的就是这个，意思是：我在。',
+      { if: 'flag.azhao_wall', text: '以前她敲，声音都是从庙墙里传来的，隔着一层石头。这次没有隔着。' },
+      { if: 'flag.azhao_river', text: '以前她敲，声音都是从河里来的，带着水泡。这次是干的，很清楚。' },
+      '岑九手里的筷子掉了。他不敢抬头，盯着桌子问：“谁在敲？”',
+      { text: '阿照：总算有人把门拆了。', cls: 'blow' },
+      '一团蓝色的光停在桌子上，只有灯笼那么大。它先去看了看锅，又去看了看碗，好像肚子很饿。',
+      { speaker: '阿照', text: '明天吃什么？' },
+      { speaker: '罗大勺', text: '面。' },
+      { speaker: '阿照', text: '三年了，我就想吃口面。' },
+      { if: 'flag.azhao_vow', text: '光又飘到你面前。“你答应过我，要亲手把庙打开。”她说，“算你说话算话。”' },
+      '她吃不上了，你们都知道，她自己也知道。光正在一点一点变淡。'
+    ],
+    choices: [
+      { text: '给她摆一双筷子，盛一碗汤', result: [ '汤冒着热气。那团光凑过去，待了很久，热气从中间穿了过去。', { speaker: '阿照', text: '咸了。' }, { speaker: '岑九', text: '我就说咸了！' }, { speaker: '罗大勺', text: '我真没放盐！' }, '三个人吵了起来。吵着吵着，少了一个声音。', '罗大勺站了一会儿，走到大元帅空出来的帐篷前面，贴了一张纸，字很丑：明天吃面。' ], goto: 'gd_s_end' },
+      { text: '{?flag.gd_s_voice:拿凿子敲回去：两长一短|问她：你有什么话要跟你爹说}', result: [ '{?flag.gd_s_voice:你说不了话，拿凿子敲了两长一短。光晃了晃，像在笑，然后飘到了岑九跟前。|光飘到了岑九跟前，停在他鼻子前面。}', { speaker: '阿照', text: '爹，名字刻得挺好看的。下次刻个别的。' }, '岑九张着嘴，点头，一直点头，说不出话来。等他终于说出一个“好”字，面前已经没有东西了。', '罗大勺站了一会儿，走到大元帅空出来的帐篷前面，贴了一张纸，字很丑：明天吃面。' ], goto: 'gd_s_end' },
+      { text: '把手伸过去，让她握一下', result: [ '光落在你手心里，热的，像刚出锅的馒头。', { speaker: '阿照', text: '你手怎么这么凉？当神也得穿衣服啊。' }, '她在你手里待了一小会儿，越来越轻。你一直没有动，等你觉得手心又凉了，才把手合上。', '罗大勺站了一会儿，走到大元帅空出来的帐篷前面，贴了一张纸，字很丑：明天吃面。' ], goto: 'gd_s_end' }
     ]
   },
 
   gd_s_end: {
     id: 'gd_s_end',
-    title: '交钥匙',
+    title: '排队',
     chapter: '结局 · 交钥匙',
     art: 'ev_ogre_feast',
     loc: '圣岛',
     date: '1751年以后',
     first: ['flag fin_s', 'flag fin_gd_s', 'quest q_main done', 'quest q_steel done'],
-    text: ['（待写）'],
+    text: [
+      '命令秩序的大元帅把三百把血锁的钥匙一把一把放在你手里，手抖得钥匙响成一片。当天，每一支军队自己开了自己的锁，命令秩序散了伙，大元帅第一个回家种地。',
+      '1706年打起来的那场仗停在1751年6月19日，史书上那三十二年大乱从头到尾没有了，鬼居不用等到1768年就自己做了主。',
+      '最后一把钥匙断的时候，天楼的石座也跟着裂了。罗大勺在大元帅的帐篷上贴了一张纸：明天吃面。',
+      { if: 'origin == \'keeper\'', text: '天下所有的卖身契在同一刻变成了白纸。有个小孩拿到一张，折了只青蛙。' },
+      { if: 'origin == \'hunter\'', text: '你的坟还在南禾村，空的，村里人问要不要平掉。你说留着，在碑上添了几个字：此人未死，喊一声就答应。你娘每天都去喊一声。' },
+      { if: 'origin == \'wuhyun\'', text: '没有人记得通敌那件事了，连册子也找不到。只有诺里科记得，她把那副骡子挽具挂在自己床头，说这是她的，不还你了。' },
+      '第二天中午，你去吃面，前面排了四千个人，没有一个肯让你。',
+      '前天这四千个人还隔着河架炮。今天龙令的兵和天楼的兵排成一条队，吵的是面里该不该放醋。沈砚和贝兰排在你前面，白苇已经钻到最前面去了，又让人拎着领子送了回来。',
+      { speaker: '贝兰', text: '你不是神吗？你变一碗出来。' },
+      '有个庙兵想插队，被骂得缩着脖子走了回去。你往前挪了一步，前面的人回头，看见是你。',
+      '他看了你一眼，把头转了回去，接着跟人聊天。',
+      { text: '没有人跪，也没有人让。', cls: 'blow' },
+      '你站在原地，自己乐了半天。',
+      { if: 'flag.gd_s_joke', text: '前面有人在讲你那句蠢话：“他说，月亮是他前天煎的饼。”讲错了，听的人照样笑。' },
+      { if: 'flag.gd_s_beg', text: '排在你前面的就是那个腰疼的老汉。他扶着腰，跟左右的人说：“前天夜里神求我洗碗，我没去。”说了四遍了。' },
+      { if: '!flag.gd_s_beg', text: '排在你前面的是个老汉，腰疼，扶着腰直哼哼。' },
+      { if: 'flag.gd_s_voice', text: '罗大勺喊了一声“面好了”，用的是你的嗓子。四千个人唰地坐下了。他急得直打自己的嘴，小声说：“站着，都站着，算我求你们了。”' },
+      { if: '!flag.hansu_dead', text: '韩肃端着碗从你身边走过，看看你前面的队，又看看你，很慢地喝了一口汤。' },
+      '罗大勺只和了三千个人的面。你数了数，自己是第四千零一个。'
+    ],
     choices: [
-      { text: '跟着队伍往前挪一步', result: ['（待写）'], goto: 'gd_s_end_b' },
-      { text: '告诉前面腰疼的老汉：你先', result: ['（待写）'], goto: 'gd_s_end_b' },
-      { text: '去后厨帮诺里科端碗', result: ['（待写）'], goto: 'gd_s_end_b' }
+      { text: '跟着队伍往前挪一步', result: [ '你挪了一步，过一会儿，又挪了一步。太阳很好，前面的人聊起了今年的麦子。', '有个龙令的兵问旁边那个庙兵：“你家几口人？”庙兵说五口。龙令的兵想了想，说：“去年我的炮，打的就是你们村那个方向。”庙兵说：“打歪了，打死了一头猪。”两个人都没有再讲话。过了一会儿，庙兵把自己的醋递了过去。' ], goto: 'gd_s_end_b' },
+      { text: '告诉前面腰疼的老汉：你先', result: [ '老汉回过头，很奇怪地看着你。', { speaker: '老汉', text: '我本来就在你前面。' }, '你想了想，是这样。老汉也想了想，觉得你这个人还不错，从怀里摸出半块饼，掰给你一半。', { speaker: '老汉', text: '垫垫。看你这样子，今天是吃不上了。' } ], goto: 'gd_s_end_b' },
+      { text: '去后厨帮诺里科端碗', result: [ '诺里科系着围裙，一只手端四碗，走得飞快，汤一滴没有洒。她看见你，用下巴指了指灶台。', { speaker: '诺里科', text: '来了就端，别站着。那边三桌，有一碗不要葱。' }, '你端错了。不要葱的那位指着你骂了三句。诺里科在旁边听着，听完了，难得地笑了笑。', { speaker: '诺里科', text: '你也有今天。' } ], goto: 'gd_s_end_b' }
     ]
   },
 
   gd_s_end_b: {
     id: 'gd_s_end_b',
-    title: '交钥匙',
+    title: '明天早点来',
     loc: '圣岛',
-    date: '1751年以后',
-    text: ['（待写）'],
+    date: '1751年夏天，和以后的许多年',
+    text: [
+      '大元帅的帐篷后来没有拆，一直是饭铺。',
+      '帐篷漏雨，大家凑钱换了瓦顶。换瓦那天，有人从梁上翻出一张发黄的军令，写着：不听令者斩。罗大勺拿它垫了桌脚，那张桌子从此不晃了。',
+      { if: 'flag.s_songli', text: '松莉的眼睛一直没有好。诺里科走到哪里都背着她，一边走一边讲看见了什么，讲得很差。松莉说：“你就会说挺大的，挺多的。”七年没有听人讲过话，她天天嫌，天天听。' },
+      { if: '!flag.s_songli', text: '松莉是诺里科背回来的，背了三百里。到饭铺门口，松莉在她背上醒了，闻了闻，说：“面坨了。”她在灯里坐了七年，回来说的第一句话是这个。' },
+      { if: 'flag.gd_s_noriko', text: '诺里科接着管五万人的饭。她还是每天出去问大家想吃什么，本子写满了一百多本。问到老，还是最恨别人说随便。' },
+      { if: 'flag.gd_s_dashao', text: '帅印归了罗大勺，他真的拿来砸蒜。有一年京里的收藏家出一千两银子买，他闻了闻，说不卖，味道进去了。' },
+      '岑九嫌面煮得软，天天来骂，天天来吃。骂了十一年，有一天没有来。罗大勺端着一碗硬的，给他送到了床前。他尝了一口，说：“这还差不多。”',
+      '贝兰把河滩上的旧炮都要走了，说打井用。白苇替他看着火药，看丢了三桶，后来过年的时候，天上多了很多好看的东西。',
+      '沈砚写了一本书，讲这两天的事。写到你的时候，他写“神曰”，写了又划掉，改成“那个人说”。',
+      '希纳加回鬼居去了。临走的时候他来跟你告辞，站了一会儿，问你有没有什么吩咐。你摇头。他点点头，走出去很远，又跑回来，说他就是想听听没有吩咐是什么样子。',
+      { if: 'is.immortal', text: '你没有老。罗大勺的重孙也掌勺了，长得跟他一样胖，脾气也一样。你隔些年就去一次，照样排队，照样没有人让。' },
+      { if: '!is.immortal', text: '你后来老了，腰也疼了。有个年轻人回头看见你，说老人家你先。你想起了一些事，笑了半天，说不用，我排着。' },
+      '不过那都是后来的事。',
+      '1751年6月20日，太阳偏西，队伍挪到了头，前面终于没有人了。你把碗伸过去。',
+      '锅空了。',
+      '罗大勺看看锅，看看你，拿勺子敲了敲锅沿：“明天早点来。”'
+    ],
     ending: 'hand_over_keys'
   }
 };

@@ -4,9 +4,9 @@
 const WAGON = {
   title: '坡顶的马车',
   enemies: [
-    { id: 'link_officer', name: '里安的军官', hpMult: 1.3 },
-    { id: 'link_officer', name: '押车的副官' },
-    { id: 'royal_fusilier', n: 3 },
+    { id: 'link_officer_vet', name: '里安的军官', hpMult: 1.3 },
+    { id: 'link_officer_vet', name: '押车的副官' },
+    { id: 'royal_fusilier_vet', n: 3 },
   ],
   specials: [
     {
@@ -62,9 +62,9 @@ const WAGON = {
 const BATTERY = {
   title: '炮台台阶',
   enemies: [
-    { id: 'link_officer', name: '里安的亲信', hpMult: 1.4 },
-    { id: 'link_officer', name: '炮台军官' },
-    { id: 'royal_fusilier', n: 4 },
+    { id: 'link_officer_vet', name: '里安的亲信', hpMult: 1.4 },
+    { id: 'link_officer_vet', name: '炮台军官' },
+    { id: 'royal_fusilier_vet', n: 4 },
   ],
   allies: [{ id: 'ludan', name: '鲁丹' }],
   specials: [

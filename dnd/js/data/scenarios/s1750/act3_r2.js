@@ -508,7 +508,7 @@ export const SCENES = {
             '你踩着金子走到跋多面前，把脖子伸给全广场看。没有一个街坊动。人堆里钻出来三个生面孔，是跋多从外地雇的刀手。',
             { speaker: '领头的刀手', text: '四十万。哥几个下半辈子都有了。' },
           ],
-          enemies: [{ id: 's1750_hired_blade', n: 3, hpMult: 2 }],
+          enemies: [{ id: 's1750_blade_vet', n: 3 }],
           fleeable: false,
           specials: [
             {
@@ -545,7 +545,7 @@ export const SCENES = {
           combat: {
             title: '来领赏的刀手',
             intro: ['领头的刀手拿袖子擦了擦刀，跟你商量：“站着别动，我手快，不疼。四十万，哥几个下半辈子都有了。”'],
-            enemies: [{ id: 's1750_hired_blade', n: 3, hpMult: 2 }],
+            enemies: [{ id: 's1750_blade_vet', n: 3 }],
             fleeable: false,
             specials: [
               {
@@ -1022,7 +1022,7 @@ export const SCENES = {
             '你跳上拖船的甲板。院监举起斧头，嘴里念的是玫瑰院墙上刷的规矩。',
             { speaker: '院监', text: '不许哭！不许笑！不许唱歌！' },
           ],
-          enemies: [{ id: 's1750_ward_mage', name: '玫瑰院院监', hpMult: 1.8 }, { id: 's1750_company_marine', n: 3, hpMult: 1.8 }],
+          enemies: [{ id: 's1750_ward_mage', name: '玫瑰院院监', hpMult: 1.8 }, { id: 's1750_marine_vet', n: 3 }],
           fleeable: false,
           specials: [
             {
@@ -1599,7 +1599,7 @@ export const SCENES = {
             { speaker: '维尔', text: '一分钟了。你们站的地方，我量过，正好在炮口上。' },
             '他把烟叼在嘴里，两只手各抽出一把短枪。',
           ],
-          enemies: [{ id: 's1750_vell', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2 }],
+          enemies: [{ id: 's1750_vell', hpMult: 1.5 }, { id: 's1750_marine_vet', n: 2 }],
           fleeable: false,
           specials: [
             {

@@ -284,7 +284,7 @@ export const SCENES = {
             { if: '!flag.jahid_stabbed', speaker: '贾希德', text: '别留手。我教出来的人，不许留手。' },
             { if: 'flag.jahid_wound_seen', text: '他肚子上那道一百年没长拢的口子露在外面，他没有遮。' },
           ],
-          enemies: [{ id: 's1551_jahid_3', hpMult: 0.5 }],
+          enemies: [{ id: 's1551_jahid_3', hpMult: 0.36 }],
           noAwe: true,
           beats: [
             {

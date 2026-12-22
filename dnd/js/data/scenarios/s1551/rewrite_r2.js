@@ -61,7 +61,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 3, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 3, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 3, name: '须摩提的农民' }
@@ -170,7 +170,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 3, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 3, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 3, name: '须摩提的农民' }
@@ -272,7 +272,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 2, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 2, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 2, name: '须摩提的农民' }
@@ -382,7 +382,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 2, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 2, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 2, name: '须摩提的农民' }
@@ -481,7 +481,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。你又抡起了鼓槌。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 3, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 3, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 2, name: '须摩提的农民' }
@@ -579,7 +579,7 @@ export const SCENES = {
             '你：他还欠着他们工钱呢。你又抡起了鼓槌。'
           ],
           enemies: [
-            { id: 's1551_rider', n: 3, name: '军团骑兵' }
+            { id: 's1551_rider', hpMult: 1.7, n: 3, name: '军团骑兵' }
           ],
           allies: [
             { id: 'village_militia', n: 2, name: '须摩提的农民' }
@@ -1021,8 +1021,8 @@ export const SCENES = {
               { if: 'flag.ask_pity', text: '他朝那三千个老兵看了一眼，声音低了下去：“她当着他们的面说破了。你看看老营长的脸，你让我怎么跟他说？”' }
             ],
             enemies: [
-              { id: 's1551_jahid_2' },
-              { id: 's1551_rider', name: '军团骑兵' }
+              { id: 's1551_jahid_2', hpMult: 0.75 },
+              { id: 's1551_rider', hpMult: 1.7, name: '军团骑兵' }
             ],
             noAwe: true,
             specials: [
@@ -1107,8 +1107,8 @@ export const SCENES = {
               { if: 'flag.ask_pity', text: '他朝那三千个老兵看了一眼，声音低了下去：“她当着他们的面说破了。你看看老营长的脸，你让我怎么跟他说？”' }
             ],
             enemies: [
-              { id: 's1551_jahid_2' },
-              { id: 's1551_rider', name: '军团骑兵' }
+              { id: 's1551_jahid_2', hpMult: 0.75 },
+              { id: 's1551_rider', hpMult: 1.7, name: '军团骑兵' }
             ],
             noAwe: true,
             specials: [
@@ -1190,8 +1190,8 @@ export const SCENES = {
             { if: 'flag.ask_pity', text: '他朝那三千个老兵看了一眼，声音低了下去：“她当着他们的面说破了。你看看老营长的脸，你让我怎么跟他说？”' }
           ],
           enemies: [
-            { id: 's1551_jahid_2' },
-            { id: 's1551_rider', n: 2, name: '军团骑兵' }
+            { id: 's1551_jahid_2', hpMult: 0.75 },
+            { id: 's1551_rider', hpMult: 1.7, n: 2, name: '军团骑兵' }
           ],
           noAwe: true,
           specials: [
@@ -1270,7 +1270,7 @@ export const SCENES = {
             { if: '!flag.ask_pity', text: '他朝那三千个老兵看了一眼，声音低了下去：“他们到今天还不知道自己早就死了。”' },
             { if: 'flag.ask_pity', text: '他朝那三千个老兵看了一眼，声音低了下去：“她当着他们的面说破了。你看看老营长的脸，你让我怎么跟他说？”' }
           ],
-          enemies: [{ id: 's1551_jahid_2' }],
+          enemies: [{ id: 's1551_jahid_2', hpMult: 0.75 }],
           noAwe: true,
           specials: [
             {

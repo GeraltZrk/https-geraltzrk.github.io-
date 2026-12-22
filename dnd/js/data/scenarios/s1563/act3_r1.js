@@ -565,7 +565,7 @@ a3b_04: {
           '瓦片在脚下一片一片往河里滑。河防队长把毯子一甩，抄起长枪，先看看你，再看看越来越远的岸。',
           { speaker: '河防队长', text: '这楼归我守！它走到哪里，我守到哪里！' },
         ],
-        enemies: [{ id: 's1563_river_guard', n: 2 }, { id: 'crossbowman', n: 2 }],
+        enemies: [{ id: 's1563_river_guard', n: 2, hpMult: 1.3 }, { id: 'crossbowman', n: 2, hpMult: 1.3 }],
         specials: [
           {
             id: 'sp1',
@@ -633,7 +633,7 @@ a3b_04: {
             '河防兵一边跑一边往外看，岸越来越远，警钟也越来越小，已经没有人听得见了。',
             { speaker: '河防队长', text: '把楼给我停下！停下！' },
           ],
-          enemies: [{ id: 's1563_river_guard', n: 2 }, { id: 'crossbowman', n: 3 }],
+          enemies: [{ id: 's1563_river_guard', n: 2, hpMult: 1.3 }, { id: 'crossbowman', n: 3, hpMult: 1.3 }],
           specials: [
             {
               id: 'sp1',
@@ -1584,7 +1584,7 @@ f_b_01: {
           { speaker: '哈根', text: '我砍了二十二年人，没砍错过一个。砍门还是第一次。这个活儿我干。' },
           '他往手心吐了口唾沫。斧子落下去，半尺厚的门板裂开一道缝，缝里伸出来四支长枪。',
         ],
-        enemies: [{ id: 's1563_gate_guard', n: 3 }, { id: 's1563_river_guard' }],
+        enemies: [{ id: 's1563_gate_guard', n: 3, hpMult: 1.5 }, { id: 's1563_river_guard', hpMult: 1.7 }],
         allies: [{ id: 's1563_old_blade', name: '哈根' }],
         specials: [
           {
@@ -1752,7 +1752,7 @@ f_b_02: {
           { speaker: '凯德', text: '你说的是实话。我倒希望你骗我。' },
           '他把刀拔了出来。刀很旧，刃磨得只剩下一条线。',
         ],
-        enemies: [{ id: 's1563_kayd' }, { id: 's1563_old_blade' }],
+        enemies: [{ id: 's1563_kayd', hpMult: 1.6 }, { id: 's1563_old_blade', hpMult: 1.5 }],
         fleeable: false,
         beats: [
           {
@@ -1992,7 +1992,7 @@ f_b_03: {
           '他坐下了。三年的觉一起涌上来，他的眼皮往下掉。紧接着牙顶破了嘴唇，一颗，两颗，满嘴都是。',
           '他撑着扶手想站起来，椅子跟着他一起离了地。他低头看看，干脆连人带椅子抡了过来。',
         ],
-        enemies: [{ id: 's1563_cala' }, { id: 's1563_gate_guard', n: 2 }],
+        enemies: [{ id: 's1563_cala', hpMult: 0.85 }, { id: 's1563_gate_guard', n: 2, hpMult: 0.8 }],
         specials: [
           {
             id: 'sp1',

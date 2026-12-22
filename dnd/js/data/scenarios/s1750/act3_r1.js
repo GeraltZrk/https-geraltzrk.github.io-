@@ -619,8 +619,8 @@ export const SCENES = {
               { speaker: '司仪', text: '吉时不能停！奏乐！接着奏乐！' },
             ],
             enemies: [
-              { id: 's1750_company_marine', n: 4 },
-              { id: 's1750_deck_gunner' },
+              { id: 's1750_company_marine', n: 4, hpMult: 1.8 },
+              { id: 's1750_deck_gunner', hpMult: 1.8 },
             ],
             specials: [
               {
@@ -725,8 +725,8 @@ export const SCENES = {
               { speaker: '司仪', text: '吉时不能停！奏乐！接着奏乐！' },
             ],
             enemies: [
-              { id: 's1750_company_marine', n: 4 },
-              { id: 's1750_deck_gunner' },
+              { id: 's1750_company_marine', n: 4, hpMult: 1.8 },
+              { id: 's1750_deck_gunner', hpMult: 1.8 },
             ],
             specials: [
               {
@@ -1080,8 +1080,8 @@ export const SCENES = {
             { if: 'flag.c_envoy_purse', text: '一月里你当众戳穿过他偷金子，金币从破口袋里撒了一地。他低头去看口袋，假发掉进了海里。' },
           ],
           enemies: [
-            { id: 's1750_royal_guard', n: 4 },
-            { id: 's1750_deck_gunner', name: '王室炮手' },
+            { id: 's1750_royal_vet', n: 4, hpMult: 0.7 },
+            { id: 's1750_gunner_vet', name: '王室炮手' },
           ],
           specials: [
             {
@@ -1170,8 +1170,8 @@ export const SCENES = {
               { if: 'flag.c_envoy_purse', text: '一月里你当众戳穿过他偷金子，金币从破口袋里撒了一地。他低头去看口袋，假发掉进了海里。' },
             ],
             enemies: [
-              { id: 's1750_royal_guard', n: 4 },
-              { id: 's1750_deck_gunner', name: '王室炮手' },
+              { id: 's1750_royal_vet', n: 4, hpMult: 0.7 },
+              { id: 's1750_gunner_vet', name: '王室炮手' },
             ],
             specials: [
               {
@@ -1260,8 +1260,8 @@ export const SCENES = {
               { if: 'flag.c_envoy_purse', text: '一月里你当众戳穿过他偷金子，金币从破口袋里撒了一地。他低头去看口袋，假发掉进了海里。' },
             ],
             enemies: [
-              { id: 's1750_royal_guard', n: 4 },
-              { id: 's1750_deck_gunner', name: '王室炮手' },
+              { id: 's1750_royal_vet', n: 4, hpMult: 0.7 },
+              { id: 's1750_gunner_vet', name: '王室炮手' },
             ],
             specials: [
               {
@@ -1389,7 +1389,7 @@ export const SCENES = {
             { if: 'flag.c_envoy_purse', speaker: '你', text: '口袋缝好了没有？' },
             { if: 'flag.c_envoy_purse', text: '一月里你当众戳穿过他偷金子，金币从破口袋里撒了一地。他低头去看口袋，假发掉进了海里。' },
           ],
-          enemies: [{ id: 's1750_royal_guard', n: 2 }],
+          enemies: [{ id: 's1750_royal_vet', n: 2, hpMult: 0.7 }],
           specials: [
             {
               id: 'ghost',
@@ -1476,8 +1476,8 @@ export const SCENES = {
             { if: 'flag.c_envoy_purse', text: '一月里你当众戳穿过他偷金子，金币从破口袋里撒了一地。他低头去看口袋，假发掉进了海里。' },
           ],
           enemies: [
-            { id: 's1750_royal_guard', n: 4 },
-            { id: 's1750_deck_gunner', name: '王室炮手' },
+            { id: 's1750_royal_vet', n: 4, hpMult: 0.7 },
+            { id: 's1750_gunner_vet', name: '王室炮手' },
           ],
           specials: [
             {
@@ -1713,10 +1713,10 @@ export const SCENES = {
     title: '笑着跑',
     loc: '全城的街上',
     date: '1751年2月27日正午前一刻钟',
-    first: ['companion +celine', 'unflag celine_left', 'flag c_wine_known'],
+    first: ['companion +celine', { if: 'flag.celine_left', then: ['unflag celine_left', 'flag a3c_07_back'] }, 'flag c_wine_known'],
     text: [
       '一个新郎打了个酒嗝，整条街的灯笼一起晃了起来。',
-      { if: 'flag.celine_left', text: '塞莉娜拽住你的袖子。她走的那天把你骂得狗血淋头，今天是自己回来的。' },
+      { if: 'flag.a3c_07_back', text: '塞莉娜拽住你的袖子。她走的那天把你骂得狗血淋头，今天是自己回来的。' },
       { speaker: '塞莉娜', text: '酒里是我家的药。喝过的人一受惊就起风，有一个人先怕，满街的人跟着怕。四百桶，已经喝下去了。' },
       '离全城大婚还有四天，满街都是提前喝喜酒的新人。你转身就要跑。',
       { speaker: '玛丽安', text: '笑。别跑。你一跑，他们就慌。' },
@@ -1966,7 +1966,7 @@ export const SCENES = {
           combat: {
             title: '她的四个奴兵',
             intro: '玛丽安往后挪了挪椅子，把茶壶抱在怀里：“轻一点，这把壶是借的。”四杆长枪一起捅了过来。',
-            enemies: [{ id: 's1750_bond_guard', n: 4 }],
+            enemies: [{ id: 's1750_bond_vet', n: 4, hpMult: 0.8 }],
             specials: [
               {
                 id: 'wages',
@@ -2124,7 +2124,7 @@ export const SCENES = {
           combat: {
             title: '她的四个奴兵',
             intro: '伊薇特一椅子抡在第一个奴兵头上，冲你喊：“这一下算我赔你的！”剩下的枪一起捅了过来。',
-            enemies: [{ id: 's1750_bond_guard', n: 4 }],
+            enemies: [{ id: 's1750_bond_vet', n: 4, hpMult: 0.8 }],
             specials: [
               {
                 id: 'wages',

@@ -703,7 +703,7 @@ export const SCENES = {
             { speaker: '你', text: '那先射我。' },
             { if: "class == 'monk'", text: '你闭上了眼睛，跟她一样用耳朵打。她听出来了：“你跟谁学的？”' },
           ],
-          enemies: [{ id: 's1551_ariathra_2' }],
+          enemies: [{ id: 's1551_ariathra_2', hpMult: 0.65 }],
           noAwe: true,
           specials: [
             {
@@ -788,7 +788,7 @@ export const SCENES = {
         combat: {
           title: '往左三步',
           intro: ['你撞在她身上，两个人一起滚下沙坡。她先爬起来，退开几步，弓弦又绷紧了。', { speaker: '阿莉亚斯拉', text: '他叫错了我一辈子！那也是我爹！' }],
-          enemies: [{ id: 's1551_ariathra_2' }],
+          enemies: [{ id: 's1551_ariathra_2', hpMult: 0.65 }],
           noAwe: true,
           specials: [
             {
@@ -872,7 +872,7 @@ export const SCENES = {
         combat: {
           title: '往左三步',
           intro: ['她喊完这一句，声音就哑了。你顺着哭腔摸过去，听见她又抽出了一支箭。', { speaker: '阿莉亚斯拉', text: '别过来。求你了，别过来。' }],
-          enemies: [{ id: 's1551_ariathra_2' }],
+          enemies: [{ id: 's1551_ariathra_2', hpMult: 0.65 }],
           noAwe: true,
           specials: [
             {
@@ -959,7 +959,7 @@ export const SCENES = {
         combat: {
           title: '往左三步',
           intro: ['那页信上多了一个洞，风从洞里漏过来。你离她越来越近，近得能听见她把牙咬得咯咯响。', { speaker: '阿莉亚斯拉', text: '站住！再走一步，下一箭是喉咙！' }],
-          enemies: [{ id: 's1551_ariathra_2' }],
+          enemies: [{ id: 's1551_ariathra_2', hpMult: 0.65 }],
           noAwe: true,
           specials: [
             {

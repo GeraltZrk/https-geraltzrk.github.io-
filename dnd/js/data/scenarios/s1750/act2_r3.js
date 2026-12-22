@@ -81,7 +81,7 @@ export const SCENES = {
             '石头把绳子扔给旁边的人，捋起了袖子。',
             { speaker: '石头', text: '打赢了，这事不提了。打输了，你自己把两只手伸出来。' },
           ],
-          enemies: [{ id: 's1750_dock_thug', name: '石头' }, { id: 's1750_dock_thug', name: '水手', n: 2 }],
+          enemies: [{ id: 's1750_dock_thug', name: '石头', hpMult: 1.6 }, { id: 's1750_dock_thug', name: '水手', n: 2, hpMult: 1.6 }],
           specials: [
             {
               id: 'pull_rope', name: '抽掉他们脚下的缆绳', desc: '三个人正踩在一圈缆绳上，用力一拽，全都得躺下。',
@@ -665,7 +665,7 @@ export const SCENES = {
               '运书船上的人先看见了天上那一片翅膀，敲起了钟。长归号从下面撞了上去，两条船卡在一起，满船都是咸鱼味。',
               { speaker: '石头', text: '把裤子还我再打！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -719,7 +719,7 @@ export const SCENES = {
               '运书船上的人先看见了天上那一片翅膀，敲起了钟。长归号从下面撞了上去，两条船卡在一起，满船都是咸鱼味。',
               { speaker: '石头', text: '把裤子还我再打！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -769,7 +769,7 @@ export const SCENES = {
             { speaker: '伊芙拉', text: '六万本？够我孵三窝蛋！老朋友的生意，做！' },
             '她连价都没有还，一声口哨，二十个女妖全体起飞，裤子哗啦啦掉了一甲板。长归号从下面撞了上去，两条船卡在一起。',
           ],
-          enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+          enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
           allies: [{ id: 's1750_harpy', n: 2 }],
           specials: [
             {
@@ -826,7 +826,7 @@ export const SCENES = {
               '运书船上的人先看见了天上那一片翅膀，敲起了钟。长归号从下面撞了上去，两条船卡在一起，满船都是咸鱼味。',
               { speaker: '石头', text: '把裤子还我再打！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -880,7 +880,7 @@ export const SCENES = {
               '她没有放手，提着你一起飞了过去。你是头朝下上的船，正好落在炮手面前，两个人都吓了一跳。',
               { speaker: '伊芙拉', text: '我给你们把头儿送来啦！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -937,7 +937,7 @@ export const SCENES = {
               '二十个女妖把运书船的帆撕成了布条，一边撕一边喊金子。长归号从下面撞了上去，两条船卡在一起。',
               { speaker: '闻澜', text: '趁她们还没开箱子，快打！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -994,7 +994,7 @@ export const SCENES = {
               '运书船上的人先看见了天上那一片翅膀，敲起了钟。长归号从下面撞了上去，两条船卡在一起，满船都是咸鱼味。',
               { speaker: '石头', text: '把裤子还我再打！' },
             ],
-            enemies: [{ id: 's1750_deck_gunner' }, { id: 's1750_company_marine', n: 2 }],
+            enemies: [{ id: 's1750_deck_gunner', hpMult: 1.5 }, { id: 's1750_company_marine', n: 2, hpMult: 1.5 }],
             allies: [{ id: 's1750_harpy', n: 2 }],
             specials: [
               {
@@ -1678,7 +1678,7 @@ export const SCENES = {
             '她光着脚冲上甲板掌舵。大雾里什么也看不见，她闭着眼睛，听着敲声，把船直直撞了过去。木头碎裂的声音，火枪的闪光，然后你看见了：满满一甲板的棺材。',
             { if: "origin == 'company'", text: '押棺材的那个年轻人看见你，脸刷地白了。他是你教出来的徒弟。他把一串钥匙扔到你脚下，说了一声“师傅”，自己跳了海。' },
           ],
-          enemies: [{ id: 's1750_company_marine', n: 4 }],
+          enemies: [{ id: 's1750_company_marine', n: 4, hpMult: 1.7 }],
           specials: [
             {
               id: 'cut_boom', name: '砍断吊臂的绳子', desc: '吊棺材的大木臂悬在他们头顶，钩子上空着。砍断绳子，它就砸下来。',
@@ -1728,7 +1728,7 @@ export const SCENES = {
             '你把锤子砸在地上，吼着叫人转帆。长归号一头撞了上去。',
             { if: "origin == 'company'", text: '押棺材的那个年轻人看见你，脸刷地白了。他是你教出来的徒弟。他把一串钥匙扔到你脚下，说了一声“师傅”，自己跳了海。' },
           ],
-          enemies: [{ id: 's1750_company_marine', n: 4 }],
+          enemies: [{ id: 's1750_company_marine', n: 4, hpMult: 1.7 }],
           specials: [
             {
               id: 'cut_boom', name: '砍断吊臂的绳子', desc: '吊棺材的大木臂悬在他们头顶，钩子上空着。砍断绳子，它就砸下来。',
@@ -1789,7 +1789,7 @@ export const SCENES = {
               '她光着脚冲上甲板掌舵。大雾里什么也看不见，她闭着眼睛，听着敲声，把船直直撞了过去。木头碎裂的声音，火枪的闪光，然后你看见了：满满一甲板的棺材。',
               { if: "origin == 'company'", text: '押棺材的那个年轻人看见你，脸刷地白了。他是你教出来的徒弟。他把一串钥匙扔到你脚下，说了一声“师傅”，自己跳了海。' },
             ],
-            enemies: [{ id: 's1750_company_marine', n: 4 }],
+            enemies: [{ id: 's1750_company_marine', n: 4, hpMult: 1.7 }],
             specials: [
               {
                 id: 'cut_boom', name: '砍断吊臂的绳子', desc: '吊棺材的大木臂悬在他们头顶，钩子上空着。砍断绳子，它就砸下来。',
@@ -1844,7 +1844,7 @@ export const SCENES = {
               '她光着脚冲上甲板掌舵。大雾里什么也看不见，她闭着眼睛，听着敲声，把船直直撞了过去。木头碎裂的声音，火枪的闪光，然后你看见了：满满一甲板的棺材。',
               { if: "origin == 'company'", text: '押棺材的那个年轻人看见你，脸刷地白了。他是你教出来的徒弟。他把一串钥匙扔到你脚下，说了一声“师傅”，自己跳了海。' },
             ],
-            enemies: [{ id: 's1750_company_marine', n: 4 }],
+            enemies: [{ id: 's1750_company_marine', n: 4, hpMult: 1.7 }],
             specials: [
               {
                 id: 'cut_boom', name: '砍断吊臂的绳子', desc: '吊棺材的大木臂悬在他们头顶，钩子上空着。砍断绳子，它就砸下来。',

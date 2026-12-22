@@ -934,7 +934,7 @@ export const SCENES = {
         combat: {
           title: '河滩上的单挑',
           intro: ['毗罗阇把羊骨头别在耳朵后面，抬起了盾。', { speaker: '毗罗阇', text: '左脚。我说过你多少次了，左脚！' }],
-          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.6 }],
+          enemies: [{ id: 's1551_viraj_foe', hpMult: 0.5 }],
           beats: [
             {
               when: 'foe 50%',
@@ -1651,7 +1651,7 @@ export const SCENES = {
         text: '不打。今晚就动手，叫十万人明天打不起来',
         if: 'flag.a3d_09_ari',
         req: 'is.god || (flag.truce_call && flag.vets_know && flag.kill_order)',
-        reqText: '两岸的兵都听得懂收尸号，三千老兵知道自己早就死了还肯跟你，你手里有杀塞利姆的那道军令',
+        reqText: '三样缺一不可：两岸都听得懂你的收尸号，三千老兵知道自己早就死了还肯跟你，你手里有杀塞利姆的军令',
         result: [
           '你把贾希德的刀拔出来，插回刀鞘，放在了一边。',
           { speaker: '你', text: '他想输，那是他一个人的事。十万人凭什么陪他死？我不去打，也不叫他们打。' },
@@ -1754,7 +1754,7 @@ export const SCENES = {
         combat: {
           title: '两岸看着',
           intro: ['贾希德拔出刀，照着操场上的规矩，先朝你行了一个礼。', { speaker: '贾希德', text: '新统帅，请。' }],
-          enemies: [{ id: 's1551_jahid_2', hpMult: 0.6 }],
+          enemies: [{ id: 's1551_jahid_duel', hpMult: 0.6 }],
           noAwe: true,
           specials: [
             {
@@ -1868,7 +1868,7 @@ export const SCENES = {
         combat: {
           title: '两岸看着',
           intro: ['贾希德活动了一下手腕。他看起来比刚才轻松。', { speaker: '贾希德', text: '没有印了。今天谁站着，就听谁的。' }],
-          enemies: [{ id: 's1551_jahid_2', hpMult: 0.6 }],
+          enemies: [{ id: 's1551_jahid_duel', hpMult: 0.6 }],
           noAwe: true,
           specials: [
             {
@@ -1983,7 +1983,7 @@ export const SCENES = {
         combat: {
           title: '两岸看着',
           intro: ['贾希德举着刀，眼睛却看着你手里那张纸。'],
-          enemies: [{ id: 's1551_jahid_2', hpMult: 0.6 }],
+          enemies: [{ id: 's1551_jahid_duel', hpMult: 0.6 }],
           noAwe: true,
           specials: [
             {
@@ -2107,7 +2107,7 @@ export const SCENES = {
             '贾希德的指关节砸在你胸口上，裂开了，没有血。他甩甩手，又来了一拳。',
             { speaker: '贾希德', text: '你倒是还手！看不起我？' }
           ],
-          enemies: [{ id: 's1551_jahid_2', hpMult: 0.3 }],
+          enemies: [{ id: 's1551_jahid_duel', hpMult: 0.3 }],
           noAwe: true,
           specials: [
             {

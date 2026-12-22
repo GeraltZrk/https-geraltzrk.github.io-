@@ -434,7 +434,7 @@ p_craft_05: {
           '两个赏金客一左一右，踩着铁框围上来，眼睛一直盯着你的右手腕。',
           { speaker: '赏金客', text: '你按住怪物，我来剁手。剁齐一点，剁歪了宫里要压价！' },
         ],
-        enemies: [{ id: 's1563_bounty', n: 2 }],
+        enemies: [{ id: 's1563_bounty', n: 2, hpMult: 0.7 }],
         allies: [{ id: 's1563_feeder', name: '伊瑟' }],
         specials: [
           {
@@ -483,7 +483,7 @@ p_craft_05: {
           '三个赏金客踩着铁框围上来。师父出的价钱够高，他们连帮手都叫齐了。',
           { speaker: '赏金客', text: '你们俩按住怪物，我来剁手。剁齐一点，剁歪了宫里要压价！' },
         ],
-        enemies: [{ id: 's1563_bounty', n: 3 }],
+        enemies: [{ id: 's1563_bounty', n: 3, hpMult: 0.7 }],
         allies: [{ id: 's1563_feeder', name: '伊瑟' }],
         specials: [
           {
@@ -623,7 +623,7 @@ p_craft_06: {
           '你扔了锤子，死死抱住他。他在你怀里越变越沉，胳膊一节一节地往外长。',
           { speaker: '老柯尔', text: '松手！你这个傻子！我饿！' },
         ],
-        enemies: [{ id: 's1563_kol' }],
+        enemies: [{ id: 's1563_kol', hpMult: 0.65 }],
         fleeable: false,
         beats: [
           {

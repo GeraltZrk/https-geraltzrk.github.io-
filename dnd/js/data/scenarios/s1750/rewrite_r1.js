@@ -58,7 +58,7 @@ export const SCENES = {
           combat: {
             title: '瓦朗的枪手',
             intro: ['领头的四个近卫把手套戴好，拔出剑，朝你走过来。', { speaker: '瓦朗', text: '小心点打。一副手铐配一个人，数目对不上，我不好交差。' }],
-            enemies: [{ id: 's1750_royal_guard', n: 4 }],
+            enemies: [{ id: 's1750_royal_vet', n: 4 }],
             specials: [
               {
                 id: 'shout_no',
@@ -110,7 +110,7 @@ export const SCENES = {
             '三百个人一起喊不卖。他们喊得太急，风跟着起来，把枪手的帽子全掀进了海里，还掀翻了两只箱子。金子下面滚出一堆手铐，每一副都编着号。',
             '大半枪手扔了枪就往跳板上跑。有两个近卫没有跑，拔出剑朝你走过来。',
           ],
-          enemies: [{ id: 's1750_royal_guard', n: 2 }],
+          enemies: [{ id: 's1750_royal_vet', n: 2 }],
           specials: [
             {
               id: 'shout_no',
@@ -185,7 +185,7 @@ export const SCENES = {
           combat: {
             title: '瓦朗的枪手',
             intro: ['领头的四个近卫把手套戴好，拔出剑，朝你走过来。', { speaker: '瓦朗', text: '小心点打。一副手铐配一个人，数目对不上，我不好交差。' }],
-            enemies: [{ id: 's1750_royal_guard', n: 4 }],
+            enemies: [{ id: 's1750_royal_vet', n: 4 }],
             specials: [
               {
                 id: 'shout_no',
@@ -589,7 +589,7 @@ export const SCENES = {
           combat: {
             title: '庙门口的奴兵',
             intro: ['剩下的两根长枪在窄窄的石阶上架在一起，铁项圈跟着他们喘气，一下一下地响。', { speaker: '年轻的奴兵', text: '你、你别过来！放你进去，我要扣半年工钱！' }],
-            enemies: [{ id: 's1750_bond_guard', n: 2 }],
+            enemies: [{ id: 's1750_bond_vet', n: 2 }],
             specials: [
               {
                 id: 'wage',
@@ -644,7 +644,7 @@ export const SCENES = {
           combat: {
             title: '庙门口的奴兵',
             intro: ['四根长枪在窄窄的石阶上架成一排，铁项圈跟着他们喘气，一下一下地响。', { speaker: '年轻的奴兵', text: '你、你别过来！放你进去，我要扣半年工钱！' }],
-            enemies: [{ id: 's1750_bond_guard', n: 4 }],
+            enemies: [{ id: 's1750_bond_vet', n: 4 }],
             specials: [
               {
                 id: 'wage',
@@ -696,7 +696,7 @@ export const SCENES = {
         combat: {
           title: '庙门口的奴兵',
           intro: ['四根长枪在窄窄的石阶上架成一排，铁项圈跟着他们喘气，一下一下地响。', { speaker: '年轻的奴兵', text: '你、你别过来！放你进去，我要扣半年工钱！' }],
-          enemies: [{ id: 's1750_bond_guard', n: 4 }],
+          enemies: [{ id: 's1750_bond_vet', n: 4 }],
           specials: [
             {
               id: 'wage',
@@ -1094,7 +1094,7 @@ export const SCENES = {
             { if: 'flag.rwc_three_taken', text: '甲板下面咚咚直响。被铐走的那三个人砸开了底舱的水门，水兵全跑下去堵水了。' },
             { speaker: '瓦朗', text: '总办，我替国王使了二十年剑，没有输过。请。' },
           ],
-          enemies: [{ id: 's1750_envoy' }, { id: 's1750_royal_guard', n: 2 }],
+          enemies: [{ id: 's1750_envoy' }, { id: 's1750_royal_vet', n: 2 }],
           specials: [
             {
               id: 'slippers',
@@ -1220,7 +1220,7 @@ export const SCENES = {
             { if: 'flag.rwc_three_taken', text: '甲板下面咚咚直响。被铐走的那三个人砸开了底舱的水门，水兵全跑下去堵水了。' },
             { speaker: '瓦朗', text: '总办，我替国王使了二十年剑，没有输过。请。' },
           ],
-          enemies: [{ id: 's1750_envoy' }, { id: 's1750_royal_guard', n: 1 }],
+          enemies: [{ id: 's1750_envoy' }, { id: 's1750_royal_vet', n: 1 }],
           specials: [
             {
               id: 'slippers',
@@ -1918,7 +1918,7 @@ export const SCENES = {
       },
       {
         text: '把椅子推回去，回去想别的办法',
-        if: '!is.god',
+        if: '!is.god && !flag.gd_from_a1 && !flag.gd_from_a2 && !flag.gd_from_f',
         goto: 'a3c_09',
         effects: ['unflag gd_from_a3'],
         result: '你把椅子推回去。大厅里有人在搬凳子，股东大会要开了，今天得靠票数赢。',

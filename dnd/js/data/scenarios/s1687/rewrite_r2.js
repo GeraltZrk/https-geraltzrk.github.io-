@@ -1,7 +1,7 @@
 // s1687《八席》/ rewrite_r2.js：改写线《共担》和神线《雨证》。去向和标记照 SCENES_2.md 的同名条目。
 
 // ---- 门上的名字：几种守法共用的零件
-const DOOR_FOES = [{ id: 'ludan', n: 1, name: '鲁丹' }, { id: 'linked_grenadier', n: 2, name: '王宫掷弹兵' }];
+const DOOR_FOES = [{ id: 'ludan', n: 1, name: '鲁丹' }, { id: 'linked_grenadier_vet', n: 2, name: '王宫掷弹兵' }];
 const DOOR_SPECIALS = [
   {
     id: 'door_slam',
@@ -299,7 +299,7 @@ rw_l_02: {
         '第十几个进来的人没有找名字。他从怀里掏出一瓶灯油，摔在了菲脚边，又把墙上的灯扯下来，砸了上去。',
         '装订匠一锥子扎在他屁股上，名册还是着了一个角。鲁丹趁着乱，已经踏进了门。',
       ],
-      combat: { title: '门上的名字', intro: ['鲁丹堵在半开的门口。跟着他的只剩一个掷弹兵，另一个正坐在你的长凳上喝汤。'], enemies: [DOOR_FOES[0], { id: 'linked_grenadier', n: 1, name: '王宫掷弹兵' }], specials: DOOR_SPECIALS, beats: DOOR_BEATS, rounds: 6, noAwe: true, win: DOOR_WIN, lose: DOOR_LOSE },
+      combat: { title: '门上的名字', intro: ['鲁丹堵在半开的门口。跟着他的只剩一个掷弹兵，另一个正坐在你的长凳上喝汤。'], enemies: [DOOR_FOES[0], { id: 'linked_grenadier_vet', n: 1, name: '王宫掷弹兵' }], specials: DOOR_SPECIALS, beats: DOOR_BEATS, rounds: 6, noAwe: true, win: DOOR_WIN, lose: DOOR_LOSE },
     },
     {
       text: '门堵死，谁也不放进来，你自己站门洞',

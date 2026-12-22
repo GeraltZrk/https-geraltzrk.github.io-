@@ -412,7 +412,7 @@ export const SCENES = {
             '你一把将老元帅推到桌子后面。两个刺客从房梁上跳下来，一个踩进了汤锅，一个踩在他背上。',
             { speaker: '辛陀', text: '我的汤！' },
           ],
-          enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客' }],
+          enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.6 }],
           fleeable: false,
           specials: [
             {
@@ -477,7 +477,7 @@ export const SCENES = {
             { speaker: '蒙面的刺客', text: '绳子不是你带吗！' },
             '两个人趴在梁上吵了起来，越吵越响。辛陀端着汤抬起头，梁断了。',
           ],
-          enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客' }],
+          enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.6 }],
           fleeable: false,
           specials: [
             {
@@ -542,7 +542,7 @@ export const SCENES = {
               '桌布里伸出一把刀，划开一道口子，露出一只气红了的眼睛。',
               { speaker: '蒙面的刺客', text: '三百金冠！别弄死，往腿上砍！' },
             ],
-            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 0.7 }],
+            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.1 }],
             fleeable: false,
             specials: [
               {
@@ -601,7 +601,7 @@ export const SCENES = {
           combat: {
             title: '从房梁上落下来的人',
             intro: ['你从桌布里钻出来，两把刀已经一左一右堵住了门。', { speaker: '蒙面的刺客', text: '别动，汤里的鱼都比你值钱……不对，你值三百！' }],
-            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客' }],
+            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.6 }],
             fleeable: false,
             specials: [
               {
@@ -668,7 +668,7 @@ export const SCENES = {
           combat: {
             title: '从房梁上落下来的人',
             intro: ['辛陀看看空锅，看看你，又看看地上打滚的人。', { speaker: '辛陀', text: '你早看见了？早看见了还喝灰！' }],
-            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 0.7 }],
+            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.1 }],
             fleeable: false,
             specials: [
               {
@@ -727,7 +727,7 @@ export const SCENES = {
           combat: {
             title: '从房梁上落下来的人',
             intro: [{ speaker: '辛陀', text: '灰也喝！你是我见过最笨的娃！' }, '他一边骂你，一边把你往身后拽。两个刺客堵住了门。'],
-            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客' }],
+            enemies: [{ id: 's1750_hired_blade', n: 2, name: '蒙面的刺客', hpMult: 1.6 }],
             fleeable: false,
             specials: [
               {

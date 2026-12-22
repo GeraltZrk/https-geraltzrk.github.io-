@@ -317,7 +317,7 @@ export const SCENES = {
         combat: {
           title: '东门的追兵',
           intro: [{ speaker: '骑兵队长', text: '统帅说要活的，没说要整的。' }, '阿莉亚斯拉落在你旁边，一支箭已经搭上了弦。'],
-          enemies: [{ id: 's1551_rider', n: 2, name: '军团追兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, n: 2, name: '军团追兵' }],
           allies: [{ id: 'archer', name: '阿莉亚斯拉' }],
           specials: [
             {
@@ -378,7 +378,7 @@ export const SCENES = {
         combat: {
           title: '东门的追兵',
           intro: [{ speaker: '骑兵队长', text: '统帅说要活的，没说要整的。' }, '阿莉亚斯拉落在你旁边，一支箭已经搭上了弦。'],
-          enemies: [{ id: 's1551_rider', n: 3, name: '军团追兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, n: 3, name: '军团追兵' }],
           allies: [{ id: 'archer', name: '阿莉亚斯拉' }],
           specials: [
             {
@@ -439,7 +439,7 @@ export const SCENES = {
         combat: {
           title: '东门的追兵',
           intro: [{ speaker: '骑兵队长', text: '统帅说要活的，没说要整的。' }, '城楼上没有人露面，只有一支箭从黑处飞出来，射掉了他的灯笼。'],
-          enemies: [{ id: 's1551_rider', name: '军团追兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, name: '军团追兵' }],
           allies: [{ id: 'archer', name: '阿莉亚斯拉' }],
           specials: [
             {
@@ -500,7 +500,7 @@ export const SCENES = {
         combat: {
           title: '东门的追兵',
           intro: [{ speaker: '骑兵队长', text: '统帅说要活的，没说要整的。' }, '城楼上没有人露面，只有一支箭从黑处飞出来，射掉了他的灯笼。'],
-          enemies: [{ id: 's1551_rider', n: 2, name: '军团追兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, n: 2, name: '军团追兵' }],
           allies: [{ id: 'archer', name: '阿莉亚斯拉' }],
           specials: [
             {
@@ -562,7 +562,7 @@ export const SCENES = {
             '他抬头看见城楼上的人，愣住了。',
             { speaker: '骑兵队长', text: '射我们的是阿莉亚斯拉？她疯了？' },
           ],
-          enemies: [{ id: 's1551_rider', name: '军团追兵' }],
+          enemies: [{ id: 's1551_rider', hpMult: 1.5, name: '军团追兵' }],
           allies: [{ id: 'archer', name: '阿莉亚斯拉' }],
           specials: [
             {
@@ -1759,6 +1759,8 @@ export const SCENES = {
       { if: 'flag.a3h_09_goats', text: '六只羊倒吊成一排，鼓敲得又密又响，隔着河都听得见。国王已经披好了甲。降书还摊在桌上，没有盖印，也没有撕。' },
       { speaker: '赫曼特森', text: '羊能骗他一个早上。早上过完了呢？', if: 'flag.a3h_09_goats' },
       { if: 'flag.a3h_09_goats', text: '离天亮只剩一个时辰。右翼那八千人的空地，还得有人去站。' },
+      { if: '!is.god && !(flag.farmers && flag.king_word && flag.viraj_told)', text: '你想一个人走到两军中间去问先知，可是毗罗阇数过的那三样东西没有凑齐。{?flag.farmers:|两万农民没有答应来替你站右翼。}{?flag.king_word:|国王没有准你一个人出阵。}{?flag.viraj_told:|王后死的那夜毗罗阇做了什么，他到现在都不肯说。}天亮只能照国王的打法打。' },
+      { if: '!is.god && flag.farmers && flag.king_word && flag.viraj_told', text: '毗罗阇数过的那三样东西都齐了。两万把锄头能替你站住右翼，国王准你一个人出阵，毗罗阇肯去砍自家的旗。你可以走出去，当着十万人问先知那句话。' },
       { if: 'flag.contract_read', text: '右翼的空地上站着六十个人。守山口那次，你当众念过血爪家买凶的契约，他们听完没走。领头的是缺耳朵的什长。' },
       { if: 'flag.contract_read', speaker: '缺耳什长', text: '看什么看？反正老子也没别处可去！' },
     ],
@@ -1778,7 +1780,7 @@ export const SCENES = {
       {
         text: '叫两万把锄头站上右翼，你一个人走出去问她',
         req: 'is.god || (flag.farmers && flag.king_word && flag.viraj_told)',
-        reqText: '两万农民答应来，国王准你一个人出阵，毗罗阇说了王后那夜的实话，肯去打自家的右翼',
+        reqText: '三样缺一不可：两万农民答应来，国王准你一个人出阵，毗罗阇说出王后死的那夜他为什么走开',
         result: [
           '你抽走那张降书，凑到灯上，点着了。',
           { speaker: '你', text: '右翼让两万把锄头去站。我一个人走出去，当着十万人问先知那句话。' },
@@ -2031,7 +2033,7 @@ export const SCENES = {
             intro: [{ speaker: '熔铁火法师', text: '骑大象的！你当我这是铁匠铺？' }, '他身后，一四四六年的老兵把盾牌一面挨一面砸进泥里。'],
             enemies: [
               { id: 's1551_ember_mage', n: 2, name: '军团火法师' },
-              { id: 's1551_rider', name: '军团骑兵' },
+              { id: 's1551_rider', hpMult: 1.5, name: '军团骑兵' },
               { id: 's1551_veteran', name: '三千老兵' },
             ],
             specials: [
@@ -2108,7 +2110,7 @@ export const SCENES = {
             intro: [{ speaker: '熔铁火法师', text: '骑大象的！你当我这是铁匠铺？' }, '他身后，一四四六年的老兵把盾牌一面挨一面砸进泥里。'],
             enemies: [
               { id: 's1551_ember_mage', n: 2, name: '军团火法师' },
-              { id: 's1551_rider', name: '军团骑兵' },
+              { id: 's1551_rider', hpMult: 1.5, name: '军团骑兵' },
               { id: 's1551_veteran', name: '三千老兵' },
             ],
             specials: [
@@ -2189,7 +2191,7 @@ export const SCENES = {
           intro: [{ speaker: '熔铁火法师', text: '那是我师兄！' }, '他把整桶铁水拎了起来。'],
           enemies: [
             { id: 's1551_ember_mage', name: '军团火法师' },
-            { id: 's1551_rider', name: '军团骑兵' },
+            { id: 's1551_rider', hpMult: 1.5, name: '军团骑兵' },
             { id: 's1551_veteran', name: '三千老兵' },
           ],
           specials: [
@@ -2265,7 +2267,7 @@ export const SCENES = {
           intro: [{ speaker: '熔铁火法师', text: '那是我师兄！' }, '他把整桶铁水拎了起来。'],
           enemies: [
             { id: 's1551_ember_mage', name: '军团火法师' },
-            { id: 's1551_rider', n: 2, name: '军团骑兵' },
+            { id: 's1551_rider', hpMult: 1.5, n: 2, name: '军团骑兵' },
             { id: 's1551_veteran', name: '三千老兵' },
           ],
           specials: [
@@ -2413,7 +2415,7 @@ export const SCENES = {
           intro: [{ speaker: '熔铁火法师', text: '等等！还没化开！你们讲不讲道理！' }, '老兵们从他身后走上来，把盾牌砸进了泥里。'],
           enemies: [
             { id: 's1551_ember_mage', n: 2, name: '军团火法师' },
-            { id: 's1551_rider', name: '军团骑兵' },
+            { id: 's1551_rider', hpMult: 1.5, name: '军团骑兵' },
             { id: 's1551_veteran', name: '三千老兵' },
           ],
           specials: [
@@ -2954,7 +2956,7 @@ export const SCENES = {
         goto: 'f_h_04',
       },
       {
-        text: '不打了，把指骨卖给贾希德',
+        text: '不打了，把指骨卖给贾希德（故事到此结束）',
         if: 'flag.f_lost',
         effects: ['flag walked_away'],
         result: [

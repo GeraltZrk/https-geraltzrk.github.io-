@@ -1,9 +1,9 @@
 // Combat screen.
-import { h, icon, button, bar, modal } from './dom.js';
+import { h, rich, icon, button, bar, modal } from './dom.js';
 import { paintPortrait } from './art.js';
 import * as Combat from '../core/combat.js';
 import * as R from '../core/rules.js';
-import { pips } from './play.js';
+import { pips, paragraphNodes } from './play.js';
 
 const ui = { pending: null };
 
@@ -14,7 +14,7 @@ function afterAction(app) {
   if (c && !c.over) {
     const acts = Combat.availableActions(ctxOf(app));
     const quickLeft = acts.abilities.some((a) => a.quick && !a.disabled);
-    if (c.acted && (c.attacksLeft || 0) <= 0 && !quickLeft) endTurn(app, true);
+    if (!Combat.canAct(c) || (c.acted && (c.attacksLeft || 0) <= 0 && !quickLeft)) endTurn(app, true);
   }
   ui.pending = null;
   app.refresh();
@@ -150,6 +150,20 @@ function openSpecials(app, acts) {
   });
 }
 
+/** A scripted moment stops the fight: the lines on a card, tap anywhere to go on. */
+function beatCard(app, card) {
+  const eng = app.engine;
+  const shown = Date.now();
+  const next = (e) => {
+    if (Date.now() - shown < (e.target.closest('.btn') ? 250 : 500)) return;   // the tail of a double tap (on 攻击, or on the 继续 of the card before) must not skip the scene
+    Combat.dismissCard(eng.ctx, eng.manualCompanions);
+    app.refresh();
+  };
+  return h('div', { class: 'beat-wrap', role: 'dialog', 'aria-modal': 'true', onclick: next },
+    h('div', { class: 'frame beat-card' }, h('div', { class: 'parch event-body' }, paragraphNodes(card.paragraphs)),
+      h('div', { class: 'continue-row' }, button('继续', null, { class: 'primary' }))));
+}
+
 export function renderCombat(app) {
   const eng = app.engine;
   const ctx = eng.ctx;
@@ -164,13 +178,15 @@ export function renderCombat(app) {
   box.appendChild(enemies);
 
   const log = h('div', { class: 'parch clog', 'aria-live': 'polite' });
-  for (const line of c.log.slice(-60)) log.appendChild(h('div', { class: line.cls }, line.text));
+  for (const line of c.log.slice(-60)) log.appendChild(h('div', { class: line.cls }, rich(line.text)));
   box.appendChild(log);
   requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
 
   const allies = h('div', { class: 'units' });
   for (const u of Combat.unitsOf(c, 'ally')) allies.appendChild(unitCard(app, u, !c.over && u === cur, targets.includes(u.uid)));
   box.appendChild(allies);
+
+  if (c.cards && c.cards.length) { box.appendChild(beatCard(app, c.cards[0])); return box; }
 
   if (c.over) {
     const label = c.over === 'win' ? '胜利' : c.over === 'fled' ? '脱身' : '落败';

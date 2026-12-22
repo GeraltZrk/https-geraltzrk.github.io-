@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import * as R from '../js/core/rules.js';
 import { evaluate, identifiers } from '../js/core/expr.js';
-import { buildCharacter, newGame, makeGetter, exportCode, importCode } from '../js/core/state.js';
+import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProblem, heroOf } from '../js/core/state.js';
 import { applyEffects, parseEffect, levelUp } from '../js/core/effects.js';
 import { Engine } from '../js/core/engine.js';
 import * as Combat from '../js/core/combat.js';
+import { validateScenario } from './validate.mjs';
 
 R.setRng(R.seededRng(42));
 
@@ -188,4 +189,152 @@ assert.equal(e3.state.combat.over, 'win'); assert.equal(e3.state.pc.hp, e3.state
 // getter
 const get = makeGetter(e3.state, db, scenario);
 assert.equal(get('class'), 'fighter'); assert.equal(get('era'), 1444); assert.equal(get('is.martial'), true); assert.equal(get('skill.athletics'), -1);
+
+// --- aftermath text and mid-fight beats
+R.setRng(R.seededRng(11));
+/** Start a fight by itself: 100 hp boss who cannot hurt anyone, one companion. Strikes are made with `hit`. */
+const dummy = (id, hp) => ({ id, name: id === 'boss' ? '裂牙' : '杂兵', type: 'humanoid', hp, ac: 1, init: -50, saves: { wis: 30 }, attacks: [{ name: '推', hit: -50, dmg: '1' }], xp: 10 });
+const bdb = { ...db, enemies: { ...db.enemies, boss: dummy('boss', 100), minion: dummy('minion', 10) } };
+function brawl(enc) {
+  const sc = { ...scenario, scenes: { ...scenario.scenes, brawl: { id: 'brawl', text: ['开打。'], combat: { enemies: [{ id: 'boss' }], win: 'b', ...enc } } } };
+  const st = newGame(bdb, sc, { originId: 'lorent', character: buildCharacter(bdb, { name: '甲', cls: 'fighter', race: 'human', abil: { str: 10, dex: 10, con: 16, int: 10, wis: 10, cha: 10 } }) });
+  const e = new Engine(bdb, sc, st);
+  applyEffects(['companion +ilse'], e.ctx);
+  st.companions.ilse.abil.dex = -200;   // hero first, then the boss, then her: nobody else lands a blow while the hero acts
+  e.enter('brawl'); e.proceed();
+  const c = st.combat;
+  const unit = (k) => Object.values(c.units).find((u) => u.defId === k || u.sheet === k);
+  // a blow of exactly n points, through the public ability call
+  const strike = (from, to, n) => {
+    bdb.abilities.t_hit = { id: 't_hit', name: '一击', kind: 'feature', target: to === 'foes' ? 'enemies' : 'enemy', dmg: String(n), dmgType: 'force' };
+    Combat.useAbility(e.ctx, from, 't_hit', to === 'foes' ? null : unit(to).uid);
+  };
+  const shown = () => c.cards.map((x) => x.paragraphs.map((p) => p.text).join('/'));
+  const read = () => { const s = shown(); while (c.cards.length) Combat.dismissCard(e.ctx); return s; };
+  const round = () => { const n = c.round; for (let i = 0; i < 20 && c.round === n && !c.over; i++) { Combat.endTurn(e.ctx); } };
+  return { e, st, c, unit, shown, read, round, hit: (to, n) => strike(unit('pc'), to, n), hurt: (to, n) => strike(unit('boss'), to, n) };
+}
+// malformed "when"
+for (const w of ['round 2', 'foe 50%', 'foe:boss 30%', 'hero 25%', 'foes 1', 'ally down']) assert.ok(Combat.parseWhen(w), w);
+for (const w of ['round', 'round 0', 'foe 50', 'foe 150%', 'foe: 50%', 'hero:x 5%', 'foes', 'ally', undefined]) assert.equal(Combat.parseWhen(w), null, String(w));
+// intro as paragraphs: conditions, tokens and speakers work, and it is shown on a card
+let b = brawl({ intro: ['{pc}站住了。', { if: 'flag.nope', text: '不该出现' }, { speaker: '裂牙', text: '来吧。' }] });
+assert.deepEqual(b.read(), ['甲站住了。/来吧。']); assert.equal(b.c.log[1].text, '裂牙：来吧。');
+b = brawl({ intro: '一句话。' }); assert.equal(b.c.cards.length, 0); assert.equal(b.c.log[0].text, '一句话。');
+// round N; effects run before the text; each beat fires once
+b = brawl({ beats: [{ when: 'round 1', text: '一' }, { when: 'round 2', effects: ['flag r2', 'gold +3'], text: [{ if: 'flag.r2', speaker: '裂牙', text: '二', cls: 'blow' }] }] });
+assert.deepEqual(b.read(), ['一']); const gold0 = b.st.gold;
+b.round(); assert.equal(b.c.cards[0].paragraphs[0].cls, 'blow'); assert.deepEqual(b.read(), ['二']); assert.equal(b.st.gold, gold0 + 3);
+b.round(); assert.deepEqual(b.read(), []);
+// foe N%: several thresholds in one blow go in order, whatever the order in the list
+const steps3 = [{ when: 'foe 25%', text: '25' }, { when: 'foe 75%', text: '75' }, { when: 'foe 50%', text: '50' }];
+b = brawl({ beats: steps3 });
+b.hit('boss', 24); assert.deepEqual(b.read(), []);
+b.hit('boss', 1); assert.deepEqual(b.read(), ['75']);
+b.hit('boss', 60); assert.deepEqual(b.read(), ['50', '25']);
+b.hit('boss', 5); assert.deepEqual(b.read(), []);
+// a killing blow skips them, except those marked even_if_dead
+b = brawl({ beats: [...steps3, { when: 'foe 10%', even_if_dead: true, text: '遗言' }] });
+b.hit('boss', 100); assert.equal(b.c.over, 'win'); assert.deepEqual(b.shown(), ['遗言']);
+// second phase: he gets up again
+b = brawl({ beats: [{ when: 'foe 0%', even_if_dead: true, text: '再起', healFoe: '40' }, { when: 'foe 30%', text: '30' }] });
+b.hit('boss', 100); assert.equal(b.c.over, null); assert.equal(b.unit('boss').hp, 40); assert.deepEqual(b.read(), ['再起']);
+b.hit('boss', 15); assert.deepEqual(b.read(), ['30']);
+// foe:<id> N%, foes N, summon (names stay distinct, also after loading a save in the middle of the fight)
+b = brawl({ enemies: [{ id: 'boss' }, { id: 'minion' }], beats: [{ when: 'foe:minion 50%', text: '杂兵伤了' }, { when: 'foes 1', text: '只剩他', summon: [{ id: 'minion', n: 2 }] }, { when: 'foes 0', text: '清场' }] });
+b.hit('boss', 60); assert.deepEqual(b.read(), []);
+b.hit('minion', 5); assert.deepEqual(b.read(), ['杂兵伤了']);
+b.hit('minion', 5); assert.deepEqual(b.read(), ['只剩他']);
+assert.deepEqual(Combat.living(b.c, 'enemy').map((u) => u.name), ['裂牙', '杂兵甲', '杂兵乙']); assert.equal(new Set(b.c.order).size, b.c.order.length);
+b.hit('foes', 99); assert.equal(b.c.over, 'win'); assert.deepEqual(b.shown(), ['清场']);
+// hero N% and ally down
+b = brawl({ beats: [{ when: 'hero 50%', text: '主角重伤' }, { when: 'ally down', text: '同伴倒下' }] });
+b.hurt('pc', 1); assert.deepEqual(b.read(), []);
+b.hurt('pc', Math.ceil(b.st.pc.maxHp / 2)); assert.deepEqual(b.read(), ['主角重伤']);
+b.hurt('ilse', 99); assert.deepEqual(b.read(), ['同伴倒下']); assert.equal(b.c.over, null);
+// conditions, damage and healing
+b = brawl({ beats: [{ when: 'round 2', applyFoes: { cond: 'burning', turns: 3 }, applyParty: { cond: 'poisoned', turns: 2 }, dmgFoes: '20 fire', dmgParty: '1' }, { when: 'foe 50%', healFoe: '30' }] });
+b.round();
+assert.equal(b.unit('boss').hp, 80); assert.ok(b.unit('boss').conds.some((x) => x.id === 'burning')); assert.ok(b.unit('pc').conds.some((x) => x.id === 'poisoned'));
+assert.equal(b.st.pc.hp, b.st.pc.maxHp - 1); assert.ok(b.c.log.some((l) => l.text.includes('20 点火焰伤害'))); assert.equal(b.c.cards.length, 0, 'a beat without text shows no card');
+b.hit('boss', 35); assert.equal(b.unit('boss').hp, 75);
+// end stops the fight at once, and later beats stay silent
+for (const end of ['win', 'lose', 'fled']) {
+  b = brawl({ beats: [{ when: 'foe 50%', text: '停手', end }, { when: 'foe 20%', text: '不该出现' }], lose: { goto: 'dead' }, fled: { goto: 'a' } });
+  b.hit('boss', 90); assert.equal(b.c.over, end); assert.deepEqual(b.shown(), ['停手']);
+}
+// two ways to name the same enemy still go from high to low
+b = brawl({ beats: [{ when: 'foe:boss 30%', text: '30' }, { when: 'foe 60%', text: '60' }] });
+b.hit('boss', 80); assert.deepEqual(b.read(), ['60', '30']);
+// thresholds jumped over by the blow that ended the first phase do not play in the second
+b = brawl({ beats: [...steps3, { when: 'foe 0%', even_if_dead: true, text: '再起', healFoe: '40' }] });
+b.hit('boss', 100); assert.deepEqual(b.read(), ['再起']);
+b.hit('boss', 5); assert.deepEqual(b.read(), []);
+b.hit('boss', 15); assert.deepEqual(b.read(), ['25']);
+// a beat strikes down the one whose turn it is: hero and companion both stop, and nobody is left waiting
+b = brawl({ beats: [{ when: 'foe 90%', dmgParty: '1' }] });
+b.st.pc.hp = 1; b.hit('boss', 20); assert.equal(b.c.over, null); assert.equal(Combat.canAct(b.c), false);
+b = brawl({ beats: [{ when: 'foe 99%', dmgParty: '500' }] });
+b.st.cheats.immortal = true; Object.assign(b.st.companions.ilse, { cls: 'fighter', level: 12 });   // two or more strikes a turn
+for (let i = 0; i < 6 && !b.unit('ilse').down; i++) { Combat.endTurn(b.e.ctx); Combat.runUntilPlayer(b.e.ctx); }
+const fell = b.c.log.findIndex((l) => l.cls === 'down');
+assert.ok(fell > 0, 'she fell to the beat'); assert.ok(!b.c.log.slice(fell).some((l) => l.text.startsWith(b.unit('ilse').name + '用')), 'and struck no more');
+// healing effects in a beat get the fallen back on their feet
+b = brawl({ beats: [{ when: 'ally down', effects: ['heal 2d8'], text: '起来' }] });
+b.hurt('ilse', 99); assert.equal(b.unit('ilse').down, false); assert.ok(b.st.companions.ilse.hp > 0);
+// a full field, reinforcements in the middle of a companion's turn, and names beyond the eighth
+b = brawl({ enemies: [{ id: 'boss' }, { id: 'minion', n: 8 }], beats: [{ when: 'round 2', summon: [{ id: 'minion', n: 8 }] }] });
+b.round(); assert.equal(Combat.living(b.c, 'enemy').length, 17); assert.equal(new Set(Combat.unitsOf(b.c, 'enemy').map((u) => u.name)).size, 17);
+b.round(); assert.equal(b.c.round, 3);
+// a queued beat after one that ends the fight; invincible and ascended heroes
+b = brawl({ beats: [{ when: 'foe 50%', text: '走', end: 'fled' }, { when: 'foe 50%', text: '不该出现', summon: [{ id: 'minion' }] }], lose: { text: '退了。', goto: 'dead' } });
+b.hit('boss', 60); assert.deepEqual(b.read(), ['走']); assert.equal(b.e.finishCombat().paragraphs[0].text, '退了。', 'fled falls back to lose');
+b = brawl({ beats: [{ when: 'round 2', dmgParty: '500', applyParty: { cond: 'poisoned', turns: 2 }, text: '崩塌' }, { when: 'hero 50%', text: '不该出现' }] });
+b.st.cheats.god = true; b.round(); assert.deepEqual(b.read(), ['崩塌']); assert.equal(b.st.pc.hp, b.st.pc.maxHp); assert.equal(b.unit('pc').conds.length, 0);
+b = brawl({ beats: [{ when: 'round 2', dmgParty: '500', text: '崩塌' }] });
+b.st.cheats.ascended = true; b.round(); b.read(); assert.equal(b.c.over, null); assert.equal(b.st.pc.hp, b.st.pc.maxHp);
+// the fight waits while a card is on screen, also across a save
+b = brawl({ beats: [{ when: 'round 1', text: '等等' }] });
+const parked = importCode(exportCode(b.st)); assert.equal(parked.combat.cards.length, 1);
+const turn = b.c.turn; Combat.runUntilPlayer(b.e.ctx); assert.equal(b.c.turn, turn); b.read(); assert.ok(Combat.currentUnit(b.c).isPc);
+// aftermath: effects first, then the text on a result page, then goto
+b = brawl({ win: { effects: ['flag won'], text: ['{pc}收了刀。', { if: 'flag.won', speaker: '伊尔瑟', text: '结束了。' }], goto: 'b' } });
+b.hit('boss', 100); v = b.e.finishCombat();
+assert.equal(v.type, 'result'); assert.deepEqual(v.paragraphs.map((p) => p.text), ['甲收了刀。', '结束了。']); assert.equal(b.st.scene, 'brawl');
+assert.equal(new Engine(bdb, b.e.scenario, importCode(exportCode(b.st))).start().type, 'result', 'the page survives a reload');
+v = b.e.proceed(); assert.equal(v.id, 'b');
+b = brawl({ beats: [{ when: 'round 1', end: 'fled' }], lose: { text: '你退了回去。', goto: 'dead' } });
+v = b.e.finishCombat(); assert.equal(v.type, 'result'); assert.equal(b.e.proceed().type, 'ending');
+// the validator reports mistakes in the new fields instead of crashing on them
+const wrong = (enc, re) => { const sc = { ...scenario, scenes: { ...scenario.scenes, brawl: { id: 'brawl', text: ['开打。'], combat: { enemies: [{ id: 'goblin' }], win: 'b', ...enc } } } }; const r = validateScenario(sc, db); assert.ok(r.errors.some((x) => re.test(x)), `${re}: ${r.errors}`); };
+wrong({ beats: [null] }, /must be an object/);
+wrong({ beats: [{ when: 'foe 50', text: '一' }] }, /bad when/);
+wrong({ beats: [{ when: 'foe:nobody 50%', text: '一' }] }, /unknown enemy "nobody"/);
+wrong({ beats: [{ when: 'round 2', summon: [null] }] }, /unknown enemy/);
+wrong({ beats: [{ when: 'round 2', summon: [{ id: 'goblin', n: '两' }] }] }, /enemy count/);
+wrong({ beats: [{ when: 'round 2', applyFoes: { cond: 'nothing' } }] }, /unknown condition "nothing"/);
+wrong({ beats: [{ when: 'round 2', applyFoes: { cond: 'burning', turns: '两' } }] }, /turns/);
+wrong({ beats: [{ when: 'round 2', effects: ['flg x'] }] }, /unknown effect/);
+wrong({ lose: { text: '输了。' } }, /lose needs goto/);
+// the chapter card belongs to the first arrival, not to every return to a hub after a choice
+const hub = new Engine(db, { ...scenario, scenes: { ...scenario.scenes, hub: { id: 'hub', chapter: '第一幕 · 桥', text: ['桥。'], choices: [{ text: '看看', result: '水很急。' }] } } }, newGame(db, scenario, { originId: 'lorent', character: wz }));
+assert.equal(hub.enter('hub').chapterOpens, true); hub.choose(0); assert.equal(hub.proceed().chapterOpens, false); assert.equal(hub.enter('hub').chapterOpens, false);
+
+// --- saves from before a campaign was rewritten
+const old = importCode(exportCode(newGame(db, scenario, { originId: 'lorent', character: wz })));
+assert.equal(old.rev, 0); assert.equal(saveProblem(old, scenario), null);
+assert.equal(saveProblem(old, { ...scenario, rev: 2 }), 'rev');
+assert.equal(newGame(db, { ...scenario, rev: 2 }, { character: wz }).rev, 2);
+delete old.rev; assert.equal(saveProblem(old, scenario), null, 'saves without rev still load'); assert.equal(saveProblem(old, { ...scenario, rev: 1 }), 'rev');
+old.scene = 'gone'; assert.equal(saveProblem(old, scenario), 'scene');
+old.pc.level = 9; old.pc.learned.push('fireball');
+assert.equal(heroOf(old).level, 5, 'the hero as first created'); assert.deepEqual(heroOf(old).learned, []);
+// a fight or a result page in the save may lead to a scene that is gone
+b = brawl({ win: { text: '赢了。', goto: 'b' } });
+const lost = { ...b.e.scenario, scenes: { ...b.e.scenario.scenes } }; delete lost.scenes.b;
+assert.equal(saveProblem(b.st, b.e.scenario), null); assert.equal(saveProblem(b.st, lost), 'scene');
+b.hit('boss', 100); b.e.finishCombat(); assert.equal(saveProblem(b.st, lost), 'scene');
+assert.ok(buildCharacter(db, { ...heroOf(old), equip: { weapon: 'no_such_item' } }).equip.weapon in db.items, 'lost gear is replaced by the starting gear');
+delete old.hero; const reborn = buildCharacter(db, heroOf(old));
+assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepEqual(reborn.abil, wz.abil); assert.equal(reborn.equip.weapon, 'staff');
 console.log('ALL CORE TESTS PASSED');

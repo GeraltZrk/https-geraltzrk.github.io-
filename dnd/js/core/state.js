@@ -39,7 +39,8 @@ export function buildCharacter(db, spec) {
   if (!spec.abilFinal) for (const a of Object.keys(bonus)) abil[a] += bonus[a];
   const bg = db.backgrounds && db.backgrounds[spec.background];
   const profs = new Set([...(spec.profs || []), ...((bg && bg.profs) || []), ...((race && race.profs) || []), ...((sr && sr.profs) || [])]);
-  const equip = Object.assign({ weapon: null, offhand: null, armor: null, trinket: null }, spec.equip || cls.startEquip || {});
+  const own = spec.equip && Object.values(spec.equip).every((id) => !id || db.items[id]);   // a hero from an old save may own things that no longer exist
+  const equip = Object.assign({ weapon: null, offhand: null, armor: null, trinket: null }, (own ? spec.equip : cls.startEquip) || {});
   const ch = {
     name: spec.name || '无名氏', gender: spec.gender || 'm', race: spec.race, subrace: spec.subrace || (race.subraces && race.subraces[0] && race.subraces[0].id) || null,
     cls: spec.cls, subclass: spec.subclass || null, background: spec.background || null, portrait: spec.portrait || null,
@@ -90,13 +91,33 @@ export function restCharacter(ch, db, kind) {
   ch.conds = (ch.conds || []).filter((c) => c.persist);
 }
 
+/** What it takes to build this character again from scratch (see buildCharacter). */
+function characterSpec(pc) {
+  const { name, gender, race, subrace, cls, subclass, background, portrait, level, abil, profs, expertise, equip, learned, feats, bio } = pc;
+  return JSON.parse(JSON.stringify({ name, gender, race, subrace, cls, subclass, background, portrait, level, abil, profs, expertise, equip, learned, feats, bio, abilFinal: true }));
+}
+
+/** The hero of a save as they were on the first day. Saves from before this was recorded keep the ability scores they have now. */
+export function heroOf(state) {
+  return state.hero || { ...characterSpec(state.pc), level: 1, subclass: null, equip: null, learned: [], feats: [] };
+}
+
+/** Can this save go on in the campaign as it is now? Returns 'rev' (campaign rewritten), 'scene' (its scene is gone) or null (fine). */
+export function saveProblem(state, scenario) {
+  if ((state.rev || 0) !== (scenario.rev || 0)) return 'rev';
+  const pending = (state.phase === 'result' && state.pending) || {};
+  const fight = (state.phase === 'combat' && state.combat && state.combat.enc) || pending.combat || {};   // the encounter is stored in the save, with its exits
+  const ahead = [state.scene, pending.goto, ...['win', 'lose', 'fled'].map((k) => fight[k] && (fight[k].goto || (typeof fight[k] === 'string' && fight[k])))];
+  return !scenario.scenes[state.scene] || ahead.some((id) => id && !scenario.scenes[id]) ? 'scene' : null;
+}
+
 export function newGame(db, scenario, { originId, factionId, character, difficulty = 'normal', cheats = null }) {
   const origin = scenario.origins.find((o) => o.id === originId) || scenario.origins[0];
   const state = {
     v: SAVE_VERSION,
-    scenario: scenario.id, origin: origin.id, nation: origin.nation || origin.id, faction: factionId || null,
+    scenario: scenario.id, rev: scenario.rev || 0, origin: origin.id, nation: origin.nation || origin.id, faction: factionId || null,
     difficulty,
-    pc: character,
+    pc: character, hero: characterSpec(character),
     party: [], companions: {},
     inv: {}, gold: 0,
     flags: {}, vars: {}, rep: {}, world: {},

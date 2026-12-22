@@ -11,6 +11,7 @@ import { renderPlay } from './ui/play.js';
 import { loadWithRetry } from './ui/loading.js';
 import { register } from './offline/client.js';
 import { storageOk } from './offline/transfer.js';
+import { renderStale } from './ui/stale.js';
 
 export class App {
   constructor(root) {
@@ -49,6 +50,7 @@ export class App {
     if (this.screen === 'title') node = renderTitle(this);
     else if (this.screen === 'new') node = renderNewGame(this);
     else if (this.screen === 'play') node = renderPlay(this);
+    else if (this.screen === 'stale') node = renderStale(this);
     else node = h('div', null, '未知界面');
     this.root.appendChild(node);
   }
@@ -86,17 +88,23 @@ export class App {
     this.scenario = scenario;
     this.engine = new Engine(this.db, scenario, state);
     this.engine.manualCompanions = !this.settings.autoCompanions;
-    this.engine.on((type) => {
-      if (type === 'enter') this.autosave();
+    this.engine.on((type, data) => {
+      if (type === 'enter' || data.fight) this.autosave();   // data.fight: the page after a battle, so closing the tab there does not undo it
       if (type === 'enter' && this.engine.state.phase === 'ending') this.recordEnding();
     });
   }
 
+  /** Continue a save. Returns true, false (could not be read) or 'stale' (the campaign has changed; a notice is on screen). */
   async resume(state) {
     if (!state) { toast('无法读取。存档可能已损坏或被删除。', 'bad'); return false; }
     try {
       const scenario = await this.loadScenario(state.scenario);
-      if (!scenario.scenes[state.scene]) { toast('无法读取。这个存档与当前游戏版本不兼容。', 'bad'); return false; }
+      if (State.saveProblem(state, scenario)) {
+        this.engine = null;
+        this.scenario = null;
+        this.show('stale', { state, scenario });
+        return 'stale';
+      }
       this.attach(scenario, state);
       this.engine.start();
       this.show('play');

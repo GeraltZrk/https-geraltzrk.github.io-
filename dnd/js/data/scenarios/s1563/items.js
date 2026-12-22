@@ -1,27 +1,41 @@
-// s1563《裂冠》：正文、效果及引用详见 BIBLE.md。
+// s1563《裂冠》：物品，见 ROUTES.md 第 8 节。
 export const ITEMS = {
-  s1563_glass: {
-    id: 's1563_glass',
-    name: '工坊试光片',
-    en: 'Workshop Lens',
-    value: 0,
-    quest: true,
-    desc: '瓦丽拉随身工具中的一枚试光片，能帮助看清细小痕迹。'
+  s1563_bead: { id: 's1563_bead', name: '绿玻璃珠', value: 0, quest: true, desc: '你八岁那年吹坏的，里面有个气泡。伊瑟戴了一辈子，变成怪物也没摘。她说等她能开口要的那天，再还给她。' },
+  s1563_tag: { id: 's1563_tag', name: '四十一号囚牌', value: 0, quest: true, desc: '一个死人的牌子，你靠它活到今天。正面刻着四十一，背面是空的，够刻一个真名。' },
+  s1563_whistle: { id: 's1563_whistle', name: '苇湾的骨哨', value: 0, quest: true, desc: '老萨满玛伊珂给你的。吹三长一短，苇湾的孩子听见就回家。' },
+  s1563_note: { id: 's1563_note', name: '1494 年的借据', value: 0, quest: true, desc: '借地八十年，头场雪落地时到期。借地人写着莉希尔，旁边的手印比她的手小一圈。' },
+  s1563_register: { id: 's1563_register', name: '红手名册', value: 0, quest: true, desc: '四千片玻璃，一片一个红手，名字下面刻着他替哪五个人扛着。摔一片，就有五个人要变。' },
+  s1563_cloak: { id: 's1563_cloak', name: '凯德的斗篷', value: 0, quest: true, desc: '里子上用黑线绣满了名字，一刀一个，一个一针。第一个名字是蕾雅。' },
+  s1563_frostblade: {
+    id: 's1563_frostblade',
+    name: '莉希尔的剑',
+    value: 1200,
+    weapon: { dmg: '1d8', type: 'slashing', props: ['versatile'], bonus: 1 },
+    passives: { dmg: 2 },
+    desc: '她亲手解下来给你的长剑，拔出来剑身上全是霜。命中和伤害 +1，寒气再多 2 点伤害。',
   },
-  s1563_chart: {
-    id: 's1563_chart',
-    name: '归潮号水道图',
-    en: 'Returntide Sounding Chart',
-    value: 0,
-    quest: true,
-    desc: '妮姬沿途修订的水道图，标明浅滩和可以实际靠泊的位置。'
+  s1563_glasshand: {
+    id: 's1563_glasshand',
+    name: '玻璃右手',
+    value: 900,
+    slot: 'trinket',
+    passives: { skill: { insight: 2, intimidation: 2 } },
+    desc: '瓦丽拉熬了三天三夜吹出来的手，不怕火，会动。谁对着它说谎，它就红。洞察和威吓 +2。',
   },
-  s1563_rope: {
-    id: 's1563_rope',
-    name: '舰队攀援缆',
-    en: 'Fleet Boarding Line',
-    value: 0,
-    quest: true,
-    desc: '自由船员提供的耐磨缆绳，能在王宫旧工地的铁环间承受攀援。'
-  }
+  s1563_halfcrown: {
+    id: 's1563_halfcrown',
+    name: '半顶裂冠',
+    value: 1500,
+    slot: 'trinket',
+    passives: { saveBonus: 1, skill: { intimidation: 1 } },
+    desc: '从皇帝头骨上拔下来的半顶王冠，断口还割手。所有豁免 +1，威吓 +1。',
+  },
+  s1563_crown: {
+    id: 's1563_crown',
+    name: '合拢的王冠',
+    value: 4000,
+    slot: 'trinket',
+    passives: { saveBonus: 1, skill: { persuasion: 2 } },
+    desc: '两半拼成的王冠，中间一道裂缝，补得很丑。戴着它说话，四支军队都得听。所有豁免 +1，说服 +2。',
+  },
 };

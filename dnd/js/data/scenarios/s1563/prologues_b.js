@@ -1,341 +1,265 @@
-// s1563 / prologues_b.js: scene data.
 export const SCENES = {
-  p_coast_01: {
-    id: 'p_coast_01',
-    title: '红汁之前',
-    art: 'ev_dark_forest',
-    loc: '血林 · 塞拉河支流',
-    text: [
-      '塞拉河支流旁，奎内赫的渔民正在收拢木桩间的鱼篓。你跟随这段水路生活，知道哪些浅滩能走，却还需要当地萨满瑟那指明更深处的林道。今天她把一只刚擦净的斧鞘放在树根旁，叫你先看鞘上刻的名字。',
-      '鞘里的那把斧被聚落借给了一名伐木工，约好的归还日期已经过去。河对岸升起施工的烟，精灵军队准备把岸线接成一条路，地图上没有画出居民每年在这里捕鱼的季节。'
-    ],
-    first: [
-      'flag coast_sena_aid',
-      'quest q_main start',
-      'quest q_prepare start',
-      'codex bloodgroves',
-      'codex kwineh'
-    ],
-    date: '1563年秋',
-    chapter: '序章 · 血林旧路',
-    choices: [
-      {
-        text: '带着斧鞘去找借用工具的工人',
-        effects: [
-          'flag coast_loan',
-          'world groves +1'
-        ],
-        result: '瑟那告诉你工地的位置，把斧鞘交到你手里。她要找回工具，也要知道那个人是否还记得自己的话。',
-        goto: 'p_coast_02'
-      },
-      {
-        text: '帮渔民先移开受施工影响的鱼篓',
-        effects: [
-          'world refuge +1'
-        ],
-        result: '你们将鱼篓搬到下游，今晚的食物暂时保住了。渔民请你回来说明工地是否还会向这边延伸。',
-        goto: 'p_coast_02'
-      }
-    ]
-  },
-  p_coast_02: {
-    id: 'p_coast_02',
-    title: '借斧的人',
-    art: 'ev_dark_forest',
-    loc: '血林 · 道路营地',
-    text: [
-      '道路营地的工人用临时搭起的屋顶遮雨，借斧的人躺在草垫上，脚踝肿得发黑。他承认许诺过只砍已经倒下的树，军官却要求他趁天晴把整段岸线清空，连树下的幼苗也被车轮碾平。',
-      '瑟那查看树桩后说，血律约束取用、誓言和毁坏，受害的土地会以自己的方式讨还。她没有说这双脚一定因为诅咒肿起，你也还没检查伤口。要先分清伤病，才能知道该怎样救人。'
-    ],
-    choices: [
-      {
-        text: '检查伤口，分清感染和异样痕迹',
-        check: {
-          skill: 'medicine',
-          dc: 11,
-          party: true,
-          mods: [
-            {
-              if: 'flag.coast_sena_aid',
-              n: 1,
-              why: '瑟那协助固定伤腿'
-            }
-          ]
-        },
-        ok: {
-          text: '你取出刺进脚踝的木屑，肿胀不再继续扩散。瑟那让工人随后亲自履行尚未兑现的归还。',
-          effects: [
-            'flag coast_diagnosis',
-            'world refuge +1'
-          ],
-          goto: 'p_coast_03'
-        },
-        fail: {
-          text: '伤口太深，瑟那帮你固定他的腿，你再慢慢处理。工人疼得咬住衣袖，终于不必被当成已经变成怪物的人。',
-          effects: [
-            'hp -1',
-            'world refuge +1'
-          ],
-          goto: 'p_coast_03'
-        }
-      }
-    ]
-  },
-  p_coast_03: {
-    id: 'p_coast_03',
-    title: '取走以后',
-    art: 'ev_dark_forest',
-    loc: '血林 · 被砍的河岸',
-    text: [
-      '借斧的工人拄杖来到河岸，承认自己砍掉的不止那些倒木。他带回斧和一袋种子，却害怕走进已经发黑的树根之间。军官在远处催促继续开路，说这些仪式只会耽误工程。',
-      '瑟那让工人自己选择愿意承担的补偿，并提醒他不要再许一个做不到的承诺。你可以帮助他补植，也可以先带走被军队扣着的渔具。两处都重要，天黑以前却来不及全做完。'
-    ],
-    choices: [
-      {
-        text: '陪工人补植被毁的河岸',
-        effects: [
-          'flag coast_repaid',
-          'world groves +1'
-        ],
-        result: '工人把种子种进松土，亲手取走压坏幼苗的木料。他仍要养伤，但终于开始归还拿走的东西。',
-        goto: 'p_coast_04'
-      },
-      {
-        text: '去军营取回渔民的工具',
-        effects: [
-          'world refuge +1',
-          'rep spear -1'
-        ],
-        result: '你把被当成路障扣下的渔具送回聚落。营地的军官记住了你的脸，渔民今晚可以照常出船。',
-        goto: 'p_coast_04'
-      }
-    ]
-  },
-  p_coast_04: {
-    id: 'p_coast_04',
-    title: '岸上的铁',
-    art: 'ev_dark_forest',
-    loc: '血林 · 军用料场',
-    text: [
-      '料场边的一名卫兵拦住你，其余卫兵站在一旁，他称先前搬走木料或渔具的行为妨碍了道路。他要扣住瑟那作担保，直到工程按时完成。她身后的年轻渔民紧握铁矛，知道一旦在料场里流血，整个聚落都会被当作敌人。',
-      '你们站在一排拴紧的木材旁，河水正拍打低处的支撑桩。瑟那示意你看被水冲松的支撑桩。那名卫兵把手放在武器上，并不打算听谁对工具拥有旧权利。要把人带出这里，必须先让他无法继续拦住她。'
-    ],
-    combat: {
-      title: '岸上的铁',
-      intro: '料场边的一名卫兵拦住你，其余卫兵站在一旁，他称先前搬走木料或渔具的行为妨碍了道路。他要扣住瑟那作担保，直到工程按时完成。她身后的年轻渔民紧握铁矛，知道一旦在料场里流血，整个聚落都会被当作敌人。',
-      enemies: [{ id: 's1563_yard_guard', n: 1 }],
-      fleeable: true,
-      specials: [
-        {
-          id: 'p_coast_04_terrain',
-          name: '松开滚木挡住追兵',
-          desc: '利用眼前地形打乱敌人。成功造成全体2d6钝击伤害，失败时行动者受1d4伤害。',
-          check: {
-            skill: 'athletics',
-            dc: 12,
-            mods: [
-              {
-                if: 'flag.coast_sena_aid',
-                n: 2,
-                why: '瑟那指出被水冲松的支撑桩'
-              }
-            ]
+
+p_chain_05: {
+  id: 'p_chain_05',
+  title: '跳板',
+  text: ['（待写）'],
+  choices: [
+    {
+      text: '冲下跳板接人',
+      if: '!flag.chain_irons',
+      combat: {
+        title: '跳板',
+        intro: '（待写）',
+        enemies: [{ id: 's1563_yard_guard', n: 2 }],
+        allies: [{ id: 'orc', name: '哈兹格' }],
+        specials: [
+          {
+            id: 'sp1',
+            name: '掀翻跳板',
+            desc: '跳板只有两尺宽，看守全挤在上面。',
+            check: { skill: 'athletics', dc: 12 },
+            success: { text: '（待写）', dmgAll: '2d6' },
+            fail: { text: '（待写）' },
           },
-          success: {
-            text: '滚木横在卫兵脚下，迫使他收起武器稳住立足处，瑟那从空隙里走了出去。',
-            dmgAll: '2d6',
-            type: 'bludgeoning'
+        ],
+        fleeable: false,
+        beats: [{ when: 'round 2', dmgFoes: '1d6', text: ['（待写）'] }],
+        win: { goto: 'p_chain_06', text: '（待写）' },
+        lose: { goto: 'p_chain_06', text: '（待写）' },
+      },
+    },
+    {
+      text: '冲下跳板接人，看守多来了一个',
+      if: 'flag.chain_irons',
+      combat: {
+        title: '跳板',
+        intro: '（待写）',
+        enemies: [{ id: 's1563_yard_guard', n: 3 }],
+        allies: [{ id: 'orc', name: '哈兹格' }],
+        specials: [
+          {
+            id: 'sp1',
+            name: '掀翻跳板',
+            desc: '跳板只有两尺宽，看守全挤在上面。',
+            check: { skill: 'athletics', dc: 12 },
+            success: { text: '（待写）', dmgAll: '2d6' },
+            fail: { text: '（待写）' },
           },
-          fail: {
-            text: '敌人逼近，你不得不先护住自己的立足处，行动中擦伤了手臂。',
-            selfDmg: '1d4'
-          }
-        }
-      ],
-      win: {
-        effects: [
-          'flag won_p_coast_04',
-          'xp 100'
         ],
-        goto: 'p_coast_05'
+        fleeable: false,
+        beats: [{ when: 'round 2', dmgFoes: '1d6', text: ['（待写）'] }],
+        win: { goto: 'p_chain_06', text: '（待写）' },
+        lose: { goto: 'p_chain_06', text: '（待写）' },
       },
-      lose: {
-        effects: [
-          'hp 1',
-          'flag lost_p_coast_04',
-          'world war +1'
-        ],
-        goto: 'p_coast_05'
+    },
+    { text: '一斧砍断缆绳：会游的跳！', effects: ['world trust -1'], goto: 'p_chain_06' },
+    {
+      text: '把莫雷尔拖上船当人质',
+      check: { skill: 'athletics', dc: 13 },
+      ok: { text: '（待写）', effects: ['flag t_hostage'], goto: 'p_chain_06' },
+      fail: { text: '（待写）', effects: ['damage 1d6'], goto: 'p_chain_06' },
+    },
+    { text: '一脚踹在他脸上，趁看守去捞他，把人接上来', effects: ['damage 1d8', 'rep commons +1'], goto: 'p_chain_06' },
+  ],
+},
+
+p_chain_06: {
+  id: 'p_chain_06',
+  title: '塞拉外港',
+  text: ['（待写）'],
+  choices: [
+    { text: '把老太太的手按进海水桶里搓：你看，是颜料，红手只有我一个', goto: 'p_chain_07' },
+    { text: '走到凯德耳边，把真名告诉他：人是我带出来的，抓我一个就够了', effects: ['flag chain_named'], goto: 'p_chain_07' },
+    {
+      text: '让哈兹格趁他数手的时候闯过去',
+      check: { skill: 'athletics', dc: 14, adv: 'true' },
+      ok: { text: '（待写）', goto: 'p_chain_07' },
+      fail: { text: '（待写）', effects: ['damage 1d4'], goto: 'p_chain_07' },
+    },
+    { text: '拿莫雷尔换', if: 'flag.t_hostage', goto: 'p_chain_07' },
+    { text: '看一眼港口', if: 'is.god', tag: '神', effects: ['flag t_port_free'], goto: 'p_chain_07' },
+  ],
+},
+
+p_chain_07: {
+  id: 'p_chain_07',
+  title: '客气的人',
+  text: ['（待写）'],
+  first: ['level 2', 'item +s1563_tag'],
+  choices: [
+    {
+      text: '说床下没有人',
+      check: { skill: 'deception', dc: 12 },
+      ok: { text: '（待写）', effects: ['rep commons +1'], goto: 'a1_01' },
+      fail: { text: '（待写）', effects: ['rep commons +1'], goto: 'a1_01' },
+    },
+    { text: '拿真名换他：你别抓他，我告诉你我是谁', effects: ['flag chain_named'], goto: 'a1_01' },
+    { text: '把热水泼到他脸上，喊泰兰快跑', effects: ['damage 1d4'], goto: 'a1_01' },
+    { text: '指一指床下', effects: ['rep crown +1'], goto: 'a1_01' },
+  ],
+},
+
+p_coast_01: {
+  id: 'p_coast_01',
+  title: '走在最前面的人',
+  chapter: '序章 · 带路的人',
+  text: ['（待写）'],
+  first: ['codex red_cup', 'codex kwineh', 'quest q_coast start'],
+  choices: [
+    {
+      text: '抢他的号角，吹收兵',
+      check: { skill: 'sleight', dc: 12 },
+      ok: { text: '（待写）', goto: 'p_coast_02' },
+      fail: { text: '（待写）', effects: ['damage 1d4'], goto: 'p_coast_02' },
+    },
+    {
+      text: '拔刀拦在村口的独木桥上',
+      combat: {
+        title: '独木桥',
+        intro: '（待写）',
+        enemies: [{ id: 's1563_hired_thug', n: 2, name: '清林队斧手' }],
+        fleeable: false,
+        beats: [{ when: 'round 2', end: 'lose', text: ['（待写）'] }],
+        win: { effects: ['rep kwineh +1'], goto: 'p_coast_02', text: '（待写）' },
+        lose: { goto: 'p_coast_02', text: '（待写）' },
       },
-      fled: {
-        effects: [
-          'hp 1',
-          'flag lost_p_coast_04',
-          'world war +1'
-        ],
-        goto: 'p_coast_05'
-      }
-    }
-  },
-  p_coast_05: {
-    id: 'p_coast_05',
-    title: '树后的声音',
-    art: 'ev_dark_forest',
-    loc: '血林 · 回村林道',
-    text: [
-      {
-        if: 'flag.lost_p_coast_04',
-        text: '卫兵夺走了你们带来的物品，你仍护着瑟那退到河边。聚落没有被抓走的人，料场却暂时不能再靠近。'
+    },
+    { text: '掉头往火里跑：趁他们还没进祠屋', effects: ['damage 1d4', 'flag t_ahead'], goto: 'p_coast_02' },
+    { text: '朝天射一支响箭，喊苇湾话：往水里跑！', effects: ['rep kwineh +1', 'rep blade -1'], goto: 'p_coast_02' },
+  ],
+},
+
+p_coast_02: {
+  id: 'p_coast_02',
+  title: '三长一短',
+  text: ['（待写）'],
+  first: ['item +s1563_whistle'],
+  choices: [
+    { text: '冲进熏鱼棚，背出玛伊珂', effects: ['flag coast_mayike'], goto: 'p_coast_03' },
+    { text: '撞开祠屋的门，把里面的人拖出来', effects: ['flag coast_hall'], goto: 'p_coast_03' },
+    {
+      text: '吹响门上那支骨哨，三长一短，叫祠屋的人跟着声音爬，自己去背玛伊珂',
+      check: { skill: 'performance', dc: 14, adv: 'flag.t_ahead' },
+      ok: { text: '（待写）', effects: ['flag coast_mayike'], goto: 'p_coast_03' },
+      fail: { text: '（待写）', effects: ['flag coast_mayike'], goto: 'p_coast_03' },
+    },
+    { text: '对着火说：灭', if: 'is.god', tag: '神', effects: ['flag coast_mayike', 'rep kwineh +2', 'world groves +2'], goto: 'p_coast_03' },
+  ],
+},
+
+p_coast_03: {
+  id: 'p_coast_03',
+  title: '老搭档',
+  text: ['（待写）'],
+  first: ['codex feeder'],
+  choices: [
+    { text: '摸一块石头，上面锉一下，你敲一下', if: '!flag.t_kol_done', effects: ['flag kol_teeth', 'flag t_kol_done'], once: true, result: ['（待写）'] },
+    { text: '把自己的胳膊塞进他嘴里，替他堵住声音', if: '!flag.t_kol_done', effects: ['damage 1d6', 'flag t_kol_done'], once: true, result: ['（待写）'] },
+    {
+      text: '从背后勒住他，按进泥里',
+      if: '!flag.t_kol_done',
+      combat: {
+        title: '老柯尔',
+        intro: '（待写）',
+        enemies: [{ id: 's1563_kol' }],
+        fleeable: false,
+        beats: [{ when: 'foe 50%', end: 'win', text: ['（待写）'] }],
+        win: { effects: ['flag t_kol_done'], goto: 'p_coast_03', text: '（待写）' },
+        lose: { effects: ['flag t_kol_done'], goto: 'p_coast_03', text: '（待写）' },
       },
-      '回村的路上，林子里传来抓挠树皮的响声。瑟那让所有人收起带血的布，解释那是饮血者，一种捕食活物的退化精灵，冬季树汁流出时会更加狂暴。它们也袭击奎内赫，不能因为都住在森林里就当成同一群人。',
-      '你看见灰白的身影贴着树干移动，鼻部和爪形已经不像正常居民。河岸就在不远处，伤员走得很慢。你可以找出一条不会把捕食者引回聚落的退路，也可以用火把争取撤离的时间。'
-    ],
-    choices: [
-      {
-        text: '沿风向找出绕开聚落的撤离路',
-        check: {
-          skill: 'survival',
-          dc: 12,
-          party: true,
-          mods: [
-            {
-              if: 'flag.coast_sena_aid',
-              n: 2,
-              why: '瑟那熟悉回村的林道'
-            }
-          ]
-        },
-        ok: {
-          text: '你把队伍带到一片露出的石滩，饮血者追丢了气味。聚落没有成为它的下一个猎场。',
-          effects: [
-            'flag coast_tracks',
-            'world groves +1'
-          ],
-          goto: 'p_coast_06'
-        },
-        fail: {
-          text: '你没能完全避开它，只好持火把断后。伤员过了浅水，你的手臂也被枝爪划伤。',
-          effects: [
-            'hp -3',
-            'world refuge +1'
-          ],
-          goto: 'p_coast_06'
-        }
-      }
-    ]
-  },
-  p_coast_06: {
-    id: 'p_coast_06',
-    title: '河上无名的人',
-    art: 'ev_aelnar',
-    loc: '塞拉河 · 断桥',
-    text: [
-      '一座旧桥被军车压坏，水流将桥板推向下游。桥中段还有几名互不认识的旅人，两个移民孩子、一名奎内赫老人和送药的人挤在同一根横梁上，岸上的人各自叫着熟人的名字。',
-      '你找到一段足够长的船缆，瑟那把另一端绑在树根上。先救谁都会让另一些人等在更松的梁上。她没有替你作决定，只提醒你先说清打算，别让等待的人误以为自己已被放弃。'
-    ],
-    first: [
-      'codex weeping',
-      'codex bloodlaw'
-    ],
-    choices: [
-      {
-        text: '先把最脆弱横梁上的人拉过来',
-        effects: [
-          'hp -2',
-          'world refuge +1'
-        ],
-        result: '你拉紧船缆让人逐个攀过，最后一段横梁断下时已没有人留在上面。岸上的家属一起帮你收绳。',
-        goto: 'p_coast_07'
-      },
-      {
-        text: '让能游水的人带着绳索分路撤离',
-        effects: [
-          'rep spear +1',
-          'world refuge +1'
-        ],
-        result: '会游水的旅人把绳子送到另一岸，桥上的老人和孩子得以避开湍流。陌生人暂时学会了互相听从。',
-        goto: 'p_coast_07'
-      },
-      {
-        text: '把断桥稳稳放回两岸之间',
-        effects: [
-          'flag p_coast_god',
-          'world groves +2'
-        ],
-        result: '横梁正从孩子脚下滑走，你抬手将整座桥托回旧桥墩上。岸上的叫喊停下，老人第一个走过来拉住孩子。桥没有压坏树根，河水也照常流过。',
-        goto: 'p_coast_07',
-        if: 'is.god',
-        tag: '神'
-      }
-    ]
-  },
-  p_coast_07: {
-    id: 'p_coast_07',
-    title: '不属于你的土地',
-    art: 'ev_dark_forest',
-    loc: '血林 · 河口聚落',
-    text: [
-      '聚落的晚饭有烤鱼和煮南瓜，瑟那把一串贝珠放在你面前，感谢你带人回来。她随后解释，感谢不会把土地交给你，你往后仍需询问哪些岸段可以停船，哪些地方应留给鱼群繁育。',
-      '在聚落生活的洇河移民塔尔伦帮你翻译不同的口音。他说自己来到这里时也以为知道所有遗迹精灵的习惯，后来才懂得奎内赫有自己的长老、仪式和判断，不能替他们回答问题。',
-      {
-        if: 'flag.p_coast_god',
-        text: '那座被你托起的桥仍稳稳架在河上，带药的人已经走完这一程。河岸居民不用再绕过断桥去寻找家属。'
-      }
-    ],
-    choices: [
-      {
-        text: '请长老说明货船归潮号可以停靠的位置',
-        effects: [
-          'flag coast_berth',
-          'world groves +1'
-        ],
-        result: '长老指给你看不妨碍捕鱼的石岸，允许归潮号在那里靠泊。你得到的是具体的许可，范围很清楚。',
-        goto: 'p_coast_08'
-      },
-      {
-        text: '请塔尔伦教你辨认血律的警兆',
-        effects: [
-          'flag coast_laws',
-          'world rights +1'
-        ],
-        result: '塔尔伦把自己犯过的错误也说给你听，让你分清警告、传闻与真正受伤的土地。',
-        goto: 'p_coast_08'
-      }
-    ]
-  },
-  p_coast_08: {
-    id: 'p_coast_08',
-    title: '沿河入城',
-    art: 'ev_treasure_fleet_ship',
-    loc: '塞拉 · 河岸泊位',
-    text: [
-      '你乘归潮号进入塞拉，把聚落托付的鱼干和药材送到岸上。城里将这些货物统称为森林来的东西，只有你知道哪一包属于谁，也知道他们愿意交换什么、不愿放弃什么。',
-      '船长请你留下做通路向导，来年的航次会更频繁。你回头看见冬天的红汁沿船舷留下细线，想起瑟那说过承诺应该有做得到的范围。你答应带船走自己认得的水路，也答应遇到不知道的地方先问人。'
-    ],
-    first: [
-      'level 2',
-      'codex returntide'
-    ],
-    date: '1563年冬',
-    choices: [
-      {
-        text: '留在船上，维持与聚落的往来',
-        effects: [
-          'flag origin_coast',
-          'flag promised_groves'
-        ],
-        result: '你在船舱放好向导的工具，船长把下一次靠泊的安排交给你。聚落的允许成为一段真正的航路。',
-        goto: 'a1_01'
-      },
-      {
-        text: '住在城里，替两岸居民传递消息',
-        effects: [
-          'flag origin_coast',
-          'world rights +1'
-        ],
-        result: '你在港口找到住处，将聚落来人的落脚点告诉船长。两岸的人终于不必只听军营传来的说法。',
-        goto: 'a1_01'
-      }
-    ]
-  }
+    },
+    { text: '他指指外面，又指指你：放我出去，我把凯德引开。你松开手', if: '!flag.t_kol_done', effects: ['flag t_kol_done'], once: true, result: ['（待写）'] },
+    { text: '“停了，出来吧。”', if: 'flag.t_kol_done', effects: ['flag snow_true'], goto: 'p_coast_04' },
+    { text: '“还在下，我陪你等。”', if: 'flag.t_kol_done', effects: ['flag snow_wait'], goto: 'p_coast_04' },
+  ],
+},
+
+p_coast_04: {
+  id: 'p_coast_04',
+  title: '灰堆上的誓',
+  text: ['（待写）'],
+  choices: [
+    { text: '承认：路是我带的', effects: ['flag coast_confessed', 'rep kwineh +1'], goto: 'p_coast_05' },
+    { text: '撒谎：烟太大，没看见', effects: ['flag coast_lied'], goto: 'p_coast_05' },
+    {
+      text: '指着一具烧焦的清林队尸首：就是他',
+      check: { skill: 'deception', dc: 13 },
+      ok: { text: '（待写）', effects: ['flag coast_lied'], goto: 'p_coast_05' },
+      fail: { text: '（待写）', effects: ['flag coast_lied'], goto: 'p_coast_05' },
+    },
+    { text: '不答话，拿起铲子去挖坑', effects: ['flag coast_lied', 'rep kwineh +1'], goto: 'p_coast_05' },
+  ],
+},
+
+p_coast_05: {
+  id: 'p_coast_05',
+  title: '锁在树上的人',
+  text: ['（待写）'],
+  choices: [
+    { text: '拿冒着烟的右手按住他的嘴，跟他说话，说到天亮', effects: ['flag coast_sat', 'rep kwineh +1'], goto: 'p_coast_06' },
+    { text: '把钥匙踢给他：去咬他们，他们要砍我的手', effects: ['damage 1d8'], goto: 'p_coast_06' },
+    {
+      text: '垂下头装死，等赏金客过来割手',
+      check: { skill: 'deception', dc: 12 },
+      ok: { text: '（待写）', effects: ['flag t_early'], goto: 'p_coast_06' },
+      fail: { text: '（待写）', effects: ['damage 1d6'], goto: 'p_coast_06' },
+    },
+    { text: '用嘴叼起胸口的骨哨，吹三长一短', goto: 'p_coast_06' },
+  ],
+},
+
+p_coast_06: {
+  id: 'p_coast_06',
+  title: '十步',
+  text: ['（待写）'],
+  choices: [
+    {
+      text: '硬扛，一步一拳',
+      if: '!flag.t_steps',
+      check: { abil: 'con', dc: 12 },
+      ok: { text: '（待写）', effects: ['flag t_steps'] },
+      fail: { text: '（待写）', effects: ['damage 1d8', 'flag t_steps'] },
+      once: true,
+    },
+    {
+      text: '闪开，绕着他走',
+      if: '!flag.t_steps',
+      check: { skill: 'acrobatics', dc: 13 },
+      ok: { text: '（待写）', effects: ['flag t_steps'] },
+      fail: { text: '（待写）', effects: ['damage 1d6', 'flag t_steps'] },
+      once: true,
+    },
+    {
+      text: '一边走一边问他：苇湾烧死了几个，你数过没有？',
+      if: '!flag.t_steps',
+      check: { skill: 'insight', dc: 13, adv: 'flag.t_early' },
+      ok: { text: '（待写）', effects: ['flag t_steps'] },
+      fail: { text: '（待写）', effects: ['damage 2d4', 'flag t_steps'] },
+      once: true,
+    },
+    { text: '扑上去抱住他的腰，拖着他一起往前倒', if: 'flag.t_steps', goto: 'p_coast_07' },
+    { text: '趴下，用手爬', if: 'flag.t_steps', goto: 'p_coast_07' },
+    { text: '站直了走，一个一个喊笼子里那三十个人的名字', if: 'flag.t_steps', effects: ['rep kwineh +2'], goto: 'p_coast_07' },
+  ],
+},
+
+p_coast_07: {
+  id: 'p_coast_07',
+  title: '城门上的手',
+  text: ['（待写）'],
+  first: ['level 2'],
+  choices: [
+    { text: '用苇湾话大喊：三十个都放了，在北边等你！', effects: ['rep kwineh +2'], goto: 'a1_01' },
+    { text: '一声不响，往旁边让半步，把凯德的后背露给她', effects: ['rep kwineh +1', 'rep blade -2'], goto: 'a1_01' },
+    { text: '扑到凯德背上，替他挡这一箭', effects: ['damage 1d8', 'rep blade +2'], goto: 'a1_01' },
+    {
+      text: '拽紧链子往城门上撞，把凯德一起拖倒',
+      check: { skill: 'athletics', dc: 13 },
+      ok: { text: '（待写）', goto: 'a1_01' },
+      fail: { text: '（待写）', effects: ['damage 1d6'], goto: 'a1_01' },
+    },
+  ],
+},
+
 };

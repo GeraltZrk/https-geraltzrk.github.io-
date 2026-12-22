@@ -5,7 +5,8 @@ import { resolveScenarios } from './lib-scenarios.mjs';
 import { ART } from '../js/data/art.js';
 import { compile, identifiers } from '../js/core/expr.js';
 import { parseEffect } from '../js/core/effects.js';
-import { SKILLS, ABILS } from '../js/core/rules.js';
+import { SKILLS, ABILS, rollDice } from '../js/core/rules.js';
+import { parseWhen, parseDamage, DMG_TYPES } from '../js/core/combat.js';
 import { lintText } from './style-lint.mjs';
 import { validateDb } from './lib-db.mjs';
 export { validateDb };
@@ -17,6 +18,10 @@ const only = args.filter((a) => !a.startsWith('--'));
 
 const PLAIN = ['class', 'cls', 'subclass', 'race', 'subrace', 'origin', 'nation', 'faction', 'gender', 'level', 'gold', 'hp', 'maxhp', 'bg', 'background', 'scenario', 'era', 'difficulty', 'partysize', 'name'];
 const NAMESPACES = ['flag', 'var', 'rep', 'world', 'stat', 'mod', 'skill', 'prof', 'item', 'party', 'met', 'approval', 'quest', 'done', 'failed', 'visited', 'picked', 'cheat', 'knows', 'is'];
+
+const TEXT_CLS = ['aside', 'letter', 'blow', 'reveal'];
+const OUTCOMES = ['win', 'lose', 'fled'];
+const BEAT_KEYS = ['when', 'text', 'effects', 'summon', 'applyFoes', 'applyParty', 'dmgFoes', 'dmgParty', 'type', 'healFoe', 'end', 'even_if_dead'];
 
 export function validateScenario(sc, db) {
   const errors = [];
@@ -129,7 +134,7 @@ export function validateScenario(sc, db) {
     for (const p of arr) {
       let texts = [];
       if (typeof p === 'string') texts = [p];
-      else if (p && typeof p === 'object') { checkCond(where, p.if); texts = Array.isArray(p.text) ? p.text : [p.text]; if (p.text === undefined) E(where, 'text block without "text"'); }
+      else if (p && typeof p === 'object') { checkCond(where, p.if); texts = Array.isArray(p.text) ? p.text : [p.text]; if (p.text === undefined) E(where, 'text block without "text"'); if (p.cls && !TEXT_CLS.includes(p.cls)) W(where, `unknown paragraph cls "${p.cls}" (use ${TEXT_CLS.join(' | ')})`); }
       else { E(where, 'text entries must be strings or {if,text} objects'); continue; }
       for (const t of texts) {
         if (typeof t !== 'string') { E(where, 'paragraph is not a string'); continue; }
@@ -142,6 +147,7 @@ export function validateScenario(sc, db) {
           E(where, `unknown token {${tok}}`);
         }
         if (t.length > 260 && !opts.long) W(where, `paragraph is ${t.length} chars — split it`);
+        if (p.cls === 'blow' && t.replace(/\{[^{}]*\}/g, '').length > 24) W(where, `"blow" is ${t.length} chars — one short line only`);
         for (const hit of lintText(t)) W(where, `文风：${hit}`);
       }
     }
@@ -167,16 +173,57 @@ export function validateScenario(sc, db) {
     else addEdge(from, target);
   }
 
+  function checkFoes(where, list) {
+    for (const e of list || []) { if (!e || !db.enemies[e.id]) { E(where, `unknown enemy "${e && e.id}"`); continue; } if (e.n !== undefined && !(Number.isInteger(e.n) && e.n >= 1 && e.n <= 8)) E(where, 'enemy count 1..8'); }
+  }
+
+  function checkBeat(where, enc, b) {
+    if (!b || typeof b !== 'object') { E(where, 'a beat must be an object { when, … }'); return; }
+    for (const k of Object.keys(b)) if (!BEAT_KEYS.includes(k)) E(where, `unknown field "${k}"`);
+    const w = parseWhen(b.when);
+    if (!w) E(where, `bad when "${b.when}" (use round N | foe N% | foe:<enemyId> N% | hero N% | foes N | ally down)`);
+    else {
+      const all = [...(enc.enemies || []), ...enc.beats.flatMap((x) => (x && Array.isArray(x.summon) ? x.summon : []))].filter(Boolean);
+      if (w.id && !db.enemies[w.id]) E(where, `unknown enemy "${w.id}" in when "${b.when}"`);
+      else if (w.id && !all.some((e) => e.id === w.id)) E(where, `when "${b.when}": this enemy is not in the fight`);
+      if (w.kind === 'foes' && w.n >= all.reduce((s, e) => s + (e.n || 1), 0)) W(where, `when "${b.when}": there are never more than ${w.n} enemies`);
+      if (['foe', 'hero'].includes(w.kind) && w.n === 0 && !b.even_if_dead) E(where, `when "${b.when}" can only fire with even_if_dead: true`);
+      if (w.kind === 'round' && enc.rounds && w.n > enc.rounds) W(where, `when "${b.when}": the fight ends after round ${enc.rounds}`);
+    }
+    checkText(where, b.text);
+    checkEffects(where, b.effects);
+    if (b.summon !== undefined && !Array.isArray(b.summon)) E(where, 'summon must be a list [{ id, n }]');
+    else checkFoes(where, b.summon);
+    for (const k of ['applyFoes', 'applyParty']) {
+      if (!b[k]) continue;
+      if (!db.conditions[b[k].cond]) E(where, `${k}: unknown condition "${b[k].cond}"`);
+      if (b[k].turns !== undefined && !(Number.isInteger(b[k].turns) && b[k].turns > 0)) E(where, `${k}: turns must be a whole number, got "${b[k].turns}"`);
+    }
+    for (const k of ['dmgFoes', 'dmgParty', 'healFoe']) {
+      if (b[k] === undefined) continue;
+      try { rollDice(k === 'healFoe' ? b[k] : parseDamage(b[k], b.type).dice); } catch (e) { E(where, `${k}: "${b[k]}" is not dice (use '2d6' or '2d6 fire')`); }
+    }
+    if (b.type && !DMG_TYPES[b.type]) E(where, `unknown damage type "${b.type}"`);
+    if (b.end !== undefined && !OUTCOMES.includes(b.end)) E(where, `end must be ${OUTCOMES.join(' | ')}, got "${b.end}"`);
+    if (b.end === 'fled' && !enc.fled && !enc.lose) E(where, 'end "fled" needs a fled or lose outcome');
+    if (Object.keys(b).every((k) => ['when', 'even_if_dead'].includes(k))) W(where, 'beat does nothing');
+  }
+
   function checkCombat(where, from, enc) {
     if (!enc) return;
     if (!Array.isArray(enc.enemies) || !enc.enemies.length) E(where, 'combat needs enemies');
-    for (const e of enc.enemies || []) { if (!db.enemies[e.id]) E(where, `unknown enemy "${e.id}"`); if (e.n !== undefined && (e.n < 1 || e.n > 8)) E(where, 'enemy count 1..8'); }
+    checkFoes(where, enc.enemies);
     for (const e of enc.allies || []) if (!db.enemies[e.id]) E(where, `unknown ally "${e.id}"`);
-    for (const key of ['win', 'lose', 'fled']) {
+    for (const key of OUTCOMES) {
       const o = enc[key];
       if (o === undefined) { if (key === 'win') E(where, 'combat needs a win outcome'); continue; }
       if (typeof o === 'string') gotoOf(where, from, o);
-      else { checkEffects(where, o.effects); gotoOf(where, from, o.goto); if (key === 'win' && !o.goto) E(where, 'combat win needs goto'); }
+      else {
+        checkEffects(where, o.effects);
+        checkText(`${where} ${key}`, o.text);
+        gotoOf(where, from, o.goto);
+        if (!o.goto && (key === 'win' || o.text)) E(where, `combat ${key} needs goto`);
+      }
     }
     checkEffects(where, enc.reward);
     for (const sp of enc.specials || []) {
@@ -184,11 +231,14 @@ export function validateScenario(sc, db) {
       if (sp.check) checkCheck(where + ' special', sp.check);
       for (const b of [sp.success, sp.fail]) if (b) { checkEffects(where, b.effects); if (b.applyAll && !db.conditions[b.applyAll.cond]) E(where, `unknown condition "${b.applyAll.cond}"`); }
     }
-    if (enc.intro) for (const hit of lintText(enc.intro)) W(where, `文风：${hit}`);
+    checkText(`${where} intro`, enc.intro);
+    if (enc.beats !== undefined && !Array.isArray(enc.beats)) E(where, 'beats must be a list');
+    else (enc.beats || []).forEach((b, i) => checkBeat(`${where} beat ${i + 1}`, enc, b));
   }
 
   // ---- top level
   if (!sc.id) E('scenario', 'missing id');
+  if (sc.rev !== undefined && typeof sc.rev !== 'number') E('scenario', `rev must be a number, got ${JSON.stringify(sc.rev)}`);
   if (!sc.origins || !sc.origins.length) E('scenario', 'needs origins');
   for (const o of sc.origins || []) {
     const s = o.startScene || sc.startScene;

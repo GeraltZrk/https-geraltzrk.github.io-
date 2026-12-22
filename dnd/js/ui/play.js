@@ -43,11 +43,30 @@ function notesRow(notes) {
   return h('div', { class: 'notes' }, notes.map((n) => h('span', { class: 'chip ' + (n.kind || 'info') }, n.text)));
 }
 
-function paragraphNodes(paragraphs) {
-  return paragraphs.map((p) => {
-    if (p.speaker) return h('p', { class: 'say ' + (p.cls || '') }, h('span', { class: 'who' }, p.speaker), rich(p.text));
-    return h('p', { class: p.cls || '' }, rich(p.text));
-  });
+export function paragraphNodes(paragraphs) {
+  const out = [];
+  let card = null;   // neighbouring 'reveal' paragraphs share one framed card
+  for (const p of paragraphs) {
+    const reveal = p.cls === 'reveal';
+    const cls = reveal ? '' : p.cls || '';
+    const node = p.speaker ? h('p', { class: 'say ' + cls }, h('span', { class: 'who' }, p.speaker), rich(p.text)) : h('p', { class: cls }, rich(p.text));
+    if (!reveal) { card = null; out.push(node); continue; }
+    if (!card) { card = h('div', { class: 'reveal' }); out.push(card); }
+    card.appendChild(node);
+  }
+  return out;
+}
+
+let openedChapter = null;   // the title moves only once, not on every redraw of the scene
+
+/** '第一幕 · 灰烬之路' → a small line and a large one. */
+function chapterCard(app, view) {
+  const parts = view.chapter.split(/\s*·\s*/);
+  const name = parts.pop();
+  const key = `${app.scenario.id}:${view.id}:${app.engine.state.stats.scenes}`;
+  const fresh = openedChapter !== key;
+  openedChapter = key;
+  return h('div', { class: 'chapter-card' + (fresh ? ' fresh' : '') }, parts.length ? h('div', { class: 'k' }, parts.join(' · ')) : null, h('h2', null, name));
 }
 
 function d20Face(roll) {
@@ -88,13 +107,15 @@ function eventView(app, view) {
   const st = eng.state;
   const box = h('section', { class: 'frame event' });
   if (view.title) box.appendChild(h('div', { class: 'frame-title' }, view.title));
-  // Scenes without a picture get no empty box; a chapter opening still gets a slim title band.
-  const chapter = view.chapter && view.type === 'scene' ? view.chapter : null;
+  // Scenes without a picture get no empty box. A chapter opens with a title card; on later visits its name is a slim band.
+  const opening = view.type === 'scene' && view.chapterOpens;
+  const chapter = view.chapter && view.type === 'scene' && !opening ? view.chapter : null;
   if (sceneArt(view.art) || chapter) {
     const art = paint(h('div', { class: 'event-art' + (sceneArt(view.art) ? '' : ' noart') }), view.art);
     if (chapter) art.appendChild(h('div', { class: 'chapter' }, chapter));
     box.appendChild(art);
   }
+  if (opening) box.appendChild(chapterCard(app, view));
 
   const body = h('div', { class: 'parch event-body' });
   if (view.type === 'result' && view.roll) body.appendChild(rollBox(view.roll));

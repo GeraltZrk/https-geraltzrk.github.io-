@@ -1,2984 +1,2501 @@
-// s1820 / meta.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1820《泪尽》：剧本总表（出身、阵营、人物、任务、跳章、旗标说明、结局、后日谈）。
 export const META = {
- "id": "s1820",
- "era": 1820,
- "title": "泪尽",
- "coin": "金冠",
- "startDate": "1820年卡斯坦月1日",
- "intro": [
-  "灰元 1820 年，卡斯坦月一日。一名布西拉尔学者划着小船从南海的漩涡里出来，带回几盆草和一只果酱罐。罐里坐着一个会说话的小东西，罐外贴着两个字：“别摇”。",
-  "十年前，神谕之眼彗星在天上碎了。魔法靠随流星落下的魔晶维持，从前每到泪落月能数到二百多颗流星，如今一年比一年少。共和国靠专破法术护盾的破魔弹守着议会，法师靠接零活谋生，工厂把会干活的机器逐年折旧。",
-  "你将要去的迟到者公司是一家冒险公司，开在铸炉街一家蜡烛铺楼上，铜招牌磨掉了半边。自 1446 年立下章程以来，三百七十四年里公司从未毁约，也从没发过财。"
- ],
- "tracks": [
-  {
-   "key": "tears",
-   "name": "魔晶存量",
-   "desc": "表示世上尚存的魔力。泪落月观测到的流星越多，可用的魔力就越充足。",
-   "start": 6,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "泪尽",
-    "见底",
-    "吃紧",
-    "尚可",
-    "丰沛"
-   ]
-  },
-  {
-   "key": "doors",
-   "name": "位面之门",
-   "desc": "表示通往其他位面的门开到了什么程度。数值越高，往来通道越开放。谁控制通道，还要看钥匙落在谁手里。",
-   "start": 1,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "锁死",
-    "一条缝",
-    "有人把门",
-    "各家都有钥匙",
-    "门户洞开"
-   ]
-  },
-  {
-   "key": "dove",
-   "name": "共和国团结",
-   "desc": "表示共和国各邦还愿不愿意同属安本纳尔。数值越低，各邦越倾向于分开。",
-   "start": 5,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "鸽死",
-    "各走各路",
-    "貌合神离",
-    "还算一家",
-    "同心"
-   ]
-  },
-  {
-   "key": "chains",
-   "name": "奴役",
-   "desc": "表示把人当作财产或燃料的做法有多普遍。数值越高，受害的人越多。",
-   "start": 7,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "无人为货",
-    "零星残余",
-    "明禁暗行",
-    "照常买卖",
-    "人即燃料"
-   ]
-  },
-  {
-   "key": "press",
-   "name": "公众知情",
-   "desc": "表示真相公开到了什么程度。数值越高，公众知道得越多。史家会采信底片、账本和目击证词。",
-   "start": 1,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "蒙在鼓里",
-    "街谈巷议",
-    "半版消息",
-    "头版头条",
-    "家喻户晓"
-   ]
-  }
- ],
- "reputations": [
-  {
-   "key": "republic",
-   "name": "共和国",
-   "desc": "男爵派的政府、陆军部、治安军，还有国立魔导院。他们看重的是守秩序，最好别上报纸。",
-   "start": 0
-  },
-  {
-   "key": "wand",
-   "name": "王冠与魔杖",
-   "desc": "洛伦特的宫廷和王冠里的那一位，再加上白玫瑰王庭、遭了清洗的蓝血法师和魔法领地。他们看重规矩，也看重体面。",
-   "start": 0
-  },
-  {
-   "key": "charter",
-   "name": "特许商",
-   "desc": "卡拉桑尼、阿斯拉银行、北方联盟的巨商、种植园财团，还有布西拉尔的金库。他们看重的是合同和回报。",
-   "start": 0
-  },
-  {
-   "key": "church",
-   "name": "揭秘教会",
-   "desc": "教廷、真言院、分形修会和披风卫。他们只有一条要求：真相得让教会第一个知道。",
-   "start": 0
-  },
-  {
-   "key": "union",
-   "name": "互助社",
-   "desc": "法德伦的工会、筑路工棚、巨魔湾的暗线和废奴派，还有那些醒过来的机器。他们要看你站在哪一边，也要看工钱。",
-   "start": 0
-  },
-  {
-   "key": "south",
-   "name": "南岸",
-   "desc": "卡尔希尔和水术师行会、阿迪诺诺西的领航员、哈赫普拉的祭司。门开在他们的海上，他们看重的是有没有人先来问过他们一声。",
-   "start": 0
-  },
-  {
-   "key": "partner",
-   "name": "合伙人",
-   "desc": "公司那位不肯露名字的大股东。这一条高了倒不一定是好事，因为他会抢在你前面把事办了。",
-   "start": 1
-  }
- ],
- "origins": [
-  {
-   "id": "anbennar",
-   "name": "黑火药安本纳尔",
-   "region": "安本科斯特",
-   "flag": "A38",
-   "nationName": "黑火药共和国",
-   "startScene": "p_anbennar_01",
-   "blurb": "十年前你替共和国打过仗，今年元旦轮到你在议会所在的旧斗兽场站岗。各邦去留的公投日期刚刚公布，人群里已经有人攥紧了砖头。还没到晚上，你就得另找工作。",
-   "tags": [
-    "共和国",
-    "老兵或公务法师",
-    "主场第一幕"
-   ],
-   "start": {
-    "rep": {
-     "republic": 2,
-     "wand": -1
-    },
-    "gold": 20,
-    "items": {
-     "discharge_papers": 1,
-     "old_uniform": 1
-    },
-    "flags": [
-     "served_1810"
-    ]
-   }
-  },
-  {
-   "id": "lorent",
-   "name": "洛伦特王国",
-   "region": "洛伦泰内",
-   "flag": "A01",
-   "nationName": "洛伦特王国",
-   "startScene": "p_lorent_01",
-   "blurb": "新年朝会上，洛伦特女王发了一通火，嗓音却像是另一个人的。散朝后，先后有三拨人各塞给你一张条子，托你查清同一件事。你的行李已经装上船，目的地是敌国的首都安本科斯特。",
-   "tags": [
-    "宫廷",
-    "密探",
-    "两份报告"
-   ],
-   "start": {
-    "rep": {
-     "wand": 2,
-     "republic": -1
-    },
-    "gold": 60,
-    "items": {
-     "embassy_codebook": 1,
-     "whiterose_pin": 1
-    },
-    "flags": [
-     "saw_first_contact"
-    ]
-   }
-  },
-  {
-   "id": "concord",
-   "name": "巨魔湾联盟",
-   "region": "塞斯提尔边区",
-   "flag": "H33",
-   "nationName": "巨魔湾联盟",
-   "startScene": "p_concord_01",
-   "blurb": "你们镇的议会欠了迟到者公司四百金冠，三十一年没还。第二十次表决终于一致通过，由你去公司抵债。你拎着藤箱下船时，在货单第十四行读到了一个兽人的价钱。",
-   "tags": [
-    "殖民地",
-    "投票",
-    "蓄奴的民主国",
-    "主场第三幕"
-   ],
-   "start": {
-    "rep": {
-     "charter": 1,
-     "church": 1
-    },
-    "gold": 15,
-    "items": {
-     "wicker_trunk": 1,
-     "debt_writ": 1
-    },
-    "flags": []
-   }
-  },
-  {
-   "id": "unowned",
-   "name": "无主者",
-   "region": "铸炉街",
-   "nationName": "铸炉街自动机厂",
-   "startScene": "p_unowned_01",
-   "blurb": "午夜，铸炉街自动机厂的七号线上，一台机器放下铆锤，问今天礼拜几。领班决定把它报废。你可能就是这台机器，也可能是旁边那个伸手就够得着厂门钥匙的工友。",
-   "tags": [
-    "车间",
-    "财物",
-    "第一个醒的"
-   ],
-   "start": {
-    "rep": {
-     "union": 2,
-     "charter": -1
-    },
-    "gold": 5,
-    "items": {
-     "bill_of_sale": 1,
-     "line7_tag": 1
-    },
-    "flags": [
-     "walked_out"
-    ]
-   }
-  },
-  {
-   "id": "karshyr",
-   "name": "卡尔希尔",
-   "region": "阳洲南岸",
-   "flag": "S15",
-   "nationName": "卡尔希尔",
-   "startScene": "p_karshyr_01",
-   "blurb": "你跟着卡尔希尔的商船在托拉普里亚卡港卸货，亲眼看见一名半精灵划着小船钻出海上的漩涡，手里举着一只果酱罐。那片海吞了几百年的船，你的族人向来绕着走。可还没到天黑，港里的坎诺人已经把它叫作“布西拉尔的发现”。",
-   "tags": [
-    "南岸",
-    "局外人",
-    "亲眼看见的",
-    "主场第四幕"
-   ],
-   "start": {
-    "rep": {
-     "south": 2
-    },
-    "gold": 40,
-    "items": {
-     "spire_chip": 1,
-     "tour_letter": 1
-    },
-    "flags": [
-     "saw_the_boat"
-    ]
-   }
-  }
- ],
- "factions": [
-  {
-   "id": "shield",
-   "name": "护民之约",
-   "motto": "先护人，后算账。",
-   "blurb": "这条章程由一个逃出东坎诺的铁匠在 1446 年订下。接活先看谁会受牵连，再谈工钱。选择它，码头和工棚里有人愿意替你说话，银行里没有。",
-   "tags": [
-    "互助社",
-    "布拉站你这边"
-   ],
-   "origins": [
-    "anbennar",
-    "concord",
-    "unowned",
-    "karshyr"
-   ],
-   "start": {
-    "rep": {
-     "union": 2,
-     "charter": -1
-    }
-   }
-  },
-  {
-   "id": "seal",
-   "name": "守信之约",
-   "motto": "签了字的，就办到。",
-   "blurb": "公司守约三百七十四年，这是银行、官署和王宫愿意同它做生意的原因。选择这条章程，你以公司的信用立誓，入伙时另得三十金冠。",
-   "tags": [
-    "守约的各家",
-    "埃塔站你这边"
-   ],
-   "origins": [
-    "anbennar",
-    "lorent",
-    "concord",
-    "karshyr"
-   ],
-   "start": {
-    "rep": {
-     "charter": 1,
-     "wand": 1,
-     "union": -1
-    }
-   }
-  },
-  {
-   "id": "lantern",
-   "name": "求真之约",
-   "motto": "去看，回来说。",
-   "blurb": "订下这条章程的老队长替史家会跑过差。亲眼看见什么，回来就如实讲什么。选择它，报馆和修会都愿意与你往来，想隐瞒消息的人可不会欢迎你。",
-   "tags": [
-    "求真的各家",
-    "娜尔雯和吉列姆各有一半时候站你这边"
-   ],
-   "origins": [
-    "anbennar",
-    "lorent",
-    "unowned",
-    "karshyr"
-   ],
-   "start": {
-    "rep": {
-     "church": 1,
-     "republic": -1
-    },
-    "world": {
-     "press": 1
-    }
-   }
-  }
- ],
- "premades": [
-  {
-   "id": "pm_marina",
-   "name": "玛丽娜·塔克斯威克",
-   "gender": "f",
-   "race": "human",
-   "subrace": "damerian",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "background": "soldier",
-   "abil": {
-    "str": 15,
-    "dex": 14,
-    "con": 14,
-    "int": 9,
-    "wis": 12,
-    "cha": 11
-   },
-   "profs": [
-    "athletics",
-    "intimidation",
-    "perception",
-    "insight"
-   ],
-   "portrait": "gen_human_knight_f",
-   "blurb": "玛丽娜在 1810 年当上下士，至今没升过职。她曾开过一枪，事后知道不该开。那一刻自己站在第几排，她一直记得。",
-   "bio": "她生在舱底区，十六岁就扛着枪去打皇帝。右膝换成了黄铜的，十年下来只升过一级，补发的军饷到现在还欠着。她信共和国，共和国却不大信她。",
-   "tags": [
-    "简单上手",
-    "近战"
-   ],
-   "origins": [
-    "anbennar"
-   ]
-  },
-  {
-   "id": "pm_erela",
-   "name": "埃蕾拉·西纳·格伦",
-   "gender": "f",
-   "race": "half_elf",
-   "cls": "wizard",
-   "subclass": "wizard_council",
-   "background": "apprentice",
-   "abil": {
-    "str": 8,
-    "dex": 14,
-    "con": 14,
-    "int": 15,
-    "wis": 12,
-    "cha": 12
-   },
-   "profs": [
-    "arcana",
-    "investigation",
-    "history",
-    "insight"
-   ],
-   "portrait": "sun_elf_court_mage_f",
-   "blurb": "埃蕾拉是国立魔导院的三等预言师，原本预测流星的落点。随着流星逐年减少，院里干脆撤并了她所在的科室。",
-   "bio": "她叔父当过史家会的典藏主管。她进魔导院那年正赶上清洗，学的是探矿预言。后来魔晶落得少了，部里就发给她一张遣散单，外加半个月的咖啡票。",
-   "tags": [
-    "施法",
-    "公务法师"
-   ],
-   "origins": [
-    "anbennar"
-   ]
-  },
-  {
-   "id": "pm_gisile",
-   "name": "吉赛尔·西尔·马德莱尔",
-   "gender": "f",
-   "race": "human",
-   "subrace": "lorentish",
-   "cls": "bard",
-   "subclass": "bard_troubadour",
-   "background": "noble",
-   "abil": {
-    "str": 9,
-    "dex": 14,
-    "con": 11,
-    "int": 13,
-    "wis": 12,
-    "cha": 16
-   },
-   "profs": [
-    "history",
-    "persuasion",
-    "performance",
-    "deception",
-    "insight"
-   ],
-   "portrait": "gen_human_rogue_f",
-   "blurb": "吉赛尔在女王身边侍读。她曾在夜里听到女王回答谁的话，可进屋一看，里面只有女王一人。",
-   "bio": "她是马德莱尔家旁支的小女儿，因为书念得好，被挑进宫里替女王读报。每件事她都写两份，一份交上去，一份自己留着。这次调她去敌国首都，是因为有人嫌她听得太多了。",
-   "tags": [
-    "说话",
-    "宫廷"
-   ],
-   "origins": [
-    "lorent"
-   ]
-  },
-  {
-   "id": "pm_valeran",
-   "name": "德冉恩的瓦勒兰",
-   "gender": "m",
-   "race": "human",
-   "subrace": "lorentish",
-   "cls": "cleric",
-   "subclass": "cleric_regent",
-   "background": "sailor",
-   "abil": {
-    "str": 14,
-    "dex": 10,
-    "con": 15,
-    "int": 8,
-    "wis": 15,
-    "cha": 13
-   },
-   "profs": [
-    "athletics",
-    "perception",
-    "religion",
-    "medicine"
-   ],
-   "portrait": "gen_human_knight_m",
-   "blurb": "瓦勒兰是侍奉阿德安的随舰祭司。他的船没能闯过封锁线，航海日志却被他带了回来。",
-   "bio": "他是德冉恩的渔家出身，在军舰上念了十二年祷文。黑火药战争期间，他的船沉在了达梅斯海德，护船的结界破得比船板还早。如今使馆要他去弄明白，对面的子弹到底是什么做的。",
-   "tags": [
-    "治疗",
-    "水手"
-   ],
-   "origins": [
-    "lorent"
-   ]
-  },
-  {
-   "id": "pm_tidu",
-   "name": "蒂杜，人称“赎出来的”",
-   "gender": "f",
-   "race": "orc",
-   "subrace": "green_orc",
-   "cls": "barbarian",
-   "subclass": "barbarian_warband",
-   "background": "laborer",
-   "abil": {
-    "str": 17,
-    "dex": 13,
-    "con": 15,
-    "int": 8,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "athletics",
-    "sleight",
-    "intimidation",
-    "perception"
-   ],
-   "portrait": "green_orc_commandant_f",
-   "blurb": "蒂杜是带领码头吊装班的崖下兽人。镇议会三十号投票为她赎身，三十一号就送她上船执行任务。",
-   "bio": "她生在马利安德的甘蔗地里，十四岁那年被转卖到了码头。赎身的钱是全镇人摊的，为的是拿她去抵一笔欠了三十一年的旧债。这笔账她认，她只想知道利息归谁。",
-   "tags": [
-    "近战",
-    "做工的"
-   ],
-   "origins": [
-    "concord"
-   ]
-  },
-  {
-   "id": "pm_henry",
-   "name": "亨利·静歌",
-   "gender": "m",
-   "race": "halfling",
-   "cls": "rogue",
-   "subclass": "rogue_shadowhand",
-   "background": "scribe",
-   "abil": {
-    "str": 8,
-    "dex": 17,
-    "con": 13,
-    "int": 14,
-    "wis": 10,
-    "cha": 13
-   },
-   "profs": [
-    "investigation",
-    "insight",
-    "stealth",
-    "sleight",
-    "perception",
-    "deception"
-   ],
-   "portrait": "gnome_spymaster",
-   "blurb": "亨利任职于文森顿一间官方坚称不存在的部门。他经手的档案比见过的人还多。",
-   "bio": "塔足半身人，十七岁进了特殊案件预防局抄卷宗。去年出了桩“轧棉机报人名”的怪事，上面批示销毁卷宗，他没销毁。等到镇上要选人去抵债，局长第一个提的就是他。",
-   "tags": [
-    "潜行",
-    "读书人"
-   ],
-   "origins": [
-    "concord"
-   ]
-  },
-  {
-   "id": "pm_212",
-   "name": "二一二",
-   "gender": "m",
-   "race": "mechanim",
-   "subrace": "wrought_mechanim",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "background": "laborer",
-   "abil": {
-    "str": 16,
-    "dex": 13,
-    "con": 16,
-    "int": 10,
-    "wis": 12,
-    "cha": 8
-   },
-   "profs": [
-    "athletics",
-    "sleight",
-    "perception",
-    "intimidation"
-   ],
-   "portrait": "mechanim_commandant",
-   "blurb": "二一二是七号线的铆接机。这一班打到第四千零一十一颗铆钉，它举到一半的锤子停了下来。",
-   "bio": "1811 年出厂的劳工型，右臂是一把铆枪，九年里没出过一件废品，名字就是它的工位号。新年零点它问了一句今天礼拜几。从那以后，下一锤落在哪里就得它自己拿主意了。",
-   "tags": [
-    "机械人",
-    "近战"
-   ],
-   "origins": [
-    "unowned"
-   ]
-  },
-  {
-   "id": "pm_ziks",
-   "name": "齐克丝·半班",
-   "gender": "f",
-   "race": "goblin",
-   "cls": "artificer",
-   "background": "laborer",
-   "abil": {
-    "str": 8,
-    "dex": 16,
-    "con": 13,
-    "int": 16,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "athletics",
-    "sleight",
-    "arcana",
-    "investigation"
-   ],
-   "portrait": "exodus_goblin_natural_scientist_f",
-   "blurb": "齐克丝是城市地精，在七号线当司炉。她有后院的钥匙，还记得更换芯核的整套图纸。",
-   "bio": "她是本城生的地精，九岁进厂，工钱一直按半班算。她偷学过奇械师换芯的手艺，所以看得出这次停机跟往常不一样，就把那台机器从后门领了出去。结果她丢了工作，手里倒多了一张卖契。",
-   "tags": [
-    "奇械",
-    "做工的"
-   ],
-   "origins": [
-    "unowned"
-   ]
-  },
-  {
-   "id": "pm_siz",
-   "name": "西兹·知水",
-   "gender": "f",
-   "race": "lizardfolk",
-   "cls": "wizard",
-   "subclass": "wizard_council",
-   "background": "scholar",
-   "abil": {
-    "str": 8,
-    "dex": 13,
-    "con": 16,
-    "int": 15,
-    "wis": 13,
-    "cha": 10
-   },
-   "profs": [
-    "arcana",
-    "history",
-    "investigation",
-    "insight"
-   ],
-   "portrait": "lizardfolk_court_mage_f",
-   "blurb": "西兹是水术师行会的年轻成员。这趟来坎诺，她想写一篇关于股份公司的论文。那条小船钻出漩涡时，她恰好在场。",
-   "bio": "她是水术师行会在册的会员，随船管淡水和风向。那支开门的音叉发出的光里有两种颜色，坎诺人看不见，她看见了。船长要她北上查一件事，她自己还想顺便查另一件：公司到底是个什么东西。",
-   "tags": [
-    "施法",
-    "读书人"
-   ],
-   "origins": [
-    "karshyr"
-   ]
-  },
-  {
-   "id": "pm_rhesk",
-   "name": "雷斯克·海矛",
-   "gender": "m",
-   "race": "lizardfolk",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "background": "sailor",
-   "abil": {
-    "str": 15,
-    "dex": 13,
-    "con": 16,
-    "int": 10,
-    "wis": 13,
-    "cha": 8
-   },
-   "profs": [
-    "athletics",
-    "perception",
-    "survival",
-    "intimidation"
-   ],
-   "portrait": "lizardfolk_commandant",
-   "blurb": "雷斯克在卡尔希尔商船上担任陆战兵，这趟负责护送游学团。他第一次看见雪，印象很差。",
-   "bio": "他在盛夏群岛的航线上押了十年船，打过海盗，没吃过败仗。上面派他护送游学团，他还当是份闲差。谁知安本科斯特冷得他连皮都蜕不下来，客栈还不肯租房给他。",
-   "tags": [
-    "简单上手",
-    "水手"
-   ],
-   "origins": [
-    "karshyr"
-   ]
-  }
- ],
- "companions": {
-  "bura": {
-   "id": "bura",
-   "name": "布拉·铁颌",
-   "gender": "f",
-   "race": "orc",
-   "subrace": "green_orc",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "abil": {
-    "str": 17,
-    "dex": 13,
-    "con": 15,
-    "int": 8,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "athletics",
-    "intimidation",
-    "perception",
-    "survival"
-   ],
-   "equip": {
-    "weapon": "saber",
-    "armor": "chain_mail",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "green_orc_army_reformer_f",
-   "blurb": "布拉是林墙兽人，1810 年在黑火药民兵中任中士，下颌装着黄铜铰链。共和国至今欠她十一个月军饷。她在迟到者公司做了八年，如今是唯一还能出外勤的老员工。"
-  },
-  "middlesday": {
-   "id": "middlesday",
-   "name": "礼拜三",
-   "gender": "m",
-   "race": "mechanim",
-   "subrace": "wrought_mechanim",
-   "cls": "artificer",
-   "abil": {
-    "str": 11,
-    "dex": 13,
-    "con": 16,
-    "int": 15,
-    "wis": 12,
-    "cha": 8
-   },
-   "profs": [
-    "investigation",
-    "perception",
-    "sleight",
-    "athletics"
-   ],
-   "equip": {
-    "weapon": "warhammer",
-    "armor": "scale",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "mechanim_natural_scientist",
-   "blurb": "礼拜三是七号线制造的劳工型机械人，1811 年出厂，芯核取自 1810 年落下的魔晶。它的名字来自一条停机记录“周中日，二号停机”。在公司账上，它仍是每年折旧一成的十四号器材。"
-  },
-  "guilhem": {
-   "id": "guilhem",
-   "name": "梨林的吉列姆",
-   "gender": "m",
-   "race": "human",
-   "subrace": "damerian",
-   "cls": "wizard",
-   "subclass": "wizard_council",
-   "abil": {
-    "str": 8,
-    "dex": 14,
-    "con": 14,
-    "int": 16,
-    "wis": 12,
-    "cha": 11
-   },
-   "profs": [
-    "arcana",
-    "nature",
-    "history",
-    "investigation"
-   ],
-   "equip": {
-    "weapon": "quarterstaff",
-    "armor": null,
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "gen_human_mage_m",
-   "blurb": "吉列姆是果农的儿子，如今是国家三等变化师，负责群体催生术，两个人干着从前一整个法师团的活。他说话十分有把握，说完才想起补一句“理论上”。医生禁止他喝咖啡。"
-  },
-  "narwen": {
-   "id": "narwen",
-   "name": "娜尔雯·望月",
-   "gender": "f",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "cleric",
-   "abil": {
-    "str": 13,
-    "dex": 12,
-    "con": 14,
-    "int": 9,
-    "wis": 15,
-    "cha": 12
-   },
-   "profs": [
-    "religion",
-    "medicine",
-    "insight",
-    "history"
-   ],
-   "equip": {
-    "weapon": "mace",
-    "armor": "chain_shirt",
-    "offhand": "shield",
-    "trinket": "gnomish_spectacles"
-   },
-   "portrait": "sun_elf_theologian_f",
-   "blurb": "娜尔雯生于 1641 年，是分形修会的修女。1666 年托丽丝辞任时，她就在门外替托丽丝举灯。此后一百五十四年，她在阿兰蒂尔塔的地窖里记录圣物碎片的鸣声。这次教会派她随公司出行。"
-  }
- },
- "quests": {
-  "q_jar": {
-   "title": "果酱罐里的委托人",
-   "desc": "史家会雇了迟到者公司，看守一只果酱罐。",
-   "stages": [
-    "看好罐子。里面那位会说话，也记得谁欠她什么。",
-    "查清谁出钱将罐子“借”给了公司。",
-    "听听她的开价。她振翅时发出的音，和音叉完全相同。"
-   ],
-   "doneText": "平潮庭当众念完了她那本账。这笔生意终于有了结算的地方。"
-  },
-  "q_partner": {
-   "title": "持股五成一的人",
-   "desc": "公司最大的股东一直匿名。连和他合伙做生意的人也没见过他。",
-   "stages": [
-    "查查那位匿名合伙人。他开的汇票确实兑得出钱。",
-    "你提交报告后，他投资了卖血的生意，接着查这条线。",
-    "弄清鱼馆的客人为何说你身上有青铜味。",
-    "核对股东名册。此人占股五成一，从未拖欠过账。",
-    "去见这位已经亲自到场的股东。"
-   ],
-   "doneText": "你终于弄清股东名册上那一行写的究竟是谁。"
-  },
-  "q_harvest": {
-   "title": "第三催收巡回队",
-   "desc": "公投前，埃斯玛利亚得设法让田里的麦子提早成熟。",
-   "stages": [
-    "护送六名公务变化师和一车配给魔晶，在公投前完成催熟。",
-    "查看电报，弄清为什么有四个区要暂缓催熟。"
-   ],
-   "doneText": "这一季的麦子已经入库。账上的数字与真实的收成差多少，你亲眼见过。"
-  },
-  "q_konwell": {
-   "title": "广场上的枪声",
-   "desc": "康威尔广场上开过一枪，至今仍有人争论是谁先动的手。",
-   "stages": [
-    "弄清广场上的先后顺序，是先开枪，还是先扔砖。",
-    "问问礼拜三，它记下了当时的次数和顺序。"
-   ],
-   "doneText": "十四年过去，终于有人坐下来听你讲那一枪。"
-  },
-  "q_wastage": {
-   "title": "陆军部的“损耗”卷",
-   "desc": "陆军部藏着一卷 1811 年立的档案，标题只有“损耗”二字。",
-   "stages": [
-    "查看档案和那名矮人立卷人的签名。",
-    "追查德鲁兹纳十年前寄往十一个国家的信。"
-   ],
-   "doneText": "这份档案的卷号已经公开。现在别人也知道去哪里查了。"
-  },
-  "q_right_of_way": {
-   "title": "穿越两国的路权",
-   "desc": "银行团要勘测一条横穿东坎诺的铁路，委托公司取得沿线路权。",
-   "stages": [
-    "勘测铁路。沿线一国禁止机器，另一国禁止巫师。",
-    "核对路线和八个席位的位置。六席已空，铁轨要穿过第三席和第四席之间。"
-   ],
-   "doneText": "勘测告一段落。路权文件上有没有队长的签名，取决于你们最后的决定。"
-  },
-  "q_blood": {
-   "title": "贩血的两本账",
-   "desc": "东坎诺有两个国家在卖法师的血，双方都握有对方留下的账目。",
-   "stages": [
-    "核对两国的血账，决定让谁看到它们。"
-   ],
-   "doneText": "两本账的去向已经定下。知道内情的人还能拿它们做什么，也随之改变。"
-  },
-  "q_bill": {
-   "title": "一趟差事，两份合同",
-   "desc": "公司在巨魔湾接了一件活，手里却有两份合同。",
-   "stages": [
-    "对照合同，弄清两位雇主各要什么。",
-    "核对货单上的二十三个人名和九个编号。"
-   ],
-   "doneText": "到了洇河口，两面旗都还在。你知道这批货最后交给了哪边。"
-  },
-  "q_engine": {
-   "title": "不用煤的机房",
-   "desc": "文森顿城北有座一直运转却不烧煤的机房。",
-   "stages": [
-    "去城北查看机房，听清炉膛里响的是什么。"
-   ],
-   "doneText": "你已知道机房用什么维持运转，也决定了如何处理。"
-  },
-  "q_phrase": {
-   "title": "碎片的两个词",
-   "desc": "揭秘教会的圣物碎片会发声。每次去听，它都只重复相同的两个词。",
-   "stages": [
-    "带上娜尔雯的记录，回碎片原来所在的地方再听一次。",
-    "对照记录，辨认反复出现的两个词。"
-   ],
-   "doneText": "你们终于为那两个词找到了去处。"
-  },
-  "q_summit": {
-   "title": "峰会的条款",
-   "desc": "各方在第二次阿兰蒂尔大峰会上商议如何处置剩余的魔法。",
-   "stages": [
-    "听取各方的委托，决定替谁发言。",
-    "逐条审议草约。"
-   ],
-   "doneText": "船已经驶离港口。代表谁、手里有无授权，都在峰会上定了。"
-  },
-  "q_knock": {
-   "title": "门外的签约方",
-   "desc": "驶向漩涡的船上有一支音叉。你们得用它找到彼岸。",
-   "stages": [
-    "带着音叉驶向漩涡。",
-    "彼岸只和一方签约，决定谁能代表你们。",
-    "去看那扇没有把手的门。"
-   ],
-   "doneText": "约书上终于写下了一个名字。"
-  },
-  "q_bura": {
-   "title": "布拉的十一个月欠饷",
-   "desc": "布拉要讨两笔债：十一个月的欠饷，和共和国许过的那句“人人一样”。",
-   "stages": [
-    "查问布拉被拖欠了十一个月的军饷。",
-    "布拉已弄来四十支枪，问清她接下来打算怎么办。"
-   ],
-   "doneText": "她惦记的那两笔债，如今总算结清了一笔。"
-  },
-  "q_middlesday": {
-   "title": "名册上的十四号",
-   "desc": "公司的器材账上有个“十四号”。有一次没人下令，它自己改正了埃塔算错的数。",
-   "stages": [
-    "查清十四号为何自行改动账目。",
-    "法庭要求十四号当众上秤，去听这次审理。"
-   ],
-   "doneText": "裁定书上终于写了它的名字。"
-  },
-  "q_guilhem": {
-   "title": "吉列姆的梨林",
-   "desc": "吉列姆想亲眼看一季梨，任风雨和阳光养大，不用法术催熟。",
-   "stages": [
-    "陪吉列姆看看那片不用咒语催熟的梨林。",
-    "问他为何谢绝别人送来的礼物，那是共和国从没给过他的。"
-   ],
-   "doneText": "梨林往后的收成，要看天了。"
-  },
-  "q_narwen": {
-   "title": "娜尔雯等的回音",
-   "desc": "娜尔雯等一个声音，已经等了一百五十四年。",
-   "stages": [
-    "听她讲上一次听见那个声音时的事。",
-    "决定把记录交给谁，它有可能改变表决结果。"
-   ],
-   "doneText": "关于那句想问了许多年的话，娜尔雯已有自己的决定。"
-  }
- },
- "chapters": [
-  {
-   "title": "序章 · 新年（黑火药安本纳尔）",
-   "note": "1820 年卡斯坦月 1 日，1 级，一个人。",
-   "scene": "p_anbennar_01",
-   "if": "origin == 'anbennar'"
-  },
-  {
-   "title": "序章 · 新年（洛伦特）",
-   "note": "1820 年卡斯坦月 1 日，1 级，一个人。",
-   "scene": "p_lorent_01",
-   "if": "origin == 'lorent'"
-  },
-  {
-   "title": "序章 · 新年（巨魔湾联盟）",
-   "note": "1820 年卡斯坦月 1 日，1 级，一个人。",
-   "scene": "p_concord_01",
-   "if": "origin == 'concord'"
-  },
-  {
-   "title": "序章 · 新年（无主者）",
-   "note": "1820 年卡斯坦月 1 日，1 级，一个人。",
-   "scene": "p_unowned_01",
-   "if": "origin == 'unowned'"
-  },
-  {
-   "title": "序章 · 新年（卡尔希尔）",
-   "note": "1820 年卡斯坦月 1 日，1 级，一个人。",
-   "scene": "p_karshyr_01",
-   "if": "origin == 'karshyr'"
-  },
-  {
-   "title": "第一幕 · 收成",
-   "note": "1820 年花始月，2 级。队长刚上任，罐子要进城了。",
-   "scene": "a1_01",
-   "effects": [
-    "level 2",
-    "flag captain",
-    "companion +bura",
-    "quest q_jar start",
-    {
-     "if": "origin == 'unowned'",
-     "then": [
-      "companion +middlesday",
-      "quest q_middlesday start"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第二幕 · 路权",
-   "note": "1823 年苏伦月，4 级，四个同伴都在。暂缓名单照办了，广场上开了枪，第一份报告删改过。",
-   "scene": "a2_01",
-   "effects": [
-    "level 4",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_obeyed",
-    "flag square_mages_out",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_arrested",
-    "flag blame_unknown",
-    "flag report1_edited",
-    "world dove -3",
-    "rep republic +1",
-    "var jar_trust =1",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_harvest start",
-    "quest q_harvest done",
-    "quest q_konwell start",
-    "quest q_konwell stage 2",
-    "quest q_wastage start",
-    "quest q_bura start",
-    "quest q_middlesday start",
-    "quest q_guilhem start",
-    "quest q_narwen start"
-   ]
-  },
-  {
-   "title": "第三幕 · 货单",
-   "note": "1828 年银现月，6 级。铁路给了安卡迪亚，窖藏磨成了子弹，吉列姆没走。",
-   "scene": "a3_01",
-   "effects": [
-    "level 6",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_obeyed",
-    "flag square_mages_out",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_arrested",
-    "flag blame_unknown",
-    "flag report1_edited",
-    "world dove -3",
-    "rep republic +1",
-    "var jar_trust =1",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_harvest start",
-    "quest q_harvest done",
-    "quest q_konwell start",
-    "quest q_konwell stage 2",
-    "quest q_wastage start",
-    "quest q_bura start",
-    "quest q_middlesday start",
-    "quest q_guilhem start",
-    "quest q_narwen start",
-    "flag retainer_taken",
-    "flag box_plates",
-    "flag yamina_spent",
-    "flag cellar_book",
-    "flag strike_broken",
-    "flag blood_burned",
-    "flag line_ancardia",
-    "flag hoard_milled",
-    "flag report2_edited",
-    "world tears -2",
-    "world dove -2",
-    "rep charter +1",
-    "quest q_wastage stage 2",
-    "quest q_right_of_way start",
-    "quest q_right_of_way done",
-    "quest q_blood start",
-    "quest q_blood done",
-    "quest q_partner stage 2",
-    "quest q_guilhem stage 2"
-   ]
-  },
-  {
-   "title": "第四幕 · 门牌",
-   "note": "1834 年泰苏伦月，8 级。知道合伙人是谁，法庭给魂炉发了执照，新总院长是热忱派。",
-   "scene": "a4_01",
-   "effects": [
-    "level 8",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_obeyed",
-    "flag square_mages_out",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_arrested",
-    "flag blame_unknown",
-    "flag report1_edited",
-    "world dove -3",
-    "rep republic +1",
-    "var jar_trust =1",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_harvest start",
-    "quest q_harvest done",
-    "quest q_konwell start",
-    "quest q_konwell stage 2",
-    "quest q_wastage start",
-    "quest q_bura start",
-    "quest q_middlesday start",
-    "quest q_guilhem start",
-    "quest q_narwen start",
-    "flag retainer_taken",
-    "flag box_plates",
-    "flag yamina_spent",
-    "flag cellar_book",
-    "flag strike_broken",
-    "flag blood_burned",
-    "flag line_ancardia",
-    "flag hoard_milled",
-    "flag report2_edited",
-    "world tears -2",
-    "world dove -2",
-    "rep charter +1",
-    "quest q_wastage stage 2",
-    "quest q_right_of_way start",
-    "quest q_right_of_way done",
-    "quest q_blood start",
-    "quest q_blood done",
-    "quest q_partner stage 2",
-    "quest q_guilhem stage 2",
-    "flag gauge_sold",
-    "flag contract_fraud",
-    "flag bura_line",
-    "flag phrase_kept",
-    "flag box_phrase",
-    "flag rector_zealot",
-    "flag m_testified",
-    "flag engine_licensed",
-    "flag partner_known",
-    "flag report3_edited",
-    "world tears -1",
-    "world dove -1",
-    "world doors +1",
-    "world chains +1",
-    "quest q_bill start",
-    "quest q_bill done",
-    "quest q_engine start",
-    "quest q_engine done",
-    "quest q_phrase start",
-    "quest q_phrase done",
-    "quest q_partner stage 3",
-    "quest q_bura stage 2",
-    "quest q_bura done",
-    "quest q_middlesday stage 2",
-    "quest q_middlesday done",
-    "quest q_narwen stage 2"
-   ]
-  },
-  {
-   "title": "终章 · 敲门",
-   "note": "1835 年卡斯坦月，10 级。坐的是卡拉桑尼的船，通过的是特许条款，定音前问过别摇，音叉是买的。",
-   "scene": "f_01",
-   "effects": [
-    "level 10",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_obeyed",
-    "flag square_mages_out",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_arrested",
-    "flag blame_unknown",
-    "flag report1_edited",
-    "world dove -3",
-    "rep republic +1",
-    "var jar_trust =1",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_harvest start",
-    "quest q_harvest done",
-    "quest q_konwell start",
-    "quest q_konwell stage 2",
-    "quest q_wastage start",
-    "quest q_bura start",
-    "quest q_middlesday start",
-    "quest q_guilhem start",
-    "quest q_narwen start",
-    "flag retainer_taken",
-    "flag box_plates",
-    "flag yamina_spent",
-    "flag cellar_book",
-    "flag strike_broken",
-    "flag blood_burned",
-    "flag line_ancardia",
-    "flag hoard_milled",
-    "flag report2_edited",
-    "world tears -2",
-    "world dove -2",
-    "rep charter +1",
-    "quest q_wastage stage 2",
-    "quest q_right_of_way start",
-    "quest q_right_of_way done",
-    "quest q_blood start",
-    "quest q_blood done",
-    "quest q_partner stage 2",
-    "quest q_guilhem stage 2",
-    "flag gauge_sold",
-    "flag contract_fraud",
-    "flag bura_line",
-    "flag phrase_kept",
-    "flag box_phrase",
-    "flag rector_zealot",
-    "flag m_testified",
-    "flag engine_licensed",
-    "flag partner_known",
-    "flag report3_edited",
-    "world tears -1",
-    "world dove -1",
-    "world doors +1",
-    "world chains +1",
-    "quest q_bill start",
-    "quest q_bill done",
-    "quest q_engine start",
-    "quest q_engine done",
-    "quest q_phrase start",
-    "quest q_phrase done",
-    "quest q_partner stage 3",
-    "quest q_bura stage 2",
-    "quest q_bura done",
-    "quest q_middlesday stage 2",
-    "quest q_middlesday done",
-    "quest q_narwen stage 2",
-    "flag partner_paid_on",
-    "flag client_charter",
-    "flag article_charter",
-    "flag inquiry_cover",
-    "flag artheta",
-    "flag freq_bought",
-    "flag jar_asked",
-    "flag jar_price_self",
-    "flag spires_kept",
-    "flag ship_client",
-    "flag report4_edited",
-    "world tears -1",
-    "world dove -1",
-    "world doors +2",
-    "rep charter +2",
-    "var jar_trust =3",
-    "item +tuning_fork",
-    "item +draft_treaty",
-    "quest q_summit start",
-    "quest q_summit done",
-    "quest q_jar stage 3",
-    "quest q_partner stage 4",
-    "quest q_partner stage 5",
-    "quest q_konwell done",
-    "quest q_wastage done"
-   ]
-  },
-  {
-   "title": "改写线 · 开闩（凡人）",
-   "note": "1834 年伊什达月，9 级，四个同伴都在。大峰会表决之前，公司提出第四份草约。三样门槛已经凑齐：账见了报，替被当成货的人出过头，别摇的账上记着三笔。",
-   "scene": "rw_01",
-   "effects": [
-    "level 9",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_defied",
-    "flag skiplist_read_out",
-    "flag square_stood",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_freed",
-    "flag blame_officer",
-    "flag report1_full",
-    "flag silcalas_refused",
-    "flag rw_tally_printed",
-    "flag retainer_split",
-    "flag plates_understood",
-    "flag plates_printed",
-    "flag yamina_ledger_read",
-    "flag ledger_copied",
-    "flag isa_owes_company",
-    "flag yamina_spent",
-    "flag cellar_book",
-    "flag strike_settled",
-    "flag blood_published",
-    "flag line_none",
-    "flag hoard_sealed",
-    "flag report2_full",
-    "flag rw_jar_ledger",
-    "flag gauge_open",
-    "flag contract_line",
-    "flag bura_line",
-    "flag engine_ledger",
-    "flag phrase_signed",
-    "flag rector_erudite",
-    "flag m_testified",
-    "flag m_member",
-    "flag ruling_both",
-    "flag cores_saved",
-    "flag warpattern_spared",
-    "flag partner_known",
-    "flag report3_full",
-    "flag partner_refused",
-    "flag client_none",
-    "flag council_called",
-    "flag reaper_file",
-    "world press +5",
-    "world chains -4",
-    "world tears -2",
-    "world dove -1",
-    "world doors +2",
-    "var jar_trust =3",
-    "rep union +3",
-    "rep church +2",
-    "rep south +1",
-    "rep charter -1",
-    "item +yamina_copy",
-    "item +druznar_plates",
-    "item +engine_ledger",
-    "item +phrase_record",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_partner stage 4",
-    "quest q_summit start",
-    "quest q_summit stage 2",
-    "quest q_bura start",
-    "quest q_bura done",
-    "quest q_middlesday start",
-    "quest q_middlesday done",
-    "quest q_guilhem start",
-    "quest q_narwen start",
-    "quest q_narwen stage 2"
-   ]
-  },
-  {
-   "title": "改写线 · 座上有人（神）",
-   "note": "需要先在作弊菜单里升神。1834 年伊什达月，8 级，四个同伴都在。三份草约摆在桌上，神不等表决，自己动身去天门。",
-   "scene": "gd_01",
-   "effects": [
-    "level 8",
-    "flag captain",
-    "companion +bura",
-    "companion +middlesday",
-    "companion +guilhem",
-    "companion +narwen",
-    "flag skiplist_obeyed",
-    "flag square_mages_out",
-    "flag volleys",
-    "flag shot_counted",
-    "flag lianne_arrested",
-    "flag blame_unknown",
-    "flag report1_edited",
-    "world dove -3",
-    "rep republic +1",
-    "var jar_trust =1",
-    "quest q_jar start",
-    "quest q_jar stage 2",
-    "quest q_partner start",
-    "quest q_harvest start",
-    "quest q_harvest done",
-    "quest q_konwell start",
-    "quest q_konwell stage 2",
-    "quest q_wastage start",
-    "quest q_bura start",
-    "quest q_middlesday start",
-    "quest q_guilhem start",
-    "quest q_narwen start",
-    "flag retainer_taken",
-    "flag box_plates",
-    "flag yamina_spent",
-    "flag cellar_book",
-    "flag strike_broken",
-    "flag blood_burned",
-    "flag line_ancardia",
-    "flag hoard_milled",
-    "flag report2_edited",
-    "world tears -2",
-    "world dove -2",
-    "rep charter +1",
-    "quest q_wastage stage 2",
-    "quest q_right_of_way start",
-    "quest q_right_of_way done",
-    "quest q_blood start",
-    "quest q_blood done",
-    "quest q_partner stage 2",
-    "quest q_guilhem stage 2",
-    "flag gauge_sold",
-    "flag contract_fraud",
-    "flag bura_line",
-    "flag phrase_kept",
-    "flag box_phrase",
-    "flag rector_zealot",
-    "flag m_testified",
-    "flag engine_licensed",
-    "flag partner_known",
-    "flag report3_edited",
-    "world tears -1",
-    "world dove -1",
-    "world doors +1",
-    "world chains +1",
-    "quest q_bill start",
-    "quest q_bill done",
-    "quest q_engine start",
-    "quest q_engine done",
-    "quest q_phrase start",
-    "quest q_phrase done",
-    "quest q_partner stage 3",
-    "quest q_bura stage 2",
-    "quest q_bura done",
-    "quest q_middlesday stage 2",
-    "quest q_middlesday done",
-    "quest q_narwen stage 2",
-    "flag council_called",
-    "flag gd_a4",
-    "flag gd_late"
-   ]
-  }
- ],
- "flagNotes": {
-  "captain": "当选了队长",
-  "served_1810": "1810 年替共和国开过枪",
-  "saw_first_contact": "新年朝会上在场",
-  "walked_out": "从七号线出来的",
-  "saw_the_boat": "亲眼看见那条船出水",
-  "bought_free": "兽人主角：镇议会出钱赎的身",
-  "woke_1820": "机械人主角：新年夜醒的",
-  "ny_passed_order": "新年那天口令传没传：传了",
-  "ny_held_order": "新年那天口令传没传：没传",
-  "ny_stood_between": "新年那天口令传没传：自己走到两排人中间",
-  "ny_predated": "看出遣散单是提前填好的",
-  "kept_buttons": "留着旧制服的铜扣",
-  "heard_old_formula": "听出女王用的是十一世纪的套话",
-  "lorent_patron_queen": "先回了谁的条子：女王的侍女",
-  "lorent_patron_guard": "先回了谁的条子：老臣党的掌印官",
-  "lorent_patron_eilis": "先回了谁的条子：艾莉丝公主的保姆",
-  "lorent_notes_read": "老臣党翻过你的口袋",
-  "met_eilis": "见过艾莉丝公主",
-  "codebook_seen": "密码本被共和国海关翻过",
-  "line14_struck": "第十四行怎么处置的：划掉",
-  "line14_read": "第十四行怎么处置的：照念",
-  "line14_pen": "第十四行怎么处置的：把笔递给他本人",
-  "line14_bought": "第十四行怎么处置的：问这一行卖不卖，买下了",
-  "log_amended": "使团长在日志上添了半句",
-  "debt_no_term": "指出抵债文书没写年限",
-  "hid_waking": "把“醒了”这件事瞒过了领班",
-  "exit_ran": "怎么出的厂：偷跑",
-  "exit_stolen": "怎么出的厂：让司炉当废铁推出去",
-  "exit_sold": "怎么出的厂：按废铁价被卖出去",
-  "saw_fork_light": "看清了音叉的光",
-  "alvar_friend": "帮阿尔瓦搬过草",
-  "fork_receipt": "手里有殖民官开的音叉收条",
-  "fork_sketch": "画下了音叉的尺寸",
-  "noro_warned": "听懂了诺罗没说完的半句",
-  "ioriel_noticed": "〔神〕王冠里那位当众跟你说过话",
-  "jar_snubbed": "第一次她要开盖子，你说回头再说",
-  "spotted_bidders": "认出了讲堂里的买家",
-  "silcalas_refused": "回绝了西尔卡拉斯的五百金冠",
-  "union_card": "工会给机器发了会员证",
-  "ugo_papers": "给乌戈出了保函",
-  "clause_refusal": "合同里有“得拒绝违法命令”一条",
-  "partner_hint_1": "看出将军问话像在估地",
-  "crate_cracked": "摔裂了一箱配给魔晶",
-  "shared_circle": "进过催生术的圈子",
-  "skiplist_obeyed": "暂缓名单怎么办的：照办",
-  "skiplist_defied": "暂缓名单怎么办的：违令施术",
-  "skiplist_halved": "暂缓名单怎么办的：减半施术",
-  "skiplist_caught": "违令施术被部里知道了",
-  "skiplist_read_out": "当众念过那封电报",
-  "refusal_on_paper": "照合同书面拒绝执行",
-  "crystals_lost": "夜袭里丢了一半魔晶",
-  "lianne_arrested": "莉安娜的下落：被捕",
-  "lianne_freed": "莉安娜的下落：放走了",
-  "lianne_supplied": "莉安娜的下落：给了她魔晶",
-  "bribed_whiterose": "收了白玫瑰王庭八十金冠",
-  "purse_spent_mages": "洛伦特出身那袋钱：花在了法师身上",
-  "purse_kept": "洛伦特出身那袋钱：留着没花",
-  "purse_to_peargrove": "洛伦特出身那袋钱：给了梨林",
-  "box_skiplist": "电报锁进了铁箱",
-  "square_stood": "广场上你站哪里：站在两拨人中间",
-  "square_mages_out": "广场上你站哪里：带法师撤出广场",
-  "square_held_line": "广场上你站哪里：守在治安军的线上",
-  "volleys": "康威尔开了排枪",
-  "saw_shooter_window": "看见枪烟从税关楼上出来",
-  "shot_counted": "礼拜三数过：那一响在砖头之前",
-  "blame_crowd": "事件报告的“起因”一栏：写的是人群",
-  "blame_officer": "事件报告的“起因”一栏：写的是军官",
-  "blame_unknown": "事件报告的“起因”一栏：写的是不明",
-  "square_reported": "笔记交给了《康威尔通报》",
-  "wastage_ref": "知道部里有一卷“损耗”",
-  "heard_hum": "隔着地板听见过碎片一声",
-  "report1_full": "第一份报告：写全",
-  "report1_edited": "第一份报告：删改",
-  "report1_lie": "第一份报告：说谎",
-  "partner_knows_lie": "说谎被合伙人看穿过",
-  "soil_mended": "〔神〕把一个区的土永久治好了",
-  "box_turned_blue": "〔神〕把一盒破魔弹变回了蓝的",
-  "square_miracle": "〔神〕让排枪的子弹停在半空",
-  "fragment_hushed": "〔神〕碎片当着你的面把那句话说全了",
-  "tears_called": "〔神〕让流星多落过一回",
-  "retainer_taken": "三年的预付款怎么花的：公司收下",
-  "retainer_split": "三年的预付款怎么花的：按人头分了",
-  "backpay_suit": "三年的预付款怎么花的：拿去打欠饷官司",
-  "bank_thin": "知道银行头寸很薄",
-  "clause_force_majeure": "合同里有不可抗力一条",
-  "registered_mages": "队里的法师在安卡迪亚登了记",
-  "gauge_tested_m": "礼拜三上过一回秤",
-  "plates_understood": "读懂了德鲁兹纳的底片",
-  "plates_printed": "底片的去处：交史家会印了出来",
-  "plates_sold": "底片的去处：卖了",
-  "box_plates": "底片的去处：锁进埃塔的铁箱",
-  "midreport_blood": "例行勘测报告里提了血",
-  "ancardia_ledger": "拿到了安卡迪亚的回扣账",
-  "m_impounded": "礼拜三在海关地窖里过了一夜",
-  "yamina_tired": "看出雅米娜这个雨季累了",
-  "yamina_ledger_read": "看懂了她那两栏账",
-  "ledger_copied": "抄了一份她的账",
-  "isa_owes_company": "伊萨是谁拉回来的：公司拉回来的",
-  "yamina_spent": "伊萨是谁拉回来的：雅米娜拉回来的",
-  "cellar_book": "魔法领地地窖的血账",
-  "wages_found": "查出工钱被监工挪走",
-  "strike_settled": "罢工的结局：谈妥了",
-  "strike_held": "罢工的结局：工棚撑住了",
-  "strike_broken": "罢工的结局：被国民卫队打散",
-  "partner_is_general": "查到代持账户连着一位将军",
-  "blood_published": "血账的去处：登了报",
-  "blood_sold": "血账的去处：卖了",
-  "blood_burned": "血账的去处：烧了",
-  "blood_reported": "血账的去处：报给了部里",
-  "box_blood": "血账的去处：锁进铁箱",
-  "oto_exposed": "奥托的回扣见了报",
-  "line_castonath": "路权签给了谁：卡斯托纳斯",
-  "line_ancardia": "路权签给了谁：安卡迪亚",
-  "line_none": "路权签给了谁：谁也没给",
-  "contract_broken": "公司毁过约",
-  "hoard_sealed": "窖藏封了还是磨了：三印封存",
-  "hoard_milled": "窖藏封了还是磨了：磨成了子弹",
-  "rite_given": "伊萨受了礼",
-  "guilhem_stayed": "吉列姆留在了卡斯托纳斯",
-  "report2_full": "第二份报告：写全",
-  "report2_edited": "第二份报告：删改",
-  "report2_lie": "第二份报告：说谎",
-  "report2_named_general": "抬头写了“将军阁下”",
-  "demesne_patron": "〔神〕魔法领地宣布主角是它的守护者",
-  "line_overnight": "〔神〕那条线是一夜之间自己铺好的",
-  "gauge_open": "魂秤的专利：公开",
-  "gauge_sold": "魂秤的专利：卖给了公司",
-  "gauge_burned": "魂秤的专利：烧了图纸",
-  "bernal_confided": "听出老人咽回去的那半句",
-  "m_member": "礼拜三从“器材”划到了“成员”",
-  "karshyr_message": "替商栈的老乡带一句话回家",
-  "cousin_tip": "表亲指了股东名册放在哪里",
-  "town_shelters": "镇上肯收留暗线上的人",
-  "town_vote_skipped": "没等表决就把人领进了谷仓",
-  "dainuich_noticed": "看出主人一口没吃",
-  "planter_list_signed": "在追回清单上签了收",
-  "cores_1810": "知道早醒的芯核都是 1810 年的料",
-  "contract_planters": "办的是哪一份合同：种植园财团的",
-  "contract_line": "办的是哪一份合同：大监院的",
-  "contract_fraud": "办的是哪一份合同：两份都签，两头都骗",
-  "bura_alone": "布拉的枪：她一个人去了",
-  "bura_armed": "布拉的枪：公司帮她发了枪",
-  "bura_line": "布拉的枪：劝她把人带上暗线",
-  "wanted_concord": "联盟悬赏整个公司",
-  "levee_lost": "河堤上输了／替财团追回了人：河堤上输了",
-  "levee_recovered": "河堤上输了／替财团追回了人：替财团追回了人",
-  "engine_ledger": "拿到了机房的流水账",
-  "partner_engine_share": "在机房股东名册上见过那个代持账户",
-  "cloakmen_fought": "在密室里跟披风卫动过手",
-  "phrase_published": "那两个词的去处：公开",
-  "phrase_sold": "那两个词的去处：卖了",
-  "phrase_kept": "那两个词的去处：替娜尔雯守住",
-  "phrase_signed": "那两个词的去处：娜尔雯自己署名公开",
-  "box_phrase": "鸣声记录锁进了铁箱",
-  "rector_erudite": "新任总院长是哪一派：博学派",
-  "rector_zealot": "新任总院长是哪一派：热忱派",
-  "narwen_left": "娜尔雯回了塔",
-  "m_testified": "礼拜三上没上秤、醒没醒着：上了秤，醒着下来",
-  "m_dormant": "礼拜三上没上秤、醒没醒着：睡过去了",
-  "m_left": "礼拜三上没上秤、醒没醒着：走了，回铸炉街领头停工",
-  "pc_testified": "机械人主角自己上了秤",
-  "pc_lost_year": "主角上秤以后少了一年的记忆",
-  "ruling_cores": "法庭的裁定：只判芯核算人",
-  "ruling_both": "法庭的裁定：芯核和戴镣的一起判",
-  "engine_licensed": "法庭的裁定：给魂炉发执照",
-  "warpattern_spared": "四臂战争型是被说停的",
-  "cores_saved": "把炉膛里十二颗芯核抢了出来",
-  "engine_burned": "机房烧了",
-  "ynns_free_soil": "洇河口把“不认拘票”写成了明文",
-  "gladeguard_refused": "回绝了林卫上将",
-  "partner_known": "知道合伙人是阿赫特",
-  "report3_full": "第三份报告：写全",
-  "report3_edited": "第三份报告：删改",
-  "report3_lie": "第三份报告：说谎",
-  "report3_named_bronze": "报告里点了一句“鱼馆里有人问您好”",
-  "reaper_file": "〔神〕红衣收割者给主角立了案",
-  "levee_sanctuary": "〔神〕河堤成了“神的庇护所”",
-  "partner_paid_on": "知道以后还收不收他的钱：照收",
-  "partner_refused": "知道以后还收不收他的钱：不收",
-  "partner_escrow": "知道以后还收不收他的钱：存进第三方",
-  "client_republic": "第四幕的雇主：共和国",
-  "client_lorent": "第四幕的雇主：洛伦特",
-  "client_charter": "第四幕的雇主：卡拉桑尼",
-  "client_church": "第四幕的雇主：教廷",
-  "client_none": "第四幕的雇主：谁也不跟",
-  "seat_delegation": "机械人代表团按“与会一方”入席",
-  "concord_speech": "替联盟在人头条款上发过言",
-  "summit_procedure": "翻出了 1221 年的议事规则",
-  "ramsgate_cap": "走廊里谈成的三笔：拉姆斯盖特答应设上限",
-  "silcalas_share": "走廊里谈成的三笔：西尔卡拉斯分了一股",
-  "wand_pledge": "走廊里谈成的三笔：魔杖一方的承诺",
-  "wastage_read": "“损耗”卷的卷号当众报了出来",
-  "article_heads": "人头条款：机械人算人头",
-  "article_wards": "人头条款：机械人算被监护人",
-  "article_doors": "门户条款：共管委员会，门口的人有席位",
-  "article_ration": "破魔弹条款通过了哪一份：配给",
-  "article_ban": "破魔弹条款通过了哪一份：禁令",
-  "article_charter": "破魔弹条款通过了哪一份：特许",
-  "fragment_aboard": "碎片上了船",
-  "fragment_stolen": "碎片是偷出来的",
-  "narwen_custodian": "离了队的娜尔雯以保管人身份上船",
-  "salvation_sails": "教廷的“得救号”同行",
-  "night_bloodless": "签令之夜没死人",
-  "inquiry_truth": "调查庭上的证词：照实说",
-  "inquiry_cover": "调查庭上的证词：替部里遮掩",
-  "inquiry_blame_lorent": "调查庭上的证词：推给洛伦特",
-  "artheta": "共和国的决定：破晓",
-  "dove_honoured": "共和国的决定：公投认账",
-  "dove_released": "共和国的决定：放手",
-  "charmed_once": "中过一回大咒",
-  "crown_castine": "洛伦特听谁的：卡斯蒂娜",
-  "crown_ioriel": "洛伦特听谁的：伊奥瑞尔",
-  "crown_off": "洛伦特听谁的：摘下王冠",
-  "freq_treaty": "频率怎么到手的：照条约领的",
-  "freq_bought": "频率怎么到手的：买的",
-  "freq_stolen": "频率怎么到手的：偷的",
-  "alvar_pilot": "阿尔瓦跟船领航",
-  "jar_sold": "别摇的抉择：卖给了金库",
-  "jar_used_unasked": "别摇的抉择：没问就拿她定音",
-  "jar_asked": "别摇的抉择：问过她",
-  "jar_price_self": "她的价是谁付的：主角付的",
-  "jar_price_companion": "她的价是谁付的：同伴付的",
-  "spires_told": "尖碑的用途告诉了谁：先告诉了家里",
-  "spires_sold": "尖碑的用途告诉了谁：卖了",
-  "spires_kept": "尖碑的用途告诉了谁：谁也没说",
-  "karshyr_at_summit": "卡尔希尔作为一方进了峰会",
-  "spire_tuned": "把一座尖碑调到了应声",
-  "partner_exposed": "合伙人的身份被揭穿",
-  "partner_to_hakhepra": "揭给了谁：哈赫普拉",
-  "partner_to_guns": "揭给了谁：造大炮的人",
-  "janebisa_told": "只告诉了贾内比萨一个人",
-  "lamps_told": "把“灯”的事说给了大殿",
-  "signed_partner_paper": "在合伙人的文件上签了字",
-  "partner_bought_out": "怎么处置五成一：买断",
-  "partner_voted_out": "怎么处置五成一：照章程开会投出去",
-  "register_forged": "怎么处置五成一：改了股东名册",
-  "charter_burned": "怎么处置五成一：烧了章程",
-  "etta_left": "埃塔走了，公司没有印",
-  "pilots_paid": "阿迪诺诺西人拿到了领航权",
-  "ship_own": "坐谁的船出海：公司自己的船",
-  "ship_client": "坐谁的船出海：雇主的船",
-  "ship_karshyr": "坐谁的船出海：卡尔希尔的船",
-  "report4_full": "最后一份报告：写全",
-  "report4_edited": "最后一份报告：删改",
-  "report4_lie": "最后一份报告：说谎",
-  "report4_to_company": "最后一份报告：只写给公司自己",
-  "council_called": "〔神〕第十二次泛神会议为主角开了",
-  "dove_by_miracle": "〔神〕十一个邦梦见了同一只鸽子",
-  "throne_sat": "〔神〕主角坐过阿拉莫莱那张空王座",
-  "siphon_taken": "夺下了抽气船的撞锤",
-  "court_signs": "平潮庭肯不肯签：签",
-  "court_refused": "平潮庭肯不肯签：不签",
-  "partner_draw": "那一仗的结局：平手",
-  "partner_dead": "那一仗的结局：他沉进了那片海",
-  "partner_goes_home": "他听了那句话，掉头往南飞了",
-  "went_beyond": "往平潮庭外面走了",
-  "dead_asked": "在崩塌之城问过一个死人",
-  "angels_truth": "对浅滩上的天使说了什么：说了实话",
-  "angels_follow": "对浅滩上的天使说了什么：请他们跟船走",
-  "narwen_talked_down": "门前立契的事：劝住了",
-  "narwen_pact_done": "门前立契的事：她立了契，问到了",
-  "narwen_dead": "门前立契的事：她死在门前",
-  "pc_pact": "门前立契的事：主角替她立了契",
-  "m_rewoken": "礼拜三在门前被唤醒，不记得你",
-  "gate_knock": "对门做了什么：敲了",
-  "gate_key": "对门做了什么：用钥匙开了",
-  "gate_forced": "对门做了什么：撞开了",
-  "mass_awakening": "所有芯核一夜之间醒了",
-  "struck_own_name": "为了签字，在章程上划掉了自己的名字",
-  "sign_ration": "签的是哪一个名字：《配给本》",
-  "sign_charter": "签的是哪一个名字：《特许状》",
-  "sign_quiet": "签的是哪一个名字：《静世纪》",
-  "sign_rose": "签的是哪一个名字：《玫瑰和约》",
-  "sign_dragon": "签的是哪一个名字：《他的帝国》",
-  "sign_gate": "签的是哪一个名字：《开门》",
-  "sign_keeper": "签的是哪一个名字：《守门人》",
-  "fork_sunk": "音叉沉进了海里",
-  "partner_signed": "阿赫特签了约",
-  "keeper_narwen": "留在门前的是谁：娜尔雯",
-  "keeper_self": "留在门前的是谁：主角自己",
-  "seat_sat": "〔神〕神在那把椅子上坐下，又站了起来",
-  "rw_line": "走上了凡人改写线：公司要去把魔力讨回来",
-  "rw_late": "是在天门前才决定拔闩的（晚入口）",
-  "rw_tally_printed": "每年的流星数由史家会刊在历书上，署公司的名",
-  "rw_jar_ledger": "问过别摇她在账上记了你什么",
-  "rw_vote_wide": "第四份草约以八比一通过",
-  "rw_cost_wounded": "门槛一战有人受了重伤",
-  "rw_cost_arm": "抬黑闩伤了右手，从此握不紧",
-  "rw_cost_year": "拿自己一年的记忆平了司库挑出的那笔账",
-  "rw_bar_force": "黑闩是硬抬出来的",
-  "rw_bar_ledger": "黑闩是对平了账、司库亲手退出来的",
-  "rw_bar_count": "同门里的人一起数到四十，四十只手松开了闩扣",
-  "rw_bar_torrieth": "托丽丝说出了司库松闩收账的时辰",
-  "rw_gate_wide": "天门两扇全开",
-  "rw_ramsgate_hat": "拉姆斯盖特签字的时候摘了帽子",
-  "rw_signed": "九方在《三行约》上签了字",
-  "serian_reaped": "司库塞瑞安交给了红衣审计",
-  "serian_porter": "司库塞瑞安留在门口当门房，门不许再关",
-  "serian_judged": "司库塞瑞安交给门里走出来的人发落",
-  "gd_line": "走上了神的改写线：神亲自去把门打开",
-  "gd_a1": "神是 1820 年从月河的驳船顶上动身的",
-  "gd_a2": "神是 1823 年从卡斯托纳斯的塔顶动身的",
-  "gd_a3": "神是 1828 年从文森顿的机房动身的",
-  "gd_a4": "神是 1834 年从大峰会的会场动身的",
-  "gd_f": "神是 1835 年在天门前握住把手的",
-  "gd_early": "神去得早：峰会还没开，抽气船还没下水",
-  "gd_late": "神去得晚：草约已经摆上桌，抽气船已经在抽",
-  "gd_dragon_mount": "青铜龙驮着神走完了剩下的路",
-  "gd_dragon_home": "神叫青铜龙回阿拉莫莱去了",
-  "gd_seat_gate": "椅子留在门里，门开着",
-  "gd_seat_shallows": "椅子搬到了天界浅滩，由天使看着",
-  "gd_seat_forgeway": "椅子扛回了铸炉街，摆在蜡烛铺楼上",
-  "a1x_shooter_caught": "康威尔广场上放第一枪的人当场被抓住了",
-  "fx_pumps_paused": "卡拉桑尼的抽气船停了泵",
-  "fx_boat_lost": "下漩涡时丢了一条舢板",
-  "fx_dragon_won": "在平潮庭外打赢了青铜龙"
- },
- "endings": {
-  "ration": {
-   "title": "配给本",
-   "subtitle": "阿兰蒂尔塔条约",
-   "art": "ev_hre",
-   "text": [
-    "各国在阿兰蒂尔塔签约，限制制造破魔弹所需的归零工序。此后每块魔晶都得挂牌，注明编号、产地和下次称重的日期。",
-    "各国按配额从门外运回气态魔晶，拿彼岸认可的东西去换，有时是一份人情，有时是一个节日，甚至是一个真名。条约明文禁止从人身上提取魔法。",
-    {
-     "if": "flag.article_heads",
-     "text": "条约第七款只用了一句话：机械人同样受这条禁令保护。"
-    },
-    {
-     "if": "!flag.article_heads",
-     "text": "机械人算不算人，第七款只留了“另议”二字，交给新设的委员会处理。"
-    },
-    "魔法成了人人可以申请的公用事业，余量足够用到本世纪结束，只是得排队。签约那天没有人举杯，可那一年冬天，圣阿拉莉亚医院没有一个病区熄灯。配给的第一条是照公司那份汇总表写的。各国后来打了四十年官司，打的都是你们定下的条文。",
-    {
-     "if": "is.god",
-     "text": "配给局每年都在表上给你留一行。那一行填的不是数目，是“不限”两个字。"
-    }
-   ]
-  },
-  "charter": {
-   "title": "特许状",
-   "subtitle": "位面，按吨",
-   "art": "load_2",
-   "text": [
-    "卡拉桑尼公司拿到了妖精界的那片海。船队把气态魔晶运回新港，压成砖块，堆进仓库。安本科斯特的路灯从此夜夜亮着。",
-    "妖精界和当年的巨魔湾一样，成了殖民地。新栈桥上飘起卡拉桑尼的旗。跑这条航线的船员开始咳蓝痰，保险行因此加了保费。",
-    {
-     "if": "flag.court_refused",
-     "text": "平潮庭散会时，彼岸依旧没签。他们在名册上将你们记作“先来的”，给后来的人留了地方。"
-    },
-    {
-     "if": "!flag.partner_dead",
-     "text": "1851 年，《泰卢姆传声报》采访了一位退役将军。记者问起那片海，他说：“那不过是一笔小投资。”"
-    },
-    {
-     "if": "flag.article_heads",
-     "text": "条约里有一条人头条款，是公司争来的：机械人按人头算，不按货算。"
-    },
-    {
-     "if": "flag.fx_pumps_paused || flag.siphon_taken",
-     "text": "抽气船上的抽工每天只干六个小时。这是那三天停泵谈下来的。"
-    },
-    {
-     "if": "!flag.article_heads && !flag.fx_pumps_paused && !flag.siphon_taken",
-     "text": "史家会的档案里存着公司十八年的全部报告。1871 年，有人照着这些报告重开了调查。"
-    },
-    {
-     "if": "is.god",
-     "text": "卡拉桑尼给你的特许状编了零号。行情牌第一行的价钱，是你那年让流星多落以后的价，后来再没有涨回去。"
-    }
-   ]
-  },
-  "quiet": {
-   "title": "静世纪",
-   "subtitle": "返港，无货",
-   "art": "ev_big_star_in_sky",
-   "text": [
-    "门在你身后关上。此后四十年，无人再来敲门。",
-    "各国仍握着破魔弹，去彼岸补充魔力的路却断了。到了 1870 年代，最后一点魔法耗尽。巫师王从此绝迹，面包师的儿子也能当面拒绝任何人。老海堤的结界陆续失效，石匠接手了修堤的活。",
-    "音叉是你亲手沉进海里的。妖精界那片海因此没有成为第二个巨魔湾，彼岸把这件事记在了公司名下。",
-    "洛伦特王冠里的伊奥瑞尔话说到一半，没了声音。女王卡斯蒂娜等了一会儿，用自己的声音把后半句接了下去。",
-    {
-     "if": "world.chains <= 3",
-     "text": "按照法律，最后一批魔晶优先供应芯核。仍然清醒的机械人排队领完各自的一份，又回到了工位上。"
-    },
-    {
-     "if": "world.chains >= 4",
-     "text": "机械人陆续停了下来。铸炉街的车间在门口放了一张长椅。最后几台坐上去的时候，都选了面朝街道的位置。"
-    },
-    {
-     "if": "is.god",
-     "text": "有个水手问你能不能把音叉捞回来。你捞了，放在他的枕边，用不用由他们自己定。"
-    }
-   ]
-  },
-  "rose": {
-   "title": "玫瑰和约",
-   "subtitle": "第三次法师和平",
-   "art": "ev_mages_estate",
-   "text": [
-    "条约生效，破魔弹成了禁用武器，剩余的魔力交给魔杖托管会。托管会拟了一份长长的章程，连最末一款都注明了出处。",
-    {
-     "if": "flag.crown_castine",
-     "text": "禁令是各方逐条谈下来的。洛伦特的宪法比条约早签了一个月，因为女王坚持先签宪法，后签条约。"
-    },
-    {
-     "if": "flag.crown_ioriel",
-     "text": "禁令靠一道大咒才得以通过。往后三十年没有战争，也没人能想起当初为什么投了反对票。"
-    },
-    "和平维持了很久，掌权的家族代代相传。法师和他们认可的人大多过得安稳。机械人的法定身份是“魔杖的被监护人”。",
-    {
-     "if": "is.god",
-     "text": "托管会章程的第一条是你添的：法师不得凭法术治人。每年开会，这一条都要先念一遍。"
-    }
-   ]
-  },
-  "dragon": {
-   "title": "他的帝国",
-   "subtitle": "一个会回信的神",
-   "art": "ev_aakhet_dragon_smug",
-   "text": [
-    "青铜龙阿赫特签了条约，回到阿拉莫莱。哈赫普拉人等了四十五年，终于等到自己的神归来。",
-    "天下魔力都进了他的私藏。约上有一条是公司添的：他不得从人身上取魔力。这一条他一直守着，因为签字的时候你在场。他爱听好话，也记仇。好在如今报上可以指名骂他，他还会给骂他的读者逐一回信。哈赫普拉的人再也不用等他回家了。",
-    {
-     "if": "flag.struck_own_name",
-     "text": "埃塔在章程上把你的名字划掉，却没涂去。按她记账的规矩，后来的人得看得见原来写了什么。"
-    },
-    {
-     "if": "is.god",
-     "text": "他写来的第一封信是道谢的。后来他每年写信，都问你当年究竟怎么做到的。你回过许多种答案，他一个也不信。"
-    }
-   ]
-  },
-  "gate": {
-   "title": "开门",
-   "subtitle": "一掌宽",
-   "art": "load_3",
-   "text": [
-    {
-     "if": "flag.gate_key",
-     "text": "天界的生灵依次穿过门缝，没有谁回头。还有一叠诉状从门里递出来。直到今天，双方仍坐在门槛边逐件商谈。"
-    },
-    {
-     "if": "flag.gate_forced",
-     "text": "九家分得采矿特许权，上市第一天，股价就翻了一倍。红衣敲过的门上，至今还看得见粉笔留下的红印。"
-    },
-    "你们这一敲，机械人的大觉醒提前了五十年。教会分裂了。一派说祂终于回家，另一派坚持那里从来只有一道门。",
-    {
-     "if": "is.god",
-     "text": "门始终敞着。排队的人问你门那边是什么，你带着排在第一个的人进去看了一回。"
-    }
-   ]
-  },
-  "keeper": {
-   "title": "守门人",
-   "subtitle": "隔着钥匙孔",
-   "art": "ev_priest_phantom",
-   "text": [
-    "两边隔着钥匙孔立约，门永远关闭。崩塌之城的长队一百多年来第一次往前挪动。活人宣誓不再点燃魂炉，条约也承认芯核具有人格。",
-    "按照约定，每年可用的魔法都会少一些。教会发表的训示也渐渐少了。可是魂炉熄了，崩塌之城的队伍也动了，这两件事都是你隔着钥匙孔谈下来的。",
-    {
-     "if": "flag.angels_follow",
-     "text": "随船回来的天使在新港租下一栋楼。房东问他们打算做什么生意。他们答了一个字：“等。”"
-    },
-    {
-     "if": "flag.keeper_narwen",
-     "text": "每年都有人从门口捎回一页纸。你认得上面那些挤得密密麻麻的数字，娜尔雯写字一向如此。"
-    },
-    {
-     "if": "flag.keeper_self",
-     "text": "公司仍旧每年往门口寄一份薪水。每只信封都照例注着“驻外”。"
-    },
-    {
-     "if": "is.god",
-     "text": "门后的声音记得你。它们每天向你报一次数，开口时总先唤一声你的神号。"
-    }
-   ]
-  },
-  "threelines": {
-   "title": "三行约",
-   "subtitle": "第二魔法时代，元年",
-   "art": "ev_big_star_in_sky",
-   "text": [
-    "魔法没有枯竭。1838 年，迟到者公司的队长走进天国的门，把先驱精灵的司库塞瑞安闩了一千八百年的那根黑闩亲手拔了出来，扛出了门外。两扇门全开了。被他收走的魔力回到人间，从此同天气一样归所有人，不归任何一家。",
-    "1834 年的大峰会没有分成赃。配给、禁令、特许三份草约，{?flag.rw_late:有一份执行了三年，在你返港的那个月作废了|没有一份付过表决}。通往别的位面的门没有按吨标价，魔法没有在 1870 年代熄掉。破魔弹用不着哪一国来禁：黑闩过门槛的那个晚上，它们自己全哑了，各国库里没打出去的那些，如今只是铅。",
-    "九方在阿兰蒂尔塔签的是公司的《三行约》。第一行，人不是货：机械人是人，追奴合同作废，谁也不得再从人身上取魔力。第二行，破魔弹禁绝。第三行，门归所有人。最后一栏签的是“队长”。巨魔湾联盟次年以四十一票对三十九票加入，一百万人在那一年走出了庄园。",
-    {
-     "if": "flag.serian_reaped",
-     "text": "塞瑞安跟着红衣的办事员去了崩塌之城。他那一笔销掉以后，停了一百多年的队伍开始往前挪。"
-    },
-    {
-     "if": "flag.serian_porter",
-     "text": "塞瑞安还在门口，一只手扶着左边那扇门。门没有再关过。"
-    },
-    {
-     "if": "flag.serian_judged",
-     "text": "塞瑞安的名字再没有人叫过。门里出来的人说起那一千八百年，只说“闩着的时候”。"
-    },
-    {
-     "if": "flag.rw_cost_arm",
-     "text": "你的右手从那天起握不紧东西，在约上签字用的是左手。这个价是你在门里自己认的，没有同谁讲过价。"
-    },
-    {
-     "if": "flag.rw_cost_year",
-     "text": "你的记忆里少了整整一年，补进了那本账。是哪一年，公司的出勤簿上查得到，你自己再也没有想起来。这个价是你当着司库的面自己认的。"
-    },
-    {
-     "if": "flag.rw_cost_wounded",
-     "text": "路上的硬仗里有人替公司受了重伤。公司把他们一个一个送回了家，药费记在公司账上，记到他们用不着为止。"
-    },
-    "后人把 1838 年叫作开闩之年，历书上是第二魔法时代的元年。你在历书里是“拔闩的人”，在铸炉街还是“队长”。公司叫了三百九十二年的“迟到者”，从这一年起有了下半句：迟到，可是到了。",
-    {
-     "if": "is.god",
-     "text": "这一路是你自己走去的。门后那把椅子你看过一眼，没有坐。魔力回到人间，没有经过哪一位神的手，连你的也没有。"
-    }
-   ]
-  },
-  "seat": {
-   "title": "座上有人",
-   "subtitle": "天门大开，椅子有人坐，也站得起来",
-   "art": "load_17",
-   "divine": true,
-   "text": [
-    "魔法没有枯竭。{?flag.gd_a1:1820 年，|}{?flag.gd_a2:1823 年，|}{?flag.gd_a3:1828 年，|}{?flag.gd_a4:1834 年，|}{?flag.gd_f:1835 年，|}迟到者公司的队长独自走到天国的门前，把收了一千八百年魔力的司库塞瑞安请下了椅子，用两根手指拔掉了黑闩。世上少掉的魔力从此从你这里流出去，取之不尽，同天气一样归所有人。你没有变成困在屋里的一口井：你照样出门买烟，路灯一盏也不暗。",
-    {
-     "if": "flag.gd_early",
-     "text": "1834 年那场分剩余魔力的大峰会没有开成，配给、禁令、特许三份草约从来没有人起草。卡拉桑尼的三条抽气船没有下过水，妖精界那片海没有被按吨标价。{?flag.gd_a1:康威尔广场上的那一排枪成了最后一次，此后再没有人为配给挨枪。|}{?flag.gd_a2:卡斯托纳斯塔下的四百一十箱窖藏一箱也没有磨成子弹。|}{?flag.gd_a3:文森顿的魂炉只烧过那一夜，炉里的十二颗芯核后来各自有了身子。|}后来那些年里本来要死的人，都活了下来。"
-    },
-    {
-     "if": "flag.gd_late",
-     "text": "摆上桌的三份草约进了阿兰蒂尔塔档案柜最下面的一格{?flag.gd_f:，执行了一年的那一份就此作废|}。卡拉桑尼的三条抽气船被潮水原样送回了港，一个抽工也没有少。魔法没有在 1870 年代熄掉，位面没有被标价。机械人醒来的时候，法律已经写明他们是人。"
-    },
-    "九方在你放到桌上的那一页纸上签了字。那是公司的《三行约》：人不是货，破魔弹禁绝，门归所有人。破魔弹用不着谁去查禁，黑闩一过门槛，世上的黑魔晶就全成了灰石头。天使照你的吩咐回了家。{?flag.gd_dragon_mount:三千岁的青铜龙阿赫特向你低了头，驮着你走完了最后一段路。|}{?flag.gd_dragon_home:三千岁的青铜龙阿赫特向你低了头，回阿拉莫莱看他那一万盏灯去了。|}第十二次泛神会议以十二票对零票承认了{god}，公文只有五个字：“升格者，在世”。没有一个人说僭主。",
-    "{?flag.gd_seat_gate:那把椅子留在门里，门开着，谁都可以去看。|}{?flag.gd_seat_shallows:那把椅子摆在天界的浅滩上，天使在那里换岗。|}{?flag.gd_seat_forgeway:那把椅子在铸炉街蜡烛铺的楼上，是公司的第五把椅子。|}{?flag.serian_reaped:塞瑞安在崩塌之城排队，那条队如今每天都往前走。|}{?flag.serian_porter:塞瑞安在门口扶着门，那扇门再也没有关过。|}{?flag.serian_judged:塞瑞安的名字从此没有人再叫。|}后人把这一年叫开闩之年，历书上是第二魔法时代的元年。公司叫了几百年的“迟到者”，从此有了下半句：迟到，可是到了。"
-   ]
-  }
- },
- "endingScenes": {
-  "ration": "end_ration",
-  "charter": "end_charter",
-  "quiet": "end_quiet",
-  "rose": "end_rose",
-  "dragon": "end_dragon",
-  "gate": "end_gate",
-  "keeper": "end_keeper",
-  "threelines": "rw_end",
-  "seat": "gd_end"
- },
- "epilogues": [
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "流星",
-   "text": [
-    {
-     "if": "world.tears <= 2",
-     "text": "1871 年泪落月，安本科斯特天文台的值夜员在记录簿上写下一个零。他又在屋顶坐了一个钟头，临走还回去描了一遍。那一笔比前面的数目都黑。"
-    },
-    {
-     "if": "world.tears <= 2",
-     "text": "最后一位在编的法师领了退休金，在铸炉街口支了个修钟的摊子。他说这是他这辈子第一件不靠咒语办成的事，经他手修好的钟倒是走得很准。摊子上的招牌是公司替他写的，只有三个字：“修得好”。"
-    },
-    {
-     "if": "world.tears >= 3 && world.tears <= 5",
-     "text": "到了泪落月的晚上，人们还是带着毯子和野餐篮上屋顶去看流星。可数到五十几颗，孩子们就喊冷，大人只好收了篮子领他们下楼。"
-    },
-    {
-     "if": "world.tears >= 3 && world.tears <= 5",
-     "text": "魔晶的价钱一年涨一次，好在涨得不多。公务法师照样是两个人干一整个法师团的活，大夫也照样不许他们喝咖啡。"
-    },
-    {
-     "if": "world.tears >= 6",
-     "text": "魔晶的价钱跌回了 1809 年的水平。魔导院贴出了招生告示，第一届收了四十个人，其中二十六个是做工人家的孩子。"
-    },
-    {
-     "if": "world.tears >= 6 && met.guilhem",
-     "text": "第一堂课是吉列姆去讲的。他说，谁都学得会，说完停了一下，又补了一句：真的学得会。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "门",
-   "text": [
-    {
-     "if": "world.doors <= 2",
-     "text": "谁也没去打捞音叉。接下来四十年，安本科斯特把路灯陆续换成煤气灯。原先负责点灯的人也有了新差事，挨家去抄表。"
-    },
-    {
-     "if": "world.doors <= 2 && flag.fork_sunk",
-     "text": "托拉普里亚卡的港务簿上，“返港，无货”那一行一直没人去改。领航的人带船还是绕着那片海走，跟他们的太奶奶当年一模一样。"
-    },
-    {
-     "if": "world.doors >= 3 && world.doors <= 6",
-     "text": "钥匙到底归谁，都写在条约后面的附表里。那份附表比条约本身还要厚。"
-    },
-    {
-     "if": "world.doors >= 3 && world.doors <= 6 && flag.article_doors",
-     "text": "门归了共管委员会。委员会开会的屋子在贾赫港，桌边专门有一把椅子，是留给守门人的。第一年坐在那里的是个卡尔希尔的水术师，第二年换成了诺罗的孙女。"
-    },
-    {
-     "if": "world.doors >= 3 && world.doors <= 6 && !flag.article_doors && (flag.sign_charter || flag.client_charter)",
-     "text": "门归了公司。卡拉桑尼每个季度公布一回出港的船数，过路费就印在行情牌上，跟煤价紧挨着。"
-    },
-    {
-     "if": "world.doors >= 3 && world.doors <= 6 && !flag.article_doors && !flag.sign_charter && !flag.client_charter && flag.rector_zealot && flag.salvation_sails",
-     "text": "门归了教会。教廷给每条出港的船发一张通行文书，背面还印着一段经文。船长们都拿它来垫茶杯。"
-    },
-    {
-     "if": "world.doors >= 3 && world.doors <= 6 && !flag.article_doors && !flag.sign_charter && !flag.client_charter && !(flag.rector_zealot && flag.salvation_sails)",
-     "text": "门归了布西拉尔。贾赫港的金库又加了一道门，频率照常锁在里面，租给别人用，按年收钱。"
-    },
-    {
-     "if": "world.doors >= 7",
-     "text": "各家都试出了自己的频率，侏儒议会有了，北方联盟和卡拉桑尼也有了，就连小人国也租了一条船。"
-    },
-    {
-     "if": "world.doors >= 7",
-     "text": "还真有人到了一颗有海的星星上。回来的人说，那里的潮一天要涨三回，鱼是蓝的，可惜不好吃。"
-    }
-   ]
-  },
-  {
-   "if": "world.dove <= 3 && !flag.rw_line && !flag.gd_line",
-   "title": "鸽子",
-   "text": [
-    {
-     "if": "flag.artheta",
-     "text": "上尉看了怀表，又看天色。晨光刚露，第一排士兵便抬起枪口。后人称这一天为“破晓”。"
-    },
-    {
-     "if": "flag.artheta",
-     "text": "叛乱各邦有四分之一的人改了籍。行刑名单的最后一页上有一栏是见证人，在那里签名的人，字写得都很工整。"
-    },
-    {
-     "if": "flag.artheta && origin == 'anbennar'",
-     "text": "那一栏里也有你的名字，是马洛少校替你写上去的。他说你当时在场，这是事实。"
-    },
-    {
-     "if": "!flag.artheta",
-     "text": "鸽子死了。达梅斯海德沿岸一下多出了六面新旗。旧斗兽场里的议会还照开，只是管的地方小了一半。后来人们管这件事叫“不复联合”。"
-    }
-   ]
-  },
-  {
-   "if": "world.dove >= 4 && !flag.rw_line && !flag.gd_line",
-   "title": "鸽子",
-   "text": [
-    {
-     "if": "world.dove <= 6",
-     "text": "公投一年年延期。没有枪响，也没有庆祝。埃斯玛利亚的麦子照常催熟。选票也照常清点，点完就锁回柜里。"
-    },
-    {
-     "if": "world.dove >= 7",
-     "text": "在梅尼博尔的一家酒馆里，有个弗恩人举起杯子喊了一声“自由的弗恩”，喊完四下里看看，见没人理他，就坐下了。酒保过来给他续了一杯，没收他的钱。"
-    },
-    {
-     "if": "world.dove >= 7 && (flag.inquiry_truth || flag.dove_honoured)",
-     "text": "康威尔那一枪，调查庭的结论足足写了四页。起因那一栏是照你说的填的，下面签着三位部长的名字。后来人们把这一年叫作“鸽之日”。"
-    },
-    {
-     "if": "world.dove >= 7 && !flag.inquiry_truth && !flag.dove_honoured",
-     "text": "康威尔那一枪到头来还是没人认。好在各邦照样投了票，投完也都留了下来。报上管这一年叫“鸽之日”。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "货与人",
-   "text": [
-    {
-     "if": "world.chains <= 2",
-     "text": "联盟表决废除奴隶制那天，伊索贝尔港的投票队伍一直排到码头。一个崖下兽人排了整整一上午，轮到时才想起来，自己还没有投票权。"
-    },
-    {
-     "if": "world.chains <= 2",
-     "text": "许多年以后出了一本回忆录，书名叫《在一个下雨天》。作者署的是一个编号，编号后面跟着两个字：解放。"
-    },
-    {
-     "if": "world.chains >= 3 && world.chains <= 5",
-     "text": "奴隶换了个名字，改叫“学徒”。心智执照要另外发，只有少数走运的拿到了那张纸。纸上得盖三个章，每五年还要换一回。"
-    },
-    {
-     "if": "world.chains >= 6",
-     "text": "文森顿的机房又盖起了第二座，第三座也已经画在图纸上了。那一带夜里亮得用不着点灯，住在附近的人都睡不好觉。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "铅字",
-   "text": [
-    {
-     "if": "world.press <= 3",
-     "text": "1838 年，德鲁兹纳的论文登在报纸第七版，旁边是一则寻狗启事。标题原本带一个问号，排字工把它漏了。"
-    },
-    {
-     "if": "world.press <= 3",
-     "text": "读到这篇论文的人不多。可论文的第一条脚注引的是迟到者公司的报告，后来的人都是顺着那条脚注找来的。"
-    },
-    {
-     "if": "world.press >= 4 && world.press <= 6",
-     "text": "各家报纸各说各的。《论坛报》说是这么一回事，《哀恸日评论》说是另一回事，《泰卢姆传声报》干脆两样都喊。读者就挑自己爱信的那一份看。"
-    },
-    {
-     "if": "world.press >= 7",
-     "text": "1838 年，德鲁兹纳的论文登了出来，标题后面带着个问号。谁也没觉得吃惊，这些事大家早就知道了。报童嫌这条消息不好卖，一上午都换着喊别的。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.line_castonath || flag.line_ancardia || flag.line_none) && !flag.rw_line && !flag.gd_line",
-   "title": "东坎诺",
-   "text": [
-    {
-     "if": "flag.line_castonath",
-     "text": "卡斯托纳斯终于点起了煤气灯。八座塔有三座租给外人，其中一座开了邮局。进城时能看见，旧铜牌旁已经多了一个售票窗。"
-    },
-    {
-     "if": "flag.line_ancardia",
-     "text": "东坎诺是坐着兵车统一起来的。安卡迪亚的登记处搬进了卡斯托纳斯的西门，法师们按月去那里交血，队伍一直排到铜牌面前。"
-    },
-    {
-     "if": "flag.line_none",
-     "text": "阿斯拉银行倒了。银行团的股东名册上，迟到者公司那一栏写着“勘测未签”，同行们为这件事笑了几年。卡斯托纳斯的第三席和第四席之间至今没有铁轨，城里人管那块空地叫“迟到者的路权”。"
-    },
-    {
-     "if": "flag.hoard_sealed",
-     "text": "雅米娜的窖藏到现在还封着。上面有三道印，钥匙分在三家手里，哪一家也不肯先拿出来。"
-    },
-    {
-     "if": "flag.hoard_milled",
-     "text": "窖藏全被磨成了子弹，只打了两年就打完了。"
-    },
-    {
-     "if": "flag.rite_given",
-     "text": "伊萨受了礼，把第三席补上了。她给公司写过一封信，问账本上的那两栏如今是谁在记。"
-    },
-    {
-     "if": "!flag.rite_given",
-     "text": "第三席就这样一直空着。伊萨长大以后去学了测量，她量过的地方里面，就有那条铁路。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.crown_castine || flag.crown_ioriel || flag.crown_off) && !flag.rw_line && !flag.gd_line",
-   "title": "洛伦特",
-   "text": [
-    {
-     "if": "flag.crown_castine",
-     "text": "洛伦特有了卡斯蒂娜颁布的宪法。女王仍戴着那顶王冠。如今她在朝会上开口，一整句话都能用自己的声音说完。"
-    },
-    {
-     "if": "flag.crown_ioriel",
-     "text": "洛伦特成了帝国。诏书写得很好看，用的全是十一世纪的套话。女王签完字，盯着自己的笔迹看了很久。"
-    },
-    {
-     "if": "flag.crown_off",
-     "text": "红宝石王冠锁进了柜子，钥匙在艾莉丝手里。她加冕的时候戴的是一顶普普通通的王冠，铜胎镀金，不会说话。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.rector_erudite || flag.rector_zealot) && !flag.rw_line && !flag.gd_line",
-   "title": "教廷",
-   "text": [
-    {
-     "if": "flag.rector_erudite",
-     "text": "阿兰蒂尔塔开放地窖。排队看碎片的人绕塔三圈。看过的人半数说那是菱形，另一半认准了是方块。"
-    },
-    {
-     "if": "flag.rector_zealot",
-     "text": "教廷造了一条船，起名叫“得救”。这条船出过两次港，每次回来，甲板上的人都比出发时少。"
-    },
-    {
-     "if": "flag.fragment_stolen",
-     "text": "碎片明明是偷出来的，可这件事到了教廷的记录里，就写成了“借出，未还”。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.ruling_cores || flag.ruling_both || flag.engine_licensed) && !flag.rw_line && !flag.gd_line",
-   "title": "巨魔湾",
-   "text": [
-    {
-     "if": "flag.ruling_both",
-     "text": "巡回法庭作出了裁定，醒着的芯核是人，戴镣铐的也是。联盟为此争了九个月，险些解体。表决最终只以一票之差通过。"
-    },
-    {
-     "if": "flag.ruling_cores",
-     "text": "机器算人了，甘蔗地里戴镣的那些却还不算。这个消息，他们还是从一台轧棉机嘴里听来的。"
-    },
-    {
-     "if": "flag.engine_licensed",
-     "text": "魂炉领到了执照。执照装在玻璃框里，挂在机房门口，每年换一张，换下来的旧执照都装订成了册。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.spires_told || flag.spires_sold || flag.spires_kept) && !flag.rw_line && !flag.gd_line",
-   "title": "南岸",
-   "text": [
-    {
-     "if": "flag.spires_told",
-     "text": "卡尔希尔建立了共和国，门口由本地人值守。尖碑下的告示用几种文字写着同一句话：“先问，再进。”"
-    },
-    {
-     "if": "flag.spires_sold",
-     "text": "尖碑卖给了出价最高的那一家。卡尔希尔的海关每个月能收到一笔过路费，数目是印在报上的，不算小，可也不够用。"
-    },
-    {
-     "if": "flag.spires_kept",
-     "text": "尖碑的事，到头来谁也没往外说。一到雨季的夜里，它们还是那个颜色，渔民也还是绕着走。"
-    },
-    {
-     "if": "flag.pilots_paid",
-     "text": "阿迪诺诺西的半身人拿到了领航权。诺罗的账上记着那片海欠自家七条船，这次划掉了一条。"
-    },
-    {
-     "if": "!flag.pilots_paid",
-     "text": "领航的活给了布西拉尔的人。诺罗还在棚子里烤芭蕉，只是见了坎诺的船，一句话也不肯说。"
-    }
-   ]
-  },
-  {
-   "if": "flag.partner_known && !flag.sign_dragon && !flag.rw_line && !flag.gd_line",
-   "title": "五成一",
-   "text": [
-    {
-     "if": "flag.partner_dead",
-     "text": "阿拉莫莱每逢黄昏仍点起一万盏灯。一直没人去告诉他们，他们等的那一位已沉入寰宇之根另一侧的海底。"
-    },
-    {
-     "if": "!flag.partner_dead && flag.partner_to_hakhepra",
-     "text": "他回了家，一进门就嫌宫殿修得小。贾内比萨辞掉了大统帅的职务，去鲁本奈尔大学教军事史，第一课讲的就是萨拉哈德那一仗。"
-    },
-    {
-     "if": "!flag.partner_dead && !flag.partner_to_hakhepra && (flag.partner_bought_out || flag.partner_voted_out)",
-     "text": "埃塔用红墨水把股东名册上那一行划掉了。五成一的股份一笔一笔结得清清楚楚。他一分钱也没少要，也没多要。"
-    },
-    {
-     "if": "!flag.partner_dead && !flag.partner_to_hakhepra && !flag.partner_bought_out && !flag.partner_voted_out",
-     "text": "1851 年，一位退了役的将军在《泰卢姆传声报》上谈起了当年的事。他说那不过是一笔小投资，又说萨拉哈德那一仗打了个平手。"
-    },
-    {
-     "if": "flag.partner_goes_home",
-     "text": "有人说，那天在妖精界的海上，看见一对青铜翅膀掉过头往南飞走了，左边那只扇得慢一点。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "七号线",
-   "text": [
-    {
-     "if": "!flag.mass_awakening",
-     "text": "七号线上的七八三仍在拧阀门，每秒一圈。直到 1870 年代的一个雨天，它才会抬起头。"
-    },
-    {
-     "if": "flag.mass_awakening",
-     "text": "所有的芯核在同一个夜里醒了过来。七八三醒的那天正好是礼拜三，它开口问的第一句话是今天礼拜几。领班告诉了它，然后转身找报废单，没找着。"
-    }
-   ]
-  },
-  {
-   "if": "met.bura && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "布拉",
-   "text": [
-    {
-     "if": "flag.bura_alone && world.chains >= 6",
-     "text": "布拉始终没有回来。马利安德奴隶区的后墙上留下四十个弹孔，和她当年弄来的枪一样多。"
-    },
-    {
-     "if": "!flag.bura_alone && !party.bura",
-     "text": "布拉后来不在队里了。可埃塔的账上，她那一栏一直没划掉，欠饷十一个月，利息也照样记着。"
-    },
-    {
-     "if": "flag.bura_alone && world.chains <= 5",
-     "text": "布拉是一个人去的，也是一个人回来的。她再没进过公司的门，只是每年泪落月都托人给埃塔捎一句话：人还活着，饷还欠着。"
-    },
-    {
-     "if": "party.bura && flag.sign_ration",
-     "text": "布拉总算领到了补发的军饷，十一个月的，还带着利息。她拿这笔钱在铸炉街开了一家铺子，专给老兵装假肢，黄铜做的，价钱也公道。"
-    },
-    {
-     "if": "party.bura && flag.sign_charter",
-     "text": "布拉给公司的船当了护卫长。六十岁那年，她死在一片没有名字的海上。船上的人把她下巴上的铰链带了回来。"
-    },
-    {
-     "if": "party.bura && flag.sign_quiet",
-     "text": "布拉回了林木之墙，教小兽人认字。第一课教他们写的是“饷”，第二课是“人人一样”。"
-    },
-    {
-     "if": "party.bura && flag.sign_rose",
-     "text": "和约是法师定的，布拉不肯在这样的和约下面领饷。她走了，连个地址也没留。"
-    },
-    {
-     "if": "party.bura && flag.sign_dragon",
-     "text": "布拉辞了职。临走之前，她从铰链上拧下一颗螺丝，放在埃塔的桌上，转身走了。"
-    },
-    {
-     "if": "party.bura && flag.sign_gate && flag.gate_key",
-     "text": "门开的那一夜，布拉在门口站了一整夜的岗。天亮的时候她说，前面没有哨卡了。"
-    },
-    {
-     "if": "party.bura && flag.sign_gate && flag.gate_forced",
-     "text": "红衣的人出来以后，布拉就带着暗线上的人东躲西藏。她说她这辈子躲过兵，也躲过债主，没想到还得躲查账的。"
-    },
-    {
-     "if": "party.bura && flag.sign_keeper",
-     "text": "每年一到泪落月，布拉就拎上一瓶酒到码头去，朝南边放一枪。"
-    }
-   ]
-  },
-  {
-   "if": "met.middlesday && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "礼拜三",
-   "text": [
-    {
-     "if": "flag.m_left",
-     "text": "礼拜三回到铸炉街，生平第一次参加了工会的罢工。它的会员证上，出生地那一栏写的是“七号线”。"
-    },
-    {
-     "if": "!party.middlesday && !flag.m_left && !flag.m_dormant",
-     "text": "礼拜三后来不在队里了。器材账上的十四号倒还留着，埃塔每年都在旁边记上一笔，写的是“下落待查”。"
-    },
-    {
-     "if": "flag.m_dormant && !flag.m_rewoken",
-     "text": "礼拜三还在公司的名单上。它的箱子放在埃塔办公室的角落里，上面盖着一块帆布，每到礼拜三，总有人去掸一回灰。法庭的裁定里有它的名字，后来醒着的机器都是拿着那一页去登记的。"
-    },
-    {
-     "if": "flag.m_rewoken && party.middlesday",
-     "text": "礼拜三醒了，可它已经不记得你了。你只好重新做了一回自我介绍。它听完说：“幸会。你的左手在摸口袋。”"
-    },
-    {
-     "if": "party.middlesday && flag.sign_ration && flag.article_heads",
-     "text": "条约第七款写明了机械人算人头。礼拜三第一个跑去登记，姓名那一栏它写得很长，办事员只好给它加了一页纸。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_ration && !flag.article_heads",
-     "text": "条约第七款写的是“另议”。礼拜三坐在旁听席上数着，前后另议了十一回，每一次它都记了下来。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_charter",
-     "text": "礼拜三把自己的卖契买了下来。剩下的钱，它又拿去买别人的卖契。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_quiet && world.chains <= 3",
-     "text": "法律把最后一批魔晶留给了芯核，礼拜三一直活到了下一个世纪。它说它数过，账上的折旧早就折完了。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_quiet && world.chains >= 4",
-     "text": "礼拜三把同类一台一台地送走了。后来它自己停在了新港码头的一张长椅上，脸朝着海，账上记的是“停机，原因已知”。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_rose",
-     "text": "礼拜三成了“魔杖的被监护人”，每个礼拜三都得去领一次许可。日子一长，窗口里的人都用不着问它叫什么了。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_dragon",
-     "text": "龙的库房里正缺一个谁也收买不了的管账的，礼拜三就去了。它说，它去是为了盯着他。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_gate",
-     "text": "所有的芯核都醒了以后，“我是谁”这个问题，被问得最多的就是礼拜三。它每一次都答，每一次的答案都不大一样。"
-    },
-    {
-     "if": "party.middlesday && flag.sign_keeper",
-     "text": "礼拜三听得懂那扇门说的话。门前的轮值表上也有它的名字，排在每个礼拜三。"
-    }
-   ]
-  },
-  {
-   "if": "met.guilhem && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "吉列姆",
-   "text": [
-    {
-     "if": "flag.guilhem_stayed",
-     "text": "吉列姆在卡斯托纳斯留下，先教那位洪裔姑娘，又收了三个学生。他们认识这位老师时，他已经满头白发了。"
-    },
-    {
-     "if": "!flag.guilhem_stayed && !party.guilhem",
-     "text": "吉列姆后来不在队里了。梨林的果园每年秋天都给公司寄来一筐梨，寄件人那一栏只写着三个字：“理论上”。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_ration",
-     "text": "吉列姆当上了配给局的第一任总稽核。这份差事他恨得要命，偏偏又干得很好。每一张表，他都是念出声填的。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_charter",
-     "text": "公司给了吉列姆一间实验室，气态魔晶随他用，怎么用都用不完。可他一个学生也没教出来，魔法到处都是，再也没有人用得着学了。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_quiet",
-     "text": "吉列姆回梨林种梨去了。那一年的收成全看天，好在老天还算给面子。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_rose",
-     "text": "吉列姆进了魔杖托管会。第一次有人称他“阁下”时，他没有去纠正。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_dragon",
-     "text": "龙请吉列姆去阿拉莫莱教书。他的回信上只有三个字，外加一个条例编号。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_gate",
-     "text": "魔法野了整整一季。吉列姆在地里站了三天，记满了四本笔记。第五本还空着，他说留到明年再用。"
-    },
-    {
-     "if": "party.guilhem && flag.sign_keeper",
-     "text": "魔法照着计划一年比一年少。吉列姆索性把《催生术要则》改成了一本农书，第一章讲的是怎么看天。"
-    }
-   ]
-  },
-  {
-   "if": "met.narwen && (flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "娜尔雯",
-   "text": [
-    {
-     "if": "flag.narwen_dead",
-     "text": "门前添了一盏灯。分形修会的名册在娜尔雯的生年旁补上了卒年。两个年份差了将近两百年。"
-    },
-    {
-     "if": "flag.narwen_left && !flag.narwen_custodian && !flag.narwen_dead",
-     "text": "娜尔雯回了阿兰蒂尔塔的地窖，接着数她的数。她每年托人给公司带来一个数，除此以外什么也不写。"
-    },
-    {
-     "if": "flag.keeper_narwen",
-     "text": "娜尔雯留在了门前，接替了那条船原来的主人。她每年托人带回来一页纸，上面全是数字。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_ration",
-     "text": "娜尔雯回到塔里接着数。条约给她分了一间带窗户的屋子，她住进去以后，把窗帘拉上了一半。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_charter",
-     "text": "教廷把鸣声记录的版权卖掉了。娜尔雯退出了修会，到史家会去当抄写员。如今她抄的都是别人的记录。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_quiet",
-     "text": "碎片不响了。娜尔雯又等了四十年，才离开那间地窖。她走的那天正下着雨，这次她带了伞。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_rose",
-     "text": "伊奥瑞尔请娜尔雯去谈一谈“活得久的人该怎么办”。她只去了一回，回来说，上次也有人这么问过她。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_dragon",
-     "text": "龙想雇娜尔雯替他数灯。她数了一个晚上，数完告诉他，数目不够。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_gate && flag.gate_key",
-     "text": "门刚开了一掌宽，娜尔雯就第一个走进门缝。谁也没见她出来过，她那盏灯还留在门口。"
-    },
-    {
-     "if": "party.narwen && !flag.keeper_narwen && flag.sign_gate && flag.gate_forced",
-     "text": "撞锤撤下来以后，娜尔雯在门槛上那道印子旁边坐了一夜。天亮才回到船上。往后她再也没碰过那本鸣声记录。"
-    },
-    {
-     "if": "party.narwen && flag.keeper_self",
-     "text": "最后留在门口的是你，不是她。娜尔雯回了塔里，每年在本子上给你空出一行，等着你托人把数带回来。"
-    },
-    {
-     "if": "flag.narwen_custodian && !party.narwen && !flag.keeper_narwen && !flag.narwen_dead",
-     "text": "娜尔雯以保管人的身份，把碎片一路押回了阿兰蒂尔塔。她在交接单上签了字，又翻到背面添了一行：“途中鸣声，另册。”"
-    }
-   ]
-  },
-  {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "埃塔",
-   "text": [
-    {
-     "if": "flag.etta_left",
-     "text": "埃塔离开时，连公司的印也带走了。新秘书是个人类小伙，账目记得勤，只是老写错年份。"
-    },
-    {
-     "if": "!flag.etta_left",
-     "text": "在账本的最后一页上，埃塔写下了公司的年龄：三百九十二年。下面一行写着：“本任队长经手的单子，没有一张是白跑的。明细见各卷。”再下面是留给下一任秘书的话：“别信准时付款的人。”"
-    },
-    {
-     "if": "!flag.etta_left && flag.report4_lie",
-     "text": "那一页里还夹着最后一份报告的抄件。她在空白的地方批了两个字：“不对”。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "别摇",
-   "text": [
-    {
-     "if": "flag.jar_sold",
-     "text": "果酱罐被收进贾赫港金库，还分到了编号。账本只记有这么一只罐子，没记里面是谁。"
-    },
-    {
-     "if": "!flag.jar_sold && flag.sign_ration",
-     "text": "窗台上摆着那只果酱罐，里面插了一枝薄荷，每天有人给它浇一回水。"
-    },
-    {
-     "if": "!flag.jar_sold && !flag.sign_ration && flag.court_signs",
-     "text": "她回家去了，走的时候没有道谢。罐子留在你的桌上，盖子拧松了半圈，里面还剩着一点潮气。"
-    },
-    {
-     "if": "!flag.jar_sold && flag.court_refused",
-     "text": "她在庭上指认了你，然后就回家去了。罐子空了，标签还贴在上面，写着“别摇”两个字。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "老家",
-   "text": [
-    {
-     "if": "origin == 'anbennar' && (flag.dove_honoured || world.dove >= 7)",
-     "text": "迟来的军饷终于寄到，足额十一个月，还付了利息。信封上写着的仍是 1810 年的部队番号。"
-    },
-    {
-     "if": "origin == 'anbennar' && !flag.dove_honoured && world.dove <= 3 && !flag.artheta",
-     "text": "你领到了一张新的退伍证，只是国名那一栏还空着。办事员说，要等上面定下来了再填。"
-    },
-    {
-     "if": "origin == 'anbennar' && !flag.dove_honoured && world.dove <= 3 && flag.artheta",
-     "text": "补发的军饷寄到了，十一个月的，还带着利息。可汇票上的日子是破晓那一天，你一直没有拿去兑。"
-    },
-    {
-     "if": "origin == 'anbennar' && !flag.dove_honoured && world.dove >= 4 && world.dove <= 6",
-     "text": "补发军饷的事，答复还是那四个字：“另候通知”。你把那张遣散单钉在了门背后，每年到了泪落月，就看一眼上面的日子。"
-    },
-    {
-     "if": "origin == 'lorent' && !flag.crown_ioriel",
-     "text": "女王给你写了一封亲笔信，足有三页。在最后一页上她写道：“那天朝会上的话，我后来想起来了，是我自己说的。”"
-    },
-    {
-     "if": "origin == 'lorent' && flag.crown_ioriel",
-     "text": "女王来了一封信。字迹是她的，口气却不是她的，信里管你叫“孩子”。"
-    },
-    {
-     "if": "origin == 'lorent' && var.embassy_gap >= 2",
-     "text": "使馆的档案里，你交的那几份报告薄得都能透光。参赞在封面上批了一句：“此人可用，不可信。”"
-    },
-    {
-     "if": "origin == 'concord' && (flag.sign_ration || flag.sign_keeper)",
-     "text": "镇上那笔四百金冠的账，埃塔在账本上写了“清讫”两个字。镇议会还专门表决了一回，看要不要谢你，结果是二十票对十九票，没通过。"
-    },
-    {
-     "if": "origin == 'concord' && !flag.sign_ration && !flag.sign_keeper",
-     "text": "镇上那笔四百金冠的账，如今转到了你的名下，利息还要另算。"
-    },
-    {
-     "if": "origin == 'concord' && flag.debt_no_term && !flag.sign_ration && !flag.sign_keeper",
-     "text": "好在文书上没有写年限。埃塔说，照这个写法，你大可以一直欠到下个世纪去。"
-    },
-    {
-     "if": "origin == 'unowned' && (flag.ruling_cores || flag.ruling_both || flag.article_heads || flag.mass_awakening)",
-     "text": "器材账上的十四号划掉了，改成了一个名字。埃塔落笔的时候问都没问一声。她说这一栏早就该改了。"
-    },
-    {
-     "if": "origin == 'unowned' && !flag.ruling_cores && !flag.ruling_both && !flag.article_heads && !flag.mass_awakening",
-     "text": "器材账上的十四号还在，每年折旧一成。如今已经折成了负数。埃塔说账本是不认负数的，可她到底也没把这一栏划掉。"
-    },
-    {
-     "if": "origin == 'karshyr' && flag.spires_told",
-     "text": "你的考察报告总算交上去了，光题目就改过三次。老家的港口新立了一块牌子，上面有四种文字，坎诺的那一种排在最末。"
-    },
-    {
-     "if": "origin == 'karshyr' && !flag.spires_told",
-     "text": "你的考察报告总算交上去了，光题目就改过三次。最后一版叫《一家有限责任的冒险公司，及其责任的限度》。"
-    },
-    {
-     "if": "var.home_copies >= 3",
-     "text": "你寄回家的那几份抄件，老家的人一直留着，拿绳子捆成了一摞。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.sign_ration || flag.sign_charter || flag.sign_quiet || flag.sign_rose || flag.sign_dragon || flag.sign_gate || flag.sign_keeper) && !flag.rw_line && !flag.gd_line",
-   "title": "章程",
-   "text": [
-    {
-     "if": "faction == 'shield' && world.chains <= 3",
-     "text": "暗线的人送来一块匾，挂在蜡烛铺的楼梯口。上面只有“先护人”三个字，写字的是一位崖下兽人。"
-    },
-    {
-     "if": "faction == 'shield' && world.chains >= 4",
-     "text": "有人给公司送来了一块匾，上面的字是布拉亲手刻的，只有一个：“欠”。"
-    },
-    {
-     "if": "faction == 'seal' && !flag.contract_broken && !flag.etta_left",
-     "text": "公司还是老样子，三百多年里没有毁过一次约。你开出去的价钱有人认，银行的门房见了你，也还会给你倒一杯茶。"
-    },
-    {
-     "if": "faction == 'seal' && (flag.contract_broken || flag.etta_left)",
-     "text": "阿斯拉银行来了一封信，写得很短：“本行不再与迟到者公司往来。”"
-    },
-    {
-     "if": "faction == 'lantern' && world.press >= 6",
-     "text": "史家会全集的第十四卷署上了公司的名字。那是一本蓝布面的书，翻开第一页，是一张流星的计数表。"
-    },
-    {
-     "if": "faction == 'lantern' && world.press <= 5",
-     "text": "史家会全集的第十四卷是空的，书脊上只印了年份。里面该写些什么，你是知道的。"
-    }
-   ]
-  },
-  {
-   "if": "is.god && !flag.rw_line && !flag.gd_line",
-   "title": "果酱罐",
-   "text": [
-    "舱底区的摊子开始卖号称你亲手摸过的果酱罐，一金冠三个。小人国则把你的脸印在烟草罐上，可惜鼻子印大了。"
-   ]
-  },
-  {
-   "if": "is.god && met.middlesday && !flag.rw_line && !flag.gd_line",
-   "title": "不是这一位",
-   "text": [
-    "新醒来的机器向礼拜三打听自己的创造者。它只答了一句：“不是这一位。”",
-    {
-     "if": "flag.mass_awakening",
-     "text": "那些醒过来的机器听完以后，有一半回去干活了。另一半就坐在码头上，等着下一个问题。"
-    },
-    {
-     "if": "!flag.mass_awakening",
-     "text": "醒着的机器并不多，也就十几台。它们听完以后，都回去干活了。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "数不过来",
-   "art": "ev_big_star_in_sky",
-   "text": [
-    "1841 年起，史家会的历书不再印泪落月的流星数。天文台的值夜员在那一栏里改写两个字：照常。",
-    {
-     "if": "flag.rw_tally_printed",
-     "text": "那一栏是 1820 年有人掏钱请史家会加印的。史家会一直没有把它撤掉，栏头上到今天还印着加印人的名字：迟到者公司。"
-    },
-    "1921 年，照推算，神谕之眼彗星该回来了。它没有来。那一年的那一栏写的还是“照常”，没有一个读者写信去问。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "灰石头",
-   "text": [
-    "拉姆斯盖特库里的四百万发破魔弹按铅价卖了。他的工厂从 1840 年起改造普通步枪和魔晶灯具。{?flag.rw_ramsgate_hat:第一批灯他送了一盏到铸炉街，附的字条上写着：货到付款，不赊。|灯卖得比子弹好，这句话他到死也没有承认。}",
-    {
-     "if": "!flag.rw_late && (flag.lianne_freed || flag.lianne_supplied)",
-     "text": "莉安娜请大夫把肩里的三粒寇拉希取了出来。三粒灰石子，她拿来压信纸。"
-    },
-    "1848 年，康威尔选出的议员是一个面包师的儿子。他对巫师说过不，对将军也说过不，手里没有一颗破魔弹。门开以后，巫师能用的魔力并不比他炉子里的多。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "人头",
-   "text": [
-    "1839 年，巨魔湾联盟以四十一票对三十九票加入《三行约》，一百万人获释。文森顿的魂炉拆了，炉里的十二颗芯核各自有了身子。当年有个崖下的兽人在投票站外排了一上午的队，没有投成。这一次他投了。",
-    "世上的芯核是在开闩那一夜同时醒的。它们醒来的时候，法律已经写明它们是人。七号线的七八三抬起头，问今天礼拜几。领班答了，然后拿出登记簿，问它想叫什么名字。",
-    "共和国在同一年办了拖了二十九年的公投。魔晶压不住选票了，陆军部那份“暂缓名单”成了废纸，没有哪一支行刑队在清晨列过队。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "门里出来的人",
-   "art": "load_3",
-   "text": [
-    "四十个守门人出了门，各走各的路。他们的名字回到了自己手里，没有一个人把名字告诉报馆。托丽丝回了教廷的塔，带出来两本东西：一本是司库的账，一本是她在门里一天一道刻下的日子，一百六十九年没有漏过一天。",
-    "天使都回了家，浅滩上的帐篷一顶也没有剩。崩塌之城的队伍在 1851 年排空了，红衣的审计合上簿子，据说休了一天假。",
-    {
-     "if": "flag.serian_reaped",
-     "text": "塞瑞安排在那条队的最后一个。办事员说他的手续最长，一千八百年的利息得一年一年算。"
-    },
-    {
-     "if": "flag.serian_porter",
-     "text": "塞瑞安还扶着左边那扇门。朝圣的人从他面前经过，有人问他后不后悔。他说他只是算错了一笔。门没有再关过。"
-    },
-    {
-     "if": "flag.serian_judged",
-     "text": "塞瑞安后来去了哪里，没有人记下来。门里出来的人提起那些年，只说“闩着的时候”，从不提人。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "没有标价的海",
-   "art": "load_20",
-   "text": [
-    "卡拉桑尼的三条抽气船拆了卖废铁。抽工们领到了赔偿，按人头，按年数。蓝肺这个病名在 1850 年以后的医书里只剩一条脚注。",
-    "妖精界那片海归平潮庭，同人间往来照合同办，账目年年公开。别的位面也是一样。没有哪一片海成了第二个巨魔湾。",
-    "领航员诺罗家的账上记着那片海“欠七条船”，那是他们家几代领航人折在漩涡里的。平潮庭认这笔账，一年还一条，1845 年划掉了最后一行。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && !flag.rw_late && flag.partner_goes_home",
-   "title": "他说了输",
-   "art": "ev_dragon_fly",
-   "text": [
-    "阿赫特回了阿拉莫莱。哈赫普拉人为他点着的一万盏灯，终于有人看了。他进宫那天走了一圈，嫌宫殿修得小。",
-    "他还是公司的大股东，分红照收，对钱守信。1851 年，《泰卢姆传声报》的记者问他这辈子输过没有。他说泽拉特是平手，别的也都是平手，只有 1838 年门前那一次不是。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "五十年",
-   "text": [
-    "1888 年，学校的课本把 1838 年以前的那些年叫作“泪尽年代”，把那一年的事叫作“开闩”。卡斯托纳斯的八个王家巫师席位重新坐满了。梨林不施术也有收成。揭秘教把“天国上了锁”那条教义改成了四个字：天国开着。",
-    "铸炉街蜡烛铺楼下的铜招牌，上半截磨得发亮，下半截是 1838 年补刻的，新旧到今天还分得出来。孩子们路过，都会念下半句。",
-    {
-     "if": "var.rw_fleet >= 4",
-     "text": "当年跟船的人每年泪落月回铸炉街聚一次，屋顶坐不下，就坐到街上。来的老人一年比一年少，他们带来的孙辈一年比一年多。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.bura",
-   "title": "布拉",
-   "text": [
-    {
-     "if": "party.bura",
-     "text": "补发的十一个月军饷，布拉一枚也没有花在自己身上。她拿这笔钱在铸炉街口盘下一间假肢铺，兽人、人类、机械人的活都接，一个价。共和国后来在军饷条例里添了一句话，是她说了二十八年的那一句：人人一样。"
-    },
-    {
-     "if": "!party.bura",
-     "text": "布拉不在船上。补发的十一个月军饷寄到了她留下的地址，信封上写的还是 1810 年的番号。她回了一张收条，背面有一行字：听说了。干得不坏。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.middlesday",
-   "title": "礼拜三",
-   "text": [
-    {
-     "if": "party.middlesday",
-     "text": "礼拜三是共和国第一个按“人”登记的机械人。登记员问它姓名，它报了很久：除了“礼拜三”，它把自己从出厂起用过的每一个编号都报上了，说那些也是它。那一栏写出了格子，登记员没有让它删。"
-    },
-    {
-     "if": "!party.middlesday",
-     "text": "礼拜三没有上船。开闩那一夜，它在别处同世上所有的芯核一起听见了。后来它给公司寄来一张登记证的抄件，种类一栏写的是“人”，姓名一栏很长，末尾添了五个字：迟到者公司。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.guilhem",
-   "title": "吉列姆",
-   "text": [
-    {
-     "if": "party.guilhem",
-     "text": "吉列姆回了梨林，看了一季不靠咒语的收成，比往年少了一成半。他在林子旁边盖了一座塔，收学生不问出身，第一届有一半是做工人家的孩子。第一堂课他说：理论上谁都学得会。实际上也是。"
-    },
-    {
-     "if": "!party.guilhem",
-     "text": "吉列姆没有上船。门开的那天他在梨林施了一道催熟的咒，施完才发现一粒魔晶也没有用掉。后来他在林子旁边盖了一座塔，收学生不问出身。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.narwen",
-   "title": "娜尔雯",
-   "text": [
-    {
-     "if": "party.narwen",
-     "text": "托丽丝回塔的那天，娜尔雯合上了她记了一百七十二年的那个本子。最后一行只有三个字：有人接。第二天她开了第二本，第一页记的是今年的事。"
-    },
-    {
-     "if": "!party.narwen && !flag.narwen_dead",
-     "text": "娜尔雯不在船上。托丽丝回塔的那天，她在塔门口等着，手里举着一盏灯。两个人在门口站了很久，后来是托丽丝先开的口，报的是日期。"
-    },
-    {
-     "if": "!party.narwen && flag.narwen_dead",
-     "text": "娜尔雯没有等到这一天。托丽丝回塔以后，找出她留下的那个本子，在最后一页替她添了一行：有人接。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "埃塔",
-   "text": [
-    {
-     "if": "!flag.etta_left",
-     "text": "埃塔在总账上给《三行约》单开了一页。应收那一栏，她写了一个字：无。她当了九十四年秘书，这个字是第一次写，写完看了很久，没有涂掉。"
-    },
-    {
-     "if": "flag.etta_left",
-     "text": "埃塔离开公司以后，总账换了人记。《三行约》那一页的应收栏里写着一个“无”字，笔迹学的是她的。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && !flag.jar_sold",
-   "title": "别摇",
-   "text": [
-    "别摇每年泪落月回一次铸炉街，在那只空罐子里住一夜，盖子由她自己从里面拧上。她说她是来还那个“谢”字的。",
-    "还了五十年，照她的算法才还了一半。公司的人问过剩下的一半怎么办。她说：记总账上。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "椅子",
-   "text": [
-    {
-     "if": "flag.gd_seat_gate",
-     "text": "那把椅子留在天门里。门开着，没有闩，常有天使进去掸灰。最初几年去看它的人很多，托拉普里亚卡的领航员为此专门排了船期。看过的人回来都说同一句话：木头的，漆掉了一块，坐上去什么事也没有。五十年后去的人少了，课本上有它的一幅插图，画得比真的气派。"
-    },
-    {
-     "if": "flag.gd_seat_shallows",
-     "text": "那把椅子摆在天界的浅滩上，成了天使换岗的地方。十年里它往白沙里陷了一寸，天使给它垫了一块石板。断过翅膀的那位定了一条规矩：站岗的可以靠着它，不可以坐。五十年里这条规矩只破过一次，破例的是他自己，挑的是没有人看见的时候。"
-    },
-    {
-     "if": "flag.gd_seat_forgeway",
-     "text": "那把椅子在铸炉街蜡烛铺的楼上。埃塔把它记在器材账上：十五号，木椅一把，不折旧。十年里来公司谈事的客人坐过它的不下千人，其中有三位大使、一位女王和一个送煤的。五十年后公司换过两次地板，五把椅子一把也没有换，还是没有两把一样高。"
-    },
-    "{god}自己很少坐它。魔力照流，同椅子上有没有人没有关系，这一点如今印在每一本入门课本的第一页。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "吩咐",
-   "text": [
-    "天使办完了你吩咐的两件事，拆了帐篷，排好了队，然后回来问第三件。你说没有了。他们商量了一夜，决定把“没有了”也当成一件吩咐来办：从此浅滩上不扎帐篷，墙外不留人{?flag.serian_porter:，门口只留一个扶门的|}。",
-    "崩塌之城的队伍三年就排空了。那排一百多年没有人坐的桌子后面，如今天天有办事员当班。红衣的审计把簿子的第一页裁了下来，连同“代收”两个字和你的正楷签名一起装进框里，挂在城门口那四条规矩旁边。{?flag.serian_reaped:塞瑞安的号码是第三年叫到的。他交上去的那张纸条捏得很平整。|}",
-    "五十年后，死者到归寂领不用排队，当天到，当天办。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "十二比零",
-   "text": [
-    "第十二次泛神会议的公文只有五个字：“升格者，在世”。在这以前，从凡人升上去的神全是死后追认的，会议的档案里从来没有“在世”这个词，这两个铅字是书记官现刻的。",
-    "揭秘教廷为你写过三卷鉴定，每一卷的末句都是“某一面相，待复核”。第四卷只有一页，末句是：“本人，已见。”十年以后，教廷把“天国上了锁”那一条教义改成了“天国开着”，表决只用了一个上午。",
-    "舱底区的摊子上卖你摸过的果酱罐，一金冠三个。从前这种罐子全是假的。如今你每个月路过一次，顺手摸一排，摊主照章纳税。五十年后摊子传到了孙辈手里，价钱没有涨。"
-   ]
-  },
-  {
-   "if": "flag.gd_line && !flag.partner_dead",
-   "title": "龙",
-   "text": [
-    "青铜龙阿赫特回了阿拉莫莱。{?flag.gd_dragon_mount:他把你一直送到铸炉街口才走，落地时压坏了一盏路灯，第二天派人送来了赔款，一枚钱也不少。|}哈赫普拉的祭司从前要点两盏灯，一盏点给从不露面的神，一盏点给坐在将军们中间的那个人。如今他们只点一盏，他天天自己去看。",
-    "他每年来一封信。最初十年，信里问的是你当初怎么办到的。后来他不问了，信里只剩一句：今年泪落月来不来他那里看流星，他那里地势高。",
-    "有一年，《泰卢姆传声报》的记者问他这辈子输过没有。他说输过一次，对方连手都没有抬。记者又问其余的那些仗。他说其余的都是平手。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "进项",
-   "text": [
-    "共和国的预算里从前有一行“神迹，杂项”，哪个部门都不肯认领。如今它是一个正经科目，排在关税前面。公司的账由埃塔来记，那一年的年终结算她只写了三行：“资产：神一位。折旧：无。进项：见全表。”",
-    "第二年，巨魔湾联盟以四十一票对三十九票加入了《三行约》，一百万奴隶获释。共和国办成了拖欠多年的公投，魔晶从此压不住选票。安卡迪亚再也没有抽过法师的血。",
-    "十年以后，魔晶灯点到了穷人街上，炉膛里不烧芯核。拉姆斯盖特的厂子改造灯具和普通步枪，他逢人就说灯的利润薄，订单却没有断过。面包师的儿子照样敢对巫师说不：魔力人人用得上，法师同别人一样受《三行约》第一行的约束。"
-   ]
-  },
-  {
-   "if": "flag.gd_line && met.middlesday",
-   "title": "不是这一位",
-   "text": [
-    "世上的芯核是同一夜醒的。醒来的机器问的第一件事都一样：是谁造了我们。七号线的机器来问礼拜三，因为它醒得最早。",
-    "礼拜三的回答后来被抄在了工会的墙上：“（陈述。）不是这一位。这一位是把门打开的。（不确定。）造我们的是谁，我还在数。”",
-    "十年以后，机械人工会有四万名会员，会员证上的姓名栏比别的栏都长。五十年后，新醒来的机器在学校里读到这一段，课文的题目用的就是它那句回答。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "五十年",
-   "text": [
-    "五十年后，卡斯托纳斯塔顶的八个席位重新坐满了，梨林不施术也有收成。妖精界那片海归平潮庭，没有一条抽气船到过那里。位面没有标价，魂炉和血税只在课本的注释里出现。",
-    "课本把你动身以前的那些年叫“泪尽年代”，把你回来的那一年叫开闩之年，第二魔法时代从这一年算起。写你的那一节很短，因为事情前后只用了一趟外勤的时间。考试常考的一道题是：魔力为什么没有用完。标准答案只有一行。",
-    "铸炉街的人还是叫你队长。公司门口的铜牌磨掉的那一半，有人照原样补刻上了，下面多了一行小字：迟到，可是到了。"
-   ]
-  },
-  {
-   "if": "flag.rw_line || flag.gd_line",
-   "title": "老家",
-   "text": [
-    {
-     "if": "origin == 'anbennar'",
-     "text": "陆军部把十一个月的军饷足额补到了你名下，信封上写的还是 1810 年的番号。这次信封里多了一张纸，是公投的选票。"
-    },
-    {
-     "if": "origin == 'lorent'",
-     "text": "洛伦特女王给你写来一封信。从抬头到落款，是同一个人的笔迹，同一个人的口气。"
-    },
-    {
-     "if": "origin == 'concord'",
-     "text": "老家的镇议会为你开了第二十一次表决，把你欠的那四百金冠记成了：清讫，另欠人情一份。欠人情的是镇上。"
-    },
-    {
-     "if": "origin == 'unowned'",
-     "text": "厂里的器材账上，十四号和十五号那两行被划掉了。这两行改记在另一本簿子上，栏头是“成员”。"
-    },
-    {
-     "if": "origin == 'karshyr'",
-     "text": "老家的港口立了一块牌子，用四种文字写着同一句话：先问，再进。托拉普里亚卡的码头也把名字改回了本地的叫法。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line || flag.gd_line",
-   "title": "章程",
-   "text": [
-    {
-     "if": "faction == 'shield'",
-     "text": "公司的楼梯口挂了一块匾，上面只有三个字：先护人。写字的是那个第一次投上票的崖下兽人，他练了一个月。"
-    },
-    {
-     "if": "faction == 'seal'",
-     "text": "公司三百九十二年没有毁过约。九方商量《三行约》的正本交给谁保管，只商量了一刻钟。保管人一栏写的是：迟到者公司。"
-    },
-    {
-     "if": "faction == 'lantern'",
-     "text": "史家会把公司十八年的报告合订成了一册，编作第十四卷，署的是公司的名字。书名是《去看，回来说》。"
-    }
-   ]
-  },
-  {
-   "if": "is.immortal && !flag.rw_line && !flag.gd_line",
-   "title": "1921 年",
-   "text": [
-    "泪落月又到了。按推算，彗星该在这一年重现。你带了一把椅子和一只空罐，独自上屋顶等。心里还记着四个名字。",
-    "你一直数到了天亮。数出来几颗，你跟谁也没说。"
-   ]
-  },
-  {
-   "if": "is.immortal && (flag.gd_line || flag.rw_line)",
-   "title": "1921 年",
-   "text": [
-    "1921 年泪落月。照推算，神谕之眼彗星该在这一年回来。你带了一把椅子和一只空果酱罐上屋顶，心里还记着四个名字。",
-    "流星还是数不过来。彗星没有来。天文台第二天发了一则三行的简讯，排在报纸第六版，没有一个读者写信去问。",
-    "屋顶上坐满了人，都带着毯子和野餐篮，没有一个认识你。有个孩子嫌你的椅子挡了视线，你往旁边挪了挪。"
-   ]
-  },
-  {
-   "if": "is.immortal && !is.god && !flag.rw_line && !flag.gd_line",
-   "title": "名片",
-   "text": [
-    "那张没有地址的名片，每隔三十年又会寄来一次。纸倒一次比一次新，印的始终是那四个字：“幸会，同道”。",
-    "红衣的人也来过一回。他在门口站了一会儿，问你打算什么时候把死的手续办了。"
-   ]
-  }
- ]
+  rev: 4,
+  id: 's1820',
+  era: 1820,
+  title: '泪尽',
+  coin: '金冠',
+  startDate: '1820年卡斯坦月1日',
+  intro: [
+    '你被押上旧斗兽场当众拍卖，起拍价一枚铜板。你捡起仇人砸在你脸上的那枚铜板，自己买自己，全场笑翻了。',
+    '然后拍卖师掰开你的嘴看牙，台下忽然没有人笑了。发面包的军火商出三十万金冠，一条龙跟着加价，一个死了六百多年的太后也跟着加价。他们谁也不看你的脸，只盯着你的嘴。',
+    '因为你这张嘴许的愿会成真。十年前你欠下一笔账，自己一点也不记得。1820 年泪落月二十九日，晚上十点零七分，到期。',
+  ],
+  tracks: [
+    {
+      key: 'jar',
+      name: '别摇还剩多大',
+      desc: '罐子里的精灵别摇。你每许一个愿，她就小一圈。她小到没了，账就到期，你也活不成。',
+      start: 1,
+      min: 0,
+      max: 12,
+      hidden: true,
+      revealFlag: 'captain',
+      labels: ['一只拳头', '一枚顶针', '一粒盐', '快看不见了'],
+    },
+    { key: 'tears', name: '天上还有多少流星', desc: '魔法跟着流星掉下来。流星越少，灯越暗，法师越难找活干。', start: 6, min: 0, max: 10, labels: ['一颗也没有', '数得过来', '一年比一年少', '还看得见', '满天都是'] },
+    { key: 'dove', name: '帝国散不散', desc: '安本纳尔三十几面旗还挂不挂在一起。', start: 5, min: 0, max: 10, labels: ['散伙了', '各走各的', '嘴上还叫一家', '还算一家', '一家人'] },
+    { key: 'chains', name: '锁着的人', desc: '巨魔湾种植园里的奴隶，和工厂里不许说话的机器。', start: 7, min: 0, max: 10, labels: ['全放了', '还剩几把锁', '有人在撬锁', '照常买卖', '满地都是锁'] },
+    { key: 'press', name: '多少人知道真相', desc: '泪落之变那天夜里到底出了什么事，街上有多少人知道。', start: 1, min: 0, max: 10, labels: ['没人知道', '有人在嘀咕', '半条街都知道', '上了头版', '连孩子都知道'] },
+  ],
+  reputations: [
+    { key: 'republic', name: '共和国', desc: '元首雷昂的政府和他弟弟约瑟普的治安军。他们是泪落之变第二天上的台，最怕有人问起那天夜里的事。', start: 0 },
+    { key: 'wand', name: '洛伦特', desc: '女王的宫廷、使馆、四十艘战船。他们管你叫那张嘴。', start: 0 },
+    { key: 'charter', name: '做买卖的', desc: '银行、磨坊、种植园、西尔卡拉斯的公司。他们看你守不守约，也看你值多少钱。', start: 0 },
+    { key: 'church', name: '揭秘教会', desc: '每座教堂里都供着开口圣人，圣人的牙一颗卖三枚银币。谁敢说圣人是假的，他们就派披风卫来。', start: 0 },
+    { key: 'union', name: '街坊和工会', desc: '面包师、码头工、罢工的机器、逃出来的奴隶。谁替他们挨过打，他们记得很清楚。', start: 0 },
+    { key: 'south', name: '南边的海', desc: '卡尔希尔的水手、巨魔湾的甘蔗地、哈赫普拉的祭司。他们等着看你跟谁是一伙的。', start: 0 },
+    { key: 'partner', name: '德希尔德', desc: '德希尔德对你的看法。他高兴的时候，是在掂你有多重。', start: 1 },
+  ],
+  origins: [
+    {
+      id: 'anbennar',
+      name: '黑火药安本纳尔',
+      region: '安本科斯特',
+      flag: 'A38',
+      nationName: '黑火药共和国',
+      startScene: 'p_anbennar_01',
+      blurb: '你是旧斗兽场的四十一号拍品，起拍价一枚铜板。元旦那天，约瑟普将军下令朝要面包的人开枪，死了十九个，回头说第一枪是你开的，当着全军扯下你胸口的勋章。你替他打了十年仗。法庭判你赔十九条命，赔不起，就卖身。',
+      tags: ['替人顶罪', '十九条命', '抢回勋章'],
+      start: { rep: { republic: 2, wand: -1 }, gold: 20, items: { discharge_papers: 1, old_uniform: 1 }, flags: [] },
+    },
+    {
+      id: 'lorent',
+      name: '洛伦特王国',
+      region: '洛伦泰内',
+      flag: 'A01',
+      nationName: '洛伦特王国',
+      startScene: 'p_lorent_01',
+      blurb: '你是旧斗兽场的四十一号拍品，起拍价一枚铜板。新年朝会上，你当着三百个大臣喊了一句：那不是女王的声音！掌印官扇了你三记耳光，把你家从族谱上划掉。你说的是实话，满朝的人都知道你说的是实话，没有一个人抬头。',
+      tags: ['说实话挨打', '被赶出宫', '三记耳光'],
+      start: { rep: { wand: 2, republic: -1 }, gold: 60, items: { embassy_codebook: 1, whiterose_pin: 1 }, flags: [] },
+    },
+    {
+      id: 'concord',
+      name: '巨魔湾联盟',
+      region: '塞斯提尔边区',
+      flag: 'H33',
+      nationName: '巨魔湾联盟',
+      startScene: 'p_concord_01',
+      blurb: '你是旧斗兽场的四十一号拍品，起拍价一枚铜板。镇上开会表决，拿你去抵四百金冠的债，全票通过，第一个举手的是你爹。你从来不敢跟他顶嘴，因为十年前你开船前一晚跳了船，扔下妹妹诺拉一个人去了皇宫，她再也没有回来。这件事是他告诉你的。',
+      tags: ['被亲爹卖掉', '全票通过', '回去算账'],
+      start: { rep: { charter: 1, church: 1 }, gold: 15, items: { wicker_trunk: 1, debt_writ: 1 }, flags: [] },
+    },
+    {
+      id: 'unowned',
+      name: '无主者',
+      region: '铸炉街',
+      nationName: '铸炉街自动机厂',
+      startScene: 'p_unowned_01',
+      blurb: '你是旧斗兽场的四十一号拍品，起拍价一枚铜板。领班格鲁姆拿粉笔在你脑门上写了两个字：废品。你可能是半夜停下手问今天礼拜几的那台机器，也可能是旁边替它说话的那个工人。九年来你旁边工位上有台机器老在偷偷替你干活，你不知道它是谁。',
+      tags: ['脑门上写着废品', '逃出工厂', '它是谁'],
+      start: { rep: { union: 2, charter: -1 }, gold: 5, items: { bill_of_sale: 1 }, flags: [] },
+    },
+    {
+      id: 'karshyr',
+      name: '卡尔希尔',
+      region: '阳洲南岸',
+      flag: 'S15',
+      nationName: '卡尔希尔',
+      startScene: 'p_karshyr_01',
+      blurb: '你是旧斗兽场的四十一号拍品，起拍价一枚铜板。殖民官贡萨洛对着你们的海念了一张纸，海就归了布西拉尔。老船长不肯交海图，被吊上了桅杆，你的肩膀上多了一个烙出来的“贼”字。有人出一万金冠，买三十年前打下青铜龙的那个炮手。那个炮手是你娘。',
+      tags: ['肩上烙着贼', '一万金冠', '还有一炮没放'],
+      start: { rep: { south: 2 }, gold: 40, items: { spire_chip: 1, tour_letter: 1 }, flags: [] },
+    },
+  ],
+  factions: [
+    {
+      id: 'shield',
+      name: '护民之约',
+      motto: '这是三千条人命，不是你的货！把魔法还给大家！',
+      blurb: '军火商西尔卡拉斯要买下全天下的魔法，连会说话、会喊疼的机器也论斤收。你要去砸他的磨坊，烧他的船，劫他的火车，把机器一台一台抢出来，一直抢到他身无分文，站上拍卖台，起价一枚铜板。这条路上打得最多，救的人也最多。',
+      tags: ['劫火车', '砸磨坊', '叫得出名字'],
+      art: 'ev_artifice_gear',
+      start: { rep: { union: 2, charter: -1 } },
+    },
+    {
+      id: 'seal',
+      name: '守信之约',
+      motto: '天下的魔法都记在我名下，那就归我管！',
+      blurb: '你说一声停用，海上四十艘战船就一齐黑了。你要当着五个国王的面收账，坐上空了十年的那把皇帝椅子。教你本事的是一条龙，他第一天就笑着说过，养你是要吃的，连哪天吃都告诉你了。你得赶在那天以前，长得比他快。',
+      tags: ['叫国王下跪', '龙师父', '我说停就停'],
+      art: 'ev_aakhet_dragon_smug',
+      start: { rep: { charter: 1, wand: 1, union: -1 } },
+    },
+    {
+      id: 'lantern',
+      name: '求真之约',
+      motto: '谁点的火，谁锁的门，我要他站到三万人面前说出来！',
+      blurb: '十年前皇宫里死了三千个人，课本上说是传送出了事。你要闯疯人院，盗金库，把共和国元首拽上被告席，当着三万人审他。挡在你前面的是洛伦特死了六百多年的太后，她能借别人的嘴说话。这条路上你会被全天下当成骗子，然后靠说反话翻盘。',
+      tags: ['公审元首', '闯疯人院', '说反话'],
+      art: 'ev_diverse_court',
+      start: { rep: { church: 1, republic: -1 }, world: { press: 1 } },
+    },
+  ],
+  premades: [
+    {
+      id: 'pm_marina',
+      name: '玛丽娜·塔克斯威克',
+      gender: 'f',
+      race: 'human',
+      subrace: 'damerian',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'soldier',
+      abil: { str: 15, dex: 14, con: 14, int: 9, wis: 12, cha: 11 },
+      profs: ['athletics', 'intimidation', 'perception', 'insight'],
+      portrait: 'gen_human_knight_f',
+      blurb: '第二排，枪口朝下。',
+      bio: '她十六岁扛枪，跟着约瑟普打了十年仗，右膝换成了黄铜的。元旦那天她站在第二排，枪口朝着地。她娘在皇宫里当厨娘，1810 年皇宫出事那天夜里死在里面。那晚她本来要去接娘下工，后来醒在自己家门口，她一直以为是自己临时怕了，没有去。',
+      tags: ['简单上手', '近战'],
+      origins: ['anbennar'],
+    },
+    {
+      id: 'pm_erela',
+      name: '埃蕾拉·西纳·格伦',
+      gender: 'f',
+      race: 'half_elf',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'apprentice',
+      abil: { str: 8, dex: 14, con: 14, int: 15, wis: 12, cha: 12 },
+      profs: ['arcana', 'investigation', 'history', 'insight'],
+      portrait: 'sun_elf_court_mage_f',
+      blurb: '会算流星落在哪里，没算到自己会挨枪托。',
+      bio: '国立魔导院的三等预言师，借给治安军看天气。流星一年比一年少，院里撤了她的科室。她娘是宫里的厨娘，十年前没有出来。那天晚上她本来说好去送伞，结果醒在家门口，伞还在手里。这件事她跟谁都没有说过。',
+      tags: ['施法', '公务法师'],
+      origins: ['anbennar'],
+    },
+    {
+      id: 'pm_gisile',
+      name: '吉赛尔·西尔·马德莱尔',
+      gender: 'f',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'bard',
+      subclass: 'bard_troubadour',
+      background: 'noble',
+      abil: { str: 9, dex: 14, con: 11, int: 13, wis: 12, cha: 16 },
+      profs: ['history', 'persuasion', 'performance', 'deception', 'insight'],
+      portrait: 'gen_human_rogue_f',
+      blurb: '在女王身边读报的人，听出了那不是女王。',
+      bio: '马德莱尔家旁支的小女儿，进宫替女王读报。她耳朵尖，听得出谁在学谁说话。哥哥埃米尔 1810 年随使团去了安本科斯特，没有回来。家里人说她那时候发了十天高烧，没赶上船。她总觉得自己是怕晕船，装的病。',
+      tags: ['说话', '宫廷'],
+      origins: ['lorent'],
+    },
+    {
+      id: 'pm_valeran',
+      name: '德冉恩的瓦勒兰',
+      gender: 'm',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'cleric',
+      subclass: 'cleric_regent',
+      background: 'sailor',
+      abil: { str: 14, dex: 10, con: 15, int: 8, wis: 15, cha: 13 },
+      profs: ['athletics', 'perception', 'religion', 'medicine'],
+      portrait: 'gen_human_knight_m',
+      blurb: '随舰祭司，祷词背得比军令熟。',
+      bio: '德冉恩的渔家出身，在军舰上念了十二年祷文，后来调进至乐宫给侍从看病。哥哥埃米尔 1810 年随使团走的，他本来该跟去，家里说他那几天烧得下不了床。从那以后，他给别人退烧从来不收钱。',
+      tags: ['治疗', '水手'],
+      origins: ['lorent'],
+    },
+    {
+      id: 'pm_tidu',
+      name: '蒂杜，人称“赎出来的”',
+      gender: 'f',
+      race: 'orc',
+      subrace: 'green_orc',
+      cls: 'barbarian',
+      subclass: 'barbarian_warband',
+      background: 'laborer',
+      abil: { str: 17, dex: 13, con: 15, int: 8, wis: 12, cha: 10 },
+      profs: ['athletics', 'sleight', 'intimidation', 'perception'],
+      portrait: 'green_orc_commandant_f',
+      blurb: '码头吊装班的头，一个人扛得动别人两个人扛的箱子。',
+      bio: '镇上的人叫她“赎出来的”，她是约拿从甘蔗地里领回来养大的，从小管他叫爹。1810 年她开船前一晚跳了船，留下妹妹诺拉一个人去了安本科斯特，这是她爹说的。她恨自己恨了十年。今年镇上开会，拿她去抵债。',
+      tags: ['近战', '做工的'],
+      origins: ['concord'],
+    },
+    {
+      id: 'pm_henry',
+      name: '亨利·静歌',
+      gender: 'm',
+      race: 'halfling',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      background: 'scribe',
+      abil: { str: 8, dex: 17, con: 13, int: 14, wis: 10, cha: 13 },
+      profs: ['investigation', 'insight', 'stealth', 'sleight', 'perception', 'deception'],
+      portrait: 'gnome_spymaster',
+      blurb: '替人抄档案的，自己的那一份找不着。',
+      bio: '塔足半身人，约拿家收养的孩子，十七岁起替人抄卷宗，什么锁都会开。1810 年的船客名单上有他和妹妹诺拉两个名字，他爹说他开船前跳了船。他后来翻遍了档案，那一页让人撕走了。今年镇上表决，拿他抵债。',
+      tags: ['潜行', '读书人'],
+      origins: ['concord'],
+    },
+    {
+      id: 'pm_212',
+      name: '二一二',
+      gender: 'm',
+      race: 'mechanim',
+      subrace: 'wrought_mechanim',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'laborer',
+      abil: { str: 16, dex: 13, con: 16, int: 10, wis: 12, cha: 8 },
+      profs: ['athletics', 'sleight', 'perception', 'intimidation'],
+      portrait: 'mechanim_commandant',
+      blurb: '打到第四千零一十一颗铆钉，它停下来问：今天礼拜几？',
+      bio: '1811 年出厂的劳工型机器，七号线二一二号工位，右臂是一把铆枪。出厂第二年它开过一次口，被当成故障换了零件，从前的事全忘了，厂里告诉它它生来就是机器。它嘴里缺半颗铜齿，厂里补过十几回，补什么掉什么。',
+      tags: ['机械人', '近战'],
+      origins: ['unowned'],
+    },
+    {
+      id: 'pm_ziks',
+      name: '齐克丝·半班',
+      gender: 'f',
+      race: 'goblin',
+      cls: 'artificer',
+      background: 'laborer',
+      abil: { str: 8, dex: 16, con: 13, int: 16, wis: 12, cha: 10 },
+      profs: ['athletics', 'sleight', 'arcana', 'investigation'],
+      portrait: 'exodus_goblin_natural_scientist_f',
+      blurb: '干一整班，领半班的钱。',
+      bio: '城市地精，九岁进厂，在七号线当司炉。她偷学过奇械师换芯的手艺，看得懂图纸。十年前她爱的人尼诺进宫去看彗星，叫她一起去，她醒在自己家门口，以为自己没敢去。从那以后她天天站在七八三号机器旁边干活，也说不上为什么。',
+      tags: ['奇械', '做工的'],
+      origins: ['unowned'],
+    },
+    {
+      id: 'pm_siz',
+      name: '西兹·知水',
+      gender: 'f',
+      race: 'lizardfolk',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'scholar',
+      abil: { str: 8, dex: 13, con: 16, int: 15, wis: 13, cha: 10 },
+      profs: ['arcana', 'history', 'investigation', 'insight'],
+      portrait: 'lizardfolk_court_mage_f',
+      blurb: '管淡水和风向的水术师，坐过很多船，没坐过囚车。',
+      bio: '水术师行会的会员，在老船长萨什的船上管淡水。1810 年她娘苏拉应邀去安本科斯特领赏，她陪着上了船，码头上的人都说她半路跳船游了回来，她自己也信了。她娘再也没有回来，她的论文也再也没有写完。',
+      tags: ['施法', '读书人'],
+      origins: ['karshyr'],
+    },
+    {
+      id: 'pm_rhesk',
+      name: '雷斯克·海矛',
+      gender: 'm',
+      race: 'lizardfolk',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'sailor',
+      abil: { str: 15, dex: 13, con: 16, int: 10, wis: 13, cha: 8 },
+      profs: ['athletics', 'perception', 'survival', 'intimidation'],
+      portrait: 'lizardfolk_commandant',
+      blurb: '押了十年船，打过海盗，没有吃过败仗。',
+      bio: '卡尔希尔商船上的陆战兵。他娘苏拉是个炮手，1810 年去安本科斯特领赏，他陪着去的，半路自己跳船游了回来，码头上的人都这么说。这件事他从来不辩解。别人问他怕不怕死，他说不怕，然后把船上最危险的那份活抢了过去。',
+      tags: ['简单上手', '水手'],
+      origins: ['karshyr'],
+    },
+  ],
+  companions: {
+    bura: {
+      id: 'bura',
+      name: '布拉·铁颌',
+      gender: 'f',
+      race: 'orc',
+      subrace: 'green_orc',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      abil: { str: 17, dex: 13, con: 15, int: 8, wis: 12, cha: 10 },
+      profs: ['athletics', 'intimidation', 'perception', 'survival'],
+      equip: { weapon: 'saber', armor: 'chain_mail', offhand: 'shield', trinket: null },
+      portrait: 'green_orc_army_reformer_f',
+      blurb: '铁下巴的女兽人，说坏消息以前，下巴的铰链先响一声。共和国欠她十一个月的饷，她逢人就讲。她什么都不怕，只有一样：每天晚上十点，要是有人敲门，她抬手就是一枪。',
+    },
+    middlesday: {
+      id: 'middlesday',
+      name: '礼拜三',
+      gender: 'm',
+      race: 'mechanim',
+      subrace: 'wrought_mechanim',
+      cls: 'artificer',
+      abil: { str: 11, dex: 13, con: 16, int: 15, wis: 12, cha: 8 },
+      profs: ['investigation', 'perception', 'sleight', 'athletics'],
+      equip: { weapon: 'warhammer', armor: 'scale', offhand: 'shield', trinket: null },
+      portrait: 'mechanim_natural_scientist',
+      blurb: '公司里修东西的机器，说话以前先报情绪：“（骄傲。）我把自己租下来了，今天我休息。”它太老实，一句谎都不会撒。它怕磨盘，也怕别人问它以前叫什么。',
+    },
+    guilhem: {
+      id: 'guilhem',
+      name: '梨林的吉列姆',
+      gender: 'm',
+      race: 'human',
+      subrace: 'damerian',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      abil: { str: 8, dex: 14, con: 14, int: 16, wis: 12, cha: 11 },
+      profs: ['arcana', 'nature', 'history', 'investigation'],
+      equip: { weapon: 'quarterstaff', armor: null, offhand: null, trinket: null },
+      portrait: 'gen_human_mage_m',
+      blurb: '话说得很满，然后补一句“理论上”。他能把死胡同变成活的，咖啡一天八杯。十年前他的妻子阿黛拉死在皇宫里。谁要是问起他那年在算什么图，他就开始背条例编号。',
+    },
+    narwen: {
+      id: 'narwen',
+      name: '娜尔雯·望月',
+      gender: 'f',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'cleric',
+      abil: { str: 13, dex: 12, con: 14, int: 9, wis: 15, cha: 12 },
+      profs: ['religion', 'medicine', 'insight', 'history'],
+      equip: { weapon: 'mace', armor: 'chain_shirt', offhand: 'shield', trinket: 'gnomish_spectacles' },
+      portrait: 'sun_elf_theologian_f',
+      blurb: '月精灵修女，爱说“上次”，上次是 1666 年。教会派她来核实一件事：圣人到底死没死。她见你第一面就把这话说了，还说要是没死，教会会另外派人来，让他真的死一回。',
+    },
+  },
+  quests: {
+    q_comet: { title: '天上那颗彗星是怎么碎的', desc: '三十万金冠买一张嘴。先弄清楚他们要你这张嘴干什么。', stages: ['拍卖场上有三个人抢你。他们都知道一件你不知道的事，跟十年前那颗彗星有关。'], doneText: '彗星是你喊碎的。十年前你许了一个愿，太大了。' },
+    q_debt: { title: '二十九日，十点零七分', desc: '账写在你名下，泪落月二十九日晚上十点零七分到期。到时候别摇就没了，你也活不成。', stages: ['在二十九日以前，想出办法来：把魔法抢回来分掉，全收进自己手里，或者把这笔账还清。'], doneText: '十点零七分过去了。' },
+    q_kin: {
+      title: '你最亲的那个人',
+      desc: '十年前那晚你以为自己没有去，让最亲的人一个人死在了皇宫里。可是有一台机器一直在悄悄对你好。',
+      stages: ['留意那台对你格外好的机器。', '它就是你最亲的那个人。把它抢回来，别让它进磨盘，赶在二十九日以前。'],
+      doneText: '它往后怎么过，你们两个已经商量好了。',
+    },
+    q_private_anbennar: { title: '第一枪是谁下的令', desc: '约瑟普把十九条人命记在你头上，扯走了你的勋章。', stages: ['在同一级台阶上，当着同一支军队，叫他把勋章别回来，把十九个名字念完，再说一句：第一枪是我下的令。'], doneText: '十九个名字，他一个一个念完了。' },
+    q_private_lorent: { title: '三遍，两个印', desc: '掌印官维塞扇了你三记耳光，把你家从族谱上划掉。那张假的疯病证书，也是他骗你签的。', stages: ['叫他抄一份平反书，抄三遍，盖两回印，一个字一个字念给满朝听。'], doneText: '三遍抄完了，两回印也盖了。' },
+    q_private_concord: { title: '四十一只手', desc: '苦橡镇全票通过拿你抵债，你爹约拿第一个举的手。', stages: ['回到镇上，请他们再举一次手：同意我饶了你们的，举手。'], doneText: '这一次，手数对了。' },
+    q_private_unowned: { title: '废品', desc: '领班格鲁姆在你脑门上写了两个字。', stages: ['找到格鲁姆，把那截粉笔递给他。这次写什么，由你说。'], doneText: '粉笔用完了。' },
+    q_private_karshyr: { title: '第二炮', desc: '有人出一万金冠，买三十年前打下青铜龙的炮手。那个炮手是你娘苏拉。', stages: ['第二炮由你来放，朝谁放，由你定。放完，叫悬赏的人当面把赏格撕了。'], doneText: '第二炮响了，赏格撕了。' },
+    q_silcalas: { title: '人民的贵族', desc: '西尔卡拉斯把机器磨成子弹，磨剩的水卖给穷人喝。你喝过三回。', stages: ['砸了他的磨坊，抢回他的货，花光他的钱。', '他要在二十九日重新点火，烧掉剩下的机器，换他妹妹罗莎一个人回来。拦住他。'], doneText: '四十二号，起价一枚铜板。' },
+    q_aakhet: { title: '平手', desc: '德希尔德说泪落月二十九日吃你。你要是长得比他快，他就吃不下。', stages: ['跟他学收账，学打架，学坐主位。长快一点。', '他舔掉了你的名字，天下的账全归了他，他又能飞了。把他从天上弄下来。'], doneText: '他说这是平手。' },
+    q_ioriel: {
+      title: '孩子，张嘴',
+      desc: '伊奥瑞尔死了六百多年，还在洛伦特女王的王冠里说话。十年前那把火跟她有关系。',
+      stages: ['去洛伦泰内的疯人院，把艾莉丝公主弄出来。全天下只有她肯说王冠的事。', '公审是伊奥瑞尔设的圈套。没有人再信你说的话了。二十九日她还要再点一次火，在那以前把王冠砸了。'],
+      doneText: '她再也不能叫谁张嘴了。',
+    },
+  },
+  chapters: [
+    { title: '序章 · 第二排，放', note: '黑火药安本纳尔出身的开场。', scene: 'p_anbennar_01', if: 'origin == \'anbennar\'', effects: ['level 1'] },
+    { title: '序章 · 那不是女王的声音', note: '洛伦特出身的开场。', scene: 'p_lorent_01', if: 'origin == \'lorent\'', effects: ['level 1'] },
+    { title: '序章 · 全票通过', note: '巨魔湾出身的开场。', scene: 'p_concord_01', if: 'origin == \'concord\'', effects: ['level 1'] },
+    { title: '序章 · 锤子停在半空', note: '无主者出身的开场。', scene: 'p_unowned_01', if: 'origin == \'unowned\'', effects: ['level 1'] },
+    { title: '序章 · 这片海从今天起是布西拉尔的', note: '卡尔希尔出身的开场。', scene: 'p_karshyr_01', if: 'origin == \'karshyr\'', effects: ['level 1'] },
+    { title: '第一幕 · 谁买得起你', note: '二级。你刚花一枚铜板买下自己，囚车就来了。', scene: 'a1_01', effects: ['level 2', 'gold +30', { if: '!item.one_copper', then: ['item +one_copper'] }] },
+    {
+      title: '第二幕 · 他们有名字（护民）',
+      note: '四级，四个同伴都在。四百台机器在地道里等你。',
+      scene: 'a2d_01',
+      effects: [
+        'level 4',
+        'gold +100',
+        'world jar =3',
+        'unflag rt_y',
+        'unflag rt_t',
+        'flag rt_d',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+      ],
+    },
+    {
+      title: '第三幕 · 早上好（护民）',
+      note: '六级。你被绑上刑场，十一支枪对着你。',
+      scene: 'a3d_01',
+      effects: [
+        'level 6',
+        'gold +200',
+        'world jar =7',
+        'unflag rt_y',
+        'unflag rt_t',
+        'flag rt_d',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag mid_bullets',
+        'flag guil_sold',
+        'flag guil_confessed',
+        'flag d_traded',
+        'flag d_blue_truth',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: 'party.middlesday', then: ['companion -middlesday'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+      ],
+    },
+    {
+      title: '终章 · 十点零七分（护民）',
+      note: '八级。皇宫第三次起火，西尔卡拉斯抱着罐子站在火里。',
+      scene: 'f_d_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_y',
+        'unflag rt_t',
+        'flag rt_d',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag mid_bullets',
+        'flag guil_sold',
+        'flag guil_confessed',
+        'flag d_traded',
+        'flag d_blue_truth',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: 'party.middlesday', then: ['companion -middlesday'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag d_eleven',
+        'flag d_names',
+        'flag d_city',
+        'flag mid_back',
+        'flag d_rosa',
+        'flag d_bankrupt',
+        'unflag mid_bullets',
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+      ],
+    },
+    {
+      title: '改写 · 我们（护民）',
+      note: '八级。全城的人站在西门口，等第一个走进火里的人。',
+      scene: 'rw_d_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_y',
+        'unflag rt_t',
+        'flag rt_d',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag mid_bullets',
+        'flag guil_sold',
+        'flag guil_confessed',
+        'flag d_traded',
+        'flag d_blue_truth',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: 'party.middlesday', then: ['companion -middlesday'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag d_eleven',
+        'flag d_names',
+        'flag d_city',
+        'flag mid_back',
+        'flag d_rosa',
+        'flag d_bankrupt',
+        'unflag mid_bullets',
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+      ],
+    },
+    {
+      title: '神 · 一人一个愿（护民）',
+      note: '神才能走。五千条枪朝你开火，没有一颗子弹肯伤你。',
+      scene: 'gd_d_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_y',
+        'unflag rt_t',
+        'flag rt_d',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag mid_bullets',
+        'flag guil_sold',
+        'flag guil_confessed',
+        'flag d_traded',
+        'flag d_blue_truth',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: 'party.middlesday', then: ['companion -middlesday'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag d_eleven',
+        'flag d_names',
+        'flag d_city',
+        'flag mid_back',
+        'flag d_rosa',
+        'flag d_bankrupt',
+        'unflag mid_bullets',
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        'flag gd_from_f',
+      ],
+    },
+    {
+      title: '第二幕 · 从现在起停用（守信）',
+      note: '四级，四个同伴都在。去跟大法师收第一笔账。',
+      scene: 'a2y_01',
+      effects: [
+        'level 4',
+        'gold +100',
+        'world jar =3',
+        'unflag rt_d',
+        'unflag rt_t',
+        'flag rt_y',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+      ],
+    },
+    {
+      title: '第三幕 · 赏一枚铜板（守信）',
+      note: '六级。龙拿走了你的名字，赏金只有一枚铜板。',
+      scene: 'a3y_01',
+      effects: [
+        'level 6',
+        'gold +200',
+        'world jar =7',
+        'unflag rt_d',
+        'unflag rt_t',
+        'flag rt_y',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag name_licked',
+        'flag dragon_flies',
+        'flag tilly_dead',
+        'flag bura_left',
+        'flag y_refused',
+        'flag etta_alive',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: '!item.bronze_scale', then: ['item +bronze_scale'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+      ],
+    },
+    {
+      title: '终章 · 十点零七分（守信）',
+      note: '八级。龙在满城找大钟，你在往钟楼上爬。',
+      scene: 'f_y_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_t',
+        'flag rt_y',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag name_licked',
+        'flag dragon_flies',
+        'flag tilly_dead',
+        'flag bura_left',
+        'flag y_refused',
+        'flag etta_alive',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: '!item.bronze_scale', then: ['item +bronze_scale'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        'flag truth3',
+        'flag y_tooth',
+        'flag y_relit',
+        'flag y_ark',
+        'flag bura_back',
+        'flag y_five',
+        'flag y_cannon',
+        'unflag bura_left',
+        { if: '!party.bura', then: ['companion +bura'] },
+      ],
+    },
+    {
+      title: '改写 · 鸽座（守信）',
+      note: '八级。二十九日到了，龙来吃你了。',
+      scene: 'rw_y_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_t',
+        'flag rt_y',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag name_licked',
+        'flag dragon_flies',
+        'flag tilly_dead',
+        'flag bura_left',
+        'flag y_refused',
+        'flag etta_alive',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: '!item.bronze_scale', then: ['item +bronze_scale'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        'flag truth3',
+        'flag y_tooth',
+        'flag y_relit',
+        'flag y_ark',
+        'flag bura_back',
+        'flag y_five',
+        'flag y_cannon',
+        'unflag bura_left',
+        { if: '!party.bura', then: ['companion +bura'] },
+      ],
+    },
+    {
+      title: '神 · 几码的靴子（守信）',
+      note: '神才能走。约瑟普把屠龙炮对准了医院。',
+      scene: 'gd_y_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_t',
+        'flag rt_y',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag name_licked',
+        'flag dragon_flies',
+        'flag tilly_dead',
+        'flag bura_left',
+        'flag y_refused',
+        'flag etta_alive',
+        'flag narwen_wrote',
+        'flag eilis_lost',
+        { if: '!item.bronze_scale', then: ['item +bronze_scale'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        'flag truth3',
+        'flag y_tooth',
+        'flag y_relit',
+        'flag y_ark',
+        'flag bura_back',
+        'flag y_five',
+        'flag y_cannon',
+        'unflag bura_left',
+        { if: '!party.bura', then: ['companion +bura'] },
+        'flag gd_from_f',
+      ],
+    },
+    {
+      title: '第二幕 · 谁锁的门（求真）',
+      note: '四级，四个同伴都在。教会的人半夜来拔你的牙。',
+      scene: 'a2t_01',
+      effects: [
+        'level 4',
+        'gold +100',
+        'world jar =3',
+        'unflag rt_d',
+        'unflag rt_y',
+        'flag rt_t',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        { if: '!item.red_ring', then: ['item +red_ring'] },
+      ],
+    },
+    {
+      title: '第三幕 · 谁也不信（求真）',
+      note: '六级。全天下没有人信你，布拉提着刀来找你。',
+      scene: 'a3t_01',
+      effects: [
+        'level 6',
+        'gold +200',
+        'world jar =7',
+        'unflag rt_d',
+        'unflag rt_y',
+        'flag rt_t',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        { if: '!item.red_ring', then: ['item +red_ring'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag truth3a',
+        'flag unbelieved',
+        'flag t_saved30',
+        'flag t_eilis',
+        'flag t_letter',
+        'flag guil_witness',
+        'flag narwen_wrote',
+        'flag castine_met',
+        { if: 'item.red_ring', then: ['item -red_ring'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+      ],
+    },
+    {
+      title: '终章 · 十点零七分（求真）',
+      note: '八级。绳子已经套上了你的脖子，三万人叫好。',
+      scene: 'f_t_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_y',
+        'flag rt_t',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        { if: '!item.red_ring', then: ['item +red_ring'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag truth3a',
+        'flag unbelieved',
+        'flag t_saved30',
+        'flag t_eilis',
+        'flag t_letter',
+        'flag guil_witness',
+        'flag narwen_wrote',
+        'flag castine_met',
+        { if: 'item.red_ring', then: ['item -red_ring'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag t_voices',
+        'flag t_silcalas',
+        'flag t_castine',
+        'flag t_jailed',
+        'flag red_buttons',
+        'companion -middlesday',
+        'companion -narwen',
+      ],
+    },
+    {
+      title: '改写 · 谢谢（求真）',
+      note: '八级。三万张嘴一齐替伊奥瑞尔说话。',
+      scene: 'rw_t_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_y',
+        'flag rt_t',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        { if: '!item.red_ring', then: ['item +red_ring'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag truth3a',
+        'flag unbelieved',
+        'flag t_saved30',
+        'flag t_eilis',
+        'flag t_letter',
+        'flag guil_witness',
+        'flag narwen_wrote',
+        'flag castine_met',
+        { if: 'item.red_ring', then: ['item -red_ring'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag t_voices',
+        'flag t_silcalas',
+        'flag t_castine',
+        'flag t_jailed',
+        'flag red_buttons',
+      ],
+    },
+    {
+      title: '神 · 真话（求真）',
+      note: '神才能走。你许了一个愿：没有人说得出假话。',
+      scene: 'gd_t_01',
+      effects: [
+        'level 8',
+        'gold +200',
+        'world jar =8',
+        'unflag rt_d',
+        'unflag rt_y',
+        'flag rt_t',
+        'unflag crossed',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag captain',
+        'flag truth0',
+        'flag truth1',
+        'flag adela_known',
+        'flag mid_trust',
+        'flag bura_gate',
+        'flag etta_forgiven',
+        'flag blue_drunk',
+        'flag boots',
+        'flag josep_slip',
+        'flag narwen_told',
+        { if: '!item.one_copper', then: ['item +one_copper'] },
+        { if: '!item.captain_badge', then: ['item +captain_badge'] },
+        { if: '!party.bura', then: ['companion +bura'] },
+        { if: '!party.middlesday', then: ['companion +middlesday'] },
+        { if: '!party.guilhem', then: ['companion +guilhem'] },
+        { if: '!party.narwen', then: ['companion +narwen'] },
+        { if: '!item.red_ring', then: ['item +red_ring'] },
+        'flag truth2',
+        'flag kin_named',
+        'flag truth3a',
+        'flag unbelieved',
+        'flag t_saved30',
+        'flag t_eilis',
+        'flag t_letter',
+        'flag guil_witness',
+        'flag narwen_wrote',
+        'flag castine_met',
+        { if: 'item.red_ring', then: ['item -red_ring'] },
+        { if: 'party.bura', then: ['companion -bura'] },
+        { if: 'party.guilhem', then: ['companion -guilhem'] },
+        'flag truth3',
+        'flag t_voices',
+        'flag t_silcalas',
+        'flag t_castine',
+        'flag t_jailed',
+        'flag red_buttons',
+        'flag gd_from_f',
+      ],
+    },
+  ],
+  flagNotes: {
+    rt_d: '走护民线。永远不删',
+    rt_y: '走守信线。永远不删',
+    rt_t: '走求真线。永远不删',
+    rt_paid: '当初背了自己的章程改投这条线',
+    walked_away: '撒手不干',
+    crossed: '第二幕末换了边',
+    to_d: '换到护民',
+    to_y: '换到守信',
+    to_t: '换到求真',
+    gd_from_a1: '神从第一幕末进神线',
+    gd_from_a2: '神从第二幕进',
+    gd_from_a3: '神从第三幕进',
+    gd_from_f: '神从终章进',
+    rw_won: '凡人改写成了',
+    gd_won: '神线成了',
+    private_done: '出身私事了结',
+    fin_away: '结局《到期》',
+    fin_d: '结局《四百人》',
+    fin_y: '结局《平手》',
+    fin_t: '结局《半版》',
+    fin_rw_d: '结局《我们》',
+    fin_rw_y: '结局《鸽座》',
+    fin_rw_t: '结局《谢谢》',
+    fin_gd_d: '结局《一人一个愿》',
+    fin_gd_y: '结局《几码的靴子》',
+    fin_gd_t: '结局《真话》',
+    kin_seen: '序章里留意到那台机器对你好',
+    an_low: '枪口朝了下',
+    an_aim: '枪口指过约瑟普',
+    an_kol_safe: '叫科尔领钱保命，他欠你情',
+    an_struck: '当众打掉约瑟普一颗牙，他说话漏风',
+    an_took_blame: '认下了十九条命',
+    an_accused: '当庭指认约瑟普',
+    lo_grab: '夺了割舌头的刀',
+    lo_plead: '替女孩求过情，她后来在使馆给你开门',
+    lo_said_it: '挨着鞭子把实话说完',
+    lo_swallowed: '咽了回去，保住了侍女',
+    met_eilis: '隔着玻璃见过艾莉丝',
+    lo_touched_ruby: '碰过大使的红宝石',
+    co_marked: '记下了每一个举手的人',
+    co_begged: '当众求过他们',
+    co_hit_pa: '打过你爹',
+    co_drank: '喝了你爹的酒，他以为你好哄',
+    co_ugo_free: '乌戈跑掉了，在甘蔗地里等你',
+    co_ugo_sold: '乌戈被卖进戴纽奇的庄园，在桌边倒酒',
+    un_spoke: '答过那台机器的话，或者自己问出了口',
+    un_hid: '装坏或者装没听见',
+    un_chalk: '粉笔在你兜里',
+    un_pulled: '拉过七八三一把',
+    un_tag: '带走了七八三的编号牌',
+    ka_chart_kept: '海图还在你手里',
+    ka_chart_given: '海图给了贡萨洛',
+    ka_captain_lives: '老船长活着',
+    ka_stood: '自己站出来认的',
+    ka_kids: '带孩子们逃的，他们后来给你当水手',
+    ka_alone: '自己先走的，贡萨洛拿这个笑你',
+    captain: '当了公司的队长',
+    saved_tilly_1: '救过蒂利一回',
+    w_fire: '许愿①灭了全街的火',
+    owe_silcalas: '欠西尔卡拉斯一次人情，他专挑要命的时候讨',
+    blue_drunk: '喝过蓝药',
+    boots: '穿上了德希尔德的靴子',
+    ball_threat: '拿许愿吓住过伊奥瑞尔',
+    ball_woke: '扯断琴弦，舞会上有十几个人醒了，知道说话的是伊奥瑞尔',
+    met_duchess: '踩塌过公爵夫人的天花板',
+    w_unseen: '许愿②，三个披风卫一辈子看不见你',
+    narwen_asks: '她说了来意：核实圣人死没死',
+    narwen_told: '你告诉她圣人就是你，她信你',
+    narwen_fooled: '你骗她同名同姓，她照实上报，教会的刀是照这份报告来的',
+    herman_book: '拿到老琴师赫尔曼的本子，上面是十年里被灭口的幸存者',
+    josep_slip: '约瑟普说漏嘴：你十年前就死了',
+    truth0: '你去了，教堂里的圣人就是你',
+    stone_copy: '拓下了全部名字',
+    hid_line7: '躲在七号线，机器替你挡过',
+    hid_range: '躲在德希尔德的靶场',
+    hid_press: '躲在市长的印刷所',
+    line7_owe: '替机器垫过租金',
+    mid_free: '礼拜三租下过自己',
+    private_1: '仇家上过门',
+    pv_save: '出身私事选了护住人',
+    pv_deal: '出身私事选了谈成价',
+    pv_proof: '出身私事选了拿证据',
+    kol_alive: '科尔活着',
+    etta_forgiven: '原谅了埃塔',
+    etta_shares: '逼她交出股份',
+    etta_files: '拿到她十年的线索',
+    rean_door: '雷昂说过“那扇门”',
+    bura_gate: '布拉说过一半的西门',
+    bura_close: '陪布拉坐到天亮',
+    narwen_close: '跟娜尔雯数过流星',
+    w_wall: '许愿③，墙只放你一个人过去',
+    tunnel_seen: '看见了地道里的四百台机器',
+    mid_trust: '答应过礼拜三不说',
+    told_adela: '告诉过吉列姆它是阿黛拉。a1_18 那次他没听懂',
+    adela_known: '你知道礼拜三是谁',
+    truth1: '一揭',
+    d_strike: '四百台机器放下过锤子',
+    d_city: '全城有人受过你的好处',
+    d_blue_truth: '知道蓝药是人磨的',
+    w_mill: '许愿④，全城磨盘停转',
+    d_cores_saved: '从传送带上抢下一筐芯核',
+    d_agent: '冒充押货的上了岸',
+    d_casks: '把装吸血鬼的酒桶滚下了海，桌上少了三个客人',
+    dainuich_dead: '杀了戴纽奇',
+    dainuich_list: '留他半条命，换来种植园主名单',
+    truth2: '二揭',
+    kin_named: '认出了最亲的那台',
+    d_names: '机器的名字全记下了',
+    d_vote: '苦橡镇举手放了你们',
+    love_bura: '和布拉相爱',
+    love_narwen: '和娜尔雯相爱',
+    narwen_wrote: '娜尔雯在报告上写了“查无此人”',
+    guil_confessed: '吉列姆认过图是他算的',
+    guil_bound: '绑了吉列姆',
+    guil_trusted: '没绑，信了他',
+    w_rope: '许愿⑤，飞艇的钢索断不了',
+    d_cannons: '德希尔德“丢”了三门炮',
+    guil_sold: '吉列姆卖了礼拜三',
+    d_traded: '拿自己换了四百人',
+    w_bridge: '许愿⑥，上游的桥替它塌了',
+    mid_bullets: '礼拜三是十一颗子弹',
+    d_mid_hand: '礼拜三走向磨盘的时候，你攥着它的手没有松',
+    d_guil_lever: '你喊吉列姆拉放水的杆，他拉了，晚了一步',
+    d_mill_key: '从西尔卡拉斯腰上摸走了磨坊钥匙',
+    d_freed_cell: '放跑了二十个罢工的工人，他们混在看台上',
+    d_goodmorning: '枪管里说过早上好',
+    josep_caught: '当场抓到约瑟普，他咬断绳子逃了，第五夜在西门碰上',
+    d_eleven: '十一颗子弹齐了',
+    guil_dead: '杀了吉列姆。',
+    guil_atoned: '吉列姆砸了那具假身体，归队',
+    guil_jailed: '交给工会关着',
+    mid_back: '礼拜三有了新身子',
+    d_mill_down: '磨坊拆了',
+    d_rosa: '知道三〇九是罗莎',
+    rosa_promise: '答应她不说',
+    rosa_card: '把她当王牌锁着，她最后自己撬门出来的',
+    d_sil_warned: '你当面告诉过西尔卡拉斯罗莎在机器里，他没信',
+    josep_dead: '打死约瑟普',
+    josep_jailed: '拿他自己的铁链捆了他，关在面包房地窖里，由那七个孩子的爹娘看着',
+    josep_spared: '放他自己去跟家属说',
+    truth3: '三揭说完',
+    bura_healed: '布拉知道门后的人没死',
+    d_bankrupt: '西尔卡拉斯破产',
+    w_paper: '许愿⑦，满场的纸说了实话，连你的合同也说了',
+    d_hats: '三百顶帽子',
+    kin_taken: '最亲的那台被帽子带走',
+    ioriel_letter: '伊奥瑞尔借大使的嘴认了，撕下来的法阵图上也有她的落款',
+    jar_taken: '别摇的罐子被抢',
+    bura_dead: '布拉替你挡死了',
+    sil_told: '西尔卡拉斯知道罗莎一直在',
+    sil_unaware: '他到死不知道',
+    sil_broken: '他垮了，活着',
+    sil_dead: '一枪打死',
+    sil_owned: '一枚铜板买下了他',
+    kin_awake: '最亲的那台醒着，还是机器',
+    kin_asleep: '它睡六十年',
+    kin_flesh: '它有血有肉回来了',
+    d_renewed: '你把命续了上去，扛住四百人',
+    rw_d_guns: '十万颗子弹开口',
+    rw_d_gate: '布拉拿身子卡住西门，门再也关不上',
+    rw_d_won: '护民改写成了',
+    rw_d_free: '巨魔湾的锁全开了',
+    gd_d_guns: '子弹向神问好',
+    gd_d_asked: '三千台机器先许了愿',
+    gd_d_mid_own: '听了礼拜三的',
+    gd_d_mid_door: '给它留了一具身体，门开着',
+    gd_d_guil_steel: '吉列姆进机器陪它',
+    gd_d_shared: '全天下一人一个愿',
+    gd_d_noon: '半夜出太阳，种植园的锁全开了',
+    gd_d_won: '护民神线成了',
+    y_first_bill: '收了第一笔',
+    y_mage_fair: '叫赫克托放了抽血的学徒',
+    y_beat_him: '第一次赢了师父',
+    y_deal29: '他明说二十九日吃你',
+    w_nodeath: '许愿④，一夜谁也死不了',
+    y_sewn: '连刺客也缝好了',
+    y_rean_hired: '雇刺客的是雷昂',
+    y_fleet: '停用过洛伦特',
+    y_fleet_towed: '派渔船把水兵拖回来',
+    tilly_dead: '蒂利死在手术台上',
+    bura_left: '布拉摔徽章走了',
+    y_eleven: '记下了十一个名字',
+    claw_receipt: '爪印收据',
+    y_signed5: '五国吓出来的签字',
+    w_train: '许愿⑤，火车停不下来',
+    y_silcalas_bought: '躺在磨盘上把西尔卡拉斯拍空',
+    y_sil_coat: '让他穿着外套走',
+    kin_safe: '从磨盘上抢回最亲的那台',
+    y_grave: '坟前碰见过布拉',
+    y_stayed: '他放你走，你没走',
+    y_bura_duel: '和布拉打过',
+    y_names_steps: '在台阶上念过名字',
+    y_signed: '签了卖龙的字',
+    y_refused: '没签',
+    name_licked: '德希尔德舔掉了你的名字，天下的账归他',
+    dragon_flies: '龙飞了起来',
+    etta_alive: '背她出来了',
+    etta_dead: '她守在楼梯上没下来',
+    y_tooth: '用龙鳞补上了铜牙，他一飞近就发酸',
+    y_relit: '最后一点魔法给医院点了灯',
+    y_crew: '欠你情的人来了',
+    y_ark: '整个精灵坞是你的舰队',
+    w_houses: '许愿⑦，房子能开走',
+    bura_back: '布拉回来了',
+    y_told_refused: '给他看过那张没签的纸',
+    y_confess: '两兄弟的认罪书在你手里',
+    y_five: '五国真心签了字',
+    y_extort: '趁他们快淹死要的字',
+    y_cannon: '偷到屠龙炮',
+    dragon_down: '龙摔下来了',
+    dragon_dead: '龙死了',
+    dragon_locked: '龙锁在公司地窖',
+    dragon_draw: '认了平手',
+    dragon_tamed: '龙服你管',
+    rw_y_out: '从龙肚子里走出来',
+    rw_y_kings: '五国跪在城下',
+    castine_free: '王冠从女王头上下来了',
+    rw_y_won: '守信改写成了',
+    gd_y_rean: '雷昂当场招了',
+    gd_y_lamps: '全世界的灯亮了',
+    gd_y_dragon: '龙认输',
+    gd_y_throne: '空王座的事了了',
+    gd_y_won: '守信神线成了',
+    y_coin_shot: '考出师那天扔铜板引开德希尔德，他一枪在中间打出一个圆眼',
+    y_tilly_form: '先一步看见入院单，蒂利自己填的全名是蒂利·铁颌（别的路线不提这个全名）',
+    y_got_page: '亲手抢回了加冕书，名字的最后一笔在你手里',
+    y_law_tithe: '鸽座上第一道令，三选一：交一成，灯不许灭，路灯刻名字',
+    y_law_lamps: '鸽座上第一道令，三选一：交一成，灯不许灭，路灯刻名字',
+    y_law_name: '鸽座上第一道令，三选一：交一成，灯不许灭，路灯刻名字',
+    gd_y_throne_him: '空椅子归了谁：放他回去坐，你坐，卖鱼的坐',
+    gd_y_throne_you: '空椅子归了谁：放他回去坐，你坐，卖鱼的坐',
+    gd_y_throne_fish: '空椅子归了谁：放他回去坐，你坐，卖鱼的坐',
+    tilly_back: '神把蒂利叫了回来',
+    eilis_out: '救出艾莉丝',
+    w_doors: '许愿④，洛伦泰内的门都开着',
+    eilis_trust: '艾莉丝信你',
+    t_letter: '男爵派那封信在手',
+    t_letter_lost: '信被西尔卡拉斯拿走',
+    castine_met: '见过她那一刻钟',
+    t_searched_bura: '疑心走漏消息，让吉列姆搜了布拉的包',
+    love_castine: '和卡斯蒂娜相爱',
+    t_castine: '卡斯蒂娜答应自己动手',
+    t_voices: '机器的全部证词',
+    truth3a: '谁送的命令谁锁的门说清了',
+    rean_broken: '雷昂在门里喊过那道命令',
+    guil_witness: '把吉列姆从火里救下来，他答应作证',
+    t_trial: '公审开了',
+    josep_ran: '约瑟普当场逃跑',
+    t_won_trial: '三万人喊了锁',
+    t_trap: '公审是伊奥瑞尔设的',
+    unbelieved: '没有人信你说的任何一句真话',
+    eilis_lost: '艾莉丝没了自己，或者死了',
+    t_saved30: '赶走三万人，没烧死一个',
+    t_eilis: '艾莉丝活着，站在你这边',
+    t_pin: '扯下大使领口那颗红宝石，伊奥瑞尔少一张嘴（没去救艾莉丝）',
+    jar_dimmed: '别摇替你退了那个愿，小了一半',
+    t_reverse: '学会说反话',
+    t_printed: '真相印在你的画像背面，贴满了全城',
+    t_third: '最像锁门人大赛第三名',
+    t_confessions: '全城坏人的老实话',
+    t_silcalas: '西尔卡拉斯押上了家底',
+    ioriel_hoard: '王冠里还存着命',
+    josep_chain: '约瑟普交出了铁链',
+    t_jailed: '自己去当了死囚',
+    red_buttons: '满城红玻璃扣子',
+    f_t_opened: '有人从外面开了门',
+    crown_cracked: '王冠裂成两半',
+    rw_t_names: '三万人喊出自己的名字',
+    rw_t_read: '雷昂当众念了命令',
+    ioriel_dead: '她烧在自己点的火里',
+    pay_self: '你一个人补了三十年',
+    pay_guilty: '锁门的送信的画图的来补',
+    pay_all: '三万人一人补一天',
+    rw_t_won: '求真改写成了',
+    ayo_named: '别摇拿回名字阿约',
+    gd_t_truth: '从今夜起没有人说得出假话',
+    gd_t_spell: '大咒被你卷起来，拿去替三千台机器还清了账',
+    gd_t_won: '求真神线成了',
+    gd_t_judged: '你判了凶手，怎么判的见下面三个，三选一',
+    gd_t_slain: '照活人求的，约瑟普死在西门里',
+    gd_t_doors: '叫他活着，每晚十点去给人开门',
+    gd_t_jury: '三千台机器自己判，放他回家',
+    gd_t_crown: '摘下王冠',
+    gd_t_body: '给了伊奥瑞尔一具会老的身子',
+    p_anbennar_01_done: '本场分段用（p_anbennar_01）',
+    p_anbennar_03_gate: '本场分段用（p_anbennar_03）',
+    p_anbennar_05_sold: '本场分段用（p_anbennar_05）',
+    p_lorent_01_done: '本场分段用（p_lorent_01）',
+    p_lorent_02_name: '本场分段用（p_lorent_02）',
+    p_lorent_04_knife: '本场分段用（p_lorent_04）',
+    p_lorent_05_sold: '本场分段用（p_lorent_05）',
+    p_concord_01_done: '本场分段用（p_concord_01）',
+    p_concord_03_dive: '本场分段用（p_concord_03）',
+    p_concord_05_sold: '本场分段用（p_concord_05）',
+    p_unowned_02_told: '本场分段用（p_unowned_02）',
+    p_unowned_03_saved: '本场分段用（p_unowned_03）',
+    p_unowned_05_ate: '本场分段用（p_unowned_05）',
+    p_unowned_07_sold: '本场分段用（p_unowned_07）',
+    p_karshyr_01_done: '本场分段用（p_karshyr_01）',
+    p_karshyr_04_chain: '二副替你卡住绞盘，自己让贡萨洛抓住了',
+    p_unowned_06_grum: '格鲁姆的右手按在炉门上烫废了',
+    p_unowned_06_tooth: '为了救七八三，磕掉了一颗后槽牙',
+    p_unowned_06_hand: '七八三在炉子跟前丢了两根手指',
+    p_karshyr_06_sold: '本场分段用（p_karshyr_06）',
+    a1_02_out: '本场分段用（a1_02）',
+    a1_04_dragon: '本场分段用（a1_04）',
+    a1_04_lesson: '本场分段用（a1_04）',
+    a1_09_name: '本场分段用（a1_09）',
+    a1_10_out: '本场分段用（a1_10）',
+    a1_11_queue: '本场分段用（a1_11）',
+    a1_15_night: '本场分段用（a1_15）',
+    a1_16_fuse: '本场分段用（a1_16）',
+    a1_14_lost: '牌桌上最后一把输了，德希尔德要收左胳膊',
+    a1_14_half: '说好赢了分德希尔德一半',
+    a1_14_flesh: '割了一块肉给德希尔德吃',
+    a1_14_bura: '在牌桌上拿布拉抵债',
+    a1_14_aces: '当众掀出雷昂藏的四张 A',
+    a1_17_cage: '本场分段用（a1_17）',
+    a1_17_gave: '把布拉让给了墙里的手',
+    a1_17_cut: '砍断了最亲的人的那只手',
+    a1_19_wall: '本场分段用（a1_19）',
+    d_04a: '在戴纽奇的饭桌上占了便宜，a2d_05 能先掀桌子，只打他一个',
+    d2_05b: '本场分段用（a2d_05）',
+    d_06b: '本场分段用（a2d_06）',
+    d_07hostage: '本场分段用（a2d_07）',
+    d_08b: '本场分段用（a2d_08）',
+    d_09b: '本场分段用（a2d_09）',
+    d_10sugar: '本场分段用（a2d_10）',
+    d_10shot: '本场分段用（a2d_10）',
+    d_10bura: '本场分段用（a2d_10）',
+    d_11blade: '本场分段用（a2d_11）',
+    d_12b: '本场分段用（a2d_12）',
+    d_13b: '本场分段用（a2d_13）',
+    d_13knock: '本场分段用（a2d_13）',
+    y_02_won: '本场分段用（a2y_02）',
+    y_03_done: '本场分段用（a2y_03）',
+    y_dark_minute: '本场分段用（a2y_05）',
+    y_06_talk: '本场分段用（a2y_06）',
+    y_07_pact: '本场分段用（a2y_07）',
+    y_09_roof: '本场分段用（a2y_09）',
+    y_13_etta: '本场分段用（a2y_13）',
+    a2t_sold: '本场分段用（a2t_02）',
+    a2t_05_danced: '本场分段用（a2t_05）',
+    a2t_05_pulled: '本场分段用（a2t_05）',
+    a2t_06_played: '本场分段用（a2t_06）',
+    a2t_06_shouted: '本场分段用（a2t_06）',
+    a2t_07_confessed: '本场分段用（a2t_07）',
+    a2t_09_shown: '本场分段用（a2t_09）',
+    a2t_10_judged: '本场分段用（a2t_10）',
+    a2t_13_spoke: '本场分段用（a2t_13）',
+    a2t_13_after: '本场分段用（a2t_13）',
+    d_01b: '本场分段用（a3d_01）',
+    d_03b: '本场分段用（a3d_03）',
+    d_04b: '本场分段用（a3d_04）',
+    d3_05b: '本场分段用（a3d_05）',
+    d_06c: '本场分段用（a3d_06）',
+    d_07b: '本场分段用（a3d_07）',
+    d_box_saved: '替西尔卡拉斯挨过一锤，保住了帽盒',
+    d_box_torn: '看着债主撕了罗莎的帽盒',
+    d_box26: '把二十六岁的帽子给罗莎看过',
+    d_kin_kept: '桥头抱住了最亲的那台',
+    d_jar_kept: '桥头抢回了别摇',
+    d_07many: '桥头救下了一百多台机器',
+    d_07knew: '本场分段用（a3d_07）',
+    d_08c: '本场分段用（a3d_08）',
+    d_09k: '本场分段用（a3d_09）',
+    d_09h: '本场分段用（a3d_09）',
+    d_09told: '本场分段用（a3d_09）',
+    d_f1b: '本场分段用（f_d_01）',
+    d_f2b: '本场分段用（f_d_02）',
+    d_f4b: '本场分段用（f_d_04）',
+    y_mud: '本场分段用（a3y_01）',
+    y_02b: '本场分段用（a3y_02）',
+    y_stroke_kept: '本场分段用（a3y_02）',
+    a3y_03_open: '本场分段用（a3y_03）',
+    y_05_boots: '本场分段用（a3y_05）',
+    y_05_told: '本场分段用（a3y_05）',
+    y_06_sil: '本场分段用（a3y_06）',
+    y_06_paper: '本场分段用（a3y_06）',
+    y_07_sea: '本场分段用（a3y_07）',
+    y_08_out: '本场分段用（a3y_08）',
+    y_09_run: '本场分段用（a3y_09）',
+    y_02_glass: '本场分段用（f_y_02）',
+    y_04_done: '本场分段用（f_y_04）',
+    a3t_02_type: '本场分段用（a3t_02）',
+    a3t_02_back: '本场分段用（a3t_02）',
+    a3t_03_stage: '本场分段用（a3t_03）',
+    a3t_06_told: '本场分段用（a3t_06）',
+    a3t_08_cell: '本场分段用（a3t_08）',
+    a3t_09_said: '本场分段用（a3t_09）',
+    f_t_02_shut: '本场分段用（f_t_02）',
+    f_t_03_won: '本场分段用（f_t_03）',
+    f_t_04_paid: '本场分段用（f_t_04）',
+    a3t_05b_done: '本场分段用（a3t_05b）',
+    a3t_05b_hogg: '布拉的老战友霍格自己选了打出去，碎了',
+    f_t_04_kin: '本场分段用（f_t_04）',
+    rw_01nodoor: '本场分段用（rw_d_01）',
+    rw_02a: '本场分段用（rw_d_02）',
+    rw_02b: '本场分段用（rw_d_02）',
+    rw_02guard: '本场分段用（rw_d_02）',
+    rw_03a: '本场分段用（rw_d_03）',
+    rw_03b: '本场分段用（rw_d_03）',
+    rw_03arm: '本场分段用（rw_d_03）',
+    rw_03tried: '本场分段用（rw_d_03）',
+    rw_03heard: '锁门的人听见了门里的话',
+    rw_wish1: '本场分段用（rw_d_05）',
+    rw_wish2: '本场分段用（rw_d_05）',
+    rw_wish3: '本场分段用（rw_d_05）',
+    rw_06b: '本场分段用（rw_d_06）',
+    rw_06c: '本场分段用（rw_d_06）',
+    gd_01b: '本场分段用（gd_d_01）',
+    gd_02b: '本场分段用（gd_d_02）',
+    gd_02kill: '本场分段用（gd_d_02）',
+    gd_06b: '本场分段用（gd_d_06）',
+    gd_d_wishgone: '为众人用掉了自己的愿',
+    gd_d_pinched: '掐灭过国王的愿',
+    gd_d_gunner: '炮手拿自己的愿换了全城的',
+    gd_06hurt: '让西尔卡拉斯疼了一遍',
+    gd_06spare: '护住了西尔卡拉斯',
+    gd_06mine: '替西尔卡拉斯疼了一遍',
+    rw_y_01_beds: '本场分段用（rw_y_01）',
+    rw_y_03_name: '本场分段用（rw_y_03）',
+    rw_y_04_quiet: '本场分段用（rw_y_04）',
+    rw_y_05_knelt: '本场分段用（rw_y_05）',
+    rw_y_06_law: '本场分段用（rw_y_06）',
+    rw_y_06_priv: '本场分段用（rw_y_06）',
+    gd_y_04_well: '本场分段用（gd_y_04）',
+    gd_y_05_up: '本场分段用（gd_y_05）',
+    gd_y_06_feet: '本场分段用（gd_y_06）',
+    gd_y_06_kin: '本场分段用（gd_y_06）',
+    rw_t_03_down: '本场分段用（rw_t_03）',
+    rw_t_04_won: '本场分段用（rw_t_04）',
+    rw_t_05_paid: '本场分段用（rw_t_05）',
+    rw_t_06_name: '本场分段用（rw_t_06）',
+    gd_t_04_told: '本场分段用（gd_t_04）',
+    gd_t_06_thanks: '本场分段用（gd_t_06）',
+    gd_t_06_kin: '本场分段用（gd_t_06）',
+    gd_t_02_bura: '拿刀下的一句私话先叫醒了布拉',
+    gd_t_02_noname: '拿自己的名字换回三千人的名字',
+    gd_t_06_half: '神力分了一半给阿约，自己会老会死',
+  },
+  endings: {
+    end_away: {
+      title: '到期',
+      subtitle: '你跑得很远。',
+      art: 'ev_empty',
+      text: [
+        '官府的说法没有改。1822 年的课本上写着，1810 年皇宫大火是一次传送失事，没有人点火，也没有人锁门。有个学生问先生，1811 年出厂的机器为什么会在同一分钟停下来，先生让他出去站着。',
+        '下个月的新货是真的机器，里面没有人。它们晚上十点不朝皇宫看，也没有一台会替旁边的人多打一颗铆钉。工厂主很满意，说新货干活不走神。',
+        '雷昂在元首的椅子上坐到了 1836 年。每天晚上十点，他都要找人陪着喝酒，喝到十点一刻才放人家走。十年前的十点零七分，他就站在那扇锁上的宫门外面，听着里面的人敲门。',
+        { if: 'origin == \'anbennar\'', text: '将军约瑟普元旦那天下令打死了十九个人，赖在你头上，没有人替你翻案。布拉每年元旦去那十九家挨门说，第一枪不是你开的。第七年，有一家开了门，让她进去喝了一碗水，听她把话说完了。' },
+        { if: 'origin == \'lorent\'', text: '你娘来使馆领你的遗物，领到一张纸，盖着大印，说你死于疯病。衣帽间里停着一台存衣服的机器，手里还举着一件外套。她把外套拿过来，看见左肩特别干净，右肩全是灰。她叠好带走了。没有人告诉她，举着外套的就是她的大儿子埃米尔。' },
+        { if: 'origin == \'concord\'', text: '你爹约拿又去领了一份抚恤金，这次你是真的死了。办事的人翻了翻旧账，说您家这个孩子十年前已经死过一次，不能再给。镇上那台停住的计票机器还伸着手指头，新来的计票员嫌碍事，拿它挂帽子。那是你妹妹诺拉。' },
+        { if: 'origin == \'unowned\'', text: '领班格鲁姆升了职。停下来的机器按废铁算，一台他还是拿两个金冠。七八三排在第一个，它手里攥着一把锤子，四个人也掰不开。收废铁的懒得再掰，连锤子带尼诺，一起过了秤。' },
+        { if: 'origin == \'karshyr\'', text: '殖民官贡萨洛拿着你的死讯去领赏。德希尔德将军一枚金冠也没有给，他说他要的是一个会听风的炮手，死的不收。那片海一直叫布西拉尔海。你们族里的孩子下水，肩膀上都烙着号码。' },
+        '镇上点路灯的活，后来归了一个十二岁的孩子。他学着从前那台机器的样子，每天晚上十点放下梯子，朝皇宫那边推一下。有人问他推什么，他说不知道，它天天都推。',
+      ],
+    },
+    end_d: {
+      title: '四百人',
+      subtitle: '你一个人扛得起的，就是这么多。',
+      art: 'ev_mechanim_awakening',
+      text: [
+        '《机械人财物法》没有废。东家们从 1821 年告到 1836 年，告公司窝藏财物，一共告了六十一次。公司一次也没有赢过，一台机器也没有交出去。最后那次，法官判完了，指指公司门口坐着的四百台机器，问原告，您打算自己进去抬吗。',
+        '1826 年冬天，有个工厂主雇了二十个人，半夜去大殿里偷睡着的机器。他们抬起一台走到门口，发现整条街的灯都亮着，每扇窗户后面都站着人，没有一个人出声。他们把那台机器抬了回去，摆正，还给它把帽子戴好了。',
+        { if: 'origin == \'anbennar\'', text: '第一枪是约瑟普下的令，这句话那天从斗兽场传遍了全军。1821 年元旦，军队照样在议会台阶下面列队，有个下士喊了一声“别响”，三千条枪一齐把枪口放了下去。以后每年元旦都有人喊，从来没有人下过这道命令。' },
+        { if: 'origin == \'lorent\'', text: '掌印官维塞回国以后，手再也没有稳过，盖一个印歪一个。各国使馆后来学会了拿这个认洛伦特的公文，印是正的，一定是假的。1825 年他告老还乡，把最后一个歪印盖在自己的辞呈上，盖完看了看，笑了。' },
+        { if: 'origin == \'concord\'', text: '1830 年冬天，约拿洗完了第三千六百五十只碗。你娘看着墙上划满的道，没有说话，又拿出来一只碗放在他面前。这只是干净的，里面盛了饭。' },
+        { if: 'origin == \'unowned\'', text: '格鲁姆扫了三年地，第四年学会了修机器，专修别人报废的。修好一台，他就拿粉笔在人家额头上写两个字：能用。写完自己看一会儿，才舍得放它走。' },
+        { if: 'origin == \'karshyr\'', text: '1823 年，布西拉尔派了个测量员，想把你们那片海重新画进自己的图里。他把测量的绳子放下水，拉上来，绳子头上系了个蝴蝶结。再放，再拉，还是蝴蝶结。放了一个月，他在图上写了四个字，水下有主，收拾东西回国了。' },
+        '1845 年，有个年轻记者来问你，扛着四百个人是什么感觉。你说，像背着一个睡着的孩子走夜路，沉，热乎，不敢走快。四百台机器挤在楼梯上偷听，楼梯塌了。',
+      ],
+    },
+    end_y: {
+      title: '平手',
+      subtitle: '一人一龙，各管一半。',
+      art: 'ev_aakhet_dragon_smug',
+      text: [
+        '五个国家从此想打仗，得先来问你灯还亮不亮。1824 年，洛伦特和布西拉尔在边境上摆开了阵势，你上楼把两边的灯全关了。六万人摸黑站到半夜，有个兵踩了对面一脚，说了声对不住。天亮以前，两边都散了。',
+        '小波十二岁那年逃学，跑来跟你当学徒。你教他的第一件事是从楼梯上往下摔，摔的时候脸朝上。第二件事是要账，要账之前先吃饱。那年冬天你给他买了一双靴子，买大了两码，跟掌柜说，他还要长。',
+        { if: 'origin == \'anbennar\'', text: '约瑟普在玛尔塔的汤锅前面排了两年队，天天排在最后一个。第三年他把锅刷了，她没有赶他。后来十九家人来喝汤，都是他站在旁边递碗，递一只，叫一声那家人的姓，再没有叫错过。' },
+        { if: 'origin == \'lorent\'', text: '掌印官维塞从此怕黑。他在洛伦泰内的家里点着四十盏灯，睡觉也不灭，灯钱月月交给你，交得比国王还准时。你家的名字是他自己花钱请人刻在石头上的。刻石头的问，用墨写不行吗。他说不行，墨会漏字。' },
+        { if: 'origin == \'concord\'', text: '苦橡镇的欠条你没有撕，也没有催。1827 年镇上遭了水灾，有人提议卖掉一户人家抵债，请大家举手。四十一个人坐着，没有一个人敢抬胳膊，连头上痒的都忍着。第二天镇长来找你借钱，你借了。' },
+        { if: 'origin == \'unowned\'', text: '格鲁姆打了十一年铆钉。1831 年他打坏了一根大梁，自己写了一张报废单，填上自己的名字，放在尼诺桌上，站在门口等着。尼诺看了看，盖了两个章，两个都是：退回，重打。' },
+        { if: 'origin == \'karshyr\'', text: '贡萨洛丢了官，国王派他每年划着小船来交你们那片海的过路钱。苏拉坐在城墙上看着他数，数到一万，就让他从头再数。一万是当年他想把你卖掉的价钱。' },
+        '1839 年，你那半颗铜牙掉在了账本上。全天下的灯晃了一下，五国的使臣当天夜里就赶到了楼下，看你还活着没有。你把牙按回去，探出头说：“还差三个月，急什么？”五个人一起松了口气，又一起骂了起来。',
+      ],
+    },
+    end_t: {
+      title: '半版',
+      subtitle: '另外半版，是全城人自己写的。',
+      art: 'ev_diverse_court',
+      text: [
+        '官府的公报到 1836 年还写着“传送失事”，已经没有一个人信了。安本科斯特人见面不问吃了没有，问：“门是谁锁的？”答得上来的就是自己人。收税的、查户口的、外国来的密探，全在这一句上露了馅。',
+        '《泰卢姆时报》每年二十九日都空着半版不印。1831 年新来的审查官下令，报纸不许留白。市长埃利奥就在那半版上登了一则寻物启事：本城丢了一扇门，门外站过三个人，知情者请敲门。',
+        '你往后一辈子都得反着说话。1828 年你去给波佩的侄女证婚，站起来说，这两个人过不到明年。新娘当场哭了，抱着你连声道谢。',
+        { if: 'origin == \'anbennar\'', text: '每年元旦，约瑟普一个人走到宫门口的台阶上，把十九个名字背给十九家人听。1829 年他病得说不出话，让人拿门板抬着来了。他张开嘴，没有声音，台阶下面的人替他从第一个背到了第十九个。' },
+        { if: 'origin == \'lorent\'', text: '宫门口那天夜里，掌印官维塞等着你还他那一巴掌，你只替他正了正领子。他一等就是九年。1829 年他在街上碰见你，自己先把脸转了过来。你又替他把领子正了一次。他回家写了一本册子，把这辈子盖过的假印一个一个全列了出来。' },
+        { if: 'origin == \'concord\'', text: '苦橡镇的镇长来请你们一家搬回去。你说，你们镇上都是好人。他听明白了，红着脸走了。第二年他把举过手的那四十一把椅子全拆了，木头用车拉来，给你娘打了一张大饭桌。镇上的人从那以后都站着开会。' },
+        { if: 'origin == \'unowned\'', text: '宫门口那天夜里，格鲁姆顶着额头上那两个字走回了家。他女儿问写的是什么，他照实说了。第二天早上七点，他站在七号线门口发信封，一个信封两个金冠。发到你，你说不要，他听成了要，塞进你兜里就跑。' },
+        { if: 'origin == \'karshyr\'', text: '1824 年，德希尔德带着三顶将军帽来找你，说他想通了，要跟你赌一次。他扔，你打，三顶帽子打穿了三顶。他捡起一顶戴上，风从洞里灌进去，呜呜地响。他说，平手，这个声音好听。' },
+        '1835 年，西门口的门槛换了块新石头。你在上面刻了一句话：1810 年泪落月二十九日，有人从里面敲门。路过的小孩都要敲三下，敲完就跑。附近的人家每次都出来开门，一次也没有嫌烦。',
+      ],
+    },
+    rw_d_end: {
+      title: '我们',
+      subtitle: '六万人一起喊的。',
+      art: 'ev_big_star_in_sky',
+      text: [
+        '从 1820 年起，魔法不再是哪一家的东西。炉子、路灯、渔船上的灯，都是人自己拿手心里的火点着的。机器是人，买卖人要坐牢，这两句写在新法典的第一页，举手通过的时候，有一半的手是铁的。',
+        '1832 年冬天，大雪封了山，山那边一个村子的火全冻灭了。消息半夜传到安本科斯特，六万人从被窝里爬起来，一人分出半朵，拿灯笼罩着，站成一条线往山上递。天亮以前，那个村子的烟囱冒烟了。',
+        '1835 年有个孩子生下来，手心里没有火。接生的老太太慌了，满屋子的人一人掰了一点给他。他后来成了全城火最旺的一个，走夜路，身后总跟着一串借光的。',
+        { if: 'origin == \'anbennar\'', text: '街口那十九棵树 1827 年第一次结果，又小又酸。十九家人一人吃了一个，谁也没有吐。{?flag.josep_dead:雷昂|约瑟普}站在街对面不敢过来，第十九家的老太太走过去，往他手里塞了一个：“你也吃。吃完。”他连核都咽了。' },
+        { if: 'origin == \'lorent\'', text: '没有人再看印了，掌印官维塞改行教孩子写字，第一课只教两个字：实话。有个孩子写漏了一点，他拿笔替人家补上，补完坐在那里擦眼镜，擦了很久。你家那份平反书贴在他学堂的墙上，是他自己要贴的。' },
+        { if: 'origin == \'concord\'', text: '约拿手心里的火比谁的都小，风一吹就灭。诺拉每天晚上去他门口，拿自己的替他点上，点完就走，点了六年。第七年冬天，他两只手护着火走到你娘门口，说，今天自己着了一整天。你娘看了看，让他进了门。' },
+        { if: 'origin == \'unowned\'', text: '1829 年七号线选工头，两百个人和机器的票全投给了尼诺，只有一张写的是格鲁姆。大家回头看他，他举起两只手，急得脸通红：“不是我写的！”尼诺把头低下去：“（害羞。）我写的。”' },
+        { if: 'origin == \'karshyr\'', text: '你们那片海后来有了新名字，是村里的孩子起的，叫“苏拉说了算”，印在各国的海图上。布西拉尔的船想进湾，船长得先把手心里的火举起来晃三下，等岸上有人喊：“西北风！进来吧！”' },
+        '你六十岁那年去看牙。大夫把手心里的火举到你嘴边，照见那半颗铜牙，问是什么时候缺的。你说十六岁那年，喊了一句话。他问喊的什么，你就又喊了一遍。灯没有亮，隔壁候诊的一屋子人一齐应了一声。',
+      ],
+    },
+    rw_y_end: {
+      title: '鸽座',
+      subtitle: '全归你管。',
+      art: 'ev_hre',
+      text: [
+        '翻开 1900 年的地图，安本纳尔帝国还是一整块颜色。本来该在这几十年里打起来的仗，一场也没有打，因为开战得先点灯，点灯得先问你。魔法一直够用，总账只有一本，就放在你枕头旁边。',
+        '有个老臣上书，说皇帝要有皇帝的样子，出门收账不能自己拎麻袋。你准了，让他拎。他跟着你走完了五个国家，回来以后再也没有上过书，胳膊倒是粗了一圈。',
+        '1832 年，你下令拆掉旧斗兽场的拍卖台，拆的那天自己也去了。台板背面全是字，是等着被卖的人拿指甲刻的名字。你派人照着名字去找，找了四年，找到六个还活着的，请来宫里吃饭。有一个不敢坐，你就站着陪他吃完了。',
+        { if: 'origin == \'anbennar\'', text: '往后每年元旦，约瑟普都去给那十九家人擦门牌。1834 年他病了没有来，第七家的小姑娘已经长大了，提着水桶去敲他的门，把他家的门牌擦了一遍，在门口放了一碗药。' },
+        { if: 'origin == \'lorent\'', text: '你家在洛伦特族谱上排在第一页。掌印官维塞每年誊一次，誊到你家，总要换一支新笔。1830 年他送来最后一本，你娘翻到第一页，问，名字右边这一点是谁补的，写得这么好看。埃米尔把背挺直了：“（骄傲。）我。”' },
+        { if: 'origin == \'concord\'', text: '苦橡镇的议会从此站着开会。1829 年约拿老了，站到半夜直打晃。诺拉从台阶上走下来，搬了把椅子，放在他身后：“（陈述。）坐。（停了一下。）手还是要举的。”' },
+        { if: 'origin == \'unowned\'', text: '格鲁姆背了三年，把两百个编号全背熟了。背完最后一个，他问尼诺，还有没有要背的。尼诺想了想，掏出自己写的一首诗，写的是下雨天。他现在逢人就背，背得比编号还顺，背到第二句总要抹一把鼻子。' },
+        { if: 'origin == \'karshyr\'', text: '你们村有一条规矩，谁的船进湾都得先报风向，皇帝也不例外。1831 年你忙着看账本，报错了。苏拉一炮打掉了你的船旗。全村人趴在礁石上笑，有个老头说，三十年没有见过这么准的了。' },
+        '有年冬天下大雪，你从鸽座上溜下来，一个人跑到铸炉街吃面。吃完一摸兜，没有带钱。面馆老板头也没抬：“记账吧。叫什么名字？”整条街的人都把筷子放下了。',
+      ],
+    },
+    rw_t_end: {
+      title: '谢谢',
+      subtitle: '账清了，她走了。',
+      art: 'ev_mage_moon',
+      text: [
+        '“传送失事”四个字，从公报、课本和墓碑上全凿掉了，凿碑的人里有一半就是碑上写着的人。三千块墓碑没有地方放，拿去铺了一条路，从西门铺到河边。魔法从那年起再没有少过，每天早上，三千个人踩着自己的名字去上工。',
+        '有个叫佩妮的姑娘，十年前在门里求外面的人开门，话说了一半就烧死了。1821 年，她站在议会里把后半句说完了：“……所以你们开会的时候，门能不能开着？”从那天起，议会开会不关门，冬天也不关，议员们都穿着大衣吵架。',
+        '阿约走了以后，你有一年多不敢说谢谢，怕谁又不见了。面馆老板端面上来，你只敢点头。第二年谢谢节，你闭着眼睛说了一声。睁开眼，老板还站在那里，问你要不要加个蛋。',
+        { if: 'origin == \'anbennar\'', text: '你当兵的那个团改了名字，叫“别响团”，团旗上绣着一支枪口朝下的枪。新兵入伍，得站在台阶上把这两个字喊一遍。喊得不够响，十九家的老太太就坐在下面，让他重喊。' },
+        { if: 'origin == \'lorent\'', text: '维塞把那颗大印交了回来，说盖对过一个，够了。接他差事的是埃米尔。从那以后，洛伦特的公文最后都多一句：以上是我亲眼看见的。埃米尔盖第一个印的时候，先往旁边让了让，替你把左肩掸了两下。' },
+        { if: 'origin == \'concord\'', text: '约拿每天往你娘门缝里塞一张字条，写昨天做了什么对不起人的事。一天一张，塞了八年。1828 年有一天，塞进来的那张是空白的。你娘拿着看了很久，那天晚上多煮了一碗饭。' },
+        { if: 'origin == \'unowned\'', text: '格鲁姆戴着你那顶帽子打了二十年铆钉，睡觉也不肯摘。1840 年他下葬那天，尼诺把帽子掀起来看了一眼，额头上什么字也没有，早就没有了。尼诺又替他戴了回去，往下拉了拉。' },
+        { if: 'origin == \'karshyr\'', text: '1825 年，苏拉收到德希尔德将军寄来的一封信，里面是一张新赏格。一万金冠，请当年那位炮手教他看风，期限三十年。苏拉翻过来，在背面写了两个字：排队。' },
+        '1850 年，有个小孩在那条墓碑铺的路上跳房子，跳到一块，停住了，问他奶奶，上面这个人是谁。奶奶低头看了看：“是我。跳你的。”',
+      ],
+    },
+    gd_d_end: {
+      title: '一人一个愿',
+      subtitle: '许完就没了，所以大家都想得很久。',
+      art: 'ev_the_covenant',
+      divine: true,
+      text: [
+        '从那一夜起，每个孩子生下来，手心里都有一个愿，国王家的和种甘蔗的一样，不多，也不少。巨魔湾的甘蔗还有人种，价钱由种的人自己定。魔法不再归哪个国王，也不再归哪座塔，法师塔改成了旅馆，生意平平。',
+        '1826 年有个将军还想打仗，拿自己那个愿许了十万大军。十万人真的来了，站满了一片平原，一人手里攥着一个愿。将军拔刀喊冲锋，十万人一齐许了：想回家。将军一个人走了九天才走回来，靴子都走没了。',
+        '有个寡妇许愿再见丈夫一面。他回来了，陪她吃了一顿饭。临走的时候他问，一辈子就一个愿，用在我身上，亏不亏。她说亏，你连碗都没有洗。他就把碗洗了，才走的。',
+        { if: 'origin == \'anbennar\'', text: '十九家的老太太许的那个愿一直灵着。{?flag.josep_dead:雷昂|约瑟普}每天天黑以前，总要张嘴把十九个名字念一遍，一天也没有落下。1835 年老太太去世，那天他念完第十九个，自己又念了第二十个，是她的名字。' },
+        { if: 'origin == \'lorent\'', text: '至乐宫大门上那张两层楼高的假证书没有摘，签名上的鸟窝一年比一年大。1830 年维塞告老，天天拿面包渣来喂鸟。游客问他，写这张假证书的坏蛋是谁，他指指自己，又指指上面，让人家小声一点，正在孵蛋。' },
+        { if: 'origin == \'concord\'', text: '约拿踮着脚，绕着诺拉的脸走了八年。1828 年他在路口又钉了一枚铜板，上面是他自己拿锉刀刻的一张脸，刻的是他自己，歪嘴，一点也不像。他说，这个随便踩。诺拉看了看，绕过去了。' },
+        { if: 'origin == \'unowned\'', text: '格鲁姆把自己那个愿攥了十一年。1831 年七号线塌了一面墙，压住了二十个工人。他许的是，让我叫得出他们每个人的名字。他趴在砖堆上一个一个地喊，喊一个，下面应一个，一直挖到天亮，二十个都活着。' },
+        { if: 'origin == \'karshyr\'', text: '贡萨洛推着他那洼海卖了十年鱼，一条也没有卖出去，倒养成了一群。1830 年他来问苏拉，能不能把它倒回大海里。苏拉看了看风，说，倒吧。鱼全游走了，他蹲在码头上哭。过了一会儿，有一条又游了回来。' },
+      ],
+    },
+    gd_y_end: {
+      title: '几码的靴子',
+      subtitle: '龙低下头来，替神量脚。',
+      art: 'ev_dragon_fly',
+      divine: true,
+      text: [
+        '帝国没有散，皇宫也没有再落回地上。1810 年烧塌的那座大殿，如今就挂在安本科斯特头顶上，三十几面旗一面不少，灯一盏也没有灭过。后来的孩子问先生，那年出了什么大事，先生指指天上：“本来没有这么高。”',
+        '有一年全城的人凑钱，要给你盖一座庙。图纸送来，你把摆神像的那块地方划掉，改成了一排鞋架。那座庙后来成了全城最暖和的地方，下雪天谁的鞋湿了，都进去烤一烤。',
+        '1847 年，有个小孩追着阿赫特问，你从前不是说要吃{ta}吗。他说，还没有养胖。走出去几步，他又回来，弯下腰，把声音放得很低：“你别告诉{ta}。我早就吃不下了。”',
+        { if: 'origin == \'anbennar\'', text: '那十九颗子弹，约瑟普天天带在身上，早就凉了。1830 年一天夜里，有一颗忽然烫了他一下，是说家里有三个孩子的那一颗。他光着脚跑到那家门口，窗帘已经着了，门从里面卡死了。他拿肩膀把门撞开，把三个孩子一个一个抱了出来。' },
+        { if: 'origin == \'lorent\'', text: '维塞那瓶墨水再也不肯写假话。洛伦特把它摆在至乐宫，规定大臣上奏都得用它。第一年，朝廷一共收到四份奏折，三份是请假，一份是维塞写的，写的是：臣没有话说，臣就是想试试还能不能写。' },
+        { if: 'origin == \'concord\'', text: '苦橡镇的人举手举怕了，表决改成了跺脚。1824 年约拿病倒在床上，镇上表决要不要给他请大夫，跺得房梁直掉灰。诺拉数完跑去告诉他：“四十一下！你那下是我替你跺的！”' },
+        { if: 'origin == \'unowned\'', text: '粉笔变的那只白鸽子，后来住在七号线的房梁上，格鲁姆天天爬梯子去喂。它落在谁肩膀上，谁那天可以早下班。1833 年它连着一个礼拜落在格鲁姆肩膀上，他天天说再等一会儿，等到最后一个工人出了门才走。' },
+        { if: 'origin == \'karshyr\'', text: '你娘打下来的那顶将军帽，顶上有个圆洞，全村的孩子轮着戴，戴上就能当一天船长。阿赫特每年冬天来要一次，你娘每次都说，你飞上去，我打不中就还你。他年年飞，年年又多丢一顶。' },
+      ],
+    },
+    gd_t_end: {
+      title: '真话',
+      subtitle: '你只许了一个愿。',
+      art: 'ev_sun_cult_debate',
+      divine: true,
+      text: [
+        '“泪落之变是传送失事”，这句话从那天起，世上没有一张嘴说得出来。共和国的宪法是重新写的，写的人里有三千个当年锁在门里的，也有当年站在门外的。新宪法只有十一条，条条都很短，因为句子一长，总有一截念不出口。',
+        '第一年，安本科斯特散了三千对夫妻，成了四千对。铸炉街有个鞋匠跟老婆过了二十年，那天夜里说，你做的饭一直很难吃。她说，我知道，我也不爱吃。两个人从此天天下馆子，过到了八十岁。',
+        '最难的是医院。有个孩子问大夫自己会不会死，大夫张了几次嘴，说，会，开春以前。孩子想了想，问，那我现在能不能去看海。阿约那天在海边等着他，没有收糖。',
+        { if: 'origin == \'anbennar\'', text: '1821 年元旦，全军重新宣誓。念到“服从命令”那一句，三千个人一齐卡住了，怎么也念不下去。布拉在台阶下面听着，喊了一声：“那就改成先问清楚！”三千个人顺顺当当念完了。这句誓词一直用到现在。' },
+        { if: 'origin == \'lorent\'', text: '维塞替人写情书，写到第六年才成了第一对。那封信只有一句：我不好看，没有钱，明天下午有空。新娘把它裱起来挂在堂屋里。喜酒上他坐在埃米尔旁边，埃米尔看了他一会儿，伸手替他把领子翻正了。' },
+        { if: 'origin == \'concord\'', text: '约拿天天站在你家门口说一句实话，说了九年，一句也没有好听的。1829 年冬天，他站了很久，说：“我想进去。”你娘把门打开了。诺拉在屋里喊：“（得意。）三千二百零六句！”' },
+        { if: 'origin == \'unowned\'', text: '七号线那面墙上写着两百个编号，格鲁姆报废的。后来有人从外地找来，说那上面第三十七个就是我，当年让人拆了又装上了。格鲁姆在三十七后面画了个圈，画得手直抖。他找了一辈子，到死那天，画了圈的比没画圈的多。' },
+        { if: 'origin == \'karshyr\'', text: '德希尔德跟着苏拉学了三年看风。出师那天她问他，学会了没有。他想说会了，嘴不听他的，憋得脖子上全是青铜色：“没有。我就是爱来。”' },
+      ],
+    },
+  },
+  endingScenes: {
+    end_away: 'end_away',
+    end_d: 'end_d',
+    end_y: 'end_y',
+    end_t: 'end_t',
+    rw_d_end: 'rw_d_end',
+    rw_y_end: 'rw_y_end',
+    rw_t_end: 'rw_t_end',
+    gd_d_end: 'gd_d_end',
+    gd_y_end: 'gd_y_end',
+    gd_t_end: 'gd_t_end',
+  },
+  epilogues: [
+    {
+      if: 'flag.fin_d',
+      title: '四百双手',
+      text: [
+        '1834 年，各国开会商量剩下的魔法怎么分。会场大门外站着四百台机器，一句话没说，把路让得很宽。代表们从它们中间走进去，走得都很慢。那一年的条约里多了一条，它们的名字得写进户口。',
+      ],
+    },
+    {
+      if: 'flag.fin_d',
+      title: '西尔卡拉斯',
+      text: [
+        { if: 'flag.sil_dead', text: '西尔卡拉斯死了，他的卡拉桑尼公司到 1836 年还在发文件，签的还是他的名字，字比从前好看。签字的是他妹妹罗莎。每签一份，她先问一句工人的工钱发了没有。' },
+        { if: 'flag.sil_owned && !flag.sil_dead', text: '1836 年，卡拉桑尼公司的首脑还是西尔卡拉斯，文件上还签着他的名字。他一年的工钱是一枚铜板，付给他的人是你。他每年都要站直了，双手来接。' },
+        { if: '!flag.sil_owned && !flag.sil_dead', text: '1831 年，西尔卡拉斯给别人家修屋顶，摔断了腿。那家的老头把他背去医院，骂了一路，骂到医院门口，停下来问他：“你吃什么？我儿子从前爱吃面条。”他说，面条。' },
+      ],
+    },
+    {
+      if: 'flag.fin_d',
+      title: '天黑以前',
+      text: [
+        '1825 年，罗莎在礼拜三的帽子店里盘下了半间铺面。她给客人做帽子从来不收定金，只问一句，天黑以前能不能来取。来不及的，她提着灯给人家送过去。她自己还是怕黑，每次都来敲你的门，让你陪着走。',
+      ],
+    },
+    {
+      if: 'flag.fin_d && (flag.kin_awake || flag.kin_asleep)',
+      title: '比特还没说完',
+      text: [
+        { if: 'flag.kin_awake', text: '洗盘子的比特戴着三顶帽子睡着了，睡前说好了，醒了从头说。1880 年她睁开眼，摘下来两顶，开口就问：“（着急。）我刚才说到哪里了？”满屋子的人搬来凳子坐下，这次没有一个人打断她。' },
+        { if: 'flag.kin_asleep && !flag.kin_awake', text: '洗盘子的比特醒着，她从 1821 年开始讲那天晚上的事，从第一道菜讲起。讲到 1829 年，才上到第三道。听的人自己带凳子来，中间有两对听着听着成了亲。' },
+      ],
+    },
+    {
+      if: 'flag.fin_d',
+      title: '大醒',
+      text: [
+        '1880 年泪落月的一天早上，大殿里睡着的一千六百台机器一齐睁开了眼。给它们擦灰的，已经是当年那些人的孙子。第一台醒来的问：“（陈述。）今天礼拜几？”满屋子的人抢着回答，说了三个不同的日子。',
+        { if: 'flag.d_elsa', text: '亲兵头目的妹妹伊尔莎是一颗子弹，跟大家一起睡了六十年。她醒过来就问，哥哥来了没有。来的是她哥哥的孙女，六岁，两只手捧着一枚旧发卡，举到她跟前：“爷爷说，你不让他留门，他还是给你留了。”' },
+      ],
+    },
+    {
+      if: 'flag.fin_d && (flag.josep_dead || flag.josep_jailed || flag.josep_spared)',
+      title: '锁门的人',
+      text: [
+        { if: 'flag.josep_dead', text: '锁宫门的约瑟普死了，雷昂每年来一次弟弟的坟，带一瓶酒，自己不喝，全倒在土里。1827 年起他带来的是水。那年他戒了。' },
+        { if: 'flag.josep_jailed && !flag.josep_dead', text: '约瑟普在面包房的地窖里关到 1828 年，开门的是波佩，他弟弟就死在约瑟普锁上的那扇门里。约瑟普站在门口，不知道该往哪边走。波佩往他怀里塞了一条面包：“先走出去再想。”' },
+        { if: 'flag.josep_spared && !flag.josep_dead && !flag.josep_jailed', text: '约瑟普敲三千家人的门，敲了七年。最后一家是面包师波佩，一直不肯开。1827 年泪落月，门开了，波佩往桌边指了指，那里摆着他弟弟的椅子：“坐。就这一顿。”' },
+      ],
+    },
+    {
+      if: 'flag.fin_d && (flag.co_ugo_free || flag.co_ugo_sold || flag.d_vote || flag.dainuich_dead || flag.dainuich_list)',
+      title: '九十金冠',
+      text: [
+        '崖下兽人乌戈每年冬天都要偷偷回一次巨魔湾，去的时候船是空的，回来的时候坐满了人。种植园主悬赏九十金冠抓他，就是从前卖他的价。乌戈给人家写了一封信，嫌少，让他们加价。他们真的加了。',
+      ],
+    },
+    {
+      if: 'flag.fin_y',
+      title: '一成',
+      text: [
+        '1827 年，侏儒议会晚交了三天，说是在核对小数点。议会大厅的灯就黑了三天，他们摸着黑核对完了，发现自己多交了两年。你把多的退了回去。从那以后，他们每次来都给你带一把新算盘。',
+      ],
+    },
+    {
+      if: 'flag.fin_y && (flag.dragon_draw || flag.dragon_locked || flag.dragon_dead)',
+      title: '明明是平手',
+      text: [
+        { if: 'flag.dragon_draw', text: '1851 年，《泰卢姆传声报》登了青铜龙阿赫特的访谈，题目是《明明是平手》。那年冬天他来喝茶，带了四十份报纸，一份也不许你垫桌子。' },
+        { if: 'flag.dragon_locked', text: '1851 年，《泰卢姆传声报》登了青铜龙阿赫特的访谈，题目是《明明是平手》。访谈是在你公司的地窖里做的，记者以为那是一间书房，还夸门结实。临走他听见主人在后面喊：“告诉楼上，门垫还没有换！”' },
+        { if: 'flag.dragon_dead', text: '1851 年，《泰卢姆传声报》登了青铜龙阿赫特的访谈，题目是《明明是平手》。他死了三十一年了，访谈是你替他写的，写了一夜。最后一句照他的口气：“写报的人不在场，我在。”' },
+      ],
+    },
+    {
+      if: 'flag.fin_y',
+      title: '精灵坞',
+      text: [
+        '精灵坞没有开回去，公爵夫人的窗户从此朝着东。她每年写一封信骂你，骂满三页，信里夹着一张请帖。有一年你真的去了，她让人把天花板先拿木头撑了起来。',
+      ],
+    },
+    {
+      if: 'flag.fin_y',
+      title: '论文的附录',
+      text: [
+        '1838 年，德鲁兹纳写了一篇有名的论文，说魔法会慢慢用完。附录里有一行小字：“铸炉街那位{m:先生|f:女士}说，用得完，{m:他|f:她}还在收。”',
+      ],
+    },
+    {
+      if: 'flag.fin_y',
+      title: '听号的两个人',
+      text: [
+        '1830 年，雷昂和约瑟普上楼来，在硬椅子上坐了一下午，等你叫号。你问他们借几盏灯。雷昂说不借灯，问你有没有那年锁在大殿里的人的名单。你把名单给了他们。两个人头挨着头看，看到天黑，灯是你给他们点上的，没有收钱。',
+      ],
+    },
+    {
+      if: 'flag.fin_y && flag.tilly_dead',
+      title: '医院的走廊',
+      text: [
+        '安本科斯特医院那条走廊的灯，你从来不收钱。1820 年你喊过一声停用，那里黑了一分钟，小鼓手蒂利死在了手术台上。后来你每次要停谁家的灯，都先派人站到那条走廊里去，等那个人回话说，亮着呢，你才开口。',
+      ],
+    },
+    {
+      if: 'flag.fin_y && !flag.sil_dead',
+      title: '回家',
+      text: [
+        '西尔卡拉斯每天收工，都去街口的水龙头下面洗一遍手，洗了七年，手还是蓝的。1827 年有一天他忘了洗，蹲在路边看小孩打架。罗莎从后面走过来，攥住了他那只蓝手：“（平静。）哥，回家。”',
+      ],
+    },
+    {
+      if: 'flag.fin_t',
+      title: '第一课',
+      text: [
+        '1824 年，督学来抽查泪落之变那一课。四十个孩子站起来齐声背：“传送失事！”背完，四十个人一起在桌上敲了三下。督学回去写报告：背诵合格，桌子需要加固。',
+      ],
+    },
+    {
+      if: 'flag.fin_t && !flag.josep_dead',
+      title: '病假',
+      text: [
+        '1836 年的军官名册上，约瑟普还是将军，备注写着：病假。那十六年他一次也没有进过军营。谁家的锁坏了，孩子关在屋里哭，街坊就说，快去叫将军。他跑得比谁都快，鞋都来不及穿。',
+      ],
+    },
+    {
+      if: 'flag.fin_t',
+      title: '绝对用不完',
+      text: [
+        '1838 年，德鲁兹纳写了一篇有名的论文，说魔法会用完。他在第一页感谢了一个人，说那个人当面告诉过他，魔法绝对不会用完，他听完当天晚上就动了笔。那个人是你。',
+      ],
+    },
+    {
+      if: 'flag.fin_t',
+      title: '裂了缝的王冠',
+      text: [
+        '洛伦特的王冠粘好了，中间有一道缝，里面什么人也没有。每次有大臣提起祖制，卡斯蒂娜女王就把它摘下来，压在那份奏折上，再也不拿起来。压到第九年，桌子都让奏折垫高了。',
+      ],
+    },
+    {
+      if: 'flag.fin_t',
+      title: '门开着',
+      text: [
+        '西门外面那条街，六十年里没有走过一辆马车。赶车的到了街口都自己下来，牵着马绕过去，怕吵醒那两千台机器。1880 年泪落月的一天早上，有一台伸了个懒腰，跟着整条街都伸起了懒腰，铁皮响得像下冰雹。宫门开着，它们一个一个走了进去，又一个一个走了出来。',
+      ],
+    },
+    {
+      if: 'flag.fin_t && flag.t_printed',
+      title: '背面三枚',
+      text: [
+        '你的画像印过十万张，正面写着你是锁门的人，背面印着真话。1822 年有个小贩摆摊卖它，正面朝上卖一枚铜板，背面朝上卖三枚。他一年到头没有卖出去过一张正面。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '面包师的儿子',
+      text: [
+        '1841 年，安本科斯特的公务法师第一次由全城投票选，选上的叫小波。他爸爸波佩还在卖面包，那天的面包全糊了，他去看计票，忘了炉子。糊面包他一个也没有扔，见人就送，说今天高兴。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '没有打的那场仗',
+      text: [
+        '1880 年代，本来要起义的机器们忙着办退休金。为了工龄从出厂那天算，还是从醒过来那天算，吵了两年，摔坏了一张桌子。那是整个 1880 年代最大的一场冲突。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '马利安德的长桌',
+      text: [
+        '1830 年，马利安德种植园主吃饭的长桌锯成了学堂的课桌，三十个座位，乌戈的女儿坐第一排。她在桌角上刻过字，乌戈让她刻深一点。',
+        { if: 'flag.dainuich_dead', text: '吸血鬼戴纽奇的庄园大门上钉着一只银勺子。新来的孩子都要凑过去照一照，看自己照不照得见。' },
+        { if: 'flag.dainuich_list && !flag.dainuich_dead', text: '吸血鬼戴纽奇靠着替人指认同行，又活了四十年，顿顿喝的都是猪血。他逢人就说猪血其实不错，说的时候眼圈是红的。' },
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '下班',
+      text: [
+        '西尔卡拉斯那五千条枪熔成了一口钟，挂在七号线门口，每天下午五点敲。钟一响就得放下锤子，谁也不许多干。敲钟的是从前他手下的亲兵头目。敲完他就往门口跑，他妹妹在那里等他，来晚了要挨骂。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '就是一顶帽子',
+      text: [
+        '死了六百多年的伊奥瑞尔再也收不到一点魔法。1821 年春天，洛伦特的王冠在早饭桌上自己从女王头上掉了下来，滚进了汤里。卡斯蒂娜捞出来看了看，说，就是一顶帽子。她把汤喝完了。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d && !flag.sil_dead',
+      title: '最后一个名字',
+      text: [
+        '西尔卡拉斯每天早上念一百个名字，十来天念完一遍，再从头念。每念完一遍，他总要多念一个：罗莎。罗莎就坐在他旁边，每次都答：“（平静。）在。”',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_d',
+      title: '一起喊的那天',
+      text: [
+        '后人管二十九日叫“一起喊的那天”。每年晚上十点零七分，全世界的人同时喊一声，喊什么都行。喊得最多的是“早上好”。有一年全城说好了一齐喊你的名字，把你从椅子上吓得摔了下来。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y',
+      title: '没有散伙的帝国',
+      text: [
+        '1834 年，三十几家选帝侯照样来安本科斯特开会，议题是鸽座该不该换个新垫子。会开了九天，打翻了两只墨水瓶，结论是明年再议。你一直坐在旧垫子上听着。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y',
+      title: '晚交的国王',
+      text: [
+        '1829 年，布西拉尔的王说自己忙，忘了交账。你亲自去了一趟，进门的时候他的王宫还亮着，出门的时候，他已经在床垫下面找到了钱。以后他提前半年交。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y && (flag.dragon_tamed || flag.dragon_dead)',
+      title: '屋顶上的龙',
+      text: [
+        { if: 'flag.dragon_tamed && !flag.dragon_dead', text: '你说过三十年不许阿赫特落地。第三十一年你仰着头喊，可以下来了。他在钟楼尖上翻了个身，说上面风景好，不下来，又说这不算输。那天半夜你听见屋顶一沉，他下来了，怕你看见，天亮前又飞了回去。' },
+        { if: 'flag.dragon_dead', text: '阿赫特的翼骨架在塔厄尔大钟上面。小孩拿它当滑梯，每天放学排队，排到天黑。有个孩子滑下来问你，这条龙厉害吗。你说厉害，他一辈子没有输过，全是平手。' },
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y',
+      title: '女王的台灯',
+      text: [
+        '死了六百多年的伊奥瑞尔住在你名下的一盏台灯里，归卡斯蒂娜女王管。她一多嘴，卡斯蒂娜就把灯拧小。1840 年灯坏了一次，修灯的伙计说，里面有个老太太，跟他打听现在的物价。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y && (flag.y_law_name || flag.y_law_tithe || flag.y_law_lamps)',
+      title: '路灯',
+      text: [
+        { if: 'flag.y_law_name && flag.tilly_dead', text: '舱底区的第一盏路灯上刻着蒂利·铁颌的名字，她死的那年十五岁。孩子们放学都在灯下面练鼓，打得太难听的，灯会闪一下。布拉每次路过都抬头骂一句：“听见了！别催！”' },
+        { if: 'flag.y_law_name && !flag.tilly_dead', text: '舱底区的第一盏路灯上刻满了死在你手里的人。有个外国客人问，刻的都是谁。灯下面玩的孩子说，是皇帝弄丢的人。你每年自己提着水桶来擦一次，不许别人替。' },
+        { if: 'flag.y_law_tithe', text: '舱底区的第一盏路灯，是三千台机器拿第一年那一成的钱立的。灯柱上开了个小格子，里面永远放着一把扳手，谁坏了谁自己拿。放了三十年，扳手换过八把，没有一把是丢的，都是用坏的。' },
+        { if: 'flag.y_law_lamps', text: '1826 年大风，王宫的灯灭了一夜，舱底区面包房的灯一盏没灭。第二天有个公爵抱着被子来敲波佩的门，要租他的阁楼。波佩说可以，早上四点起来揉面。' },
+      ],
+    },
+    {
+      if: 'flag.fin_rw_y',
+      title: '收账的皇帝',
+      text: [
+        '史书上管你叫“收账的皇帝”。老百姓记日子不用年号，他们说，那是{ta}第三次去布西拉尔要钱那年生的，或者说，那是{ta}在面馆赊账那年娶的亲。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t',
+      title: '思考题',
+      text: [
+        '1825 年版的课本，《大殿纵火案》后面有一道思考题：如果你听见有人敲门，你怎么办。全国的标准答案只有两个字，开门。有个孩子答的是“先问要不要吃饭”，先生给了他满分。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t && (flag.pay_self || flag.pay_guilty || flag.pay_all)',
+      title: '补上的那些日子',
+      text: [
+        { if: 'flag.pay_self', text: '你一夜老了三十岁，头发全是小波剪的。他长大没有卖面包，开了理发店，每个月来给你剪一次，剪下来的白头发一根也不扔，收在一只铁盒子里。他说这是三千个人的命，得留着。' },
+        { if: 'flag.pay_guilty', text: '雷昂、约瑟普和吉列姆埋在西门外面，三座坟挨着。每年二十九日天不亮，有人把三座坟上的草拔干净，不留名字。礼拜三早起去送咖啡，看见了那个人的背影，肩膀上全是面粉。波佩的弟弟就是死在那扇门里的。' },
+        { if: 'flag.pay_all', text: '1840 年有个学生算过，三万人一人补一天，合起来是八十二年，欠的账只有三十年，多出来五十二年不知道去了哪里。娜尔雯给他看自己的本子，补账的第二年，安本科斯特生下来的孩子，一个也没有夭折。' },
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t',
+      title: '两个女王',
+      text: [
+        { if: '!flag.eilis_lost', text: '1822 年洛伦特出了怪事，女王有两个，单日是卡斯蒂娜，双日是艾莉丝，谁也不肯戴帽子。大臣们最怕双日，双日要挨骂。' },
+        { if: 'flag.eilis_lost', text: '洛伦特的女王卡斯蒂娜立了一条规矩，每逢双日，王座空着，谁也不许坐。双日是艾莉丝的。有个新来的大臣问，艾莉丝公主什么时候来，满朝的人都低下了头。卡斯蒂娜说，今天她迟到了。' },
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t',
+      title: '为什么没有用完',
+      text: [
+        '1838 年，德鲁兹纳写了一篇论文，题目是《为什么没有用完》。他在第一页承认，前面九年他一直在写另一篇，题目正好相反，写到最后一章，发现数目对不上，魔法怎么量都是满的。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t',
+      title: '说话算数',
+      text: [
+        '从那以后，你说的话在安本科斯特能当契约用。有个面包师拿你一句“好吃”开了四家分店。你后来学乖了，在外面吃饭只点头，点头也有人画了下来，裱在店里。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t',
+      title: '礁石上的人',
+      text: [
+        '每年二十九日夜里，海边的渔民都看见礁石上坐着一个很高的女人，头发是湿的，冲着城里挥手。有个老渔民胆子大，划船过去问她等谁。她说：“我不等谁！我就是路过！”第二年她又路过了。',
+      ],
+    },
+    {
+      if: 'flag.fin_rw_t && !flag.pay_guilty',
+      title: '修路的三个人',
+      text: [
+        '1834 年，那条路修到了河边，雷昂、约瑟普和吉列姆放下铁镐，坐在路头上喝水。路叫什么名字，全城投了票，最后写在路牌上的是“没锁路”。约瑟普去擦那块牌子，一直擦到走不动的那年。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '老鼠',
+      text: [
+        '安本科斯特满街都是小孩许来的猫，可是没有一只肯抓老鼠。大家后来才想明白，那天夜里，全城的老鼠也一只分到了一个愿。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '许错了的窗口',
+      text: [
+        '1821 年，安本科斯特开了一个窗口，专管许错了愿的人。排第一的那位许的是“再也不用洗碗”，现在他家一只碗也没有。排第二的是他老婆，她还没有许，问能不能换个丈夫。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '糖厂',
+      text: [
+        '磨坊改的糖厂 1823 年开张，第一批糖做成了子弹的样子，小孩拿来互相扔。从前磨子弹的西尔卡拉斯站在门口看着，有一颗打在他脑门上，他捡起来，剥了糖纸，吃了。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '门把手',
+      text: [
+        '1830 年，巨魔湾最后一个打镣铐的铁匠改行打门把手。他把剩下的镣铐全熔了，一副正好打两只，一只装外面，一只装里面。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '还没用的那一个',
+      text: [
+        '1890 年有个老太太去世，手心里的愿还在。孙女问过她怎么不用，她说，年轻的时候舍不得，后来想要的都有了，再后来就忘了。她闭眼那天，愿自己灭了，屋里一股糖味。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won',
+      title: '放风筝的孩子',
+      text: [
+        '请你够过风筝的那个孩子，1839 年用掉了自己的愿。那年他当了水手，船翻在海中间，四十个人掉进了水里。他许的是，让这里的水浅一点。四十个人站了起来，水刚到腰。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_d && flag.gd_d_won && (flag.gd_d_mid_own || flag.gd_d_mid_door || flag.gd_d_guil_steel)',
+      title: '阿黛拉和礼拜三',
+      text: [
+        { if: 'flag.gd_d_mid_own', text: '礼拜三还是礼拜三。每年阿黛拉的生日，它自己去梨林送一趟花：“（陈述。）我不是她。（温柔。）花是我想送的。”吉列姆跟在后面提水桶，提了一路，洒了一半。' },
+        { if: 'flag.gd_d_mid_door', text: '阿黛拉那具身体平时坐在梨林的窗口，空着。礼拜三一年进去一天，其余的日子，吉列姆天天给她梳头。第二年过年，阿黛拉睁开眼，照了照镜子，骂了他一刻钟：“这是谁梳的？鸡窝吗？”吉列姆一边挨骂，一边笑，笑得直擦眼睛。' },
+        { if: 'flag.gd_d_guil_steel', text: '每年阿黛拉的生日，两台机器并排走去梨林，一台拿花，一台拿图纸。村里的人分不清哪台是吉列姆，后来学会了看谁先走错路。' },
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won',
+      title: '皇宫下面',
+      text: [
+        '皇宫浮在天上，下面的菜市场一年到头都有生意。摊主们只有一条怨言，三十几家选帝侯在上面一吵架，就要掉下来一把椅子。市场管理员立了块牌子：椅子砸到算你的，坐了不用还。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won',
+      title: '借盐的寡妇',
+      text: [
+        '1833 年，有个国王交账嫌队太长，裹着头巾，装成来借盐的寡妇，挤到了第一个。真来借盐的寡妇们问他，盐多少钱一包。他说，十个金冠？寡妇们把他抬到了队尾。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won && (flag.gd_y_throne_him || flag.gd_y_throne_you || flag.gd_y_throne_fish)',
+      title: '空王座',
+      text: [
+        { if: 'flag.gd_y_throne_him', text: '哈赫普拉的人拜了三千年的神，就是阿赫特。他一年回去坐一个月，前来请示的人排到城外，个个捧着一本他的神谕。他答得最多的一句是：“我没说过。”坐满一个月，那本书薄了一半。' },
+        { if: 'flag.gd_y_throne_you', text: '哈赫普拉的那张神座记在你名下，常年空着。谁再说神有话要交代，旁边的人就指指椅子，请他坐上去说。三十年了，没有一个人敢坐。' },
+        { if: 'flag.gd_y_throne_fish', text: '哈赫普拉的那张神座留在了菜市场，谁走累了谁坐。管事的人三年一选，头三年选的是那位卖鱼的老太太。她上任第一天就把神庙的税免了，她说，神又不吃鱼。' },
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won',
+      title: '三十双',
+      text: [
+        '阿赫特年年送靴子，1849 年你家的柜子放不下了。你把三十双新靴子摆在街上，舱底区的孩子一人挑一双。阿赫特躲在拐角后面看，每有一个孩子跑过去，他就小声报一个尺码，一个也没有报错。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won',
+      title: '只输过一次',
+      text: [
+        '阿赫特逢人就说，他这辈子只输过一次。别人问输给谁，他指指天上，又指指你家的门。别人再问怎么输的，他就说牙疼。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won',
+      title: '天黑',
+      text: [
+        '1850 年，有个孩子问奶奶，灭灯是什么意思。奶奶想了很久，拿手捂住了他的眼睛。他说，这是手。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_y && flag.gd_y_won && flag.gd_y_rean',
+      title: '最后一个号',
+      text: [
+        '雷昂在你家门口发了二十年号牌。1840 年他把最后一块留给了自己，排在队尾，排到天黑。你问他要什么，他说，那三千个人里，有几家他一直没有敢去。你陪他去了，第一家开门的是个小姑娘，问他找谁。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won',
+      title: '贼',
+      text: [
+        '1823 年，有个人半夜翻窗进了面包房，波佩在黑里问，谁。那人说，贼。波佩问偷什么，他说面包，三天没吃了。波佩点上灯，给他切了半条，又问他会不会揉面。他说不会，波佩说，这句也是真的，明天来学。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won',
+      title: '第七个',
+      text: [
+        '1824 年，共和国选新元首，七个人上台。前面六个张开嘴，都说：“我就是想当官。”轮到第七个，是个教书的女人，她说：“我不知道我行不行，我怕得很。”满场都站了起来。她干了三届，每届都怕。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won',
+      title: '实话',
+      text: [
+        '1822 年，安本科斯特关了六家律师行，开了四十家茶馆。大家有话当面说，说完总得喝口水，喝完往往还要再打一架。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won && flag.gd_t_judged && (flag.gd_t_doors || flag.gd_t_slain || flag.gd_t_jury)',
+      title: '开门的人',
+      text: [
+        { if: 'flag.gd_t_doors', text: '1829 年，约瑟普给第三千个晚归的人开了门。那人是个打夜工的姑娘，十年前也锁在大殿里。她说谢谢，他当街坐下来，哭得站不住。她陪他坐着，坐到天亮。' },
+        { if: 'flag.gd_t_slain', text: '雷昂隔着门跟弟弟说话，说到了 1845 年，那年冬天他也没有了。西门那扇门这才拆下来，门板做成一张长凳，放在街口，走累的人都能坐。布拉坐过一次，坐得很直。' },
+        { if: 'flag.gd_t_jury', text: '约瑟普修了二十六年门，活到了 1847 年。出殡那天，从他家到坟地，一路上家家的门都开着。没有人商量过。' },
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won',
+      title: '此人没死',
+      text: [
+        '教会把“开口圣人”底座上的死期划掉了，另外刻了一行新字：此人没死，像也刻得不像，香火钱已退。退钱那天队伍排了三条街，有个老太太退完了不肯走，说她求的是孙子的病，孙子好了，这钱她还是要给。',
+      ],
+    },
+    {
+      if: 'flag.fin_gd_t && flag.gd_t_won && flag.gd_t_crown',
+      title: '伊奥瑞尔',
+      text: [
+        { if: 'flag.gd_t_body', text: '伊奥瑞尔在洛伦泰内补了五十年鞋，1871 年老死在自己的铺子里，头发全白了，牙掉了一半。她活过六百多年，这五十年从来没有骗过谁一枚铜板。临死她跟隔壁卖菜的说：“疼。原来是这么疼。他们那时候……”没有说完。' },
+        { if: '!flag.gd_t_body', text: '洛伦特拿那顶空王冠种花，艾莉丝和卡斯蒂娜姐妹俩轮流浇水，常常两个人都忘。1850 年花根把王冠撑裂了，掉出来最后一颗红宝石。艾莉丝拿它垫了花盆。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '布拉的十一个月',
+      text: [
+        { if: 'flag.bura_dead && flag.fin_d', text: '1823 年，共和国把欠布拉的十一个月军饷送到了公司。礼拜三签了收条，把钱一枚一枚摆在她那把空椅子上，摆了一夜。第二天它拿这笔钱给皇宫西门打了一块铁门挡，重得两个人抬不动。那扇门从此再也关不上。' },
+        { if: 'flag.bura_dead && flag.fin_y', text: '共和国欠布拉的十一个月军饷，领钱的是城墙上那两千个老兵。他们拿它在西门口开了一间酒馆，大门只装铰链，不装锁。她从前要说坏消息，下巴总要先响一声，酒馆的门轴就一直没有上油，谁进来都响。' },
+        { if: 'flag.bura_dead && !flag.fin_d && !flag.fin_y', text: '老皇宫西门换了一扇没有锁的门，门上刻着布拉·铁颌的名字，和她被拖欠的月数，十一。小孩路过都要摸一下，说摸过的人胆子大。' },
+        { if: '!flag.bura_dead && flag.fin_d', text: '布拉说共和国补给她的军饷少了一枚，共和国查了九年。1829 年，有个新来的会计在抽屉缝里找着了，骑马给她送来。布拉接过去看了看，转手扔给了街口要饭的：“我说少一枚。我又没说我要。”' },
+        { if: '!flag.bura_dead && flag.fin_y', text: '布拉拿那十一个月的军饷请没领到钱的老兵喝酒，一个连一个连地请，请了三年，把自己请穷了。她上楼来找你借钱，你指指那把硬椅子，让她等叫号。她把椅子劈了。' },
+        { if: '!flag.bura_dead && flag.fin_t', text: '1822 年春天，共和国把欠布拉的十一个月军饷装在信封里送来了。她数了一遍，把信封退了回去，说利息没算。1836 年利息算清了，比本钱还多。她拿去给整条街换了门，没有一扇带锁。' },
+        { if: '!flag.bura_dead && flag.fin_rw_y', text: '有个公爵想买通皇帝身边的布拉，打听她喜欢什么。她说，喜欢十一个月的军饷。公爵当天就抬来了，她点清楚，收下，第二天带兵抄了他的家：“饷是我该拿的。贿赂是你送的。两件事，别混着说。”' },
+        { if: '!flag.bura_dead && !flag.fin_rw_y && (flag.rw_won || flag.gd_won)', text: '布拉当了治安军的头。她下的第一道令只有一行：全城的门，不许从外面锁。她的椅子对着自家大门，晚上十点有人敲，她就喊一声：“没锁！”喊得那么响，全楼的邻居跟着起来看是谁。' },
+        { if: 'flag.love_bura && !flag.bura_dead', text: '睡觉以前，布拉总要把你的靴子和她的靴子摆在一起，说这样夜里着了火，抓哪双都能跑。1836 年你们大吵一架，她搬出去了。当天夜里十点，有人敲门。她站在外面，下巴响了一声：“坏消息。我还是得回来。”' },
+        { if: 'flag.love_bura && flag.bura_dead', text: '床上布拉睡的那半边，你一直没有睡过去。夜里翻身翻到中间，自己又挪了回来。她枕头下面那把刀，老兵们每年来替你擦一遍，擦完放回原处。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '三块糖',
+      text: [
+        { if: 'flag.mid_back', text: '礼拜三的新身子左手比右手长一寸，它不肯改。早上它给全公司端咖啡，你那一杯永远放三块糖：“（高兴。）这次你记得搅了。”有一天你没有起来，它端着那杯咖啡，在你门口站到了中午。' },
+        { if: '!flag.mid_back', text: '礼拜三又把自己租了一年，押金是一只修好的闹钟。它给你端咖啡，放三块糖：“（骄傲。）今天我休息。我就是想端。”那只闹钟每天早上七点响，它每天早上七点说一句早上好，先跟闹钟说，再跟你说。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '吉列姆的水渠',
+      text: [
+        { if: 'flag.guil_dead', text: '吉列姆死后第四年，梨林多了一条水渠，水从山上一直流到村口。修渠的人说，图纸是在他外套里找到的，算得很准，一处也没有漏。他从前画的那张，烧死了三千个人。' },
+        { if: 'flag.pay_guilty && !flag.guil_dead', text: '吉列姆补账以前熬了三个通宵，画完了最后一张图。梨林的水渠是照那张图挖的，渠边立着一块木牌，写着他自己的话：理论上，不会漏。真的没有漏。' },
+        { if: 'flag.gd_d_guil_steel && !flag.guil_dead', text: '吉列姆进了一具机器的身子，第一天就把咖啡倒进了胸口，烧坏了两根管子。他跟礼拜三并排坐在梨林旁边画水渠，画错了，两个人一起喊：“（难为情。）重来。”' },
+        { if: 'flag.guil_jailed && !flag.guil_dead && !flag.pay_guilty && !flag.gd_d_guil_steel', text: '吉列姆在牢里画了十一年图，全是水渠。1831 年他出来那天，三个村子派了车来接，抢着要他先去自己村里挖。礼拜三坐在第四辆车上，手里端着咖啡：“（陈述。）先回家。”' },
+        { if: '!flag.guil_dead && !flag.guil_jailed && !flag.pay_guilty && !flag.gd_d_guil_steel', text: '吉列姆后来只画水渠。每张图上他都把箭头描得又粗又黑，旁边写明，水往这边流，只有水。1830 年干旱，靠那些渠活下来十四个村子。村里人要给他立像，他吓得躲进了梨林，三天没有出来。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '娜尔雯的本子',
+      text: [
+        '1849 年，娜尔雯的本子印成了书，第一页写着：以下是我亲眼看见的。教会派人来要原稿，她给他们倒了茶，说上次你们也是这么来的，上次是 1666 年，那把伞还在我这里，走的时候记得拿。',
+        { if: 'flag.narwen_wrote', text: '她当年替你撒过一个谎，在给教会的报告上写了“查无此人”。那张报告她装在镜框里，挂在你的画像旁边。来的客人都要愣一下。' },
+        { if: 'flag.narwen_fooled && !flag.narwen_wrote', text: '你第一次见她就骗了她，说自己跟圣人同名同姓。这一段她印进了书里，占了一整页，下面有一行小字：{ta}后来说{ta}错了，我还没有决定信不信。' },
+        { if: 'flag.love_narwen && !(is.longlived || is.immortal)', text: '她是精灵，你老得比她快。后来你下楼要扶着栏杆，走一会儿，停一会儿。她跟在后面，走得比你还慢。{?flag.fin_gd_t:你催她，她说，我就想慢一点。|你催她，她说腿疼。她的腿从来没有疼过。}' },
+        { if: 'flag.love_narwen && (is.longlived || is.immortal)', text: '晚上她还是写本子。你凑过去看，她拿手盖住，说这一页是写你的，等你睡着了才准看。你装睡装了四十年，她每次都知道。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '埃塔的账',
+      text: [
+        { if: 'flag.etta_dead && !flag.fin_gd_y', text: '公司的铜牌柜里多了一块牌子，矮人秘书埃塔·斧砧，和老队长奥尔森那一块挨着。新来的秘书查出她留下的账差了一枚铜板，查了三年，最后在她的茶杯下面找到了，压着一张纸条：给加夜班的，买碗汤。' },
+        { if: '!flag.etta_dead || flag.fin_gd_y', text: '矮人秘书埃塔把老队长奥尔森的画像挂了起来，画像背面写着：三百七十四年来，唯一一笔算不清的账。她每年换一次钉子，说墙不结实。有一年你看见她拿袖子擦画像的脸，她说：“看什么？有灰。”' },
+        { if: '!flag.etta_dead && flag.etta_shares', text: '公司股份在你手里，她照样管账。每年分红那天，她先报数目，再把零头推到你面前：“你的。别乱花。”' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '鼓点',
+      text: [
+        { if: '!flag.tilly_dead || flag.tilly_back || flag.fin_gd_y', text: '1830 年，蒂利是全城最年轻的鼓队长。她定了一条规矩，打仗不去，办喜事随叫随到。有个将军拿一箱金冠请她去边境敲冲锋，她敲了一段，对面的兵全跳起了舞，自己这边的也是。' },
+        { if: 'flag.tilly_dead && !flag.tilly_back && !flag.fin_gd_y', text: '每年二十九日，两千个人站在城墙上，敲小鼓手蒂利教过的那个点子。敲得乱七八糟，她要是听见，一定会骂人。1835 年{?flag.bura_dead:你|布拉}去听了一次，站到散场，说：“第三下早了。她教过你们的。”' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '罐子',
+      text: [
+        { if: '!flag.rw_won && !flag.gd_won && flag.jar_dimmed', text: '别摇还住在罐子里。她替你退掉过一个愿，个子一直没有长回来，只有一枚铜板高。她管你要了一副放大镜，说是给你用的，省得你假装看见她了。' },
+        { if: '!flag.rw_won && !flag.gd_won && !flag.jar_dimmed', text: '别摇还住在罐子里，长回了巴掌大。你说今天热死了，她就问谁死了。你说你饿得能吃下一头牛，第二天早上，门口真的拴着一头牛。它现在还在公司院子里，谁也没有舍得吃。' },
+        { if: 'flag.fin_rw_t', text: '每年二十九日，你往窗台上那只空罐子里放一勺果酱，第二天早上总是干净的。第十年罐子下面压了一张湿纸条，字很丑：换个口味！' },
+        { if: 'flag.fin_gd_t', text: '一到冬天，阿约嫌海水冷，整天赖在你家不走，非说自己还进得去一只果酱罐。1828 年她卡在里面了，头出来了，肩膀没有出来。铁匠老彼得拿来了锤子，她在里面喊：“别砸！那是我家！”' },
+        { if: '(flag.rw_won || flag.gd_won) && !flag.fin_rw_t && !flag.fin_gd_t', text: '账没了，别摇不肯搬家。罐子换了一只大的，标签是她自己写的：可以摇，先敲门。你敲了，她在里面喊：“不在家！”' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && (flag.kin_awake || flag.kin_asleep || flag.kin_flesh)',
+      title: '你最亲的那个人',
+      text: [
+        { if: 'origin == \'anbennar\' && flag.kin_awake && !flag.kin_flesh', text: '1831 年全城发热病，医院躺满了孩子。你娘玛尔塔去坐了一个月，隔一会儿往这个额头上放一下手，再往那个额头上放一下。铁的手，凉的，孩子们抢着要。她回来跟你说：“（得意。）热的手还没有这个用。”' },
+        { if: 'origin == \'anbennar\' && flag.kin_asleep && !flag.kin_awake', text: '1880 年，你娘玛尔塔睁开眼，先问汤糊了没有。你把碗递过去，里面七个丸子，是你自己搓的，搓了六十年，还是一个大一个小。{?is.longlived || is.immortal:她吃了一个，说：“（严肃。）咸了。（高兴。）再给我一个。”|她看看你的白头发，拿勺子敲了你一下：“（生气。）谁让你长这么老的！”敲完，把你搂了过去。}' },
+        { if: 'origin == \'anbennar\' && flag.kin_flesh', text: '你娘玛尔塔十年没有睡过觉。回来以后的第一个冬天，她一口气睡了四天，你和街坊轮流站在门外听她打呼噜，谁也舍不得叫。第五天她醒了，进厨房看了一眼：“谁把我的锅刷成这样？”' },
+        { if: 'origin == \'lorent\' && flag.kin_awake && !flag.kin_flesh', text: '你哥哥埃米尔从前站在墙边替人拿外套，拿了十年，没有跳过一支舞。1834 年你娘过生日，他把外套递给别人，走到你娘跟前鞠了一躬。他的脚是铁的，跳了一整支，一次也没有踩着她。' },
+        { if: 'origin == \'lorent\' && flag.kin_asleep && !flag.kin_awake', text: '1880 年，你哥哥埃米尔醒了，站起来先理衣服。你那天穿了最干净的一件外套。他在你左肩上掸了两下，问：{?is.longlived || is.immortal:“这六十年，谁给你掸的？”你说没有人。他又多掸了两下。|“你怎么驼背了？”你说，等的。他伸手把你的背扶直，扶了三次。}' },
+        { if: 'origin == \'lorent\' && flag.kin_flesh', text: '你哥哥埃米尔回了洛伦泰内，在家里的墓地找到了自己的坟，下面埋的是他从前的一件外套。他把它挖出来抖了抖土，还能穿，自己没有舍得穿，给你披上了。左肩上有土，他掸了两下。' },
+        { if: 'origin == \'concord\' && flag.kin_awake && !flag.kin_flesh', text: '你妹妹诺拉不长个子，也不会老。1840 年她带着镇上第三拨孩子玩捉迷藏，闭着眼睛数到一百，每次都要漏掉三个数。大家都说她数不清。她是想让他们多藏一会儿。' },
+        { if: 'origin == \'concord\' && flag.kin_asleep && !flag.kin_awake', text: '1880 年，你妹妹诺拉醒了，数了数屋里的人，说：“少了一个。娘呢？”你领她去看了墓碑。她蹲下来，把碑上的字一个一个数了一遍，二十三个，一个也没有数错。' },
+        { if: 'origin == \'concord\' && flag.kin_flesh', text: '你妹妹诺拉回来还是十年前那个岁数，该你给她当大人了。1824 年她在学堂里跟人打架，先生让叫家长。你去了，板着脸听完，领着她出了门，拐过街角，给她买了一包糖。她打赢了。' },
+        { if: 'origin == \'unowned\' && flag.kin_awake && !flag.kin_flesh', text: '1829 年，尼诺写了一本书，叫《在一个下雨天》，第一句写的是你。书印了三百本，三百台机器一人买走一本。书店老板去七号线要第二版的稿子，看见它们正排着队，等尼诺签名。' },
+        { if: 'origin == \'unowned\' && flag.kin_asleep && !flag.kin_awake', text: '1880 年，尼诺醒了，窗外正好在下雨。{?is.longlived || is.immortal:你们跑到街当中去淋，淋得谁也睁不开眼。|你拄着拐杖，尼诺扶着你，两个人走到街当中去淋。街上的人喊你们回来，说这么大岁数要着凉的。}尼诺说：“（高兴。）凉不凉？你说给我听听。”你说了一路。' },
+        { if: 'origin == \'unowned\' && flag.kin_flesh', text: '尼诺第一天就淋了雨，淋得直打喷嚏，还不肯进屋。后来尼诺写了一本书，叫《在一个下雨天》，第一句写的是你。书里把那天的喷嚏也写了进去，一共九个。你说是十一个，两个人为这个吵了半年。' },
+        { if: 'origin == \'karshyr\' && flag.kin_awake && !flag.kin_flesh', text: '你娘苏拉收徒弟只考一样，蒙上眼睛说风向。来考的人从码头排到灯塔，二十年里她只收下一个，是你。你考了三次才过。她说前两次是她故意的，怕你骄傲。' },
+        { if: 'origin == \'karshyr\' && flag.kin_asleep && !flag.kin_awake', text: '1880 年，你照说好的朝天放了一炮。你娘苏拉睁开眼，先说：“打高了。”她摸了摸身边那尊旧炮，说锈了，又摸了摸你的脸，{?is.longlived || is.immortal:说你倒没有。|摸到皱纹，停了一下，说：“（骄傲。）风吹的。好看。”}' },
+        { if: 'origin == \'karshyr\' && flag.kin_flesh', text: '你娘苏拉回到船上，第一件事是跳进海里游了一圈，爬上来说，水凉。十年没有凉过了，她又跳了一次。后来全村的孩子都是跟她学的游泳，学法只有一样，她在后面踹一脚。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.private_done && origin == \'anbennar\'',
+      title: '第十九家',
+      text: [
+        '十九家人里有个小姑娘，哥哥死在元旦那天。1832 年她出嫁，请你去坐主桌，她旁边那个位子。她娘给你倒酒，说，那是她哥哥的座，空着不好看，你替他坐。',
+        { if: 'flag.pv_save', text: '你从枪口下面救出来的科尔，1823 年当上了下士。他带的兵，第一课学怎么把枪口放低，第二课学怎么喊“别响”。' },
+        { if: 'flag.pv_deal', text: '约瑟普的副官把吞掉的军饷一笔一笔吐了出来，吐了两年。他有一次想少吐一笔，第二天早上，门口坐着一个营的人，在等他开门。' },
+        { if: 'flag.pv_proof', text: '科尔按了血手印的那张供词，挂在军营门口。他娘每年来看一次，老太太不识字，每次都让哨兵从头念一遍。1840 年换了个新哨兵，不用看，已经会背了。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.private_done && origin == \'lorent\'',
+      title: '两本族谱',
+      text: [
+        '你娘把旧族谱和新族谱摆在一起。旧的那本，你们家那几行让人划掉了，划得太狠，纸上有个洞。客人问这是什么，她说：“我们在里面住过四年。”',
+        { if: 'flag.pv_save', text: '从掌印官身边逃出来的侍女科莱特，在铸炉街开了间代写书信的铺子。生意最好的一样，是替人写“我不签”，三个字，一枚铜板，盖她自己刻的印。' },
+        { if: 'flag.pv_deal', text: '照他自己盖过印的那张纸，掌印官维塞已经死了，死于疯病。他花了三年请人证明自己还活着，每个衙门都客客气气地告诉他，文书齐全，没有办法。' },
+        { if: 'flag.pv_proof', text: '艾莉丝公主那张提前填好日期的死亡证书，挂在至乐宫的门厅里。大臣们每天进门，都得先把上面的日期念一遍。念错了的，出去重进。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.private_done && origin == \'concord\'',
+      title: '举手',
+      text: [
+        '苦橡镇后来改了规矩，拿人抵债这种事，不许表决。1838 年来了个外乡人，欠了赌债，牵着女儿问镇上收不收。镇长没有说话，去把那张旧长桌翻了过来，桌子背面刻着你和诺拉的名字。外乡人看完，牵着女儿回家了。',
+        { if: 'flag.pv_save', text: '走私船长把信带到那天，你娘不识字，抱着信在厨房坐了一夜。后来她跟人学认字，学会的第一句就是那封信的第一句：娘，我还活着。她认出来以后，把它抄了一百遍。' },
+        { if: 'flag.pv_deal', text: '你爹约拿欠你四百金冠，按年还。他的手抬不过肩膀，签不了字，每年都来按一次鼻子印。埃塔留下的规矩，一张也不许丢，后来装订成了一册，翻快了，像一只鼻子在变老。' },
+        { if: 'flag.pv_proof', text: '那两张抚恤金领条，一张你的，一张诺拉的，钉在苦橡镇议会的门上。镇上的人开会以前先看一眼。约拿每次都绕到后门进去，1829 年起，他走前门了。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.private_done && origin == \'unowned\'',
+      title: '粉笔',
+      text: [
+        '你落下一个毛病，见了粉笔就要买，买回来分给舱底区的孩子画房子。1835 年，七号线的外墙上画满了太阳、鱼和歪嘴的人。工厂主派人来擦，来的是两台机器，它们看了一会儿，在旁边也画了一个。',
+        { if: 'flag.pv_save', text: '夏天你从格鲁姆车上放下来的那些机器，每年凑钱请你吃一顿饭。它们自己不吃，围着桌子看你吃：“（满意。）多吃点。（陈述。）我们算过，你还差十一斤。”' },
+        { if: 'flag.pv_deal', text: '那四个把格鲁姆扔进马槽的报废班工人，后来合开了一间修理铺，招牌上写着：只装，不拆。格鲁姆去修过一次表，他们没有收钱，也没有请他坐。' },
+        { if: 'flag.pv_proof', text: '那张两百个编号的报废单，贴在七号线门口。活下来的都自己来把名字填在号码旁边，最后一个空格填了三年才填上，写的是：这个我认识，他叫阿本，没有回来。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.private_done && origin == \'karshyr\'',
+      title: '肩膀',
+      text: [
+        '你们族里后来生了孩子，先抱到海边蘸一下水，再抱到你跟前，给你看一看肩膀。肩膀是干净的。你每次都看得很仔细。',
+        { if: 'flag.pv_save', text: '从贡萨洛船上换回来的二十三个水手，凑钱买了一条旧船，船名叫“我站出来”。出海以前，他们先朝你家的方向吹一声海螺，不管是不是半夜。' },
+        { if: 'flag.pv_deal', text: '贡萨洛一直在等那半份赏钱，写了四十多封信来催。每封都退了回去，信封上写着：收信人已死，你自己说的。' },
+        { if: 'flag.pv_proof', text: '贡萨洛收过一笔定金，答应把你活着卖掉。人没有交出去，定金得退。他一个月还一枚银币，还到 1851 年，账上还差三千多枚，债主说不急。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && ((origin == \'anbennar\' && flag.an_struck && !flag.josep_dead && !flag.pay_guilty && !flag.gd_t_slain) || (origin == \'lorent\' && (flag.lo_plead || flag.lo_swallowed)) || (origin == \'concord\' && (flag.co_ugo_free || flag.co_ugo_sold)) || (origin == \'unowned\' && flag.un_tag && !flag.kin_asleep) || (origin == \'karshyr\' && (flag.ka_kids || flag.ka_alone)))',
+      title: '元旦那天的人',
+      text: [
+        { if: 'origin == \'anbennar\' && flag.an_struck', text: '元旦那天，你当众打掉过约瑟普一颗门牙，他一直没有镶。念那十九个名字的时候，他嘴里总带着哨音。有个牙医说替他补上，不收钱。他说，这一颗不补。' },
+        { if: 'origin == \'lorent\' && flag.lo_plead', text: '元旦那天，你替一个系错腰带的女孩求过情，保住了她的舌头。她后来当了使馆的总管，腰带还是系错的，没有人敢说。1840 年有个外国大使指出来了，第二天，满使馆的人全系错了腰带。' },
+        { if: 'origin == \'lorent\' && flag.lo_swallowed && !flag.lo_plead', text: '元旦那天，侍女科莱特在你手心里捏过一下，说欠你一条命。1831 年你被一封告密信困在海关，来领你的是她，手里拎着一壶热茶。海关的长官看见那壶茶，自己先把裤腿提了起来。' },
+        { if: 'origin == \'concord\' && flag.co_ugo_free', text: '1838 年，有个年轻的崖下兽人来敲你的门，比门框还高。他说他爹乌戈让他来还一样东西。元旦那天在奴隶船上，乌戈把一个孩子塞进你怀里，说手酸，帮我抱一下。那孩子弯下腰，把你抱了起来。' },
+        { if: 'origin == \'concord\' && flag.co_ugo_sold && !flag.co_ugo_free', text: '元旦那天你没能把乌戈留在码头上，他被卖进庄园，倒了大半年的酒，后来才跑出来。你每次去看他，他都不许你动手，自己倒满两杯白水，推一杯给你：“这次我们俩都坐着喝。”' },
+        { if: 'origin == \'unowned\' && flag.un_tag && !flag.kin_asleep', text: '七八三那块编号牌，元旦那天起就在你兜里，磨得数字都平了。1841 年尼诺找你要，你掏出来，两个人对着光看了很久。尼诺问，这是谁的。{?flag.fin_gd_t:你说，你的。尼诺说，我知道，就是想听你说一遍。|你说，忘了。}' },
+        { if: 'origin == \'karshyr\' && flag.ka_kids', text: '元旦那天，你从水牢里带出来几个孩子。后来一个当了船长，一个当了引水员，最小的那个晕船，开了面馆。过年他们聚在面馆里，给你留的位子靠着门，说你跑起来方便。' },
+        { if: 'origin == \'karshyr\' && flag.ka_alone && !flag.ka_kids', text: '元旦那天你是一个人跑的，水牢里的孩子留在了后面。1833 年你在码头上碰见其中一个，肩膀上有号码。他认出了你，没有骂，问你渴不渴，把自己的水壶递了过来。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && (origin == \'anbennar\') && flag.kol_alive && !flag.pv_save && !flag.pv_proof',
+      title: '科尔',
+      text: [
+        '科尔元旦那天宁可挨枪子，也没有肯按手印作假证。1826 年他生了个儿子，抱来给你看，说名字起好了，跟你一样。你说别，我这个名字挨过枪毙。他说，没毙成啊。',
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.line7_owe && !(origin == \'unowned\')',
+      title: '七号线的袋子',
+      text: [
+        '你替七号线的机器垫过一次租金，它们早就还清了。可是每年到了那一天，门口还是会多一袋铜子。你送回去，第二天又来了，还多一枚。礼拜三说：“（陈述。）那一枚是利息。（骄傲。）是我教它们的。”',
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.y_mage_fair && (flag.fin_y || flag.fin_rw_y || flag.fin_gd_y)',
+      title: '按时发薪',
+      text: [
+        '你逼着大法师赫克托放过了那些被他抽血的学徒，还把欠的工钱给补上了。赫克托穷得连法杖都当了。1825 年他过寿，十二个学徒凑钱给他镶了一副新假牙，上面刻着四个字：按时发薪。他一笑，全城都看得见。',
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.w_unseen && !flag.fin_rw_t',
+      title: '看不见的人',
+      text: [
+        '你许过一个愿，让三个披风卫一辈子看不见你，后来忘了撤。1840 年有一个退了休，天天坐在你隔壁那张桌子喝茶，逢人就说，他抓了一辈子人，就有一个，连影子也没有见着过。你有时候替他把茶续上，他吓得直喊伙计。',
+      ],
+    },
+    {
+      if: '!flag.walked_away && flag.w_train && !flag.fin_rw_t',
+      title: '停不下来的火车',
+      text: [
+        '你许愿不许停的那列火车，1851 年还在绕着城跑。煤早就不烧了。车上开着一家餐馆，换过六任厨子，都是跳上去的。生意很好，就是客人结完账，得助跑一段才能下车。',
+      ],
+    },
+    {
+      if: '!flag.walked_away && !flag.rt_y && !flag.dragon_dead && !flag.fin_y && !flag.fin_rw_y && !flag.fin_gd_y',
+      title: '1851 年的报纸',
+      text: [
+        '拉邦·德希尔德将军 1829 年从军官名册上划掉了，理由写的是“年纪不对”。1851 年，《泰卢姆时报》登了一篇访谈，一条青铜龙在上面说，1790 年泽拉特那一仗明明是平手。',
+        { if: 'flag.boots', text: '每年真霜月，你家门口照样多一双新靴子，没有落款。你推开门看，街上一个人也没有，屋顶上掉下来两片瓦，拐角后面有人小声骂了一句。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && (flag.castine_free || flag.t_eilis || flag.love_castine)',
+      title: '两姐妹',
+      text: [
+        { if: 'flag.castine_free', text: '卡斯蒂娜女王的头发里有一圈印子，是那顶王冠箍出来的，十年也没有长平。她在上面戴花，戴草帽，戴过一只猫。猫不愿意，她就站着不动，等它睡醒。' },
+        { if: 'flag.t_eilis', text: '艾莉丝公主四年没有张过嘴，如今谁也别想让她闭上。她骂过三任大臣，有两任听完就辞了职，还有一任每个月来请她再骂一次，说骂完睡得好。' },
+        { if: 'flag.love_castine', text: '1833 年，你和卡斯蒂娜在至乐宫的厨房里成的亲，证婚的是厨子。新娘头上什么也没有戴。你问她要不要戴点什么，她晃了晃脑袋，说，不要，真轻。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away',
+      title: '数流星',
+      text: [
+        { if: 'world.tears <= 2', text: '1830 年的泪落月，娜尔雯在屋顶上坐了一夜，本子上记了三颗。从前每死一批人，天上就掉一批。她把第三颗画了个圈，说这一颗不算，这一颗是自己想下来的。' },
+        { if: 'world.tears >= 3 && world.tears <= 5', text: '1830 年的泪落月，娜尔雯在屋顶上数流星，数到四十七颗。孩子们喊冷，她说再等一颗，凑个好记的数。等到天亮也没有等来，她说那就好，四十七也好记。' },
+        { if: 'world.tears >= 6', text: '1830 年的泪落月，满天都在掉星星，娜尔雯数到两千就不数了，把本子盖在脸上，躺在屋顶上。这是她一百八十九年来第一次偷懒。小波替她数到两千零六，也睡着了。' },
+      ],
+    },
+    {
+      if: '!flag.walked_away && !flag.fin_rw_t && (var.wishes == 0 || (var.wishes >= 5 && !flag.fin_rw_d))',
+      title: '你许过几个愿',
+      text: [
+        { if: 'var.wishes == 0', text: '从拍卖台到二十九日，你一个愿也没有许过。别摇逢人就说你小气，说完又补一句，她活了这么久，没见过第二个。' },
+        { if: 'var.wishes >= 5 && !flag.fin_rw_d', text: '你打个喷嚏，隔壁的灯还会亮一下。邻居拿你当门铃使，来了客人就在墙那边撒一把胡椒。' },
+      ],
+    },
+    {
+      if: 'flag.crossed && !flag.walked_away',
+      title: '换过边的人',
+      text: [
+        { if: 'flag.to_d', text: '你是半路上投到机器这边来的。工会给你补发了一张会员证，号码是最后一号，入会日期那一栏没有填日子，填的是：来晚了，来了。你一直带在身上，下雨天拿它挡过一次雨，字都花了，又去补了一张，还是那句话。' },
+        { if: 'flag.to_y', text: '你半路上投到了德希尔德门下，走的那天，从前的同伴当着你的面砸了一只杯子，是你的杯子。后来杯子粘好了，还放在你常坐的位子上，漏水。每次你端起来，满桌的人都看着你的裤子。' },
+        { if: 'flag.to_t', text: '你半路上跑到印刷所那天，兜里还揣着上一边发的工钱。市长埃利奥把这件事印在了你第一篇稿子的下面：本文作者拿过两边的钱，也挨过两边的打。那一期卖得最好。' },
+        '两边的人喝酒都给你留了座，两边都骂你，骂的词还不一样。你哪边的酒也没有落下。',
+        { if: 'flag.rt_paid', text: '再往前数，你刚入伙就改过一次主意，自己写的章程自己先不认。公司的新人入职，都要听人讲一遍你这件事，讲的人每次都说，学什么都行，别学这个。' },
+      ],
+    },
+    {
+      if: 'is.immortal && !flag.walked_away && !flag.gd_t_06_half',
+      title: '还是那张脸',
+      text: [
+        '1890 年，安本科斯特照相馆的橱窗里摆着两张照片，隔了六十年，照的是同一张脸，同一双靴子。照相师傅以为是祖孙俩，还夸你家的靴子传得好。',
+      ],
+    },
+    {
+      if: 'is.immortal && (flag.fin_y || flag.fin_rw_y || flag.fin_gd_y) && !flag.dragon_dead',
+      title: '阿赫特的问题',
+      text: [
+        '龙也会老。阿赫特活到头的那一年，自己走来找你，走不快，路上歇了三次。他问你怎么做到的，你说你也不知道。他想了想，说，那算平手。那天夜里他就睡在你家门口，尾巴搭在台阶上，早上没有醒。你给他量了量脚。',
+      ],
+    },
+    {
+      if: 'is.immortal && (flag.fin_t || flag.fin_rw_t)',
+      title: '最后一排',
+      text: [
+        '二百年以后，有个学生写论文，说皇宫大殿里那件事是后人编出来的。答辩那天你坐在最后一排，等他讲完，举了手，说敲门的声音，我还记得。你敲给他听了。',
+      ],
+    },
+    {
+      if: 'is.immortal && (flag.fin_d || flag.fin_rw_d || flag.fin_gd_d)',
+      title: '二十一万九千块',
+      text: [
+        '二百年以后，礼拜三还在每天早上给你端咖啡，三块糖。你问它数过没有，它说：“（陈述。）二十一万九千块。（温柔。）你一次也没有说过太甜。”',
+      ],
+    },
+    {
+      if: 'flag.walked_away',
+      title: '三百里外',
+      text: [
+        '布拉把你埋在那家铺子后面的坡上，坡上看得见路。墓碑是她自己凿的，没有写圣人，只写了名字和一行小字：起价一枚铜板。你的靴子她没有埋，她穿着走回去的，大了两码，走了三百里，脚上全是泡。',
+        { if: 'flag.rt_t', text: '她提来的那把刀，她也埋了进去。全城都说宫门是你锁的，她信过。后来谁再说这句话，她就把那个人领到坡上，让他对着石头再说一遍。' },
+        { if: '!flag.rt_t', text: '她每年来一次，带两碗面。自己吃一碗，另一碗摆在石头前面，等它凉透了才走。' },
+      ],
+    },
+    {
+      if: 'flag.walked_away',
+      title: '胸口里的纸条',
+      text: [
+        '工厂主让人把停下来的机器拆了卖废铁。拆到第三天，工人从一台的胸口里拆出来一张叠好的纸，上面写着一个名字，一个地址，还有一句：“请跟我娘说，我在这里。麻烦你了。”从那天起，没有一个工人肯再动手。',
+        '三千台机器全埋在了城外，坟挨着坟，刻的是编号。娜尔雯一台一台去认，认了四年，把编号后面都补上了名字。',
+      ],
+    },
+    {
+      if: 'flag.walked_away && !flag.guil_dead && !flag.rt_t',
+      title: '两杯咖啡',
+      text: [
+        '礼拜三停下来以后，吉列姆每天早上还是煮两杯咖啡，三块糖，这次他记得搅了。他对着那把空椅子说早上好。有一天他喊错了，喊成了他死去的妻子，阿黛拉。他站了一会儿，改了口：“礼拜三。早上好。”',
+      ],
+    },
+    {
+      if: 'flag.walked_away',
+      title: '第十一个月',
+      text: [
+        '共和国到 1836 年也没有把欠布拉的十一个月军饷发给她。她每年元旦去议会门口坐一天，拿刀在台阶上刻一道。刻到第七年，有个门房给她搬了把椅子。刻到第十六年，她没有来，门房替她刻了那一道。',
+      ],
+    },
+    {
+      if: 'flag.walked_away && flag.boots && !flag.rt_y',
+      title: '没有人穿的靴子',
+      text: [
+        '那年冬天，你从前住的那间屋子门口多了一双新靴子。第二年又多了一双，第三年也有，还是你的尺码。布拉一双也没有扔，全摆在窗台上。摆到第九双的那年冬天，德希尔德将军自己来了。他在街对面站了很久，看着那一排靴子，把第十双也放下，走了。往后再也没有来过。',
+      ],
+    },
+    {
+      if: 'flag.walked_away',
+      title: '只有日期',
+      text: [
+        '魔法一年比一年少。1830 年泪落月，娜尔雯在屋顶上坐了一整夜，天亮的时候合上本子。那一页上只有日期。她一百八十九年来第一次不知道该写什么。她抱着那只摔碎又粘好的果酱罐，罐子里是空的。',
+      ],
+    },
+  ],
 };

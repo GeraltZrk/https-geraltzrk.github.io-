@@ -1,1184 +1,612 @@
-// s1820 / enemies.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1820《泪尽》敌人。数值按四人小队定，首领都有一个范围技和一个充能技。
 export const ENEMIES = {
- "lianne_warmage": {
-  "id": "lianne_warmage",
-  "name": "莉安娜·西尔·加贝莱尔",
-  "en": "Lianne síl Gabelaire",
-  "type": "humanoid",
-  "level": 4,
-  "desc": "她原是魔杖贵族出身的战斗法师，后来被清洗了，肩膀里还嵌着三粒寇拉希，也就是黑魔晶。今天她施不了法，只能拿军刀指着配给车，嘴比手里的刀还快。",
-  "hp": 150,
-  "ac": 15,
-  "init": 2,
-  "saves": {
-   "str": 2,
-   "dex": 2,
-   "con": 3,
-   "int": 4,
-   "wis": 2,
-   "cha": 4
+  jailer: {
+    id: 'jailer',
+    name: '狱卒',
+    type: 'humanoid',
+    level: 1,
+    desc: '治安军大牢的狱卒，腰上挂着一大串钥匙，肚子饿，心情差。今天这根绞绳是他自己打的结，他很得意。',
+    hp: 7,
+    ac: 10,
+    init: 0,
+    saves: { str: 1, dex: 0, con: 1, int: 0, wis: 0, cha: 0 },
+    ai: 'brute',
+    xp: 25,
+    attacks: [{ name: '钥匙串', hit: 2, dmg: '1d4+1', type: 'bludgeoning', weight: 3, text: '{name}抡起那串钥匙，照脑门砸下来。' }],
   },
-  "xp": 450,
-  "ai": "cunning",
-  "traits": {
-   "boss": true
+  house_guard: {
+    id: 'house_guard',
+    name: '掌印官的门客',
+    type: 'humanoid',
+    level: 1,
+    desc: '掌印官维塞养的门客，专替他收拾说错话的人。话少，手稳，走路没有声音，白手套一天换三副。',
+    hp: 11,
+    ac: 12,
+    init: 1,
+    saves: { str: 1, dex: 1, con: 1, int: 0, wis: 0, cha: 1 },
+    ai: 'brute',
+    xp: 50,
+    attacks: [
+      { name: '细剑', hit: 4, dmg: '1d6', type: 'piercing', weight: 3 },
+      { name: '擦剑', buff: { cond: 'emboldened', turns: 1 }, uses: 1, text: '{name}拿白手套把剑上的血擦干净，又往前走了一步。' },
+    ],
   },
-  "condImmune": [
-   "frightened"
-  ],
-  "attacks": [
-   {
-    "name": "军刀",
-    "hit": 6,
-    "dmg": "1d8+3",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "魔杖枪",
-    "hit": 6,
-    "dmg": "2d10+3",
-    "type": "force",
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 6,
-    "text": "{name}把枪托抵在肩上，那根枪管原来是一支磨短了的魔杖。"
-   },
-   {
-    "name": "摔魔晶",
-    "dmg": "3d6",
-    "type": "force",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 13,
-      "half": true
-     }
-    },
-    "recharge": 6,
-    "minRound": 3,
-    "text": "{name}从车上抓起一块配给魔晶，狠狠砸在你们脚边。"
-   },
-   {
-    "name": "谁也不许退",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 1,
-    "text": "“谁也不许退！”{name}连头都没回。她知道身后的人一个也没退。"
-   }
-  ]
- },
- "blood_baron": {
-  "id": "blood_baron",
-  "name": "“大夫”",
-  "en": "\"The Doctor\", Blood Baron",
-  "type": "humanoid",
-  "level": 6,
-  "desc": "他是血爵，管着卡斯托纳斯地窖里的放血房。他系着白围裙，戴着袖套，耳朵上别着一支铅笔，记起账来谁也没他清楚。",
-  "hp": 240,
-  "ac": 14,
-  "init": 2,
-  "saves": {
-   "str": 2,
-   "dex": 3,
-   "con": 3,
-   "int": 4,
-   "wis": 3,
-   "cha": 2
+  deckhand: {
+    id: 'deckhand',
+    name: '走私船的水手',
+    type: 'humanoid',
+    level: 1,
+    desc: '走私船上的水手，拿着钩货的铁钩。船长答应他，把舱门钉死，今晚多发一瓶酒。',
+    hp: 8,
+    ac: 11,
+    init: 1,
+    saves: { str: 1, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
+    ai: 'brute',
+    xp: 25,
+    attacks: [{ name: '货钩', hit: 3, dmg: '1d4+1', type: 'piercing', weight: 3 }],
   },
-  "xp": 1050,
-  "ai": "cunning",
-  "traits": {
-   "boss": true
+  lion_marine: {
+    id: 'lion_marine',
+    name: '狮军团的水兵',
+    type: 'humanoid',
+    level: 1,
+    desc: '布西拉尔殖民官贡萨洛船上的水兵，制服是新发的，晕船。靴子上的铜扣擦得很亮，因为贡萨洛每天要查。',
+    hp: 5,
+    ac: 10,
+    init: 1,
+    saves: { str: 1, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
+    ai: 'brute',
+    xp: 25,
+    attacks: [{ name: '刺刀', hit: 2, dmg: '1d4', type: 'piercing', weight: 3 }],
   },
-  "attacks": [
-   {
-    "name": "手术刀",
-    "hit": 7,
-    "dmg": "1d8+4",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "放血针",
-    "hit": 7,
-    "dmg": "1d6+3",
-    "type": "piercing",
-    "apply": {
-     "cond": "bleeding",
-     "turns": 3,
-     "save": {
-      "abil": "con",
-      "dc": 14
-     }
-    },
-    "recharge": 4,
-    "text": "{name}这一针扎得很准，他已经扎过几百次了。"
-   },
-   {
-    "name": "掀翻血罐",
-    "dmg": "3d6",
-    "type": "bludgeoning",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 14,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "prone",
-     "turns": 1
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}一脚踹翻了架子，一整排玻璃罐哗啦啦砸下来，淌得满地都是蓝的。"
-   },
-   {
-    "name": "一管蓝血",
-    "heal": "3d8+6",
-    "uses": 2,
-    "text": "{name}拔开一管蓝血的塞子，仰起头一口喝了下去。"
-   }
-  ]
- },
- "catcher_captain": {
-  "id": "catcher_captain",
-  "name": "追奴队队长",
-  "en": "Slave-Catcher Captain",
-  "type": "humanoid",
-  "level": 7,
-  "desc": "念悬赏单的就是他，马鞍上挂着一卷绳子和一本册子。他是按人头领钱的，死的不算数，所以他并不想打死谁。",
-  "hp": 320,
-  "ac": 15,
-  "init": 3,
-  "saves": {
-   "str": 4,
-   "dex": 3,
-   "con": 4,
-   "int": 1,
-   "wis": 3,
-   "cha": 2
+  night_rider: {
+    id: 'night_rider',
+    name: '夜巡骑兵',
+    type: 'humanoid',
+    level: 3,
+    desc: '治安军宵禁队的骑兵，马脖子上挂着一盏魔晶灯，专门照人的嘴。谁说话的时候灯亮了，就抓谁。',
+    hp: 44,
+    ac: 13,
+    init: 1,
+    saves: { str: 2, dex: 1, con: 2, int: 0, wis: 1, cha: 0 },
+    ai: 'brute',
+    xp: 100,
+    attacks: [
+      { name: '骑兵刀', hit: 6, dmg: '1d10+3', type: 'slashing', multi: 2, weight: 3 },
+      {
+        name: '纵马冲过来',
+        hit: 5,
+        dmg: '2d8+3',
+        type: 'bludgeoning',
+        uses: 1,
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 12 } },
+        text: '马蹄声一下子近了，灯光晃得人睁不开眼。',
+      },
+    ],
   },
-  "xp": 1500,
-  "ai": "cunning",
-  "traits": {
-   "boss": true
+  rose_rider: {
+    id: 'rose_rider',
+    name: '洛伦特使馆骑兵',
+    type: 'humanoid',
+    level: 5,
+    desc: '使馆派来追马车的骑兵，酒红色的披风，胸前别着红玻璃扣子。他们不喊口令，几个人的动作却分毫不差。',
+    hp: 40,
+    ac: 15,
+    init: 1,
+    saves: { str: 3, dex: 2, con: 3, int: 0, wis: 0, cha: 1 },
+    condImmune: ['frightened'],
+    ai: 'brute',
+    xp: 250,
+    attacks: [
+      { name: '军刀', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3 },
+      { name: '并排冲锋', hit: 6, dmg: '3d6+3', type: 'piercing', uses: 1, apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, text: '{name}放平长枪，几匹马同时加速。' },
+    ],
   },
-  "attacks": [
-   {
-    "name": "马刀",
-    "hit": 8,
-    "dmg": "2d6+4",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "套索",
-    "hit": 8,
-    "dmg": "1d4+3",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "restrained",
-     "turns": 2,
-     "save": {
-      "abil": "str",
-      "dc": 15
-     }
-    },
-    "recharge": 4,
-    "text": "{name}的绳套呼的一声从头顶飞了过来。"
-   },
-   {
-    "name": "霰弹枪",
-    "dmg": "4d6",
-    "type": "piercing",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 15,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}端起霰弹枪，朝人群放了一枪。"
-   },
-   {
-    "name": "放狗",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 2,
-    "text": "{name}吹了一声口哨，那几条狗扑得更凶了。"
-   }
-  ]
- },
- "catch_hound": {
-  "id": "catch_hound",
-  "name": "猎奴犬",
-  "en": "Catch-Hound",
-  "type": "beast",
-  "level": 3,
-  "desc": "种植园养的大狗，脖子上套着带铁刺的项圈，只认气味，不认人。",
-  "hp": 30,
-  "ac": 13,
-  "init": 3,
-  "saves": {
-   "str": 3,
-   "dex": 3,
-   "con": 2,
-   "int": -4,
-   "wis": 1,
-   "cha": -2
+  scrap_crew: {
+    id: 'scrap_crew',
+    name: '报废班工人',
+    type: 'humanoid',
+    level: 1,
+    desc: '拿大钳子的，一天拆三台机器，手上没有轻重。拆到一半机器说疼，他会说，忍忍。',
+    hp: 8,
+    ac: 11,
+    init: 0,
+    saves: { str: 2, dex: 0, con: 2, int: -1, wis: 0, cha: 0 },
+    ai: 'brute',
+    xp: 35,
+    attacks: [
+      { name: '大铁钳', hit: 3, dmg: '1d4+1', type: 'bludgeoning', weight: 3 },
+      {
+        name: '夹住',
+        hit: 3,
+        dmg: '1d4',
+        type: 'bludgeoning',
+        recharge: 5,
+        apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 10 } },
+        text: '{name}张开铁钳，像夹一块废铁那样夹过来。',
+      },
+    ],
   },
-  "xp": 100,
-  "ai": "brute",
-  "traits": {
-   "packTactics": true
+  repo_man: {
+    id: 'repo_man',
+    name: '收债队',
+    type: 'humanoid',
+    level: 2,
+    desc: '赶着一辆铺软垫的囚车。他们不敢把你打坏，打坏了要从工钱里扣。',
+    hp: 17,
+    ac: 12,
+    init: 1,
+    saves: { str: 2, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
+    ai: 'cunning',
+    xp: 50,
+    attacks: [
+      { name: '包了棉花的棍子', hit: 5, dmg: '1d8+2', type: 'bludgeoning', weight: 3, text: '{name}一棍子敲下来，嘴里数着：“别打脸，脸贵。”' },
+      {
+        name: '套麻袋',
+        hit: 4,
+        dmg: '1d4',
+        type: 'bludgeoning',
+        recharge: 5,
+        apply: { cond: 'blinded', turns: 1, save: { abil: 'dex', dc: 11 } },
+        text: '{name}抖开一只麻袋，朝你头上罩下来。',
+      },
+    ],
   },
-  "attacks": [
-   {
-    "name": "咬",
-    "hit": 5,
-    "dmg": "1d8+3",
-    "type": "piercing",
-    "weight": 3
-   },
-   {
-    "name": "扑倒",
-    "hit": 5,
-    "dmg": "1d6+3",
-    "type": "piercing",
-    "apply": {
-     "cond": "prone",
-     "turns": 1,
-     "save": {
-      "abil": "str",
-      "dc": 12
-     }
-    },
-    "recharge": 4,
-    "text": "{name}猛地扑上来，两只前爪结结实实按在你胸口上。"
-   }
-  ]
- },
- "cloakman": {
-  "id": "cloakman",
-  "name": "披风卫",
-  "en": "Cloakman",
-  "type": "humanoid",
-  "level": 6,
-  "desc": "揭秘教会养的武装，灰披风搭在左肩上，剑脊上刻着分形的花纹。剑一挥起来，就有一股熨斗烧热了的气味。",
-  "hp": 90,
-  "ac": 16,
-  "init": 2,
-  "saves": {
-   "str": 3,
-   "dex": 2,
-   "con": 3,
-   "int": 1,
-   "wis": 3,
-   "cha": 1
+  cloak_novice: {
+    id: 'cloak_novice',
+    name: '披风卫见习',
+    type: 'humanoid',
+    level: 3,
+    desc: '揭秘教会刚放出来的年轻人，灰披风还是新的。剑上的咒没有背熟，念错一个字，火会烧到自己袖子上。',
+    hp: 38,
+    ac: 13,
+    init: 2,
+    saves: { str: 2, dex: 2, con: 1, int: 0, wis: 1, cha: 0 },
+    ai: 'cunning',
+    xp: 100,
+    attacks: [
+      { name: '细剑', hit: 6, dmg: '1d10+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '没背熟的剑咒', hit: 5, dmg: '2d8+4', type: 'force', recharge: 5, minRound: 2, text: '{name}念到一半卡住了，红着脸从头再念，剑还是亮了。' },
+    ],
   },
-  "xp": 450,
-  "ai": "cunning",
-  "attacks": [
-   {
-    "name": "咒刃",
-    "hit": 8,
-    "dmg": "2d6+4",
-    "type": "slashing",
-    "extra": {
-     "dmg": "1d8",
-     "type": "force"
-    },
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "封口令",
-    "hit": 8,
-    "dmg": "2d6",
-    "type": "psychic",
-    "apply": {
-     "cond": "dazed",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 14
-     }
-    },
-    "recharge": 4,
-    "text": "{name}念了一个词。你再张嘴时，什么声音也发不出来了。"
-   },
-   {
-    "name": "披风格挡",
-    "buff": {
-     "cond": "shielded",
-     "turns": 2
-    },
-    "recharge": 5,
-    "text": "{name}把披风往前一甩，挡在了身前。"
-   }
-  ]
- },
- "war_pattern_screamer": {
-  "id": "war_pattern_screamer",
-  "name": "四臂战争型",
-  "en": "Four-Armed War Pattern",
-  "type": "construct",
-  "level": 9,
-  "desc": "它胸口那颗芯核是醒着的，偏偏被接在了炉子上，所以一直在叫。可它到现在还在执行最后一道命令：守住炉门。",
-  "hp": 420,
-  "ac": 18,
-  "init": 1,
-  "saves": {
-   "str": 6,
-   "dex": 1,
-   "con": 6,
-   "int": 0,
-   "wis": 2,
-   "cha": -2
+  hall_echo: {
+    id: 'hall_echo',
+    name: '大殿残响',
+    type: 'undead',
+    level: 4,
+    desc: '几百只从墙里伸出来的手，全在往外推同一扇门。手不打算伤人，只是推得太用力。叫出一个死者的名字，有一只手会停下来听。',
+    hp: 125,
+    ac: 13,
+    init: 0,
+    saves: { str: 4, dex: -1, con: 3, int: -2, wis: 0, cha: 2 },
+    resist: ['bludgeoning', 'piercing', 'slashing'],
+    condImmune: ['prone', 'frightened', 'charmed', 'poisoned'],
+    ai: 'brute',
+    traits: { boss: true },
+    xp: 400,
+    attacks: [
+      { name: '推', hit: 6, dmg: '1d10+4', type: 'bludgeoning', multi: 3, weight: 3, text: '墙里的手一齐按上来，把你往门的方向推。' },
+      {
+        name: '一起推',
+        dmg: '3d8',
+        type: 'bludgeoning',
+        aoe: { save: { abil: 'str', dc: 13, half: true } },
+        recharge: 5,
+        minRound: 2,
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 13 } },
+        text: '墙上数到三，几百只手同时往前一推。',
+      },
+      { name: '敲门', dmg: '2d6', type: 'psychic', aoe: { save: { abil: 'wis', dc: 12, half: true } }, uses: 1, minRound: 3, text: '咚，咚，咚。每个人都觉得敲的是自己的后背。' },
+    ],
   },
-  "xp": 2700,
-  "ai": "brute",
-  "traits": {
-   "boss": true
+  josep_general: {
+    id: 'josep_general',
+    name: '约瑟普将军',
+    type: 'humanoid',
+    level: 4,
+    desc: '约瑟普·西尔·提鲁费尔德，治安军将军，元首的弟弟。枪快，嘴更快。旁边要是有人敲桌子，他会先愣一下，再把枪打偏。',
+    hp: 66,
+    ac: 15,
+    init: 3,
+    saves: { str: 2, dex: 3, con: 2, int: 0, wis: -1, cha: 2 },
+    ai: 'cunning',
+    traits: { boss: true },
+    xp: 450,
+    attacks: [
+      { name: '手枪', hit: 6, dmg: '1d10+3', type: 'piercing', multi: 2, weight: 3 },
+      {
+        name: '第二排，放',
+        dmg: '3d6',
+        type: 'piercing',
+        aoe: { save: { abil: 'dex', dc: 13, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}一挥手：“第二排，放！”他身后根本没有第二排，两边的窗户里却真的响了枪。',
+      },
+      {
+        name: '枪托',
+        hit: 6,
+        dmg: '2d6+3',
+        type: 'bludgeoning',
+        recharge: 4,
+        apply: { cond: 'stunned', turns: 1, save: { abil: 'con', dc: 13 } },
+        text: '{name}倒过枪来，照着下巴砸。他砸下巴很有准头。',
+      },
+    ],
   },
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "fire"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "attacks": [
-   {
-    "name": "四臂连打",
-    "hit": 9,
-    "dmg": "1d10+5",
-    "type": "bludgeoning",
-    "multi": 4,
-    "weight": 3
-   },
-   {
-    "name": "芯核尖鸣",
-    "dmg": "5d6",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "dazed",
-     "turns": 1
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}胸口的芯核尖叫了一声，比汽笛的调子还要高。"
-   },
-   {
-    "name": "过载",
-    "buff": {
-     "cond": "hasted",
-     "turns": 3
-    },
-    "uses": 1,
-    "text": "{name}的关节冒起烟来，动得反倒更快了，身上的铆钉一颗接一颗往外崩。"
-   }
-  ]
- },
- "enthralled_officer": {
-  "id": "enthralled_officer",
-  "name": "被大咒迷住的军官",
-  "en": "Enthralled Officer",
-  "type": "humanoid",
-  "level": 8,
-  "desc": "洛伦特旗舰上的军官，制服穿得一丝不苟，看人的眼神也很客气。他中了大咒，自己反对过什么，已经一点都不记得了。",
-  "hp": 130,
-  "ac": 16,
-  "init": 2,
-  "saves": {
-   "str": 3,
-   "dex": 2,
-   "con": 3,
-   "int": 1,
-   "wis": 0,
-   "cha": 2
+  dainuich_count: {
+    id: 'dainuich_count',
+    name: '威廉·戴纽奇',
+    type: 'undead',
+    level: 6,
+    desc: '马利安德的种植园主，吸血鬼。打架以前先擦嘴，擦完把手帕叠好放回兜里。太阳照到哪里，他哪里就冒烟。',
+    hp: 88,
+    ac: 15,
+    init: 4,
+    saves: { str: 3, dex: 5, con: 3, int: 2, wis: 2, cha: 5 },
+    resist: ['necrotic'],
+    vuln: ['radiant', 'fire'],
+    condImmune: ['charmed', 'frightened', 'poisoned'],
+    ai: 'cunning',
+    traits: { boss: true },
+    xp: 900,
+    attacks: [
+      { name: '餐刀', hit: 7, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3, text: '{name}用的是切肉的刀，手腕还照着餐桌上的规矩。' },
+      { name: '失陪一下', hit: 7, dmg: '3d6', type: 'necrotic', lifesteal: true, recharge: 4, minRound: 2, text: '{name}说声失陪，凑到你脖子旁边，出来的时候嘴角是红的。' },
+      {
+        name: '请坐',
+        dmg: '2d8',
+        type: 'psychic',
+        aoe: { save: { abil: 'wis', dc: 14, half: true } },
+        recharge: 5,
+        minRound: 2,
+        apply: { cond: 'slowed', turns: 1, save: { abil: 'wis', dc: 14 } },
+        text: '{name}抬手一按：“请坐。”屋里的人腿都软了一下，真有人坐了下去。',
+      },
+    ],
   },
-  "xp": 650,
-  "ai": "cunning",
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "attacks": [
-   {
-    "name": "军刀",
-    "hit": 8,
-    "dmg": "2d8+4",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "手枪",
-    "hit": 8,
-    "dmg": "2d10+4",
-    "type": "piercing",
-    "recharge": 4,
-    "text": "{name}抬起枪来时，嘴里还说了一声“失礼”。"
-   },
-   {
-    "name": "无人反对",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 1,
-    "text": "“无人反对。”{name}这么一说，旁边几个人也都跟着点点头。"
-   }
-  ]
- },
- "lion_legionary": {
-  "id": "lion_legionary",
-  "name": "狮军团卫兵",
-  "en": "Lion Legionary",
-  "type": "humanoid",
-  "level": 8,
-  "desc": "看守布西拉尔金库的卫兵，火驱枪擦得能照见人影，连军靴上的铜扣也一样亮。",
-  "hp": 120,
-  "ac": 17,
-  "init": 1,
-  "saves": {
-   "str": 4,
-   "dex": 2,
-   "con": 4,
-   "int": 0,
-   "wis": 2,
-   "cha": 1
+  listening_lion: {
+    id: 'listening_lion',
+    name: '听声石狮',
+    type: 'construct',
+    level: 6,
+    desc: '贾赫港金库的守门兽，石头做的，没有眼睛。它听见谁出声就咬谁，你站着不动不喘气，它能从你旁边走过去。',
+    hp: 75,
+    ac: 15,
+    init: 0,
+    saves: { str: 6, dex: 0, con: 5, int: -3, wis: 2, cha: -3 },
+    immune: ['poison', 'psychic'],
+    condImmune: ['blinded', 'charmed', 'frightened', 'poisoned', 'bleeding'],
+    ai: 'brute',
+    traits: { boss: true },
+    xp: 900,
+    attacks: [
+      { name: '咬出声的那个', hit: 7, dmg: '2d6+4', type: 'piercing', multi: 2, weight: 3, text: '{name}歪着头听了听，朝喘气最响的那个扑了过去。' },
+      { name: '吼', dmg: '3d6', type: 'thunder', aoe: { save: { abil: 'con', dc: 14, half: true } }, recharge: 5, minRound: 2, text: '{name}张开嘴，声音撞在金库的四面墙上，又撞回来一遍。' },
+      {
+        name: '按住',
+        hit: 7,
+        dmg: '2d8+4',
+        type: 'bludgeoning',
+        recharge: 4,
+        apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 15 } },
+        text: '{name}一只爪子把人按在地上，低下头，凑近了听他的心跳。',
+      },
+    ],
   },
-  "xp": 650,
-  "ai": "brute",
-  "attacks": [
-   {
-    "name": "刺刀",
-    "hit": 8,
-    "dmg": "2d8+4",
-    "type": "piercing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "火驱枪齐射",
-    "dmg": "3d8",
-    "type": "fire",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 15,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 6,
-    "text": "一整排枪口同时亮了一下。"
-   },
-   {
-    "name": "封门",
-    "buff": {
-     "cond": "shielded",
-     "turns": 1,
-     "all": true
-    },
-    "recharge": 5,
-    "text": "“封门！”他们肩膀挨着肩膀，站成了一堵墙。"
-   }
-  ]
- },
- "rival_captain": {
-  "id": "rival_captain",
-  "name": "准点公司的队长",
-  "en": "Captain of the Punctual Company",
-  "type": "humanoid",
-  "level": 9,
-  "desc": "这是一家从来不迟到的同行。队长把合同夹在胸甲里，开打之前要先念一遍条款，念完了还得看一眼怀表。",
-  "hp": 400,
-  "ac": 18,
-  "init": 4,
-  "saves": {
-   "str": 4,
-   "dex": 5,
-   "con": 4,
-   "int": 2,
-   "wis": 3,
-   "cha": 3
+  bura_rival: {
+    id: 'bura_rival',
+    name: '布拉·铁颌',
+    type: 'humanoid',
+    level: 6,
+    desc: '你的老战友，下巴装着黄铜铰链的女兽人。她不会手下留情，这是她自己说的，可是她每一刀都偏了一寸。',
+    hp: 150,
+    ac: 16,
+    init: 2,
+    saves: { str: 5, dex: 2, con: 4, int: -1, wis: 2, cha: 1 },
+    condImmune: ['frightened'],
+    ai: 'brute',
+    traits: { boss: true },
+    xp: 900,
+    attacks: [
+      { name: '偏了一寸的刀', hit: 8, dmg: '2d8+4', type: 'slashing', multi: 3, weight: 3, text: '{name}一刀劈下来，擦着你的耳朵过去，砍进了墙里。' },
+      { name: '连着三刀', dmg: '4d6', type: 'slashing', aoe: { save: { abil: 'dex', dc: 14, half: true } }, recharge: 5, minRound: 2, text: '{name}抡圆了刀往前走，谁挡在前面都得退三步。' },
+      { name: '铰链响了一声', buff: { cond: 'emboldened', turns: 2 }, uses: 1, text: '{name}的下巴咔嗒响了一声。认识她的人都知道，这表示她不想说话了。' },
+    ],
   },
-  "xp": 2700,
-  "ai": "cunning",
-  "traits": {
-   "boss": true
+  mill_foreman: {
+    id: 'mill_foreman',
+    name: '磨坊监工',
+    type: 'humanoid',
+    level: 7,
+    desc: '戴着蓝手套的大个子。他会从筐里抓起一颗芯核，看也不看，扔进炉子里炸你。',
+    hp: 130,
+    ac: 15,
+    init: 1,
+    saves: { str: 5, dex: 1, con: 5, int: 0, wis: 1, cha: 1 },
+    resist: ['fire'],
+    ai: 'cunning',
+    traits: { boss: true },
+    xp: 1350,
+    attacks: [
+      { name: '铁炉钩', hit: 8, dmg: '2d8+4', type: 'slashing', multi: 2, weight: 3 },
+      { name: '往火里扔一颗', dmg: '5d6', type: 'fire', aoe: { save: { abil: 'dex', dc: 15, half: true } }, recharge: 5, minRound: 2, text: '{name}抓起一颗芯核扔进炉膛。它喊了半句话，炉门就炸开了。' },
+      { name: '蓝药灌自己', heal: '3d8+4', uses: 1, text: '{name}咬掉瓶塞，把一瓶蓝药灌了下去，伤口上冒出一股甜味。' },
+    ],
   },
-  "condImmune": [
-   "frightened"
-  ],
-  "attacks": [
-   {
-    "name": "佩剑",
-    "hit": 9,
-    "dmg": "2d8+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "转轮枪三连",
-    "hit": 9,
-    "dmg": "2d4+4",
-    "type": "piercing",
-    "multi": 3,
-    "recharge": 4,
-    "text": "{name}拔出枪来连开三响，一响比一响准。"
-   },
-   {
-    "name": "火药罐",
-    "dmg": "5d6",
-    "type": "fire",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 16,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}抛过来一个冒着烟的罐子，正好落在合同上写明的那个位置。"
-   },
-   {
-    "name": "决斗架势",
-    "buff": {
-     "cond": "shielded",
-     "turns": 2
-    },
-    "recharge": 5,
-    "text": "{name}侧过身子，剑尖直直对着你的喉咙。"
-   },
-   {
-    "name": "按合同办",
-    "buff": {
-     "cond": "inspired",
-     "turns": 3,
-     "all": true
-    },
-    "uses": 1,
-    "text": "“第六条，第二款。”{name}只说了这么一句。那一款写的是什么，他手下的人全都知道。"
-   }
-  ]
- },
- "siphon_ram": {
-  "id": "siphon_ram",
-  "name": "抽气撞锤",
-  "en": "Siphon Ram",
-  "type": "construct",
-  "level": 10,
-  "desc": "这台机器架在“红利号”的船头，管子一直伸到天上，把妖精界的空气一舱一舱压成魔晶。图纸第三页上明明写着“秤”，接口却是反着装的。",
-  "hp": 450,
-  "ac": 18,
-  "init": 0,
-  "saves": {
-   "str": 7,
-   "dex": 0,
-   "con": 7,
-   "int": -5,
-   "wis": 0,
-   "cha": -5
+  bounty_hunter: {
+    id: 'bounty_hunter',
+    name: '看热闹的赏金猎人',
+    type: 'humanoid',
+    level: 7,
+    desc: '赏钱只有一枚铜板，他是自己掏路费来的，就想看看值一枚铜板的人长什么样。',
+    hp: 84,
+    ac: 15,
+    init: 3,
+    saves: { str: 2, dex: 4, con: 2, int: 1, wis: 2, cha: 1 },
+    ai: 'cunning',
+    xp: 450,
+    attacks: [
+      { name: '双筒短枪', hit: 6, dmg: '2d8+4', multi: 2, type: 'piercing', weight: 3 },
+      {
+        name: '套索',
+        hit: 6,
+        dmg: '1d8+3',
+        type: 'bludgeoning',
+        multi: 2,
+        recharge: 4,
+        apply: { cond: 'restrained', turns: 1, save: { abil: 'dex', dc: 14 } },
+        text: '{name}甩出套索，一边拽一边跟同行说：“别弄脏了，我还要留个纪念。”',
+      },
+    ],
   },
-  "xp": 3200,
-  "ai": "brute",
-  "traits": {
-   "boss": true
+  silcalas_guard: {
+    id: 'silcalas_guard',
+    name: '西尔卡拉斯的亲兵',
+    type: 'humanoid',
+    level: 7,
+    desc: '格拉托·西尔卡拉斯的私兵，蓝领章，一支白弹转轮枪，什么都打得穿。你要是叫得出子弹里那个人的名字，枪就哑火。',
+    hp: 70,
+    ac: 15,
+    init: 2,
+    saves: { str: 3, dex: 3, con: 3, int: 0, wis: 1, cha: 0 },
+    ai: 'cunning',
+    xp: 500,
+    attacks: [
+      { name: '白弹', hit: 7, dmg: '2d8+4', type: 'force', weight: 3, text: '{name}扣下扳机。白光穿过你前面的桌子，又穿过桌子后面的墙。' },
+      { name: '枪柄', hit: 6, dmg: '1d8+4', type: 'bludgeoning', multi: 2, weight: 2 },
+      { name: '两发连射', dmg: '3d8', type: 'force', aoe: { save: { abil: 'dex', dc: 14, half: true } }, recharge: 6, minRound: 2, text: '{name}把剩下两颗白弹一口气打了出去。' },
+    ],
   },
-  "immune": [
-   "poison",
-   "psychic"
-  ],
-  "resist": [
-   "force"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep",
-   "paralyzed",
-   "stunned"
-  ],
-  "attacks": [
-   {
-    "name": "管钳",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "bludgeoning",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "抽气",
-    "dmg": "6d6",
-    "type": "force",
-    "aoe": {
-     "save": {
-      "abil": "con",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "weakened",
-     "turns": 2
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}的泵换了一档，你只觉得肺里的气直往外跑，全被它抽走了。"
-   },
-   {
-    "name": "撞击",
-    "hit": 10,
-    "dmg": "4d10+6",
-    "type": "bludgeoning",
-    "recharge": 4,
-    "text": "{name}整个往前一送，连船头也跟着撞了过来。"
-   },
-   {
-    "name": "蓝雾",
-    "dmg": "3d6",
-    "type": "poison",
-    "aoe": {
-     "save": {
-      "abil": "con",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "poisoned",
-     "turns": 2
-    },
-    "recharge": 5,
-    "text": "排气口喷出一团蓝雾，吸进去的人都咳了起来。"
-   }
-  ]
- },
- "aakhet_bronze": {
-  "id": "aakhet_bronze",
-  "name": "青铜龙阿赫特",
-  "en": "Aakhet the Bronze",
-  "type": "dragon",
-  "level": 12,
-  "desc": "这条龙三千零二十岁了，个头比传说里的小，已经有四十五年没飞过。他左翼上有一块鳞是后来补上去的，所以飞起来总往那边偏。",
-  "hp": 560,
-  "ac": 19,
-  "init": 3,
-  "saves": {
-   "str": 8,
-   "dex": 2,
-   "con": 8,
-   "int": 5,
-   "wis": 5,
-   "cha": 7
+  silcalas_captain: {
+    id: 'silcalas_captain',
+    name: '亲兵头目',
+    type: 'humanoid',
+    level: 9,
+    desc: '跟了西尔卡拉斯二十年，侯爵家还没有辞爵位的时候就在。他也有一个妹妹，兜里揣着她的发卡。',
+    hp: 135,
+    ac: 16,
+    init: 3,
+    saves: { str: 5, dex: 4, con: 5, int: 1, wis: 3, cha: 2 },
+    condImmune: ['frightened'],
+    ai: 'brute',
+    traits: { boss: true },
+    xp: 2700,
+    attacks: [
+      { name: '军刀', hit: 7, dmg: '2d8+4', type: 'slashing', multi: 2, weight: 3 },
+      { name: '全体，换白弹', dmg: '6d6', type: 'force', aoe: { save: { abil: 'dex', dc: 16, half: true } }, recharge: 5, minRound: 2, text: '{name}喊：“全体，换白弹！”一排枪口同时发白。' },
+      { name: '顶上去', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}往前走了两步，自己站到最前面，后面的人就跟了上来。' },
+    ],
   },
-  "xp": 5400,
-  "ai": "brute",
-  "traits": {
-   "boss": true
+  silcalas_gratto: {
+    id: 'silcalas_gratto',
+    name: '格拉托·西尔卡拉斯',
+    type: 'humanoid',
+    level: 10,
+    desc: '人民的贵族，半边脸是火药烧的疤，两只手洗不掉的蓝。身上的甲是芯核熔的，转轮枪里装着白弹。他一打起来就喊妹妹罗莎的名字，越疼喊得越响。',
+    hp: 210,
+    ac: 17,
+    init: 4,
+    saves: { str: 3, dex: 4, con: 5, int: 4, wis: 3, cha: 6 },
+    resist: ['fire', 'force'],
+    condImmune: ['charmed', 'frightened'],
+    ai: 'cunning',
+    traits: { boss: true },
+    xp: 3600,
+    attacks: [
+      { name: '蓝手转轮枪', hit: 9, dmg: '2d10+5', type: 'force', multi: 2, weight: 3, text: '{name}开枪以前总要问一句：“你叫什么？”这句话是问子弹的。' },
+      { name: '磨盘开了', dmg: '7d6', type: 'force', aoe: { save: { abil: 'con', dc: 16, half: true } }, recharge: 5, minRound: 2, text: '{name}一拳砸在胸甲上，甲里的芯核一起尖叫，光从他身上炸开来。' },
+      { name: '喝一瓶', heal: '4d8+8', uses: 1, text: '{name}喝下一瓶蓝药，甩掉瓶子，客客气气地说：“真的止疼。”' },
+      {
+        name: '点着煤油',
+        hit: 9,
+        dmg: '3d8',
+        type: 'fire',
+        recharge: 4,
+        apply: { cond: 'burning', turns: 2, save: { abil: 'dex', dc: 15 } },
+        text: '{name}踢翻油桶，把咖啡杯下面那支蜡烛丢了过去。',
+      },
+    ],
   },
-  "immune": [
-   "lightning"
-  ],
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "attacks": [
-   {
-    "name": "爪尾咬",
-    "hit": 12,
-    "dmg": "2d10+7",
-    "type": "slashing",
-    "multi": 3,
-    "weight": 3
-   },
-   {
-    "name": "雷电吐息",
-    "dmg": "10d8",
-    "type": "lightning",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 19,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}张开了嘴，海面上的雾一下全朝他那边吸了过去。"
-   },
-   {
-    "name": "威仪",
-    "dmg": "1d6",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 19,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "frightened",
-     "turns": 2,
-     "dc": 19,
-     "save": {
-      "abil": "wis"
-     }
-    },
-    "uses": 1,
-    "text": "“三千年，”{name}说，“你们知道三千年是多少个礼拜吗？”"
-   },
-   {
-    "name": "这是平手",
-    "heal": "8d10+20",
-    "uses": 1,
-    "text": "{name}落在水面上，喘了好一会儿才开口：“这一合不算。”"
-   }
-  ]
- },
- "reaper_clerk": {
-  "id": "reaper_clerk",
-  "name": "红衣办事员",
-  "en": "Red Reaper Clerk",
-  "type": "undead",
-  "level": 9,
-  "desc": "归寂领里管队伍的，穿一身红衣，拿着镰刀，腋下还夹着一本簿子。他这趟是出来查账的，要查清楚这扇门是谁让开的，又有谁是该死没死的。",
-  "hp": 130,
-  "ac": 17,
-  "init": 2,
-  "saves": {
-   "str": 4,
-   "dex": 2,
-   "con": 4,
-   "int": 3,
-   "wis": 5,
-   "cha": 3
+  josep_gate: {
+    id: 'josep_gate',
+    name: '锁门人约瑟普',
+    type: 'humanoid',
+    level: 9,
+    desc: '约瑟普·西尔·提鲁费尔德，治安军将军。他举着喇叭骗六万人往外跑，趁乱叫兵把西门关上。这扇门他十年前锁过一次，手很熟。',
+    hp: 215,
+    ac: 17,
+    init: 4,
+    saves: { str: 4, dex: 5, con: 4, int: 1, wis: 0, cha: 3 },
+    ai: 'cunning',
+    traits: { boss: true },
+    xp: 2700,
+    attacks: [
+      { name: '两把手枪', hit: 9, dmg: '2d10+5', type: 'piercing', multi: 3, weight: 3 },
+      {
+        name: '甩铁链',
+        dmg: '6d6',
+        type: 'bludgeoning',
+        aoe: { save: { abil: 'dex', dc: 16, half: true } },
+        recharge: 5,
+        minRound: 2,
+        apply: { cond: 'prone', turns: 1, save: { abil: 'dex', dc: 16 } },
+        text: '{name}抡起锁门的铁链，贴着地扫过来。',
+      },
+      { name: '门要关了', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}对着喇叭喊：“门要关了！要活命的都给我顶住！”' },
+    ],
   },
-  "xp": 900,
-  "ai": "cunning",
-  "immune": [
-   "necrotic",
-   "poison"
-  ],
-  "condImmune": [
-   "frightened",
-   "charmed",
-   "poisoned"
-  ],
-  "attacks": [
-   {
-    "name": "镰",
-    "hit": 9,
-    "dmg": "2d10+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "登记",
-    "hit": 9,
-    "dmg": "1d6",
-    "type": "necrotic",
-    "apply": {
-     "cond": "marked",
-     "turns": 3
-    },
-    "recharge": 4,
-    "text": "{name}看了你一眼，就在簿子上写下了你的名字。"
-   }
-  ]
- },
- "reaper_auditor": {
-  "id": "reaper_auditor",
-  "name": "红衣审计",
-  "en": "Red Reaper Auditor",
-  "type": "undead",
-  "level": 12,
-  "desc": "出门查账的就是这一位，红衣比别人的旧，镰刀也比别人的长。要是见了盖着章的文书，他会停下笔来核对一遍。",
-  "hp": 520,
-  "ac": 19,
-  "init": 2,
-  "saves": {
-   "str": 6,
-   "dex": 3,
-   "con": 6,
-   "int": 6,
-   "wis": 8,
-   "cha": 5
+  ioriel_echo: {
+    id: 'ioriel_echo',
+    name: '伊奥瑞尔',
+    type: 'undead',
+    level: 12,
+    desc: '洛伦特死了六百多年的太后，留在红宝石王冠里的一团红光。她从来不发火，管谁都叫孩子。她会用你最亲的人的嗓子求你停手。',
+    hp: 250,
+    ac: 17,
+    init: 5,
+    saves: { str: 1, dex: 4, con: 5, int: 8, wis: 8, cha: 9 },
+    resist: ['bludgeoning', 'piercing', 'slashing', 'necrotic'],
+    vuln: ['radiant'],
+    immune: ['psychic', 'poison'],
+    condImmune: ['charmed', 'frightened', 'poisoned', 'prone', 'restrained', 'bleeding'],
+    ai: 'caster',
+    traits: { boss: true },
+    xp: 5400,
+    attacks: [
+      { name: '孩子，过来', hit: 10, dmg: '2d10+6', type: 'necrotic', multi: 2, weight: 3, text: '红光伸出一只戴满戒指的手，掐住你的下巴，像在看一颗牙。' },
+      { name: '三千人的火', dmg: '8d6', type: 'fire', aoe: { save: { abil: 'dex', dc: 17, half: true } }, recharge: 5, minRound: 2, text: '{name}打了个响指。地上的沟一圈一圈烧起来。' },
+      {
+        name: '用他的声音求你',
+        dmg: '4d8',
+        type: 'psychic',
+        aoe: { save: { abil: 'wis', dc: 17, half: true } },
+        recharge: 5,
+        minRound: 3,
+        apply: { cond: 'stunned', turns: 1, save: { abil: 'wis', dc: 17 } },
+        text: '{name}张开嘴，出来的是你最亲的那个人的声音：“别打了，我疼。”',
+      },
+      { name: '尝一口', heal: '5d8+10', uses: 1, text: '王冠里的红光暗了一下，她把存着没用完的命又吃下去一口。' },
+    ],
   },
-  "xp": 5400,
-  "ai": "caster",
-  "traits": {
-   "boss": true
+  red_button_crowd: {
+    id: 'red_button_crowd',
+    name: '三万张嘴',
+    type: 'humanoid',
+    level: 9,
+    desc: '戴红玻璃扣子的街坊，卖鱼的、补锅的、抱孩子的，嘴里说的是同一句话。打倒了扣子就碎，人就醒，一个也不会死。',
+    hp: 95,
+    ac: 13,
+    init: 0,
+    saves: { str: 3, dex: 0, con: 3, int: 0, wis: -2, cha: 1 },
+    condImmune: ['frightened', 'charmed'],
+    ai: 'brute',
+    xp: 700,
+    attacks: [
+      { name: '几百只手', hit: 8, dmg: '2d8+4', type: 'bludgeoning', multi: 2, weight: 3, text: '{name}一齐伸手来抓你，动作整整齐齐。' },
+      { name: '一起说', dmg: '4d6', type: 'psychic', aoe: { save: { abil: 'wis', dc: 15, half: true } }, recharge: 5, minRound: 2, text: '“孩子，张嘴。”{name}同时说，街边的玻璃全碎了。' },
+    ],
   },
-  "immune": [
-   "necrotic",
-   "poison"
-  ],
-  "condImmune": [
-   "frightened",
-   "charmed",
-   "poisoned",
-   "asleep"
-  ],
-  "attacks": [
-   {
-    "name": "长镰",
-    "hit": 12,
-    "dmg": "2d10+7",
-    "type": "necrotic",
-    "multi": 2,
-    "weight": 3,
-    "apply": {
-     "cond": "withering",
-     "turns": 3,
-     "save": {
-      "abil": "con",
-      "dc": 19
-     }
-    }
-   },
-   {
-    "name": "核账",
-    "hit": 12,
-    "dmg": "1d10",
-    "type": "psychic",
-    "apply": {
-     "cond": "stunned",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 19
-     }
-    },
-    "recharge": 5,
-    "text": "{name}念了一个名字，后面还跟着一个日子。被念到的那个人当场就动不了了。"
-   },
-   {
-    "name": "宣读",
-    "dmg": "6d8",
-    "type": "necrotic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 19,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}翻开簿子，从第一行念了起来。"
-   },
-   {
-    "name": "添人",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 3,
-     "all": true
-    },
-    "uses": 1,
-    "text": "{name}在簿子上添了一笔，旁边的办事员跟着挺直了腰。"
-   }
-  ]
- },
- "zealot_theurge": {
-  "id": "zealot_theurge",
-  "name": "热忱派的通神者",
-  "en": "Zealot Theurge",
-  "type": "humanoid",
-  "level": 10,
-  "desc": "他跟碎片立过契，居然活了下来，如今是“得救号”上的领队。他一开口，嗓子里同时有两个调。",
-  "hp": 440,
-  "ac": 17,
-  "init": 2,
-  "saves": {
-   "str": 3,
-   "dex": 2,
-   "con": 5,
-   "int": 5,
-   "wis": 7,
-   "cha": 5
+  cloakman: {
+    id: 'cloakman',
+    name: '披风卫',
+    type: 'humanoid',
+    level: 6,
+    desc: '揭秘教会养的武装，灰披风搭在左肩上，剑脊上刻着花纹。他腰上还挂着一把拔牙用的铁钳，圣人的牙一颗能卖三枚银币。',
+    hp: 118,
+    ac: 16,
+    init: 2,
+    saves: { str: 3, dex: 2, con: 3, int: 1, wis: 3, cha: 1 },
+    xp: 450,
+    ai: 'cunning',
+    attacks: [
+      { name: '咒刃', hit: 8, dmg: '2d8+4', type: 'slashing', extra: { dmg: '1d8', type: 'force' }, multi: 3, weight: 3 },
+      {
+        name: '封口令',
+        hit: 8,
+        dmg: '2d6',
+        type: 'psychic',
+        apply: { cond: 'dazed', turns: 1, save: { abil: 'wis', dc: 14 } },
+        recharge: 4,
+        text: '{name}念了一个词。你再张嘴时，什么声音也发不出来了。',
+      },
+      { name: '披风格挡', buff: { cond: 'shielded', turns: 2 }, recharge: 5, text: '{name}把披风往前一甩，挡在了身前。' },
+    ],
   },
-  "xp": 3200,
-  "ai": "caster",
-  "traits": {
-   "boss": true
+  enthralled_officer: {
+    id: 'enthralled_officer',
+    name: '叫人附了身的军官',
+    type: 'humanoid',
+    level: 8,
+    desc: '胸前别着红玻璃扣子的军官，制服一丝不苟，说话却是老太太的口气。踩碎扣子，他就会眨眨眼，问自己怎么在这里。',
+    hp: 105,
+    ac: 16,
+    init: 2,
+    saves: { str: 3, dex: 2, con: 3, int: 1, wis: 0, cha: 2 },
+    xp: 650,
+    ai: 'cunning',
+    condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '军刀', hit: 8, dmg: '2d8+4', type: 'slashing', multi: 2, weight: 3 },
+      { name: '手枪', hit: 8, dmg: '2d10+4', type: 'piercing', recharge: 4, text: '{name}抬起枪来时，嘴里还说了一声“失礼”。' },
+      { name: '照她说的做', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '“孩子，照我说的做。”几个军官同时说，声音和脚步都一样。' },
+    ],
   },
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "attacks": [
-   {
-    "name": "咒刃",
-    "hit": 10,
-    "dmg": "2d8+5",
-    "type": "slashing",
-    "extra": {
-     "dmg": "2d6",
-     "type": "force"
-    },
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "碎片之音",
-    "dmg": "7d6",
-    "type": "thunder",
-    "aoe": {
-     "save": {
-      "abil": "con",
-      "dc": 18,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}张开嘴，出来的却是那块魔晶的声音，又高又快。"
-   },
-   {
-    "name": "殉道之祷",
-    "heal": "4d8+10",
-    "uses": 1,
-    "text": "{name}跪下去念了一段祷词。等他再站起来，身上的伤口已经合上了一半。"
-   }
-  ]
- },
- "serian_bursar": {
-  "id": "serian_bursar",
-  "name": "司库塞瑞安",
-  "en": "Serian the Bursar",
-  "type": "humanoid",
-  "level": 12,
-  "desc": "先驱精灵帝国的司库，第一次大偷的主谋。他把天门从里面闩上，在门后的椅子上坐了一千八百多年。世上被黑魔晶归零的魔力，全都记在他的账上。",
-  "hp": 620,
-  "ac": 19,
-  "init": 3,
-  "saves": {
-   "str": 5,
-   "dex": 4,
-   "con": 8,
-   "int": 9,
-   "wis": 8,
-   "cha": 7
+  lion_legionary: {
+    id: 'lion_legionary',
+    name: '狮军团卫兵',
+    type: 'humanoid',
+    level: 8,
+    desc: '看守布西拉尔金库的卫兵，火驱枪擦得能照见人影，连军靴上的铜扣也一样亮。',
+    hp: 120,
+    ac: 17,
+    init: 1,
+    saves: { str: 4, dex: 2, con: 4, int: 0, wis: 2, cha: 1 },
+    xp: 650,
+    ai: 'brute',
+    attacks: [
+      { name: '刺刀', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3 },
+      { name: '火驱枪齐射', dmg: '3d8', type: 'fire', aoe: { save: { abil: 'dex', dc: 15, half: true } }, recharge: 5, minRound: 2, weight: 6, text: '一整排枪口同时亮了一下。' },
+      { name: '封门', buff: { cond: 'shielded', turns: 1, all: true }, recharge: 5, text: '“封门！”他们肩膀挨着肩膀，站成了一堵墙。' },
+    ],
   },
-  "xp": 6000,
-  "ai": "caster",
-  "traits": {
-   "boss": true
+  aakhet_bronze: {
+    id: 'aakhet_bronze',
+    name: '青铜龙阿赫特',
+    type: 'dragon',
+    level: 11,
+    desc: '青铜龙阿赫特，三千岁，也就是你师父拉邦·德希尔德。胸口有一个三十年前留下的弹孔，打他的人是一个女炮手，他一直说那是平手。他说过养你是要吃的。',
+    hp: 330,
+    ac: 18,
+    init: 3,
+    saves: { str: 7, dex: 3, con: 7, int: 4, wis: 4, cha: 6 },
+    xp: 4500,
+    ai: 'brute',
+    traits: { boss: true },
+    immune: ['lightning'],
+    condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '爪子和牙', hit: 9, dmg: '2d10+5', type: 'slashing', multi: 3, weight: 3, text: '{name}一爪子拍下来，拍歪了，说是手下留情。' },
+      {
+        name: '雷电吐息',
+        dmg: '10d6',
+        type: 'lightning',
+        aoe: { save: { abil: 'dex', dc: 17, half: true } },
+        recharge: 5,
+        minRound: 2,
+        weight: 8,
+        text: '{name}张开嘴，空气里先有一股铁锈味，然后全白了。',
+      },
+      {
+        name: '翅膀一扇',
+        dmg: '4d6',
+        type: 'bludgeoning',
+        aoe: { save: { abil: 'str', dc: 16, half: true } },
+        recharge: 4,
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 16 } },
+        text: '{name}扇了一下翅膀，半条街的瓦都飞了起来。',
+      },
+      { name: '这一下不算', heal: '4d8+8', uses: 1, text: '{name}低头看看伤口：“这一下不算。”' },
+    ],
   },
-  "immune": [
-   "force",
-   "psychic"
-  ],
-  "condImmune": [
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "attacks": [
-   {
-    "name": "闩杖",
-    "hit": 12,
-    "dmg": "2d10+7",
-    "type": "bludgeoning",
-    "multi": 2,
-    "weight": 3,
-    "extra": {
-     "dmg": "1d8",
-     "type": "necrotic"
-    }
-   },
-   {
-    "name": "收账",
-    "dmg": "8d8",
-    "type": "force",
-    "aoe": {
-     "save": {
-      "abil": "con",
-      "dc": 19,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "weakened",
-     "turns": 2
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "weight": 8,
-    "text": "{name}握了一下手。你们身上带着的魔力全朝他那边去了。"
-   },
-   {
-    "name": "报数",
-    "hit": 12,
-    "dmg": "3d10",
-    "type": "force",
-    "apply": {
-     "cond": "stunned",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 19
-     }
-    },
-    "recharge": 5,
-    "text": "{name}报了一个数目，是对面那个人这辈子用掉的魔力，一分不差。"
-   },
-   {
-    "name": "入账",
-    "heal": "8d10+20",
-    "uses": 1,
-    "text": "{name}把刚收的那一笔记到了自己身上。"
-   }
-  ]
- },
- "null_sentinel": {
-  "id": "null_sentinel",
-  "name": "黑晶门卫",
-  "en": "Null-Crystal Sentinel",
-  "type": "construct",
-  "level": 10,
-  "desc": "司库拿黑魔晶铸的门卫，没有脸，胸口嵌着一截从黑闩上削下来的料。法术打在它身上没有声响。",
-  "hp": 150,
-  "ac": 18,
-  "init": 1,
-  "saves": {
-   "str": 6,
-   "dex": 1,
-   "con": 6,
-   "int": -4,
-   "wis": 1,
-   "cha": -4
-  },
-  "xp": 1500,
-  "ai": "brute",
-  "immune": [
-   "poison",
-   "psychic",
-   "force"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "attacks": [
-   {
-    "name": "晶臂",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "bludgeoning",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "吸光",
-    "hit": 10,
-    "dmg": "2d8",
-    "type": "necrotic",
-    "apply": {
-     "cond": "weakened",
-     "turns": 2,
-     "save": {
-      "abil": "con",
-      "dc": 17
-     }
-    },
-    "recharge": 4,
-    "text": "{name}胸口的黑晶亮了一下，挨着它的人手上少了一截力气。"
-   }
-  ]
- },
- "exile_angel": {
-  "id": "exile_angel",
-  "name": "门外的天使",
-  "en": "Exiled Angel",
-  "type": "fey",
-  "level": 9,
-  "desc": "被关在天门外面的天使，个子很高，羽毛脏了，在浅滩的帆布帐篷里住了不知多少年。他们不撒谎，站岗从不坐下。",
-  "hp": 130,
-  "ac": 17,
-  "init": 2,
-  "saves": {
-   "str": 5,
-   "dex": 3,
-   "con": 5,
-   "int": 2,
-   "wis": 6,
-   "cha": 5
-  },
-  "xp": 900,
-  "ai": "cunning",
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "attacks": [
-   {
-    "name": "长矛",
-    "hit": 9,
-    "dmg": "2d10+5",
-    "type": "radiant",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "挡在前面",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 1,
-    "text": "{name}张开翅膀，挡在了最前面。"
-   }
-  ]
- }
 };

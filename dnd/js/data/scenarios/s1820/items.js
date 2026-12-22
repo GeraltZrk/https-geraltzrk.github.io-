@@ -1,231 +1,233 @@
-// s1820 / items.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1820《泪尽》物品。全是剧情物品，卖不掉。
 export const ITEMS = {
- "discharge_papers": {
-  "id": "discharge_papers",
-  "name": "退伍文书",
-  "en": "Discharge Papers",
-  "desc": "治安军开的遣散单，盖着连部的章。事由那一栏的墨迹看着比签名的要旧，像是早就填好了的。补发的军饷写的是“另候通知”。",
-  "value": 0,
-  "quest": true
- },
- "old_uniform": {
-  "id": "old_uniform",
-  "name": "没领章的旧制服",
-  "en": "Old Uniform, Unbadged",
-  "desc": "1810 年发的呢子制服，领章已经拆掉了，铜扣还在。穿着它，老连队的人一眼就认得出你。",
-  "value": 0,
-  "quest": true,
-  "slot": "trinket"
- },
- "embassy_codebook": {
-  "id": "embassy_codebook",
-  "name": "使馆密码本",
-  "en": "Embassy Codebook",
-  "desc": "洛伦特驻安本科斯特使馆的密码本，只有巴掌大，书脊是假的。要给使馆写报告，就得用它。",
-  "value": 0,
-  "quest": true
- },
- "whiterose_pin": {
-  "id": "whiterose_pin",
-  "name": "白玫瑰别针",
-  "en": "Whiterose Pin",
-  "desc": "白玫瑰王庭发的银别针，洛伦特的人见了它，说话会客气一点。",
-  "value": 0,
-  "quest": true,
-  "slot": "trinket"
- },
- "wicker_trunk": {
-  "id": "wicker_trunk",
-  "name": "藤箱",
-  "en": "Wicker Trunk",
-  "desc": "巨魔湾编的藤箱，有一边的搭扣坏了，只好拿麻绳捆着。里面装着三件衬衫和一本航海日志。",
-  "value": 0,
-  "quest": true
- },
- "debt_writ": {
-  "id": "debt_writ",
-  "name": "镇议会的抵债文书",
-  "en": "Town Council Debt Writ",
-  "desc": "塞斯提尔边区一个小镇的镇议会开的文书，说的是 1789 年的一笔旧账，镇上欠着迟到者公司四百金冠，拿人来抵债。这事表决到第二十次，全票通过了。",
-  "value": 0,
-  "quest": true
- },
- "bill_of_sale": {
-  "id": "bill_of_sale",
-  "name": "卖契",
-  "en": "Bill of Sale",
-  "desc": "铸炉街自动机厂开的卖契，是按废铁的价钱卖的，买主那一栏写着一家公司的名字。",
-  "value": 0,
-  "quest": true
- },
- "line7_tag": {
-  "id": "line7_tag",
-  "name": "七号线的工牌",
-  "en": "Line Seven Tag",
-  "desc": "一块黄铜工牌，上面冲着“七号线·夜班”和一个工位号。背面不知是谁用钉子划了一道。",
-  "value": 0,
-  "quest": true,
-  "slot": "trinket"
- },
- "spire_chip": {
-  "id": "spire_chip",
-  "name": "尖碑上掉下来的石片",
-  "en": "Spire Chip",
-  "desc": "一片指甲盖大的黑石头，下雨天摸上去是温的。卡尔希尔的孩子都拿它当护身符。",
-  "value": 0,
-  "quest": true
- },
- "tour_letter": {
-  "id": "tour_letter",
-  "name": "游学团的介绍信",
-  "en": "Karshyray Tour Letter",
-  "desc": "卡尔希尔游学团的介绍信，用三种文字写的。坎诺的客栈老板看完了会把它还给你，然后告诉你没房了。",
-  "value": 0,
-  "quest": true
- },
- "skiplist_telegram": {
-  "id": "skiplist_telegram",
-  "name": "十三个字的电报",
-  "en": "The Skip-List Telegram",
-  "desc": "陆军部一路追到驳船上来的电报，统共十三个字：“梨林等四区公投不稳，暂缓施术。”",
-  "value": 0,
-  "quest": true
- },
- "korashi_grain": {
-  "id": "korashi_grain",
-  "name": "一粒寇拉希",
-  "en": "A Grain of Korashi",
-  "desc": "从一个战斗法师的肩膀里取出来的黑魔晶，只有米粒那么大。法师要是碰了它，好几天都施不了法。",
-  "value": 0,
-  "quest": true
- },
- "druznar_plates": {
-  "id": "druznar_plates",
-  "name": "德鲁兹纳的底片（抄件）",
-  "en": "Druznar's Plates (Copies)",
-  "desc": "暗望所的玻璃底片，这一份是翻拍的。一年一张，每一张上的光点都比前一年少。",
-  "value": 0,
-  "quest": true
- },
- "cellar_book": {
-  "id": "cellar_book",
-  "name": "地窖的血账",
-  "en": "The Cellar Book",
-  "desc": "魔法领地放血房的账本，一行记一个学徒，哪天放的、放了多少血、换来了多少佣兵的饷，都写在上面。",
-  "value": 0,
-  "quest": true
- },
- "ancardia_ledger": {
-  "id": "ancardia_ledger",
-  "name": "军需处的回扣账",
-  "en": "Ancardian Quartermaster Ledger",
-  "desc": "安卡迪亚兵站镇军需处的私账。法师登记费那一栏记着两个数，当中的差额进了一个军官的口袋。",
-  "value": 0,
-  "quest": true
- },
- "yamina_copy": {
-  "id": "yamina_copy",
-  "name": "雅米娜账本的抄件",
-  "en": "Copy of Yamina's Ledger",
-  "desc": "账分两栏，一栏是 1810 年以来每道咒的产出，另一栏是对应开出去的破魔弹数目。抄账的人手抖了，有一页抄了两遍。",
-  "value": 0,
-  "quest": true
- },
- "share_register": {
-  "id": "share_register",
-  "name": "银行团的股东名册",
-  "en": "Syndicate Share Register",
-  "desc": "阿斯拉银行牵头的那个银行团的名册，里面有一个代持账户，入股的日子排在你那份报告发出去之后。",
-  "value": 0,
-  "quest": true
- },
- "engine_ledger": {
-  "id": "engine_ledger",
-  "name": "机房的流水账",
-  "en": "Engine House Ledger",
-  "desc": "文森顿那座机房的流水账。机房不烧煤，账上也就没有煤钱，只有一栏写着“芯核更换”。",
-  "value": 0,
-  "quest": true
- },
- "phrase_record": {
-  "id": "phrase_record",
-  "name": "鸣声记录",
-  "en": "Fragment Tone Record",
-  "desc": "分形修会记的鸣声，一百多年的记录都在这里了。翻到最后几页，翻来覆去只记着两个词。",
-  "value": 0,
-  "quest": true
- },
- "torrieth_rubbing": {
-  "id": "torrieth_rubbing",
-  "name": "托丽丝刻痕的拓片",
-  "en": "Rubbing of Torrieth's Marks",
-  "desc": "从密室墙上的刻痕拓下来的，炭粉都还没定住。当中有个方方的印子，跟碎片里那块黑东西一般大。",
-  "value": 0,
-  "quest": true
- },
- "partner_paper": {
-  "id": "partner_paper",
-  "name": "合伙人的转让文件",
-  "en": "The Partner's Transfer Papers",
-  "desc": "一份转让五成一股份的文件，条款开得很公道，只是签名栏里的墨是青铜色的。",
-  "value": 0,
-  "quest": true
- },
- "tuning_fork": {
-  "id": "tuning_fork",
-  "name": "达姆斯塔尔音叉",
-  "en": "Damestear Tuning Fork",
-  "desc": "这把音叉调的是某个位面的频率，叉齿是拿魔晶磨出来的。敲它一下，满船的杯子都跟着响。",
-  "value": 0,
-  "quest": true,
-  "relic": true
- },
- "draft_treaty": {
-  "id": "draft_treaty",
-  "name": "草约",
-  "en": "Draft Treaty",
-  "desc": "第二次阿兰蒂尔大峰会的草约，页边写满了各国代表的批注。最后通过的是哪一份条款，要看封面上盖的戳。",
-  "value": 0,
-  "quest": true
- },
- "torrieth_tally": {
-  "id": "torrieth_tally",
-  "name": "托丽丝的刻痕本",
-  "en": "Torrieth's Tally",
-  "desc": "托丽丝在天门前那条小船上留下的刻痕，前后一百六十八年，有人一道一道地抄进了这个本子里。抄到最后一道，后面就是空白了。",
-  "value": 0,
-  "quest": true
- },
- "jam_jar": {
-  "id": "jam_jar",
-  "name": "一只空果酱罐",
-  "en": "An Empty Jam Jar",
-  "desc": "罐子还在，标签也还在，上面写着“别摇”，只是盖子被拧松了半圈。",
-  "value": 0,
-  "quest": true
- },
- "three_lines_draft": {
-  "id": "three_lines_draft",
-  "name": "《三行约》稿本",
-  "en": "Draft of the Three Lines",
-  "desc": "一页纸，三行字，是照公司章程那三条改的：人不是货。破魔弹禁绝。门归所有人。下面留着九方签字的地方，最后一栏写着“队长”。",
-  "value": 0,
-  "quest": true
- },
- "serian_writ": {
-  "id": "serian_writ",
-  "name": "红衣的催缴状",
-  "en": "Reaper's Writ",
-  "desc": "崩塌之城的红衣审计开的催缴状。欠账人一栏没有名字，只写着“门内，欠一千八百年”。送达人一栏填的是迟到者公司。",
-  "value": 0,
-  "quest": true
- },
- "black_bar_shard": {
-  "id": "black_bar_shard",
-  "name": "黑闩的碎块",
-  "en": "Shard of the Black Bar",
-  "desc": "从天门的门闩上掉下来的一块，巴掌大。它原先是黑魔晶，过了门槛就成了一块灰石头，放在魔晶灯旁边，灯也不暗。",
-  "value": 0,
-  "quest": true
- }
+  one_copper: {
+    id: 'one_copper',
+    name: '一枚铜板',
+    desc: '你在旧斗兽场买下自己花的价钱。它砸破过你的眉骨，旁边还有一点洗不掉的血。',
+    value: 0,
+    quest: true,
+  },
+  captain_badge: {
+    id: 'captain_badge',
+    name: '队长铜牌',
+    desc: '迟到者公司队长的铜牌，背面是一枚印。公司的合同上没有盖它，就是废纸。',
+    value: 0,
+    quest: true,
+  },
+  burnt_coat: {
+    id: 'burnt_coat',
+    name: '烧焦的小外套',
+    desc: '袖子短了一大截的小外套，焦了一半。你十六岁那天出门穿的就是它。',
+    value: 0,
+    quest: true,
+  },
+  white_round: {
+    id: 'white_round',
+    name: '一颗白弹',
+    desc: '老琴师赫尔曼留给你的白子弹。贴在耳朵上，它会小声说：“我叫佩妮。”',
+    value: 0,
+    quest: true,
+  },
+  night_pass: {
+    id: 'night_pass',
+    name: '夜行证',
+    desc: '元首雷昂在牌桌上输给你的夜行证，宵禁的时候能过岗。日期那一栏填的是泪落月二十九日。',
+    value: 0,
+    quest: true,
+  },
+  cage_bar: {
+    id: 'cage_bar',
+    name: '笼子上的铁条',
+    desc: '从老皇宫大殿的笼子上拆下来的铁条。铁销上嵌着半颗牙，和你门牙的缺口严丝合缝。',
+    value: 0,
+    quest: true,
+  },
+  red_ring: {
+    id: 'red_ring',
+    name: '皇帝的红宝石戒指',
+    desc: '从炸塌的大殿里抢出来的戒指，皇帝马里昂三世戴过。天再冷，它也是温的。',
+    value: 0,
+    quest: true,
+  },
+  unbreaking_rope: {
+    id: 'unbreaking_rope',
+    name: '飞艇的钢索',
+    desc: '从治安军的飞艇上拽下来的一卷钢索。你许过愿的话，它就再也断不了。',
+    value: 0,
+    quest: true,
+  },
+  eleven_rounds: {
+    id: 'eleven_rounds',
+    name: '十一颗子弹',
+    desc: '行刑队没有打出去的十一颗子弹，装在一只袜子里。攥在手里，它们会一起说：“（高兴。）早上好。”',
+    value: 0,
+    quest: true,
+  },
+  roll_of_names: {
+    id: 'roll_of_names',
+    name: '名册',
+    desc: '三千台机器自己报的名字，一人一行，有几页是在船上写的，沾了海水。',
+    value: 0,
+    quest: true,
+  },
+  bronze_scale: {
+    id: 'bronze_scale',
+    name: '青铜龙鳞',
+    desc: '从德希尔德身上掉下来的一片龙鳞，有手掌那么大。吉列姆说能拿它做点东西，理论上。',
+    value: 0,
+    quest: true,
+  },
+  baron_letter: {
+    id: 'baron_letter',
+    name: '男爵派的信',
+    desc: '雷昂和约瑟普的父亲十年前写的信。上面写着：明晚我儿子会从外面锁上宫门。',
+    value: 0,
+    quest: true,
+  },
+  chalk_stub: {
+    id: 'chalk_stub',
+    name: '半截粉笔',
+    desc: '领班格鲁姆在你额头上写“废品”用的那支粉笔，剩了半截。',
+    value: 0,
+    quest: true,
+  },
+  tilly_drum: {
+    id: 'tilly_drum',
+    name: '蒂利的鼓',
+    desc: '小鼓手蒂利的鼓，鼓面上有血，背带短，是照她的个子改的。',
+    value: 0,
+    quest: true,
+  },
+  signed_confessions: {
+    id: 'signed_confessions',
+    name: '两份认罪书',
+    desc: '雷昂和约瑟普各写了一份，都说是对方干的。两份拼在一起看，正好是全部经过。',
+    value: 0,
+    quest: true,
+  },
+  iron_chain: {
+    id: 'iron_chain',
+    name: '锁宫门的铁链',
+    desc: '十年前从外面锁住皇宫西门的铁链。约瑟普自己交出来的。',
+    value: 0,
+    quest: true,
+  },
+  blue_draught: {
+    id: 'blue_draught',
+    name: '蓝药',
+    desc: '西尔卡拉斯卖给穷人的止疼药，一小瓶，甜的。喝了真的不疼，恢复 2d4+2 点生命。瓶底贴着一行字：请勿见光。',
+    value: 0,
+    quest: true,
+    use: {
+      target: 'ally',
+      heal: '2d4+2',
+      combat: true,
+      outside: true,
+    },
+  },
+  bronze_boots: {
+    id: 'bronze_boots',
+    name: '合脚的靴子',
+    desc: '德希尔德将军给你穿上的靴子。每年真霜月你家门口都有这么一双，没有落款，从来都合脚。敏捷豁免有优势。',
+    value: 0,
+    quest: true,
+    slot: 'trinket',
+    passives: { saveAdv: ['dex'] },
+  },
+  bronze_tooth: {
+    id: 'bronze_tooth',
+    name: '铜牙',
+    desc: '吉列姆用青铜龙鳞打的半颗牙，补在你缺了十年的门牙上。龙一飞近，它就发酸，谁也别想从背后偷袭你。先攻 +2，所有豁免 +1。',
+    value: 0,
+    quest: true,
+    slot: 'trinket',
+    passives: { init: 2, saveBonus: 1 },
+  },
+  line7_tag: {
+    id: 'line7_tag',
+    name: '七号线的工牌',
+    desc: '一块黄铜工牌，冲着“七号线·夜班”和编号七八三。背面有人用钉子划了一道，一颗铆钉那么长。',
+    value: 0,
+    quest: true,
+    slot: 'trinket',
+  },
+  tuning_fork: {
+    id: 'tuning_fork',
+    name: '达姆斯塔尔音叉',
+    desc: '叉齿是魔晶磨的。敲一下，满屋的杯子都跟着响，精灵的罐子也跟着响。',
+    value: 0,
+    quest: true,
+  },
+  jam_jar: {
+    id: 'jam_jar',
+    name: '一只空果酱罐',
+    desc: '罐子还在，标签也还在，上面写着“别摇”。里面没有人了，洗得干干净净。',
+    value: 0,
+    quest: true,
+  },
+  discharge_papers: {
+    id: 'discharge_papers',
+    name: '当兵的证件',
+    desc: '治安军下士的证件，十年了照样管用。欠发的军饷那一栏写着“另候通知”。',
+    value: 0,
+    quest: true,
+  },
+  old_uniform: {
+    id: 'old_uniform',
+    name: '下士的旧制服',
+    desc: '治安军下士的呢子制服，1810 年发的，胸口别过一枚共和国勋章。老连队的人一眼就认得出你。',
+    value: 0,
+    quest: true,
+    slot: 'trinket',
+  },
+  embassy_codebook: {
+    id: 'embassy_codebook',
+    name: '使馆密码本',
+    desc: '洛伦特驻安本科斯特使馆的密码本，巴掌大，书脊是假的。没有它，使馆不认你写的信。',
+    value: 0,
+    quest: true,
+  },
+  whiterose_pin: {
+    id: 'whiterose_pin',
+    name: '白玫瑰别针',
+    desc: '洛伦特宫里侍读戴的银别针。宫里的人见了它，说话会客气一点，掌印官除外。',
+    value: 0,
+    quest: true,
+    slot: 'trinket',
+  },
+  wicker_trunk: {
+    id: 'wicker_trunk',
+    name: '藤箱',
+    desc: '苦橡镇编的藤箱，搭扣坏了一边，拿麻绳捆着。里面有三件衬衫，和一条妹妹诺拉的头绳。',
+    value: 0,
+    quest: true,
+  },
+  debt_writ: {
+    id: 'debt_writ',
+    name: '镇议会的抵债文书',
+    desc: '苦橡镇欠迟到者公司四百金冠，拿人来抵。名字那一栏填的是你，笔迹是你爹约拿的。',
+    value: 0,
+    quest: true,
+  },
+  bill_of_sale: {
+    id: 'bill_of_sale',
+    name: '卖契',
+    desc: '铸炉街自动机厂的契纸，写着你的编号和价钱。机器的叫卖契，工人的叫工契，厂里印的是同一张。',
+    value: 0,
+    quest: true,
+  },
+  spire_chip: {
+    id: 'spire_chip',
+    name: '尖碑上掉下来的石片',
+    desc: '指甲盖大的一片黑石头，下雨天摸上去是温的。你娘苏拉给你挂上的，说能防鲨鱼。',
+    value: 0,
+    quest: true,
+  },
+  tour_letter: {
+    id: 'tour_letter',
+    name: '老船长的介绍信',
+    desc: '老船长萨什替你写的介绍信，用三种文字写的。客栈老板看完会还给你，然后说没房了。',
+    value: 0,
+    quest: true,
+  },
 };

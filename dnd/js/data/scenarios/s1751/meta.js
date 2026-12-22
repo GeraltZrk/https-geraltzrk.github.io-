@@ -1,597 +1,1905 @@
-// s1751 / meta.js：《庙心》除场景以外的全部定义。内容取自 BIBLE.md，节号见各段注释。
-// 后日谈卡片照 §10.5、§10.6 写成正文，同一张卡的路线变体用条件段落或内联条件。
-
-// ---- 章节跳转用的补齐效果（作弊菜单“跳到章节”）。按大纲里一条不出错的默认走法设值。
-// 只用 plan.json 登记过的标记，不发任务物品（物品由 items.js 定义，还没有写）。
-
-const JOIN_ALL = [
-  'flag met_shenyan', 'flag met_baiwei', 'flag met_hansu', 'flag met_belan',
-  { if: '!party.shenyan && !flag.shenyan_left', then: ['companion +shenyan', 'quest q_shenyan start'] },
-  { if: '!party.baiwei && !flag.baiwei_left', then: ['companion +baiwei', 'quest q_baiwei start'] },
-  { if: '!party.hansu && !flag.hansu_left', then: ['companion +hansu', 'quest q_hansu start'] },
-  { if: '!party.belan && !flag.belan_left', then: ['companion +belan', 'quest q_belan start'] },
-];
-
-// 第一幕 a1_01 到 a1_20：三座第一幕的庙都办妥（不加固），认识并带上四个同伴。
-const ACT1_TO_A20 = [
-  'level 3', 'quest q_main start', 'quest q_main stage 2',
-  'var works_time =4', 'var temples_saved =3', 'var reinforced =0', 'var unhandled =0',
-  'flag temple_lanjincun_resolved', 'flag temple_lanjincun_secured',
-  'flag temple_yanzhong_resolved', 'flag temple_yanzhong_secured', 'flag a1_yanzhong_workers_safe',
-  'flag temple_luoyip_resolved', 'flag temple_luoyip_secured',
-  'flag a1_tao_intermediary', 'flag a1_patrol_protocol', 'world truce =6',
-  'quest q_temples start', 'quest q_temples stage 2', 'quest q_conspiracy start',
-  'codex tianlou', 'codex high_temples', 'codex temple_heart', 'codex ward_network', 'codex genchu', 'codex azjakuma',
-  'codex high_philosophy', 'codex yinquan', 'codex dragon_command', 'codex wuhyun', 'codex korashi', 'codex korashi_drill',
-  'codex devouring_path', 'codex international_gommo',
-  'codex temple_damaogong', 'codex temple_jiantsiang', 'codex temple_jianxusi', 'codex temple_lanjincun',
-  'codex temple_yanzhong', 'codex temple_luoyip',
-  ...JOIN_ALL,
-];
-
-// 第一幕收尾 a1_21、a1_22：鳝鱼田被套锁，第四颗灭，带走血锁残段。
-const ACT1_END = [
-  ...ACT1_TO_A20,
-  'level 4', 'flag fourth_temple_corrupted', 'flag gem_shanyutian_out', 'world wards =4',
-  'flag chain_lead', 'quest q_main stage 3', 'quest q_temples stage 3', 'quest q_conspiracy stage 2',
-  'codex temple_shanyutian',
-];
-
-// 第二幕到 a2_18 为止：朱阁、林垣都办妥，查清买主，拿到行会钥匙和手令。
-const ACT2_TO_A18 = [
-  ...ACT1_END,
-  'level 5',
-  'flag temple_zyugok_resolved', 'flag temple_zyugok_secured', 'flag temple_lamwun_resolved', 'flag temple_lamwun_secured',
-  'var works_time =2', 'var temples_saved =5',
-  'flag debt_buyer_known', 'flag buyer_public_testimony', 'flag guild_key', 'flag noriko_writ',
-  'flag hansu_prisoners_returned', 'flag shenyan_records_open', 'flag liho_cache_seen', 'flag liho_ambush_known',
-  'flag raider_route_known', 'flag old_tunnel_known', 'flag gommo_stock_recorded',
-  'quest q_temples stage 4', 'quest q_conspiracy stage 4',
-  'quest q_shenyan stage 2', 'quest q_baiwei stage 2', 'quest q_hansu stage 2', 'quest q_belan stage 2',
-  'codex shengdao', 'codex noriko', 'codex holi', 'codex faceless', 'codex maidens', 'codex temple_zyugok', 'codex temple_lamwun',
-];
-
-// 正史那一夜 a2_19 到 a2_22：亲手断锁，庙心出室死去，圣岛遇袭。
-const ACT2_CANON_END = [
-  ...ACT2_TO_A18,
-  'level 6', 'quest q_main stage 4', 'quest q_temples done', 'quest q_conspiracy done',
-  'flag first_lock_cut', 'flag heart_stolen', 'flag heart_dead', 'flag heart_transfer_witnessed', 'flag chamber_workers_saved',
-  'flag network_collapsed', 'flag shengdao_attacked', 'codex yanhe',
-];
-
-// 第三幕全程：白苇保留自己，林垣修复，三笔债都省下，大水按高档救援。
-const ACT3_END = [
-  ...ACT2_CANON_END,
-  'level 8', 'world wards =2', 'world tide =8', 'world truce =3', 'world folk =4',
-  'flag huszien_reunited', 'flag lingyuk_founded', 'flag tianlou_besieged', 'flag four_mothers_ruled',
-  'flag baiwei_kept_self', 'flag baiwei_task_done', 'quest q_baiwei done',
-  'flag lamwun_restored', 'flag belan_task_done', 'quest q_belan done',
-  'flag shenyan_task_done', 'quest q_shenyan done',
-  'var debt =50', 'var debt_saved =50', 'flag debt_convoy_saved', 'flag debt_accounts_saved', 'flag debt_local_saved',
-  'flag deadheart_tracks', 'flag flood_staging_ready', 'flag rescue_dyke',
-  'flag flood_happened', 'flag flood_cause_known', 'flag flood_dongdi_saved', 'flag flood_qingpu_saved',
-  'flag famine_recorded', 'flag flood_testimony_kept',
-  'flag hansu_task_done', 'quest q_hansu done', 'flag dragon_at_chatzin',
-  'quest q_main stage 6',
-  'codex huszien', 'codex rending', 'codex spirit_hunters', 'codex triarchy', 'codex four_mothers', 'codex flood_1759', 'codex chatzin',
-];
+// s1751《庙心》剧本元数据。由 ROUTES.md 第 5 到 7 节生成，结局正文等结局文件写完再抄进来，后日谈卡片已经齐了。
+// 跳章以前先清掉别的路线和结局留下的旗标，免得两条路线的话一起出来
+const RESET = [
+  'rt_k', 'rt_r', 'rt_s', 'rt_paid', 'crossed', 'walked_away',
+  'gd_from_a1', 'gd_from_a2', 'gd_from_a3', 'rw_won', 'rw_k_won', 'rw_r_won', 'rw_s_won', 'gd_won', 'gd_k_won', 'gd_r_won', 'gd_s_won',
+  'fin_k', 'fin_r', 'fin_s', 'fin_rw_k', 'fin_rw_r', 'fin_rw_s', 'fin_gd_k', 'fin_gd_r', 'fin_gd_s', 'fin_away'
+].map((f) => `unflag ${f}`);
 
 export const META = {
-  id: 's1751', era: 1751, title: '庙心', coin: '钱',
+  rev: 4,
+  id: 's1751',
+  era: 1751,
+  title: '庙心',
+  coin: '钱',
   startDate: '1750年12月12日',
-
-  // §1.3 引子三段
   intro: [
-    '1750 年冬，烟河入海口的港城天楼。码头上还在卸冬粮，城门口已经换上了停火的告示。龙令，也就是命令秩序在东部的令军，驻在城外，正同天楼讲和。学士坊每天都在改会谈名单，谁也不愿在这个时候添一桩案子。',
-    '天楼城中心的高庙里镇着烟河的大灵。高庙地下有一条石龙，它身上的九颗宝石各对应一座远近不一的卫星高庙，如今只剩六颗还亮着。负责巡庙的人已经把消息送上去三次，回话始终是等和谈结束再说。',
-    '龙令的使团里来了一个三米高的随员，是鬼居派来看庙的有角食人魔。他站在高庙外门，报出自己的名字：希纳加·卡西拉。他看不见地下的石龙，却说得出灭掉的是哪三颗。',
+    '1750年冬天，烟河口的港城天楼。你提着灯回来，看见师父岑九跪在地上哭你的丧。石龙上有九颗宝石，第四颗刚刚灭了，背面刻的是你的名字。',
+    '你活得好好的。账上已经写了你死，大宦官陆承礼不想改账，他想让你真的死。师父的女儿阿照三年没有消息，今天晚上谁也不肯提她去了哪里。',
+    '天楼跟龙令打了四十五年仗，两边正在谈停战。灯一盏接一盏地灭，河口的水一尺一尺地退。夜里有人喊死人的名字，喊了就有东西答应。'
   ],
-
-  // §4.1 四条局势
   tracks: [
-    { key: 'wards', name: '结界', desc: '烟河一脉的结界还剩几分。灵乱以前表示这段结界网有多完整，灵乱以后表示还能庇护地方的高庙力量。数值升高不等于天楼复原。', start: 5, min: 0, max: 10, labels: ['断裂', '残弱', '勉力支撑', '稳固', '严密'] },
-    { key: 'tide', name: '灵潮', desc: '灵在人间闹得多凶，数值越高越糟。外交争执、盗匪抢劫和普通战斗不会直接改变它。', start: 3, min: 0, max: 10, labels: ['平息', '微动', '纷扰', '横行', '失控'] },
-    { key: 'truce', name: '和议', desc: '前两幕是龙令和天楼能不能守住停火。第三幕起是这两家还肯不肯一起应对灵域和灾害。', start: 5, min: 0, max: 10, labels: ['翻脸', '猜忌', '停火', '协作', '守约'] },
-    { key: 'folk', name: '民生', desc: '城里和乡下的人有没有粮吃、有没有地方住、能不能恢复生产。救下一处能改善一档，抹不掉整个地区的灾难。', start: 5, min: 0, max: 10, labels: ['饥馑', '困顿', '维持', '安定', '丰足'] },
+    {
+      key: 'wards',
+      name: '亮着的灯',
+      desc: '石龙上还亮着几颗宝石。灭一颗，河口的水就退一截，夜里答应的声音就多一个。',
+      start: 5,
+      min: 0,
+      max: 9,
+      labels: ['全灭', '一盏', '两盏', '三盏', '四盏', '五盏', '六盏', '七盏', '八盏', '全亮']
+    },
+    { key: 'tide', name: '灵潮', desc: '夜里的怪事闹得多凶。数越大，不敢出门的人越多。', start: 3, min: 0, max: 10, labels: ['平息', '微动', '纷扰', '横行', '失控'] },
+    { key: 'truce', name: '和议', desc: '天楼和龙令还能停火多久。数太小，两边就要开炮。', start: 5, min: 0, max: 10, labels: ['翻脸', '猜忌', '停火', '协作', '守约'] },
+    { key: 'folk', name: '民生', desc: '城里和乡下的人有没有饭吃，有没有地方躲水。', start: 5, min: 0, max: 10, labels: ['饥馑', '困顿', '维持', '安定', '丰足'] }
   ],
-
-  // §4.5 六方声望
   reputations: [
-    { key: 'tianlou', name: '天楼', desc: '天楼共和国的官署、行会和学士坊。看重城市自治、库粮和信誉。', start: 0 },
-    { key: 'dragon', name: '龙令', desc: '命令秩序在东部的令军。看重军令、袍泽、供给和能兑现的约定。', start: 0 },
-    { key: 'yinquan', name: '隐泉／灵域', desc: '隐泉共和国，灵乱以后改称灵域。看重狐灵的自由、木林的安全和梨花巫女的权力。', start: 0 },
-    { key: 'commons', name: '乡民', desc: '烟河两岸种田、守堤的人。看重稻田、堤岸、住处和家人。', start: 0 },
-    { key: 'cannorians', name: '坎诺人', desc: '天楼的坎诺商馆、戈莫办事处和靠器械吃饭的人。看重合同、器械买卖、生计和名声。', start: 0 },
-    { key: 'spirits', name: '诸灵', desc: '烟河沿岸的大小诸灵。看重供奉、自由，以及许下的话有没有兑现。', start: 0 },
+    { key: 'tianlou', name: '天楼', desc: '学士坊的宦官、庙丁和城里的大商号怎么看你。', start: 0 },
+    { key: 'dragon', name: '龙令', desc: '大营里的将军、武勋兵和拉炮的人怎么看你。', start: 0 },
+    { key: 'yinquan', name: '隐泉', desc: '木林边上的隐泉国和梨花巫女怎么看你。', start: 0 },
+    { key: 'commons', name: '乡民', desc: '种地的、打鱼的、洗衣裳的怎么看你。', start: 0 },
+    { key: 'cannorians', name: '坎诺人', desc: '天楼商馆里的外国商人和修机器的怎么看你。', start: 0 },
+    { key: 'spirits', name: '诸灵', desc: '河里的蓝雾、狐狸和那条龙怎么看你。', start: 0 }
   ],
-
-  // §5 出身。初灭三庙的宝石标记初值为真（§4.2、§14.2），放在三个出身的 start.flags 里设。
   origins: [
     {
-      id: 'keeper', name: '守庙人', region: '天楼 · 天楼高庙', nationName: '天楼',
-      blurb: '你替天楼高庙巡地下的廊道，或跟行会的师傅修那些已经没人读得懂的机关。石龙上每一颗宝石对应一座远处的庙。三颗灭掉之后，你按规矩报了上去。使团进城那天，一个被挡在外门的人把三座庙的名字全说对了。',
-      tags: ['地下巡查', '行会熟人', '九槽'],
+      id: 'keeper',
+      name: '守庙人',
+      region: '天楼 · 天楼高庙',
+      nationName: '天楼',
+      blurb: '你还小的时候让大宦官陆承礼买进了天楼高庙。今晚他把你封进灯油缸，沉了烟河。天亮以前师父一拳砸穿缸壁救你出来，他的手划得见了骨头，没有流血。',
+      tags: ['卖身的孩子', '封进缸里', '师父不对劲'],
       startScene: 'p_keeper_01',
-      start: { rep: { tianlou: 1, commons: 1 }, world: {}, flags: ['origin_keeper', 'gem_damaogong_out', 'gem_jiantsiang_out', 'gem_jianxusi_out'], items: { healing_potion: 1, bandage: 2 }, gold: 70 },
+      start: { rep: { tianlou: 1, commons: 1 }, world: {  }, flags: ['origin_keeper'], items: { healing_potion: 1, bandage: 2, antidote: 1 }, gold: 70 }
     },
     {
-      id: 'hunter', name: '猎灵人', region: '坚墙 · 高庙外围村落', nationName: '烟州',
-      blurb: '还很少有人把你的营生叫猎灵。村子请你来，是因为稻子一夜枯死，屋里有人被看不见的手推醒。你沿着蓝雾走到龙令治下的坚墙高庙。看庙的人请你喝茶，带你看了大半座地下，只不许你再往下走。',
-      tags: ['蓝雾', '乡间雇主', '少有人知的行当'],
+      id: 'hunter',
+      name: '猎灵人',
+      region: '烟河边 · 鳝鱼田外的村子',
+      nationName: '烟州',
+      blurb: '你在河上打了八年蓝雾，三年没有回家。今晚你走到村口，看见了自己的坟。你喊娘，她捂住耳朵往屋里跑。庙里告诉过她，听见死人叫门千万别答应。',
+      tags: ['自己的坟', '打蓝雾', '娘不开门'],
       startScene: 'p_hunter_01',
-      start: { rep: { commons: 1, spirits: 1 }, world: {}, flags: ['origin_hunter', 'gem_damaogong_out', 'gem_jiantsiang_out', 'gem_jianxusi_out'], items: { healing_potion: 1, antidote: 1 }, gold: 70 },
+      start: { rep: { commons: 1, spirits: 1 }, world: {  }, flags: ['origin_hunter'], items: { healing_potion: 1, bandage: 2, antidote: 1 }, gold: 70 }
     },
     {
-      id: 'wuhyun', name: '武勋', region: '剑虚寺 · 龙令辎重营', nationName: '龙令',
-      blurb: '你在龙令军中当过兵，知道哪些话可以省，哪些承诺不能省。这个冬天你奉命到剑虚寺押一批寇拉希回营。货少了，交货的人却说数目没有错。那些未交的黑石就在庙里，你看见有人把它打成了锁链。',
-      tags: ['守约', '军营', '停火使团'],
+      id: 'wuhyun',
+      name: '武勋兵',
+      region: '烟河边 · 龙令骡子营',
+      nationName: '龙令',
+      blurb: '1744年老元帅让人刺死了，你替别人顶了罪，套着骡子的挽具拉了七年大炮。今晚你押一车俘虏去换人，名单第一行写的是你自己。',
+      tags: ['顶罪', '拉炮七年', '名单第一行'],
       startScene: 'p_wuhyun_01',
-      start: { rep: { dragon: 1, commons: 1 }, world: {}, flags: ['origin_wuhyun', 'gem_damaogong_out', 'gem_jiantsiang_out', 'gem_jianxusi_out'], items: { healing_potion: 1, bandage: 2 }, gold: 70 },
-    },
+      start: { rep: { dragon: 1, commons: 1 }, world: {  }, flags: ['origin_wuhyun'], items: { healing_potion: 1, bandage: 2, antidote: 1 }, gold: 70 }
+    }
   ],
-
-  // §6 阵营，三个出身都可选
   factions: [
     {
-      id: 'keep', name: '护庙', motto: '把庙守住，让庙外的人活下去。',
-      blurb: '你知道结界伤灵，也知道这层石头护住了不会法术的人。你见过枯田，替墙外的人找过水，亲手扶过裂开的座基。你要把庙守住。',
-      tags: ['高庙', '乡民'],
-      start: { rep: { tianlou: 1, commons: 1 }, world: {}, flags: [] },
+      id: 'keep',
+      name: '护庙',
+      motto: '庙不能倒，人不能再烧！',
+      blurb: '庙一倒，河水会淹了天楼七万户。你要把庙抢过来，再把坐在里面的人一个一个换出来。拦着你的，是全天下待你最好的那个人。',
+      tags: ['抢下高庙', '救出灯里的人', '对手是最亲的人'],
+      start: { rep: { tianlou: 1, commons: 1 }, world: {  }, flags: [] }
     },
     {
-      id: 'accord', name: '共约', motto: '让灵把话说完，再立双方都守的约。',
-      blurb: '你认为烟河有资格讲清自己要什么，村民的恐惧也该摆到它面前。你先听完两边的话，再立一份双方都得守的约。',
-      tags: ['听灵', '立约'],
-      start: { rep: { spirits: 1, yinquan: 1 }, world: {}, flags: [] },
+      id: 'accord',
+      name: '共约',
+      motto: '拆了这座庙，把龙还给河！',
+      blurb: '高庙是钉在一条龙脖子上的钉子，拔了它，往后谁也点不成灯。有个大个子替你杀光了追兵，他也想要这条龙。',
+      tags: ['拆庙', '跟死人结伴', '龙开了价'],
+      start: { rep: { spirits: 1, yinquan: 1 }, world: {  }, flags: [] }
     },
     {
-      id: 'steel', name: '铁律', motto: '说清谁负责，把承诺做成守得住的规矩。',
-      blurb: '你尊重河灵的力量，却不向它求权。你看重龙令守约，也看重天楼能自己组织城防。你要把每一个承诺写成谁也绕不开的规矩。',
-      tags: ['守约', '问责'],
-      start: { rep: { dragon: 1, tianlou: 1 }, world: {}, flags: [] },
-    },
+      id: 'steel',
+      name: '铁律',
+      motto: '谁也不许再卖人！',
+      blurb: '花两门旧炮买你的元帅，是全军最受爱戴的人。她给你三百个戴锁的犯人，你要靠他们，把买卖人的将军一个一个拉下来。',
+      tags: ['三百个犯人', '夺兵权', '跟元帅算账'],
+      start: { rep: { dragon: 1, tianlou: 1 }, world: {  }, flags: [] }
+    }
   ],
-
-  // §7 预设人物，六维是已含种族加值的最终值（§7.1）。预设的头像和六维不和任何同伴相同（§7.3）。
-  // 英文名（§3.2 第139至144条）：Gu Qinghe、Tobin Whistlewheel、Kamala Whitestripe、Aru Quickclaw、Zheng Yan、Naron Dragonborn。
   premades: [
     {
-      id: 'pre_qinghe', name: '顾清禾', gender: 'f', race: 'human', subrace: 'yan', cls: 'wizard', subclass: 'wizard_council', background: 'acolyte',
+      id: 'pre_qinghe',
+      name: '顾清禾',
+      gender: 'f',
+      race: 'human',
+      subrace: 'yan',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'acolyte',
       abil: { str: 8, dex: 15, con: 13, int: 16, wis: 13, cha: 10 },
       profs: ['arcana', 'history', 'religion', 'insight'],
       portrait: 'gen_human_mage_f',
-      blurb: '她每天巡视的庙，开始向她隐瞒事情。',
-      bio: '顾清禾二十六岁，在天楼高庙做过抄录和夜巡，学过用法术辨认石壁里的裂隙。三颗宝石熄灭以后，她发现负责誊写的人把熄灭的日子写早了一个月。值夜的同伴可能要为这份记录受罚，她决定追查。',
-      tags: ['施法者', '守庙'],
-      origins: ['keeper'],
+      blurb: '她替高庙抄了六年账，账上的数一直不对。',
+      bio: '顾清禾二十六岁，六岁卖进天楼高庙，后来在里面抄账，会用法术看清被刮掉的字。去年她看见守灯人名册上有一个名字给刮了重写，问了一句，第二天就调去扫台阶。她扫得很慢，台阶上谁进谁出，她都记着。',
+      tags: ['施法者', '记性好'],
+      origins: ['keeper']
     },
     {
-      id: 'pre_tobin', name: '托宾·哨轮', gender: 'm', race: 'gnome', subrace: 'cliff_gnome', cls: 'artificer', subclass: 'artificer_inventor', background: 'artisan',
+      id: 'pre_tobin',
+      name: '托宾·哨轮',
+      gender: 'm',
+      race: 'gnome',
+      subrace: 'cliff_gnome',
+      cls: 'artificer',
+      subclass: 'artificer_inventor',
+      background: 'artisan',
       abil: { str: 8, dex: 14, con: 14, int: 17, wis: 12, cha: 10 },
       profs: ['arcana', 'nature', 'sleight', 'investigation'],
       portrait: 'gnome_natural_scientist',
-      blurb: '他修得好水车，却不肯再替人遮住地下的异响。',
-      bio: '托宾八十四岁，祖辈迁到天楼，他在本地行会学会了拆装传动机构。戈莫的商馆招过他当有薪学徒，他没有去，留下来守庙。他把九槽当成一套需要读懂的警报，还不知道警报后面关着谁。',
-      tags: ['侏儒', '奇械'],
-      origins: ['keeper'],
+      blurb: '修水车的侏儒，听见墙里有人敲，敲的是两长一短。',
+      bio: '托宾八十四岁。四十多年前家里没有饭吃，把他卖进了天楼高庙，照侏儒的算法他那时还是个孩子。高庙地下的老机关都归他上油。他耳朵尖，有天夜里听见石头后面有人在敲。他报上去，管事的说那是水管。高庙地下没有水管。',
+      tags: ['侏儒', '修机关'],
+      origins: ['keeper']
     },
     {
-      id: 'pre_kamala', name: '迦摩罗·白纹', gender: 'f', race: 'harimari', subrace: 'serene_harimari', cls: 'ranger', subclass: 'ranger_falah', background: 'hunter',
+      id: 'pre_kamala',
+      name: '迦摩罗·白纹',
+      gender: 'f',
+      race: 'harimari',
+      subrace: 'serene_harimari',
+      cls: 'ranger',
+      subclass: 'ranger_falah',
+      background: 'hunter',
       abil: { str: 14, dex: 15, con: 13, int: 8, wis: 15, cha: 10 },
       profs: ['animal', 'nature', 'perception', 'survival', 'stealth'],
       portrait: 'harimari_navigator_f',
-      blurb: '她能追上害人的蓝雾，却找不到让乡民安心的价钱。',
-      bio: '迦摩罗三十三岁，母亲在烟河沿岸行医，父亲给商队带路。她平时替村子赶走食仓里的小灵、找回走失的牲口，这次接的活却是整片稻田一夜枯死。村里人只想知道，来年还能不能种稻。',
+      blurb: '弓箭好手，替村子赶蓝雾，三年没有回过家。',
+      bio: '迦摩罗三十三岁，虎人，养母是烟河边上的烟州人，她跟着养母学会了说本地话。她赶雾只收一顿饭钱。有人问她怎么不回家看看，她说攒够了钱就回，攒了三年，一次也没有回去。',
       tags: ['虎人', '弓手'],
-      origins: ['hunter'],
+      origins: ['hunter']
     },
     {
-      id: 'pre_aru', name: '阿鲁·巧爪', gender: 'm', race: 'kobold', subrace: 'goldscale', cls: 'rogue', subclass: 'rogue_shadowhand', background: 'criminal',
+      id: 'pre_aru',
+      name: '阿鲁·巧爪',
+      gender: 'm',
+      race: 'kobold',
+      subrace: 'goldscale',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      background: 'criminal',
       abil: { str: 8, dex: 17, con: 13, int: 14, wis: 12, cha: 11 },
       profs: ['sleight', 'perception', 'investigation', 'acrobatics', 'stealth', 'deception'],
       portrait: 'goldscale_kobold_spymaster',
-      blurb: '他替人找失物，如今要找的是让一村人失去收成的原因。',
-      bio: '阿鲁二十九岁，是金鳞狗头人，在天楼郊外到罗邑的商路上长大。他早年给收账人认门，后来替乡民找被小灵藏走的农具。蓝雾穿过一条人钻不过去的沟，他钻进去，看见雾从铺得整整齐齐的旧石道里涌出来。',
+      blurb: '小个子狗头人，会开锁，会认脚印，欠着三个村子的饭钱。',
+      bio: '阿鲁二十九岁，金鳞狗头人，三岁叫河水冲到村口，是养母拿捞鱼的网把他捞起来的。人钻不过去的洞他能钻，所以村里丢了鸡丢了锄头都找他。后来丢的是人，还是找他。',
       tags: ['狗头人', '潜行'],
-      origins: ['hunter'],
+      origins: ['hunter']
     },
     {
-      id: 'pre_zhengyan', name: '郑衍', gender: 'm', race: 'human', subrace: 'yan', cls: 'fighter', subclass: 'fighter_company', background: 'soldier',
+      id: 'pre_zhengyan',
+      name: '郑衍',
+      gender: 'm',
+      race: 'human',
+      subrace: 'yan',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'soldier',
       abil: { str: 15, dex: 15, con: 13, int: 9, wis: 13, cha: 10 },
       profs: ['perception', 'insight', 'athletics', 'intimidation'],
       portrait: 'gen_human_knight_m',
-      blurb: '他替龙令守过停火线，现在要弄清被押运的东西用在了谁身上。',
-      bio: '郑衍三十八岁，烟州人，随武勋兵受训，天楼之门战役以后护送过伤员。他坚持交接有人签收、伤俘有人照看。这一趟押运少了一批寇拉希，他开始追问这些东西去了哪里。',
-      tags: ['简单上手'],
-      origins: ['wuhyun'],
+      blurb: '替上司顶了罪，拉了七年大炮，力气全在肩膀上。',
+      bio: '郑衍三十八岁，烟州人，在龙令当过什长。1744年老元帅吉扎死在帐子里，总得有人认罪，上面挑了他。他套上骡子的挽具，拉着炮走遍了烟河两岸，肩膀上的疤长好又磨破。',
+      tags: ['简单上手', '近战'],
+      origins: ['wuhyun']
     },
     {
-      // 纳隆·龙裔，英文 Naron Dragonborn（大地精名表里没有字母 l）。id 不改。
-      id: 'pre_nalon', name: '纳隆·龙裔', gender: 'm', race: 'hobgoblin', cls: 'fighter', subclass: 'fighter_knight', background: 'soldier',
+      id: 'pre_nalon',
+      name: '纳隆·龙裔',
+      gender: 'm',
+      race: 'hobgoblin',
+      cls: 'fighter',
+      subclass: 'fighter_knight',
+      background: 'soldier',
       abil: { str: 15, dex: 13, con: 16, int: 8, wis: 13, cha: 10 },
       profs: ['history', 'survival', 'athletics', 'intimidation'],
       portrait: 'hobgoblin_commandant',
-      blurb: '他有权命令庙祝，尚未学会判断庙祝递来的解释。',
-      bio: '纳隆四十一岁，是统带武勋兵的大地精旗官。他凭公民身份可以命令鬼居的庙祝开库、交账，庙祝也会照字面办事，把真正要藏的东西藏在合法的看庙差事后面。命令有力量，可是代替不了知识。',
-      tags: ['大地精', '简单上手'],
-      origins: ['wuhyun'],
-    },
+      blurb: '当过旗官的大地精，现在脖子上套着皮带拉炮。',
+      bio: '纳隆四十一岁，原先扛着一百人的旗。老元帅死的那天夜里是他守西门，他说看见有人往外送信，没有人肯听，他自己倒成了送信的。拉炮这七年，他一直在想那封信是谁写的。',
+      tags: ['大地精', '耐打'],
+      origins: ['wuhyun']
+    }
   ],
-
-  // §8.1 四个同伴。白苇、韩肃、贝兰的头像已和预设错开（裁定 4）。
   companions: {
     shenyan: {
-      id: 'shenyan', name: '沈砚', gender: 'm', race: 'human', subrace: 'yan', cls: 'wizard', subclass: 'wizard_council',
+      id: 'shenyan',
+      name: '沈砚',
+      gender: 'm',
+      race: 'human',
+      subrace: 'yan',
+      cls: 'wizard',
+      subclass: 'wizard_council',
       abil: { str: 8, dex: 14, con: 14, int: 16, wis: 13, cha: 10 },
       profs: ['arcana', 'history', 'investigation', 'insight'],
       equip: { weapon: 'quarterstaff', armor: null, offhand: null, trinket: null },
       portrait: 'gen_human_mage_m',
-      blurb: '学士坊派来整理巡庙旧档的年轻宦官书记，二十四岁。他会辨认遮住字迹的幻术，习惯把纷争拆成可以查验的事实。他想知道，每天维护高庙的人该不该知道自己在维护什么。',
+      blurb: '学士坊的小宦官，二十四岁，是大宦官陆承礼的义子。他能把律文一条一条背出来，越慌背得越快。1738年他爹去当守灯人，再也没有回家，他一直在名册里找他爹的名字。'
     },
     baiwei: {
-      id: 'baiwei', name: '白苇', gender: 'f', race: 'human', subrace: 'yan', cls: 'warlock', subclass: 'warlock_archfey',
+      id: 'baiwei',
+      name: '白苇',
+      gender: 'f',
+      race: 'human',
+      subrace: 'yan',
+      cls: 'warlock',
+      subclass: 'warlock_archfey',
       abil: { str: 8, dex: 15, con: 13, int: 11, wis: 13, cha: 15 },
       profs: ['arcana', 'nature', 'religion', 'deception'],
       equip: { weapon: 'dagger', armor: 'leather', offhand: null, trinket: null },
       portrait: 'halessi_court_mage_f',
-      blurb: '从木林狐祠出走的守夜人，看上去二十五岁上下，自称守过四十多年的夜。她是一片能维持人形的狐灵，懂得怎样同灵说话。结界一加强她就头痛。她想让自己的声音继续属于自己。',
+      blurb: '河边的狐女，变成人的样子，手里总有一把匕首。嘴上全是威胁，天冷了又往你怀里塞炭炉。她管你叫小木头，因为你落水从来不沉。她最怕哪天醒来，忘了自己叫什么。'
     },
     hansu: {
-      id: 'hansu', name: '韩肃', gender: 'm', race: 'human', subrace: 'yan', cls: 'fighter', subclass: 'fighter_company',
+      id: 'hansu',
+      name: '韩肃',
+      gender: 'm',
+      race: 'human',
+      subrace: 'yan',
+      cls: 'fighter',
+      subclass: 'fighter_company',
       abil: { str: 15, dex: 14, con: 14, int: 9, wis: 13, cha: 10 },
       profs: ['athletics', 'intimidation', 'perception', 'survival'],
       equip: { weapon: 'longsword', armor: 'chain_mail', offhand: 'shield', trinket: null },
       portrait: 'gen_human_rogue_m',
-      blurb: '从天楼之门一路打下来的武勋老兵，四十四岁。他认得龙令每一种传令声，答应送到停火线的人一定送到。他随队是为了查清寇拉希交接里被人借走的军名。',
+      blurb: '龙令的武勋老兵，四十四岁，戴一双从来不摘的皮手套。能用三个字说完的话，他不用四个字。他照上司的吩咐办了二十六年事，想有一次不照办。'
     },
     belan: {
-      id: 'belan', name: '贝兰·芬里克', gender: 'm', race: 'gnome', subrace: 'cliff_gnome', cls: 'artificer', subclass: 'artificer_inventor',
+      id: 'belan',
+      name: '贝兰·芬里克',
+      gender: 'm',
+      race: 'gnome',
+      subrace: 'cliff_gnome',
+      cls: 'artificer',
+      subclass: 'artificer_inventor',
       abil: { str: 8, dex: 15, con: 13, int: 17, wis: 12, cha: 10 },
       profs: ['arcana', 'investigation', 'sleight', 'nature'],
       equip: { weapon: 'wand', armor: 'scale', offhand: 'shield', trinket: 'gnomish_spectacles' },
       portrait: 'gnome_trader',
-      blurb: '八十八岁的山崖侏儒，给戈莫的承包队修过钻机，也跟盗庙的人下过高庙。他知道早年试钻留下的旧道，其中一条洞口就在天楼城里。他想把自己当年帮着破坏的东西讲清楚。',
-    },
+      blurb: '八十八岁的侏儒机械师，背着一只比自己还大的箱子。高庙下面的路他全认得，钻机水泵他全会修。他话多得停不下来，从来叫不对你的名字。别问他老婆朵拉在哪里。'
+    }
   },
-
-  // §15.1 七项任务。q_main 第 8、9 项是改写线专用（§15.1 表后说明）。
   quests: {
     q_main: {
-      title: '庙心',
-      desc: '查清高庙的变化，在庙心停止跳动以前作出决定。',
+      title: '谁在灭灯',
+      desc: '九座高庙的灯在一盏一盏地灭，第四盏刻着你的名字。',
       stages: [
-        '把你发现的问题带到天楼。',
-        '查九颗宝石为何变暗。',
-        '沿血锁或盗庙人的线索找到那一夜。',
-        '赶到庙心室，阻止套灵。',
-        '在灵乱中保护还能保护的地方。',
-        '追踪庙祝手中的死庙心。',
-        '从汊津回天楼，截断最后一套血锁。',
-        '把保住庙心的消息带到圣岛。',
-        '让各方兑现立下的誓。',
+        '龙令的元帅诺里科花两门旧炮买了你，叫你去查是谁在灭灯。',
+        '灯里烧的是活人。阿照顶着你的名字坐在里面，坐了三年。',
+        '你选了跟谁走，陆承礼和龙令都在找你。',
+        '你知道是谁在吃这些人的命了，他还差一具身体。',
+        '第八盏也灭了，他来拿你的身体，你活了下来。',
+        '1751年6月19日天亮，最后一盏灯会灭。天亮以前去高庙。'
       ],
-      doneText: '庙祝的图谋已经由你亲手终结。',
+      doneText: '灯不用再烧人了，你的名字也拿回来了。'
     },
     q_temples: {
-      title: '九槽',
-      desc: '九颗宝石各对应一座高庙，记清哪一颗灭了、哪一颗只是变暗。',
-      stages: [
-        '对照石龙，记下哪几颗宝石灭了、哪几颗还亮。',
-        '安排三处巡修，工期有限。',
-        '第四颗已灭，继续处理朱阁和林垣。',
-        '五处可及庙已结算，把结果带回天楼。',
-      ],
-      doneText: '你已经确定九庙的状态。',
+      title: '九盏灯',
+      desc: '石龙上九颗宝石，一颗一座庙。烟河口的水跟着灯往下退。',
+      stages: ['灭了四颗，第四颗是鳝鱼田，刻着你的名字。', '烟中的灯灭了，这是第五颗。', '罗邑的灯灭了，河口的水退了一里。', '蓝巾府的灯灭了，这是第七颗。', '朱阁的灯灭了，只剩最后一颗。', '最后一颗也撑不过今天天亮。'],
+      doneText: '九颗宝石都了结了，座上没有人了。'
     },
     q_conspiracy: {
-      title: '钻头与血锁',
-      desc: '沿军需缺额、赌债和钻机的去向找出是谁把几件事接在一起。',
-      stages: [
-        '查清军需缺额、赌债和钻机之间有什么联系。',
-        '查血锁的买家或盗庙人的去向。',
-        '查明从哪里进入高庙。',
-        '把旧钻道与城外入口画到一张图上。',
-      ],
-      doneText: '你查清了：庙祝要借庙心套住烟河，抽它的气。',
+      title: '第九条',
+      desc: '守灯人的名册在陆承礼手里，每年九个人，没有一个回家。',
+      stages: ['沈砚偷出一页名册，去查这九个人是怎么选出来的。', '陆承礼当着你的面全认了，他说这是律文。', '圣岛和约里少了第九条，找出少掉的写了什么。', '第九条写着两国每年轮流交九个人。把它念给大家听。'],
+      doneText: '全城都听见了名册和第九条，陆承礼再也盖不住了。'
     },
-    q_shenyan: {
-      title: '档案给谁看',
-      desc: '帮沈砚把高庙技术记录交给会承担责任的人。',
-      stages: [
-        '沈砚在整理巡庙旧档。他想知道，这些维护记录该交给谁。',
-        '核实过的维护记录已经交给承担风险的人。往后还有别的凭证需要经得起查。',
-      ],
-      doneText: '原始的维护记录和救济凭证，承担责任的人都查得到了。',
+    q_keep: {
+      title: '一个人也不再送进去',
+      desc: '守住天楼高庙，把坐在石座里的人换出来。',
+      stages: ['抢下天楼高庙，把蓝巾府那座灯里的罗婆婆接出来。', '石老六就是开国皇帝诃利秣，他要的是你的身体。', '从石座里出来，叫全城的人知道他的名字。', '每条街点一盏灯，天黑以前守到庙心跟前。', '换一个办法，叫他把欠的还回来。'],
+      doneText: '高庙的门开着，座上没有守灯人。'
     },
-    q_baiwei: {
-      title: '一个名字',
-      desc: '听白苇决定自己与狐仙的关系，保护她说出这个决定的资格。',
+    q_accord: {
+      title: '拔掉钉子',
+      desc: '高庙是钉在河龙脖子上的钉子，拆了它，把龙放回河里。',
       stages: [
-        '白苇离开了木林的狐祠。结界加强时，她会头痛。',
-        '让她当面回答巫女。',
-        '她决定继续用自己的名字。还会有人来要她回去。',
+        '蓝雾是灯里烧死的人，他们肯帮你。先去蓝巾府救罗婆婆。',
+        '师父身子里的那个是开国皇帝诃利秣，把师父救回来。',
+        '下到庙下面，跟河里的龙谈好怎么拆庙。',
+        '希纳加把龙和阿照都吞了。先活过来，再把他们弄出来。',
+        '叫三个县给河水让路，再去找希纳加。',
+        '换一个更大的办法，把河还回去。'
       ],
-      doneText: '白苇保住了自己的名字和说话的资格。',
+      doneText: '钉子拔了，烟河自己流进了海里。'
     },
-    q_hansu: {
-      title: '退路',
-      desc: '韩肃要求给伤员、俘虏和仍在走的人留一条真正能用的路。',
-      stages: [
-        '韩肃答应过把登记在册的人送回去，也要查清寇拉希交接里被借走的军名。',
-        '伤俘已经按约交还。往后还会有人需要一条退路。',
-      ],
-      doneText: '伤员、俘虏和逃难的人，都有了一条真正能走的路。',
+    q_steel: {
+      title: '不许再卖人',
+      desc: '在龙令大营里站住脚，叫那些买卖人的将军没有兵可用。',
+      stages: ['诺里科给了你三百个拉炮的犯人，先叫他们都活着。', '隔壁牢房那个人是开国皇帝诃利秣，诺里科拿你的印送人去点灯。', '骡子营剩下三百人。把律文和名字念给七个大营听。', '叫五万人都明白，军令可以不照办。', '京里也来抓人了，把这笔账算到最上面去。'],
+      doneText: '军令上再也没有送人点灯这一条。'
     },
-    q_belan: {
-      title: '手艺的去处',
-      desc: '让贝兰把他会造的东西用在不再伤害高庙的地方。',
-      stages: [
-        '贝兰替戈莫修过钻机，也跟盗庙的人下过高庙。他想把这些事讲清楚。',
-        '城里的旧钻道已经公开。他的手艺接下来用在哪里，还没有定。',
-      ],
-      doneText: '贝兰的手艺用在了修庙和地面工程上，他不再替人造破结界的钻头。',
-    },
+    q_shenyan: { title: '沈怀远', desc: '沈砚的爹1738年去当守灯人，再也没有回家。', stages: ['替沈砚在名册里找他爹沈怀远。', '沈砚写过一封告发信，阿照的水就断了。听他把话说完。'], doneText: '沈砚自己念出了他爹的名字。' },
+    q_baiwei: { title: '第九百九十九片', desc: '白苇是大狐狸碎下来的一片，有人要把她拼回去。', stages: ['护着白苇，别让梨花巫女把她抓回去。', '三年前是白苇带阿照进的庙。这笔账怎么算，看你。'], doneText: '白苇还是白苇。' },
+    q_hansu: { title: '那只手', desc: '韩肃从来不摘手套，不肯说为什么。', stages: ['查清楚是谁叫韩肃来毒你，他又为什么自己喝了。', '开场那天夜里掐你后颈的人是韩肃。他把事情全说了。'], doneText: '韩肃摘了手套，这次没有照办。' },
+    q_belan: { title: '朵拉', desc: '贝兰说他老婆朵拉跟人跑了，说的时候没有看你。', stages: ['看看贝兰的箱子里装着什么。', '朵拉埋在罗邑的钻道里，钻头是贝兰画的。'], doneText: '贝兰把朵拉的事了结了。' },
+    q_keeper: { title: '卖身契', desc: '你小时候让陆承礼买进高庙，契还在他手里算数。', stages: ['契上说你归高庙，账上说你死了。去找陆承礼，把这两样都改过来。'], doneText: '卖身契烧了，你不归谁了。' },
+    q_hunter: { title: '娘不敢答应', desc: '庙里告诉你娘你死了，还嘱咐她夜里听见你叫门千万别开。', stages: ['叫陆承礼当众认了那张报丧帖是假的，再回家喊一声娘。'], doneText: '你喊了一声娘，她答应了。' },
+    q_wuhyun: { title: '七年', desc: '1744年老元帅吉扎叫人刺死了，你替真正送信的人顶了罪。', stages: ['查出是谁把老元帅睡的帐子告诉了别人。'], doneText: '送信的人是诺里科，她当着全军认了。' }
   },
-
-  // 作弊菜单“跳到章节”。章节名和各段第一个场景的 chapter 一致（大纲各段首场“执行与进入”的写法）。
   chapters: [
-    { title: '序章 · 守庙人', note: '1 级，一个人。你在天楼高庙巡夜，石龙上第三颗宝石刚刚黑下去，你得先把殿里的人清出去。', scene: 'p_keeper_01', if: "origin == 'keeper'" },
-    { title: '序章 · 猎灵人', note: '1 级，一个人。坚墙高庙附近的村子请你来，查清稻子为什么一夜枯死。', scene: 'p_hunter_01', if: "origin == 'hunter'" },
-    { title: '序章 · 武勋兵', note: '1 级，一个人。你押最后一车寇拉希去剑虚寺，卸货以前要把每一件货点清。', scene: 'p_wuhyun_01', if: "origin == 'wuhyun'" },
+    { title: '序章 · 守庙人 · 哭丧', note: '从头开始，一级。出身要跟这一章对得上。', scene: 'p_keeper_01', effects: ['level 1'], if: 'origin == \'keeper\'' },
+    { title: '序章 · 猎灵人 · 我的坟', note: '从头开始，一级。出身要跟这一章对得上。', scene: 'p_hunter_01', effects: ['level 1'], if: 'origin == \'hunter\'' },
+    { title: '序章 · 武勋兵 · 名单第一行', note: '从头开始，一级。出身要跟这一章对得上。', scene: 'p_wuhyun_01', effects: ['level 1'], if: 'origin == \'wuhyun\'' },
+    { title: '第一幕 · 两门旧炮', note: '陆承礼把你卖给了龙令的元帅。三个出身在这里碰头。', scene: 'a1_01', effects: [...RESET, 'level 2', 'gold +40', { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] }, 'rest long'] },
     {
-      title: '第一幕 · 九槽', note: '2 级。1750 年 12 月 20 日，你到了天楼，要查清九颗宝石为什么接连变暗，并安排巡修五座够得着的庙。', scene: 'a1_01',
-      effects: ['level 2', 'quest q_main start'],
-    },
-    {
-      title: '第二幕 · 圣岛', note: '4 级，四个同伴都在队。1751 年 5 月，鳝鱼田的稻子已经枯死，你随和谈的人往返天楼和圣岛，查赌债、盗庙团和进庙的路。', scene: 'a2_01',
-      effects: [...ACT1_END],
-    },
-    {
-      title: '第三幕 · 十二年', note: '6 级。1751 年 6 月，庙心被盗，结界网垮了，圣岛遭了突袭。你要在往后十二年的灵乱里护住还护得住的地方。', scene: 'a3_01',
-      effects: [...ACT2_CANON_END],
-    },
-    {
-      title: '终章 · 烟门', note: '8 级。1762 年秋，你在汊津。庙祝要回天楼的空座上第三次套烟河，你得让三家放行，赶回去截住他。', scene: 'f_01',
-      effects: [...ACT3_END],
-    },
-    {
-      title: '改写线 · 不等命令', note: '5 级，四个同伴都在队。1751 年 6 月 18 日夜，三道门槛都已备齐，你不等命令，直接下庙。', scene: 'rw_01',
+      title: '第一幕下 · 恭喜',
+      note: '你已经知道灯里烧的是活人，去找陆承礼对质。',
+      scene: 'a1_12',
       effects: [
-        ...ACT2_TO_A18,
-        'flag temple_lanjincun_reinforced', 'flag temple_yanzhong_reinforced',
-        'var works_time =0', 'var reinforced =2', 'world wards =6', 'flag yanhe_heard',
-        'date 1751年6月18日', 'loc 天楼 · 高庙外街',
-      ],
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 3',
+        'gold +80',
+        'world wards =4',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +baiwei',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_baiwei start',
+        'quest q_main stage 2',
+        'rest long'
+      ]
     },
     {
-      title: '改写线 · 止水', note: '先在作弊菜单里升神，再跳到这里。3 级，1751 年春，你独自走进鳝鱼田高庙，赶在第四座庙被套锁以前。', scene: 'gd_01',
-      effects: [...ACT1_TO_A20, 'flag gd_early', 'flag gd_from_a1'],
+      title: '第二幕 · 护庙 · 胳膊卡在门里',
+      note: '你跟石老六去抢天楼高庙。',
+      scene: 'a2k_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 4',
+        'gold +120',
+        'world wards =3',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +baiwei',
+        'companion +belan',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_baiwei start',
+        'quest q_belan start',
+        'flag changshun_saved',
+        'flag belan_map',
+        'flag crowd_saved',
+        'flag rt_k',
+        'quest q_main stage 3',
+        'rest long'
+      ]
     },
+    {
+      title: '第二幕 · 共约 · 雾里的人报了名',
+      note: '你跟白苇下了河，追兵在后面。',
+      scene: 'a2r_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 4',
+        'gold +120',
+        'world wards =3',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +baiwei',
+        'companion +belan',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_baiwei start',
+        'quest q_belan start',
+        'flag changshun_saved',
+        'flag belan_map',
+        'flag crowd_saved',
+        'flag rt_r',
+        'quest q_main stage 3',
+        'flag p_spared_mist',
+        'rest long'
+      ]
+    },
+    {
+      title: '第二幕 · 铁律 · 三百头骡子',
+      note: '你进了龙令大营，诺里科给你三百个拉炮的犯人。',
+      scene: 'a2s_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 4',
+        'gold +120',
+        'world wards =3',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +baiwei',
+        'companion +belan',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_baiwei start',
+        'quest q_belan start',
+        'flag changshun_saved',
+        'flag belan_map',
+        'flag crowd_saved',
+        'flag rt_s',
+        'quest q_main stage 3',
+        'flag kasira_dignity',
+        'rest long'
+      ]
+    },
+    {
+      title: '第三幕 · 护庙 · 你叫什么',
+      note: '你坐在石座里，周围全是死人。',
+      scene: 'a3k_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 6',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_k',
+        'flag k_named',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +belan',
+        'flag belan_dora',
+        'quest q_keep start',
+        'rest long'
+      ]
+    },
+    {
+      title: '第三幕 · 共约 · 河停了',
+      note: '烟河干了，你在床上醒来，旁边坐着一个不认识的女子。',
+      scene: 'a3r_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 6',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_r',
+        'flag r_named',
+        'companion +baiwei',
+        'companion +belan',
+        'flag baiwei_forgiven',
+        'quest q_accord start',
+        'rest long'
+      ]
+    },
+    {
+      title: '第三幕 · 铁律 · 三百碗饭',
+      note: '桥门外一千二百人，只剩下三百个。',
+      scene: 'a3s_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 6',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_s',
+        'flag s_named',
+        'companion +hansu',
+        'companion +shenyan',
+        'companion +belan',
+        'flag s_page_kept',
+        'quest q_steel start',
+        'rest long'
+      ]
+    },
+    {
+      title: '终章 · 护庙 · 一条街一盏灯',
+      note: '天亮以前走到庙心跟前。',
+      scene: 'f_k_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_k',
+        'flag k_named',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +belan',
+        'flag belan_dora',
+        'quest q_keep start',
+        'companion +baiwei',
+        'flag k_names',
+        'flag k_heart',
+        'flag k_seat',
+        'flag k_quiet_night',
+        'flag k_rope_all',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '终章 · 共约 · 纤夫',
+      note: '天亮以前叫希纳加把龙吐出来。',
+      scene: 'f_r_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_r',
+        'flag r_named',
+        'companion +baiwei',
+        'companion +belan',
+        'flag baiwei_forgiven',
+        'quest q_accord start',
+        'companion +hansu',
+        'flag baiwei_back',
+        'flag r_inside',
+        'flag r_foxes',
+        'flag r_dykes',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '终章 · 铁律 · 三百人走过去',
+      note: '天亮以前走到诺里科的五万人对面。',
+      scene: 'f_s_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_s',
+        'flag s_named',
+        'companion +hansu',
+        'companion +shenyan',
+        'companion +belan',
+        'flag s_page_kept',
+        'quest q_steel start',
+        'flag s_nine_hundred',
+        'flag s_locks',
+        'flag s_order',
+        'flag kasira_free',
+        'flag s_names',
+        'flag s_songli',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '改写 · 护庙 · 合身',
+      note: '不照史书走，凭人的办法叫诃利秣自己当灯。',
+      scene: 'rw_k_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_k',
+        'flag k_named',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +belan',
+        'flag belan_dora',
+        'quest q_keep start',
+        'companion +baiwei',
+        'flag k_names',
+        'flag k_heart',
+        'flag k_seat',
+        'flag k_quiet_night',
+        'flag k_rope_all',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '改写 · 共约 · 他喝干了海湾',
+      note: '不照史书走，凭人的办法一夜拆完高庙。',
+      scene: 'rw_r_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_r',
+        'flag r_named',
+        'companion +baiwei',
+        'companion +belan',
+        'flag baiwei_forgiven',
+        'quest q_accord start',
+        'companion +hansu',
+        'flag baiwei_back',
+        'flag r_inside',
+        'flag r_foxes',
+        'flag r_dykes',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '改写 · 铁律 · 总锁',
+      note: '不照史书走，凭人的办法把和约重写一遍。',
+      scene: 'rw_s_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_s',
+        'flag s_named',
+        'companion +hansu',
+        'companion +shenyan',
+        'companion +belan',
+        'flag s_page_kept',
+        'quest q_steel start',
+        'flag s_nine_hundred',
+        'flag s_locks',
+        'flag s_order',
+        'flag kasira_free',
+        'flag s_names',
+        'flag s_songli',
+        'quest q_main stage 6',
+        'rest long'
+      ]
+    },
+    {
+      title: '神 · 护庙 · 九只手',
+      note: '这一章要先升神。把九座庙里的人一起拉出来。',
+      scene: 'gd_k_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_k',
+        'flag k_named',
+        'companion +shenyan',
+        'companion +hansu',
+        'companion +belan',
+        'flag belan_dora',
+        'quest q_keep start',
+        'companion +baiwei',
+        'flag k_names',
+        'flag k_heart',
+        'flag k_seat',
+        'flag k_quiet_night',
+        'flag k_rope_all',
+        'quest q_main stage 6',
+        'flag gd_from_a3',
+        'rest long'
+      ]
+    },
+    {
+      title: '神 · 共约 · 拔钉子',
+      note: '这一章要先升神。把高庙从河口拔出来。',
+      scene: 'gd_r_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_r',
+        'flag r_named',
+        'companion +baiwei',
+        'companion +belan',
+        'flag baiwei_forgiven',
+        'quest q_accord start',
+        'companion +hansu',
+        'flag baiwei_back',
+        'flag r_inside',
+        'flag r_foxes',
+        'flag r_dykes',
+        'quest q_main stage 6',
+        'flag gd_from_a3',
+        'rest long'
+      ]
+    },
+    {
+      title: '神 · 铁律 · 凭什么',
+      note: '这一章要先升神。叫全军的命令都传不下去。',
+      scene: 'gd_s_01',
+      effects: [
+        ...RESET,
+        { if: 'origin == \'wuhyun\'', then: ['item +s1751_harness'] },
+        'level 10',
+        'gold +200',
+        'world wards =1',
+        'item +s1751_citizen_tag',
+        'item +s1751_chisel',
+        'flag order_safe',
+        'flag mask_kept',
+        'flag azhao_river',
+        'flag hansu_saved',
+        'flag hansu_bowl',
+        'quest q_main start',
+        'quest q_temples start',
+        'quest q_conspiracy start',
+        'quest q_shenyan start',
+        'quest q_hansu start',
+        'quest q_main stage 4',
+        'flag rt_s',
+        'flag s_named',
+        'companion +hansu',
+        'companion +shenyan',
+        'companion +belan',
+        'flag s_page_kept',
+        'quest q_steel start',
+        'flag s_nine_hundred',
+        'flag s_locks',
+        'flag s_order',
+        'flag kasira_free',
+        'flag s_names',
+        'flag s_songli',
+        'quest q_main stage 6',
+        'flag gd_from_a3',
+        'rest long'
+      ]
+    }
   ],
-
-  // 经历页的标记说明（§14 里玩家看得出意义的那些）
   flagNotes: {
-    p_keeper_seal_saved: '保住了外库被补封过的旧封泥',
-    p_hunter_blue_trace: '确认蓝雾是从坚墙高庙里流出来的',
-    p_wuhyun_shortfall: '军用寇拉希少交的数目有双方签名的记录',
-    yanhe_heard: '隔着结界答应过烟河，把它的话带到和谈桌上。它认得你的声音',
-    fourth_temple_corrupted: '鳝鱼田高庙被庙祝套上了血锁，半个县的稻子枯了',
-    chain_lead: '带走了一段血锁残件',
-    raider_name_lead: '记下了盗庙团头领马蒂斯·维尔的名字',
-    debt_buyer_known: '查清陶景昀的赌债是庙祝买下的',
-    raider_route_known: '查清了盗庙团在城外的路线和侧口位置',
-    guild_key: '拿到了行会的高庙便门钥匙',
-    chamberlain_writ: '拿到了陆承礼准许进入高庙便门的手令',
-    old_tunnel_known: '查明了城里那条旧钻道的位置',
-    noriko_writ: '拿到了诺里科命鬼居接受查验的手令',
-    liho_ambush_known: '查实圣岛西门外三处农庄藏着一百八十名伏兵',
-    first_lock_cut: '那一夜亲手斩断了套住烟河的第一套血锁',
-    heart_dead: '天楼的庙心被带出庙心室，停止了跳动',
-    lamwun_restored: '林垣高庙的局部修复已经完成',
-    flood_dongdi_saved: '1759 年大水时保住了东堤县城堤内的居民',
-    flood_qingpu_saved: '1759 年大水时保住了青浦县的主要聚落',
-    liubu_evacuated: '听了烟河的警告，提前撤空了柳埠',
-    canon_won: '1762 年在天楼的空座前亲手制住庙祝，夺回了死庙心',
-    rw_won: '1751 年亲手把还在跳的庙心按回了座上',
-    gd_won: '烟河、都伽耶娑、卡鲁尼亚纳三位大灵向你立了誓',
+    crossed: '第二幕末换到了另一条路线',
+    fin_away: '走了共用退场',
+    fin_gd_k: '护庙神结局',
+    fin_gd_r: '共约神结局',
+    fin_gd_s: '铁律神结局',
+    fin_k: '护庙的结局（三种都设）',
+    fin_r: '共约的结局（三种都设）',
+    fin_rw_k: '护庙凡人改写',
+    fin_rw_r: '共约凡人改写',
+    fin_rw_s: '铁律凡人改写',
+    fin_s: '铁律的结局（三种都设）',
+    gd_from_a1: '从第一幕末进的神线，只管褪神以后退回哪里',
+    gd_from_a2: '从第二幕末进的神线，同上',
+    gd_from_a3: '从第三幕末进的神线，同上',
+    gd_k_all_once: '九颗宝石一起抠',
+    gd_k_own_first: '先抠刻着自己名字的那颗',
+    gd_k_rich_first: '先抠天楼那颗',
+    gd_k_won: '护庙神线成了',
+    gd_r_dead_first: '门先开给死人，让他们过去睡觉',
+    gd_r_spirits_first: '门先开给灵',
+    gd_r_ten_thousand: '门拆成一万扇',
+    gd_r_won: '共约神线成了',
+    gd_s_beg: '求他们一件事，求来一个不答应',
+    gd_s_dashao: '让罗大勺给五万人发饭',
+    gd_s_joke: '说了一句蠢话，等第一个人笑',
+    gd_s_noriko: '让诺里科接着管饭',
+    gd_s_voice: '把声音交给罗大勺保管一年',
+    gd_s_won: '铁律神线成了',
+    gd_won: '神线成了，以后不再读 is.god',
+    rt_k: '走护庙',
+    rt_paid: '选边时付了代价',
+    rt_r: '走共约',
+    rt_s: '走铁律',
+    rw_k_won: '护庙凡人改写成了',
+    rw_r_won: '共约凡人改写成了',
+    rw_s_won: '铁律凡人改写成了',
+    rw_won: '凡人改写成了',
+    walked_away: '谁也没跟，出海了',
+    p_called_debts: '在柴堆上喊过欠你人情的人',
+    p_carter_spared: '留了车把式一条命',
+    p_cut_ropes: '割断了弟兄的绳子',
+    p_gave_order: '绑在炮口上，自己喊了点火',
+    p_glove: '记住了那只皮手套',
+    p_red_thread: '从那只皮手套上咬下一截红线',
+    p_knocked_back: '敲回去两长一短',
+    p_money_back: '拿走了阿照留的钱',
+    p_money_thrown: '把钱摔在村长脸上',
+    p_mother_cursed: '隔着门骂了你娘',
+    p_mother_held: '把手从门缝伸进去让你娘摸过',
+    p_said_azhao: '开场谎称自己是阿照',
+    p_seen_by_men: '老弟兄看见你活着',
+    p_shoes: '认出了阿照的鞋',
+    p_shot_mist: '拿火烧过那团雾',
+    p_spared_mist: '没有伤那团雾',
+    p_took_burin: '拿走了师父的刻刀',
+    p_took_deed: '拿走了卖身契',
+    p_took_letters: '拿走了三十六封信',
+    p_took_pension: '把自己的抚恤银偷了回来',
+    p_wedding_dress: '找到了阿照的嫁衣',
+    arm_broken: '留在巷道里，让石头砸断了胳膊',
+    k_crooked: '不让诃利秣扳手腕，剑还照自己的歪法拿',
+    k_crowd_told: '当着三千人说破了守灯人都死了',
+    k_father_found: '沈怀远在石头里报了名字',
+    k_granny_word: '答应过罗婆婆二十天来接她',
+    k_heart: '庙心完好放回了座上（改写门槛）',
+    k_left_hand: '诃利秣穿上你以前，拿凿子钉住了自己的左手',
+    k_lent: '把身体借给他一天',
+    k_lu_carved: '逼陆承礼把自己的名字刻上宝石',
+    k_lu_nephew: '喊出了鲁大成侄子的名字',
+    k_named: '知道他是诃利秣',
+    k_names: '一万五千个名字当众念完了（改写门槛）',
+    k_posts: '名册没有念完，换陆承礼供出了庙兵的岗哨',
+    k_quiet_night: '全城闭嘴那一夜守过来了',
+    k_refused: '没有借，他半夜偷着用了你的身体',
+    k_robe: '收了那件袍子',
+    k_rope_all: '绳子全队一起拉',
+    k_seat: '主座的靠背凿穿了（改写门槛）',
+    k_shenyan_neck: '沈砚脖子上有勒痕',
+    k_streets: '一条街一条街点亮了灯',
+    k_told_fear: '把自己最怕的事说给了诃利秣',
+    rope_belan: '绳子给了贝兰',
+    rope_hansu: '绳子给了韩肃',
+    rope_shenyan: '绳子给了沈砚',
+    sword_pulled: '把剑拔了出来',
+    sword_pushed: '把剑推了进去',
+    r_ate_with_kasira: '跟希纳加吃过一顿饭',
+    r_azhao_talk: '隔着墙跟阿照问答过',
+    r_barked: '他还了你一声狗叫，两清',
+    r_boatmen: '五十六个逃工给你撑船',
+    r_dragon_no: '没有答应龙',
+    r_dragon_yes: '答应了龙',
+    r_drill_taken: '抢到了钻机',
+    r_dykes: '下游三县自己开了闸（改写门槛）',
+    r_forgot: '忘记了白苇',
+    r_foxes: '九百九十八只狐狸答应来帮忙（改写门槛）',
+    r_inside: '凿子送进了希纳加肚子里（改写门槛）',
+    r_kind_to_her: '忘了她还是对她好',
+    r_mist_burnt: '点火把打了雾',
+    r_mist_friend: '扔了火把，雾认得你',
+    r_named: '知道他是诃利秣',
+    r_street_grain: '挡水那夜保住了粮仓街',
+    r_street_jail: '保住了监牢街',
+    r_street_school: '保住了学堂街',
+    r_told_names: '把两个女儿的名字念给诃利秣听',
+    r_boy_lives: '四十个追兵里留下了小兵田七',
+    r_order_nokill: '给希纳加下过令：没有你点头，不许替你杀人',
+    r_old_channel: '岑九说出了旧河道，知道水往哪里走',
+    r_forced_eat: '拿公民牌命令希纳加坐下吃饭',
+    r_ask_truth: '最后一句令问出了怎么把龙弄出来',
+    r_ask_spare: '最后一句令保住了同伴',
+    r_no_order: '没有下令，直接动手',
+    r_dragon_used: '用龙借的力气打歪了希纳加的下巴',
+    r_wrote_trust: '忘记白苇以前，在胳膊上划了「信她」',
+    r_belan_note: '叫贝兰在本子上记下白苇',
+    r_heard_knock: '贴着希纳加的肚皮听见有人敲',
+    r_wrench_ready: '拿了朵拉的扳手，准备撑住他的牙',
+    r_gloves: '戴上了韩肃的手套，抓龙角不滑',
+    r_jaw_hooked: '终章开头伤了他的下巴',
+    s_27_freed: '庙牢里剩下的二十六个人放出来了',
+    s_ate_with_men: '跟骡子营一起吃过饭',
+    s_answered_dead: '在河滩上替死去的兵答应了一声「在」',
+    s_box: '拿到了账本箱子',
+    s_boxiu_lives: '波休活着',
+    s_called_noriko: '喊过诺里科的名字',
+    s_cannon_fixed: '修好了那两门旧炮',
+    s_cen_out: '在地牢里喊满三声，当场把真师父抢了回来',
+    s_cut_her: '划了诺里科一刀',
+    s_duel_won: '火堆边赢了她，她答应吃饭的时候不许开枪',
+    s_first_signer: '当堂拆穿了第一个签字的人是陆承礼',
+    s_guard_doubt: '亲军开始不信统领',
+    s_locks: '血锁开了，必经',
+    s_named: '知道他是诃利秣',
+    s_names: '至少五个营转过了身（改写门槛）',
+    s_nine_hundred: '记住了桥外那九百个人',
+    s_noriko_cold: '注意到诺里科的手也是凉的',
+    s_order: '烧掉了第一道令的原件，所有鬼居人自由（改写门槛）',
+    s_page_kept: '1744年那一页留住了，或者背下来了',
+    s_shell_given: '把子弹壳交给了诺里科',
+    s_shoes_table: '把二十七双鞋一双一双摆在她桌上',
+    s_slow_names: '每个营多念十个名字，多花了一天，诺里科先占桥头',
+    s_songli: '松莉活着，愿意作证（改写门槛）',
+    s_songli_shell: '拿到了松莉的子弹壳',
+    s_thief_freed: '放了偷粮的兵',
+    s_thief_sent: '按军规处置了偷粮的兵',
+    s_told_songli: '告诉诺里科：松莉眼睛瞎了，还当她每年只烧一个',
+    s_trial_lesson: '学会了诃利秣审人的办法',
+    baiwei_back: '白苇在狐祠被你喊回来了',
+    baiwei_forgiven: '原谅白苇带阿照进庙',
+    baiwei_knows: '白苇已经知道你师父身子里还有一个人',
+    baiwei_owed: '没有原谅，让她记着这笔账',
+    baiwei_truth: '老实告诉过白苇你夜夜都冷',
+    belan_chain: '问清了钻机怎么断锁龙的链子',
+    belan_dead: '贝兰留下踩踏板，死在巷道里',
+    belan_dora: '知道朵拉埋在罗邑钻道里，钻头是贝兰画的',
+    belan_map: '贝兰的钻图在你手里',
+    hand_shared: '把自己的手也按上了引信',
+    hansu_bowl: '知道韩肃替你喝了那碗酒',
+    hansu_dead: '韩肃断后，死了',
+    hansu_forgiven: '原谅了韩肃',
+    hansu_hand: '韩肃拿手攥灭了引信',
+    hansu_owed: '没有原谅韩肃，账还在',
+    hansu_rear: '你替韩肃断了后',
+    hansu_saved: '整夜守着他，灌他解药',
+    love_baiwei: '和白苇相爱',
+    love_hansu: '和韩肃相爱',
+    r1_baiwei: '圣岛那夜跟白苇说了话',
+    r1_belan: '圣岛那夜拆了贝兰的锁',
+    r1_hansu: '圣岛那夜把韩肃从墙头拽了下来',
+    r1_shenyan: '圣岛那夜答应帮沈砚找爹',
+    r1_shi: '圣岛那夜听石老六说野花',
+    shenyan_cursed: '骂了沈砚，没有原谅',
+    shenyan_forgiven: '原谅了沈砚',
+    shenyan_left: '沈砚交出名册，去了那一边',
+    shenyan_sent: '让沈砚走了，他一个人去盯陆承礼',
+    shenyan_stays: '沈砚留在队里',
+    k_dyer_lost: '钻机碾过小满家，她男人没有跑出来',
+    shenyan_white: '陆承礼刻沈砚名字那天，你没有拦',
+    shenyan_told: '告诉过沈砚：名册下一页有他的名字，是他义父填的',
+    shenyan_turned: '沈砚没有卖你，抱着名册逃了回来',
+    azhao_alive: '阿照活着走回来，只有《万门开》',
+    azhao_goodbye: '跟阿照告过别',
+    azhao_river: '把阿照的身子放进了河里，让雾看着',
+    azhao_vow: '没有动她，发誓亲手把庙打开',
+    azhao_wall: '把阿照的身子葬在了庙墙下面',
+    cen_alive: '岑九活着',
+    cen_jailed: '判岑九坐牢',
+    cen_left_hand: '认出了岑九左手写的「跑」',
+    cen_pardoned: '罚岑九刮掉九个名字，不坐牢',
+    cen_seated: '岑九自己坐进了第九座',
+    cen_spoken: '告诉过岑九阿照临走的话，或者把凿子举给他看',
+    cen_warned: '岑九当面反对拆庙',
+    harimar_daughters: '诃利秣知道了两个女儿的名字',
+    harimar_forced: '诃利秣是被按着坐下的',
+    hekong_dead: '杀了赫孔',
+    hekong_lives: '赫孔活着去旁听',
+    kasira_barks: '让希纳加还了一声狗叫再走',
+    kasira_dead: '杀了希纳加',
+    kasira_dignity: '替他出过头，没让人笑话他',
+    kasira_free: '希纳加不再听任何人的令',
+    kasira_laughed: '你也叫他学过狗叫',
+    kasira_thanked: '谢过他那四十双靴子',
+    lu_dead: '陆承礼死了',
+    lu_lives: '陆承礼活着，去赔账',
+    noriko_dead: '判诺里科死',
+    noriko_jailed: '判诺里科坐牢',
+    noriko_kept: '她接着当元帅，令要先念给全军听',
+    noriko_owes: '当面说破过左边那门炮是裂的，诺里科认了这笔',
+    noriko_pardoned: '判诺里科种菜',
+    noriko_stripped: '她当不当元帅，全军投票',
+    noriko_wall: '她去松莉床前跪一夜，再回来带兵',
+    a1_addresses: '从档房抄到那九个人的住址',
+    a1_owes_favor: '不赌眼睛，拿欠柳七娘一件事换了通行牌',
+    a1_let_go: '放走了最后一个刺客',
+    a1_river_map: '从档房带走了旧河道图',
+    art9_half: '从和约上撕下了诺里科的签名',
+    asked_signer: '当面问过陆承礼：灯律上第一个签字的是谁',
+    banquet_ate: '把红纸塞进嘴里吃了',
+    banquet_lu_cuffed: '把陆承礼扣在第一把椅子上了',
+    banquet_read: '逼诺里科当着亲卫念红纸',
+    banquet_told: '站在椅子上喊出灯里烧的是什么',
+    cellar_killed: '地窖里那个人，你下了手',
+    cellar_spared: '地窖里那个人，你没下手',
+    cellar_talked: '换了一刻钟，听他说完那句话',
+    changshun_saved: '从庙丁手里抢回了常顺',
+    crowd_saved: '水回来以前喊走了三万人',
+    guests_freed: '那八个客人放走了',
+    a1_old_man_dead: '挑鱼刺的老头死在地宫里',
+    lost_eye: '输掉了一只眼，往后蒙着布',
+    mask_kept: '师父是假的这件事，没有告诉同伴',
+    mask_told: '当场告诉了同伴',
+    mathis_alive: '放走了马蒂斯',
+    order_gone: '喊的是「滚」',
+    order_lost: '喊的是「别让他们回来」',
+    order_safe: '喊的是长令：护着他们走，谁也不许死',
+    refused_seal: '没有接巡庙副使的印',
+    stele_copied: '抄下了石碑上的真名',
+    vice_warden: '接了巡庙副使的印',
+    widow_saved: '救下了寡妇，没有让人烧她',
+    won_dice: '当场拆穿柳七娘出千，赢了通行牌'
   },
-
-  // §10 六个结局。heart 是凡人改写结局，stillwater 是神格结局（divine）。
   endings: {
-    mason: {
-      title: '修庙的人', subtitle: '林垣，1762 年以后',
-      text: [
-        '你留在林垣修庙。天楼的空座接不回整张网，林垣的庙心却还在跳，附近的村子仍靠它护着。',
-        '东堤县城的人送来修庙的粮，青浦的支渠一连三个春汛没有冲坏田埂。那颗不再跳动的死庙心封在林垣的证物室里，新来的学徒先要学它为什么不跳了。',
-      ],
-    },
-    foxdance: {
-      title: '狐舞', subtitle: '木林，人和灵之间', art: 'ev_feyforest',
-      text: [
-        '你走进木林的祠院，在狐仙的许多声音里先认出了冷狐狸。你替种田的人讲被小灵占走的粮田，也替守夜的灵讲高庙还在造成的痛。',
-        '此后十年，柳埠渡口过河平安，第一班过河的人里既有祠民，也有龙令的退伍兵。死庙心封在公开的证物龛里，由人和灵一起看守。',
-      ],
-    },
-    chatzin: {
-      title: '汊津', subtitle: '汊津，退路的尽头',
-      text: [
-        '你回到龙令退守的汊津，带回来的是这几件事：庙祝已经被制住，天楼愿意继续合作，河岸可以安全通行。',
-        '汊津下游三处饮水口不再受小灵扰乱。死庙心交进三方共同封签的证物库，龙令一家无权拿它去造新锁。',
-      ],
-    },
-    lantern: {
-      title: '提灯的人', subtitle: '烟河沿岸，1762 年以后',
-      text: [
-        '你沿着烟河收了第一批六名徒弟，有城里的，有乡下的，也有祠院出来的和退伍的人。死庙心敲成六块，封进六盏灯里，灯里的残气只能示警、照见近旁的灵。',
-        '烟河准这批灯在东堤到柳埠的河岸上通行，小灵见了灯，先听来人说话。天楼的空座不会因为这些灯重新跳动。',
-      ],
-    },
-    heart: {
-      title: '庙心', subtitle: '天楼与圣岛，1751 年夏',
-      text: [
-        '1751 年 6 月，天楼的庙心还没离开庙心室，就被你亲手按回了座上。灵乱没有发生。圣岛的和约第二天签定，城外的伏兵撤走，九座卫星高庙按查庙名单逐一清理，鳝鱼田枯死的稻子是补种以后才恢复的。',
-        { if: "faction == 'keep'", text: '往后每一年，你都带人把九座庙巡一遍。' },
-        { if: "faction == 'accord'", text: '往后每年春汛，你亲自开门，陪烟河沿河走一趟。它收下供奉，不淹一亩田。' },
-        { if: "faction == 'steel'", text: '庙心室的门闩是用缴来的血锁熔的，钥匙分成两半。往后每一年，你随龙令和天楼的守将去验一次锁。' },
-        '和约写给你的名分只有一句：不称王，不收税，不带兵，只管庙和河。',
-      ],
-    },
-    stillwater: {
-      title: '止水', subtitle: '东洲，止水之年', art: 'ev_dragon_fly', divine: true,
-      text: [
-        { if: 'flag.gd_won && flag.gd_early', text: '灵乱没有发生。三位大灵向你立了誓。巨港城缺掉的那一角仍然缺着，维持安定的是誓言。' },
-        { if: 'flag.gd_won && flag.gd_mid', text: '灵乱在第九年停了，大水没有来。庙心被盗、圣岛被袭、灵域立国、天楼欠债，这些都已经发生。往后的战争、洪水和饥荒，停在了这一年。' },
-        { if: 'flag.gd_won && flag.gd_late', text: '灵乱在第十二年停了。1759 年死去的四百多万人没有回来。烟河退出了淹过的地，三元议会的借据当众撕掉，活下来的人有了不用再逃的住处。' },
-        '诺里科亲手交出了元帅的令旗。后人把你到场的那一天叫作止水。',
-      ],
-    },
+    twelve_years: { title: '十二年', subtitle: '天楼被围十二年，你一个人提着灯走出城去', text: [
+      '第二天早上，米不够了。城里一夜多出来几千张嘴，死人也要上桌。罗婆婆敲着棒槌从街头借到街尾，借的时候说好了，全算在皇帝账上。',
+      '围城那十二年，城外的日子也不好过。1759年发大水，下游死了四百多万人。城里的人站在墙上，看见水里漂过来屋顶，就往下扔绳子，能捞几个捞几个。天楼现在有一条漂来巷，住的就是他们。',
+      { if: 'origin == \'keeper\'', text: '1768年，有个南边来的女人领着孩子走到城门口，问你这里还收不收买来的孩子，八两就卖。你留孩子吃饭，把她也留下来吃饭。孩子后来学了打铁。你那把城门钥匙磨秃了，新的一把是他配的。' },
+      { if: 'origin == \'hunter\'', text: '你{?race == \'human\':娘|养娘}走以前，叫人把南禾村那块刻着你名字的碑刨了出来，翻个面，刻上她自己的名字。她说这是好石料，别浪费，再说写你的名字不吉利。' },
+      { if: 'origin == \'wuhyun\'', text: '1764年龙令送来一份公文，说你通敌的案子查清了，你是冤枉的，补发军饷。你拿这笔钱请骡子营剩下的老弟兄喝酒。喝到半夜有人问，这么多年的军饷，就这么几坛？你说，让诺里科扣了一半，她说炮有一天是她拉的。' },
+      '有一年冬天，碗沿自己先响了，两长一短。你鞋都没有穿就跑了出来。桌上给阿照留的那碗饭吃得干干净净，旁边剩着半块咸萝卜，咬过一口，嫌咸。'
+    ], art: 'ev_undead_army' },
+    his_turn: { title: '他来当灯', subtitle: '一人一年，他欠了一千六百七十一年', text: [
+      '灵没有乱，天楼没有被围，1759年的大水也没有来。史书上那三十二年要死的四百多万人，都活了下来。九盏灯夜夜亮着，点灯的只有诃利秣一个人。',
+      '第三年春天，诃利秣问能不能歇一天。罗婆婆说行，你写个条子，叫那一万五千零四十八个人的家里人都签字，签齐了你就歇。他真的写了。条子到今天还在城里传，签了十一个，全是不识字的，当是领米的单子。',
+      { if: 'origin == \'keeper\'', text: '有一年庙里招人扫地，来了个手抖的老头。你认得他，当年就是他收了八两银子，把你领进庙门的。你给他派了活，工钱跟别人一样。他两个月没有敢领，第三个月你把钱塞进了他鞋里。' },
+      { if: 'origin == \'hunter\'', text: '第二十年，送萝卜来的是隔壁婶子。坛子还是那只坛子，你尝了一口，淡了。后来你自己腌，年年都淡，第五年才咸对。那天你一个人吃了半坛，喝了一夜的水。' },
+      { if: 'origin == \'wuhyun\'', text: '诺里科每年来一趟天楼，给庙门口那副挽具擦一遍油。她不进门，你也不出去，隔着门槛一人喝一碗酒。1782年来的是她的副将，带着一罐油，说元帅走以前交代过，别让皮子裂了。' },
+      '夜里关门以前，你总要下去看他一眼。他听见脚步声就问，今天家家吃的什么。有一年端午，你说吃粽子。他想了很久，问你：“粽子，是甜的还是咸的？”为这句话，整条街吵了一个月。'
+    ], art: 'ev_tiger_throne' },
+    nine_stars: { title: '九颗星', subtitle: '东洲的夜里从此多了九颗星，再不用点活人', text: [
+      '从1751年夏天起，点灯再也用不着人。灵没有乱，天楼没有被围，1759年没有发大水。史书上那三十二年里该死的几百万人都活到了老，吵架，生孩子，欠债。',
+      '诃利秣不吃人了，跟普通的老人没有两样，一年一年老下去。1774年冬天他扫到一半，坐在台阶上歇着，问罗婆婆，明天轮到谁扫。罗婆婆说，你睡你的。他就睡了，再没有醒。扫帚还靠在他肩膀上，谁也没有去拿。',
+      { if: 'origin == \'keeper\'', text: '说不走、要跟你学煮饭的那几个孩子里，有一个后来开了天楼最大的酒楼。他请你去吃饭，端上来的菜全是糊的。他说，师父，我就跟你学会了这一样。' },
+      { if: 'origin == \'hunter\'', text: '你{?race == \'human\':娘|养娘}后来自己住进了那座坟。她早就看好了，说又宽敞，又朝阳，空着可惜。柿子熟了你去摘，树上掉下来一个，正好砸在你头上，糊了你一脸。你坐在地上说，娘，我吃，我吃。' },
+      { if: 'origin == \'wuhyun\'', text: '诺里科把那副挽具借回圣岛，挂在帅帐里。往后谁要告别人通敌，她先叫他套上，绕大营拉三圈，拉完再说。第一年告状的有几十个，第三年一个也没有了。' },
+      '有一年夏天连着下了二十天雨，一颗星也看不见。第二十一天夜里，云裂开一道缝，只够露出来一颗。它急急忙忙闪了三下，云又合上了。满街的人都听见你家的灶响了，有人推开窗喊：“知道了！{pc}在做饭了！”'
+    ], art: 'ev_big_star_in_sky', divine: true },
+    the_ferry: { title: '渡口', subtitle: '1759年大水，全河只有你这个渡口没死一个人', text: [
+      '那天夜里，白苇盛好的那碗饭放在门槛外面。第二天早上碗是空的，洗干净了，倒扣着。碗下面压着一只贝壳，是海里的，河里没有这种东西。',
+      '庙拆了以后，灵乱了三十二年，河两岸打了三十二年。你的渡口两边的人都送，上船以前把刀放进筐里，下船再领。三十二年下来，筐里剩了几十把没有人来领的刀。贝兰拿去，全打成了菜刀。',
+      { if: 'origin == \'keeper\'', text: '1771年有个年轻人提着银子找来，说他爷爷当年收了钱把你领进庙，临死叫他来还。你送他过河，没有要船钱，银子也没有要。他到了对岸又喊回来：“爷爷还说，对不住！”你喊：“听见了！叫他睡吧！”' },
+      { if: 'origin == \'hunter\'', text: '你{?race == \'human\':娘|养娘}走的那天，你的船在河心，岸上没有人喊你。有个孩子替她喊了一声，学得一个字不差。你答应了，撑完了那一趟，才蹲下去哭。' },
+      { if: 'origin == \'wuhyun\'', text: '1782年诺里科死了。龙令的人送来一只木匣子，里面是一副手套，掌心磨穿了，就是她跟你拉那一夜船的时候戴的。盒盖里面有她的字：你七年，我一夜，还不清，先给你这个。' },
+      '白苇的粥煮了三十年，一直糊。客人夸好喝她就信，信了就再给人添一碗。后来这条河上有句老话：过河可以不给钱，千万别夸粥。'
+    ], art: 'ev_wex_precipice' },
+    river_returned: { title: '还河', subtitle: '一夜拆完一座庙，水回来的时候只有一尺高', text: [
+      '高庙没有了，烟河回到了自己的河道，点灯再也不用活人。灵没有乱，三十二年的大乱没有来，1759年该死的四百万人都活着。史书上那几年写的是修闸，修桥，粮价跌了。',
+      '那条龙在新河道里住惯了，一年翻一次身。翻身那天，两岸的人把碗从架子上拿下来抱在怀里，等它翻完了再放回去。有一年它做梦，多翻了一次，三个县的碗摔了一半，卖碗的给它送了一块匾。',
+      { if: 'origin == \'keeper\'', text: '你收了个学煮饭的徒弟。他拆开那只纸青蛙，看了你的卖身契，问一两二钱够买什么，你说够买一头半大的猪。他说那你跟猪差不多啊。你追了他半条河堤。' },
+      { if: 'origin == \'hunter\'', text: '你{?race == \'human\':娘|养娘}每年去第九道闸踩一回那块碑，踩不动了，就叫你背着她去踩。她走以后，碑上的字早就磨平了。管闸的问要不要重新刻，你说不用，这样挺好。' },
+      { if: 'origin == \'wuhyun\'', text: '有个收皮货的看上了船上那副挽具，出价三十两，满船的老兵把他抬起来扔进了河里，捞上来又请他吃了一顿饭。他吃饱了，说，那三十五两呢？他们又扔了一次。' },
+      '涨水的日子，门槛外面给阿照的那碗饭从来不剩。有一年白苇嫌麻烦，换了只小碗。水漫上来，敲了三下，停一停，又敲了三下。白苇骂骂咧咧，换回了大的。'
+    ], art: 'ev_great_spirit_yanhe_plain' },
+    ten_thousand_doors: { title: '万门开', subtitle: '高庙倒插在河口，当了灯塔', text: [
+      '两界中间的墙换成了门，灯再也不用活人点。诸界撕裂，三十二年灵乱，1759年的大水，史书上写的全没有发生。灵界那三万把刀，后来大半拿去切菜了。',
+      '你家桌上给阿照多摆的那副碗筷，三年没有人动过，后来天天有人动，她还嫌小，换成了盆。',
+      { if: 'origin == \'keeper\'', text: '天花板上那张床成了渡口最抢手的客房。来住的人都问，床为什么在天上。阿照说，管庙的当年讲过，除非庙翻过来，你这辈子别想走出去。{pc}就给他翻过来了。' },
+      { if: 'origin == \'hunter\'', text: '你{?race == \'human\':娘|养娘}认了两个灵做干儿子。每年过年你们排着队给她磕头，那两个磕着磕着就磕进地里去了，得她伸手往上拽。' },
+      { if: 'origin == \'wuhyun\'', text: '诺里科每年夏天来坐一趟渡船，照规矩报名字。有一年老葛喊完她，又喊了一个从前死在她手里的老兵。那个老兵就在船上坐着，答了一声在，往旁边挪了挪，给她让出来半个位子。' },
+      '那天夜里你还是去开了门。门外站着个浑身湿透的小灵，抱着一床比它还大的被子，说它敲了半天自己家的门，没有人听见。阿照在屋里喊：“让它进来！挨着你睡！我这里满了！”'
+    ], art: 'ev_feyforest', divine: true },
+    chatzin_1783: { title: '汊津', subtitle: '大元帅念了一天命令，城上没有一个人听', text: [
+      '京里后来又派过三个使者来问罪，一个也没有回去。第一个在洗碗，第二个在喂马，第三个来的时候，自己带了碗。',
+      '第二年新兵入营，先发碗，后发枪，碗底刻自己的名字。有个新兵说他姓李，叫李回来。他爷爷李有田死在桥门外面，这个名字是他奶奶起的。',
+      { if: 'origin == \'keeper\'', text: '那年冬天天楼来了个老太太，说她是你姐姐。你们面对面坐着，谁也不敢认。她说，家里卖你那天，她往你鞋里塞了一个煮鸡蛋。你说，那个鸡蛋，我走到庙门口才吃。' },
+      { if: 'origin == \'hunter\'', text: '南禾村那座空坟早就填平了，成了打谷场。你{?race == \'human\':娘|养娘}葬在旁边，朝着你小时候回家的那条路。你站在路口喊了一声娘，打谷场上十几个女人一起回头：“哎！”' },
+      { if: 'origin == \'wuhyun\'', text: '诺里科走以前，叫人把那副挽具拿到床前，自己又套了一次，人瘦得挽具直往下滑。她问松莉，我还拉得动吗。松莉说，你躺好，别现眼。挽具后来还给了你，扣眼多打了三个。' },
+      '1786年冬天，罗大勺死在灶旁边，手里攥着勺子，掰不开，就让他带走了。那天的面是全营的人一起煮的，坨了，还咸。没有一个人剩。'
+    ], art: 'ev_invasion_allies' },
+    article_ten: { title: '第十条', subtitle: '谁也不许拿人去换东西，签字的人第一个守', text: [
+      '从1751年7月起，烟河两岸再没有拿人换东西的买卖。大元帅的亲军散了，诃利秣死了，九盏灯自己亮。1759年没有发大水，1762年没有人退到汊津，史书上那三十二年灵乱，一天也没有来。',
+      '有年冬天，一个放羊的从北边走了两个月来到江都，说公审那年他没有赶上，问现在按手印还算不算。看守把玻璃柜打开，让他按了。消息传出去，那张纸现在背面也按满了。',
+      { if: 'origin == \'keeper\'', text: '有个孩子趴在玻璃柜上问看守的，这张卖身契上面怎么盖了十一个“作废”。看守的说，盖章的人手抖。孩子又问，那{ta}现在在哪里？看守的往门口一指，你正在那里跟人抢最后一个肉包子。' },
+      { if: 'origin == \'hunter\'', text: '江都审案子从此有个规矩，司仪喊到名字，家里人可以替着答应。你{?race == \'human\':娘|养娘}八十岁了还去旁听，喊到谁她都答应，司仪拿她一点办法也没有。' },
+      { if: 'origin == \'wuhyun\'', text: '写着无罪的那张判决，你揣在怀里揣烂了，沈砚又给你抄了一张。第三年你拿它包了一回油饼，吃完才想起来上面写的是什么。' },
+      '阿照那把凿子挂在罗大勺饭摊的柱子上。哪里传出来有人造石头椅子，你就摘下来出一趟门。三十年摘下来过两次，有一次是冤枉的，那家是给老娘修茅厕。你赔了人家一个新的，砌得比原来好。'
+    ], art: 'ev_the_covenant' },
+    hand_over_keys: { title: '交钥匙', subtitle: '天下的血锁有三百把钥匙，他一把一把放在你手里', text: [
+      '三百把血锁的钥匙全断了，命令秩序散了伙，天下没有一支军队再靠锁拴着。1706年打起来的仗停在了1751年。1759年没有发大水，后来那三十二年大乱也没有来。',
+      '第三天你去得早，终于吃上了面。罗大勺问你怎么样。你说咸了。他把勺子往锅沿上一敲，说他今天真的忘了放盐。',
+      { if: 'origin == \'keeper\'', text: '有个人牙子捧着一箱白纸找上门，说这些卖身契都是真金白银买的，现在一个字也没有了，你得赔。你把那箱纸搬到学堂，叫孩子们一人画一张，画好了给他送回去。他家墙上现在贴满了猪，鸡和太阳。' },
+      { if: 'origin == \'hunter\'', text: '你碑上那句话传开了，路过的人都要喊一声试试。有一天你洗着澡，答应了四十多声。你{?race == \'human\':娘|养娘}气得在旁边又立了一块碑：饭点别喊。' },
+      { if: 'origin == \'wuhyun\'', text: '有个年轻军官说，元帅床头挂着骡子用的东西，不像样。诺里科叫他套上，跟她比谁先把旧炮拉到河边。她头发都白了，他二十二。他输了，吐了两回，回来自己给那副挽具擦了油。' },
+      '大元帅第一年种什么死什么。第四年种出来一个瓜，他抱着走了三百里，放在饭铺桌上，不好意思说话。罗大勺切开，是白的。你们一人吃了一块，都说甜。'
+    ], art: 'ev_forge', divine: true },
+    out_to_sea: { title: '出海', subtitle: '账上你是死人，死人不用交税', text: [
+      '灵乱了三十二年。1759年下游发大水，逃难的船一条接一条，一直排到海上。你的饭铺那年夏天没有关过门，锅底烧穿了两口。',
+      { if: 'flag.rt_k', text: '1764年天楼解了围，罗婆婆坐船来吃饭。吃完她说萝卜切厚了，自己进了厨房，切了一下午。走的时候她往天楼的方向一指：“灯还亮着呢。轮到你的那几班，我都替你守了，记得还。”' },
+      { if: 'flag.rt_r', text: '撑船的弟兄一直在等你站到码头上喊那一声。1759年夏天，是他们先喊的你。十几条船横在码头外面，船上全是逃难的人，领头的冲着岸上喊：“老板！还有饭没有？”' },
+      { if: 'flag.rt_s', text: '1763年罗大勺赶了三百里路来看他那口锅，围着锅转了三圈，说你把它刷得太干净，没有味道了。那天晚上他就没有走，睡在灶旁边，说是看着锅。看了二十年。' },
+      { if: 'origin == \'keeper\'', text: '有个人牙子牵着孩子来问要不要小工，六两。你把孩子抱到灶台上坐着，给他盛了一碗饭。人牙子吃完了要钱，满屋子的人都说没有看见过什么孩子，这屋里全是死人。' },
+      { if: 'origin == \'hunter\'', text: '有天门口的货郎背进来一个吐得站不直的女人，是你{?race == \'human\':娘|养娘}。她坐了四天船，进门先骂货郎，再骂船，最后看见了你，骂不下去了：“你怎么瘦了？”你那年胖了二十斤。' },
+      { if: 'origin == \'wuhyun\'', text: '1762年秋天，龙令的败兵从北渡港上船，诺里科走在最后。她看见你扛米袋，看了很久，下马替你扛了一袋。她问多少钱一碗。你说，先吃。' },
+      '那个光着脚的小姑娘吃完没有走。第二年桌上摆了两副空碗筷，一副给阿照，一副给她在海上走散的娘。第六年春天，那一副用上了。'
+    ], art: 'ev_treasure_fleet_ship' }
   },
-
   endingScenes: {
-    mason: 'end_mason', foxdance: 'end_foxdance', chatzin: 'end_chatzin', lantern: 'end_lantern',
-    heart: 'rw_end', stillwater: 'gd_end',
+    out_to_sea: 'end_away',
+    twelve_years: 'end_k',
+    his_turn: 'rw_k_end',
+    nine_stars: 'gd_k_end',
+    the_ferry: 'end_r',
+    river_returned: 'rw_r_end',
+    ten_thousand_doors: 'gd_r_end',
+    chatzin_1783: 'end_s',
+    article_ten: 'rw_s_end',
+    hand_over_keys: 'gd_s_end'
   },
-
-  // §10.5 后日谈矩阵，§10.6 的 1783 年卡固定排在最后。注释里是大纲的卡片 id。
   epilogues: [
-    // 正史底条件：flag.canon_won && !flag.rw_won && !flag.gd_won
-    // ep_canon_dongdi
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.flood_dongdi_saved', title: '堤内',
-      text: ['那年被赶进东堤县城堤内的人，都在大水里活了下来。水退以后，他们在城里修起仓廒，每到春汛以前，老人领着年轻人沿堤走一遍，照你当年留下的办法查堤脚、认渗水。城外的田舍那年没有保住。'] },
-    // ep_canon_qingpu
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.flood_qingpu_saved', title: '第二个县',
-      text: ['青浦的主聚落撑过了大水，学堂的屋子没有被冲毁。灾后从各处迁来的孤儿住进校舍，白天跟先生识字，傍晚去翻屋后的地。县界以外，大水和随后的饥荒仍然夺走了四百多万人。'] },
-    // ep_canon_liubu
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.liubu_evacuated', title: '空下来的屋子',
-      text: ['烟河事先说过要涨水，你信了它，赶在那天以前把柳埠的人撤上高路。屋子还是被水撞倒了，灶台和泡坏的房契一起埋在泥里。回乡册上的人家后来一户户回来，指着邻居认出原来的门和灶，再在旧地基上重新砌墙。'] },
-    // ep_canon_debt
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '还要还的钱',
-      text: [{ if: "var.debt >= 100", text: '天楼的账房每年把三元议会的借据摊开核一次，上面一直是一百万钱。粮船护送、救济复核和本地粮作，三笔追加借款一笔也没有省下，城里只能靠往后的税收和港口的进项一年年偿还。' },
-        { if: "var.debt >= 85 && var.debt < 100", text: '天楼欠三元议会的借据上还有八十五万钱。你当年{?flag.debt_accounts_saved:公开救济凭证，剔掉重复记作海运损耗的那批粮|组织乡间借泵换工、短程转运，把本地粮作计进供给}，少借了十五万。其余的粮饷照原样借了，城里还在一年年偿还。' },
-        { if: "var.debt >= 80 && var.debt < 85", text: '天楼欠三元议会的借据上还有八十万钱。粮船靠岸那年，你接下整批粮的护送，娜拉划掉了二十万转运和损耗借款。救济和本地粮作两项没有省下，余下的债城里还在一年年偿还。' },
-        { if: "var.debt >= 70 && var.debt < 80", text: '天楼欠三元议会的借据上还有七十万钱。你公开救济凭证，剔掉重复记作海运损耗的那批粮，又组织乡间借泵换工、短程转运，把本地粮作计进供给，两项各少借了十五万。粮船靠岸那年的护送没有接下，那二十万照原方案借了，余款城里还在一年年偿还。' },
-        { if: "var.debt >= 65 && var.debt < 70", text: '天楼欠三元议会的借据上还有六十五万钱。粮船靠岸那年你接下护送，少借了二十万，后来又{?flag.debt_accounts_saved:公开救济凭证，剔掉重复记作海运损耗的那批粮|组织乡间借泵换工、短程转运，把本地粮作计进供给}，再少借十五万。{?flag.debt_accounts_saved:本地粮作|救济复核}那一项没有省下，余下的债城里还在偿还。' },
-        { if: "var.debt < 65", text: '天楼欠三元议会的借据上还有五十万钱。护送粮船省下二十万，复核救济凭证和组织本地粮作各省下十五万，城里少借了一半。剩下的五十万没有因此免除，天楼还在一年年偿还。' }] },
-    // ep_canon_lamwun
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && (flag.lamwun_restored || flag.ending_mason)', title: '暗墙以后',
-      text: ['林垣暗墙后的庙心还在跳。附近村子的人夜里睡在自己家，田里的小灵也不往屋里钻。天楼高庙的石座却一直空着，林垣这一处修得再好，也只护得住自己周围，整张网没有接回来。'] },
-    // ep_canon_trial
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '三个口供',
-      text: ['你在天楼空座前夺回死庙心，审案的人把它同账册、钻头和血锁摆在一处。账上的付款对得上钻头的交货，血锁的断口也合得上死心上的勒痕，审案的人管这几样叫三份口供，因为它们不会改口。希纳加·卡西拉再拿鬼居派来看庙的差事推脱，已经没有人听。'] },
-    // ep_canon_relief
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '两家议会',
-      text: ['1762 年以后的几年里，侏儒议会和三元议会出手援助天楼，灵域被迫后撤，围在古城墙外的营地这时才撤走。龙令从汊津往回收复失地，到同灵域议和的时候，已经收回了大半。'] },
-    // ep_canon_azjakuma
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '一千颗首级',
-      text: ['1768 年，命令秩序的中央派亲军开进鬼居的山地。亲军没有回来，送回中央的是一千颗首级和鬼居的独立宣言，中央只能承认。希纳加·卡西拉在 1762 年就被你制住，押去受审，鬼居还是趁着灵乱独立了。'] },
-    // ep_canon_heart_mason
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_mason', title: '证物室',
-      text: ['死庙心封在林垣的证物室里，只当教具用。每个新学徒进门，先隔着护架看它，听师傅讲它为什么离开庙心室就不再跳，拿它也接不回天楼的空座。学会这一课，才准去摸暗墙后的线路。'] },
-    // ep_canon_heart_fox
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_foxdance', title: '两边看守',
-      text: ['木林祠院的证物龛由一个人和一位灵轮流看守。封签上写着当初经手的人的名字，冷狐狸每一个都认得，谁来换班、谁想多看一眼，她都要先问清来意。死心在龛里放着，没有人再拿它抽气。'] },
-    // ep_canon_heart_chatzin
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_chatzin', title: '双封签',
-      text: ['汊津军库里那只护匣贴着天楼、龙令和灵域三方的封签。开库要三方的人同时在场，各自核对手里那份交接凭据，少一方，库门就不开。龙令里有人想借它重造血锁，一方拿不出另外两方的签字，这件事只能作罢。'] },
-    // ep_canon_heart_lantern
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won && flag.dead_heart_divided', title: '六盏灯',
-      text: ['六名徒弟提着灯，在东堤到柳埠之间轮流巡行。灯里的残气只够照见近旁的灵，水情不对时示警，这些年也没有多出别的本事。那一段河岸的结界却慢慢稳住了，小灵见了灯先停下，等人把话问完。'] },
-
-    // 凡人改写线
-    // ep_rw_rule
-    { if: 'flag.rw_won', title: '每年的事',
-      text: [{ if: "faction == 'keep'", text: '每年你带守夜人把九座卫星高庙巡一遍，查宝石的明暗和庙心的锁位，再把簿子交给下一班。三十年里守夜人换了好几批，这条路没有断过。圣岛和约给烟河选中的人的名分只管庙与河，你巡庙不带兵，也不向沿路的村子收一文钱。' },
-        { if: "faction == 'accord'", text: '每年春汛，你亲自打开高庙的门，陪烟河沿两岸巡河，听它说哪段堤受了供奉、哪处水口被人堵了。三十年来烟河没有淹过一亩田。圣岛和约给你的名分到庙和河为止，巡河时跟在后面的是乡民和守祠人，不是兵。' },
-        { if: "faction != 'keep' && faction != 'accord'", text: '每年你到天楼高庙验一次锁。龙令和天楼的兵合驻在庙外，各持半把钥匙，你看着两边同时插钥开门，查过庙心周围没有血链，再看着他们锁上。三十年来钥匙从没到过你手里，圣岛和约准你验锁，不准你带兵。' }] },
-    // ep_rw_azjakuma
-    { if: 'flag.rw_won', title: '查庙的人',
-      text: ['诺里科把希纳加的供词和证物清单一起送到中央。中央后来照令把全境的高庙查了一遍，鬼居看管的庙逐座交给新的守班，涉案的人押去问罪。到了 1768 年，鬼居没有乱局可借，也就没能独立。'] },
-    // ep_rw_promise
-    { if: 'flag.rw_won', title: '烟河答应过',
-      text: [{ if: "flag.rw_favor_baiwei", text: '烟河答应过的那件事一直作数。三十年来，狐祠的守夜人经过哪一座高庙都不再头痛，走夜路不必绕开庙门，到了门前还会停下来，给值夜的人留一份香。' },
-        { if: "flag.rw_favor_baiwei && faction == 'accord'", text: '共约早已让狐灵走出木林不再头痛，这份承诺把同样的照顾带到了其他高庙的辖域。' },
-        { if: "flag.rw_favor_fields", text: '烟河答应过的那件事一直作数。东堤柳埠和青浦南禾村的进水口按农时放水，三十年里两村没有因为缺水误过一季秧。收成仍靠各家下田耕作，进水口每年由村里人轮流清淤。' },
-        { if: "flag.rw_favor_hunters", text: '烟河答应过的那件事一直作数。拿着巡河凭证的人到河边问路，沿岸的小灵会先听完再指方向，哪处堤脚漏水、哪条沟被堵，巡河队常常比官署先知道。三十年里，这份凭证没有被拿去抓灵，也没有被拿去收税。' }] },
-    // ep_rw_map
-    { if: 'flag.rw_won', title: '地图上的东洲',
-      text: ['后来学堂里挂的东洲图，孩子一眼就看得懂。隐泉仍是共和国，梨花巫女没有夺权，图上找不到灵域这个名字。龙令和天楼的界线就是圣岛和约划下的那一条，两边守着和约，再没有开过战。罗祆那边，巨港城仍归部缚乌离，洛伦特东洲公司没有等到灵乱给它的机会。天楼没有被围过，仍是东洲第一大港。'] },
-    // ep_rw_witness
-    { if: 'flag.rw_won', title: '龙探头',
-      text: ['天楼见过那一夜的人，后来把事讲给子女听。有人记得地动，有人记得烟河的声音，讲到最后都落在同一处：你双手捧着那颗还在跳的心，站着答完烟河的话，没有跪，再亲手把它按回石座。没有人把这件事说成别人替你做的。'] },
-
-    // 神的改写线（读完成标记，不读 is.god）
-    // ep_gd_map
-    { if: 'flag.gd_won && flag.gd_early', title: '誓言的地方',
-      text: ['三位大灵守着誓，东洲各方的军队再没有借灵潮推进一步。后人画的东洲图上，隐泉仍是共和国，巫女没有夺权，也没有灵域。龙令和天楼守着和约，再没有开战。洛伦特东洲公司在部缚乌离没有等到机会，巨港城仍归部缚乌离，天楼仍是东洲第一大港。'] },
-    // ep_gd_map_after
-    { if: 'flag.gd_won && (flag.gd_mid || flag.gd_late)', title: '誓言以后的地图',
-      text: ['三位大灵守着誓，各方军队再没有借灵潮推进。灵域已经立国，止水以后它仍在，只是不再出兵征伐。部缚乌离早已被洛伦特东洲公司吞并，巨港城一带归公司治理，誓言没有把它改回去。天楼被围过，也欠过三元议会的债，那笔债在止水那年还清了，它仍是东洲的大港。'] },
-    // ep_gd_survivors
-    { if: 'flag.gd_won', title: '回到家的人',
-      text: [{ if: "flag.gd_won && flag.gd_early", text: '圣岛的和约签完，陆承礼带着天楼的随员照常回城，冷狐狸和各方的随员也各自上路，诺里科带亲卫回营。去了多少人就回来多少人，没有一个人被俘。{?flag.fourth_temple_corrupted:鳝鱼田那半个县的稻子枯过，当年就清了坏秧，补种下去。|鳝鱼田那半个县的稻子没有枯，那一年照常按农时下田。}' },
-        { if: "flag.gd_won && (flag.gd_mid || flag.gd_late)", text: '止水那年，圣岛关押处的门打开了。被扣的首脑和随员里还活着的人走了出来，陆承礼被人扶着跨过门槛。这些年死在里面的人没有回来，名字仍记在死亡名册上。' }] },
-    // ep_gd_no_repeat
-    { if: 'flag.gd_won', title: '没有下一次',
-      text: ['希纳加·卡西拉的血锁和钻机都没了用处，鬼居想套住大灵的那条路断在半途。已经吃过的苦，河岸上的人仍然记得。',
-        { if: "flag.gd_won && flag.gd_early", text: '这一次没有灵乱。圣岛没有遭到突袭，狐仙没有重聚，灵域没有立国，也就没有四母夺权。天楼没有被围，没有欠下围城的债。1759 年烟河没有发大水，1768 年鬼居没有独立，1783 年龙令也没有脱离命令秩序。' },
-        { if: "flag.gd_won && flag.gd_mid", text: '1759 年的大水和随后的饥荒没有来，1762 年龙令也没有退守汊津。灵乱停在第九年，后面的二十四年没有发生，其中就有 1768 年鬼居独立和 1783 年龙令脱离命令秩序。' },
-        { if: "flag.gd_won && flag.gd_late", text: '灵乱停在第十二年，后面的二十一年没有发生。1768 年鬼居没有独立，天楼的债没有拖到下个世纪，1783 年龙令也没有脱离命令秩序。' }] },
-    // ep_gd_name
-    { if: 'flag.gd_won', title: '止水',
-      text: ['后人把你 {?flag.gd_early:1751|}{?flag.gd_mid:1759|}{?flag.gd_late:1762|} 年到场的那一天叫作止水。他们称你为万灵之主，这两个叫法最早出自被救下的人和在誓约上签过名的人。学士坊还在争你该列在哪一处，河岸上的人早已这样叫了很多年。'] },
-
-    // 两条改写线共用
-    // ep_rewrite_casualties
-    { if: 'flag.rw_won || flag.gd_won', title: '四百多万人',
-      text: [{ if: "flag.rw_won || (flag.gd_won && (flag.gd_early || flag.gd_mid))", text: '1759 年，烟河两岸照常割稻。本来会死在那场大水和饥荒里的四百多万人都还活着，后来在河边成家种田，大多不知道自己躲过了什么。' },
-        { if: "flag.gd_won && flag.gd_late", text: '1759 年死去的四百多万人的坟还在两岸，每年都有人去扫。止水以后，烟州再没有付出同样的伤亡，活下来的人就在离坟地不远的高处安家，不用再往别处逃。' }] },
-    // ep_rewrite_debt
-    { if: 'flag.rw_won || flag.gd_won', title: '借据',
-      text: [{ if: "flag.rw_won || (flag.gd_won && flag.gd_early)", text: '天楼从来没有欠下这笔围城债。城没有被围，三元议会的船照常来做买卖，账房里找不到一张以救城为名的借据。' },
-        { if: "flag.gd_won && (flag.gd_mid || flag.gd_late)", text: '天楼欠过这笔债。被围的那些年，三元议会的粮船和护航救过这座城，借据上的钱是真要还的。止水那年两岸收了三季稻，娜拉逐项验过粮货，当面撕掉借据。后来的账房翻到这一笔，记的是还清，不是未欠。' }] },
-    // ep_rewrite_island
-    { if: 'flag.rw_won || flag.gd_won', title: '圣岛的门',
-      text: [{ if: "flag.rw_won || (flag.gd_won && flag.gd_early)", text: '1751 年圣岛和约签定那天，城门照常开着，各方代表和随员从城门出去，各回各的地方。城外没有伏兵冲进来，城里也没有人被扣下。' },
-        { if: "flag.gd_won && (flag.gd_mid || flag.gd_late)", text: '圣岛的突袭是发生过的。止水那年，被扣了{?flag.gd_mid:八|十一}年的人里还活着的，从圣岛的城门走出去，亲属拿着旧印在门外认人。死在城里的人没有回来。' }] },
-
+    // 护庙正常结局《十二年》
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won',
+      title: '1751年冬 · 轮班',
+      text: ['庙没了，灯挪到了街上，插在各家路口，一户守一夜，谁也不许替谁。有个财主花三十两雇人顶他那一班。第二天夜里，全街的人都来敲他的门，请他起来，一直敲到他披着被子出来为止。']
+    },
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won',
+      title: '1759年 · 城里的水',
+      text: ['大水漫到第三层台阶的时候，罗婆婆带着一百个女人站在齐腰深的水里传沙袋，传了四天。她那年七十五岁。水退了，她坐在台阶上拧裙子，说鳝鱼田那堵墙都挖通了，还怕这个。']
+    },
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won',
+      title: '1764年 · 城门外的集市',
+      text: ['灵域大军退出来的那一里地上开了集市，天楼人卖面，灵域人卖雨。有个蓝影子站在染坊巷口不敢进，小满的孙子问他找谁。他说找自己家，门口有棵枣树。那孩子说枣树六十年前就砍了。他想了半天，问：“那你家缺不缺挑水的？”']
+    },
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won',
+      title: '1766年 · 一张石头椅子',
+      text: ['修城墙缺石料，有人挖开了高庙的瓦砾，挖出来诃利秣那张椅子，搬不动，也砸不烂。后来小孩拿椅背当滑梯。一千六百年磨得挺滑，就是下雨天屁股凉。']
+    },
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won && flag.lu_lives',
+      title: '1767年 · 最后一家',
+      text: ['陆承礼八十八岁，磕到了最后一家。那家人早搬走了，院子里长着草。他对着空屋子磕了三个头，阿福飘在旁边替他数，数错了一个，他又补了一个。磕完他没有站起来，阿福就在旁边陪着他，一直坐到天黑。']
+    },
+    {
+      if: 'flag.fin_k && !flag.rw_won && !flag.gd_won',
+      title: '1836年 · 还没还清的账',
+      text: ['围城十二年，粮食是三元议会的船运来的，欠到1836年还没有还清。天楼的小孩都会背一句顺口溜：吃他一船米，还他八十年。每年来收账的那个人都胖着回去，天楼的人见了他就往他碗里添饭，好让他把数算错。']
+    },
+    // 护庙凡人改写《他来当灯》
+    {
+      if: 'flag.fin_rw_k',
+      title: '1751年6月 · 告示',
+      text: ['庙门口那张招守灯人的告示贴了五十年，一年二百两，一层盖一层，铲下来有三寸厚。罗婆婆抱回去生火，煮了一锅面，站在街口喊人来吃。她说这是全天楼最贵的一锅面，三千两一碗。']
+    },
+    {
+      if: 'flag.fin_rw_k',
+      title: '1752年 · 老秦的驴',
+      text: ['赶车的秦二死在灯里，走以前跟他爹说了一句，把驴卖了吧，它踢你。老秦到死也没有卖。那头驴一年踢他两三回，踢完了他蹲在地上骂：“秦二说得对，你就是个畜生。”骂完给它添料，添双份。']
+    },
+    {
+      if: 'flag.fin_rw_k',
+      title: '1759年夏 · 河',
+      text: ['那年雨水大，烟河涨到堤下三尺，停了三天，退了。下游三个县的人把席子搬到堤上去睡，凉快。没有人知道自己躲过了什么。只有你在堤上站了三夜，天亮去吃了两碗粥。']
+    },
+    {
+      if: 'flag.fin_rw_k && flag.harimar_daughters',
+      title: '1783年 · 他数到三十二',
+      text: ['诃利秣坐到第三十二年。扫院子的小孩每天早上来，在他扶手上放两朵野花，放一朵叫一声名字，青莲，红莲，他答一声。小孩问他还要坐多久，他说：“一千六百三十九年。快了。”']
+    },
+    {
+      if: 'flag.fin_rw_k && !flag.harimar_daughters',
+      title: '1783年 · 他数到三十二',
+      text: ['诃利秣的扶手上刻着两朵花，他忘了是给谁刻的。第二十一年，扫院子的小孩问他那是什么花。他看了一上午，说不记得了，你去山上挖一棵来，朕看看。第三十二年，院子里开满了。']
+    },
+    {
+      if: 'flag.fin_rw_k && flag.lu_lives',
+      title: '1762年 · 一家一家',
+      text: ['陆承礼背着名册去赔罪，一天走一家，磕三个头，报一个名字。有人给他饭，有人放狗咬他。他走了十一年，走到第四千户，那年八十三岁，死在路上，怀里那一页折了角，上面是阿福。阿福的侄孙把名册背了起来，接着往下走。']
+    },
+    {
+      if: 'flag.fin_rw_k && flag.lu_dead',
+      title: '1768年 · 阿福学堂',
+      text: ['陆承礼的宅子改成学堂，叫了十几年学堂，一直没有名字。1768年要刻匾，沈砚写了三张都不满意，最后挂上去的是阿福。阿福是替陆承礼去点灯的那个长工，一个字也不认得。第一堂课教孩子写自己的名字，写完了自己收着，谁来要也不许给。']
+    },
+    {
+      if: 'flag.fin_rw_k && flag.belan_dead',
+      title: '1751年 · 一把扳手',
+      text: ['朵拉那把扳手跟贝兰一起埋在塌掉的巷道里，柄露在外面，谁也拔不出来。每年有个年轻铁匠来给它擦油，逢人就说这位老师傅从来没有叫对过他的姓。后来你才弄明白，他们根本没有见过，他是听你讲的。']
+    },
+    {
+      if: 'flag.fin_rw_k',
+      title: '1790年 · 点名那天',
+      text: ['每年6月19日，天楼人熄了灯，站在自己家门口，对着黑问一句：你叫什么？街上的小孩抢着答，一条街一条街传过去，能传到海边。外地人以为是庙会，跟着答，答完了还要问哪里领糖。']
+    },
+    // 护庙神结局《九颗星》
+    {
+      if: 'flag.fin_gd_k',
+      title: '1759年 · 平常日子',
+      text: ['1759年夏天，烟河两岸什么事也没有。三个县办了四千场婚事，淹死了一头牛，是它自己跳下去的。史官在桌子前面坐了一天，咬秃了一支笔，出门吃喜酒去了。']
+    },
+    {
+      if: 'flag.fin_gd_k',
+      title: '1766年 · 开席',
+      text: ['天楼人摆酒有个规矩，第四颗星闪过三下才能动筷子。有一年冬天云厚，一桌人从天黑等到半夜，菜热了四回。最后有个小孩饿得受不了，自己拿筷子敲了三下碗，满桌的人都当没有听出来。']
+    },
+    {
+      if: 'flag.fin_gd_k && flag.cen_alive',
+      title: '1760年 · 锅底',
+      text: ['岑九在院子里砌了个新灶，煮了十几年，天天糊。锅底那一层他不许人刮，夜里连锅端到屋顶上去放着。第二天早上，锅底是干净的。他叉着腰冲天上骂：“吃就吃，把盖子给我盖上！”']
+    },
+    {
+      if: 'flag.fin_gd_k && !flag.cen_alive',
+      title: '1760年 · 第九颗',
+      text: ['第九颗星是你师父岑九，总比别的星歪一点。诃利秣扫院子，扫着扫着抬头看，忍不住喊：“歪了！往左！”那颗星闪了一下，更歪了。']
+    },
+    {
+      if: 'flag.fin_gd_k && flag.gd_k_rich_first',
+      title: '1755年 · 摸黑吃饭',
+      text: ['你先抠的是天楼那颗，河水冲开了米商的粮仓，他破了产，摆了三年米摊才翻过身来。往后每年那天夜里他家都不点灯，一家老小摸黑吃一顿。小孙子把醋倒进了他鼻子里，他说，坐好，接着吃。']
+    },
+    {
+      if: 'flag.fin_gd_k && flag.gd_k_own_first',
+      title: '1755年 · 一筐鳝鱼',
+      text: ['你先抠的是刻着你名字的那颗，水先淹的是鳝鱼田，冲散了三十条船，你第二天就去赔了。渔民每年还给你送一筐鳝鱼，挑夫问他们，淹了你们的田，怎么还送。渔民说，船赔了，淹完了鳝鱼还多。']
+    },
+    {
+      if: 'flag.fin_gd_k && flag.gd_k_all_once',
+      title: '1755年 · 肩膀',
+      text: ['你九颗一起抠，拿肩膀挡了九条河。从那以后，一到下雨天，你肩膀就往外渗水。罗婆婆叫你趴下，拿棒槌给你捶，捶出来小半桶，她拿去洗了两件衣裳。']
+    },
+    {
+      if: 'flag.fin_gd_k',
+      title: '1783年 · 星税',
+      text: ['三十二年没有人敢收星星的钱。有个新上任的税官想试试，说照着谁家谁家交。当天夜里，他家屋顶上那一片天黑了，别人家都亮着。他站在院子里喊了一声不收了，头顶上那颗慢慢亮了起来，先亮了一半，等他又喊了一声，才全亮。']
+    },
+    // 共约正常结局《渡口》
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won',
+      title: '1751年冬 · 不下网的日子',
+      text: ['庙没了，灵都回来了，那年冬天谁也不敢出门。你的渡口立了一条规矩：逢三不下网，那天河里的过河。第二年就有人搬着板凳来看，第三年有人在岸上卖瓜子，河里的那些也上来买。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.r_dykes',
+      title: '1759年 · 高处',
+      text: ['三个县早在八年前就搬到了高处，贺家的三万亩田还给了河。大水来的那天，贺老爷站在山坡上看着自己的地沉下去，跟他娘说：“娘，你那一拐杖打得对。”老太太说：“哪一拐杖？我打了你一百多下。”']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && !flag.r_dykes',
+      title: '1759年 · 屋顶',
+      text: ['三个县没有让出旧河道，水是从屋顶上过去的。你的船没有赶上的人里，有一家六口，把最小的那个装在米缸里推了出来。米缸在你渡口的灶房里放到现在，那孩子每年来看它一回，摸摸缸沿，吃碗面走。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.kasira_free',
+      title: '1760年 · 一家饭馆',
+      text: ['渡口对岸开了一家饭馆，厨子三米高。你叫希纳加别听任何人的令，他就谁的令也不听，客人点鱼他偏做肉，做得极好。有回你点了一碗面，他真的端来一碗面，说：“这是我自己想做的，跟您点什么没有关系。”']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.kasira_dead',
+      title: '1760年 · 那副围裙',
+      text: ['希纳加埋在渡口上游，坟很大，鬼居没有人来领。你把他的围裙洗干净，挂在渡口的灶房里。坟前本来有一块给人跪拜的垫子，你叫人撤了，换了一条长板凳。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.kasira_barks',
+      title: '1760年 · 一声狗叫',
+      text: ['希纳加还了你一声狗叫，走了。第二年春天有人在汊津北山看见他，正教一群小食人魔认字。有个孩子学狗叫，他把那孩子拎起来，说：“这个不教。”']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.r_boy_lives',
+      title: '1771年 · 单只的鞋',
+      text: ['田七在渡口撑了一辈子船。他船舱里放着一只筐，里面全是单只的鞋，谁跑丢了一只，自己去翻。有个逃兵翻出来两只，一大一小，都是左脚，穿上走了，还回头给他敬了个礼。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.r_told_names',
+      title: '1760年 · 两块碑',
+      text: ['青莲和红莲是诃利秣的两个女儿，埋在坚墙。从前是岑九给她们描碑，他死了，轮到你去。有一年清明你到得晚，碑前面已经放着两朵野花，地上没有脚印。放在红莲那块碑前面的一朵，花瓣上缺了一口。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won',
+      title: '1783年 · 灵乱停了',
+      text: ['灵域和龙令议和那天，两边的使者在你的渡口换船，因为只有这里两边都不打。签字的桌子是你的饭桌，桌角有三道刻痕，两长一短。使者问是什么，你说有人催饭。']
+    },
+    // 共约凡人改写《还河》
+    {
+      if: 'flag.fin_rw_r',
+      title: '1751年秋 · 庙的石头',
+      text: ['拆下来的石头没有扔，一半垫了三十六道闸，一半谁拆的谁搬走。天楼现在家家的门槛都是高庙的石头，脚踩上去是暖的。有人出价五百两来收，罗婆婆叫他先问问门槛答不答应。他真的趴下去问了，磕了牙。']
+    },
+    {
+      if: 'flag.fin_rw_r',
+      title: '1751年秋 · 树上的人',
+      text: ['林白蘅那三百骑想来捡便宜，让一道水柱冲上了木林的树，摘了两天才摘完。最后一个是林白蘅自己，挂在最高的那棵上，不肯开口求人。白苇给她扛来一把梯子，收了她十两银子，下来又收了十两。']
+    },
+    {
+      if: 'flag.fin_rw_r && flag.shenyan_left',
+      title: '1761年 · 沈砚来吃面',
+      text: ['沈砚拿你换过自己的命，躲了九年。那天他走进你的渡口，站了半天，说：“是我不对。”你说坐。他坐下了，又说：“是我不对。”你给他盛了碗面，他吃完了，把碗洗了，把一屋子人的碗也洗了，洗到半夜。']
+    },
+    {
+      if: 'flag.fin_rw_r && !flag.shenyan_left',
+      title: '1761年 · 主座的位置',
+      text: ['高庙原来的地方成了一片空地，长草，放羊。沈砚在正中间放了一张桌子，每天在那里替人写信，三个铜板一封。有人问他这里从前是什么。他说，从前有个老头坐在这里，不肯起来，九条河的人一起来拉，才拉起来的。']
+    },
+    {
+      if: 'flag.fin_rw_r && flag.kasira_free',
+      title: '1768年 · 鬼居的规矩',
+      text: ['你叫希纳加谁的令都别听，他办的第一件事是去汊津北山，把1492年的第一道令烧了。1768年鬼居自己立了国，没有打仗。国法只有一条，谁给别人下令，谁先学三声狗叫。有个大官试过一次，学得太像，把自己家的狗招来了。']
+    },
+    {
+      if: 'flag.fin_rw_r && flag.kasira_dead',
+      title: '1768年 · 鬼居的石像',
+      text: ['希纳加死了，鬼居的人还得照办。你去汊津北山找到1492年的第一道令，替他烧了。1768年鬼居立国，给他立了一座像，坐着的，没有一个石匠肯把他雕成跪着。像前面摆着一把菜刀，厨子们出师，先去那里磨一回刀。']
+    },
+    {
+      if: 'flag.fin_rw_r && flag.kasira_barks',
+      title: '1768年 · 他当了先生',
+      text: ['希纳加在鬼居开了学堂，第一堂课教人怎么说不。学生问他怎么学会的，他说，有个人让我叫了一声狗叫，叫完我就再也不想叫了。下课的时候他说，请各位把椅子放好。满屋子的人一起说：“不！”他高兴坏了，自己把椅子全放好了。']
+    },
+    {
+      if: 'flag.fin_rw_r',
+      title: '1783年 · 最后一碗',
+      text: ['岑九活到八十一岁，手还抖，粥还糊。最后那年涨水，他坐在门槛上等，等到半夜水来了。他端着碗说：“瘦了。”水里有个声音说：“爹，我是水。”他说：“水也得吃饭。”']
+    },
+    // 共约神结局《万门开》
+    {
+      if: 'flag.fin_gd_r',
+      title: '1760年 · 龙的腰',
+      text: ['龙驮过那场大水，腰疼了一年。三个县的人凑钱请了个推拿师傅，拿一根房梁给它捶。捶舒服了，它翻了个身，把师傅送到了海里。师傅游回来，拧着衣裳说，下次得加钱。']
+    },
+    {
+      if: 'flag.fin_gd_r',
+      title: '1768年 · 塔顶上的老头',
+      text: ['诃利秣管灯，管了十七年没有误过一次，每天早上浇两盆花，一盆叫青莲，一盆叫红莲。有船遇险他就喊话，嗓门很大，隔着二十里都听得见：“左边！朕说左边！你那是右边！”']
+    },
+    {
+      if: 'flag.fin_gd_r',
+      title: '1836年 · 两本户口',
+      text: ['天楼的户口册从前有两本，一本写人，一本写灵，1836年合成了一本。最后一件事吵了一年：职业一栏，雾该填什么。有团雾等得不耐烦，自己拿笔填了：挑水的。']
+    },
+    {
+      if: 'flag.fin_gd_r && !flag.cen_alive',
+      title: '1753年 · 岑九来吃饭',
+      text: ['岑九住在门那边，隔三差五过来吃饭。他说死人的舌头尝不出咸淡，一碗粥添了四回盐。阿照抢过他的碗，倒了半罐进去，他喝了一口，咂咂嘴，说这还差不多。你喝了一口，喝了三天的水。']
+    },
+    {
+      if: 'flag.fin_gd_r && flag.gd_r_dead_first',
+      title: '1753年 · 看门的',
+      text: ['你先放的是死人，一万五千多个，走了一炷香。最后一个是挑水的，他在门口站住，回头喊，还有人吗，没人了我关门了。喊了三遍，他自己没有走成。那扇门后来就归他看，他两边的点心都吃，胖得过不去门了。']
+    },
+    {
+      if: 'flag.fin_gd_r && flag.gd_r_spirits_first',
+      title: '1753年 · 洗衣盆',
+      text: ['狐仙那边的老太太每年来接一回她的小儿子，那团蓝雾年年躲在罗婆婆的洗衣盆里不肯出来。第三年老太太不接了，自己也搬了张板凳坐下，跟罗婆婆一起搓衣裳，搓得比谁都用力，一天搓破了六条床单。']
+    },
+    {
+      if: 'flag.fin_gd_r && flag.gd_r_ten_thousand',
+      title: '1753年 · 来了来了',
+      text: ['你把门拆成了一万扇，一家一扇，谁敲你都听得见。你走路的时候常常停下来，冲着没有人的地方说：“来了来了，锅上有火，等一下。”外地人都躲着你走。']
+    },
+    {
+      if: 'flag.fin_gd_r && flag.kasira_barks',
+      title: '1768年 · 敲门',
+      text: ['希纳加从鬼居来看你，站在门口，手举了半天。你在屋里喊进来。他没有动，说不是您叫我来的，我得自己敲。他敲了三下，两长一短，门让他敲出来一个洞。']
+    },
+    {
+      if: 'flag.fin_gd_r && is.immortal',
+      title: '很多年以后 · 渡船',
+      text: ['你没有老。渡口的船换了十几条，撑船的换了四代，每一代都以为你是他们爷爷的朋友。阿照头发白了又黑了，她如今两边都有家，哪边住烦了就去另一边。每次回来，鞋还没有脱，先喊：“饭呢？”']
+    },
+    // 铁律正常结局《汊津》
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won',
+      title: '1762年秋 · 退到汊津',
+      text: ['灵域的大军追到城下，罗大勺把一千二百个空饭碗摆上了城墙。新兵问那是给谁的，老兵说，九百个给桥门外面那些人，三百个给我们。那一夜有个新兵吓得腿软，扶着墙往后退，一脚踩碎了一只碗，他蹲在那里捡，捡完又走回去了。']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.noriko_kept',
+      title: '1782年 · 元帅的最后一道令',
+      text: ['诺里科每道令都先念给全军听，念了三十一年，常被人骂回去重写。1782年她在床上念了最后一道：我死了，别哭，操练照常。台下有人喊，不同意。她笑了一下：“那就准你们哭半天。”']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.noriko_stripped',
+      title: '1782年 · 数豆子',
+      text: ['全军每年六月选元帅，一人往那只喂猫的破碗里放一颗黄豆。1782年数出来全是诺里科的，那时候她已经三天没有睁眼了。罗大勺在床前把数念完，她说：“有人作弊。”黄豆后来煮了汤，一人分到一口。']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.noriko_wall',
+      title: '1782年 · 松莉的垫子',
+      text: ['诺里科在松莉床前跪了一夜，膝盖从此不好，骑马都要人扶。她每天给松莉卷一支烟，卷了三十一年，卷得很丑。1782年她先走了。松莉收拾她的抽屉，里面还有四十七支，全卷好了，够抽到冬天。']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.kasira_free',
+      title: '1768年 · 铁匠营',
+      text: ['鬼居自己立了国，没有请示任何人。希纳加回汊津来看过一次，那四百个铁匠还在，不打锁了，打锅。他挑了一口最大的，自己掏钱付了账，走出去很远又回来：“对不住，我刚才忘了还价。”']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && !flag.hansu_dead',
+      title: '1776年 · 系鞋带',
+      text: ['韩肃右手烧没了，左手是麻的，他教新兵用牙系鞋带，系得比谁都快。1776年他死在自己床上，六十九岁，手套压在枕头下面，里面塞着一张折烂了的纸，是当年叫他杀你的那道手令。全营的鞋带那天都是用牙系的。']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.hansu_dead',
+      title: '1776年 · 那只手套',
+      text: ['韩肃的手套一直放在你桌上。每年6月3日，桥门外的那顿饭都给他多盛一碗，酒是淡的，他说过你喝不了烈的。有一年新来的伙夫不懂事，倒了烈酒。罗大勺尝了一口，泼了，重新倒，手抖得倒了三回。']
+    },
+    // 铁律凡人改写《第十条》
+    {
+      if: 'flag.fin_rw_s',
+      title: '1759年夏 · 江都的饭摊',
+      text: ['那年夏天没有大水，倒是热。当年公审的台子还在，罗大勺在上面支了口锅，牌子上写着：谁来都吃，元帅也得排队。真的来过一个元帅，排了一个时辰，轮到他，面没了，只剩汤。']
+    },
+    {
+      if: 'flag.fin_rw_s',
+      title: '1762年秋 · 没有打的那一仗',
+      text: ['史书上那年秋天，龙令死了三万人，退到汊津。你的那年秋天，三万人在割稻子。有个兵割破了手，喊了一嗓子，半个营都跑过来看，军医骂他娇气。']
+    },
+    {
+      if: 'flag.fin_rw_s',
+      title: '1763年 · 菜市口的三个人',
+      text: ['1752年让人牵着脖子来换炮的那三个人都留在了江都。两个姑娘在罗大勺的摊子上洗了三年碗，后来在对面开了一家，抢他的生意。那个不知道往哪边走的老头坐在菜市口给人指路，指了十一年，一次也没有指错。']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.noriko_dead',
+      title: '1752年起 · 桥门外',
+      text: ['诺里科枪决的地方是她自己挑的，九百个人死的那座桥门外面。每年有人在那里放一碗饭，也有人往地上吐唾沫。有一年两边的人碰上了，站了半天，一个说，你踩着碗了。另一个把脚挪开，扶正了，走了。']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.noriko_jailed',
+      title: '1782年 · 牢里的烟',
+      text: ['诺里科坐牢坐了三十一年，钥匙由松莉管。松莉每天给她送饭，进门先要烟。有一年松莉喝多了，忘了锁门，第二天早上诺里科坐在床上骂了她一个时辰，说牢不是这么看的。1782年她死了，松莉把门打开，坐在门口，抽完了一整包。']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.noriko_pardoned',
+      title: '1782年 · 她的菜地',
+      text: ['诺里科不当元帅了，在大营后面种菜，九百个人的名字，一棵菜叫一个。有人来买，她说李有田还没有长好，你要就拿王二狗走。1782年她死了，三百个老兵接着种。白菜还是论名字卖。']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.cen_pardoned',
+      title: '1753年 · 刮字的人',
+      text: ['你罚岑九把九颗宝石上的名字一个一个刮掉，他手抖，刮了两年。刮完最后一颗，他说眼睛花了，找不着活干，来罗大勺的摊子上帮厨。第一天就糊了锅。罗大勺围着那口锅转了一圈，没有敢骂。']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.cen_jailed',
+      title: '1756年 · 出来那天',
+      text: ['岑九坐了五年牢，是他自己求你判的。出来那天，他站在牢门口，不知道该先迈哪条腿。你给他带了一碗热的，跑着来的，汤洒了一路。他尝了一口，皱着眉头：“烫。”']
+    },
+    {
+      if: 'flag.fin_rw_s && flag.hekong_lives',
+      title: '1783年 · 赫孔的茶摊',
+      text: ['赫孔替大元帅带了半辈子亲军，后来辞了官，在京城摆茶摊。1783年要打仗，来人请他出山，等了一下午。他慢慢倒完一杯茶，说：“你先去问问那些兵，愿不愿意。”那个人去问了，再也没有回来。听说在哪里种地。']
+    },
+    // 铁律神结局《交钥匙》
+    {
+      if: 'flag.fin_gd_s',
+      title: '1752年 · 谁说了算',
+      text: ['仗停了以后，龙令五万人自己开会，吵了三天，砸了两张桌子，最后定下来的事只有一件：吵架不许拔刀。他们派人来问你行不行。你说，问我做什么。来的人想了很久，乐了，回去接着吵。']
+    },
+    {
+      if: 'flag.fin_gd_s',
+      title: '1760年 · 猫',
+      text: ['诃利秣洗了九年碗，还是老猫那么大。厨房的人谁也不跟他说话。有一天新来的小工问他，喂，你会不会烧火。他烧了一锅火，烧得正好。第二天，他洗碗的地方多了一条鱼。他拿水洗了三遍，才敢吃。']
+    },
+    {
+      if: 'flag.fin_gd_s',
+      title: '1783年 · 锁匠铺',
+      text: ['汊津那四百个铁匠如今只打门锁，一把锁配两把钥匙，全交给买主。有个外国将军来订一万副脖子上用的，老铁匠把他的定金扔到街上，追出去二里地骂他，骂完发现自己把铺子的钥匙也扔了。']
+    },
+    {
+      if: 'flag.fin_gd_s',
+      title: '1836年 · 没有打过仗的人',
+      text: ['1836年，圣岛的老炮成了小孩捉迷藏的地方，炮筒里能藏三个。有个先生上课讲血锁，学生问，那要是不想去呢。先生说，以前不行。学生哦了一声，继续看窗外的麦子。']
+    },
+    {
+      if: 'flag.fin_gd_s && flag.gd_s_joke',
+      title: '1753年 · 那句蠢话',
+      text: ['你当时对二十万人说的那句蠢话，如今有十一个版本，每个都说自己是真的。为这个开过一次会，请了当时在场的人来作证，证人讲到一半自己先笑了，会没有开成。']
+    },
+    {
+      if: 'flag.fin_gd_s && flag.gd_s_beg',
+      title: '1753年 · 求',
+      text: ['你求过二十万人一件事，他们没有答应。现在天楼的孩子不想睡觉，就跟他娘讲，神求人都有不行的时候。他娘说，神没有鞋底，我有。']
+    },
+    {
+      if: 'flag.fin_gd_s && flag.gd_s_voice',
+      title: '1753年 · 借的嗓子',
+      text: ['你把声音交给罗大勺保管了一年。那一年他说话特别管用，他用它叫全军吃饭，隔着三条河都有人端着碗跑来。还回来的时候，他说，嗓子我擦过了，有点油。']
+    },
+    {
+      if: 'flag.fin_gd_s && is.immortal',
+      title: '很多年以后 · 一车瓜',
+      text: ['大元帅的曾孙还在种地，每年给你送一车瓜，挑瓜的本事也传了四代，十个有九个是白的。你一个一个全吃了。']
+    },
+    // 出海
+    {
+      if: 'flag.fin_away',
+      title: '1752年 · 送信的皮筒',
+      text: ['信差常顺找到你的饭铺，本来是送信的，信晚了八个月。他看见满屋子的人没有饭吃，把送信的皮筒洗干净，拿去量米。他抱怨了一整天，说从来没见过死人这么忙的。第二天他又来了，还带了两个筒。']
+    },
+    {
+      if: 'flag.fin_away',
+      title: '1768年 · 门太矮',
+      text: ['有个三米高的客人每年夏天来一次，坐在门外，因为门太矮。他吃三桶饭，付钱，说对不住，走了。1768年他带了一群同族来，说如今他们自己立国了，这一顿由他请。他们把你的门卸下来，加高了，又装了回去。']
+    },
+    {
+      if: 'flag.fin_away && !visited.a2k_13 && !flag.s_cen_out',
+      title: '1763年 · 师父',
+      text: ['有天门口站着个瘸腿老头，手抖着，来讨水。你低着头盛了一碗饭给他。他吃了一口，骂道：“糊都没有糊，这叫什么饭！”你的勺子掉在了锅里。他找了你十二年。']
+    },
+    {
+      if: 'flag.fin_away',
+      title: '1783年 · 那副碗筷',
+      text: ['灵乱停的那年夏天，有天夜里涨潮，海水漫进了饭铺，退下去以后，给阿照的那副碗筷挪了地方。碗里的饭少了一半，凳子是湿的。门槛外面晾着一双鞋，沾着海沙，是她的号。']
+    },
+    // 跨线
+    {
+      if: 'flag.crossed && visited.a2k_13 && flag.fin_r',
+      title: '罗婆婆 · 一只鞋',
+      text: ['罗婆婆说三天就来接你。第三天她带着人把封死的庙门砸开，里面只有一条排水道。她趴在洞口喊了半天，把自己脚上的鞋脱下来放在那里，怕你回来光着脚。鞋后来是常顺捎给你的，晚了两年，小了三寸。']
+    },
+    {
+      if: 'flag.crossed && visited.a2k_13 && flag.fin_s',
+      title: '罗婆婆 · 地道',
+      text: ['罗婆婆说三天就来接你。第三天她带着人把封死的庙门砸开，里面只有一条地道。她顺着地道爬，爬到一半卡住了，让人拽着脚拖出来的。后来见了面，她指着你的鼻子：“你就不会挑条宽的走？”']
+    },
+    {
+      if: 'flag.crossed && visited.a2r_13 && flag.fin_k',
+      title: '撑船的弟兄 · 空位子',
+      text: ['你爬回鳝鱼田以后，撑船的弟兄在干河床上等了你半个月，船搁在泥里，他们就坐在船上等。水回来那天，他们把你那支桨横在船头，那个位子空着，谁累了也不许坐。有个新来的坐过一次，屁股上挨了一桨。']
+    },
+    {
+      if: 'flag.crossed && visited.a2r_13 && flag.fin_s',
+      title: '三百零一个 · 点名',
+      text: ['拉你上岸的那个兵说，凑一凑，三百零一个。后来骡子营每次点名，念完三百，全体一起喊：“还有一个！”你在哪里都得答应。有一回你在茅厕里。']
+    },
+    {
+      if: 'flag.crossed && visited.a2s_13 && flag.fin_k',
+      title: '罗大勺 · 凉了',
+      text: ['你在路边睡着，自己走了。骡子营的厨子罗大勺每顿还是盛你那一碗，摆在那里，没有人动。后来他背着锅一路找到天楼，见了面，把一碗面往你手里一塞：“凉了。怪你。”']
+    },
+    {
+      if: 'flag.crossed && visited.a2s_13 && flag.fin_r',
+      title: '罗大勺 · 牌位',
+      text: ['你跳河以后，那三百个兵沿着河找了三天，当你淹死了，在岸上给你立了个牌位，摆了一碗面。你找上门去的时候，罗大勺正蹲在牌位前面哭。他看见你，抹了把脸，端起那碗面塞给你：“正好，别浪费。”']
+    },
     // 同伴
-    // ep_shenyan
-    { if: 'flag.shenyan_task_done && !flag.shenyan_left', title: '给后来的人',
-      text: ['沈砚后来带出几个新书记。他们管的屋子里同时放着巡庙的技术档案和村民领粮的救济凭证，两样都准承担责任的人来查，出了差错，官署能找出是谁签的字。沈砚自己不常坐在那间屋里，他更多时候站在庙门口，教守门的人认清门里面是什么。'] },
-    // ep_baiwei
-    { if: 'flag.baiwei_task_done && !flag.baiwei_left', title: '一个名字',
-      text: ['白苇用自己的名字守祠，也用这个名字同人和灵说话。名册上写的是白苇，没有人替她决定该回到哪里去。',
-        { if: "flag.rw_favor_baiwei || (flag.rw_won && faction == 'accord') || flag.gd_won", text: '结界不再压得她头痛，她走夜路可以直接从高庙门前过去，不必绕到那排柳树后面。' },
-        { if: "!(flag.rw_favor_baiwei || (flag.rw_won && faction == 'accord') || flag.gd_won)", text: '有几座高庙附近的结界仍压得她头痛，夜里赶路时她还要绕开那几段，同行的人也都记得替她避开。' }] },
-    // ep_hansu
-    { if: 'flag.hansu_task_done && !flag.hansu_left', title: '退路',
-      text: ['韩肃后来把守约落到了路上。各营撤防、换防以前，他先在图上标出伤员和难民走哪条道、在哪里歇脚、由哪位军医接手，然后才让兵走。他老到起身要扶桌子的时候，还在教新兵把担架抬稳。'] },
-    // ep_belan
-    { if: 'flag.belan_task_done && !flag.belan_left', title: '能留下的钻头',
-      text: ['贝兰把修路修堤用的钻具登记造册，交给官署按工程派用。能钻穿高庙结界的那几种，他当众拆开，把钻轴封存起来。他开课教人怎样拆、怎样封，图纸摆在桌上任人看，有人来问破结界的器械，他一件也不卖。'] },
-    // ep_immortal
-    { if: 'is.immortal && (flag.canon_won || flag.rw_won || flag.gd_won)', title: '换了三代',
-      text: ['你的样子一直没有变。跟你一起走过烟河的人先后老了，他们的孩子长大，又有了孩子。到后来，来找你的人常要先报出祖父的名字，你才想起他是哪一家的。'] },
-
-    // §10.6 固定最后一张，五张互斥
-    // ep_1783_canon
-    { if: 'flag.canon_won && !flag.rw_won && !flag.gd_won', title: '1783 年',
-      text: ['1783 年，灵乱终于平息。{?flag.flood_dongdi_saved:东堤县城里，当年躲进堤内的人已经有了孙辈，城外也盖起了新屋。|东堤县城在大水以后重建，住的多是后来迁来的人家。}{?flag.flood_qingpu_saved:青浦的校舍还在，当年住进去的孤儿已经长大成家。|青浦在学堂旧址上重新立起了屋子。}{?flag.liubu_evacuated:柳埠照着回乡册回来的人家，在旧地基上住满了新屋。|柳埠重新有了人家，回乡册上缺的名字一直没有补齐。}',
-        '诺里科已在前一年病逝，这一年龙令宣布脱离命令秩序。天楼还欠三元议会{?var.debt >= 100:一百万|}{?var.debt >= 85 && var.debt < 100:八十五万|}{?var.debt >= 80 && var.debt < 85:八十万|}{?var.debt >= 70 && var.debt < 80:七十万|}{?var.debt >= 65 && var.debt < 70:六十五万|}{?var.debt < 65:五十万|}钱的围城债。罗祆那边，部缚乌离早已归了洛伦特东洲公司，巨港城一带由公司治理。{?flag.ending_mason:林垣的新匠班仍照你教的办法，先辨认暗墙后的线路再动手。|}{?flag.ending_foxdance:木林祠院里争执的两边，仍要等对方说完才开口。|}{?flag.ending_chatzin:汊津的伤员和难民，仍沿你当年定下的路进堤。|}{?flag.ending_lantern:河岸上提灯的人仍先问话，再动手。|}'] },
-    // ep_1783_heart
-    { if: 'flag.rw_won && !flag.gd_won', title: '1783 年',
-      text: ['1783 年的东洲没有经历过灵乱。这是你履行职责的第三十二年。',
-        { if: "faction == 'keep'", text: '你照常带守夜人巡完九座庙，跟在后面的人都比你年轻得多。河岸上的人仍然记得 1751 年那个捧心的人，指给孩子看的时候，你常常就站在旁边。' },
-        { if: "faction == 'accord'", text: '春汛时你照常打开高庙的门，陪烟河巡河，跟在后面的人都比你年轻得多。河岸上的人仍然记得 1751 年那个捧心的人，指给孩子看的时候，你常常就站在旁边。' },
-        { if: "faction != 'keep' && faction != 'accord'", text: '你照常看着两家的兵同时插钥开门，验过锁，再看他们锁上。河岸上的人仍然记得 1751 年那个捧心的人，指给孩子看的时候，你常常就站在旁边。' }] },
-    // ep_1783_early
-    { if: 'flag.gd_won && flag.gd_early', title: '1783 年',
-      text: ['1783 年，公开的证物室里放着一小瓶钻头化成的粉末，封签上写着它从哪里来。孩子们隔着护栏看，只当是一撮灰，要听看守的人讲完，才明白这样一支钻头能让半个县的稻子枯死。1759 年，烟河没有发过大水。'] },
-    // ep_1783_mid
-    { if: 'flag.gd_won && flag.gd_mid', title: '1783 年',
-      text: ['1783 年，天楼的古城墙上还看得出围城留下的痕迹。老人给孩子讲那几年，总要讲到止水那年两岸收了三季稻，借据当众撕掉，日子从那时转了过来。灵乱只持续到第九年，1759 年的大水没有来。'] },
-    // ep_1783_late
-    { if: 'flag.gd_won && flag.gd_late', title: '1783 年',
-      text: ['1783 年，四百多万人的坟还在两岸。烟河早就退回了河道，活下来的人在高处盖了屋，已经住稳了二十多年。灵乱只持续到第十二年，后来出生的孩子没有逃过难，也不必再逃第二次。'] },
-  ],
+    {
+      if: 'flag.love_baiwei',
+      title: '白苇 · 小木头',
+      text: ['她管你叫小木头，叫了一辈子，旁人问为什么，她说{ta}落水不沉。她是九百九十九只狐狸里的一只，每年秋天，另外九百九十八只来你家吃饭，吃完都要夸你一句，声音还都不一样，夸得你耳朵发红。锅得借十七家的。']
+    },
+    {
+      if: 'flag.love_baiwei && !is.immortal && !is.longlived',
+      title: '白苇 · 1836年',
+      text: ['1836年，河边住着一个女人，看着二十来岁，煮粥年年糊。她每天先盛一碗放在对面，坐下来骂：“你又不吃，我又白煮了。”有个过路的孩子问她跟谁说话。她说：“一块木头。”说完把那碗也喝了，喝得很慢。']
+    },
+    {
+      if: 'met.baiwei && !flag.love_baiwei',
+      title: '白苇 · 见过几面',
+      text: ['她在河边搭了间屋子，门上没锁，谁都可以进。有人问她和你怎么认识的，她说，见过几面，{ta}那人落水不沉，挺有意思。说完自己笑了半天。你病了一回，她在你床前守了九天，走的时候说，路过。']
+    },
+    {
+      if: 'flag.baiwei_owed && !flag.gd_r_won && !flag.fin_away',
+      title: '白苇 · 糊了重烧',
+      text: ['每年六月十九，白苇在门槛外面给阿照烧一锅粥，烧糊了就重烧，有一年烧了七锅。当年是她领阿照进的庙。你从来没有跟她说过算了，她也从来没有问过。第七锅还是糊的，你走过去，替她把火抽掉了一根柴。']
+    },
+    {
+      if: 'flag.love_hansu && !flag.hansu_dead',
+      title: '韩肃 · 两个字',
+      text: ['他能用三个字就不用四个字。搬到一起住那天，他站在门口，说：“进去吧。”你说这算什么话。他想了半天，说：“回家。”']
+    },
+    {
+      if: 'flag.hansu_owed && !flag.hansu_dead && !flag.love_hansu',
+      title: '韩肃 · 最后一条',
+      text: ['韩肃欠你的命还得只剩最后一条，怎么也还不上，你好几年没有遇上一次险。有天半夜你屋里进了一条蛇，他冲进来一刀砍了，站在那里看着你。你点上灯看了看，是条菜花蛇，没有毒。他说：“算不算？”你说不算。他把蛇拎走了。']
+    },
+    {
+      if: 'met.hansu && !flag.hansu_owed && !flag.hansu_dead && !flag.love_hansu && !flag.fin_s',
+      title: '韩肃 · 话多的徒弟',
+      text: ['韩肃收了个徒弟，话多，一天能问一百句，他答三个字。1776年他走的那天，徒弟坐在院子里说了一夜的话，从天气说到买菜，说到天亮，等了半天，没有人叫他闭嘴。']
+    },
+    {
+      if: 'flag.hansu_dead && !flag.fin_s',
+      title: '韩肃 · 二十六',
+      text: ['桥门外面那一夜，韩肃数到二十六，没有再数下去。罗大勺把他的手套带给了你。你把手伸进去，指头尖上碰到一颗糖，化了一半，粘在里面。他不吃糖，你吃。']
+    },
+    {
+      if: 'flag.shenyan_told && !flag.shenyan_left && !flag.fin_s && !flag.fin_away',
+      title: '沈砚 · 歪字',
+      text: ['沈砚没有把你供出去，断了两根手指。他后来教书，字写得歪歪扭扭，学生学他，也都是歪的。有一年官府来对笔迹抓人，对了三天，满街七千个人的字一模一样，气得走了。']
+    },
+    {
+      if: 'flag.shenyan_forgiven && !flag.shenyan_told && !flag.shenyan_left',
+      title: '沈砚 · 主桌',
+      text: ['沈砚成亲那天请你坐主桌。司仪问你跟新郎是什么关系，你说他卖过我。满屋子的筷子都停了。沈砚站起来给你倒酒，手抖，倒了一桌子：“卖亏了，卖亏了。”']
+    },
+    {
+      if: 'flag.shenyan_cursed && !flag.shenyan_told && !flag.shenyan_left',
+      title: '沈砚 · 没有回信',
+      text: ['沈砚每年给你写一封信赔不是，写得像律文，一条一条的。你一封没有回，也一封没有扔。第十五年的信最短：我有女儿了，会说的第一个字是饭。你去街上买了一双小鞋，包好，叫常顺送去，没有留名字。']
+    },
+    {
+      if: 'flag.shenyan_left && !flag.fin_rw_r',
+      title: '沈砚 · 一只包袱',
+      text: ['沈砚跑了以后，有人在北边见过他，改了姓，替人抄状子。1770年你收到一只包袱，没有写谁寄的。里面是一本手抄的名册，一万五千多个名字，一个不缺。翻到你那一页，名字上的红叉让人拿小刀一点一点刮掉了，纸都快刮穿了。']
+    },
+    {
+      if: 'met.belan && !flag.belan_dead && (is.immortal || is.longlived)',
+      title: '贝兰 · 叫对的那天',
+      text: ['贝兰活到一百六十一岁，给三条河装过水车，每台上面都有一颗螺丝刻着朵拉。他叫了你七十多年小王。1824年冬天他睁开眼，叫了一声{pc}。你一下就明白了，拉着他的手坐到天亮。']
+    },
+    {
+      if: 'met.belan && !flag.belan_dead && !is.immortal && !is.longlived',
+      title: '贝兰 · 小王',
+      text: ['贝兰活到一百六十一岁，给三条河装过水车，每台上面都有一颗螺丝刻着朵拉。他比你活得长，每年清明坐着轮椅来看你，把酒往地上一倒：“小王！”碑上刻着那么大的字，他一次也没有叫对过。']
+    },
+    {
+      if: 'flag.belan_dead && !flag.fin_rw_k',
+      title: '贝兰 · 一张图纸',
+      text: ['贝兰死在巷道里。收拾他的工具箱，最下面有一张没有画完的图纸，是一把会喷气的椅子，带四个轮子。旁边注着一行字：小王老了坐。没有人知道小王是谁。你把图纸折好，揣进了怀里。']
+    },
+    {
+      if: 'flag.fin_rw_k && flag.crossed',
+      title: '岑九 · 炖肉',
+      text: ['师父岑九把灶搬到了主座门口，天天在诃利秣鼻子跟前炖肉，不给他吃，炖了十年。第十一年冬天岑九病了，三天没有来。诃利秣问了四遍，今天怎么没有味道。第四天早上，门口多了一只碗，盛着半碗肉，糊的。']
+    },
+    {
+      if: 'flag.fin_rw_k && !flag.crossed',
+      title: '岑九 · 半块锅巴',
+      text: ['师父岑九葬在高庙后面，坟头放着他那口黑锅。第二年锅里住进来一窝麻雀。你每年去一回，自己糊一锅饭带上，锅巴掰成两半，一半放在坟上，一半自己吃。真难吃。麻雀也不吃。']
+    },
+    // 对头
+    {
+      if: '(flag.fin_k || flag.fin_r) && !(flag.fin_k && flag.crossed)',
+      title: '1782年 · 松莉的烟',
+      text: ['松莉替诺里科在灯座里坐了七年，回到圣岛那天才三十六岁，头发全白了。诺里科到码头上接她，她说，先给烟。诺里科从那天起自己戒了，每天给她送一支，送了三十一年。1782年秋天，松莉在门口等到天黑，没有人来。']
+    },
+    {
+      if: 'flag.fin_r && !flag.rw_won && !flag.gd_won && flag.lu_lives',
+      title: '陆承礼 · 刷漆',
+      text: ['陆承礼让你从桩子上解下来以后辞了官，守着干河床上那九根桩子，自己给它们刷漆。有小孩问那是干什么用的，他说：“绑人的。绑过我。”小孩不信，他就自己站过去比了比。']
+    },
+    {
+      if: 'flag.fin_s && !flag.rw_won && !flag.gd_won && flag.lu_lives',
+      title: '陆承礼 · 咸了',
+      text: ['陆承礼一家一家去赔，赔到第七年，走到汊津，龙令的老兵请他坐下喝碗汤。他端着碗没有敢喝，问是不是有毒。罗大勺说，你自己尝。他尝了，说咸了。满桌的人都看着他，他低下头，把汤喝完了。']
+    },
+    {
+      if: 'flag.fin_k && !flag.crossed',
+      title: '希纳加 · 一块没抹灰的砖',
+      text: ['鳝鱼田封门那天，希纳加砌的墙里有一块砖没有抹灰，罗婆婆就是从那里挖进去的。1768年鬼居立国，盖议事堂，他去砌墙，每面墙都漏一块。工头骂他，他说：“对不住。留着，万一里面有人。”']
+    },
+    {
+      if: 'flag.fin_s && !flag.gd_won && !flag.kasira_free',
+      title: '希纳加 · 退休的狗',
+      text: ['鬼居立国以后，希纳加养了一条狗，跟谁说话都用您。他叫它坐，它不坐，他很高兴。有一天它自己坐下了，他蹲下来看了半天，问它：“您是不是不舒服？”']
+    },
+    {
+      if: 'flag.fin_k || flag.fin_s',
+      title: '陶景昀 · 最后一文',
+      text: ['输光了家产的少爷陶景昀打过庙心的主意，没有偷成，还欠下三千两。他还了四十年，撑过船，卖过鱼，最后在柳七娘的茶馆里跑堂。还清那天柳七娘替他数钱，说多了一文。他说，猜正反，赢了归你。他输了，又欠一文。']
+    },
+    {
+      if: 'flag.mathis_alive',
+      title: '马蒂斯 · 欠命一条',
+      text: ['马蒂斯给你写过一张欠条，欠命一条。这张纸丢了，三十年里转了十一道手，最后一个拿着它找上门的是个开当铺的，说白纸黑字，得还。马蒂斯在他铺子里看了三年门，逢人就说，收了钱就得送到，写了条就得认，这是规矩。']
+    },
+    // 路上的人
+    {
+      if: 'flag.changshun_saved && !flag.fin_away',
+      title: '常顺 · 晚到的信',
+      text: ['常顺当了四十年信差，没有一封信准时。1790年他退休，清出来一麻袋没有送完的，一封一封去送，最老的一封晚了三十九年，收信人的孙女拆开看完，留他吃了顿饭。信上写的是，家里都好，勿念。']
+    },
+    {
+      if: 'visited.a2k_02 && !flag.fin_away',
+      title: '罗婆婆 · 太瘦',
+      text: ['她活到九十二岁，逢人就说自己坐过皇帝的椅子，硬，硌屁股，不如洗衣裳的石头。孙女给她画了一张像，她嫌把她画得太瘦，自己拿笔添了两圈，添完像个冬瓜，挂在墙上挂到现在。']
+    },
+    {
+      if: 'visited.a2k_06 && !flag.fin_away',
+      title: '箍桶的 · 让一让',
+      text: ['箍桶的从灯座里出来，三十四岁，头发全白。他去看出嫁的闺女，走到门口不敢进。闺女出来倒水，喊了一声：“老伯，让一让。”他让开了。水倒完，他开了口：“你那只桶，是不是漏？”']
+    },
+    {
+      if: 'visited.a1_13 && !visited.a2k_06 && !flag.fin_away',
+      title: '箍桶的闺女 · 喜糖',
+      text: ['罗邑箍桶的去守灯，没有赶上喝闺女的喜酒。他给你留的那包喜糖，你送到了他闺女手里，糖早化成了一团，粘在纸上。她掰不开，拿箍桶的锤子敲，敲下来一块塞进嘴里，一块塞给你。她给儿子起的小名叫二十。']
+    },
+    {
+      if: 'flag.widow_saved',
+      title: '烟中的寡妇 · 喜酒',
+      text: ['寡妇后来嫁了个补锅的。婚礼上司仪叫她的名字，她先愣了一下，摸摸自己的脸，才答应，答应得比谁都响，把司仪吓得退了一步。每年他们都来给你补锅，不要钱，你家的锅补得比新的还重。']
+    },
+    {
+      if: 'flag.crowd_saved',
+      title: '抱鸡的老太太 · 涨水税',
+      text: ['大水来的那天，三万人在河滩上捡鱼，是你把他们弄上岸的。抱鸡的老太太从此每年二月挨家收一回涨水税，一家一个鸡蛋，全送到你家来。没有人敢不给，怕她喊。那只鸡活了十一年，她说它也算纳税的。']
+    },
+    {
+      if: 'flag.guests_freed',
+      title: '挑鱼刺的老头 · 没有刺',
+      text: ['那天晚上你放走的客人里，有个老头在怀里揣着一包挑干净刺的鱼。他孙子后来开了家鱼丸铺，招牌就叫没有刺。你去吃过一回，卡着了。老头拄着拐杖从后面冲出来，要打他孙子，八十岁的人，追了两条街。']
+    },
+    {
+      if: 'flag.a1_let_go',
+      title: '改行的刺客 · 打鱼',
+      text: ['你在城南饭铺放走的那个刺客真的打了一辈子鱼。鱼贩子不爱收他的货，条条都是一个毛病，心口上一个小洞，扎得端端正正。他托人给你送来一条大的，没有洞，他说这条是自己跳上来的，不算他杀的。']
+    },
+    {
+      if: 'flag.order_safe',
+      title: '五十六个逃工 · 草鞋',
+      text: ['你在河滩上叫希纳加护着走的那五十六个人里，有个孩子，每年给你编一双草鞋。他照自己的脚编，前面七年的你只能挂在墙上。第八年那双，你穿上正好。第九年大了。']
+    },
+    {
+      if: 'flag.order_lost',
+      title: '五十六双草鞋',
+      text: ['一月你在河滩上喊了一声别让他们回来，五十六个人就没有回来。你每年一月去芦苇荡，摆五十六双新草鞋。有一年开春去看，少了一双，雪地里有一串小脚印，往村子那边去了。第二年你摆了五十七双，那双照着孩子的脚打的。']
+    },
+    {
+      if: 'flag.fin_s && flag.s_boxiu_lives',
+      title: '波休 · 那道疤',
+      text: ['副帅波休逢人就掀衣裳，给人看肚子上那道疤，说是你拿手给他按住的。掀了三十年，下雪天也掀，军医骂他，他也掀给军医看。临死他嘱咐，入殓的时候那两颗扣子别扣。']
+    },
+    {
+      if: 'flag.fin_s && visited.a2s_04 && flag.s_thief_freed && !flag.t_s24god',
+      title: '丁阿谷 · 粮仓',
+      text: ['丁阿谷偷过半袋米，你放了他，罗小勺替他坐进了灯里。他后来管粮仓，管了三十年，没有少过一粒，因为什么法子他都试过。每年清明他背着半袋米去给罗小勺上坟，背去，再背回来入库。']
+    },
+    {
+      if: 'flag.fin_s && visited.a2s_04 && !flag.s_thief_freed',
+      title: '罗小勺 · 葱',
+      text: ['罗大勺的徒弟罗小勺接了那口锅，葱切了一辈子，粗的像手指头，细的找不着。有人劝他练练，他说我师父也这么说。罗大勺留给他的那把刀，他舍不得用，挂在墙上，旁边挂着他切得最好的一根葱，早就干了。']
+    },
+    {
+      if: '!flag.fin_away',
+      title: '柳七娘 · 茶馆',
+      text: ['绿头巾的柳七娘醒来以后忘了三年的事，手还会洗牌。她把赌船改成茶馆，不许赌钱，桌上只摆一副牌，谁来就教谁怎么输。有人问她脖子怎么老歪着，她说落了枕，落了很久。']
+    },
+    {
+      if: 'flag.lost_eye',
+      title: '那只眼睛',
+      text: ['你押在赌桌上的那只眼睛没有要回来，脸上一直系着柳七娘那条绿头巾。有一年你们在街上碰见，她少一只，你少一只，并排走了一路，谁也没有撞着墙。']
+    },
+    {
+      if: '(flag.cellar_spared || flag.cellar_talked) && origin == \'keeper\'',
+      title: '许妈妈 · 锅里有',
+      text: ['庙里的厨娘许妈妈老了以后耳朵聋了，你说什么她都答：“锅里有。”有天夜里进来一个贼，她摸着黑给他盛了一碗。贼吃完，把灶房的水缸挑满了才走。']
+    },
+    {
+      if: '(flag.cellar_spared || flag.cellar_talked) && origin == \'wuhyun\'',
+      title: '老葛 · 打喷嚏',
+      text: ['老葛让诃利秣占过身子，从地窖出来以后落了个毛病，一打喷嚏就自称朕。骡子营的人听见了，全体站起来喊万岁。他追着他们打，边跑边打喷嚏。']
+    },
+    {
+      if: 'flag.cellar_killed && origin == \'keeper\'',
+      title: '许妈妈 · 多一把米',
+      text: ['许妈妈死在地窖里，是你下的手。你煮饭每次都多放一把米，那是她教的，说万一有人来。多出来的那碗，你端到地窖门口放着，第二天早上自己去收，自己吃掉。']
+    },
+    {
+      if: 'flag.cellar_killed && origin == \'wuhyun\'',
+      title: '老葛 · 一双鞋',
+      text: ['老葛死在地窖里，是你下的手。他家里有个老娘，不识字，你每月给她寄二两银子，落款写老葛。寄了九年，她托人回了封信：“我知道你不是他。你别来，我怕我骂你。鞋给你做了一双，不知道你脚多大，照他的做的。”']
+    }
+  ]
 };

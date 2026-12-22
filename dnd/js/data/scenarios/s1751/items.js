@@ -1,57 +1,67 @@
-// s1751《庙心》/ items.js：本剧本专用的十三项剧情物品（大纲第 16.4 节）。格式见 docs/DATA_GUIDE.md。
-// 全部 value 0、quest true（卖不掉），不设 weapon、armor、passives 和 use。作用靠标记、选项、检定修正和叙述。
-// 交出或拆毁时用 item -id 移除，历史标记照旧保留。补给店和中段装备用通用物品（大纲第 16.5 节）。
+// s1751《庙心》专用物品，名单见 ROUTES.md 第 8.2 节。全部是剧情物品，value 0，卖不掉。
 export const ITEMS = {
-  blood_chain_piece: {
-    id: 'blood_chain_piece', name: '血锁残段', en: 'Blood-Chain Fragment', value: 0, quest: true,
-    desc: '一截断下来的锁链，锁节里嵌着黑魔晶，断口上还留着猩红的痕迹。',
+  s1751_citizen_tag: {
+    id: 's1751_citizen_tag', name: '公民牌', en: "Citizen's Tag", value: 0, quest: true,
+    desc: '龙令元帅诺里科扔给你的铁牌，掂起来很轻。1492年有过一道誓：命令秩序的公民开口，有角食人魔就得照办。拿着这块牌子，你也算公民。',
   },
-  raider_name_note: {
-    id: 'raider_name_note', name: '盗庙人的名字', en: "A Raider's Name", value: 0, quest: true,
-    desc: '一张纸条，记着盗庙团里一个人的名字。凭它可以去找证人核对，进不了别处的门。',
+  s1751_azhao_letter: {
+    id: 's1751_azhao_letter', name: '阿照的信', en: "Azhao's Letter", value: 0, quest: true,
+    desc: '信差常顺晚了三天送来的，师父的女儿阿照三年前写好的信，只有两行：收到这封信，我就死了。夜里别喊我的名字。你一喊，就有死人冒充我来答应。',
   },
-  debt_transfer: {
-    id: 'debt_transfer', name: '债权转让书', en: 'Deed of Debt Transfer', value: 0, quest: true,
-    desc: '富家子那笔赌债的转让凭证。买下债的人没有露面，是托代理付的钱。',
+  s1751_deed: {
+    id: 's1751_deed', name: '卖身契', en: 'Deed of Sale', value: 0, quest: true,
+    desc: '你小时候被卖进高庙的契，买主写着陆承礼。纸已经发黄，你的手印只有现在的一半大。',
   },
-  guild_key: {
-    id: 'guild_key', name: '行会便门钥匙', en: 'Guild Side-Gate Key', value: 0, quest: true,
-    desc: '从行会登记借出的一把钥匙，只开城里高庙的便门，开不了石龙门。用完要还。',
+  s1751_death_notice: {
+    id: 's1751_death_notice', name: '报丧帖', en: 'Death Notice', value: 0, quest: true,
+    desc: '庙里三年前送给你娘的帖子，盖着大宦官陆承礼的印。上面说你死了，还嘱咐她：夜里听见死人叫门，千万别答应。',
   },
-  chamberlain_writ: {
-    id: 'chamberlain_writ', name: '大宦官手令', en: "Grand Chamberlain's Writ", value: 0, quest: true,
-    desc: '陆承礼以天楼首席代表的身份签发的手令，准你进高庙的检修廊。它管不到龙令。',
+  s1751_harness: {
+    id: 's1751_harness', name: '骡子挽具', en: 'Mule Harness', value: 0, quest: true,
+    desc: '两道皮带，磨得发黑。你替人顶了通敌的罪，套着它拉了七年炮，肩膀上现在还有两道疤。',
   },
-  noriko_writ: {
-    id: 'noriko_writ', name: '诺里科手令', en: "Noriko's Writ", value: 0, quest: true,
-    desc: '诺里科签了名的手令，要鬼居的随员配合核查。庙祝得听它，天楼的便门却不认它。',
+  s1751_azhao_shoe: {
+    id: 's1751_azhao_shoe', name: '绣着阿照的布鞋', en: "Azhao's Shoe", value: 0, quest: true,
+    desc: '车把式从庙里捎出来卖的一只布鞋，鞋口绣着“阿照”两个字。鞋底一点泥也没有。',
   },
-  tunnel_sketch: {
-    id: 'tunnel_sketch', name: '旧钻道草图', en: 'Old Drill-Tunnel Sketch', value: 0, quest: true,
-    desc: '贝兰凭记忆画的草图，标着城里的洞口和它通到侧洞的位置。只看图找不到路，得贝兰带着走。',
+  s1751_roster_page: {
+    id: 's1751_roster_page', name: '名册残页', en: 'Torn Roster Page', value: 0, quest: true,
+    desc: '沈砚从守灯人名册上撕给你的一页。九个名字，上一年的全画了红叉，今年的第四个是你。',
   },
-  dead_heart: {
-    id: 'dead_heart', name: '死庙心', en: 'Dead Temple Heart', value: 0, quest: true,
-    desc: '从庙祝手里夺回来的天楼庙心，已经染成猩红，不再跳了。',
+  s1751_chisel: {
+    id: 's1751_chisel', name: '阿照的凿子', en: "Azhao's Chisel", value: 0, quest: true,
+    desc: '阿照在石座里凿了三年的凿子，刃口卷了，磨得只剩半截。木柄上有她手指的印子。',
   },
-  sealed_drill: {
-    id: 'sealed_drill', name: '缴获的寇拉希钻', en: 'Seized Korashi Drill', value: 0, quest: true,
-    desc: '那一夜缴下的手持钻机，要紧的部件贴了封签。它要拿到圣岛当众展示。',
+  s1751_article_nine: {
+    id: 's1751_article_nine', name: '第九条', en: 'Article Nine', value: 0, quest: true,
+    desc: '从庙墙上撕下来的一页和约：每年九人，两国轮流出。公开念给大家听的那份和约里没有这一条。',
   },
-  genchu_ledger: {
-    id: 'genchu_ledger', name: '庙祝账册', en: "Shinaga's Ledger", value: 0, quest: true,
-    desc: '庙祝随身的账册，记着他看管哪几座庙，在哪里用过锁。',
+  s1751_dragon_scale: {
+    id: 's1751_dragon_scale', name: '胳膊上的鳞', en: 'Scales on Your Arm', value: 0, quest: true,
+    desc: '你右胳膊上长出来的三片青鳞，碰到河水会发烫。你把手伸进灯座救人的时候，从河里那条龙身上带走了一块。',
   },
-  yanhe_token: {
-    id: 'yanhe_token', name: '烟河的衣钵凭信', en: "Yanhe's Token", value: 0, quest: true,
-    desc: '烟河给你的名分凭据，是一道不再勒人的水纹。它证明烟河认了你，不是兵器。',
+  s1751_dora_wrench: {
+    id: 's1751_dora_wrench', name: '朵拉的扳手', en: "Dora's Wrench", value: 0, quest: true,
+    desc: '贝兰的老婆朵拉用过的扳手，柄上刻着一朵歪花。这把扳手卡得住全天下最大的钻机。',
   },
-  pact_copy: {
-    id: 'pact_copy', name: '圣岛和约副本', en: 'Copy of the Shengdao Accord', value: 0, quest: true,
-    desc: '圣岛和约的一份副本，六条条件都签上了。拿给巡庙队、守门兵和河岸居民读，不给你征税征兵的权力。',
+  s1751_songli_shell: {
+    id: 's1751_songli_shell', name: '松莉的子弹壳', en: "Songli's Cartridge", value: 0, quest: true,
+    desc: '亲兵松莉托你还给诺里科的子弹壳，里面卷着一支没点过的烟。她揣了七年，没舍得抽。',
   },
-  hunter_lamp: {
-    id: 'hunter_lamp', name: '猎灵灯', en: "Spirit Hunter's Lamp", value: 0, quest: true,
-    desc: '死庙心敲分以后做成的灯，你和六个徒弟各持一盏，这是你那一盏。它能示警，能照出灵。',
+  s1751_ledger: {
+    id: 's1751_ledger', name: '四十五年的账', en: 'Forty-Five Years of Accounts', value: 0, quest: true,
+    desc: '从陆承礼手里抢来的账本。一页记一年，送去点灯的每个人都折了价，算的是值几门旧炮。',
+  },
+  s1751_kill_order: {
+    id: 's1751_kill_order', name: '杀你的手令', en: 'Order to Kill You', value: 0, quest: true,
+    desc: '诺里科亲笔写给韩肃的条子：查到名册的人，杀。韩肃一直把它揣在怀里，没有照办。',
+  },
+  s1751_first_order: {
+    id: 's1751_first_order', name: '第一道令', en: 'The First Order', value: 0, quest: true,
+    desc: '1492年写下的誓，字是拿血写的，水泡不掉。鬼居的人见了公民就得照办，凭的就是这张纸。',
+  },
+  s1751_master_key: {
+    id: 's1751_master_key', name: '血锁总钥匙', en: 'Master Key of the Blood Locks', value: 0, quest: true,
+    desc: '赫孔·象裔挂在腰上的钥匙。拧一下，一里地以内戴血锁的人全会倒下。',
   },
 };

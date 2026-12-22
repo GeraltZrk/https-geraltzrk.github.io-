@@ -219,6 +219,7 @@ const HOOK_an_04 = [
   '血流进眼睛里，你什么也看不清。你蹲下去，在地上摸了一会儿，把那枚铜板攥进了手心。',
 ];
 const HOOK_run = [
+  { if: "faction == 'shield' && origin != 'concord'", text: '从后台过的时候，你抄起佩尔裁纸的刀，一刀割断了四十二号手上的绳子。瘸腿老兵拎起一条板凳，回身就去堵门。' },
   '矮人秘书把果酱罐夹在胳膊下面，拽着你就跑：“快走。买得起的人，也抢得起。”',
 ];
 
@@ -247,7 +248,8 @@ const HOOK_co_01 = [
   { speaker: '镇长', text: '通过。' },
 ];
 const HOOK_co_02 = [
-  { if: 'flag.co_drank', text: '药劲过去的时候，你已经让人捆得结结实实。' },
+  { if: 'flag.co_drank && !is.god', text: '药劲过去的时候，你已经让人捆得结结实实。' },
+  { if: 'flag.co_drank && is.god', text: '他们把你捆得结结实实，才敢伸手扶你。你睁开了眼睛，一点也不困。四个人一起往后跳了一步。' },
   '你被押上跳板的时候，约拿追到岸边，两条胳膊甩来甩去。',
   { speaker: '约拿', text: '别怪爹！你娘早就不要你了，就爹还替你留着一双鞋！' },
   '治安官把你推进底舱。舱里锁着二十几个兽人，都是要运去种植园的奴隶，每个人脖子上挂着一块木牌，写着价钱。',
@@ -787,17 +789,19 @@ export const SCENES = {
     art: 'ev_diverse_court',
     text: [
       // 第一步
-      { if: '!flag.p_anbennar_05_sold', text: [
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', text: [
         '佩尔拿槌子敲了敲你的膝盖，对台下说：“站直。便宜货也得有个样子。”',
         '佩尔是这里的拍卖师。在你前面，他已经卖掉了四十号：一架钢琴，两匹马，一个欠了赌债的理发师。',
         '你的绳子拴在台柱上。约瑟普坐在第一排正中间，帽子放在膝盖上。他是专门来看你卖不出去的。',
       ] },
-      { if: '!flag.p_anbennar_05_sold', speaker: '约瑟普', text: '流拍的，按斤装船，送去马利安德砍甘蔗。那里的人活不过三年。到时候谁还记得第一枪是谁开的？' },
-      { if: '!flag.p_anbennar_05_sold && flag.an_struck', text: '他现在说话还漏风，“三年”说成了“酸年”。旁边的副官使劲盯着自己的靴子。' },
-      { if: '!flag.p_anbennar_05_sold && is.god', text: '绳子在你手腕上，松得像一根面条。你没有挣开。你想看看谁来买你。' },
-      { if: '!flag.p_anbennar_05_sold', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_anbennar_05_sold', text: '有人打了个哈欠，有人在嗑瓜子。一只手也没有举起来。约瑟普笑了。那枚砸破你眉骨的铜板就攥在你手心里，还沾着你的血。' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', speaker: '约瑟普', text: '流拍的，按斤装船，送去马利安德砍甘蔗。那里的人活不过三年。到时候谁还记得第一枪是谁开的？' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again && flag.an_struck', text: '他现在说话还漏风，“三年”说成了“酸年”。旁边的副官使劲盯着自己的靴子。' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again && is.god', text: '绳子在你手腕上，松得像一根面条。你没有挣开。你想看看谁来买你。' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', text: '有人打了个哈欠，有人在嗑瓜子。一只手也没有举起来。约瑟普笑了。那枚砸破你眉骨的铜板就攥在你手心里，还沾着你的血。' },
 
+      { if: '!flag.p_anbennar_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。台下有人催他快点，后面还排着一台钢琴。' },
+      { if: '!flag.p_anbennar_05_sold && flag.auc_again', text: '约瑟普掏出怀表，对着你晃了晃。你手心里那枚铜板已经攥热了。' },
       // 第二步
       { if: 'flag.p_anbennar_05_sold', text: '佩尔把铜板在槌子上敲了一下，扔还给你。' },
       { if: 'flag.p_anbennar_05_sold', speaker: '佩尔', text: '买主和货是同一个人，钱从左手交到右手。您现在归您自己了。' },
@@ -844,27 +848,27 @@ export const SCENES = {
         if: '!flag.p_anbennar_05_sold',
         once: true,
         check: { skill: 'acrobatics', dc: 14 },
-        ok: { text: [
+        ok: { effects: ['flag auc_again'], text: [
           '你挣断绳子，踩着两排人的肩膀跑到了门口。',
           '门口停着三辆铁笼车，车夫正往车门上抹油。他们就等着收流拍的人。你站了一会儿，自己走回了台上。',
           { speaker: '约瑟普', text: '看见没有？又是走到半路，自己跑回来的。' },
           '第一排的军官全笑了。你把那枚铜板攥得更紧了。',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
-        fail: { effects: ['hp -3'], text: [
+        fail: { effects: ['hp -3', 'flag auc_again'], text: [
           '绳子没断，你跳下去，又被它拽了回来。守卫一棍打在你膝弯上，全场给他鼓了掌。',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
       },
       {
-        text: '闭着嘴，等流拍', if: '!flag.p_anbennar_05_sold', once: true,
+        text: '闭着嘴，等流拍', if: '!flag.p_anbennar_05_sold', once: true, effects: ['flag auc_again'],
         result: [
           '佩尔等了一会儿，合上了本子。',
           { speaker: '佩尔', text: '没人要的，明早装船送马利安德甘蔗地，按斤算。' },
           '后排有个戴草帽的人立刻站了起来，手里已经提着一杆秤。约瑟普走过去，往他手心里塞了一枚金冠。',
           { speaker: '约瑟普', text: '路上别给{ta}水喝。这一个，不用活着到。' },
           '戴草帽的掂了掂那枚金冠，把秤收了起来。死的不用称。',
-          '本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
+          '前排有个矮人女人把手抬到一半，又停住了，因为本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
         ],
       },
       {
@@ -1411,16 +1415,18 @@ export const SCENES = {
     art: 'ev_diverse_court',
     text: [
       // 第一步
-      { if: '!flag.p_lorent_05_sold', text: [
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: [
         '拍卖师佩尔照着单子念你的来历，念到姓名那一栏停住了：“没有姓。那就叫四十一号。”',
         '你站在台上，脖子上挂着号牌。掌印官维塞坐在左边包厢里，膝盖上摊着你家那本族谱，连墨水都带来了。',
       ] },
-      { if: '!flag.p_lorent_05_sold', speaker: '维塞', text: '你尽管卖。卖多少，我就写多少。你家族谱的最后一行：某年某月，售出，一枚铜板。' },
-      { if: '!flag.p_lorent_05_sold', text: '洛伦特大使坐在他旁边，两眼发直，领针上那颗红宝石正一点一点亮起来。落到他手里，你就得回到那座宫殿，跪在那顶王冠前面。' },
-      { if: '!flag.p_lorent_05_sold && is.god', text: '号牌的铁链在你脖子上开了三次，守卫给你锁了三次。最后他干脆用手拎着。' },
-      { if: '!flag.p_lorent_05_sold', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_lorent_05_sold', text: '一只手也没有举起来。维塞蘸了蘸墨水。他用来砸破你眉骨的那枚铜板，就攥在你手心里，还沾着你的血。' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', speaker: '维塞', text: '你尽管卖。卖多少，我就写多少。你家族谱的最后一行：某年某月，售出，一枚铜板。' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: '洛伦特大使坐在他旁边，两眼发直，领针上那颗红宝石正一点一点亮起来。落到他手里，你就得回到那座宫殿，跪在那顶王冠前面。' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again && is.god', text: '号牌的铁链在你脖子上开了三次，守卫给你锁了三次。最后他干脆用手拎着。' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: '一只手也没有举起来。维塞蘸了蘸墨水。他用来砸破你眉骨的那枚铜板，就攥在你手心里，还沾着你的血。' },
 
+      { if: '!flag.p_lorent_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。大使领针上的红宝石越来越亮，他的手正一点一点往上抬。' },
+      { if: '!flag.p_lorent_05_sold && flag.auc_again', text: '维塞的笔尖已经落在族谱上，就等佩尔开口。你手心里那枚铜板攥热了。' },
       // 第二步
       { if: 'flag.p_lorent_05_sold', text: '佩尔把铜板在槌子上敲了一下，扔还给你。' },
       { if: 'flag.p_lorent_05_sold', speaker: '佩尔', text: '买主和货是同一个人，钱从左手交到右手。您现在归您自己了。' },
@@ -1471,23 +1477,23 @@ export const SCENES = {
         if: '!flag.p_lorent_05_sold',
         once: true,
         check: { skill: 'acrobatics', dc: 14 },
-        ok: { text: [
+        ok: { effects: ['flag auc_again'], text: [
           '你跳下台，钻过两排椅子，一口气跑到了门口。',
           '门口停着三辆铁笼车，车夫正往车门上抹油。他们就等着收流拍的人。你站了一会儿，自己走回了台上。',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
-        fail: { effects: ['hp -3'], text: [
+        fail: { effects: ['hp -3', 'flag auc_again'], text: [
           '你刚跳下去，守卫一棍打在你膝弯上。维塞在包厢里翻开族谱，加了四个字：曾经逃跑。',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
       },
       {
-        text: '闭着嘴，等流拍', if: '!flag.p_lorent_05_sold', once: true,
+        text: '闭着嘴，等流拍', if: '!flag.p_lorent_05_sold', once: true, effects: ['flag auc_again'],
         result: [
           '佩尔等了一会儿，合上了本子。',
           { speaker: '佩尔', text: '没人要的，明早装船送马利安德甘蔗地，按斤算。' },
           '后排有个戴草帽的人立刻站了起来，手里已经提着一杆秤。维塞在包厢里问旁边的人：“‘按斤’，族谱上怎么写？”',
-          '本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
+          '前排有个矮人女人把手抬到一半，又停住了，因为本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
         ],
       },
       {
@@ -1681,9 +1687,12 @@ export const SCENES = {
         text: '还是喝了：你给的，我就喝', effects: ['flag co_drank'], goto: 'p_concord_03',
         result: [
           '你一口气喝到了底。酒很甜，甜得不对。约拿看着你往下咽，忽然哭得比刚才还凶。',
-          { if: 'is.god', text: '酒里有睡药，对你一点用也没有。你还是躺下了。你想听听，他以为你睡着的时候会说什么。' },
-          { speaker: '约拿', text: '你妹妹趴在船尾喊你，一直喊，喊到看不见码头。她那嗓子，我现在还睡不着。' },
-          '你想问他，那你当时为什么不去追。舌头已经大了，说不出来。你扶着墙站起来，推开门，两条腿一软，趴在了门槛上。',
+          { if: 'is.god', text: '酒里有睡药，对你一点用也没有。你还是往地上一躺，闭上了眼睛。你想听听，他以为你睡着的时候会说什么。' },
+          { if: 'is.god', text: '约拿等了一会儿，拿脚碰碰你，蹲了下来。' },
+          { if: 'is.god', speaker: '约拿', text: '睡了吧？睡了爹才敢说。那天船尾上站着两个孩子。两个都在喊爹……' },
+          { if: 'is.god', text: '他说到这里不说了，看着你的脸，出了一脑门的汗。“一个，”他小声改口，“爹记错了，就一个。”' },
+          { if: '!is.god', speaker: '约拿', text: '你妹妹趴在船尾喊你，一直喊，喊到看不见码头。她那嗓子，我现在还睡不着。' },
+          { if: '!is.god', text: '你想问他，那你当时为什么不去追。舌头已经大了，说不出来。你扶着墙站起来，推开门，两条腿一软，趴在了门槛上。' },
           '四盏灯照了过来。治安官拿脚尖把你翻了个面。',
           { speaker: '治安官', text: '逃跑，当场抓住。药是我配的，门是你开的。十个金冠，归你。' },
           { speaker: '约拿', text: '轻点！别碰坏了！' },
@@ -1717,7 +1726,8 @@ export const SCENES = {
             { speaker: '你', text: '这是我的卖身钱。' },
             '窗户钉死了，门外站着四个人，你跑不掉。你看了看那瓶酒，仰起头，自己把它喝干了。',
             { speaker: '你', text: '你的酒，我喝完了。以后我不欠你的。' },
-            '你揣着十个金冠推开了门，走出去五步才倒下。那四个人一直举着灯往后退，没有一个敢先碰你。',
+            { if: '!is.god', text: '你揣着十个金冠推开了门，走出去五步才倒下。那四个人一直举着灯往后退，没有一个敢先碰你。' },
+            { if: 'is.god', text: '你揣着十个金冠推开了门。药对你没有用，你走出去五步，回头看了你爹一眼，自己躺在了雪地里，把眼睛闭上。那四个人举着灯，过了很久才敢过来碰你。' },
             ...HOOK_co_02,
           ],
         },
@@ -1855,7 +1865,7 @@ export const SCENES = {
       '他在撒谎。他亲眼看见开舱的是你。可是你一吃官司就卖不成了，四百金冠打了水漂，所以他指着乌戈，还朝你挤了挤眼睛。',
       { if: '!flag.p_concord_03_calm', text: '乌戈就是带头拉帆，救了这条船的人。他知道是你，可他一个字也不说，连看都不往你这边看，生怕别人跟着看过来。' },
       { if: 'flag.p_concord_03_calm', text: '乌戈就是在水里举着孩子的那个大个子。他知道是你，可他一个字也不说，连看都不往你这边看，生怕别人跟着看过来。' },
-      { if: 'is.god', text: '子弹伤不了你，伤得了他，也伤得了他后面跪着的二十几个人。' },
+      { if: 'is.god', text: '你留神的时候，子弹伤不了你。可是它伤得了乌戈，也伤得了他后面跪着的二十几个人。' },
       { speaker: '治安军', text: '一。' },
       '跳板旁边站着一个戴草帽的买办，是巨魔湾一个种植园派来提货的。他闲着没事，翻了翻你脖子上的牌子，看见“苦橡镇”三个字，乐了。',
       { speaker: '买办', text: '苦橡镇？我们庄园的厨娘也是那里的。烦死人了，每来一船人她都要问一遍，有没有人知道她两个孩子埋在哪里。' },
@@ -1886,7 +1896,7 @@ export const SCENES = {
           effects: ['hp -5', 'flag co_ugo_free'], goto: 'p_concord_05',
           text: [
             '二十几个人一起站了起来，拖着链子往四面八方撞。治安军的枪不知道该打谁，栈桥上的货箱倒了一片，鸡笼子全开了，满天都是鸡。',
-            '乌戈背着孩子，从栈桥尽头跳进了海里。有人朝他举枪，你撞了过去，子弹钻进了你的肩膀。',
+            '乌戈背着孩子，从栈桥尽头跳进了海里。有人朝他举枪，你撞了过去，{?is.god:光顾着看他，忘了留神自己，|}子弹钻进了你的肩膀。',
             '等烟散了，跪着的只剩下五个跑不动的老人。买办的草帽也没了。',
             ...HOOK_co_04,
           ],
@@ -1936,17 +1946,19 @@ export const SCENES = {
     art: 'ev_diverse_court',
     text: [
       // 第一步
-      { if: '!flag.p_concord_05_sold', text: [
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', text: [
         '“苦橡镇抵债的，毁过两把锁，脸上有伤，吃得多。”拍卖师佩尔念完，自己先叹了口气。',
         '你站在台上，脖子上还挂着那块写着四百的木牌，四百划掉了，改成了一千。',
         '镇长和你爹坐在最后一排，专门赶来看你卖掉。卖不掉，一千金冠的欠条就得退回镇上。他们的手垂在膝盖上，元旦到现在，还是没有抬起来过。',
       ] },
-      { if: '!flag.p_concord_05_sold', speaker: '约拿', text: '站直点！笑一笑！你这样谁肯要？' },
-      { if: '!flag.p_concord_05_sold', text: '你看着他，心里想的是你娘。她在甘蔗地里，一船一船地问你埋在哪里。' },
-      { if: '!flag.p_concord_05_sold && is.god', text: '守卫本来要给你上铁链。他刚一靠近，链子就从他手里游走了，像一条蛇。他装作没有这回事。' },
-      { if: '!flag.p_concord_05_sold', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_concord_05_sold', text: '一只手也没有举起来，今天轮到别人不举手了。你爹给你的那枚“路费”，就攥在你手心里，还沾着你眉骨上的血。' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', speaker: '约拿', text: '站直点！笑一笑！你这样谁肯要？' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', text: '你看着他，心里想的是你娘。她在甘蔗地里，一船一船地问你埋在哪里。' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again && is.god', text: '守卫本来要给你上铁链。他刚一靠近，链子就从他手里游走了，像一条蛇。他装作没有这回事。' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', text: '一只手也没有举起来，今天轮到别人不举手了。你爹给你的那枚“路费”，就攥在你手心里，还沾着你眉骨上的血。' },
 
+      { if: '!flag.p_concord_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。约拿在最后一排冲你挤眼睛，叫你笑。' },
+      { if: '!flag.p_concord_05_sold && flag.auc_again', text: '甘蔗地的人已经把秤挂好了。你手心里那枚铜板攥热了。' },
       // 第二步
       { if: 'flag.p_concord_05_sold', text: '佩尔把铜板在槌子上敲了一下，扔还给你。' },
       { if: 'flag.p_concord_05_sold', speaker: '佩尔', text: '买主和货是同一个人，钱从左手交到右手。您现在归您自己了。' },
@@ -1993,23 +2005,23 @@ export const SCENES = {
         if: '!flag.p_concord_05_sold',
         once: true,
         check: { skill: 'acrobatics', dc: 14 },
-        ok: { text: [
+        ok: { effects: ['flag auc_again'], text: [
           '你跳下台，从你爹面前跑过去，一口气跑到了门口。',
           '门口停着三辆铁笼车，车夫正往车门上抹油。他们就等着收流拍的人，车是去甘蔗地的。你站了一会儿，自己走回了台上。你要去那里，也不能是坐着笼子去。',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
-        fail: { effects: ['hp -3'], text: [
+        fail: { effects: ['hp -3', 'flag auc_again'], text: [
           '你刚跳下去，守卫一棍打在你膝弯上。你爹在后排喊了起来：“别打腿！腿值钱！”',
           { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
         ] },
       },
       {
-        text: '闭着嘴，等流拍', if: '!flag.p_concord_05_sold', once: true,
+        text: '闭着嘴，等流拍', if: '!flag.p_concord_05_sold', once: true, effects: ['flag auc_again'],
         result: [
           '佩尔等了一会儿，合上了本子。',
           { speaker: '佩尔', text: '没人要的，明早装船送马利安德甘蔗地，按斤算。' },
           '后排有个戴草帽的人立刻站了起来，手里已经提着一杆秤。镇长一下子急了：“别流拍！流拍了欠条得退给我们！”',
-          '本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
+          '前排有个矮人女人把手抬到一半，又停住了，因为本子又打开了。佩尔看着你手心里露出来的那一点铜色：“最后一次。有人要吗？”',
         ],
       },
       {

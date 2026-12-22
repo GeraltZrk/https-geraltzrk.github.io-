@@ -1,8 +1,62 @@
 /* 共守的两条改写线：凡人《东海止兵》，神《会走的城墙》。
-   骨架：正文待写。出口、旗标、日期和休息照 ROUTES.md，选项结果和战斗照 SCENES_*.md 补齐。 */
+   多写了一场小场景 rw_s_02c：埃拉斯自己报出名字，当众认下泰博堡，由玩家决定当场跟他怎么算。 */
+
+/* 越线的人只认得一部分柱营旧兄弟，照 ROUTES.md 5.2。 */
+const HASAN = '!flag.crossed || flag.k_save_hasan || flag.h_ship_forty';
+const NO_HASAN = 'flag.crossed && !flag.k_save_hasan && !flag.h_ship_forty';
+const ROSA = '!flag.crossed || flag.k_save_rosa || flag.h_ship_forty';
+/* 早来的神：大军不在天楼城下，沙渚城也还没有淹。 */
+const EARLY = '(flag.gd_from_a1 || flag.gd_from_a2)';
+const LATE = '!flag.gd_from_a1 && !flag.gd_from_a2';
+
+/* 桨上的亲人，按出身换名字。 */
+const KIN = "{?origin == 'legion':你哥哥阿拉什|}{?origin == 'xia':你大师兄宁川|}{?origin == 'river':跟你一起长大的阿蓬|}";
+const KIN_NAME = "{?origin == 'legion':阿拉什|}{?origin == 'xia':宁川|}{?origin == 'river':阿蓬|}";
+/* 离你上柱子几年，离千爪林毒烟几年。 */
+const Y_PILLAR = '{?flag.gd_from_a1:四年|}{?flag.gd_from_a2:十年|}{?!flag.gd_from_a1 && !flag.gd_from_a2:十四年|}';
+const Y_SMOKE = '{?flag.gd_from_a1:十七年|}{?flag.gd_from_a2:二十三年|}{?!flag.gd_from_a1 && !flag.gd_from_a2:二十七年|}';
+
+/* ---------- 抢门闩 ---------- */
+const PB_COUNT_2 = {
+  when: 'round 2',
+  text: [
+    { speaker: '沈莲', text: '一百！' },
+    { if: 'party.yiqing', text: '易青从黑地里钻出来，一掌切在他肘弯上，咔的一声。' },
+    { if: 'party.yiqing', speaker: '易青', text: '对不住了！' },
+    { if: 'party.yiqing', speaker: '灰脸', text: '哎哟！这姑娘手好！再来一下，朕右边也酸！' },
+  ],
+};
+const PB_SAND = {
+  when: 'round 3',
+  text: ['灰脸脚尖一挑，一把沙子扑面撩了过来。天本来就黑，这下连火把都看不见了。', { speaker: '灰脸', text: '这一手，朕当年靠它吃饭！' }],
+  applyParty: { cond: 'blinded', turns: 1 },
+};
+const PB_SAND_KNOWN = {
+  when: 'round 3',
+  text: ['灰脸脚尖一挑，撩起一把沙子。你早一步低了头，替旁边的人也按下了脑袋。', { speaker: '灰脸', text: '这一手你也会？谁教你的！' }],
+  applyFoes: { cond: 'exposed', turns: 1 },
+};
+const PB_TAIL = [
+  {
+    when: 'foe 70%',
+    text: ['他不笑了。他把金线长袍和手套脱下来，往断墙上一扔。火光照着一身旧疤，左手小指短了一截。', { speaker: '灰脸', text: '好多年没人敢真打朕了。来，不让你了。' }],
+  },
+  {
+    when: 'foe 50%',
+    text: ['他弯下腰，把整根铜柱扛上了肩，抡了半圈。断墙塌下来一角，风声呜的一下，城里城外的人一起往后退。'],
+    dmgParty: '2d6',
+  },
+  {
+    when: 'foe 25%',
+    text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }, { speaker: '沈莲', text: '我数得已经够慢了！你打快点！' }],
+    applyFoes: { cond: 'emboldened', turns: 2 },
+  },
+];
+const PB_START = { when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }] };
+
 const PILLAR_FIGHT = {
   title: '抢门闩',
-  intro: ['天全黑了。他的两条胳膊抱着铜柱，铜柱正一寸一寸离开地面。', { speaker: '灰脸', text: '一起来！朕当年一场打八个！' }],
+  intro: ['天全黑了。他的两条胳膊抱着铜柱，铜柱正一寸一寸离开地面。', { speaker: '灰脸', text: '有帮手没有？一起来！朕当年一场打八个！' }],
   enemies: [{ id: 's1082_elas', n: 1, name: '灰脸' }],
   noAwe: true,
   fleeable: false,
@@ -20,26 +74,75 @@ const PILLAR_FIGHT = {
       name: '拿火把燎他的眉毛',
       desc: '巧手检定，成功让他目盲一轮。',
       check: { skill: 'sleight', dc: 15 },
-      success: { text: '一股焦味。他骂了一句洛德康话，两只手去拍脸。', applyAll: { cond: 'blinded', turns: 1 } },
-      fail: { text: '他一口把火把吹灭了。' },
+      success: { text: '火苗钻进了面具的眼洞，一股焦味。他骂了一句洛德康话，两只手去拍脸。', applyAll: { cond: 'blinded', turns: 1 } },
+      fail: { text: '他隔着面具吹了一口气，把你的火把吹灭了。' },
     },
   ],
-  beats: [
-    { when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }], applyFoes: { cond: 'exposed', turns: 1 } },
-    { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] },
-    { when: 'round 3', text: ['灰脸脚尖一挑，一把沙子扑面撩了过来。天本来就黑，这下什么都看不见了。'], applyParty: { cond: 'blinded', turns: 1 } },
-    { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] },
-    { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' },
-    { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } },
-  ],
-  win: { goto: 'rw_s_02b', text: ['（待写）'] },
-  lose: { effects: ['hp =30'], goto: 'rw_s_02b', text: ['（待写）'] },
+  beats: [{ ...PB_START, applyFoes: { cond: 'exposed', turns: 1 } }, PB_COUNT_2, PB_SAND, ...PB_TAIL],
+  win: {
+    goto: 'rw_s_02b',
+    text: [
+      '他一屁股坐在碎砖上，铜柱横在他两条腿上，抬不动了。他抹了一把下巴上的血，拍拍那根柱子。',
+      { speaker: '灰脸', text: '真重。朕第一次知道它有多重。' },
+      { speaker: '你', text: '我十四年前就知道了。' },
+      { speaker: '沈莲', text: '两百！' },
+      '沈莲的嗓子已经哑了。两支火把照着你们两个人，你离那张金面具只有一拳远。',
+      { speaker: '灰脸', text: '你怎么不动手？' },
+    ],
+  },
+  lose: {
+    effects: ['hp =30'],
+    goto: 'rw_s_02b',
+    text: [
+      '你趴在碎砖上，嘴里全是血。他扛起铜柱的一头，只要再往前走三步，缺口就空了。',
+      '那三步他没有走成。他喘得直不起腰，铜柱从肩膀上滑了下来，又横在了原来的地方。',
+      { speaker: '灰脸', text: '等……等一下。朕五十八了。让朕喘口气。' },
+      { speaker: '沈莲', text: '两百！' },
+      '你扶着柱子站了起来，离那张金面具只有一拳远。他抬起头看你。',
+      { speaker: '灰脸', text: '你怎么不求饶？' },
+    ],
+  },
 };
 
+/* ---------- 你是谁 ---------- */
+const MASK_ROLLS = [
+  '他摘下来的那张金面具，顺着碎砖坡一路滚了下去，停在贾埃雷尔的马前面。',
+  '贾埃雷尔让马踩了上去，金子咯吱一声瘪了。他回过头问亲卫，声音还是那么轻。',
+  { speaker: '贾埃雷尔', text: '刚才那番话，有多少人听见了？' },
+];
+
+/* ---------- 前五排 ---------- */
+const GATE_END = [
+  {
+    if: "origin == 'legion' && flag.s_oars",
+    text: '跑在最后的老兵，是泰博堡断桥那夜拉过你一把的人。你攥住他的手腕，把他拽进了城。他认出了你，张着嘴，哭得说不出话。',
+  },
+  {
+    if: '!flag.s_oars',
+    text: '跑在最后的人背着一个断了腿的伤兵。你伸手去拽，拽住的是' + KIN + '。去年宝船撞墙那天，他认定是你卖了他，跳进海里没有回头。刚才埃拉斯认罪，他全听见了。',
+  },
+  { if: '!flag.s_oars', speaker: KIN_NAME, text: '我骂了你十四年！我天天骂！我……' },
+  { if: '!flag.s_oars', speaker: '你', text: '先进来。进来接着骂。' },
+  '六千人都进了城。这时候，一个扛锄头的老头逆着人流走出缺口，站到了贾埃雷尔的马前面。是在城墙上种豆子的老锄，那位真皇帝。',
+  { speaker: '老锄', text: '自己人，你也杀。' },
+  '贾埃雷尔的刀掉在了地上。他说话从来不大声，二十七年里，这是第一次。',
+  { speaker: '贾埃雷尔', text: '父亲？', cls: 'blow' },
+];
+const CB_LIGHT = {
+  when: 'round 2',
+  text: ['你把多伦多尔输给你的那面古盾往地上一杵，白光推了出去，马全惊了，骑手摔了一地。', { speaker: '多伦多尔', text: '谁教你们骑马踩自己人的！站起来！站起来让我骂！' }],
+  applyFoes: { cond: 'blinded', turns: 1 },
+};
+const CB_ARROWS = {
+  when: 'foe 50%',
+  text: ['贾埃雷尔拿刀柄在盾上敲了三下。箭落了下来，连他自己的骑兵一起射。', '亲卫一个接一个回过头，看了他一眼。那一眼，他装作没有看见。'],
+  dmgFoes: '2d6',
+  dmgParty: '2d6',
+};
 const CAVALRY_FIGHT = {
   title: '三千亲卫冲阵',
   intro: [
-    '跑在最后的老兵还没进完，马蹄已经踩到了他们背上。多伦多尔从你手里抢过那面古盾，一个人站到了柱子外面。',
+    '跑在最后的老兵还没进完，马蹄已经踩到了他们背后。多伦多尔的盾输给你了，他把那三块桥板往胳膊上一绑，一个人站到了柱子外面。',
     { speaker: '多伦多尔', text: '进去！都进去！别挡着我量尺寸！' },
   ],
   enemies: [{ id: 's1082_jaher_guard', n: 3 }],
@@ -50,23 +153,63 @@ const CAVALRY_FIGHT = {
       id: 'bricks',
       name: '把碎砖推成斜坡，叫马一上来就跪',
       desc: '运动检定，成功让骑兵倒地。',
-      check: { skill: 'athletics', dc: 15 },
-      success: { text: '碎砖哗啦啦往下滑，头一排马前腿一软，全跪了。', dmgAll: '3d6', type: 'bludgeoning', applyAll: { cond: 'prone', turns: 1 } },
+      check: { skill: 'athletics', dc: 15, adv: "origin == 'river'" },
+      success: { text: '碎砖哗啦啦往下滑，最前面一排马前腿一软，全跪了。', dmgAll: '3d6', type: 'bludgeoning', applyAll: { cond: 'prone', turns: 1 } },
       fail: { text: '砖头滑了，你也滑了。', selfDmg: '2d6' },
     },
   ],
-  beats: [
-    {
-      when: 'round 2',
-      text: ['古盾往地上一杵，白光推了出去，马全惊了。', { speaker: '多伦多尔', text: '谁教你们骑马踩自己人的！' }],
-      applyFoes: { cond: 'blinded', turns: 1 },
-    },
-    { when: 'foe 50%', text: ['贾埃雷尔拿刀柄在盾上敲了三下。箭落下来，连他自己的骑兵一起射。'], dmgFoes: '2d6', dmgParty: '2d6' },
-  ],
-  win: { goto: 'rw_s_04', text: ['（待写）'] },
-  lose: { effects: ['hp =30'], goto: 'rw_s_04', text: ['（待写）'] },
+  beats: [CB_LIGHT, CB_ARROWS],
+  win: {
+    goto: 'rw_s_04',
+    text: ['缺口外面只剩下没有人骑的马。多伦多尔胳膊上的桥板碎了两块，他把最后一块举到眼前看了看。', { speaker: '多伦多尔', text: '买你花了三块。今天全花在你身上了。值。' }, ...GATE_END],
+  },
+  lose: {
+    effects: ['hp =30'],
+    goto: 'rw_s_04',
+    text: [
+      '马把你撞翻在柱子下面。第二排长矛已经压了下来，你抬不起胳膊。',
+      '有人从你身上跨了过去。刚进城的老兵捡起扔在地上的刀，掉过头，拿后背把你挡住了。站在最前面的，就是说喊过烧死你的那个。',
+      { speaker: '老兵', text: '三百一十三号，躺着！这次我们来！' },
+      '六千个人肩膀顶着肩膀，把三千匹马硬顶了回去。',
+      ...GATE_END,
+    ],
+  },
 };
 
+/* ---------- 全军向西 ---------- */
+const GO_WEST = [
+  '捞到银子的人把银子缠在腰上，接着往西走。没有一个人再往东看一眼。刀枪盔甲扔在城外，堆得比城墙还高。',
+  { if: '!flag.elas_dead', text: '埃拉斯蹲在缺口上看他们跑，笑得直拍大腿。' },
+  { if: '!flag.elas_dead', speaker: '埃拉斯', text: '发钱就行了？发钱就行了！我打了二十七年仗，怎么没有一个人告诉我！' },
+  { if: 'flag.elas_dead', text: '埃拉斯躺在缺口旁边，身上盖着天楼的旗。走过去的人，有的停下来，在旗上放一个铜钱。那是当年在擂台上押他赢的赌注。' },
+  { if: 'flag.s_teren && !flag.teren_dead', text: '泰伦光着膀子也往河边跑，跑到一半让你揪住了后脖子。' },
+  { if: 'flag.s_teren && !flag.teren_dead', speaker: '泰伦', text: '将就一下。我也十四年没领过饷。' },
+  '最后走的是早上笑埃利扎尔笑得最响的那个百夫长。他走到埃利扎尔面前，把头盔夹在胳膊下面，低下了头。',
+  { speaker: '百夫长', text: '殿下没疯。早上我笑了您，对不住。' },
+  '他后面的人一个接一个地说过去。埃利扎尔只有半边脸会动，眼泪是从不会动的那半边流下来的。',
+  { if: "origin == 'legion'", text: '第九队的队旗压在旗堆最下面，让马踩烂了一半。你和哥哥一人扯着一头，把它从泥里拉了出来。' },
+  { if: "origin == 'xia'", text: '老锄去了你父亲的灵前，把草帽摘下来，跪着磕了一个头。你听见他说：“当年该我抬你。”' },
+  { if: "origin == 'river'", text: '第三天，河湾那边送回来一筐铜板，一人一个，堆了半人高。上面压着一张纸：榕湾渡四十条船的船钱。' },
+  { text: '天楼没有陷落。', cls: 'blow' },
+  '第十天，江右关送来一床白布。贾埃雷尔占了那道关，他在布上写了四个字：明年再来。',
+];
+
+/* ---------- 第三道壕 ---------- */
+const JB_FOUR_K = { when: 'round 3', text: ['四千守军到了。没有人看你们一眼，他们跳过壕沟，直接冲进了开着的关门。', { speaker: '江右守将', text: '关门！关门！谁在后面！' }], dmgFoes: '3d6' };
+const JB_HORSE = {
+  when: 'foe:s1082_warden 50%',
+  text: ['他的马死了。他站到死马背上接着打。', { speaker: '江右守将', text: '我不下马！' }],
+  applyFoes: { cond: 'emboldened', turns: 1 },
+};
+const DITCH_END = [
+  '多伦多尔跳进壕里，捡起贾埃雷尔那把尺子，自己又量了一遍，气得直跺脚。',
+  { speaker: '多伦多尔', text: '两尺！还是两尺！我讲过多少遍！这帮小子没听我的课！' },
+  { if: '!flag.crossed', speaker: '骆衡', text: '我那年也说是诈。你也是这么骂我的，骂得比这个还难听。' },
+  { if: '!flag.crossed', text: '骆衡拄着拐站在关墙上，这座关他丢了六年，今天回来了。他笑着笑着，拿袖子去抹眼睛。' },
+  '天亮了。易青把贾埃雷尔的两条胳膊接了回去。他坐在壕底，尺子横在膝盖上，新袍子全是泥。',
+  { speaker: '贾埃雷尔', text: '我输了，条件您写。我只要一个人，当年出银子雇刺客害我父亲的那个，交给我。' },
+  '你心里咯噔一下。那张三万两的雇契上，出钱的是议事会，经手人写的却是沈莲的父亲。',
+];
 const JIANGYOU_FIGHT = {
   title: '江右关下，第三道壕',
   intro: [{ speaker: '江右守将', text: '我熬了二十年才当上守将！你一封信就想要？' }, '吊桥正往上收，重骑从桥面上直接跳了下来。'],
@@ -77,32 +220,61 @@ const JIANGYOU_FIGHT = {
       id: 'two',
       name: '把他们引到浅了两尺的那一段',
       desc: '调查检定，成功让马栽进壕里。',
-      check: { skill: 'investigation', dc: 15 },
+      check: { skill: 'investigation', dc: 15, adv: 'item.s1082_letters' },
       success: {
-        text: '他们以为壕有一丈八。那一段只有一丈六，马蹄先碰到了底。',
+        text: '他们以为壕有一丈八。那一段只有一丈六，马蹄先碰到了底，人从马头上飞了出去。',
         dmgAll: '3d6',
         type: 'bludgeoning',
         applyAll: { cond: 'prone', turns: 1 },
       },
-      fail: { text: '你自己记错了是哪一段。', selfDmg: '2d6' },
+      fail: { text: '黑地里你自己记错了是哪一段。', selfDmg: '2d6' },
     },
   ],
-  beats: [
-    { when: 'round 3', text: ['四千守军到了。没有人看你们一眼，他们直接冲进了开着的关门。'], dmgFoes: '3d6' },
-    {
-      when: 'foe:s1082_warden 50%',
-      text: ['他的马死了。他站到死马背上接着打。', { speaker: '江右守将', text: '我不下马！' }],
-      applyFoes: { cond: 'emboldened', turns: 1 },
-    },
-  ],
-  win: { goto: 'rw_s_06', text: ['（待写）'] },
-  lose: { effects: ['hp =30'], goto: 'rw_s_06', text: ['（待写）'] },
+  beats: [JB_FOUR_K, JB_HORSE],
+  win: {
+    goto: 'rw_s_06',
+    text: ['守将到最后也没有下马。他坐在死马背上，仰头看着自己的关墙，城楼上正在换旗，换的是天楼的旗。', { speaker: '江右守将', text: '……谁量的壕？我杀了他。' }, ...DITCH_END],
+  },
+  lose: {
+    effects: ['hp =30'],
+    goto: 'rw_s_06',
+    text: [
+      '你让马撞进了壕沟，仰面躺在泥水里。四千双脚从你头顶上跳了过去，喊杀声一路喊进了关里。',
+      '等你被人拽出来，城楼上已经换了天楼的旗。',
+      { if: HASAN, speaker: '老哈桑', text: '起来！关都打下来了，你还躺着！你欠我的！' },
+      ...DITCH_END,
+    ],
+  },
 };
 
+/* ---------- 总得有个名字 ---------- */
+const FREE_LIAN = [
+  '你亲手打开沈莲的铜铐，贴着她的耳朵，说了当年有人在黑地里对你说过的那个字。',
+  { speaker: '你', text: '跑。' },
+  '她揉着手腕上的红印，瞪了你一眼。',
+  { speaker: '沈莲', text: '不跑。我的船坞还没盖呢。' },
+];
+const SIGN = [
+  '贾埃雷尔把白布铺在城门口的石阶上。这块布他本来是给你准备的，现在和约写在上面，要紧的只有四个字：永不东来。',
+  '签字以前，你叫他先办一件事。军团的旧军册翻开，你那一行写着：三百一十三号，叛徒，已处死。',
+  { speaker: '你', text: '划掉。' },
+  { speaker: '贾埃雷尔', text: '改成什么？' },
+  '你一个字一个字地念，他一个字一个字地写。写完他把册子转过来给你看，上面是：{pc}。十五年了，你的名字第一次写在了军册上。',
+  { if: "origin == 'legion'", text: '第九队那一行写的是“逃散”。他划掉，改成：奉令断后，没有逃。你哥哥站在旁边，看着他写完最后一笔，才松开拳头。' },
+  { if: "origin == 'xia'", text: '你父亲那一行写的是“逃兵”。他划掉，改成：抬担架，抬到最后。溪梁院来的人把那块木牌捧在手里，对着字念了三遍。' },
+  { if: "origin == 'river'", text: '榕湾渡那一行写的是“翻船四十条”。他的笔停了很久，划掉，改成：是我叫人凿的。' },
+  '他签了字往回走，一脚踩进了城墙根的豆苗里。老锄蹲在那里拔草，没有抬头。',
+  { speaker: '老锄', text: '踩着豆子了。' },
+  '贾埃雷尔把脚挪开，在田埂上站了一会儿，才走。',
+  '郑雍捧着那张罪状追过来，问你上面的名字该填谁。',
+  { speaker: '你', text: '不填了。这次不用名字。' },
+];
+
+/* ---------- 第七道垒 ---------- */
 const RAMPART_FIGHT = {
   title: '垒顶上，光收起来了',
-  intro: ['你翻过垛口，手上磨破了皮，这次没有自己长好。', { speaker: '亲卫队长', text: '你把光收了，那就是个人。是人就好办。' }],
-  enemies: [{ id: 's1082_warden', n: 1 }, { id: 's1082_jaher_guard', n: 3 }],
+  intro: ['你翻过垛口，手上磨破了皮，这次你没有让它长好。', { speaker: '亲卫队长', text: '你把光收了，那就是个人。是人就好办。' }],
+  enemies: [{ id: 's1082_warden', n: 1, name: '亲卫队长' }, { id: 's1082_jaher_guard', n: 3 }],
   noAwe: true,
   fleeable: false,
   specials: [
@@ -116,120 +288,770 @@ const RAMPART_FIGHT = {
     },
   ],
   beats: [
-    { when: 'round 2', text: ['墙里的窗户一扇一扇开了。洗脚水、扁担、擀面杖，一起招呼了出来。'], dmgFoes: '4d6' },
+    { when: 'round 2', text: ['墙里的窗户一扇一扇开了。洗脚水、扁担、擀面杖，一起招呼了出来。', { speaker: '窗口的老太太', text: '四个打一个！要不要脸！' }], dmgFoes: '4d6' },
     { when: 'foe 50%', text: ['贾埃雷尔叫他们退下。他自己站到你面前，手按在刀上，刀没有拔出来。'], end: 'win' },
   ],
-  win: { goto: 'gd_s_05', text: ['（待写）'] },
-  lose: { goto: 'gd_s_05', text: ['（待写）'] },
+  win: {
+    goto: 'gd_s_05',
+    text: [
+      { speaker: '贾埃雷尔', text: '您抬一抬脚就能过去。为什么要爬上来？' },
+      { speaker: '你', text: '里面住着人。' },
+      '他看了看你手上磨破的皮，又看了看墙里亮着的三千扇窗，把路让开了。你走下去，从里面拔了门闩。',
+      '天亮的时候，城墙侧着身子，从那扇门里一点一点挤了过去，一块瓦都没有碰掉。',
+    ],
+  },
+  lose: {
+    effects: ['hp =30'],
+    goto: 'gd_s_05',
+    text: [
+      '你让人从垒顶上推了下去。城墙伸出一块砖，稳稳地接住了你，像接住一个从桌上滚下来的碗。',
+      { speaker: '城墙', text: '说了不用爬。' },
+      '垒里响起一阵敲锅声。三千户人家把桌子椅子从门后面搬开，自己把门打开了。窗口的老太太冲垒顶上喊：“推人的那个，今晚别想在我家吃饭！”',
+    ],
+  },
 };
+
+/* ---------- 几条出路共用的收尾 ---------- */
+const DARK_FALLS = [
+  { text: '天黑了。', cls: 'blow' },
+  '城外十万人，城里十二万人，谁也看不见谁。城头上只剩两支火把，一支在他手里，一支在你手里。',
+  { speaker: '戴金面具的皇帝', text: '天黑三百下？够了！朕先去把你家的门闩拆了！' },
+  '他一翻身，从城头跳进了塌开的缺口。',
+];
+const ASK_TWICE = [
+  '他愣住了。嘴张开三次，三次都没有出声。',
+  { if: '!flag.x_from_k', speaker: '灰脸', text: '……你再问一遍。' },
+  { if: '!flag.x_from_k', text: '你又问了一遍，问得更响。' },
+  { if: 'flag.x_from_k', speaker: '灰脸', text: '你不是知道吗？你在朕身边十年！' },
+  { if: 'flag.x_from_k', speaker: '你', text: '我知道。他们不知道。' },
+];
+const KIN_PUNCH = [
+  { if: "origin == 'legion' && flag.s_oars", text: '你哥哥阿拉什排在你后面。他一拳把埃拉斯打翻在地，伸手拉起来，又打了一拳。“第九队一百个人，我先替两个打。”' },
+  { if: "origin == 'legion' && !flag.s_oars", text: '你又补了一拳：“这一拳是我哥哥的。”城外黑压压的人堆里，有人哭出了声，喊的是你的小名。' },
+  { if: "origin == 'xia'", text: '你又补了一拳：“这一拳是溪梁院的。你让天下人骂了我们十四年叛徒。”' },
+  { if: "origin == 'river'", text: '你又补了一拳：“这一拳是榕湾渡的。你让人站在台下，逼着看我长大的人喊烧死我。”' },
+];
+
+/* 神线：城墙迈出第一步。 */
+const FIRST_STEP = [
+  '半夜，天楼的城墙抬起脚，往外迈了一步。{?flag.gd_from_a1 || flag.gd_from_a2:这一步跨过了两条江|这一步有三里宽}，轻得连马都没有惊醒。',
+  '它蹲下来的时候，把城外那片营地整个圈了进来。十万个正在打呼噜的兵，连人带帐篷，全睡进了天楼城里。',
+];
+const PEEK_WOMAN = [
+  { speaker: '多伦多尔', text: '我打了一辈子城墙，第一次让城墙给打了。' },
+  { if: LATE, text: '他话还没说完，一个女人从人堆里挤了出来。她左手抱着一只空鸟笼，右手拎着一顶头盔，直奔他来了。' },
+  { if: EARLY, text: '他话还没说完，一个女人从人堆里挤了出来。她满头满脸都是灰，手里拎着一顶头盔，直奔他来了。' },
+];
+const PICK_UP = [
+  { if: LATE, text: '水退干净了，锅都还在灶上。沙渚城的人蹲在自家门槛上哭，哭完了开始擦锅。' },
+  { if: LATE + ' && !flag.s_roof_all', text: '北边一片塌掉的屋顶下面，有人挖出一只木盒，盖子上写着：长生丸，三个钱一粒。大水那夜，卖假药的老头陪着四十个走不动的老人坐在那片屋顶上，叫卖到最后。' },
+  { if: LATE + ' && !flag.s_roof_all', text: '那个小兵掏出三个钱放在盒盖上，拿了一粒含在嘴里。后面的人自己排起了队，排了一整条街。' },
+  { if: LATE + ' && flag.s_roof_all', text: '卖假药的老头也还活着，在岸上支了个摊，冲着十万人喊：“舀水辛苦！长生丸，今天涨价，五个钱一粒！”' },
+  { if: EARLY, text: '三个村子的房梁都架起来了。最后一家的灶膛点着的时候，村口的狗自己跑了回来。' },
+  { if: LATE, speaker: '城墙', text: '腿都蹲麻了。干完了没有？干完了往西走。' },
+  { if: EARLY, speaker: '城墙', text: '腿都蹲麻了。干完了没有？干完了接着走。' },
+  { if: LATE, text: '它把沙渚城整个端起来，揣进怀里，站直了。西边的大路上，贾埃雷尔正在连夜筑墙，要拦住它。' },
+  { if: EARLY, text: '它把三个村子整个端起来，揣进怀里，站直了。前面的大路上，贾埃雷尔正在连夜筑墙，要拦住它。' },
+];
+const ARRIVE = [
+  '第十五天，城墙走进一片林子，自己停了下来。它一路上说个没完，这时候声音忽然低了。',
+  { speaker: '城墙', text: '到了。就是这里。' },
+  '千爪林。' + Y_SMOKE + '前，天楼的议事会花三万两银子雇了刺客，在这片林子里放毒烟，要毒死皇帝贾赫。天楼和帝国的仇，就是在这里结下的。',
+];
 
 export const SCENES = {
   rw_s_01: {
-    id: 'rw_s_01', title: '他自己爬上来了', chapter: '改写历史 · 东海止兵', art: 'ev_wex_precipice',
+    id: 'rw_s_01', title: '他自己爬上来了', chapter: '改写历史 · 东海止兵', art: 'load_12',
     loc: '天楼 · 东墙缺口', date: '1096年10月31日，天要黑的时候',
     first: ['level 9', 'quest q_s stage 9'],
-    text: ['（待写）'],
+    text: [
+      '戴金面具的皇帝脱了靴子，光着脚，自己爬上了云梯。',
+      '你刚把桥板还给多伦多尔。他抱着板子，下巴朝你背后一抬。你回过头，城上城下二十二万人都在看那架梯子，连箭都忘了放。',
+      { if: 'flag.s_told', speaker: '戴金面具的皇帝', text: '三百一十三号！你把天黑的时辰喊给所有人听，朕的戏全让你拆了！那朕只好自己动手！' },
+      { if: '!flag.s_told && flag.s_trick', speaker: '戴金面具的皇帝', text: '三百一十三号！昨天你戴着朕的脸站在城头上，演得比朕还像！朕不演了，朕自己动手！' },
+      { if: '!flag.s_told && !flag.s_trick', speaker: '戴金面具的皇帝', text: '三百一十三号！朕在高台上坐了十四年，屁股都坐麻了！今天朕自己动手！' },
+      { if: 'is.god', text: '你一伸手就能把他从梯子上拈下来。他抬头看见你的手，急了：“别！让朕自己爬完！”你把手收了回去。' },
+      '他五十八岁了，翻上垛口的时候连气都没有喘。第一个守军扑上去，让他拎着腰带轻轻放倒了。接着是第二个，第三个。',
+      { text: '扑上去十一个，躺下十一个。', cls: 'blow' },
+      '全在地上哼哼，一个都没死。',
+      { if: "class in ['monk','fighter']", text: '你看得出来，他每一招都收着三分力。他要是不收，城头上已经是十一具尸首。' },
+      { if: 'flag.s_teren', text: '十四年前押你上柱子的泰伦，如今站在你这边。他提着槊顶上去，三招，槊到了皇帝手里。他揉着下巴退了回来。' },
+      { if: 'flag.s_teren', speaker: '泰伦', text: '将就一下，你上。' },
+      { if: 'flag.s_camp_free', text: '柱营六个人一起抱住他的腰。他拖着六个人，照样往前走。' },
+      { if: "origin == 'legion' && flag.s_oars", text: '他走到你哥哥跟前，停了一下，把头低下去：“第九队的。”然后绕了过去。' },
+      '他走到东门楼上，拔出天楼的旗，抡圆了胳膊，扔到了城外。',
+      { speaker: '戴金面具的皇帝', text: '看见没有！一个人就够了！你们打了两年半！' },
+      '照打仗的老规矩，旗倒了，城就算破了。城外本来已经有人把刀放下，看见旗掉在泥里，又弯腰去捡。',
+      { if: 'flag.dor_pil', text: '多伦多尔输了仗，说好去站柱子，人都走到柱子跟前了。他看见这个，又抱着桥板走了回来。' },
+      { speaker: '多伦多尔', text: '真陛下怕高，上个城楼都得我扶着。这个假的，不怕。' },
+      '你以为赢了多伦多尔，天楼就守住了。真正能一个人打下天楼的，一直坐在高台上让人给他扇扇子。',
+    ],
     choices: [
-      { text: '叫所有人退开：他是来找我的', goto: 'rw_s_02' },
-      { text: '让埃利扎尔先上，他等了十四年', goto: 'rw_s_02' },
-      { text: '叫关潮射他', if: '!flag.guan_dead && !flag.guan_gone', goto: 'rw_s_02' },
-      { text: '叫水门弩队的新队正射他', if: 'flag.guan_dead || flag.guan_gone', goto: 'rw_s_02' },
-      { text: '扑出去抢那面旗', check: { skill: 'athletics', dc: 16 }, ok: { goto: 'rw_s_02', text: ['（待写）'] },
-        fail: { effects: ['damage 1d8'], goto: 'rw_s_02', text: ['（待写）'] } },
+      {
+        text: '叫所有人退开：他是来找我的', goto: 'rw_s_02',
+        result: [
+          '城头上空出一个圈，受伤的也自己往后爬。皇帝转过身，拍了拍手上的灰。',
+          { speaker: '戴金面具的皇帝', text: '懂规矩。打擂台，先清场。' },
+          { speaker: '你', text: '把旗捡回来。' },
+          { speaker: '戴金面具的皇帝', text: '打赢了，你自己下去捡。' },
+          ...DARK_FALLS,
+        ],
+      },
+      {
+        text: '让埃利扎尔先上，他等了十四年', goto: 'rw_s_02',
+        result: [
+          '埃利扎尔是真皇帝的二儿子，十四年里他逢人就说台上那个是假的，换来一个疯子的名声。他拔刀冲了上去。',
+          '三招，他飞出去摔在沙袋上。皇帝蹲下来，凑到他耳边。你离得近，听见了。',
+          { speaker: '戴金面具的皇帝', text: '你说得对。朕不是你父亲。' },
+          '埃利扎尔躺在沙袋上，一边哭一边笑，刀都忘了捡。',
+          ...DARK_FALLS,
+        ],
+      },
+      {
+        text: '叫关潮射他', if: '!flag.guan_dead && !flag.guan_gone', goto: 'rw_s_02',
+        result: [
+          '关潮给每一支箭都起名字。这一支离弦的时候，皇帝伸手一抄，把它攥在了手里。',
+          { speaker: '戴金面具的皇帝', text: '这一支叫什么？' },
+          { speaker: '关潮', text: '叫陛下。' },
+          { speaker: '戴金面具的皇帝', text: '名字起坏了。' },
+          '他把箭杆掰成两截扔了回来。关潮的脸白了，他的箭这辈子第一次让人空手接住。',
+          ...DARK_FALLS,
+        ],
+      },
+      {
+        text: '叫水门弩队的新队正射他', if: 'flag.guan_dead || flag.guan_gone', goto: 'rw_s_02',
+        result: [
+          '关潮不在了，水门的弩归一个新队正管。他手抖，箭倒是射得很准。皇帝伸手一抄，把它攥在了手里。',
+          { speaker: '戴金面具的皇帝', text: '这一支叫什么？' },
+          { speaker: '新队正', text: '还、还没起。' },
+          { speaker: '戴金面具的皇帝', text: '原来那个给箭起名字的呢？可惜了。' },
+          '他把箭杆掰成两截，扔回新队正脚边。',
+          ...DARK_FALLS,
+        ],
+      },
+      {
+        text: '扑出去抢那面旗', tag: '胆大',
+        check: { skill: 'athletics', dc: 16, alt: ['acrobatics'], mods: [{ if: "is.sailor || origin == 'river'", n: 2, why: '桅杆上练出来的' }, { if: 'flag.s_camp_free', n: 1, why: '柱营拽着你的腰带' }] },
+        ok: {
+          goto: 'rw_s_02',
+          effects: ['rep legion +1'],
+          text: [
+            '你一只脚勾住垛口，整个人探了出去。旗还没落地，旗杆已经到了你手里。',
+            '你把它插回东门楼上，又踹了一脚，踹得结结实实。城外那些弯下去捡刀的腰，停在了一半。',
+            { speaker: '戴金面具的皇帝', text: '好！再来！' },
+            ...DARK_FALLS,
+          ],
+        },
+        fail: {
+          effects: ['damage 1d8'], goto: 'rw_s_02',
+          text: [
+            '你的手刚碰到旗，他一脚踩住旗角，抄起旗杆在你屁股上抽了一下。',
+            '两边的兵都笑出了声。仗打了两年半，这是城上城下第一次笑到一起。',
+            { speaker: '戴金面具的皇帝', text: '别抢。有本事，抢点大的。' },
+            ...DARK_FALLS,
+          ],
+        },
+      },
+      {
+        text: '冲城外招招手，叫那面旗自己飞回来', tag: '神', if: 'is.god', goto: 'rw_s_02',
+        result: [
+          '旗从泥里弹起来，抖了抖土，自己飞上城头，端端正正插了回去。十万颗脑袋跟着它从下转到上。',
+          { speaker: '戴金面具的皇帝', text: '赖皮！朕再拔一次，它还飞不飞？' },
+          { speaker: '你', text: '飞。' },
+          { speaker: '戴金面具的皇帝', text: '那朕不拔旗了。' },
+          ...DARK_FALLS,
+        ],
+      },
     ],
   },
+
   rw_s_02: {
-    id: 'rw_s_02', title: '抢门闩', art: 'ev_looming_death',
+    id: 'rw_s_02', title: '抢门闩', art: 'ev_big_star_in_sky',
     loc: '天楼 · 缺口，全黑了', date: '1096年10月31日正午',
     first: ['codex second_dark'],
-    text: ['（待写）'],
+    text: [
+      '三十个人才扛得动的铜柱，戴金面具的皇帝蹲下去，肩膀一顶，一个人把一头抬离了地。',
+      '那是十四年前烧过你的日刑柱。今天早上，它横在这道三十步宽的缺口上，当了天楼的门闩。',
+      { speaker: '戴金面具的皇帝', text: '天一亮，十万人就能从这里走进来！朕说过，朕自己动手！' },
+      '柱子在，天楼还有一道门。柱子一掉，缺口就是一条大路，路的尽头住着十二万人。',
+      '天只黑三百下。沈莲趴在城头上，扯着嗓子替你数。',
+      { speaker: '沈莲', text: '十一！十二！你把它给我压住！压到天亮！' },
+      '他抬这一头，你就扑上去压那一头。他翘起来，你沉下去。你压下来，他又翘了上去。两个人一上一下，活像两个抢跷跷板的孩子。',
+      '他先憋不住，笑出了声。一笑就忘了自己是皇帝，满嘴冒出来的全是擂台上的粗话。',
+      { speaker: '戴金面具的皇帝', text: '来啊！没吃饭啊！你娘的，胳膊往哪放！' },
+      '城外的黑地里，一个洛德康来的老佣兵听愣了。',
+      { speaker: '老佣兵', text: '这骂法我听过！灰脸打擂台就这么骂！' },
+      '灰脸是洛德康失踪多年的擂台冠军。这个名字你也听过。十二年前皇帝跳上擂台，一把沙子撩倒了对手，看台上就有人这么喊。',
+      { if: "origin == 'river'", text: '缺口上全是碎砖，一踩就滑。你在晃荡的船上站了半辈子，脚趾一扣，站得比他稳。' },
+      { if: "origin == 'legion' && flag.s_oars", text: '你哥哥阿拉什把鼓搬上了城头，冲你喊：“你打一拳，我敲一下！让全军都听听！”' },
+      { if: "origin == 'xia'", text: '溪梁院的先生教过你，对面力气大，就借他的力气。他越往上顶，你越往下坐。' },
+      '他两条胳膊抱着柱子，冲你扬了扬下巴。',
+    ],
     choices: [
-      { text: '骑到柱子另一头上，拿自己压住', tag: '胆大', if: '!flag.sand_trick', combat: PILLAR_FIGHT },
-      { text: '骑到柱子另一头上，拿自己压住', tag: '胆大', if: 'flag.sand_trick',
-        combat: { ...PILLAR_FIGHT, beats: [{ when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }], applyFoes: { cond: 'exposed', turns: 1 } }, { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] }, { when: 'round 3', text: ['灰脸脚尖一挑，撩起一把沙子。你早一步低了头，替旁边的人也按下了脑袋。'], applyFoes: { cond: 'exposed', turns: 1 } }, { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] }, { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' }, { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } }] } },
-      { text: '趁他抱着柱子，先打他三拳', check: { skill: 'athletics', dc: 16 },
-        ok: { text: ['（待写）'], combat: { ...PILLAR_FIGHT, beats: [{ when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }], dmgFoes: '3d6' }, { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] }, { when: 'round 3', text: ['灰脸脚尖一挑，一把沙子扑面撩了过来。天本来就黑，这下什么都看不见了。'], applyParty: { cond: 'blinded', turns: 1 } }, { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] }, { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' }, { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } }] } },
-        fail: { text: ['（待写）'], combat: { ...PILLAR_FIGHT, beats: [{ when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }], dmgFoes: '1d6' }, { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] }, { when: 'round 3', text: ['灰脸脚尖一挑，一把沙子扑面撩了过来。天本来就黑，这下什么都看不见了。'], applyParty: { cond: 'blinded', turns: 1 } }, { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] }, { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' }, { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } }] } } },
-      { text: '抓一把碎砖灰，撩他一脸', if: 'flag.sand_trick',
-        combat: { ...PILLAR_FIGHT, beats: [{ when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }], applyFoes: { cond: 'blinded', turns: 1 } }, { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] }, { when: 'round 3', text: ['灰脸脚尖一挑，撩起一把沙子。你早一步低了头，替旁边的人也按下了脑袋。'], applyFoes: { cond: 'exposed', turns: 1 } }, { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] }, { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' }, { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } }] } },
-      { text: '把身上的光收起来，跟他抢同一根柱子', tag: '神', if: 'is.god',
-        combat: { ...PILLAR_FIGHT, beats: [{ when: 'round 1', text: [{ speaker: '沈莲', text: '五十！' }] }, { when: 'round 2', text: [{ speaker: '沈莲', text: '一百！' }] }, { when: 'round 3', text: ['灰脸脚尖一挑，一把沙子扑面撩了过来。天本来就黑，这下什么都看不见了。'], applyParty: { cond: 'blinded', turns: 1 } }, { when: 'foe 70%', text: ['他不笑了。他把金线长袍和手套脱下来，一身都是旧疤，左手小指短一截。'] }, { when: 'foe 50%', text: ['他把整根铜柱扛上了肩，抡了半圈。'], dmgParty: '2d6' }, { when: 'foe 25%', text: [{ speaker: '灰脸', text: '上面那个！数慢点！' }], applyFoes: { cond: 'emboldened', turns: 2 } }] } },
+      {
+        text: '骑到柱子另一头上，拿自己压住', tag: '胆大', if: '!flag.sand_trick', combat: PILLAR_FIGHT,
+        result: [
+          '你翻身骑了上去，两条腿夹紧。他往上一顶，脸憋得通红，没有顶动。',
+          { speaker: '灰脸', text: '你多重啊！' },
+          { speaker: '你', text: '压得住你就行！' },
+          '他两只手全占着，胸口空门大开。',
+        ],
+      },
+      {
+        text: '骑到柱子另一头上，拿自己压住', tag: '胆大', if: 'flag.sand_trick',
+        combat: { ...PILLAR_FIGHT, beats: [{ ...PB_START, applyFoes: { cond: 'exposed', turns: 1 } }, PB_COUNT_2, PB_SAND_KNOWN, ...PB_TAIL] },
+        result: [
+          '你翻身骑了上去，两条腿夹紧。他往上一顶，脸憋得通红，没有顶动。',
+          { speaker: '灰脸', text: '你多重啊！' },
+          '他两只手全占着。你盯着他的脚尖，灰脸撩沙那一招，十二年前老佣兵教过你，先动的是脚。',
+        ],
+      },
+      {
+        text: '趁他抱着柱子，先打他三拳',
+        check: { skill: 'athletics', dc: 16, adv: "class in ['monk','fighter']", mods: [{ if: "origin == 'legion' && flag.s_oars", n: 2, why: '你哥哥在城头上替你敲鼓' }] },
+        ok: {
+          text: [
+            { speaker: '灰脸', text: '朕手占着，让你三拳。输了别哭。' },
+            '第一拳打在肋下，第二拳打在肚子上，第三拳打歪了他的金面具。三拳全是实的。',
+            '他吐出一口血沫，眼睛亮了。',
+            { speaker: '灰脸', text: '好！十几年没挨过这么好的拳头了！' },
+          ],
+          combat: { ...PILLAR_FIGHT, beats: [{ ...PB_START, dmgFoes: '3d6' }, PB_COUNT_2, PB_SAND, ...PB_TAIL] },
+        },
+        fail: {
+          text: [
+            { speaker: '灰脸', text: '朕手占着，让你三拳。输了别哭。' },
+            '前两拳像打在沙袋上。第三拳，他一低头，拿下巴把你的拳头夹住了。',
+            { speaker: '灰脸', text: '两拳半。剩下那半拳，朕还给你！' },
+          ],
+          combat: { ...PILLAR_FIGHT, beats: [{ ...PB_START, dmgFoes: '1d6' }, PB_COUNT_2, PB_SAND, ...PB_TAIL] },
+        },
+      },
+      {
+        text: '抓一把碎砖灰，用他自己那招撩他一脸', if: 'flag.sand_trick',
+        combat: { ...PILLAR_FIGHT, beats: [{ ...PB_START, applyFoes: { cond: 'blinded', turns: 1 } }, PB_COUNT_2, PB_SAND_KNOWN, ...PB_TAIL] },
+        result: [
+          '你脚尖一挑，手腕一翻，砖灰从面具的眼洞里钻了进去。老佣兵在城外黑地里叫了一声好，他一听就知道是哪一招。',
+          { speaker: '灰脸', text: '谁教你的！' },
+          { speaker: '你', text: '押过你赢的人教的。' },
+          '他闭着眼睛，乐得直抖肩膀。',
+        ],
+      },
+      {
+        text: '把身上的光收起来，跟他抢同一根柱子', tag: '神', if: 'is.god',
+        combat: { ...PILLAR_FIGHT, beats: [PB_START, PB_COUNT_2, PB_SAND, ...PB_TAIL] },
+        result: [
+          '你是唯一一个亮着的人。你把光一点一点收回皮肤里，缺口上只剩下那两支火把。',
+          '你的手重新抓住铜柱。沉的，硌手，跟十四年前一模一样。',
+          { speaker: '灰脸', text: '这才像话。来！' },
+        ],
+      },
     ],
   },
+
   rw_s_02b: {
-    id: 'rw_s_02b', title: '你是谁', art: 'ev_big_star_in_sky',
+    id: 'rw_s_02b', title: '你是谁', art: 'ev_sun_cult_priest',
     loc: '天楼 · 缺口，全黑着', date: '1096年10月31日正午，天还黑着',
-    first: ['codex elas', 'codex greyface', 'codex ninth_squad'],
-    text: ['（待写）'],
+    first: ['codex greyface', 'codex ninth_squad'],
+    text: [
+      '他一把揪住你的领子拽过来，金面具差点磕上你的鼻子。他压低了声音，这几句只说给你一个人听。',
+      { speaker: '灰脸', text: '要打死朕，行。别掀这张脸。朕戴着它死了，贾赫还是贾赫，西边乱不起来。' },
+      { speaker: '灰脸', text: '你把它掀开，他们就什么都不信了。你想好。' },
+      '沈莲还在城头上数，两百一十，两百一十一。',
+      '你想过。他戴着面具死在这里，十万人天一亮就要替太阳王报仇，天楼十二万人一个都活不成。',
+      '真皇帝贾赫没有死，他在你的城墙上种豆子，大家叫他老锄。眼前这个是戴着面具替了他二十七年的假货。你早就知道了，城外那十万人还蒙在鼓里。',
+      { if: 'flag.p_ran', text: '十四年前也是这么黑。有个人摸过来，打开你的铜铐，在你耳边说了一个字：跑。你跑了。开铐子的就是他，把你绑上去的也是他。' },
+      { if: 'flag.p_stayed', text: '十四年前也是这么黑。有个人摸过来，打开你的铜铐，在你耳边说了一个字：跑。你没有跑。开铐子的就是他，把你绑上去的也是他。' },
+      { if: 'flag.p_grabbed', text: '十四年前也是这么黑。有个人摸过来打开你的铜铐，你攥住了他的手，小指短一截。现在揪着你领子的，就是那只手。' },
+      { if: 'is.god', text: '你动一动指头，那张面具就能化成一摊金水。你把手背到了身后。这件事得他自己来。' },
+      '你把他的手从领子上掰下来，站直了。你要问的这句话，得让城上城下都听见。',
+    ],
     choices: [
-      { text: '你是谁？', goto: 'rw_s_03' },
-      { text: '洛德康的人在台下都喊你什么？', goto: 'rw_s_03' },
-      { text: '伸手去掀他的面具', tag: '胆大', goto: 'rw_s_03' },
-      { text: '问他：额头上那个字，是谁刻的？', if: 'flag.s_carved', goto: 'rw_s_03' },
+      {
+        text: '大声问他：你是谁？', goto: 'rw_s_02c',
+        result: [
+          ...ASK_TWICE,
+          '他把两只手伸到脑后，自己解开了那条皮带。金面具摔在碎砖上，当的一声。',
+          { speaker: '他', text: '埃拉斯！洛德康人！打擂台的！' },
+          '他喊得很响，嗓子都喊破了，像是憋了二十七年。',
+        ],
+      },
+      {
+        text: '大声问他：洛德康的人在台下都喊你什么？', goto: 'rw_s_02c',
+        result: [
+          ...ASK_TWICE,
+          { speaker: '他', text: '灰脸。那是挣饭吃的名字。我娘给我起的那个，叫埃拉斯。' },
+          '他解开脑后的皮带，把金面具往身后一扔，转过身，又冲着城外喊了一遍。',
+          { speaker: '他', text: '埃拉斯！听见没有！我叫埃拉斯！' },
+        ],
+      },
+      {
+        text: '伸手去掀他的面具：你自己跟他们说', tag: '胆大', goto: 'rw_s_02c',
+        result: [
+          '你的手刚碰到面具，他攥住了你的手腕，攥得骨头直响。',
+          { speaker: '他', text: '让我自己来。' },
+          '他没有说朕。你第一次听见他说“我”。',
+          '他摘下面具，看也没看就扔了，对着黑压压的城外站直了身子。',
+          { speaker: '他', text: '我叫埃拉斯！洛德康打擂台的！我不是贾赫！' },
+        ],
+      },
+      {
+        text: '大声问他：你额头上那个字，是谁刻的？', if: 'flag.s_carved', goto: 'rw_s_02c',
+        result: [
+          '九年前议事会把金面具送还给他，你抢先在里面刻了一个“跑”字。他把面具推上去，火把照着他的脑门，正中间印着一个反的“跑”。',
+          { speaker: '他', text: '你刻的！我天天想跑，天天没地方跑！' },
+          { speaker: '你', text: '现在有了。你是谁？' },
+          '他把金面具从缺口扔了出去。',
+          { speaker: '他', text: '埃拉斯！我叫埃拉斯！打擂台的！' },
+        ],
+      },
     ],
   },
+
+  /* 新添的小场景：全线的高潮，认罪，还清白，由玩家当面了结。 */
+  rw_s_02c: {
+    id: 'rw_s_02c', title: '替谁死的', art: 'ev_sun_cult_priest',
+    loc: '天楼 · 缺口', date: '1096年10月31日正午，太阳露出了一道边',
+    first: ['codex elas'],
+    text: [
+      '面具一落地，太阳就露出了一道边，光正好照在他脸上。',
+      '一张满是旧疤的老脸，塌鼻梁，缺两颗牙。十万人天天冲它喊万岁，今天第一次看见它长什么样。',
+      { speaker: '老佣兵', text: '灰脸！真是灰脸！我押过他！赢了三百个钱！' },
+      '有人跟着笑了。笑到一半，一个白胡子老兵拨开人群，走到了最前面。',
+      { speaker: '白胡子老兵', text: '那我儿子，是替谁死的？' },
+      { text: '笑声全断了。', cls: 'blow' },
+      '埃拉斯朝着他，把头低了下去。',
+      { speaker: '埃拉斯', text: '替我。二十七年前真皇帝中了毒烟，贾埃雷尔把这张脸扣在我头上。我怕死，我就戴着它，叫你儿子去死。' },
+      { if: 'flag.ask_once', text: '他又转过来看你：“你在伙房里问过我一句真话，我没肯说。今天当着他们，我全说了。”' },
+      { cls: 'reveal', text: '他当众认了三件事。泰博堡的布防图，是他卖给敌人的。他要借敌人的手杀光第九队，因为第九队看见了他的脸。卖图的罪名得有人顶，他随手一指，指的是你。' },
+      { speaker: '埃拉斯', text: '三百一十三号没有卖过图！一张纸都没有卖过！' },
+      '你为这一句话等了十四年。真听见了，你腿一软，拿手扶住了铜柱。',
+      { if: HASAN, text: '老哈桑是跟你一起编进柱营的，十四年里人人叫他们叛徒营。他扯下脖子上的号牌，砸在埃拉斯脚边。' },
+      { if: HASAN, speaker: '老哈桑', text: '这块牌子我戴了十四年！还你！' },
+      { if: NO_HASAN, text: '柱营里一个大嗓门的汉子扯下脖子上的号牌，砸在埃拉斯脚边：“叛徒营的牌子，我戴了十四年！还你！”' },
+      '柱营的人跟着扯，跟着砸，铜牌落在碎砖上，叮叮当当响成一片。',
+      '城外，白胡子老兵摘下了头盔。他是朝着你摘的。',
+      { speaker: '白胡子老兵', text: '三百一十三号，对不住。' },
+      '第二顶，第三顶，一排，十排。摘到最后，十万人全光着头。',
+      '埃拉斯站在你面前，两只手垂着，等你动手。',
+    ],
+    choices: [
+      {
+        text: '当着两边的人，一拳打在他脸上', tag: '胆大', goto: 'rw_s_03', effects: ['rep legion +1'],
+        result: [
+          '你用了十四年的力气。他坐倒在碎砖上，吐出一颗牙，自己爬起来，把另外半边脸转给你。',
+          ...KIN_PUNCH,
+          '埃拉斯抹了一把鼻血：“还有谁？排好队，我不还手。”',
+          ...MASK_ROLLS,
+        ],
+      },
+      {
+        text: '叫他跪下，给泰博堡死的三万人磕头', goto: 'rw_s_03', effects: ['rep legion +2'],
+        result: [
+          '埃拉斯二话没说，跪在碎砖上，一个一个往下磕。磕到第十个，砖上见了血。',
+          '白胡子老兵爬上缺口，揪住了他的后领。',
+          { speaker: '白胡子老兵', text: '行了。三万个，你磕到死也磕不完。你给我活着，天天记着欠我们多少！' },
+          '说完，他自己先哭了。',
+          ...MASK_ROLLS,
+        ],
+      },
+      {
+        text: '告诉他：你挑我去死，又叫我跑，两笔今天一起算', goto: 'rw_s_03', effects: ['approval yiqing +1'],
+        result: [
+          '你一肘顶在他肚子上，他弯成了虾米。',
+          { speaker: '你', text: '这一下，算罪名的。' },
+          '你又伸手把他拽直了，替他拍了拍肩膀上的砖灰。',
+          { speaker: '你', text: '这一下，算那个“跑”字的。' },
+          { speaker: '埃拉斯', text: '我挑了你，又舍不得你死。我就是这么个东西。' },
+          { if: 'party.yiqing', text: '易青在旁边看着，把已经捏好的拳头松开了：“对不住了，本来我也想打他一下。”' },
+          ...MASK_ROLLS,
+        ],
+      },
+      {
+        text: '摘下自己的号牌，挂到他脖子上：轮到你了', goto: 'rw_s_03', effects: ['rep commons +1'],
+        result: [
+          '三百一十三。铜牌让太阳晒过，让汗泡过，数字都快磨平了。你把它挂在他脖子上，拍了拍。',
+          { speaker: '你', text: '从今天起，叛徒是你。' },
+          '他拿手掂了掂那块小铜牌。',
+          { speaker: '埃拉斯', text: '比那张脸还沉。' },
+          '他把它塞进衣服里，贴着肉。城头上有人先喊了一声你的真名，然后是一整面墙的人，喊的都是：{pc}！',
+          ...MASK_ROLLS,
+        ],
+      },
+    ],
+  },
+
   rw_s_03: {
     id: 'rw_s_03', title: '前五排', art: 'ev_war_elephant',
     loc: '天楼 · 缺口内外', date: '1096年10月31日，天亮回来',
     first: ['codex jaerel', 'codex companions_guard', 'quest q_s stage 10'],
-    text: ['（待写）'],
+    text: [
+      '“前五排，一个不留。”贾埃雷尔说得很轻。三千亲卫放平了长矛，对准的是自己人的后背。',
+      '贾埃雷尔是真皇帝的大儿子，也是给埃拉斯扣上面具的人。刚才那番话，站在最前面的六千个老兵听得最清楚。他要他们马上死。',
+      { speaker: '贾埃雷尔', text: '他是谁不要紧。要紧的是那把椅子上得坐着一个贾赫。椅子一空，西边十几个王爷明天就打起来，死的不止六千。' },
+      { if: 'flag.eli_ok', speaker: '埃利扎尔', text: '哥哥！你一直都知道！你看着他们说我疯，你一个字都没说！' },
+      { if: 'flag.eli_ok', text: '贾埃雷尔没有看他弟弟。他把手放了下来。马队动了。' },
+      { if: '!flag.eli_ok', text: '他把手放了下来。马队动了。' },
+      '六千人扔了梯子就跑。后面是马，两边是壕沟，活路只有你这一条。',
+      { speaker: '沙渚城的人', text: '那是淹我们家的兵！别放！' },
+      '铜柱横在缺口上。你在这道门里守了{?flag.crossed:两年多|十年}，今天扑在门外求你开门的，是一直在打你的人。',
+      '第一个跑到柱子跟前的老兵把刀倒过来，刀柄朝着你。',
+      { speaker: '老兵', text: '三百一十三号，十四年前我站在台下喊过烧死你！我没脸进去！后面那些小的没喊过，你放他们进去！' },
+      '抬起柱子，六千个敌人就进了城，三千骑兵会踩着他们的脚后跟一起冲进来。不抬，他们就在你脚下让马踩死。',
+      { if: 'flag.s_teren && !flag.teren_dead', text: '泰伦抱着他那口铁箱跳上断墙，箱底朝天一翻，二十几年的军令撒了亲卫一头一脸。' },
+      { if: 'flag.s_teren && !flag.teren_dead', speaker: '泰伦', text: '1069年起，灭口的令全是他下的！张张我都留着底！你们将就着看！' },
+      { if: 'is.god', text: '你看了那边一眼。三千支长矛一起弯了下去，像晒蔫的麦子。亲卫扔了矛，咬着牙拔出了刀。' },
+    ],
     choices: [
-      { text: '把铜柱抬起来，放他们进来', combat: CAVALRY_FIGHT },
-      { text: '埃拉斯要一个人出去挡骑兵，松开手，让他去', effects: ['flag elas_dead'], combat: { ...CAVALRY_FIGHT, enemies: [{ id: 's1082_jaher_guard', n: 2 }] } },
-      { text: '攥住他不让去，朝亲卫喊：下一个就是你们！', check: { skill: 'persuasion', dc: 16 },
-        ok: { text: ['（待写）'], combat: { ...CAVALRY_FIGHT, enemies: [{ id: 's1082_jaher_guard', n: 2 }] } },
-        fail: { text: ['（待写）'], effects: ['damage 2d6'], combat: CAVALRY_FIGHT } },
-      { text: '等老兵进完，叫柱营抱着铜柱横着推出去', if: 'flag.s_camp_free',
-        combat: { ...CAVALRY_FIGHT, beats: [{ when: 'round 1', text: ['头三匹马撞在柱子上，骑手从你们头顶飞过去，摔进了城里。'], applyFoes: { cond: 'prone', turns: 1 } }, { when: 'round 2', text: ['古盾往地上一杵，白光推了出去，马全惊了。', { speaker: '多伦多尔', text: '谁教你们骑马踩自己人的！' }], applyFoes: { cond: 'blinded', turns: 1 } }, { when: 'foe 50%', text: ['贾埃雷尔拿刀柄在盾上敲了三下。箭落下来，连他自己的骑兵一起射。'], dmgFoes: '2d6', dmgParty: '2d6' }] } },
+      {
+        text: '把铜柱抬起来，放他们进来', combat: CAVALRY_FIGHT, effects: ['rep legion +1'],
+        result: [
+          '你的肩膀先顶了上去，两边的人跟着顶。铜柱离地三尺，六千人猫着腰从下面钻过去，进一个，扔下一把刀。',
+          '沙渚城的人攥着菜刀站在两边。一个抱着空鸟笼的女人，家让这些人放水淹了。她瞪着他们看了很久，往旁边让了一步。',
+          '菜刀一把一把垂了下去。埃拉斯一手拎一个跑不动的老兵，往城里扔。',
+          { speaker: '埃拉斯', text: '三百一十三号！你这门开得好！' },
+          '最后几百人还在外面，马到了。',
+        ],
+      },
+      {
+        text: '埃拉斯要一个人出去挡骑兵，松开手，让他去', effects: ['flag elas_dead'],
+        combat: { ...CAVALRY_FIGHT, enemies: [{ id: 's1082_jaher_guard', n: 2 }] },
+        result: [
+          { speaker: '埃拉斯', text: '我替别人活了二十七年。让我自己干一件事。' },
+          '你松开了他的袖子。他扛起一根撞城门的木头，一个人走进了马群。',
+          '木头抡一圈，倒三匹马。抡到第四圈，六千人已经全挤到了柱子跟前，一个接一个往里钻。',
+          '等你冲到他身边，他坐在地上，身上插着七支箭，还在点数。',
+          { speaker: '埃拉斯', text: '十一匹。早上城头上也是十一个。巧了。' },
+          { speaker: '埃拉斯', text: '碑上别写贾赫。写埃拉斯。' },
+          { text: '他没有再说话。', cls: 'blow' },
+          '亲卫的马打着响鼻绕开他，抽多少鞭子，都没有一匹肯从他身边踩过去。',
+        ],
+      },
+      {
+        text: '攥住他不让去，朝亲卫喊：下一个就是你们！',
+        check: { skill: 'persuasion', dc: 16, alt: ['intimidation'], mods: [{ if: 'flag.s_teren && !flag.teren_dead', n: 2, why: '泰伦撒出来的灭口令，他们手里就攥着一张' }, { if: 'flag.eli_ok', n: 1, why: '埃利扎尔喊的话，他们也听见了' }] },
+        ok: {
+          text: [
+            '埃拉斯要一个人冲出去，你死死攥住他的胳膊，冲着三千匹马喊。',
+            { speaker: '你', text: '你们也听见了！他杀完前五排，下一个就是你们！' },
+            '马队里静了一下。有人回过头去看贾埃雷尔，等他说一句不会。',
+            { text: '他没有说。', cls: 'blow' },
+            '八百匹马停在了原地。你转身去抬铜柱，六千人从柱子下面钻了进来。剩下的亲卫红着眼睛冲了上来。',
+          ],
+          combat: { ...CAVALRY_FIGHT, enemies: [{ id: 's1082_jaher_guard', n: 2 }] },
+        },
+        fail: {
+          effects: ['damage 2d6'],
+          text: [
+            '埃拉斯要一个人冲出去，你死死攥住他的胳膊，冲着三千匹马喊。',
+            { speaker: '你', text: '你们也听见了！他杀完前五排，下一个就是你们！' },
+            { speaker: '贾埃雷尔', text: '他们知道。他们不怕。' },
+            '一支箭擦着你的肩膀飞过去，带走一块肉。埃拉斯骂了一句，反过来把你拽到铜柱后面，两个人一起把柱子抬了起来。六千人钻进来的时候，马已经到了。',
+          ],
+          combat: CAVALRY_FIGHT,
+        },
+      },
+      {
+        text: '等老兵进完，叫柱营抱着铜柱横着推出去', if: 'flag.s_camp_free',
+        combat: {
+          ...CAVALRY_FIGHT,
+          beats: [
+            { when: 'round 1', text: ['最前面三匹马撞在柱子上，骑手从你们头顶飞过去，摔进了城里。沙渚城的人拿锅盖把他们扣住了。'], applyFoes: { cond: 'prone', turns: 1 } },
+            CB_LIGHT,
+            CB_ARROWS,
+          ],
+        },
+        result: [
+          '柱营把铜柱高高举过头顶，六千人从他们胳膊下面跑进了城。',
+          { if: HASAN, speaker: '老哈桑', text: '抬了它十四年！今天该它干活了！' },
+          { if: NO_HASAN, speaker: '新三百一十三号', text: '抬了它十四年！今天该它干活了！' },
+          '最后一个老兵刚进来，三百来号人把柱子放到腰间，喊着号子，迎着马跑了出去。',
+        ],
+      },
     ],
   },
+
   rw_s_04: {
     id: 'rw_s_04', title: '全军向西', art: 'ev_fat_loot',
     loc: '天楼 · 城头上', date: '1096年10月31日傍晚',
     first: ['level 10', 'rest short', 'codex pillar_camp'],
-    text: ['（待写）'],
+    text: [
+      '“皇帝是假的，那欠我们十四年的饷，是不是也是假的？”城外一个伙头兵扯着嗓子问，十万人都听见了。',
+      '能回答他的人正站在缺口外面。贾埃雷尔看着扛锄头的父亲，看了很久。',
+      { speaker: '贾埃雷尔', text: '您活着。那我这些年替您杀的人，算什么？' },
+      '老锄张了张嘴，答不上来。贾埃雷尔把刀留在地上，带着两千亲卫掉头往西走了。',
+      { speaker: '老锄', text: '泥猴儿，带他们回家。' },
+      '泥猴儿是真皇帝给多伦多尔起的小名，台上那个假的从来叫不出来。多伦多尔抹了一把脸，冲着十万人吼。',
+      { speaker: '多伦多尔', text: '全军向西！' },
+      { text: '没有一个人动。', cls: 'blow' },
+      { speaker: '伙头兵', text: '往西喝风啊？打了十四年，一文钱都没见着！' },
+      '有人伸手指着缺口里面：“城里有！”十万把刀又举了起来。没有皇帝，没有将军，十万个饿着肚子讨工钱的人，朝着三十步宽的缺口走了过来。',
+      '刚进城的六千老兵手拉着手堵在那里，堵不住。',
+      '你守到最后，要抢这座城的是一群讨工钱的。你忽然想起了一样东西。',
+      '两年半以前，沙渚城发大水，议事会的六十条船装满银子，扔下八千人自己跑了。你追上去，把船赶回来接人，银子全倒进了河里。就在西边那个河湾。',
+      { text: '你笑出了声。', cls: 'blow' },
+      '当年带头划走那六十条船的，是议事会里管盐的那个。你把他锁在垛口上。他已经猜到你要说什么了，脸都绿了。',
+      { speaker: '管盐的', text: '不行！那是我的！全是我的！放箭！射他们啊！' },
+      '城头上的弓弩手一个都没动，全在憋着笑。',
+    ],
     choices: [
-      { text: '朝十万人喊：银子沉在歪脖子柳树下面，谁捞着归谁！', goto: 'rw_s_05' },
-      { text: '把管盐的从垛口上解下来：你自己说，银子在哪里', goto: 'rw_s_05', effects: ['rep commons +1'] },
-      { text: '定一条规矩：领银子以前，先报一个死了的兄弟的名字', goto: 'rw_s_05', effects: ['flag s_names'] },
-      { text: '叫多伦多尔带工兵把河湾截断，银子平分', goto: 'rw_s_05' },
-      { text: '伸手捞出六十船银子，码在西边十里外：自己去拿', tag: '神', if: 'is.god', goto: 'rw_s_05' },
+      {
+        text: '朝十万人喊：银子沉在歪脖子柳树下面，谁捞着归谁！', goto: 'rw_s_05',
+        result: [
+          { speaker: '你', text: '六十船银子！西边河湾，歪脖子柳树下面！谁捞着归谁！' },
+          '城外静了一下。',
+          { speaker: '伙头兵', text: '穿着盔甲怎么下水？' },
+          { speaker: '你', text: '那就脱了！' },
+          '哗啦一声，十万人一起脱盔甲，响得像山塌了。跑得最快的那几个，已经没影了。',
+          ...GO_WEST,
+        ],
+      },
+      {
+        text: '把管盐的从垛口上解下来：你自己说，银子在哪里', goto: 'rw_s_05', effects: ['rep commons +1'],
+        result: [
+          '易青把手搭在他肩膀上，还没使劲，他就开始哭。说一个字，哭一声。',
+          { speaker: '管盐的', text: '西边……河湾……歪脖子柳树……往南……三丈……' },
+          '十万人屏着气听，听圣旨都没有这么认真过。他刚说完“三丈”，城外已经跑空了一半。',
+          { speaker: '管盐的', text: '给我留一船啊！就一船！' },
+          ...GO_WEST,
+        ],
+      },
+      {
+        text: '定一条规矩：领银子以前，先报一个死了的兄弟的名字', goto: 'rw_s_05', effects: ['flag s_names'],
+        result: [
+          { speaker: '你', text: '河里有六十船银子，够分！活人领一份，替死了的兄弟再领一份！先把他的名字报给我！' },
+          '他们排着队走过门洞，走了三天三夜。坐在桌子后面记名字的，是沙渚城的人。',
+          '报到第二天夜里，报的人在哭，记的人也在哭。有一个报不下去了，记名字的女人把自己那碗水推给了他。',
+          '名字记满了十四本。你把它们锁进了从前放雇契的那只箱子。',
+          ...GO_WEST,
+        ],
+      },
+      {
+        text: '叫多伦多尔带工兵把河湾截断，银子平分', goto: 'rw_s_05', effects: ['rep legion +1'],
+        result: [
+          { speaker: '多伦多尔', text: '拆坝我会，筑坝我也会。谁敢抢，我把谁砌进去。' },
+          '他干了三天。河湾见了底，银子白花花铺了半里地。十万人排队领钱，一个都没有淹死。',
+          '分完了，他带着两百个工兵留了下来，说沙渚城是他淹的，他去修。',
+          ...GO_WEST,
+        ],
+      },
+      {
+        text: '伸手捞出六十船银子，码在西边十里外：自己去拿', tag: '神', if: 'is.god', goto: 'rw_s_05',
+        result: [
+          '你弯下腰，把手伸进护城河，在十里外的河湾里摸了摸。',
+          '六十船银子哗啦啦立在了西边的大路上，码得整整齐齐，让晚霞一照，晃得人睁不开眼。你顺手把那条压在最下面的咸鱼也捞了出来，扔给了管盐的。',
+          { speaker: '你', text: '你的，拿好。' },
+          '十万人跑了起来，地都在抖。',
+          ...GO_WEST,
+        ],
+      },
     ],
   },
+
   rw_s_05: {
-    id: 'rw_s_05', title: '第三道壕', art: 'ev_cave',
+    id: 'rw_s_05', title: '第三道壕', art: 'ev_oni_fortress',
     loc: '江右关 · 第三道壕', date: '1097年春，半夜',
     first: ['rest long', 'codex luo_heng', 'codex guan_chao', 'quest q_s stage 11'],
-    text: ['（待写）'],
+    text: [
+      '半夜，贾埃雷尔提着灯笼，拿着一把尺子，自己下到了第三道壕里。你就趴在他脚边的泥里。',
+      '他占着江右关，等入夏西边的兵来。兵一到，天楼城外又是十万人。你不许有这个夏天。',
+      '可你只带得动四十个人摸到关下，拿头也撞不开那扇门。于是傍晚，你往关里射了一封信。',
+      { cls: 'letter', text: '第三道壕浅了两尺。明早我打这里。' },
+      { if: '!flag.crossed', text: '这句话是抄来的。当年多伦多尔打这道关，就给你写过这么一封信。守将骆衡说是诈，你不信他，半夜带人去挖，那两尺里埋着一百二十个他瞒着没报的死囚。你抬出死人，连夜挖深了。' },
+      { if: 'flag.crossed', text: '信是多伦多尔口述的，你写。他当年打这道关，就给守将写过这么一封。他嫌你字丑，逼着你抄了三遍。' },
+      '军团占了关，把壕填平了又重挖。你昨夜躺在壕底，拿自己的身子量过，还是浅了两尺。',
+      '守将说是诈。贾埃雷尔问满屋子的将军，第三道壕到底有多深。没有一个人量过。',
+      '这个人杀了谁都要记在册子上，错一个数就睡不着。你赌他今晚会自己来量。他来了。',
+      '他把尺子一直插到底，凑近灯笼看了两遍。',
+      { speaker: '贾埃雷尔', text: '两尺。真的浅了两尺。' },
+      { if: 'is.god', text: '你好心替他把灯笼举高了一点，让他量得准。他这才低下头，看见了你的手。' },
+      { if: '!is.god', text: '他弯腰去擦尺子上的泥，跟泥里的一双眼睛对上了。' },
+      '他没有跑。他把灯笼举过头顶，晃了三下。',
+      { speaker: '贾埃雷尔', text: '我算到您可能在这里。关门一开，出来的是两百重骑。您带了几个人？' },
+      '关门轰隆隆开了，吊桥往下落，守将带着重骑冲出来救他。他拿自己当饵，钓的是你。',
+      { text: '你钓的是那扇门。', cls: 'blow' },
+      '四千天楼守军趴在三里外的麦地里，就等关门一响。他们跑到这里，还要一炷香。',
+      { if: 'party.yiqing', text: '易青从泥里坐了起来，咔，咔，先把贾埃雷尔的两条胳膊卸脱了臼：“对不住了。您坐着看。”' },
+    ],
     choices: [
-      { text: '从泥里站起来，攥住他那把尺子：我写信从来不骗人', combat: JIANGYOU_FIGHT },
-      { text: '叫骆衡拿床弩射断吊桥的铁链', combat: { ...JIANGYOU_FIGHT, enemies: [{ id: 's1082_warden', n: 1 }, { id: 's1082_jaher_guard', n: 1 }] } },
-      { text: '按着他蹲在壕底，等重骑冲到跟前才喊：这里浅！', check: { skill: 'intimidation', dc: 16, alt: ['performance'] },
-        ok: { text: ['（待写）'], combat: { ...JIANGYOU_FIGHT, beats: [{ when: 'round 1', text: ['头一匹马栽进了自己家的壕沟，后面的摔成一堆。'], applyFoes: { cond: 'prone', turns: 1 } }, { when: 'round 3', text: ['四千守军到了。没有人看你们一眼，他们直接冲进了开着的关门。'], dmgFoes: '3d6' }, { when: 'foe:s1082_warden 50%', text: ['他的马死了。他站到死马背上接着打。', { speaker: '江右守将', text: '我不下马！' }], applyFoes: { cond: 'emboldened', turns: 1 } }] } },
-        fail: { text: ['（待写）'], effects: ['damage 2d6'], combat: JIANGYOU_FIGHT } },
-      { text: '请傲山的剑客夜里先上墙', tag: '山门', if: 'flag.duel_won || flag.duel_deal',
-        combat: { ...JIANGYOU_FIGHT, beats: [{ when: 'round 1', text: ['关墙上的灯笼一盏一盏灭了。傲山的剑客从灯影里跳下来，拍了拍手。'], applyFoes: { cond: 'dazed', turns: 1 } }, { when: 'round 3', text: ['四千守军到了。没有人看你们一眼，他们直接冲进了开着的关门。'], dmgFoes: '3d6' }, { when: 'foe:s1082_warden 50%', text: ['他的马死了。他站到死马背上接着打。', { speaker: '江右守将', text: '我不下马！' }], applyFoes: { cond: 'emboldened', turns: 1 } }] } },
+      {
+        text: '从泥里站起来，攥住他那把尺子：我写信从来不骗人', combat: JIANGYOU_FIGHT,
+        result: [
+          '你满身是泥站了起来，把尺子从他手里抽走。',
+          { speaker: '贾埃雷尔', text: '守将报上来的是一丈八。他骗了我。' },
+          { speaker: '你', text: '他没骗你，他也没量过。' },
+          '贾埃雷尔闭上了眼睛。这比有人骗他更难受。',
+        ],
+      },
+      {
+        text: '叫{?flag.x_from_k && !flag.luo_alive:水门的老弩手|骆衡}拿床弩射断吊桥的铁链',
+        combat: { ...JIANGYOU_FIGHT, enemies: [{ id: 's1082_warden', n: 1 }, { id: 's1082_jaher_guard', n: 1 }] },
+        result: [
+          { if: '!flag.x_from_k || flag.luo_alive', text: '骆衡从前是这道关的守将，丢关的时候断了一条腿。他坐在一把破椅子上，让人抬到壕边，拐杖往前一指。' },
+          { if: '!flag.x_from_k || flag.luo_alive', speaker: '骆衡', text: '这关我守了二十年，哪里软我知道！左边那根链子，放！' },
+          { if: 'flag.x_from_k && !flag.luo_alive', text: '骆衡死在江右以后，他的床弩传给了水门的一个老弩手。老弩手摸了摸弩臂，对着上面的旧名字说了一句：“老将军，左边那根链子，对吧？”' },
+          '嘣的一声，铁链断了，吊桥歪着砸进土里。桥收不回去，门也就关不上了。冲在前面的重骑连人带马掉进了河里。',
+        ],
+      },
+      {
+        text: '按着他蹲在壕底，等重骑冲到跟前才喊：这里浅！', tag: '胆大',
+        check: { skill: 'intimidation', dc: 16, alt: ['performance'], mods: [{ if: 'item.s1082_letters', n: 2, why: '那几封箭书你读了几十遍，知道哪一段最浅' }] },
+        ok: {
+          text: [
+            '你按着贾埃雷尔的脑袋蹲着，听马蹄越来越近，近得泥水都从壕壁上往下掉。',
+            { speaker: '你', text: '这里浅！' },
+            '守将一愣，猛地勒马。他身后的人没有勒住，一匹接一匹，全栽进了他们自己家的壕沟。',
+          ],
+          combat: {
+            ...JIANGYOU_FIGHT,
+            beats: [{ when: 'round 1', text: ['最前面那匹马栽进壕里，后面的摔成了一堆。守将从泥里爬起来，满嘴是土。'], applyFoes: { cond: 'prone', turns: 1 } }, JB_FOUR_K, JB_HORSE],
+          },
+        },
+        fail: {
+          effects: ['damage 2d6'],
+          text: [
+            '你按着贾埃雷尔的脑袋蹲着，听马蹄越来越近。你喊早了。',
+            '马从你头顶上跳了过去，蹄子在你背上点了一下，在壕那边兜了个圈，又冲了回来。',
+            { speaker: '贾埃雷尔', text: '您早喊了三步。' },
+          ],
+          combat: JIANGYOU_FIGHT,
+        },
+      },
+      {
+        text: '请傲山的剑客夜里先上墙', tag: '山门', if: 'flag.duel_won || flag.duel_deal',
+        combat: {
+          ...JIANGYOU_FIGHT,
+          beats: [{ when: 'round 1', text: ['关墙上的灯笼一盏一盏灭了。傲山的剑客从墙头跳下来，拍了拍手，像是刚干完一点家务。'], applyFoes: { cond: 'dazed', turns: 1 } }, JB_FOUR_K, JB_HORSE],
+        },
+        result: [
+          '贾埃雷尔晃灯笼的时候，墙上有人也晃了晃灯笼，回了他一个信号。',
+          '他松了一口气。然后那盏灯灭了，关墙上有人冲你喊了一嗓子。是傲山的首席剑客，当年皇帝逼你们俩在石梁上决斗。',
+          { speaker: '傲山首席', text: '当年石梁上你没要我的命，今天还你！' },
+        ],
+      },
     ],
   },
+
   rw_s_06: {
-    id: 'rw_s_06', title: '总得有个名字', art: 'ev_piety',
+    id: 'rw_s_06', title: '总得有个名字', art: 'ev_high_temple_city',
     loc: '天楼 · 城门口的日刑柱', date: '1097年夏，快到正午',
     first: ['codex sun_pillar', 'quest q_s stage 12'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.x_rw_s_06', text: '你带着打赢的兵回到天楼，城门口立着那根铜柱，柱上绑着沈莲，四十面铜盾已经举了起来。' },
+      { if: '!flag.x_rw_s_06', text: '沈莲，造船的沈莲，去年天黑的时候趴在城头上，替你数到嗓子出血的那个人。' },
+      { if: '!flag.x_rw_s_06', text: '管盐的穿着一身新袍子，站在柱子旁边念罪状。你走的时候他还锁着。议事会怕他把别人供出来，趁你打仗把他放了。' },
+      { if: '!flag.x_rw_s_06', speaker: '管盐的', text: '1069年雇刺客毒害贾赫，雇契上的经手人，是沈记船坊沈老四！老子死了，女儿顶！' },
+      { if: '!flag.x_rw_s_06', speaker: '台下的人', text: '烧死她！烧死她！' },
+      { if: '!flag.x_rw_s_06', text: '贾埃雷尔说过，交出当年雇刺客的人，他就签字停战。台下几万人只想明天就太平，谁顶都行。' },
+      { if: '!flag.x_rw_s_06 && flag.s_read', text: '那张雇契你早就在城里念过，人人都知道是议事会出的钱。如今他们改了口，说是沈老四偷了城印，一个人干的。' },
+      { if: '!flag.x_rw_s_06', text: '离正午只剩一炷香。今天，天不会黑。' },
+      { if: '!flag.x_rw_s_06', text: '管盐的看见你，不慌不忙凑了过来，嘴里一股好酒味。' },
+      { if: '!flag.x_rw_s_06', speaker: '管盐的', text: '将就一下。仗打完了，总得有个名字交出去。' },
+      { if: '!flag.x_rw_s_06', text: '总得有个名字。十五年前，绑在这根柱子上的是你。他们挑中你的时候，说的就是这一句。' },
+      { if: '!flag.x_rw_s_06', speaker: '沈莲', text: '别看我！看那张纸！墨还没干呢！' },
+      { if: '!flag.x_rw_s_06', text: '你一把抢过罪状。别的字早就干透了，“沈莲”两个字一抹一手黑。纸上有刀刮过的印子，对着太阳看，刮掉的是“议事会”三个字。' },
+      { if: '!flag.x_rw_s_06 && party.yiqing', text: '易青拦在盾阵前面。四十个举盾的，她已经卸脱臼了六个，一个一个道歉：“对不住了。对不住了。”' },
+      { if: '!flag.x_rw_s_06 && flag.guan_gone', text: '离队好几年的关潮回来了。他站在人堆后面，弩端得很平，箭头对着管盐的，只等你一句话。' },
+      { if: '!flag.x_rw_s_06 && !flag.elas_dead', speaker: '埃拉斯', text: '挑人顶罪，这个我在行。你们挑得太差了！' },
+      { if: '!flag.x_rw_s_06 && !flag.elas_dead', text: '他端着一碗面站在最后一排，这一嗓子把半个城门口的人都喊得回过了头。' },
+      { if: '!flag.x_rw_s_06 && is.god', text: '你看了一眼，沈莲手上的铜铐就松了一扣。她瞪你：“别！先让他们看明白！”你把另外一扣留住了。' },
+
+      { if: 'flag.x_rw_s_06', text: '沈莲的铐子空了，还挂在柱子上晃。管盐的把新袍子一撩，往人堆里钻，让几万人推了回来，一直推到铜柱跟前。' },
+      { if: 'flag.x_rw_s_06', text: '轮到他了。', cls: 'blow' },
+      { if: 'flag.x_rw_s_06', speaker: '管盐的', text: '三万两是大家凑的！十二个人都点了头！凭什么只问我！' },
+      { if: 'flag.x_rw_s_06', speaker: '沈莲', text: '银子是我爹送去的，这个我认。主意是谁出的，你今天说！' },
+      { if: 'flag.x_rw_s_06 && flag.s_told_roof', speaker: '举盾的沙渚城人', text: '大水那夜，满城只有你没有骗我们。你说绑谁，我们绑谁！' },
+      { if: 'flag.x_rw_s_06 && flag.s_letter_out', speaker: '举盾的沙渚城人', text: '他们扔下我们跑的那封信，是你念给我们听的！第一个签名的就是他！' },
+      { if: 'flag.x_rw_s_06 && flag.s_lied_roof', speaker: '举盾的沙渚城人', text: '大水那夜你骗我们，说船在路上。后来你真把船追回来了。他呢？船就是他划走的！' },
+      { if: 'flag.x_rw_s_06', text: '贾埃雷尔站在城门洞里，身边只带了两个人。他要的人就在这里，他等着看你怎么交。' },
+      { if: 'flag.x_rw_s_06', text: '管盐的抱住你的腿，新袍子湿了一大片：“盐场分你一半！一大半！”' },
+    ],
     choices: [
-      { text: '拿自己的胸口挡在她前面：要照，照我', tag: '胆大', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06', 'damage 2d6'] },
-      { text: '问管盐的：雇契上写的是1069年，那年沈莲几岁？', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06'] },
-      { text: '把雇契按在柱子上，叫郑雍来认印', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06'] },
-      { text: '告诉全城：这张纸在我箱子里锁了好几年，连我一起绑', if: '!flag.x_rw_s_06 && flag.s_kept', once: true,
-        effects: ['flag x_rw_s_06', 'approval shenlian +2'] },
-      { text: '把管盐的绑上去，照一百下，再放下来', if: 'flag.x_rw_s_06', goto: 'rw_s_end' },
-      { text: '把他交给贾埃雷尔：1069年下令灭口的人，你也交出来', if: 'flag.x_rw_s_06', goto: 'rw_s_end' },
-      { text: '罚他去沙渚城挖淤泥，挖到最后一户人家住回去', if: 'flag.x_rw_s_06', goto: 'rw_s_end' },
-      { text: '让全城投票，这十二把椅子还要不要', if: 'flag.x_rw_s_06', goto: 'rw_s_end', effects: ['rep commons +1'] },
+      {
+        text: '拿自己的胸口挡在她前面：要照，照我', tag: '胆大', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06', 'damage 2d6', 'approval shenlian +2'],
+        result: [
+          '你扯开衣襟，背靠着沈莲站定。四十道光落在你胸口那道太阳形状的疤上，滋的一声，一股焦味。',
+          { speaker: '你', text: '照啊！这块地方熟！' },
+          '举盾的一大半是沙渚城的人，是你从大水里接回来的。第一面盾放下了，接着是第二面，第三面。',
+          '最后一面盾转了个方向，把光照在管盐的脸上：“大水那夜，船是你划走的。”',
+          ...FREE_LIAN,
+        ],
+      },
+      {
+        text: '问管盐的：雇契上写的是1069年，那年沈莲几岁？', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06', 'rep commons +1'],
+        result: [
+          { speaker: '管盐的', text: '她……这个……她那时候也不小了……' },
+          { speaker: '沈莲', text: '九岁！我帮我爹数过那箱银子！数到一千，我就睡着了！' },
+          '台下有个卖鱼的先笑了。笑声一排一排传到后面，传到最后，喊烧死她的那几个人自己把嘴捂上了。',
+          { speaker: '卖鱼的', text: '九岁！我家老三也九岁！你把他也绑上去得了！' },
+          ...FREE_LIAN,
+        ],
+      },
+      {
+        text: '把雇契按在柱子上，叫郑雍来认印', if: '!flag.x_rw_s_06', once: true, effects: ['flag x_rw_s_06', 'rep commons +1'],
+        result: [
+          '给天楼掌印的胖太监郑雍从人堆里往外挤，蜜饯撒了一路。管盐的冲他使眼色，眼睛都快眨瞎了。',
+          { speaker: '郑雍', text: '印是我盖的！那年我二十四！他跟我说是买盐！' },
+          { speaker: '郑雍', text: '十二个人都点了头！钱是他收的！我怕了二十八年，我不怕了！嗝！' },
+          '他说完一屁股坐在地上，自己先哭了。台下没有人笑他。',
+          ...FREE_LIAN,
+        ],
+      },
+      {
+        text: '告诉全城：这张纸在我箱子里锁了好几年，连我一起绑', if: '!flag.x_rw_s_06 && flag.s_kept', once: true,
+        effects: ['flag x_rw_s_06', 'approval shenlian +2'],
+        result: [
+          '你走上去，把自己的左手铐在沈莲的右手旁边，咔嗒一声。',
+          { speaker: '你', text: '我早知道是议事会雇的人，怕你们心散，没敢说。瞒着你们的是我，要绑，绑两个！' },
+          '台下一下子静了。一个沙渚城的老汉走上来，拿过钥匙，先开了你的铐子。',
+          { speaker: '老汉', text: '大水那夜你回来接过我。下来。' },
+          ...FREE_LIAN,
+        ],
+      },
+      {
+        text: '把管盐的绑上去，照一百下，再放下来', tag: '狠', if: 'flag.x_rw_s_06', goto: 'rw_s_end',
+        result: [
+          '四十面盾重新举起来，这次没有人发抖。照到第十下，他就全招了。',
+          { speaker: '管盐的', text: '主意是我出的！我怕贾赫打过来抢我的盐场！是我！是我骗郑雍盖的印！' },
+          '数到一百，你叫停。柱子上解下来的人，胸口多了一道太阳形状的疤，跟你那道一模一样。往后每年天一热，他就满城躲着人挠。',
+          ...SIGN,
+        ],
+      },
+      {
+        text: '把他交给贾埃雷尔：1069年下令灭口的人，你也交出来', if: 'flag.x_rw_s_06', goto: 'rw_s_end', effects: ['rep river +1'],
+        result: [
+          { speaker: '你', text: '雇刺客的，在这里。抬担架的，摆渡的，四十条船上的人，是谁下令灭的口？你也交出来。' },
+          '贾埃雷尔低下头，看着自己的两只手。',
+          { speaker: '贾埃雷尔', text: '那个人是我。' },
+          '他把管盐的推了回来，没有脸再要。沈莲把人领去了船坞，叫他刨木头。他刨了一辈子，没有刨直过一块。',
+          ...SIGN,
+        ],
+      },
+      {
+        text: '罚他去沙渚城挖淤泥，挖到最后一户人家住回去', if: 'flag.x_rw_s_06', goto: 'rw_s_end', effects: ['rep commons +1'],
+        result: [
+          '当天下午他就到了沙渚城，有生以来第一次拿铁锹，拿反了。',
+          '教他怎么拿的，是一个从屋顶上活下来的孩子。那夜他划走的船里，本来有一条是接这孩子的。',
+          { speaker: '孩子', text: '反了。这头朝下。你怎么连这个都不会？' },
+          '他一边挖一边哭。挖了三年，手上全是茧子，后来不哭了。',
+          ...SIGN,
+        ],
+      },
+      {
+        text: '让全城投票，议事会这十二把椅子还要不要', tag: '胆大', if: 'flag.x_rw_s_06', goto: 'rw_s_end', effects: ['rep commons +1'],
+        result: [
+          '十二把椅子抬到了城门口，一人一颗豆子，想留谁就放在谁的椅子上。投了一整天，只有一把椅子上有豆子，堆得都坐不下人了，是郑雍的。',
+          { speaker: '郑雍', text: '我什么都不会……嗝……我就会盖印……' },
+          { speaker: '卖鱼的', text: '会盖印就行！下次盖以前，先念给我们听听！' },
+          '另外十一把椅子当天就劈了烧火。管盐的去盐场替人晒盐，一天三个钱。',
+          ...SIGN,
+        ],
+      },
     ],
   },
+
   rw_s_end: {
-    id: 'rw_s_end', title: '东海止兵', art: 'ev_diverse_court',
+    id: 'rw_s_end', title: '东海止兵', art: 'ev_far_and_wide',
     loc: '天楼 · 江右关 · 千爪林', date: '1097年以后',
     first: [
       'quest q_s done',
@@ -241,73 +1063,410 @@ export const SCENES = {
       'codex rewritten_victory',
     ],
     enter: ['flag rw_won', 'flag rw_s_won', 'flag know_chu'],
-    text: ['（待写）'],
+    text: [
+      '天楼没有陷落。这六个字后来刻在东门上，刻字的石匠嫌太短，问你要不要多写几句。你说不用了，凡是有人看见这六个字，就会去问为什么，那时候再讲给他听。',
+      '城里人要给你立像。你叫他们先把沙渚城的屋顶修好。屋顶修了三年，修完以后没有人再提立像的事，倒是每家每户过年都给你留一碗饭。',
+      '1097年起，城外那座兵器山铸了三年的锅。每只锅的锅底都有编号，一到三百一十三号归柱营。',
+      { if: 'flag.s_names', text: '那十四本册子上的名字，也一个一个刻进了锅底。十二万人天天端着那些名字吃饭，洗锅的时候都轻一点。' },
+      { if: '!flag.elas_dead', text: '埃拉斯领了第一口锅，在城门口支了个面摊，锅盖是那张让马踩扁的金面具。有一年来了个客人，脸包得严严实实，收了摊还不走。埃拉斯认出是贾埃雷尔，往他碗里多打了一个蛋：“儿子不收钱。”' },
+      { if: 'flag.elas_dead', text: '第一口锅的锅底刻的是埃拉斯三个字，下面一行小字：洛德康人，打擂台的。有一年来了个客人，脸包得严严实实，对着那口锅吃了一碗面，留下一床白布。那是贾埃雷尔。' },
+      '1100年，江右关的壕沟一直保持深出两尺。多伦多尔每年来量一次，量完就跟骆衡下棋，为了一颗棋子吵了十年。{?flag.x_from_k && !flag.luo_alive:骆衡的棋子是对着他的牌位摆的，多伦多尔说他死了还耍赖。|他在关外收了二十个徒弟，一半是烟州人。}',
+      '1127年，贾埃雷尔在布拉桑当了皇帝，瘦，睡不好。刺客的头目来天楼打听，有没有人想出钱买他的命。你把那张三万两的雇契拿给他们看，告诉他们这一单打了多少年仗。他们把刀留下，走了。',
+      '1137年，郑雍死了。他当年吞进肚子的城印总算拿了出来，盖上去，还是歪的。那根铜柱立在议事会门口，写着三百一十三。谁在里面喊要打仗，满屋子的人就一齐去看门口那根柱子，他自己会坐下。',
+      { if: "origin == 'legion'", text: '你和哥哥回了泰博河，把断掉的桥重新搭了起来。第九队一百个人的名字刻在桥板上，三块一组。过桥的人都会放轻脚步，你哥哥说不用，他们以前走路比这响多了。' },
+      { if: "origin == 'xia'", text: '溪梁院重新开了门，你父亲的木牌挂在正堂，写的是：抬担架，抬到最后。教到第三代，先生上课第一句还是对不住了。' },
+      { if: "origin == 'river'", text: '榕湾渡重新有了四十条船，领头那条叫三百一十三。你撑着它过北汊，水还是那么急，再也没有人在岸上数到十。' },
+      { if: 'party.yiqing', text: '易青收的第一个徒弟，后来当了掌院。她自己八十岁那年还能一把卸了小偷的胳膊，卸完了，亲自给他熬骨头汤。' },
+      '沈莲有了自己的船坞。她造的每条船上，水门图都贴在一进舱就看得见的地方，谁都能看。她给第一条船起名叫“不跑”。',
+      { if: '!flag.guan_dead', text: '关潮给箭起名字，起着起着没有仗可打了。他改行给城里新生的孩子起名，有一条街的孩子全叫同一个名字，因为他那天喝多了。' },
+      { if: 'flag.guan_dead', text: '水门弩队每天换岗，都要抬头念一声关潮。他剩下的那盒箭没有人用，每一支都还有名字。' },
+      '维利斯把背了一辈子的旧担架洗干净，挂在千爪林那块碑前面。他当年半路扔下的那一程，算是抬完了。',
+      { if: 'is.longlived || is.god', text: '1444年，烟河十一城为了一船咸鱼，又在议事会吵到了半夜。你坐在最后一排听着，没有人认得你。吵完了，粮船还是按时开了出去。你数了数，三百多年，一次都没有晚过。' },
+      { if: '!is.longlived && !is.god', text: '到1444年，天楼从来没有过皇帝。烟河十一城吵了三百多年，每次吵完，都按时把粮船开出去。' },
+      '每年10月31日正午，天不黑，全城还是会停下来，数三百下。数完了，卖面的喊一声：“开饭了！”',
+    ],
     ending: 'stop_at_sea',
   },
+
   gd_s_01: {
     id: 'gd_s_01', title: '十二万个人喊你', chapter: '神 · 会走的城墙', art: 'ev_great_spirit_yanhe',
     loc: '天楼 · 城墙下', date: '那一夜',
     first: ['level 10', 'codex sun_cult', 'quest q_s start'],
-    text: ['（待写）'],
+    text: [
+      { if: '!flag.gd_from_a1', text: '十二万个人同时喊你救命，你听得清每一个，连郑雍躲在桌子下面打的那个嗝都听得清。' },
+      { if: 'flag.gd_from_a1', text: '两千里外，天楼有十二万人跪在地上喊救命，你听得清每一个，连一个胖子躲在桌子下面打的嗝都听得清。' },
+      { if: 'flag.gd_from_a1', text: '你还站在傲山的刑台上，金面具就在脚边。天楼是东海岸最后一座大城，那里没有人认得你。他们听说十万大军下一个就打天楼，正求天上随便来个谁。' },
+      { if: 'flag.gd_from_a1', text: '你伸长胳膊，够着了天楼的墙，一步跨了过去。跟你一起在柱营熬了四年的几个人揪着你的衣角，落地的时候摔成了一堆。' },
+      { if: 'flag.gd_from_a2 && !flag.gd_from_a1', text: '码头上，管盐的派来的管家正往沈莲的船上泼油，要连人带雇契一起烧掉。你吹灭了火把，油全变成了清水，管家抱着空桶站在那里，尿了裤子。' },
+      { if: 'flag.gd_from_a2 && !flag.gd_from_a1', text: '满城的人都看见你亮了。西边那十万大军迟早要打到天楼来，他们等这一天等得睡不着觉，这下全跪了下来。' },
+      { if: 'flag.gd_from_a3 && !flag.gd_from_a1 && !flag.gd_from_a2', text: '城外十万大军围了你们两年半，粮只剩三天，明天正午就是总攻。你把写给多伦多尔的那封箭书折了起来，不用射了。' },
+      { if: '!flag.gd_from_a1 && !flag.gd_from_a2 && !flag.gd_from_a3', text: '天黑了，十万敌人和十二万守军里，只有你一个人是亮的。攻城的大匠多伦多尔站在你旁边，看着那道塌了三十步的缺口两边自己凑到一起，像一个人把衣服扣上。' },
+      { if: '!flag.gd_from_a1 && !flag.gd_from_a2 && !flag.gd_from_a3', speaker: '多伦多尔', text: '我挖了三个月才把它弄塌！三个月！' },
+      { if: LATE, text: '城里十二万人要活，城外十万人要进来。你抬一抬手，那十万人就没了。' },
+      { if: EARLY, text: '天楼十二万人要活，西边十万个兵要打过来。你抬一抬手，那十万人就没了。' },
+      { text: '太容易了。', cls: 'blow' },
+      '那十万人里，有喊过烧死你的，也有分过你半块饼的。你把抬起来的手放下，随便往旁边一扶，扶在了城墙上。',
+      '砖是温的。里面有心跳。',
+      { speaker: '城墙', text: '站了几百年了。从来没有人问过我，腿麻不麻。' },
+      '声音又老又闷，震得你手心发麻。城头上的守军扔下长矛就跑，跑了几步想起来，自己正站在它身上。',
+      { if: '!flag.gd_from_a1', text: '沈莲拿指头敲了敲墙，把耳朵贴上去听了听：“不是空心的。”她很满意。' },
+      { if: 'is.longlived', speaker: '城墙', text: '我认得你。你小时候来过，拿小刀在我脚后跟上刻字，还刻错了一个。' },
+      '它欠了欠身，全城的瓦哗啦响了一声。你的手没有拿开，它在等你说话。',
+    ],
     choices: [
-      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_a2', goto: 'a3s_01' },
-      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_a3 && !flag.gd_from_a2', goto: 'f_s_01' },
-      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_f && !flag.gd_from_a2 && !flag.gd_from_a3', goto: 'f_s_04' },
-      { text: '手里的光灭了，你退了回去', if: '!is.god && !flag.gd_from_a2 && !flag.gd_from_a3 && !flag.gd_from_f', goto: 'end_owed' },
-      { text: '问城墙：你想去哪里？', if: 'is.god', goto: 'gd_s_02' },
-      { text: '跟它说：城外有十万人，把他们请进来坐坐', if: 'is.god', goto: 'gd_s_02' },
-      { text: '叫郑雍出来：城墙只认城印，过来盖一下', if: 'is.god', goto: 'gd_s_02' },
-      { text: '贴着墙小声说：先动手的是我们，带你去认个错', if: 'is.god', goto: 'gd_s_02' },
+      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_a2', goto: 'a3s_01', result: '光从你指缝里漏干净了。墙还是墙，凉的，没有声音。你退了回去，接着用两条腿走。' },
+      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_a3 && !flag.gd_from_a2', goto: 'f_s_01', result: '光从你指缝里漏干净了。墙还是墙，凉的，没有声音。你把箭书重新展开，天快亮了。' },
+      { text: '手里的光灭了，你退了回去', if: '!is.god && flag.gd_from_f && !flag.gd_from_a2 && !flag.gd_from_a3', goto: 'f_s_04', result: '光从你指缝里漏干净了。墙还是墙，缺口还是缺口。你转过身，去点一支火把。' },
+      { text: '手里的光灭了，你退了回去', if: '!is.god && !flag.gd_from_a2 && !flag.gd_from_a3 && !flag.gd_from_f', goto: 'end_owed', result: '光从你指缝里漏干净了。两千里外的喊声一下子听不见了。你又站在傲山的台子下面，两手空空。' },
+      {
+        text: '问城墙：你想去哪里？', if: 'is.god', goto: 'gd_s_02',
+        result: [
+          { speaker: '城墙', text: '西边。天天看着那边来人，自己没去过。' },
+          { speaker: '你', text: '那就去。路上顺便办点事。' },
+          { speaker: '城墙', text: '站稳了。我起来的时候，晃。' },
+          ...FIRST_STEP,
+        ],
+      },
+      {
+        text: '跟它说：有十万人要打你，把他们请进来坐坐', tag: '胆大', if: 'is.god', goto: 'gd_s_02',
+        result: [
+          { speaker: '城墙', text: '十万？' },
+          '墙里面咯吱咯吱响，像一个胖老头在板凳上挪屁股。菜市口宽出来十丈，三条死胡同自己通了。',
+          { speaker: '城墙', text: '挤一挤。' },
+          ...FIRST_STEP,
+        ],
+      },
+      {
+        text: '叫郑雍出来：城墙只认城印，过来盖一下', if: 'is.god', goto: 'gd_s_02',
+        result: [
+          '郑雍是给天楼掌印的胖太监。他从桌子下面爬出来，嘴里还含着蜜饯，两条腿抖成了面条。',
+          { if: LATE, text: '城印早让他吞进了肚子，掏不出来。他抱着城墙直哆嗦，打出一个又长又响的嗝。' },
+          { if: LATE, speaker: '城墙', text: '收到了。' },
+          { if: EARLY, text: '他掏出城印，闭着眼睛往墙上一按，盖歪了。墙低头看了看。' },
+          { if: EARLY, speaker: '城墙', text: '歪了。算了，能认。' },
+          ...FIRST_STEP,
+        ],
+      },
+      {
+        text: '贴着墙小声说：先动手的是我们，带你去认个错', if: 'is.god', goto: 'gd_s_02',
+        result: [
+          { if: 'flag.gd_from_a1', text: Y_SMOKE + '前，天楼的议事会花三万两银子，雇刺客去千爪林毒杀皇帝贾赫。这件事如今满城没有一个人敢提。可你听得见十二万人心里在怕什么，议事会那十二个，怕的就是这一件。' },
+          { if: '!flag.gd_from_a1', text: Y_SMOKE + '前，天楼的议事会花三万两银子，雇刺客去千爪林毒杀皇帝贾赫。雇契上盖着天楼的城印，你见过。' },
+          '墙很久没有出声。一块砖从很高的地方掉下来，落在你脚边。',
+          { speaker: '城墙', text: '我知道。那几个刺客，是从我脚下的西门出去的。我没有拦。' },
+          { speaker: '你', text: '那就一起去。' },
+          ...FIRST_STEP,
+        ],
+      },
     ],
   },
+
   gd_s_02: {
-    id: 'gd_s_02', title: '睡在城外，醒在城里', art: 'ev_harpy_town',
+    id: 'gd_s_02', title: '睡在城外，醒在城里', art: 'ev_high_temple_city',
     loc: '天楼城里，十万人的营地', date: '第二天早上',
     first: ['codex yanhe_cities'],
-    text: ['（待写）'],
+    text: [
+      { if: LATE, text: '军团的伙头兵揉着眼睛走出帐篷，走到街边的豆浆摊上，坐下了：“多少钱一碗？”' },
+      { if: EARLY, text: '军团的伙头兵揉着眼睛走出帐篷，门口多了一条他从来没见过的街。街边有个豆浆摊，他坐下了：“多少钱一碗？”' },
+      { speaker: '卖豆浆的', text: '三个钱。' },
+      '卖豆浆的把碗递过去，抬头看了看他身后那一大片帐篷，手停在了半空。',
+      { speaker: '卖豆浆的', text: '……你们怎么进来的？' },
+      '伙头兵回头看了看帐篷，又看了看四面八层楼高的城墙，嘴里的豆浆全喷了出来。',
+      { text: '“敌袭！”两边一起喊。', cls: 'blow' },
+      '城门全锁着，十万个兵出不去。天楼人举着锅盖和门闩堵在巷子口，也不敢上前。谁先挥一刀，这几条街上就是二十二万人挤在一起砍。',
+      { if: EARLY, text: '亲卫统领泰伦第一个想到爬墙。当年就是他把你绑上柱子的，他怕你先找他算账，爬得格外卖力。他爬一丈，墙长一丈。' },
+      { if: LATE, text: '亲卫队长带头爬墙。他爬一丈，墙长一丈。他爬了一个时辰，离地还是一丈。' },
+      { if: LATE + ' && flag.s_teren && !flag.teren_dead', text: '早就投奔了你的泰伦搬了个板凳坐在墙根，看着自己从前的手下往上爬，一边嗑瓜子一边摇头：“将就一下，下来吧。”' },
+      '贾埃雷尔不在。他昨夜去西边催粮，躲过去了。',
+      { if: ROSA, text: '柱营的人醒得最早，罗莎已经开了盘，押今天早上哪个将军先哭。' },
+      { if: 'party.nahra', text: '算了一辈子城墙的娜赫拉绕着墙根跑了一圈，喊得全城都听见：“这不可能！我算过！不可能！”她趴上去听了听，声音更大了，“它在笑！”' },
+      { if: 'flag.guan_gone', text: '离队的关潮在城头上站岗。他看见你，把脸转了过去。过了一会儿，一支箭落在你脚边，箭杆上写着：看见你了。吃了没有？' },
+      '满营的将军都在找皇帝，嗓子都喊破了。没有一个人找得到，因为谁也没有见过他不戴面具的脸。',
+      '没有一个人注意到，豆浆摊最里面坐着一个五十来岁的老头，光着脚，穿着睡觉的褂子，正吃第三根油条。他左手的小指短了一截。那只手你认得，他就是戴金面具的皇帝。',
+      '他也看见了你，把一根油腻腻的手指竖在嘴边。',
+    ],
     choices: [
-      { text: '坐到他对面：陛下，油条多少钱一根？', goto: 'gd_s_03' },
-      { text: '叫满街的兵把刀交到豆浆摊上，一把刀换一碗', goto: 'gd_s_03' },
-      { text: '找到多伦多尔，叫他把城墙查一遍，哪里浅了两尺', goto: 'gd_s_03' },
-      { text: '仰头对城墙说：把爬墙的那个放下来，他恐高', goto: 'gd_s_03' },
+      {
+        text: '坐到他对面：陛下，油条多少钱一根？', goto: 'gd_s_03',
+        result: [
+          { speaker: '光脚的皇帝', text: '朕没带钱。' },
+          '你替他付了。他嚼完嘴里那一口，才抬起头看你。',
+          { speaker: '光脚的皇帝', text: '泰博堡是谁卖的，你找朕算账来了？就在这里算？' },
+          { speaker: '你', text: '先吃。等到了千爪林，你自己当着所有人说。' },
+          '他想了想，又拿了一根油条：“那得吃饱点。”',
+          '吃饱了，他踩上板凳吼了一嗓子：“看什么看！都把刀收了，吃早饭！”满街的兵天天听这个嗓门喊话，手比脑子快，刀已经放下了，人才开始发愣。',
+          ...PEEK_WOMAN,
+        ],
+      },
+      {
+        text: '叫满街的兵把刀交到豆浆摊上，一把刀换一碗', goto: 'gd_s_03', effects: ['rep commons +1'],
+        result: [
+          { if: HASAN, text: '第一个来的是老哈桑，你在柱营的老兄弟。他把刀往摊子上一拍，端起碗看了看：“肉呢？”' },
+          { if: NO_HASAN, text: '第一个来的是个老兵，昨天夜里还在磨刀。他把刀往摊子上一拍，端起碗看了看：“肉呢？”' },
+          '第二个，第三个。到中午，刀堆得比摊子还高。卖豆浆的雇了八个人磨豆子，其中三个是昨天的百夫长。',
+          '光脚的老头擦擦嘴，摸遍全身也没有找到刀，只好把那只油手伸给你看：“朕……我没带。”',
+          ...PEEK_WOMAN,
+        ],
+      },
+      {
+        text: '找到多伦多尔，叫他把城墙查一遍，哪里浅了两尺', goto: 'gd_s_03',
+        result: [
+          '多伦多尔攻了一辈子城，没有一座城他挑不出毛病。他一块砖一块砖地敲过去，敲到中午，回来的时候满脸是泪。',
+          { speaker: '多伦多尔', text: '没有。一寸都没有。' },
+          '他是高兴的。两边的人看着这个拆了一辈子城墙的人抱着墙哭，举着的刀和锅盖不知不觉全放了下来。光脚的老头把吃剩的半根油条递给他，他接过来就啃，根本没有认出这是谁。',
+          ...PEEK_WOMAN,
+        ],
+      },
+      {
+        text: '仰头对城墙说：把爬墙的那个放下来，他恐高', goto: 'gd_s_03',
+        result: [
+          { if: EARLY, text: '城墙弯下腰，把泰伦轻轻放进了一口泔水缸。他坐在里面，头上顶着一片菜叶，看了看四周举着锅盖的老太太。' },
+          { if: EARLY, speaker: '泰伦', text: '……将就一下。' },
+          { if: LATE, text: '城墙弯下腰，把亲卫队长轻轻放进了一口泔水缸。他坐在里面，头上顶着一片菜叶，看了看四周举着锅盖的老太太。' },
+          { if: LATE, speaker: '亲卫队长', text: '……我投降。能不能给条毛巾？' },
+          '满街的人都笑了，穿盔甲的和拿锅盖的一起笑。刀就这么放下了，也没有人喊过一声放下。',
+          ...PEEK_WOMAN,
+        ],
+      },
     ],
   },
+
   gd_s_03: {
     id: 'gd_s_03', title: '十万顶头盔', art: 'ev_elephants_and_peasants',
-    loc: '沙渚城外的湖边', date: '当天，还是早上',
+    loc: '城墙蹲下来的地方', date: '当天，还是早上',
     first: ['codex dorendor'],
-    text: ['（待写）'],
+    text: [
+      { if: LATE, text: '抱着空鸟笼的女人走到多伦多尔面前，把那顶头盔扣在了他胸口上：“舀。”' },
+      { if: LATE, text: '她家在沙渚城。两年半以前，军团掘开大坝，把那座城淹了，到今天还泡在水里。' },
+      { if: LATE + ' && !flag.s_roof_all', text: '她丈夫把她托上了屋顶，自己没有爬上去。' },
+      { if: LATE + ' && flag.s_roof_all', text: '她丈夫就站在她旁边。大水那夜你一个人都没有让水带走。她还是把头盔往前一推：“人是{pc}救的。房子是你们淹的。”' },
+      { if: LATE + ' && flag.x_from_k', speaker: '多伦多尔', text: '坝是泰伦掘的。可那张坝图是我画的。我舀。' },
+      { if: LATE + ' && !flag.x_from_k', speaker: '多伦多尔', text: '……舀到哪里算完？' },
+      { if: LATE + ' && !flag.x_from_k', speaker: '抱鸟笼的女人', text: '坝是你叫人掘的！舀到我家灶台露出来！' },
+      { if: LATE, text: '满街的兵都笑了：“那是一片湖！拿头盔舀到哪年？”城墙抬脚走了一步，蹲了下来。他们低头一看，已经站在那片湖旁边，水面上只露着几根烟囱。' },
+      { if: LATE, text: '没有人再笑了。' },
+
+      { if: EARLY, text: '满脸是灰的女人走到多伦多尔面前，把那顶头盔扣在了他胸口上：“背土。”' },
+      { if: EARLY, text: '她家在往西去的大路上。当年皇帝在千爪林中毒，让人抬着逃命，经过那一带。有人说见过他，军团为了灭口，一夜烧光了三个村子。' },
+      { if: EARLY, speaker: '满脸是灰的女人', text: '火是泰伦叫人放的。路是你修的。没有你的路，他们来不了那么快。' },
+      { if: EARLY, text: '满街的兵都笑了：“三个村子，拿头盔背土，盖到哪年？”城墙抬脚走了一步，蹲了下来。他们低头一看，已经站在一片焦黑的地基中间，烧断的房梁还立着。' },
+      { if: EARLY, text: '没有人再笑了。' },
+
+      { if: LATE, text: '你抬一抬手，湖就干了。她先看出来了，猛地转过身，指着你的鼻子。' },
+      { if: EARLY, text: '你抬一抬手，三个村子就能立起来。她先看出来了，猛地转过身，指着你的鼻子。' },
+      { speaker: '那女人', text: '你别动！你动了，就成了你干的。他们什么都不欠了！' },
+      { if: LATE, text: '沙渚城活下来的人站在她背后，手里都攥着菜刀。这些兵要是扭头走开，今天夜里就会有人摸进他们的帐篷。' },
+      { if: EARLY, text: '三个村子活下来的人站在她背后，手里都攥着镰刀。这些兵要是扭头走开，今天夜里就会有人摸进他们的帐篷。' },
+      '十万人站在那里，谁也不看谁。',
+      '后来队伍里走出来一个小兵，二十岁都不到。他摘下头盔，走到最前面，弯下了腰。',
+      { if: LATE, speaker: '小兵', text: '闸轮有一只是我转的。我听见屋顶上有人喊，问船什么时候到。我……我没敢停手。' },
+      { if: EARLY, speaker: '小兵', text: '有一把火是我点的。我听见屋里有人喊。我……我没敢停手。' },
+      { if: LATE, text: '他哭得头盔都拿不稳，一盔水洒掉了半盔。他弯下腰，又舀了一次。' },
+      { if: EARLY, text: '他哭得头盔都拿不稳，一盔土洒掉了半盔。他弯下腰，又装了一次。' },
+      '先是十个人跟着下去，后来是一百个，后来是一万个。',
+      { text: '十万顶头盔，一顶一顶传了起来。', cls: 'blow' },
+      { if: "origin == 'legion'", text: '排在你旁边的是你的同乡，当年往柱子上扔石头，砸破过你的额头。他不敢抬头看你，手脚比谁都快。' },
+      { if: "origin == 'river'", text: '队伍里有当年凿榕湾渡四十条船的那一队人。领头的认出了你，把整张脸埋进了头盔里。' },
+      { if: "origin == 'xia'", text: '一个亲兵走到你跟前，说当年抬担架的那几个兵，有一个是他杀的。他把刀双手递给你。易青先接了过去，翻来覆去看了看：“刀不错。拿去切药。”' },
+    ],
     choices: [
-      { text: '把光收起来，自己也拿一顶头盔排进队里', goto: 'gd_s_04' },
-      { text: '跟她商量，一人一半，剩下的你来', goto: 'gd_s_04' },
-      { text: '让多伦多尔一个人下去，别人都不用动手', goto: 'gd_s_04', effects: ['flag dor_dead'] },
-      { text: '难的我来，房子他们修，一家领一个兵回去', goto: 'gd_s_04', effects: ['rep commons +2'] },
+      {
+        text: '把光收起来，自己也拿一顶头盔排进队里', goto: 'gd_s_04', effects: ['rep legion +2'],
+        result: [
+          { if: LATE, text: '你站在小兵和一个百夫长中间，接一盔，递一盔。舀了三天三夜，两只手磨满了水泡，你没有让它们自己好。' },
+          { if: EARLY, text: '你站在小兵和一个百夫长中间，接一盔，递一盔。背了三天三夜，两只手磨满了血泡，你没有让它们自己好。' },
+          '第二天夜里，那女人一声不响地走过来，往你手里塞了半个馒头。',
+          { if: LATE, text: '第四天早上，沙渚城的第一道门槛露出了水面。十万人坐在烂泥里，累得连欢呼都喊不出来。' },
+          { if: EARLY, text: '第四天早上，第一间屋子上了梁。十万人坐在黑土里，累得连欢呼都喊不出来。' },
+          ...PICK_UP,
+        ],
+      },
+      {
+        text: '跟她商量：一人一半，剩下的你来', goto: 'gd_s_04', effects: ['rep commons +1'],
+        result: [
+          { speaker: '那女人', text: '一半。多一口都不行！' },
+          { if: LATE, text: '你蹲下来，把嘴凑到水面上，咕咚咕咚喝掉了半个湖。十万人张着嘴，看着水面往下掉。你抹抹嘴，没忍住，打了一个嗝，震得岸上的旗子直响。' },
+          { if: LATE, speaker: '郑雍', text: '比我的响。' },
+          { if: EARLY, text: '你蹲下来，鼓起腮帮子一吹，三个村子的灰飞走了一半，露出黑土下面好好的石头地基。十万人让灰呛得直咳嗽，咳着咳着笑了起来。' },
+          '剩下那一半，他们干了一天一夜。那女人在旁边盯着你的手，盯了一天一夜，你真的一下都没有多动。',
+          ...PICK_UP,
+        ],
+      },
+      {
+        text: '让多伦多尔一个人下去抵命，别人都不用动手', tag: '狠', goto: 'gd_s_04', effects: ['flag dor_dead'],
+        result: [
+          { speaker: '多伦多尔', text: '行。这笔账是我的，算我一个人的。你别伸手救我，说好了。' },
+          { if: LATE, text: '他跺干净靴子上的泥，一步一步走进湖里，去开水下那道卡死的闸门。天黑以前，水退光了。他坐在闸轮旁边，手还握着轮子。' },
+          { if: EARLY, text: '他跺干净靴子上的泥，走进还在冒烟的最后一间大屋，去背压在下面的人。背出来七个，第八次进去，屋顶塌了。' },
+          '你救得了他。他说过别救。',
+          { text: '没有一个人欢呼。', cls: 'blow' },
+          { if: LATE, text: '那女人走过去，把他的手指一根一根从闸轮上掰开，替他把帽子戴正。剩下的活，十万人一声不吭地干完了。' },
+          { if: EARLY, text: '那女人走过去，拿自己的头巾盖住了他的脸。剩下的活，十万人一声不吭地干完了。' },
+          ...PICK_UP,
+        ],
+      },
+      {
+        text: '难的我来，房子他们修，一家领一个兵回去', goto: 'gd_s_04', effects: ['rep commons +2'],
+        result: [
+          { speaker: '你', text: '一家领一个兵回去。房子修好了，他是走是留，那一家说了算。' },
+          '那女人在十万人里挑了很久，领走的正好是那个小兵。她不知道闸轮的事是谁先认的，还是知道，她没有说。',
+          '半夜，小兵趴在房顶上替她换瓦，换着换着又哭了。她在下面替他扶着梯子。',
+          { speaker: '那女人', text: '瓦换完了再哭！掉下来我可不管埋！' },
+          '天亮的时候，十万人里有三万个没有走。他们说瓦还没有换完。',
+          ...PICK_UP,
+        ],
+      },
     ],
   },
+
   gd_s_04: {
-    id: 'gd_s_04', title: '城墙往西走', art: 'ev_big_star_in_sky',
+    id: 'gd_s_04', title: '城墙往西走', art: 'ev_oni_fortress',
     loc: '往西去的路上，一道住满人的新垒', date: '第十天夜里',
     first: ['codex jaerel'],
-    text: ['（待写）'],
+    text: [
+      '城墙一抬脚，郑雍连人带椅子往后滑了三尺，蜜饯撒了一地。',
+      '天楼就这么走了起来。前面是千爪林，你要带全城去给当年中毒的贾赫认错。走到江都，城主捧着一条鱼站在路边，鱼肚子里这次没有放刀。走到傲山，剑客们站成一排，拿剑给城墙指路。',
+      { if: '!flag.s_oars', text: '走过北渡港的时候，码头上所有的锁一起掉在了甲板上。' + KIN + '在那里划了好多年的桨，抱着鼓从跳板上走下来，抬头看着你，又看看你背后那座会走的城。' },
+      { if: '!flag.s_oars', speaker: KIN_NAME, text: '……你出息了。' },
+      { if: '!flag.s_oars', text: '他说完就蹲在地上哭了。你蹲下去，把他和鼓一起抱了上来。' },
+      { if: 'flag.s_oars', text: KIN + '坐在城头上敲鼓，敲一下，城墙迈一步。他说喊了半辈子号子，从来没有谁听得这么认真。' },
+      '贾埃雷尔要你停下。多伦多尔教出来的徒弟全在他手里，他一口气筑了七道垒，每一道都是天下最好的墙。',
+      '前六道，你的城墙抬脚就跨了过去，每跨一道，还在上面给人家留了一扇门。',
+      '到了第七道，城墙把脚抬起来，又放下了。',
+      { speaker: '城墙', text: '不踩。里面有人。' },
+      '那道垒是把三个镇子连着房子一起砌进去的。三千户人家住在墙里，点着灯，从窗户往外看你。一脚踩下去，你就跟{?flag.gd_from_a1 || flag.gd_from_a2:放火烧村的人|放水淹城的人}一样了。',
+      '贾埃雷尔站在垒顶上，声音很轻。',
+      { speaker: '贾埃雷尔', text: '他们都是自己愿意搬进来的，我给了双倍的粮。您请。踩吧。' },
+      '你不踩，他就会告诉全天下，有办法叫你停下来。他只要在每一条路上都砌满活人就行。',
+      { if: 'is.god', text: '你听见三千户人家都在小声念叨。一半求你别踩过来，一半求你快点把那个贾埃雷尔弄走，好让他们回家收麦子。' },
+      { text: '城墙停了整整一夜。', cls: 'blow' },
+      { if: 'flag.dor_dead', text: '垒顶上，多伦多尔的大徒弟探出头来，冲你喊：“师父呢？师父怎么没来骂我？”你把他师父怎么死的告诉了他。他坐在垒顶上，把量尺抱在怀里，一直没有起来。' },
+    ],
     choices: [
-      { text: '走到一扇窗户下面，问里面的人：借个道，行不行？', goto: 'gd_s_05' },
-      { text: '把光收起来，一个人徒手翻过去，从里面开门', combat: RAMPART_FIGHT },
-      { text: '叫多伦多尔来看：哪里浅了两尺？', if: '!flag.dor_dead', goto: 'gd_s_05' },
-      { text: '问墙里的人：想不想跟我走？', goto: 'gd_s_05' },
+      {
+        text: '走到一扇窗户下面，问里面的人：借个道，行不行？', goto: 'gd_s_05', effects: ['rep commons +1'],
+        result: [
+          '你仰着头，拿指头敲了敲窗框。一个老太太探出头来，手里还拿着擀面杖。',
+          { speaker: '窗口的老太太', text: '你是谁家的兵？' },
+          { speaker: '你', text: '天楼的。路过。借个道，行不行？' },
+          { speaker: '窗口的老太太', text: '早说啊！上面那个大人说你要来踩死我们！' },
+          '她拔了门闩，扭头去喊邻居。三千户的门一扇一扇打开，桌子搬开，床挪开，墙正中间让出了一条街。贾埃雷尔在垒顶上看着，一句话都没有说出来。',
+          ...ARRIVE,
+        ],
+      },
+      {
+        text: '把光收起来，一个人徒手翻过去，从里面开门', tag: '胆大', combat: RAMPART_FIGHT,
+        result: [
+          { speaker: '城墙', text: '不用爬。我驮你。' },
+          { speaker: '你', text: '你别动。' },
+          '你把光收回皮肤里，抠着砖缝往上爬，八丈高，爬了一夜，指甲掀掉了两片。墙里的人举着灯，从窗户里一层一层照着你。',
+          '天快亮的时候，你的手搭上了垒顶。四双靴子正等在那里。',
+        ],
+      },
+      {
+        text: '叫多伦多尔来看：哪里浅了两尺？', if: '!flag.dor_dead', goto: 'gd_s_05',
+        result: [
+          '多伦多尔提着灯笼，沿着垒根走了半夜，走两步跺一脚。走到一处，他停了下来，气得直哆嗦。',
+          { speaker: '多伦多尔', text: '又是这里！又是两尺！我讲过多少遍！' },
+          '他抬腿一脚。墙根轰的一声塌出一个门洞，一块砖都没有砸到里面的人。垒顶上，他的大徒弟吓得站得笔直。',
+          { speaker: '大徒弟', text: '师父！我、我是给您留的门！' },
+          { speaker: '多伦多尔', text: '放屁！下来！给我重砌！' },
+          ...ARRIVE,
+        ],
+      },
+      {
+        text: '问墙里的人：想不想跟我走？', goto: 'gd_s_05', effects: ['rep commons +2'],
+        result: [
+          '三千户人家商量到天亮，锅碗瓢盆响成一片。有人问那边水好不好，有人问能不能带猪。',
+          { speaker: '你', text: '能。' },
+          '早上，那道垒咯吱咯吱晃了几下，自己长出脚来，跟在天楼后面一起走了。你的城墙回头看了它一眼，走得比平时还神气。',
+          '贾埃雷尔站在垒顶上，让它驮着走了十里，才想起来往下跳。',
+          ...ARRIVE,
+        ],
+      },
     ],
   },
+
   gd_s_05: {
     id: 'gd_s_05', title: '界碑', art: 'ev_dark_forest',
     loc: '千爪林 · 界碑前', date: '走了半个月，正午',
     first: ['flag know_chu', 'codex laochu', 'codex thousand_claws', 'codex elas'],
-    text: ['（待写）'],
+    text: [
+      '“我能进去吃碗面吗？”假皇帝一个人站在城墙外面，光着脚，光着脸，仰着头问。',
+      '路上你放走了想回家的兵，他跟着他们出了城。走了几天，没有地方可去，又走了回来。',
+      '贾埃雷尔站在他背后，手里抱着一床白布，要你把天楼还回去。他身后还有两千亲卫，刀都没有出鞘，也都没有放下。',
+      '墙根下面还蹲着一个种豆的老头，喉咙上一圈旧疤。他看着林子里一块长草的地，看了很久。',
+      { if: LATE, text: '那是老锄，真正的皇帝贾赫。' + Y_SMOKE + '前，他就是在那块地上让毒烟放倒的。' },
+      { if: EARLY, text: '老头摘下了草帽。贾埃雷尔手里的白布掉在了地上。' },
+      { if: EARLY, speaker: '贾埃雷尔', text: '……父亲？' },
+      { if: EARLY, cls: 'reveal', text: '种豆的老锄就是真皇帝贾赫。' + Y_SMOKE + '前，天楼议事会雇刺客在这里放毒烟害他，他没有死，躲在豆坡村种起了豆子。贾埃雷尔以为父亲死了，找来一个打擂台的，扣上金面具，当了皇帝。' },
+      '你还没有开口，城墙先动了。',
+      '八层楼高的墙，朝着那块长草的地，慢慢弯下了腰。砖缝里往下掉土，墙头上的十二万人跟着一起弯了下去。',
+      { speaker: '城墙', text: '那年是我们先动的手。对不住。' },
+      '林子里只听得见土往下掉。老锄抬起头看了看，伸手拍掉肩膀上的土。',
+      { speaker: '老锄', text: '行了。起来。看着累。' },
+      { text: '仇就这么了了。', cls: 'blow' },
+      '城墙直起了腰，十二万人扶着垛口喘气。还剩一件事。你走到假皇帝面前，当着墙里墙外所有的人问他。',
+      { speaker: '你', text: '你是谁？' },
+      { if: 'flag.ask_once', text: '他张了张嘴：“你在伙房里也这么问过我。那次我没敢说。”' },
+      { speaker: '他', text: '埃拉斯。洛德康人，打擂台的。皇帝是我装的。' },
+      { speaker: '埃拉斯', text: '泰博堡是我卖的，第九队看见了我的脸，我借敌人的手杀了他们。天什么时候黑，是我先叫人算好的，不是什么神迹。' },
+      { speaker: '埃拉斯', text: '三百一十三号什么都没有卖过。罪名是我挑的，挑了他。' },
+      { text: Y_PILLAR + '了，你的名字干净了。', cls: 'blow' },
+      { if: 'flag.s_carved', text: '他额头正中印着一个反着的“跑”字，是你刻在金面具里面的。墙头上有个孩子念了出来，接了一句：“他又跑回来了。”' },
+      '墙里墙外没有一点声音。第一个走上去的是' + KIN + '。他盯着埃拉斯看了很久，把自己手里那碗面往埃拉斯怀里一塞，转身就走。',
+      { speaker: KIN_NAME, text: '吃完了把碗洗干净！' },
+      '从今天起，墙这边和墙那边是两个天下。这扇门给谁开，你说了算，往后几百年都照你今天说的办。',
+    ],
     choices: [
-      { text: '谁把刀放下，门就给谁开', goto: 'gd_s_end' },
-      { text: '谁说得出自己真正的名字，门就给谁开', goto: 'gd_s_end' },
-      { text: '门一直开着，进来先给这块地鞠一躬', goto: 'gd_s_end' },
-      { text: '给他单开一扇小门：你欠我十四年，吃面自己付钱', goto: 'gd_s_end' },
+      {
+        text: '谁把刀放下，门就给谁开', goto: 'gd_s_end',
+        result: [
+          '埃拉斯拍拍身上，两手空空，端着那碗面就进来了。',
+          '他身后的亲卫你看看我，我看看你。第一把刀落在草里，然后是第二把。两千个人走进来一千九。',
+          '贾埃雷尔的手放在刀柄上，放了很久。',
+          { speaker: '贾埃雷尔', text: '我的刀放不下。我放下了，西边明天就乱。' },
+          '老锄从窗口递出去一把豆子。贾埃雷尔接了过来，攥在手里，掉头往西走了。',
+          '城墙伸了伸腿，舒舒服服地坐了下来：“不走了。这里风好。”',
+        ],
+      },
+      {
+        text: '谁说得出自己真正的名字，门就给谁开', goto: 'gd_s_end',
+        result: [
+          '“埃拉斯！”他又喊了一遍，比刚才还响。门开了一条缝，他侧着身子挤了进来。',
+          '城外排起了长队，一个一个报名字。有人的名字二十年没有人叫过，自己说出来，自己先哭了。',
+          '排在最后的是一个新兵。军团把你空出来的三百一十三号给了他，人人只叫他的号，他挠着头，想了很久才想起自己叫什么。他报出来的时候，墙头上的人一起替他鼓掌。',
+          { speaker: '贾埃雷尔', text: '我叫贾埃雷尔。我不进来。我进来了，西边明天就乱。' },
+          '老锄从窗口递出去一把豆子。贾埃雷尔接了过来，攥在手里，掉头往西走了。',
+          '城墙伸了伸腿，舒舒服服地坐了下来：“不走了。这里风好。”',
+        ],
+      },
+      {
+        text: '门一直开着，进来先给这块地鞠一躬', goto: 'gd_s_end',
+        result: [
+          '郑雍第一个走出去鞠了一躬，弯得太低，嗝的一声，又走了回来。',
+          '埃拉斯放下面碗，端端正正鞠了三个。两千亲卫排着队，刀往地上一搁，一个一个弯下腰去。',
+          '贾埃雷尔最后一个。他弯下去，很久没有直起来。那块地上倒下的是他父亲，他为这件事杀了几百个人，今天才知道父亲没有死。',
+          { speaker: '贾埃雷尔', text: '躬我鞠了。门我不进。我进来了，西边明天就乱。' },
+          '老锄从窗口递出去一把豆子。贾埃雷尔接了过来，攥在手里，掉头往西走了。',
+          '城墙伸了伸腿，舒舒服服地坐了下来：“不走了。这里风好。”',
+        ],
+      },
+      {
+        text: '给他单开一扇小门：欠我的账慢慢还，吃面自己付钱', goto: 'gd_s_end',
+        result: [
+          '城墙在墙根上开了一扇小门，刚好够一个人弯着腰进出。埃拉斯把脑袋钻了进来。',
+          { speaker: '埃拉斯', text: '多少钱一碗？' },
+          { speaker: '卖面的', text: '三个钱。' },
+          { speaker: '埃拉斯', text: '能不能先欠着？' },
+          '墙里墙外的人一起吼：“不能！”他挠挠头，卷起袖子，自己去后面洗碗抵账了。',
+          '贾埃雷尔没有笑。他说他进来了，西边明天就乱。老锄从窗口递出去一把豆子，他接了过来，攥在手里，掉头往西走了。',
+          '城墙伸了伸腿，舒舒服服地坐了下来：“不走了。这里风好。”',
+        ],
+      },
     ],
   },
+
   gd_s_end: {
     id: 'gd_s_end', title: '会走的城墙', art: 'ev_surakes_sun_garden',
     loc: '千爪林 · 城墙上', date: '那年秋天以后',
@@ -321,7 +1480,29 @@ export const SCENES = {
       'codex divine_victory',
     ],
     enter: ['flag gd_won', 'flag gd_s_won', 'flag know_chu'],
-    text: ['（待写）'],
+    text: [
+      '天楼的城墙现在在千爪林。它自己走过去的，走了半个月，一路上把江都、江右、傲山全圈了进来。天楼原来那块地方空出一圈沟，孩子们拿它当跑道。天楼没有陷落，东征也没有打完，十万大军一觉睡醒，已经没有城可打了。',
+      '那天早上醒在城里的十万人，有三万没有再出去。卖豆浆的后来成了天楼最有钱的人。{?!flag.crossed || flag.k_save_hasan || flag.h_ship_forty:老哈桑入了他的股，天天坐在柜台后面，跟每个客人说你欠他的。|柱营的弟兄占了最里面那张桌子，喝了一辈子不要钱的豆浆。}',
+      '墙不让带刀的人过。你把刀放下，它就给你开一扇门，你捡起来，门就没了。帝国挖过，炸过，拿大锤敲过，墙嫌痒，挪了挪。试了三十年，他们派来一个只会唱歌的使团，唱得很难听。埃拉斯在墙根听不下去，端着碗上去替他们唱。',
+      { if: LATE + ' && flag.dor_dead', text: '沙渚城的人家回去，锅还在灶上。城修好那天，每一块砖上都多了一只泥手印。十万个兵，没有一个承认是谁按的。那是多伦多尔袖口上的泥。' },
+      { if: LATE + ' && !flag.dor_dead', text: '沙渚城的人家回去，锅还在灶上。多伦多尔每年去敲一遍城里的砖，敲完了坐在抱鸟笼的女人家门口喝碗水。她的笼子里，后来养了一只新的画眉。' },
+      { if: EARLY + ' && !flag.gd_from_a1 && flag.dor_dead', text: '那三个村子盖起来了，每一块砖上都有一只泥手印。十万个兵，没有一个承认是谁按的。沙渚城的大坝再也没有人去掘，画坝图的人，埋在村口那条他自己修的路旁边。' },
+      { if: 'flag.gd_from_a1 && flag.dor_dead', text: '那三个村子盖起来了，每一块砖上都有一只泥手印。十万个兵，没有一个承认是谁按的。多伦多尔就埋在村口，挨着那条他自己修的路。' },
+      { if: EARLY + ' && !flag.dor_dead', text: '那三个村子盖起来了，比从前还结实。多伦多尔每年去敲一遍砖，敲到不满意的，自己掏钱拆了重砌。村里的孩子给他起了个外号，叫啄木鸟。' },
+      '1127年，贾埃雷尔来敲了三下墙。墙开了一个小窗，他把一床白布放在窗台上，走了。老锄把布铺在豆子地里，拿它晒豆子。',
+      '埃拉斯每天在墙根吃面。墙给他留着一扇刚好够一个人进出的门，他天天进来，天天赊账，账本已经写到了第四本。',
+      { if: "origin == 'legion'", text: '第九队一百个人的名字刻在墙根。城墙每次挪窝，都先低头问一声：“你们站好了没有？”等上一会儿，才肯抬脚。' },
+      { if: "origin == 'xia'", text: '溪梁院搬到了墙头上。你父亲抬着担架走的最后一程，就是墙根下面那条路，木牌插在路边。学生练功掉下来，墙会伸手接住，接完了还要数落两句。' },
+      { if: "origin == 'river'", text: '榕湾渡那四十条船挂在城墙上当花盆，你娘那一条种的是豆子。老锄替你把那颗金扣子缝回了衣服上，缝得很丑，你没有拆过。' },
+      { if: 'party.yiqing', text: '易青收了四十个徒弟。她考徒弟只考一样，把人卸脱臼，再接回去，中间那句对不住了必须是真心的。' },
+      { if: '!flag.gd_from_a1', text: '沈莲给会走的城墙装了一只舵，一丈八的硬木，谁都扳不动。墙说挺好看，就一直戴着。' },
+      { if: '!flag.gd_from_a1 && !flag.guan_dead', text: '关潮抱着弩在城头上守了三十年，一箭都没有射过。那盒箭上写满了名字，他一支一支送给了来串门的孩子。' },
+      { if: 'party.nahra', text: '娜赫拉算城墙算了一辈子，算到白了头。临了她把那摞纸往墙上一拍：“我不算了！你说！你到底几条腿！”墙想了想，说没数过。' },
+      '全城的人都想叫你管一辈子。你想了想，把钥匙还给他们，自己搬到墙根去住，跟老锄做了邻居。',
+      '有一天早上醒来，全城发现城墙往南挪了三步。问它为什么，它说：“太阳晒着豆子了。”',
+      '几百年以后，知道它脾气的人只剩下你一个。别人叫它起床，它装睡。你拍它两下，它就哼一声，把腿伸直。',
+      '夜里要是睡不着，把耳朵贴在城墙上，听得见它在哼歌。哼的是柱营的号子，它跟老哈桑学的，词全记错了。',
+    ],
     ending: 'walking_wall',
   },
 };

@@ -1,0 +1,61 @@
+# v4 drama rebuild: run ids (resume with Workflow({scriptPath, resumeFromRunId, args}))
+scriptPath: $S/wf_drama.js   worktree: $S/wtx (branch wip/drama)   ship: bash $S/ship.sh <id>
+design args {"stage":"design","id":"<id>"}:
+s1082 wf_280ae103-d07 | s1127 wf_a3dc561f-f2a | s1551 wf_b39ddc14-48a | s1563 wf_f5b20586-682 | s1750 wf_3ee240b7-dd9 | s1751 wf_db7e46aa-def
+s1444 wf_4639f21b-2e5 | s1022 wf_4f337fc1-8bf | s1820 wf_d3b4b8bd-82c | s1424 wf_6f0eb405-226 | s1447 wf_29266b3d-6da | s1687 wf_f79ea876-ec1
+bake-off wf_ed25fd97-c7d (script in ~/.claude/projects/.../workflows/scripts/writer-bakeoff-wf_ed25fd97-c7d.js)
+engine wf_d94e6c45-9d7 (platform-engine-..., worktree wtp, branch wip/platform)   offline wf_94f8f961-4f1 (platform-offline-..., worktree wtq, branch wip/offline)
+next: when a design is done -> 4x {"stage":"write","id","group":0..3,"writer":...,"punch":...}; when the 4 groups are done -> {"stage":"finish","id"}
+before writing starts: merge wip/platform into the dev branch and wip/drama (writers need the new fight syntax)
+write and finish stages use scriptPath $S/wf_drama2.js (design stays on wf_drama.js so it can be resumed)
+bake-off: Opus 5.6 won 10:2 -> no writer/punch override (inherit session model). samples in docs/DRAMA_SAMPLES.md
+from now on every stage uses $S/wf_drama3.js (design resumes need the same run id; the first 8 calls are cached)
+09:45 s1082 (task wyk9k1jnq) and s1424 (task wzspwu401) restarted from the head-writer step on wf_drama3.js with args.note (texts are in the Workflow calls / transcript).
+Other ten: when the spine (8th result) is in the journal -> TaskStop + resume the same run id with wf_drama3.js and args {"stage":"design","id":...}. Monitor b9c5fe2bf watches.
+task ids: s1127 w37iq45h0 | s1551 wfbalt9vj | s1563 we1h1msc6 | s1750 wdu6xk25m | s1751 wur95uc07 | s1444 widua2wcp | s1022 w00fr9tmr | s1820 wc8hqqzq0 | s1447 wrluaqcms | s1687 wueeq8wg3
+cross-campaign orders: $S/pitch/VARIETY.md
+site: https://geraltzrk.github.io/https-geraltzrk.github.io-/dnd/ (main branch; user allowed pushing dnd/ to main; host allowed in the environment). live test: node $S/live/live.mjs <shots> <profile>
+10:05 new flow $S/wf_drama4.js: per campaign TWO runs: resume of the old design run with {"stage":"design","id"} + a new run {"stage":"design2","id"} (scene tables 2 and 3). markers in $S/marks (<id>.plain, <id>.tables_b).
+design tasks now: s1447 wpkd6ngzk (wf_29266b3d-6da) + helper w912ioq8g (wf_b41bc149-5ef) | s1551 wnwc5hlpn (wf_b39ddc14-48a) + whwsxamgk (wf_b977d5eb-1a6) | s1127 wj2g9whoj (wf_a3dc561f-f2a) + wwnuk42yp (wf_f1b5954a-911)
+s1082 wyk9k1jnq and s1424 wzspwu401 still run wf_drama3.js: after the 8th result stop and resume with wf_drama4.js, SAME note text in args + helper.
+write stage: wf_drama4.js {"stage":"write","id","files":[two files]} -> 7 runs per campaign so that all 13 files are written at the same time.
+s1687 wv4r03a61 (wf_f79ea876-ec1) + wce23w3ye (wf_da41e3cb-df4) | s1563 wi7svmzqo (wf_f5b20586-682) + wvss5z19e (wf_2d4f2846-02c) | s1750 resumed 10:04 (wf_3ee240b7-dd9) + helper
+s1750 wy7lu5ybk (wf_3ee240b7-dd9) + wqbiz47dc (wf_2cf62fcd-242) | s1022 wx7xmpzwx (wf_4f337fc1-8bf) + woteh3a0i (wf_9cd29cc6-d62) | s1751 wvb3ig2pi (wf_db7e46aa-def) + w2mv9jz4v (wf_641d14f4-58f)
+s1820 wg305pjiy (wf_d3b4b8bd-82c) + wdsef3n8h (wf_d56f93e7-c0f)   [10:15]
+10:25 finish stage now in $S/wf_drama5.js (same text as wf_drama4.js before the finish stage): per campaign FOUR runs at once: {"stage":"finish","id"} + {"stage":"finish_route","id","route":1|2|3}. Before a re-run delete $S/marks/<id>.integrated and <id>.route?_done.
+write stage: {"stage":"write","id","files":[..]} pairs: prologues_a+b | act1_a+b | act2_r1+act3_r1 | act2_r2+act3_r2 | act2_r3+act3_r3 | rewrite_r1+rewrite_r2 | rewrite_r3
+s1444 wrzrmmseo (wf_4639f21b-2e5) + wwnmbkjfe (wf_916ee8c1-bf2)   [10:17]
+s1082 wmxtjeeij (wf_280ae103-d07) + wjqb7wj6o (wf_1efe0cc2-1a3)   [10:19]
+10:27 one workflow now runs 8 agents at a time. So: write stage = TWO runs per campaign with $S/wf_drama5.js:
+ A {"stage":"write","id","files":["prologues_a.js","prologues_b.js","act1_a.js","act1_b.js","act2_r1.js","act3_r1.js","rewrite_r1.js"]}
+ B {"stage":"write","id","files":["act2_r2.js","act3_r2.js","rewrite_r2.js","act2_r3.js","act3_r3.js","rewrite_r3.js"]}
+ finish stage = ONE run {"stage":"finish","id"} with $S/wf_drama5.js (no marks needed any more)
+s1424 resumed 10:39 on wf_drama4.js (wf_6f0eb405-226) + helper. progress overview: python3 -I $S/progress.py
+10:41 recap feature merged (dev branch 68cbe85, wip/drama badf0bc). wf_drama5.js finish stage now has a recap step per part.
+AFTER s1127 main design run: SCENES_1.md a3k_07 and f_k_03 "吊死你" -> "毒死你" (gallows were removed from the campaign), then check no 绞/吊 left in its tables.
+--- WRITE runs (wf_drama5.js, A = prologues+act1+route 1, B = routes 2+3) ---
+s1563 design done 11:31. write A wl4q1fecf (wf_cdc0c346-df2) | B w7jtzz48b (wf_9afce0e2-acb)   [11:32]
+s1750 design done 11:35. write A wrwdbfp05 (wf_133d3450-aca) | B wunkhmvbs (wf_326e42d4-04e)   [11:36]
+s1551 design done 11:39. write A waoan9rlh (wf_0f53eb44-895) | B w1it2akvt (wf_ecaf67c2-015)   [11:40]
+s1563, s1750, s1551 write runs: script wf_drama5.js (do not edit it, resumes depend on it). All later campaigns: wf_drama6.js (same, plus a pointer to the closing notes of ROUTES.md). Before launching writes: python3 -I $S/note_top.py $S/wtx/dnd <id>
+s1127 design done 11:42 (gallows leftovers fixed). write (wf_drama6.js) A wdxvwmo8r (wf_1db8ec1c-36f) | B wqmp7vl8k (wf_44e12420-857)   [11:44]
+s1687 design done 11:47. write (wf_drama6.js) A w2jk8ngg9 (wf_074a9268-a0d) | B wz60on8an (wf_a02bd02d-ab0)   [11:49]
+s1447 design done 11:50. write (wf_drama6.js) A wfvsn2yzb (wf_7c753c44-4e8) | B w75oel16u (wf_9a661fef-243)   [11:51]
+--- FINISH runs (wf_drama6.js) ---
+s1563 written 12:03 (checkpoint ef4be51). finish w794za1h0 (wf_a5b24a3e-525)   [12:03]
+s1820 design done 12:04. write (wf_drama6.js) A wfuebf29f (wf_7e192fdf-e91) | B wobt56s1s (wf_571d26e2-bc3)   [12:05]
+s1022 design done 12:06. write A wa06pjmf4 (wf_fb6f51a3-e79) | B w47w5r5yn (wf_8de28e1b-abb)   [12:08]
+s1751 design done 12:06. write A wf7xd95sc (wf_4e547507-681) | B w0gk556bs (wf_2c3068da-6f8)   [12:08]
+s1551 written 12:06 (checkpoint 2f7d4f2). finish w9fngqzz5 (wf_bdf4c9cd-16b)   [12:06]
+s1750 written 12:07 (checkpoint fdafdb5). finish wx9p2c15k (wf_ce6f4898-902)   [12:07]
+s1444 design done 12:08 (checkpoint 6bb61a3). write A wi1956abl (wf_8cbe7d62-b5a) | B wu22z6en1 (wf_1aa6d171-b8a)   [12:09]
+s1082 design done 12:09 (checkpoint 493d670). write A w3x54p29k (wf_411a7f41-b39) | B w98ehwm41 (wf_454c1a0f-08d)   [12:10]
+s1127 written 12:10 (checkpoint b5f1d75, 226 scenes). finish w8dvd7ta1 (wf_4bbd58d8-1ca)   [12:10]
+s1687 written 12:16 (checkpoint 2f8b906, 186 scenes). finish w7uk8l8ue (wf_6169342c-f34)   [12:16]
+--- 12:22 weekly limit stopped many agents; reset at 12:23. Resumed with the same run ids at 12:25:
+s1127 finish w8x9sdss4 | s1551 finish wf8msc0ah | s1751 B w5ngm9j8e | s1022 A wyh973a5j | s1424 design wwhtqmbp4 (wf_drama4)
+12:27 supplements for refused agents (wf_drama7.js, args.finished = files whose writer is done, only punch):
+s1563 finish w8c22oj97 (wf_a5b24a3e-525, wf_drama6) | s1750 finish wzxuj7a8a (wf_ce6f4898-902, wf_drama6)
+s1447 C whq50ll6j (wf_a7112091-44e) | s1820 C wwc1wjwy3 (wf_d5615135-e19) | s1820 D whmh4zncb (wf_b49ddb8b-3d9) | s1022 C wnh3oiol6 (wf_376b013c-ce0) act3_r2
+s1751 C wbk7pnkiv (wf_1c64faf4-6c7) | s1444 C w9cy0sfsq (wf_c10973ad-cdc) | s1082 C wg5oqo9zw (wf_536fc91a-e63)
+The first runs (A, B) of s1447 s1820 s1022 s1751 s1444 s1082 go on with their living agents; their "failed" files are covered by C/D.

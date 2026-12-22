@@ -1,4 +1,4 @@
-{"format":1,"version":"1fd437be08ff","date":"2026-12-22","total":41007064,"files":[
+{"format":1,"version":"cbe1a72ab5f2","date":"2026-12-22","total":41020356,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1324,14 +1324,14 @@
 {"p":"js/data/scenarios/s1751/enemies.js","s":27165,"h":"d6fafa020793a7ed9725d6a005c83c132096fdd386a8274e00fe5dd3d1ccaab8"},
 {"p":"js/data/scenarios/s1751/index.js","s":1144,"h":"f0a170e480bde81af6ece63e0a170635b6d1d8489fbda13118851bf5872c7db6"},
 {"p":"js/data/scenarios/s1751/items.js","s":4441,"h":"8cdbb42f77c08e30ba8fcaf00542345e69db4854fe2d788bc9c7da36fd1b974a"},
-{"p":"js/data/scenarios/s1751/meta.js","s":114355,"h":"a3dfeaeb2a216ff8ade0607c9274da07f1f4528a4858e00f2acf4bf853d914d0"},
+{"p":"js/data/scenarios/s1751/meta.js","s":114349,"h":"8f16c2c12e862019274394ffa8945543d98a7846bed12266691bd96b991025ec"},
 {"p":"js/data/scenarios/s1751/prologues_a.js","s":192318,"h":"590662d4c11231e816799a70ef05f65d479d089d73043d93172463b53c2089ac"},
 {"p":"js/data/scenarios/s1751/prologues_b.js","s":96145,"h":"f3602e02eb73b0c924bb2bbea85214f190ae6aeb0769027efd0351682cb17f8b"},
-{"p":"js/data/scenarios/s1751/recap_0.js","s":25,"h":"acd768e47c8b856662ff148ca6c7c704195d6cb4d4265ca8ee76b0b98a2446eb"},
+{"p":"js/data/scenarios/s1751/recap_0.js","s":13323,"h":"fb9a1ee0b13d728e438cf7ad2daf63cb8def559f3a246f8213f1e27eab31943f"},
 {"p":"js/data/scenarios/s1751/recap_1.js","s":12890,"h":"7204ba4e4720d0afad9d7b44c01a24de7549f55ecc18376ada2696dc0323e9c1"},
 {"p":"js/data/scenarios/s1751/recap_2.js","s":11134,"h":"15fad0d8cdb4b63d55293785c55c96417fc8e7ca460309945596127551e63008"},
 {"p":"js/data/scenarios/s1751/recap_3.js","s":10820,"h":"12757dc74621f8ff8e8e3be36e282c626fbf41cb0234675a446ae9082ec8ee87"},
-{"p":"js/data/scenarios/s1751/rewrite_r1.js","s":149170,"h":"62037e4788a6eb5db4fa1bf2670a6fbe50332ca86621f7079320e35646a79667"},
+{"p":"js/data/scenarios/s1751/rewrite_r1.js","s":149170,"h":"e4384897db89f9d494365fb5312bf7332ac18f7469dfeb110580cc264c04c461"},
 {"p":"js/data/scenarios/s1751/rewrite_r2.js","s":160268,"h":"713e0eb135aacb484f6ba32ddfdf155315a85da4e353f3a4ea5ec707b8922f3b"},
 {"p":"js/data/scenarios/s1751/rewrite_r3.js","s":178748,"h":"189279d0ed0df81ac4ed8022ef9e656b7fb4b57fe383eb5b83b251b15018b637"},
 {"p":"js/data/scenarios/s1820/act1_a.js","s":138518,"h":"d9ea6c11fb1f017ce7eed354a1c30b4bd574c1468d14838d2f22f3a060650097"},

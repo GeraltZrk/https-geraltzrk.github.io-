@@ -35,7 +35,7 @@ export const META = {
   reputations: [
     { key: 'tianlou', name: '天楼', desc: '学士坊的宦官、庙丁和城里的大商号怎么看你。', start: 0 },
     { key: 'dragon', name: '龙令', desc: '大营里的将军、武勋兵和拉炮的人怎么看你。', start: 0 },
-    { key: 'yinquan', name: '隐泉', desc: '木林边上的隐泉国和梨花巫女怎么看你。', start: 0 },
+    { key: 'yinquan', name: '隐泉', desc: '木林旁的隐泉国和梨花巫女怎么看你。', start: 0 },
     { key: 'commons', name: '乡民', desc: '种地的、打鱼的、洗衣裳的怎么看你。', start: 0 },
     { key: 'cannorians', name: '坎诺人', desc: '天楼商馆里的外国商人和修机器的怎么看你。', start: 0 },
     { key: 'spirits', name: '诸灵', desc: '河里的蓝雾、狐狸和那条龙怎么看你。', start: 0 }
@@ -146,7 +146,7 @@ export const META = {
       profs: ['animal', 'nature', 'perception', 'survival', 'stealth'],
       portrait: 'harimari_navigator_f',
       blurb: '弓箭好手，替村子赶蓝雾，三年没有回过家。',
-      bio: '迦摩罗三十三岁，虎人，养母是烟河边上的烟州人，她跟着养母学会了说本地话。她赶雾只收一顿饭钱。有人问她怎么不回家看看，她说攒够了钱就回，攒了三年，一次也没有回去。',
+      bio: '迦摩罗三十三岁，虎人，养母是烟河边的烟州人，她跟着养母学会了说本地话。她赶雾只收一顿饭钱。有人问她怎么不回家看看，她说攒够了钱就回，攒了三年，一次也没有回去。',
       tags: ['虎人', '弓手'],
       origins: ['hunter']
     },

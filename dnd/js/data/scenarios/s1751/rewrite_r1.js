@@ -1486,7 +1486,7 @@ export const SCENES = {
     id: 'gd_k_02',
     title: '请神坐下',
     art: 'load_32',
-    loc: '高庙底下，主座',
+    loc: '高庙地下，主座',
     date: '1751年，同一天',
     first: ['codex s1751_harimar'],
     text: [

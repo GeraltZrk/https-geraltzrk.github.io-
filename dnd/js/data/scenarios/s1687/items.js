@@ -1,12 +1,12 @@
-// s1687《八席》/ items.js：本剧本专用的剧情物品（圣经第 14.2 节）。格式见 docs/DATA_GUIDE.md。
+// s1687《八席》/ items.js：本剧本专用的物品（ROUTES.md 第 8.2 节）。格式见 docs/DATA_GUIDE.md。
 export const ITEMS = {
   candidate_sigil: {
     id: 'candidate_sigil', name: '候补徽记', relic: true, value: 0,
-    desc: '王家巫师发给候补的银徽，背面刻着带你的那位席主的名字。你这一枚刻的是已故首座阿尔瓦里昂。',
+    desc: '王家巫师发给候补的银徽，背面刻着师父的名字：阿尔瓦里昂。你给他守了六年门，这枚徽记是他扔给你的，不是递给你的。',
   },
   liaison_commission: {
     id: 'liaison_commission', name: '联络官委任状', relic: true, value: 0,
-    desc: '安卡迪亚军官议会开给你的委任状，总队长亨里克签的字。凭它可以在议会里发言，也能证明你是替一个共和国来的。',
+    desc: '安卡迪亚军官议会开给你的委任状，总队长亨里克签的字。凭它可以在议会里发言。你投过亨里克一票。',
   },
   court_mask: {
     id: 'court_mask', name: '华庭假面', slot: 'trinket', relic: true, value: 0,
@@ -20,36 +20,20 @@ export const ITEMS = {
   },
   sealed_will: {
     id: 'sealed_will', name: '封缄的遗诏', relic: true, value: 0,
-    desc: '老国王里凯恩的遗诏，封蜡是旧议会的样式，没有拆过。推举那天它没有被宣读。',
-  },
-  tribunal_record: {
-    id: 'tribunal_record', name: '八席裁断录', relic: true, value: 0,
-    desc: '下士托曼一案的裁断抄本，维林迪尔让书记抄给你的。法师杀了平民该怎么判，眼下没有成文的法，只有这一张纸可以照。',
-  },
-  royal_commission: {
-    id: 'royal_commission', name: '御前差遣状', relic: true, value: 0,
-    desc: '国王卡米尔给你的差遣状，准你以他的名义办差。王军的军官和各地的官吏见了它要回话。',
-  },
-  black_pamphlet: {
-    id: 'black_pamphlet', name: '《黑色教义》小册子', relic: true, value: 0,
-    desc: '从王军营房里搜出来的印本，十二页。它讲一个不拜神的法师国：最强的法师坐在骷髅王座上，八位侍从辅佐，死人替活人打仗。',
-  },
-  ungul_writ: {
-    id: 'ungul_writ', name: '国王的许诺书', relic: true, value: 0,
-    desc: '国王盖了印的字据：战事了结之日，恢复林木之墙君主的王号，被掳走的林墙兽人造册放还。扎斯拉要的就是这张纸。',
+    desc: '老国王里凯恩的遗诏，封蜡是旧议会的样式。上面有一条，命九岁的里卡德进寝殿替他守夜。',
   },
   throwstone: {
     id: 'throwstone', name: '掷石', relic: true, value: 0,
-    desc: '卡斯托纳斯的孩子玩掷石游戏用的石子，一面磨得很光。这一枚是飞龙心摄政在焦塔里给你的。',
+    desc: '卡斯托纳斯的孩子玩掷石游戏用的石子，一面磨得很光。一人扔，一人挡，早一瞬抬手也算输。',
   },
   verindir_draft: {
     id: 'verindir_draft', name: '约章草稿', relic: true, value: 0,
-    desc: '维林迪尔写了两年的《法师约章》手稿，一共四条，页边有他改过的字。',
+    desc: '席主维林迪尔写了两年的约章手稿，页边有他改过的字。第一条写的是：坐这把椅子的人，下雨天不许叫别人替。',
   },
   frederic_sword: {
     id: 'frederic_sword', name: '弗雷德里克的咒刃', relic: true, value: 0,
     weapon: { dmg: '1d8', type: 'slashing', props: ['versatile', 'casting'], bonus: 1 },
-    desc: '席主弗雷德里克用了三十年的咒刃长剑，剑身不亮。命中和伤害 +1，可以当施法器用。',
+    desc: '第四席弗雷德里克用了三十年的咒刃长剑，剑身不亮。命中和伤害 +1，可以当施法器用。',
   },
   ancardi_rifle: {
     id: 'ancardi_rifle', name: '军校造步枪', value: 260,
@@ -61,27 +45,41 @@ export const ITEMS = {
     desc: '林墙火兵用的火油罐。扔出去以后，所有敌人受到 2d6 火焰伤害，敏捷豁免成功则减半，失败的还会着火。',
     use: { target: 'enemies', dmg: '2d6', dmgType: 'fire', save: { abil: 'dex', dc: 13, half: true }, apply: { cond: 'burning', turns: 2 }, outside: false },
   },
-  // ---- 改写线（docs/design/s1687/rewrite.md 第 6 节）
-  compact_draft: {
-    id: 'compact_draft', name: '《约法》草本', relic: true, value: 0,
-    desc: '七条。前四条是维林迪尔的《法师约章》，后三条是你加的：元首先向约法起誓，各邦照订约时的条件并入，加税和出兵过白墙要经会议表决。',
+  // ---- 新剧情的物品
+  preceptor_ring: {
+    id: 'preceptor_ring', name: '首座的戒指', slot: 'trinket', relic: true, value: 0,
+    passives: { saveBonus: 1 },
+    desc: '王家巫师首座阿尔瓦里昂戴了一辈子的银戒指，内圈刻着一个名字：梅塔。佩戴时所有豁免 +1。',
   },
-  compact_seal: {
-    id: 'compact_seal', name: '约法之印', slot: 'trinket', relic: true, value: 0,
-    passives: { skill: { persuasion: 1, insight: 1 } },
-    desc: '努尔塞德的约法会议当场刻给你的印，铜的，印面是一本摊开的书。佩戴时说服和察言观色检定 +1。',
+  parasol: {
+    id: 'parasol', name: '茜比拉的黑伞', relic: true, value: 0,
+    desc: '女伯爵茜比拉从不离手的黑伞，伞骨是银的，伞面缝过两次。她让你举过很多次，伞下面只许站她一个人。',
   },
-  regicide_list: {
-    id: 'regicide_list', name: '弑君名单', relic: true, value: 0,
-    desc: '飞龙心摄政在焦塔里报给你的十一个名字，领头的是卡拉斯·西尔·塔纳伦伯爵。他说别的人没有动手，只是没有拦。',
+  camir_cape: {
+    id: 'camir_cape', name: '国王的披风', slot: 'trinket', relic: true, value: 0,
+    passives: { skill: { persuasion: 1, intimidation: 1 } },
+    desc: '卡米尔从自己肩上解下来给你披的披风，深蓝呢子，领口有一圈水渍。他披的时候说：井底冷。佩戴时说服和威吓检定 +1。',
   },
-  rione_knight: {
-    id: 'rione_knight', name: '里奥内的棋子', relic: true, value: 0,
-    desc: '一枚木头刻的马，飞龙心的少年国王托你带给他舅舅的。他下棋开局总是先动马。',
+  camir_dagger: {
+    id: 'camir_dagger', name: '国王送的刀', relic: true, value: 0,
+    weapon: { dmg: '1d4', type: 'piercing', props: ['finesse', 'light', 'thrown'], bonus: 1 },
+    desc: '卡米尔拉你出水牢那天塞给你的短刀。他说：想杀我，就用这个。命中和伤害 +1。',
   },
-  camir_wand: {
-    id: 'camir_wand', name: '卡米尔的手杖', relic: true, value: 0,
-    weapon: { dmg: '1d6', type: 'bludgeoning', props: ['casting'], bonus: 1 },
-    desc: '卡米尔用了十年的手杖，白蜡木的，握手的地方磨得发亮。他在纸坊原上把它放在了约法上。命中和伤害 +1，可以当施法器用。',
+  bullet_named: {
+    id: 'bullet_named', name: '刻了你名字的子弹', relic: true, value: 0,
+    desc: '伊迪丝单独收着的一颗铅弹，弹头上用刀尖刻着你的名字。她天天擦它，天天盼着用不上。现在它归你了。',
+  },
+  straw_wine: {
+    id: 'straw_wine', name: '飞龙之息', value: 80,
+    desc: '飞龙心的烈酒，点着了，用麦秆喝，喝慢了烧嘴。扔出去以后，一个敌人受到 2d6 火焰伤害并持续燃烧。',
+    use: { target: 'enemy', dmg: '2d6', dmgType: 'fire', apply: { cond: 'burning', turns: 3 }, outside: false },
+  },
+  thousand_names: {
+    id: 'thousand_names', name: '一沓名字', relic: true, value: 0,
+    desc: '一沓写满名字的纸，每个名字后面跟着年纪和住处，有几张被水泡皱了。',
+  },
+  home_letters: {
+    id: 'home_letters', name: '一沓口信', relic: true, value: 0,
+    desc: '各乡的人托你捎给当兵的亲人的话。多半只有一句，写的是家里几时开饭，门上换没换锁。',
   },
 };

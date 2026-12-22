@@ -101,6 +101,7 @@ export const RECAP = {
     { if: 'visited.rw_p_01', text: '三万个大地精兵饿着肚子过石堤，你决定把堤撬断，叫他们困在江心，一粒粮也吃不到。' },
     { if: '!visited.rw_p_01 && flag.gd_from_a3 && !visited.a3p_09', text: '你们泡在水里准备撬石堤，你从江里站起来，喊坐着等死的人都起来，工棚里的病人就站了起来。' },
     { if: '!visited.rw_p_01 && !(flag.gd_from_a3 && !visited.a3p_09)', text: '你没有撬石堤，先把民夫的家里人一船一船送过江，四万民夫却让枪队赶上了侠岛，锁在静思堂前面。' },
+    { if: 'flag.x_a3p08_pot && visited.a3p_09', text: '几十个饿兵跑到工棚喝了你们的粥。' },
   ],
   a3p_09: [
     { if: 'flag.liu_sold', text: '柳蘅拖着师父靳掌门的尸骨回来认罪，' },
@@ -137,7 +138,7 @@ export const RECAP = {
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_spare", text: '你决定把那条床单盖到他坟上。' },
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_end", text: '你烧了床单，不许人再提白旗贼。' },
     { if: "origin == 'sir' && flag.raghu_dead && flag.feud_truth", text: '你当众替他说清楚了。' },
-    { if: "origin == 'deserter'", text: '你从前的副手贝南来取你的头，恨你逃走以后没有给弟兄们一句话，' },
+    { if: "origin == 'deserter'", text: '你从前的副手贝南来取你的头，有了你的头，那五个弟兄才能摘下铁面甲，' },
     { if: "origin == 'deserter' && flag.feud_spare", text: '你把腰牌挂到他身上，他收了刀。' },
     { if: "origin == 'deserter' && flag.feud_end", text: '你们打了一架，了结了这笔账。' },
     { if: "origin == 'deserter' && flag.feud_truth && flag.x_des05_god", text: '你告诉他，替你上绞架的四个人都活着，他收了刀。' },

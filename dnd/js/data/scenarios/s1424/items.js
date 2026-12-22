@@ -23,7 +23,7 @@ export const ITEMS = {
   },
   trial_rolls: {
     id: 'trial_rolls', name: '裁决录', relic: true, value: 0,
-    desc: '蓝宝石之眼四百年断过的案子，全抄在这一本里。你从东墙教堂的火里抱出来的，第一页烧穿了一个洞。',
+    desc: '蓝宝石之眼四百年断过的案子，抄了满满一箱。你从东墙教堂的火里抢出来，随身带着这一本，第一页烧穿了一个洞。',
   },
   royal_seal: {
     id: 'royal_seal', name: '王印', relic: true, value: 0,

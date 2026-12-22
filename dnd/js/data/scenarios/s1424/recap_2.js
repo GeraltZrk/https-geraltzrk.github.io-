@@ -7,7 +7,7 @@ export const RECAP = {
     { if: '!flag.pen1_half', text: '打赢了，领走了第一栏的一万人。' },
   ],
   a2m_02: [
-    { text: '前元帅里凯恩带骑兵来踩你们，兽人卡拉的狼挡住了，隘口守军只肯收娃娃，' },
+    { text: '元帅里凯恩带骑兵来踩你们，兽人卡拉的狼挡住了，隘口守军只肯收娃娃，' },
     { if: 'flag.x_a2m02_split', text: '你把两百个娃娃送了过去，爹娘留下。' },
     { if: 'flag.x_a2m02_flour', text: '你让两百个娃娃跟爹娘一起过去了。' },
     { if: 'flag.x_a2m02_kept', text: '你一个都没有给。' },
@@ -72,14 +72,22 @@ export const RECAP = {
   ],
 
   // 第三幕
-  a3m_01: '古鲁克来信说交出你就不追，朝你扔过石头的一万多百姓却举手护着你，你带两万七千人往西去界桥。',
+  a3m_01: [
+    { if: 'flag.x_a3m01_pen', text: '古鲁克下令烧死栏里的百姓，你逼得大头领古拉德砍断了锁，' },
+    { text: '古鲁克来信说交出你就不追，朝你扔过石头的一万多百姓却举手护着你，你带两万七千人往西去界桥。' },
+  ],
   a3m_02: [
     { text: '科尔古斯受不了耳朵里的声音，端着化开的铅来找你，' },
     { if: 'flag.lead_poured', text: '你替他灌进耳朵，' },
     { if: 'flag.lead_self', text: '他自己灌进耳朵，' },
     { text: '他聋了，听不见那声音了，跟你当了兄弟。' },
   ],
-  a3m_03: '塔兰顿国王审你通敌，想拖到天黑把你交给古鲁克，首座夫人拿来科拉琳德的认罪书，还你清白，又给了你粮仓钥匙。',
+  a3m_03: [
+    { text: '塔兰顿国王审你通敌，想拖到天黑把你交给古鲁克，首座夫人送来科拉琳德的认罪书和三百车粮，' },
+    { if: 'flag.name_clear && flag.grain_all', text: '你洗清了罪名，粮也一车没少。' },
+    { if: 'flag.name_clear && !flag.grain_all', text: '你抢回认罪书，洗清了罪名，粮车让国王的人砍掉一半。' },
+    { if: '!flag.name_clear && flag.grain_all', text: '你保住了粮车，认罪书让里凯恩烧了，你还背着罪名。' },
+  ],
   a3m_04: [
     { text: '塔兰顿的粮有毒，' },
     { if: "origin == 'march'", text: '托马尔' },
@@ -94,7 +102,7 @@ export const RECAP = {
   a3m_05: [
     { text: '古鲁克拿铁链锁着一万个地精，赶他们来打头阵，' },
     { if: 'flag.x_a3m05_stones', text: '你下令扔石头，砸死了乌霍的二姨夫，' },
-    { if: '!flag.x_a3m05_stones && flag.x_a3m05_uncle', text: '乌霍的二姨夫拽住链子，自己勒死了，' },
+    { if: '!flag.x_a3m05_stones && flag.x_a3m05_uncle', text: '乌霍的二姨夫拼死叫队伍停下，自己没活下来，' },
     { if: '!flag.x_a3m05_stones && !flag.x_a3m05_uncle', text: '你们弄开了链子，' },
     { text: '地精掉过头，帮你打退了他。' },
   ],
@@ -127,7 +135,7 @@ export const RECAP = {
   ],
   a3m_09: [
     { text: '满月前一夜，界桥四处出事，' },
-    { if: 'var.ng_uho == 1', text: '你从绞绳上救下乌霍，' },
+    { if: 'var.ng_uho == 1', text: '你从桥栏上救下乌霍，' },
     { if: 'var.ng_ger == 1', text: '你从斧子下抢回盖林，' },
     { if: 'var.ng_ric == 1', text: '你没让人关城门，' },
     { if: 'var.ng_plk == 1', text: '你补好了桥，' },

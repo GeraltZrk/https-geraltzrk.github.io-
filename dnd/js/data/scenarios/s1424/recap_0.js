@@ -75,7 +75,9 @@ export const RECAP = {
     { if: '!flag.lucian_alive', text: '他战死了，城门没丢。' },
   ],
   a1_18: [
-    { text: '国王要出城跟科尔古斯单挑，天亮前' },
+    { text: '国王要出城跟科尔古斯单挑，' },
+    { if: 'flag.x_a1_18_named', text: '你当面指出狼门是科拉琳德卖的，他说打完再说，' },
+    { text: '天亮前' },
     { if: '!flag.x_a1_18_uho', text: '凯罗向你认了，他哥哥是他自己射死的。' },
     { if: 'flag.x_a1_18_uho', text: '你把翻墙去救族人的地精乌霍拉了回来。' },
   ],

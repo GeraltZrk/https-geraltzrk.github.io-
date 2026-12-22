@@ -131,10 +131,10 @@ export const ENEMIES = {
   s1127_challenger: {
     id: 's1127_challenger', name: '不服的将军', en: 'Doubting General', type: 'humanoid', level: 5,
     hp: 48, ac: 15, init: 1, saves: { str: 5, dex: 1, con: 4, int: 0, wis: 1, cha: 1 }, xp: 250, ai: 'brute',
-    desc: '一共三个，一个比一个胖。上一次自己动手是十年前。',
+    desc: '捅过阿穆的将军，一共三个，倒下一个，下来一个。没有一个肯叫你大人。',
     attacks: [
-      { name: '礼仪大刀', hit: 6, dmg: '2d6+3', type: 'slashing', weight: 3 },
-      { name: '肚子一顶', hit: 6, dmg: '1d8+3', type: 'bludgeoning', recharge: 5, apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 13 } }, text: '{name}吸一口气，用肚子把你顶了出去。' },
+      { name: '劈头一刀', hit: 6, dmg: '2d6+3', type: 'slashing', weight: 3 },
+      { name: '肩膀一撞', hit: 6, dmg: '1d8+3', type: 'bludgeoning', recharge: 5, apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 13 } }, text: '{name}压低肩膀撞过来，你的后背砸在柱子上。' },
     ],
   },
   s1127_damir: {

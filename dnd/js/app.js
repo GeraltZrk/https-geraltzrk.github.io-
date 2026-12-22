@@ -91,7 +91,7 @@ export class App {
     this.lastTime = null;
     this.engine.on((type, data) => {
       this.lastTime = null;
-      if (type === 'enter' || data.fight) this.autosave();   // data.fight: the page after a battle, so closing the tab there does not undo it
+      if (type === 'enter' || data.fight || data.stay) this.autosave();   // also the page after a battle and an answer inside a scene, so closing the tab there does not undo them
       if (type === 'enter' && this.engine.state.phase === 'ending') this.recordEnding();
     });
   }

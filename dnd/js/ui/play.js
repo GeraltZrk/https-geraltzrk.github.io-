@@ -128,7 +128,10 @@ function eventView(app, view) {
   if (opening) box.appendChild(chapterCard(app, view));
 
   const body = h('div', { class: 'parch event-body' });
-  if (view.type === 'result' && view.roll) body.appendChild(rollBox(view.roll));
+  if (view.earlier) body.appendChild(h('details', { class: 'earlier', open: !!before }, h('summary', null, '重看这一场前面的经过'), paragraphNodes(view.earlier)));
+  const told = view.answer || (view.type === 'result' ? view : null);
+  if (told && told.roll) body.appendChild(rollBox(told.roll));
+  if (view.answer) for (const n of paragraphNodes(view.answer.paragraphs)) body.appendChild(n);
   for (const n of paragraphNodes(view.paragraphs)) body.appendChild(n);
   const notes = notesRow(view.notes);
   if (notes) body.appendChild(notes);

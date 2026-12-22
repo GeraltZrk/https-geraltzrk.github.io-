@@ -44,7 +44,10 @@ function writer() {
       if (v.type === 'gameover') { out.push('〔战斗失败，读档重来〕', ''); return; }
       if (v.chapterOpens) out.push('', `════ ${v.chapter} ════`);
       const again = last === v.id; last = v.id;
-      out.push('', `【${v.title || ''}】${again ? '（回到这一场）' : ''} ${v.location || ''}　${v.date || ''}　〔${v.id}〕`);
+      const told = v.answer;   // the answer to the last option opens the page when the player stays in the scene
+      if (told) { if (told.roll) out.push(`〔${told.roll.label}检定${told.roll.success ? '成功' : '失败'}〕`); say(told.paragraphs); }
+      if (told && again) out.push(`　（还在这一场〔${v.id}〕${v.earlier ? '，前面读过的不再重放' : ''}）`);
+      else out.push('', `【${v.title || ''}】${v.earlier ? '（来过，读过的不再重放）' : ''} ${v.location || ''}　${v.date || ''}　〔${v.id}〕`);
       say(v.paragraphs);
       if (v.notes && v.notes.length) out.push(`　（页面提示：${v.notes.map((n) => (typeof n === 'string' ? n : n.text || '')).filter(Boolean).join('，')}）`);
       const texts = (v.choices || []).map((c) => c.text + (c.skips ? '（直接进入终章，中间几幕不再发生）' : '') + (c.disabled ? `（选不了：${c.disabled}）` : ''));

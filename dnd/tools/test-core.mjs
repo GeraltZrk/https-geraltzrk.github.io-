@@ -320,6 +320,30 @@ wrong({ lose: { text: '输了。' } }, /lose needs goto/);
 const hub = new Engine(db, { ...scenario, scenes: { ...scenario.scenes, hub: { id: 'hub', chapter: '第一幕 · 桥', text: ['桥。'], choices: [{ text: '看看', result: '水很急。' }] } } }, newGame(db, scenario, { originId: 'lorent', character: wz }));
 assert.equal(hub.enter('hub').chapterOpens, true); hub.choose(0); assert.equal(hub.proceed().chapterOpens, false); assert.equal(hub.enter('hub').chapterOpens, false);
 
+// --- staying in a scene: the answer and the options that are left share one page, and nothing is told twice
+{
+  const sc = { ...scenario, scenes: {
+    s1: { id: 's1', text: ['门开着。', { if: '!flag.asked', text: '他在等你开口。' }, { if: 'flag.asked', text: '他扭过头去。' }, '灯灭了。'], choices: [
+      { text: '问他', once: true, effects: ['flag asked'], result: ['“别问。”'] }, { text: '再问', once: true, goto: 's1', result: '“滚。”' },
+      { text: '试试', once: true, check: { skill: 'stealth', dc: 1 }, ok: { text: '成了。' }, fail: { text: '没成。' } }, { text: '走', result: '你走了。', goto: 's2' }] },
+    s2: { id: 's2', text: ['街上。'], choices: [{ text: '回去', goto: 's1' }] } } };
+  const texts = (list) => list.map((p) => p.text);
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz }));
+  let v = e.enter('s1'); assert.deepEqual(texts(v.paragraphs), ['门开着。', '他在等你开口。', '灯灭了。']); assert.equal(v.earlier, undefined); assert.equal(v.answer, undefined);
+  v = e.choose(0); assert.equal(v.type, 'scene'); assert.deepEqual(texts(v.answer.paragraphs), ['“别问。”']); assert.deepEqual(texts(v.paragraphs), ['他扭过头去。'], 'only what is new');
+  assert.deepEqual(texts(v.earlier), ['门开着。', '灯灭了。']); assert.deepEqual(v.choices.map((c) => c.i), [1, 2, 3]);
+  const back = new Engine(db, sc, importCode(exportCode(e.state))).start(); assert.deepEqual([texts(back.answer.paragraphs), texts(back.paragraphs), texts(back.earlier)], [['“别问。”'], ['他扭过头去。'], ['门开着。', '灯灭了。']], 'the page survives a reload');
+  v = e.choose(1); assert.deepEqual([texts(v.answer.paragraphs), v.paragraphs, e.state.visited.s1], [['“滚。”'], [], 2], 'an option that leads back into its own scene');
+  v = e.choose(2); assert.ok(v.answer.roll); assert.equal(v.answer.outcome, v.answer.roll.success ? 'ok' : 'fail');
+  assert.equal(e.undo(), true); assert.deepEqual(texts(e.view().answer.paragraphs), ['“滚。”'], 'undo brings back the page before');
+  v = e.choose(3); assert.equal(v.type, 'result'); v = e.proceed(); assert.equal(v.id, 's2'); assert.equal(v.answer, undefined);
+  v = e.choose(0); assert.equal(v.id, 's1'); assert.deepEqual(texts(v.paragraphs), ['灯灭了。'], 'back soon: the last line as a reminder'); assert.deepEqual(texts(v.earlier), ['门开着。', '他扭过头去。']);
+  assert.equal(e.undo() && e.undo() && e.undo() && e.undo(), true); v = e.view(); assert.equal(v.earlier, undefined, 'undone means unread'); assert.equal(v.paragraphs.length, 3);
+  for (let i = 0; i < 12; i++) { sc.scenes['far' + i] = { id: 'far' + i, text: ['路。'], choices: [{ text: '走', goto: i < 11 ? 'far' + (i + 1) : 's1' }] }; }
+  e.choose(0); e.enter('far0'); for (let i = 0; i < 12; i++) v = e.choose(0);
+  assert.equal(v.id, 's1'); assert.equal(v.earlier, undefined, 'after a long way round the scene is told in full again');
+}
+
 // --- saves from before a campaign was rewritten
 const old = importCode(exportCode(newGame(db, scenario, { originId: 'lorent', character: wz })));
 assert.equal(old.rev, 0); assert.equal(saveProblem(old, scenario), null);

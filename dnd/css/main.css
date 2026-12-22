@@ -272,6 +272,11 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 .last-time p { margin: 0 0 5px; font-size: 14.5px; line-height: 1.7; color: #ddd6c2; }
 .last-time button { padding: 4px 0; border: 0; background: none; color: var(--gold-hi); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .event-body p.letter { font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif); background: rgba(255, 255, 255, .3); padding: .8em 1em; border: 1px dashed var(--parch-edge); }
+/* what the player has read before in this scene */
+.event-body .earlier { margin: -4px 0 1em; border-bottom: 1px dashed var(--parch-edge); }
+.event-body .earlier summary { padding: 7px 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: #7a4d1c; cursor: pointer; }
+.event-body .earlier[open] summary { margin-bottom: 6px; }
+.event-body .earlier p { color: var(--ink-soft); }
 /* one short line of impact */
 .event-body p.blow { margin: 1.5em 0 1.6em; text-align: center; font-size: 1.42em; line-height: 1.5; font-weight: 700; letter-spacing: .06em; text-wrap: balance; color: #5e1b12; animation: blow .32s cubic-bezier(.2, .8, .3, 1); }
 .event-body p.blow.say { padding-left: 0; border-left: 0; }

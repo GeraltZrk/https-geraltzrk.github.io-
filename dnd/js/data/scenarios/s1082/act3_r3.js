@@ -15,7 +15,7 @@ const REEDS_END = [
   { if: '!flag.crossed && flag.vel_gone', text: '八年前你叫他滚，他就跳进水里走了。现在他远远站着，不敢过来。' },
   { if: '!flag.crossed && flag.vel_gone', speaker: '维利斯', text: '你叫我滚，我就滚去抬人了。抬回来六十三个。' },
   { if: '!flag.crossed && flag.vel_gone', text: '你走过去，接住了他担架的另一头。' },
-  { if: '!(flag.crossed && flag.k_sold63)', speaker: '维利斯', text: '六十三个，都见过受了伤的真皇帝。见过的人，贾埃雷尔一个都不留。泰伦动手，我就抢先藏人，藏了十几年。他以为早杀光了。' },
+  { if: '!(flag.crossed && flag.k_sold63)', speaker: '维利斯', text: '六十三个，都见过受了伤的真皇帝。见过的人，贾埃雷尔一个都不留。{?flag.vel_gone && !flag.crossed:从你叫我滚的那天起，泰伦动手，我就抢先藏人，藏了八年。|泰伦动手，我就抢先藏人，一个一个藏到今天。}他以为早杀光了。' },
   { if: 'flag.crossed && flag.k_sold63', speaker: '维利斯', text: '你把我藏人的山谷告诉了泰伦，见过真皇帝的，我只抢出来十一个。死了的那些，我把他们家里人一个一个找来了。还是六十三个。' },
   { if: 'flag.crossed && flag.k_sold63', text: '他没有骂你。你宁可他骂你。' },
   { if: 'flag.crossed', text: '走在最后的是个扛锄头的老头。你认得他，豆坡村种豆的老锄。十二年前他扛着这把锄头，拦过泰伦抢粮的车。' },
@@ -141,14 +141,14 @@ const LAST_MAN = [
   { if: "origin == 'legion'", speaker: '阿拉什', text: '这次你等我了。' },
   { if: "origin == 'legion'", text: '你把脸埋在你哥哥肩膀上，哭得站都站不住。十四年前那座桥断的时候，你没有等到他。' },
   { if: "origin == 'xia'", speaker: '宁川', text: '{m:师弟|f:师妹}，你手烫熟了。' },
-  { if: "origin == 'xia'", text: '他说完这句话，自己先哭了。你从小到大，没见他哭过。' },
+  { if: "origin == 'xia'", text: '他说完这句话，自己先哭了。你从小到大没见他哭过，去年在船上是第一次，今天是第二次。' },
   { if: "origin == 'river'", speaker: '阿蓬', text: '你这桥板铺得真丑。' },
   { if: "origin == 'river'", text: '他拿那只缺了一根指头的手拍着你的背，拍着拍着就哭了。' },
   '你想抬手抱抱他，{?is.god:胳膊抬不动。今天抱这根柱子，你一点神的本事都没有用|两只手掌全烂了，抬不动}。你腿一软，靠着柱子滑了下去。',
   '有人在你旁边铺开了一副旧担架。是维利斯背了二十七年的那一副，当年他抬着受伤的贾赫逃命，半路听见追兵，扔下担架就跑了。',
   { if: "flag.vel_blood && origin == 'xia'", speaker: '维利斯', text: '你砍我肩膀那一刀，没砍断筋。你看，还抬得动你。' },
   { if: "flag.vel_blood && origin != 'xia'", speaker: '维利斯', text: '你打掉我一颗牙，说是替那三个人打的，还欠两拳。先记着，我抬完这趟你再打。' },
-  { if: 'flag.vel_carry', speaker: '维利斯', text: '你罚我见一个抬一个。你是第两千个。' },
+  { if: 'flag.vel_carry', speaker: '维利斯', text: '你罚我见一个抬一个。你是第一千九百个。' },
   { if: 'flag.vel_later', speaker: '维利斯', text: '你说我那笔账先记着。今天算不算？' },
   { if: '!flag.pil_chu', text: '担架的另一头让人抓住了，是老锄。当年被扔在半路上的人，今天跟扔下他的人一起抬着你走。南岸的箭落在旁边，维利斯一步都没有停。' },
   { if: '!flag.pil_chu', speaker: '老锄', text: '看路。别回头。' },
@@ -210,7 +210,7 @@ const BIGTENT_FIGHT = {
       desc: '运动检定，成功把他们裹在帆布里。',
       check: { skill: 'athletics', dc: 15 },
       success: { text: '整顶大帐塌了下来，亲兵全在帆布下面乱拱。', dmgAll: '2d6', type: 'bludgeoning', applyAll: { cond: 'restrained', turns: 1 } },
-      fail: { text: '柱子没断，肩膀差点断了。', selfDmg: '1d8' },
+      fail: { text: '你一肩膀撞在帐篷的柱子上，想把帐篷弄塌。柱子没断，{?is.god:倒是把你弹了回来|你的肩膀差点断了}。', selfDmg: '1d8' },
     },
   ],
   beats: [
@@ -327,7 +327,7 @@ export const SCENES = {
       { if: '!flag.crossed && flag.h_seat', text: '沙渚城的老兵伸开胳膊挡在你前面。去年发大水，你把唯一一块门板让给了他和他孙子，今天早上是他撑着那块门板把你捞上来的。你把他推开了。' },
       { if: '!flag.crossed && !flag.h_seat', text: '沙渚城的那个小男孩伸开胳膊挡在你前面。去年发大水，你抱着他趴在一块门板上，今天早上他和邻居撑着那块门板来捞你。你把他抱到了一边。' },
 
-      { if: 'flag.crossed && flag.x_from_k', text: '泰伦在沙渚城头晒死了你的两个兄弟，把你踢进了烟河。把你挑上船的光脚女人叫希兰，是雾洲领航的。船漂了一夜，天亮撞进这片芦苇荡，你刚跳下来，石头就到了。' },
+      { if: 'flag.crossed && flag.x_from_k', text: '泰伦在沙渚城头{?flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum:要晒死你的三个兄弟|晒死了你的两个兄弟}，把你踢进了烟河。把你挑上船的光脚女人叫希兰，是雾洲领航的。船漂了一夜，天亮撞进这片芦苇荡，你刚跳下来，石头就到了。' },
       { if: 'flag.crossed && flag.x_from_s', text: '你坐希兰的船离了沙渚城，从大水里捞了一天一夜的人。天亮船头撞进这片芦苇荡，你刚跳下来，石头就到了。' },
       { if: 'flag.crossed', text: '石头不是冲你来的。泥里趴着一个断了腿的虎人，一个浑身湿透的男人又捡起一块更大的，举在他头顶上。芦苇荡里坐满了哭的人，希兰全认得。' },
       { if: 'flag.crossed', speaker: '希兰', text: '我才走了几天！岛上的人怎么都在这里？' },
@@ -349,12 +349,12 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '站到石头下面：要砸就砸我', tag: '胆大', goto: 'a3h_02', effects: ['hp -5', 'companion +varuna', 'approval varuna +2', 'rep commons +2'],
+        text: '站到石头下面：要砸就砸我', tag: '胆大', goto: 'a3h_02', effects: [{ if: '!is.god', then: ['hp -5'] }, 'companion +varuna', 'approval varuna +2', 'rep commons +2'],
         result: [
           { if: '!flag.crossed && !flag.h_checked', speaker: '你', text: '闩我没去看。我光顾着数人头了。砸吧。' },
           { if: '!flag.crossed && flag.h_checked', speaker: '你', text: '我不放心，可我没敢跟你们说。我怕说了，你们不肯上船。砸吧。' },
           { if: 'flag.crossed', speaker: '你', text: '昨夜死的人够多了。你还想砸，先砸我。' },
-          '石头真的下来了。{?is.god:你没有挡，让它砸。|}你额头上一热，血流进了眼睛，你没有挪地方。',
+          '石头真的下来了。{?is.god:它在你额头上碎成了几块，掉了一地，你没有挪地方。|你额头上一热，血流进了眼睛，你没有挪地方。}',
           '他又捡起一块。这块他没有砸你，他举起来，往自己头上砸。伐鲁纳拖着断腿扑过去，一口咬住了他的手腕。',
           { speaker: '伐鲁纳', text: '你死了，谁记得她爱吃什么！' },
           { if: '!(flag.h_ship_wounded && flag.h_ship_village && flag.h_ship_forty)', text: '两个人滚在泥里，一个哭，一个咬着不松口。手腕上那圈牙印，男人后来留了一辈子，逢人就说，这是我欠那只老虎的。' },
@@ -491,7 +491,7 @@ export const SCENES = {
           text: ['你扛着碑一路往外撞，嘴里喊得比谁都急：“让一让！刻错字了！殿下要是看见，大家全得掉脑袋！”守门的亲兵脸都白了，赶紧把门拉开，还有两个跑过来帮你抬了一程。', '这块碑你们一直留在船上。石头又平又滑，切咸菜正好。', ...FUNERAL_END],
         },
         fail: {
-          effects: ['hp -5'], goto: 'a3h_03',
+          effects: [{ if: '!is.god', then: ['hp -5'] }], goto: 'a3h_03',
           text: ['你抬到了门口，背后有人轻轻说了一句话。', { speaker: '贾埃雷尔', text: '没有错字。我校过三遍。' }, '你骂了一声，抡起自己的碑，照着大门就砸。门闩断了，碑也断了，你带着一胳膊的血冲上了大街。', ...FUNERAL_END],
         },
       },
@@ -502,7 +502,7 @@ export const SCENES = {
           text: ['你一脚踩翻供桌，抓住满院子的白布幔帐往上爬。布一整幅一整幅地塌下来，把两百个亲兵全罩在了里面，一个个伸着手乱摸，互相抓住了领子。', '老汉仰头看着你骑在墙头上，恍然大悟：“哎哟，是活的！”', ...FUNERAL_END],
         },
         fail: {
-          effects: ['hp -8'], goto: 'a3h_03',
+          effects: [{ if: '!is.god', then: ['hp -8'] }], goto: 'a3h_03',
           text: ['你刚骑上墙头，一箭扎进了你的大腿。你连人带瓦摔到墙外，易青跟着跳下来，一把拔了箭，说完对不住才拔的，你疼得把舌头都咬破了。', ...FUNERAL_END],
         },
       },
@@ -529,7 +529,11 @@ export const SCENES = {
       { if: '!flag.x_a3h_03 && !flag.k_sold63', text: '围着他的六十三个人，都见过真皇帝，是维利斯抢先藏起来的。没来得及藏的家里人，全让泰伦灭了口。现在每人手里一把切豆子的刀。' },
       { if: '!flag.x_a3h_03 && flag.k_sold63', text: '围着他的六十三个人，每人手里一把切豆子的刀。十一个是从那条山谷里逃出来的，剩下的，家里人都死在山谷里。泰伦动的手，山谷在哪里，是你告诉他的。他们看泰伦一眼，也看你一眼。' },
       { if: '!flag.x_a3h_03', text: '抓他来的是二皇子埃利扎尔，就是那个到处说皇帝是假的、满营都当他疯了的埃利扎尔。他带着四十骑冲到岸边，把人往你甲板上一扔。' },
-      { if: '!flag.x_a3h_03 && flag.x_from_k', text: '他的笼车过河的时候翻了，门让水冲开，四十骑把他从泥里捞了出来，锁印子还在他手腕上。' },
+      { if: '!flag.x_a3h_03 && flag.x_from_k', text: '他的笼车过河的时候翻了，门让水冲开，四十骑把他从泥里捞了出来，锁印子还在他手腕上。他没有先看泰伦，他先拿刀指着你。' },
+      { if: '!flag.x_a3h_03 && flag.x_from_k', speaker: '埃利扎尔', text: '傲山那天，你明明看见了那张脸。你弯腰捡起面具，亲手给他戴了回去。我在笼子里坐了八年。' },
+      { if: '!flag.x_a3h_03 && flag.x_from_k', speaker: '你', text: '看见了。是我戴的。你坐了八年，这笔账我认。' },
+      { if: '!flag.x_a3h_03 && flag.x_from_k', text: '他的刀尖在你胸口停了很久，挪开了。' },
+      { if: '!flag.x_a3h_03 && flag.x_from_k', speaker: '埃利扎尔', text: '先记着。泰伦刮了你的名字，把你踢下城墙，全军都传遍了。他想弄死的人，我得留着。人归你审。' },
       { if: '!flag.x_a3h_03 && flag.h_teren_spear', speaker: '埃利扎尔', text: '路边捡的。他丢了槊，手下当晚就散了，靴子都让人扒了。' },
       { if: '!flag.x_a3h_03 && flag.h_teren_free', speaker: '埃利扎尔', text: '路边捡的。他回去说人都烧死了，第二天就有人往他饭里下药。我哥哥连他也不留了。' },
       { if: '!flag.x_a3h_03 && !flag.h_teren_spear && !flag.h_teren_free', speaker: '埃利扎尔', text: '路边捡的。他知道的太多，我哥哥往他饭里下药，他连夜跑了出来。' },
@@ -538,7 +542,7 @@ export const SCENES = {
       { if: '!flag.x_a3h_03', speaker: '你', text: '第一句。泰博堡是谁卖的？' },
       { if: '!flag.x_a3h_03', speaker: '泰伦', text: '多伦多尔！图是他画的！' },
       { if: '!flag.x_a3h_03', text: '拿刀的女人往前走了一步。她娘给皇帝换过药。' },
-      { if: '!flag.x_a3h_03', speaker: '老婆婆的闺女', text: '我娘上车那天，你说车上有棉被，叫她放心睡。你再编一句。' },
+      { if: '!flag.x_a3h_03', speaker: '老婆婆的闺女', text: '我娘上的是大殿下的车，盖的是大殿下的被子。车往崖下赶，赶车的是谁派的？你再编一句。' },
       { if: '!flag.x_a3h_03', text: '你抖开泰博堡的布阵图，拍在他脸上。这是你当年从剑虚寺的铁匣里翻出来的，角上盖着皇帝的私印。多伦多尔可没有皇帝的印。' },
       { if: '!flag.x_a3h_03', speaker: '泰伦', text: '是戴金面具的那个自己卖的！他叫埃拉斯，打擂台的，左手小指短一截！第九队看见了他面具下面的脸！' },
       { if: '!flag.x_a3h_03', text: '泰博堡是假皇帝埃拉斯卖的。他要灭第九队一百个人的口，死了三万人，挑了你来顶罪。', cls: 'reveal' },
@@ -549,7 +553,7 @@ export const SCENES = {
       { if: '!flag.x_a3h_03', speaker: '泰伦', text: '海寇！' },
       { if: '!flag.x_a3h_03', text: '榕湾渡的船户站了出来：“你凿沉我爹的船，回去也说是海寇干的。”刀尖碰到了泰伦的脖子。' },
       { if: '!flag.x_a3h_03', speaker: '泰伦', text: '山……山里的强盗！' },
-      { if: '!flag.x_a3h_03', text: '担架手的寡妇站了出来：“我男人抬了皇帝一夜。你给他记的，也是强盗。”刀尖进去了一点，血顺着他脖子往下流。' },
+      { if: '!flag.x_a3h_03', text: '担架手的寡妇站了出来：“我男人抬着皇帝走了三天三夜。你给他记的，也是强盗。”刀尖进去了一点，血顺着他脖子往下流。' },
       { if: '!flag.x_a3h_03', text: '泰伦闭上了嘴。连泰博堡他都招了，这一句，他宁可挨刀也不说。' },
 
       { if: 'flag.x_a3h_03', text: '泰伦喘匀了气，忽然抬起头去找埃利扎尔。他今天不好过，也不想让别人好过。' },
@@ -560,7 +564,8 @@ export const SCENES = {
       { if: "flag.x_a3h_03 && origin == 'xia'", text: '易青从泰伦的包袱里抖出一块木牌，当年钉在营门口示众的，上面是你爹的名字，下面两个字：逃兵。泰伦一直留着。你把它揣进怀里，硌得生疼。' },
       { if: 'flag.x_a3h_03', text: '埃利扎尔夺过一把菜刀，揪住泰伦的头发，把刀举过了头顶。' },
       { if: 'flag.x_a3h_03 && !flag.eli_ok', speaker: '埃利扎尔', text: '十二年！我自己照镜子，都信了！' },
-      { if: 'flag.x_a3h_03 && flag.eli_ok', speaker: '埃利扎尔', text: '全天下就你说过我没疯！我还当你是可怜我！' },
+      { if: 'flag.x_a3h_03 && flag.eli_ok && !flag.x_from_k', speaker: '埃利扎尔', text: '全天下就你说过我没疯！我还当你是可怜我！' },
+      { if: 'flag.x_a3h_03 && flag.eli_ok && flag.x_from_k', speaker: '埃利扎尔', text: '你跟我说过，我没疯！说完你就给他戴面具去了！我到底该信你哪一句！' },
       { if: 'flag.x_a3h_03', text: '这一刀下去，天楼的事，泰博堡的事，就再也没有人能当面作证了。' },
       { if: 'flag.x_a3h_03', speaker: '埃利扎尔', text: '剁了他，我就去撞那张金面具的座船！船借不借？' },
       { if: 'flag.x_a3h_03', text: '他的四十个骑兵已经在往你船上牵马。座船旁边有两百条护卫船，他们连一百步都冲不到，今晚全得死在水里。' },
@@ -585,7 +590,7 @@ export const SCENES = {
           ],
         },
         fail: {
-          effects: ['flag x_a3h_03', 'hp -3'],
+          effects: ['flag x_a3h_03', { if: '!is.god', then: ['hp -3'] }],
           text: [
             '你看了他半天，只看见他鼻尖上的汗。老婆婆的闺女没有你这个耐性，一刀削了过去。你伸手去挡，手背上开了一道口子，他的右耳朵少了一块。',
             ...CONFESS,
@@ -596,6 +601,8 @@ export const SCENES = {
         text: '叫他把吃你家饭时发的誓，再说一遍', tag: '军团', if: "!flag.x_a3h_03 && origin == 'legion'", once: true, effects: ['flag x_a3h_03'],
         result: [
           { speaker: '你', text: '你吃了我娘三碗饭，发过一个誓。当着大家，再说一遍。' },
+          { speaker: '泰伦', text: '两碗。第三碗是锅巴。' },
+          { speaker: '你', text: '说。' },
           { speaker: '泰伦', text: '{m:两个儿子|f:两个孩子}，我都给你……活着带回来。' },
           '他说到一半，不敢看你了。你把他的下巴扳了回来。',
           { speaker: '泰伦', text: '你哥那一队，是我拿假军令留在对岸的！那晚我也看见了那张脸，我拿他们一百条命，换了我这一条！还要问什么，你问！' },
@@ -632,14 +639,14 @@ export const SCENES = {
         ],
       },
       {
-        text: '一把攥住刀刃：你没疯！别去死！', tag: '胆大', if: 'flag.x_a3h_03', goto: 'a3h_04', effects: ['flag eli_ok', 'hp -3'],
+        text: '一把攥住刀刃：你没疯！别去死！', tag: '胆大', if: 'flag.x_a3h_03', goto: 'a3h_04', effects: ['flag eli_ok', { if: '!is.god', then: ['hp -3'] }],
         result: [
-          '刀停在泰伦的额头上。{?is.god:你没有挡，让它割了进去。|}你的血顺着刀背往下流，滴了泰伦一脸。',
+          '刀停在泰伦的额头上。{?is.god:刀刃在你手里一截一截地崩，铁屑掉了泰伦一脸。|你的血顺着刀背往下流，滴了泰伦一脸。}',
           { speaker: '你', text: '你没疯。你说的每一句都是真的，这里六十三个人都听见了。你死了，谁替你去跟全军说？' },
           '埃利扎尔看着你的手，松了刀。他把头盔摘下来，反过来扣在自己脸上，盔里闷闷地响了很久。四十个骑兵一起背过身去，看河。',
           { speaker: '埃利扎尔', text: '……再说一遍。前面那三个字。' },
           { speaker: '你', text: '你没疯。' },
-          '他撕了自己的披风，给你包手。包得很难看，你一个月都没舍得拆。',
+          '他撕了自己的披风，给你包手。{?is.god:手上一道口子都没有，他也包。|}包得很难看，你一个月都没舍得拆。',
           ...TEREN_DOWN,
         ],
       },
@@ -686,8 +693,9 @@ export const SCENES = {
       { if: 'flag.x_from_s', text: '天楼那一桌人看见你，脸全绿了。沙渚城发大水那夜，就是他们带着六十条船先跑，留了一封信，请你代守。你冲管盐的点了点头：“汤我喝了。凉的。”' },
       { speaker: '贾埃雷尔', text: '你来了。坐。我给你留了位子。' },
       { speaker: '你', text: '一个位子不够。我带了人。' },
-      '你往旁边让了一步。换药老婆婆的闺女走了进来，担架手的寡妇走了进来，榕湾渡的船户走了进来。六十三个人，{?flag.k_sold63:家家都有人死在他手里。活着的这些，他以为早就没有了。|都是他下令杀过的。他一直以为他们死了十几年了。}他脸上的笑停住了，停了三个人进门的工夫，又接着笑。',
+      '你往旁边让了一步。换药老婆婆的闺女走了进来，担架手的寡妇走了进来，榕湾渡的船户走了进来。六十三个人，{?flag.k_sold63:家家都有人死在他手里。活着的这些，他以为早就没有了。|都是他下令杀过的。他一直以为，他们早就死干净了。}他脸上的笑停住了，停了三个人进门的工夫，又接着笑。',
       '每个人坐下以前，都把一床叠好的白布放在他面前。他杀了人，就给死人送一床白布。活人把布还给他了。',
+      { if: '!visited.a2h_08', text: '来的路上，老锄跟你说过这白布是怎么来的。贾埃雷尔小时候养过一只狗，狗咬了人，他自己动的手，给它盖了块白布，哭了一夜。' },
       { if: '!flag.crossed && flag.pass_fake', text: '后面还多跟了一桌人。当年你在通行证上给他们写了假名。泰伦照着单子烧村，烧死了一半，这一半对不上号，逃了出来。' },
       { if: '!flag.crossed && flag.h_ten_cart', text: '最后十张凳子空着。你叫人在每张凳子上放了一床白布。那十个人坐过他的车，车是他推下沟的。' },
       { if: "origin == 'legion'", text: '第六十四个位子上坐着泰伦，手上还戴着铜铐。贾埃雷尔也得给他倒一杯。' },
@@ -720,10 +728,10 @@ export const SCENES = {
         ],
       },
       {
-        text: '附在多伦多尔耳边：泥猴儿，鞋擦了没有', goto: 'a3h_05', effects: ['flag h_banquet', 'flag h_dor_doubt'],
+        text: '凑到多伦多尔耳边，说老锄教你的那句话：泥猴儿，鞋擦了没有', goto: 'a3h_05', effects: ['flag h_banquet', 'flag h_dor_doubt'],
         result: [
           '你趁着贾埃雷尔倒酒，弯腰凑到多伦多尔耳边：“有人托我问你一句。泥猴儿，鞋擦了没有？”',
-          '他的杯子掉在地上，碎了。这句话是老锄教你的。全天下只有贾赫一个人这么叫过他。营里戴金面具的那个，二十多年里一次都没有叫过。',
+          '他的杯子掉在地上，碎了。这句话是老锄教你的。多伦多尔小时候给贾赫当学徒，成天两脚泥，贾赫就叫他泥猴儿，见面先问他鞋擦了没有。全天下只有贾赫一个人这么叫。他1059年领兵去了北边，二十三年以后才回来，回来以后，戴金面具的那个一次都没有叫过。',
           { speaker: '多伦多尔', text: '谁托你问的？他在哪里？他还……' },
           '你没有答，因为贾埃雷尔在对面看着你的嘴，看得很仔细。他把剩下的四十杯一杯一杯倒完了，眼睛一直没有离开多伦多尔。从这天起，他就在查一件事：谁会叫多伦多尔泥猴儿。',
           ...BANQUET_END,
@@ -737,7 +745,7 @@ export const SCENES = {
           '满屋子的人都低头看自己的碗。贾埃雷尔叹了一口气，叹得又难过又体谅。',
           { speaker: '贾埃雷尔', text: '我弟弟也这么说。他病了很多年了。' },
           '天楼的掌印太监郑雍，那个胖子，一口气往嘴里塞了半袋蜜饯：“这话可不兴在饭桌上说，可不兴说。”只有一个人没有坐下。多伦多尔站在那里，盯着自己的左手。',
-          { speaker: '多伦多尔', text: '陛下的左手……小指短一截。1059年我走的时候，他十根手指头都在。' },
+          { speaker: '多伦多尔', text: '陛下的左手……小指短一截。1059年我领兵去北边，走的时候，他十根手指头都在。我二十三年以后才回来，回来就是这样了。' },
           ...BANQUET_END,
         ],
       },
@@ -761,7 +769,7 @@ export const SCENES = {
       { if: '!flag.x_a3h_05', speaker: '船头的军官', text: '谁敢敲，先撞死谁！' },
       { if: '!flag.x_a3h_05', text: '军团的大桨船全速朝你冲过来，船头包着铜。天楼也派了船，从另一边冲。两边打了八年，今天第一次一条心，都要来砸你手边这口钟。' },
       { if: '!flag.x_a3h_05', text: '这是榕湾渡的旧船钟，架在雾洲烧剩的房梁上。没牙的老船主阿努查蹲在钟下面嚼槟榔，像是没看见那两条船。' },
-      { if: '!flag.x_a3h_05', speaker: '阿努查', text: '船工的老规矩。这口钟响，就是有人落水。人没捞上来，两千里河面，谁也不许动桨。' },
+      { if: '!flag.x_a3h_05', speaker: '阿努查', text: '船工的老规矩，虎人立第一罗阇那时候就有。这口钟响，就是有人落水。人没捞上来，两千里河面，谁也不许动桨。' },
       { if: '!flag.x_a3h_05', text: '两边的军粮全走这条河。没有人划桨，不出三天，两边的大军都得饿肚子。你要的就是这个。' },
       { if: '!flag.x_a3h_05 && !flag.h_checked && !(flag.h_ship_wounded && flag.h_ship_village && flag.h_ship_forty)', speaker: '阿努查', text: '贾埃雷尔沉的那两千个，还躺在江心，一个都没捞上来。你说，该不该响？' },
       { if: '!flag.x_a3h_05 && flag.h_checked && !(flag.h_ship_wounded && flag.h_ship_village && flag.h_ship_forty)', speaker: '阿努查', text: '贾埃雷尔沉的那一千个，还躺在江心，一个都没捞上来。你说，该不该响？' },
@@ -772,7 +780,7 @@ export const SCENES = {
       { if: '!flag.x_a3h_05', text: '大船没了劲，慢慢漂到你跟前，船头碰在钟上，当的一声，替你又敲了一下。' },
       { if: '!flag.x_a3h_05', text: '军官跳下桨舱，把刀架在了左边第一排那个桨手的脖子上。桨就是他先竖起来的。' },
       { if: '!flag.x_a3h_05', speaker: '船头的军官', text: '划！' },
-      { if: '!flag.x_a3h_05', text: '那人看都没看脖子上的刀。他隔着水，死死地盯着你。他被卖去划桨十三年，你就找了他十三年。' },
+      { if: '!flag.x_a3h_05', text: '那人看都没看脖子上的刀。他隔着水，死死地盯着你。他让人卖去划了十三年桨。{?flag.crossed:你早知道他还活着，也知道他恨你，十几年没有见着一面。|你往北渡港派过四次船去赎他，一次都没有赶上。}' },
       { if: '!flag.x_a3h_05', cls: 'blow', text: '是{?origin == \'legion\':阿拉什|}{?origin == \'xia\':宁川|}{?origin == \'river\':阿蓬|}。' },
       { if: "!flag.x_a3h_05 && origin == 'legion'", text: '你哥哥还是那副大嗓门，隔着水吼你，震得你耳朵疼。' },
       { if: "!flag.x_a3h_05 && origin == 'xia'", text: '你的大师兄头发全白了。他从小教你扎马步，从来没有冲你抬高过声音。今天他吼得脖子上全是筋。' },
@@ -788,11 +796,19 @@ export const SCENES = {
       { if: 'flag.x_a3h_05', text: '他的肚子先叫了。咕噜噜一长串，满船的人都听见了。刀尖抖了抖，他的耳朵一点一点红了起来。' },
       { if: 'flag.x_a3h_05', speaker: '镶金靴子的将军', text: '……赏碗粥。' },
       { if: 'flag.x_a3h_05', text: '桨手们笑得拿桨直敲船帮。他们的锁已经砸开了，满河都在喊三百一十三号。' },
+      { if: "flag.x_a3h_05 && origin == 'legion' && flag.x_leg_boy", text: '有个桨手一把抱住了你。是第九队的小满，十三年前你抡着铜铐放他跳了河。他没跑出多远，又让人抓去卖了。“我水性好得很！”他哭得鼻涕都出来了，“船上有锁啊！”' },
+      { if: "flag.x_a3h_05 && origin == 'legion' && flag.x_leg_deny", text: '只有一个桨手没有过来。是第九队的小满，十三年前你当着十万人，说过不认得他。他坐在船尾打绑腿，还是你教的打法。打完了，他从你身边走过去，看都没有看你。' },
       { if: 'flag.x_a3h_05 && !flag.crossed', text: '喊得最响的是柱营的人。你逃走以后，剩下的两百七十个兄弟，全被卖到了这些船上。' },
       { if: 'flag.x_a3h_05 && flag.x_from_s', text: '喊得最响的是柱营的人。罗莎在沙渚城给你报过信，让人告了，三百一十个兄弟全被卖到了这些船上。' },
       { if: 'flag.x_a3h_05 && flag.x_from_k', text: '喊得最响的是柱营的人。你掉进烟河那天，泰伦把三百一十个兄弟全卖到了这些船上。' },
       { if: 'flag.x_a3h_05 && flag.x_from_k && flag.k_save_hasan', text: '第一个从桨舱里钻出来的是老哈桑，你在沙渚城头割断皮带救下来的那个。他揪住你的耳朵：“我喊你别死，你就真没死！你什么时候这么听话了！”' },
       { if: 'flag.x_a3h_05 && flag.x_from_k && flag.k_save_rosa && !flag.k_save_hasan', text: '第一个从桨舱里钻出来的是罗莎，你在沙渚城头割断皮带救下来的那个。她把手往你面前一摊：“我押你活着，全押了。给钱！”' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k', text: '柱营的人没有先来喝粥。他们走到泰伦面前，把他围住了。泰伦手上戴着铐子，端着一摞碗。这三百多个人，就是他八十个铜钱一个卖掉的。' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', speaker: '柱营的大嗓门', text: '城头上让你晒死的那两个，叫什么？你说一遍，我们再吃你端的饭。' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '泰伦的碗响了一下：“……{?flag.k_save_hasan:罗莎，小铜锣|}{?flag.k_save_rosa:老哈桑，小铜锣|}{?flag.k_save_drum:老哈桑，罗莎|}。”没有人动。大嗓门叫他大声点，他又说了一遍，说完自己蹲了下去。' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k && flag.k_v_write', text: '你把他刮军册的那把小刀扔在他脚边。在城头上你说过，叫他一笔一笔写回去。他跪在船板上刻，三百一十三个名字，从中午刻到天黑。' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k && flag.k_v_count', text: '在城头上你说过，叫他一个一个数出来。他解下腰上那只钱袋，八十个铜钱一堆，数给那三百多个人。数到第九堆，袋子空了。后面的他打了欠条，拿洗碗抵。' },
+      { if: 'flag.x_a3h_05 && flag.x_from_k && flag.k_v_bite', text: '他递碗的那只手上有一圈牙印，是你在城头上咬的。接碗的人先看牙印，再看你，都把碗接了过去。' },
       { if: 'flag.x_a3h_05 && (flag.h_ship_forty || flag.k_save_drum || flag.x_from_s)', text: '小铜锣敲起了第九队的鼓点。{?origin == \'legion\':阿拉什|}{?origin == \'xia\':宁川|}{?origin == \'river\':阿蓬|}跟着哼，哼到一半，拿袖子捂住了脸。' },
       { if: 'flag.x_a3h_05 && !(flag.h_ship_forty || flag.k_save_drum || flag.x_from_s)', text: '{?origin == \'legion\':阿拉什|}{?origin == \'xia\':宁川|}{?origin == \'river\':阿蓬|}问你：“小铜锣呢？第九队敲鼓的那个小孩。”你摇了摇头。他拿起一支桨，替那孩子在船帮上敲完了第九队的鼓点。' },
       { if: 'flag.x_a3h_05 && flag.eli_ship', text: '埃利扎尔也来领粥了。他拿泰伦换了你的船，去撞皇帝的座船，撞歪了，撞翻了皇帝的厨房船。他是抱着一根羊腿让人捞上来的。' },
@@ -812,7 +828,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '什么都不说，跳上他的船砸锁', tag: '胆大', if: '!flag.x_a3h_05', once: true, effects: ['flag x_a3h_05', 'hp -3'],
+        text: '什么都不说，跳上他的船砸锁', tag: '胆大', if: '!flag.x_a3h_05', once: true, effects: ['flag x_a3h_05', { if: '!is.god', then: ['hp -3'] }],
         result: [
           '你抢了一把斧子跳上船，从最后一排开始砸。他一直在骂你。你砸开一把，他骂一句，砸到两百多把，{?is.god:斧头卷了刃，你扔了斧子，拿手一把一把地掰，|你虎口裂了，血顺着斧柄往下淌，}他的嗓子也骂哑了。',
           '第三百把是他自己的。你跪下去，{?is.god:捏住了锁。他骂不出来了，伸出手，替你把手上的铁锈擦了擦。|对准了锁。他骂不出来了，伸出手，替你把斧柄上的血擦了擦。}',
@@ -890,7 +906,7 @@ export const SCENES = {
       '一根啃光的骨头飞过去，打在他脸上。跟着骨头像下雹子一样砸过来。有个伙夫把一口汤锅扣在了他头上。',
       { speaker: '伙夫', text: '陛下，您的金冠！' },
       '有人趴在地上喊平身。汤顺着老锄的脸往下流，流过脖子上那块烧伤的疤。这个人打下了半个天下。他一动不动地站着，手按着怀里那只小鞋。',
-      { if: "origin == 'legion'", text: '第一个扔骨头的兵你认得。他的绑腿，当年是你教他系的。' },
+      { if: "origin == 'legion'", text: '第一个扔骨头的兵你认得。他刚入营那年发高烧，是你替他站的夜岗。' },
       { if: "origin == 'xia'", text: '{?flag.h_told_father:泰伦说过，你爹死的时候站在中间。今天这个人也站在中间。|}你爹就是为了抬他死的。' },
       { if: 'party.varuna', text: '伐鲁纳抱着史书就要冲进去作证，尾巴上的毛全炸开了。你一把按住了他的后脖子。' },
       '笑声里，有一个声音不对。',
@@ -900,7 +916,7 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '挤进人堆，走到他身边跪下：陛下', goto: 'a3h_07', effects: ['hp -4'],
+        text: '挤进人堆，走到他身边跪下：陛下', goto: 'a3h_07', effects: [{ if: '!is.god', then: ['hp -4'] }],
         result: [
           '笑声更大了。有人喊：“又疯了一个！”半锅剩汤浇在你头上，有人一脚踹在你后背上，你差点一头栽进火里。你没有起来。',
           '一只满是老茧的手抓住了你的胳膊，把你拎了起来。',
@@ -924,7 +940,7 @@ export const SCENES = {
         fail: {
           goto: 'a3h_07',
           text: [
-            '老兵还没站起来，有个年轻的先指着你跳了起来：“三百一十三号！卖泰博堡的那个！”七八个人拔腿就追。你一头扎进伙房，抓了条围裙套上，脸往面缸里一按。',
+            '老兵还没站起来，有个年轻的先指着你跳了起来：“三百一十三号！敲钟饿了我们三天的那个！”七八个人拔腿就追。你一头扎进伙房，抓了条围裙套上，脸往面缸里一按。',
             '追你的人冲进来，看见一个白脸伙夫，骂了一句，从你旁边跑了过去。',
             ...TENT_CALL,
             '你端起灶上那锅滚汤就跟了上去。帘子落下来以前，你听见里面有个很轻的声音说：“都出去。”你端着锅，留在了帘子后面。',
@@ -964,7 +980,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '把扣锅的那个人一拳打进火堆里', goto: 'a3h_07', effects: ['hp -8'],
+        text: '把扣锅的那个人一拳打进火堆里', goto: 'a3h_07', effects: [{ if: '!is.god', then: ['hp -8'] }],
         result: [
           '伙夫一屁股坐进火堆，嗷的一声蹿了起来，裤子上带着火满营跑。二十个人朝你扑过来，你咬了一个，踹翻三个，最后让人压在最下面，{?is.god:二十个人的拳头全肿了|肋骨咔嚓响了一声}。',
           '老锄头上还扣着那口锅，低头看你：“值吗？”你吐了一口{?is.god:沙子|血}，说值。',
@@ -1046,11 +1062,11 @@ export const SCENES = {
         },
         fail: {
           text: ['他的手像是自己醒了过来，刀往回一抽，划开了你的小臂。血溅在那只小鞋上。', { speaker: '贾埃雷尔', text: '别逼我。今天我谁都不想杀。' }],
-          effects: ['hp -6'], combat: BIGTENT_FIGHT,
+          effects: [{ if: '!is.god', then: ['hp -6'] }], combat: BIGTENT_FIGHT,
         },
       },
       {
-        text: '把整顶大帐连柱子拔起来，扣在亲兵头上', tag: '蛮力', if: "class == 'barbarian' || is.big", goto: 'a3h_08', effects: ['hp -4'],
+        text: '把整顶大帐连柱子拔起来，扣在亲兵头上', tag: '蛮力', if: "class == 'barbarian' || is.big", goto: 'a3h_08', effects: [{ if: '!is.god', then: ['hp -4'] }],
         result: [
           '你把汤锅往地上一放，抱住帐篷正中那根柱子，吼了一声，往上拔。地钉一颗接一颗崩了出去，整顶大帐离了地，冷风呼地灌进来。',
           '四个亲兵抬起头，看见了头顶的星星。下一刻，柱子连着帆布一起扣了下来，把他们包成了一个大包袱，里面有人喊救命，有人喊殿下。',
@@ -1087,6 +1103,9 @@ export const SCENES = {
     text: [
       { if: '!flag.x_a3h_08', text: '“数到四十，大潮就到。抓紧船帮。”一个瞎了一只眼的老虎人爬上你的船，说完就开始数，“一。二。三。”' },
       { if: '!flag.x_a3h_08', text: '你没有心思理他。城头上四十张弩正对着你的胸口。你的船停在天楼城的水门下面，军团马上要攻城，你来叫他们开门，放老人孩子先走。' },
+      { if: '!flag.x_a3h_08 && flag.x_from_k && flag.luo_alive && flag.k_luo_told', text: '弩手后面站着一个老将，手里捏着一颗棋子。是骆衡，六年前在江右输给你的守将。你放他走，叫他记住你的名字。他把最近的那张弩往下按了按：“{pc}，我没忘。可是钥匙不归我管，你找那个胖子要。”' },
+      { if: '!flag.x_a3h_08 && flag.x_from_k && flag.luo_alive && flag.k_luo_joined', text: '弩手后面站着一个老将，手里捏着一颗棋子。是骆衡，江右输给你的守将，后来带着弩手跟了柱营。泰伦卖掉柱营以后，他回来接着替天楼守墙。他把最近的那张弩往下按了按：“弩归我管，钥匙不归我。你找那个胖子要。”' },
+      { if: '!flag.x_a3h_08 && flag.x_from_k && flag.luo_alive && !flag.k_luo_told && !flag.k_luo_joined', text: '弩手后面站着一个老将，手里捏着一颗棋子。是骆衡，六年前在江右输给你的守将。他把最近的那张弩往下按了按：“你那一步棋，我想了六年才想出怎么解。你先别死，我还要跟你下。钥匙不归我管，找那个胖子要。”' },
       { if: '!flag.x_a3h_08', text: '掌印太监郑雍站在跳板上，肚子把路全堵死了。水门的钥匙就挂在他裤腰上。' },
       { if: '!flag.x_a3h_08 && flag.x_from_s', text: '你认得这个肚子。九年前你抱着金面具跑进天楼，是他叫人洗干净，装盒给皇帝送了回去。' },
       { if: '!flag.x_a3h_08', speaker: '郑雍', text: '开不得，开不得！开了门，军团就进来了！到时候算你的算我的？' },
@@ -1099,6 +1118,7 @@ export const SCENES = {
       { if: '!flag.x_a3h_08', text: '江水倒着涌了回来。一道一人多高的浪头撞在水门上，你的船横着飞起来，郑雍连人带蜜饯栽进了江里。' },
       { if: '!flag.x_a3h_08', text: '苏摩抱着桅杆，浑身湿透，朝你大喊。' },
       { if: '!flag.x_a3h_08', speaker: '苏摩', text: '潮算得出来，太阳也算得出来！那天夜里我只喊了一半，车就把我拉走了！我那张纸，皇帝看过！他先挑好了天黑的日子，再挑一个人绑上去！' },
+      { if: '!flag.x_a3h_08', text: '他从怀里掏出一张泡烂了边的旧纸，拍在你手里。上面写着两个日子，第一个就是你上柱子的那天。' },
       { if: '!flag.x_a3h_08', cls: 'reveal', text: '皇帝早就知道那天正午要黑。他拿你演了一场戏，好叫十万人相信天意，替他接着打仗。那天就算绑的是一头猪，天也照样会黑。' },
       { if: '!flag.x_a3h_08 && flag.x_from_k', text: '埃拉斯早就跟你说过，你的罪名是他挑的，日子也是他挑的。你问他挑日子是什么意思，他不肯讲，说你会打他。原来是这个意思。' },
       { if: '!flag.x_a3h_08', text: '苏摩喊的那句话，你听见了，十四年都不肯信。最难熬的那些夜里，你还是摸着胸口那道疤想：太阳都不肯看着我死。' },
@@ -1133,7 +1153,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '跳下水，先把郑雍捞上来', if: '!flag.x_a3h_08', once: true, effects: ['flag x_a3h_08', 'hp -2', 'flag h_zheng_wet'],
+        text: '跳下水，先把郑雍捞上来', if: '!flag.x_a3h_08', once: true, effects: ['flag x_a3h_08', { if: '!is.god', then: ['hp -2'] }, 'flag h_zheng_wet'],
         result: [
           '他沉得像口装满咸菜的缸。你刚托住他，他就死死抱住你的脖子，差点把你也按下去，嘴贴着你的耳朵喊。',
           { speaker: '郑雍', text: '他说四十就四十！那三天后真要天黑？真的？你说话啊！' },
@@ -1144,7 +1164,7 @@ export const SCENES = {
         text: '把那片熏黑的琉璃还给他：三天后那次，能算准吗', if: '!flag.x_a3h_08', once: true, effects: ['flag x_a3h_08'],
         result: [
           '这是他被抓走的那天夜里掉在泥里的，看太阳用的，你揣了十四年。他捧过去，对着天举了举，一只独眼里全是水。',
-          { speaker: '苏摩', text: '差一步，你把我另一只眼也挖了。' },
+          { speaker: '苏摩', text: '{?flag.suma_mad:你那天喊我是疯子，泰伦才收了手，留了我两只眼。后来在牢里，他叫我改口，我不改，他就弄瞎了一只。|}{?!flag.suma_mad && flag.x_suma_eye:泰伦当着你的面弄瞎了我一只。剩下这一只，我在牢里天天闭着养，就等这片琉璃。|}{?!flag.suma_mad && !flag.x_suma_eye:牢里泰伦叫我改口，说天黑算不出来。我不改，他就弄瞎了一只。剩下这一只，够看太阳了。|}' },
           '他把琉璃片在胸口擦干净，挺直了背。他刚爬上船的时候像个叫花子，现在像个观星人了。',
         ],
       },
@@ -1171,7 +1191,7 @@ export const SCENES = {
         },
       },
       {
-        text: '告诉郑雍，第一个过河的是他老娘', if: 'flag.x_a3h_08', goto: 'a3h_09', effects: ['hp -5'],
+        text: '告诉郑雍，第一个过河的是他老娘', if: 'flag.x_a3h_08', goto: 'a3h_09', effects: [{ if: '!is.god', then: ['hp -5'] }],
         result: [
           '郑雍的嘴张开了，钥匙自己掉了出来，落在你手心里。他眼泪混着糖水往下淌，拔腿就往城里跑，鞋都跑掉了一只。',
           { speaker: '郑雍', text: '娘！娘！有船了！有你的位子了！' },
@@ -1185,7 +1205,7 @@ export const SCENES = {
           '老锄把锄头往甲板上一拄，看着郑雍。',
           { speaker: '老锄', text: '吐出来。' },
           '就三个字，嗓子是哑的，口气还是当年喝令十万人的口气。郑雍啪地站直，一张嘴，把钥匙吐进了自己手心，双手递了出去。递完他才想起来问：“哎，这老头是谁啊？”',
-          '老锄把钥匙塞给你，把两只手背到身后，走开了。他二十七年没有下过令。你跟在后面，看见那两只手抖了一路。',
+          '老锄把钥匙塞给你，把两只手背到身后，走开了。{?visited.a2h_07:他上一次下令，还是五年前在雾洲，喝退那二十个兵。|他二十七年没有下过令。}你跟在后面，看见那两只手抖了一路。',
           ...TIDE_END,
         ],
       },
@@ -1200,7 +1220,8 @@ export const SCENES = {
       { if: '!flag.x_a3h_09', text: '他一个人划着小船溜过来的。面具推到额头上，露出埃拉斯那张满是旧疤的脸，左手小指短了一截。十万大军的营火，就在他背后。' },
       { if: '!flag.x_a3h_09 && !flag.crossed', speaker: '埃拉斯', text: '你烧了我一张脸。那张戴着舒服，这张夹耳朵。有肉吗？' },
       { if: '!flag.x_a3h_09 && flag.x_from_s', speaker: '埃拉斯', text: '你把我的脸举给十万人看，天楼又洗干净送回来了。里面一股香胰子味，熏了我两年。有肉吗？' },
-      { if: '!flag.x_a3h_09 && flag.x_from_k', speaker: '埃拉斯', text: '你不回来替我，我只好自己接着戴。脖子都戴歪了。有肉吗？' },
+      { if: '!flag.x_a3h_09 && flag.x_from_k', speaker: '埃拉斯', text: '维利斯跑到江右给我报信，我骑死了两匹马。赶到城头，{?flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum:墙上就剩几根断了的皮带|墙上就剩两个人，脸上盖着白布}，你在河里。泰伦跪着说，是你造反。' },
+      { if: '!flag.x_a3h_09 && flag.x_from_k', speaker: '埃拉斯', text: '我知道他撒谎。我又没敢管。十万人都看着我，我怕他当场把我的面具掀了。……有肉吗？' },
       { if: '!flag.x_a3h_09', text: '没有肉。他叹了口气，接着吃，吃着吃着，伸出筷子，敲了敲你胸口那道疤。' },
       { if: '!flag.x_a3h_09', speaker: '埃拉斯', text: '借你十四年，明天正午到期。' },
       { if: '!flag.x_a3h_09 && !flag.x_from_k', text: '你以为他是来绑你回柱子的，手摸到了桨。他把面具从额头上摘下来，搁在你膝盖上。' },
@@ -1226,14 +1247,26 @@ export const SCENES = {
       { if: 'flag.x_a3h_09 && var.h_eve == 0', text: '你只有两条腿，天亮以前，顶多跑得到两处。' },
       { if: 'flag.x_a3h_09 && var.h_eve == 1', text: '桥又歪了一截。水门里面，议事会的大船等不及了，正拿船头一下一下撞门。' },
       { if: 'flag.x_a3h_09 && var.h_eve == 1', text: '天快亮了。还跑得到一处。' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2', text: '水下的响声停了。一万条舢板还连着，从水门一直铺到对岸。' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2 && is.god', text: '天本来该亮了。你跟太阳说了一声，叫它晚点出来。还没去的地方，你想去几处就去几处。' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2', text: '关潮把议事会那十条大船拖了出来，正好补上桥尾最后一截。几位大人站在岸上，问自己坐哪条船。关潮说：“走路。”' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2', text: '你跑回桥头，才看见第一个铁扣早让人敲掉了。桥没有散，是因为老锄蹲在那里，一只手攥着一根链子头，不知道攥了多久。你把扣子扣回去，他才松手，两只手心全是血。' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2 && flag.h_chu', speaker: '老锄', text: '答应过你的。明天说？' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2 && !flag.h_chu', speaker: '老锄', text: '明天，我去说？' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2', text: '去说，就是走到十万人面前，告诉他们皇帝是假的。上次他说了一句我是贾赫，换来二十三根骨头，一口扣在头上的锅。' },
-      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && var.h_eve >= 2 && is.god', text: '他看了看你，又看了看天上的月亮，补了一句：“你别替我说。”他知道你一张嘴，十万人都得信。' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', text: '桥忽然往下一沉。最中间那个大铁扣松了，两截桥全靠它咬着。水里露出一个脑袋，腰上挂着议事会的牌子，手里攥着从铁扣上拔下来的销子。他一松手，销子沉到河底，桥就从正中间断开。' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', text: '他看清了你的脸，先喊了一声你的号。' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', speaker: '二百零六号', text: '三百一十三。怎么是你？' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', text: '是柱营的二百零六号。你们在一口锅里吃过饭。去年夏天，他脚上的锁是你砸开的，他说要回天楼找他娘。' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', speaker: '二百零六号', text: '我娘七十九了，走不动。议事会说，桥一断，船上就有她一个位子。你别过来！明天十二万人抢一座桥，谁管一个走不动的老太太？' },
+      { if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', text: '他在冰水里泡了半夜，攥着销子的手一直在抖。' },
+
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2', text: '水下的响声停了。一万条舢板还连着，从水门一直铺到对岸。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && is.god', text: '天本来该亮了。你跟太阳说了一声，叫它晚点出来。还没去的地方，你想去几处就去几处。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !is.god && !flag.h_yiq_seen', text: '易青领着一个湿淋淋的少年回来了，是她六个师弟里最小的那个。她说桥尾的铁扣他全扣回去了，别的话，过了河再跟你说。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !is.god && !flag.h_kin_dive', text: '{?origin == \'legion\':阿拉什|}{?origin == \'xia\':宁川|}{?origin == \'river\':阿蓬|}浑身滴着水，把一个铁扣砸在你脚边。他从断桥上掉下去过，十四年不敢把头埋进水里。刚才没有人陪他，他自己捏着鼻子跳下去摸上来的。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !is.god && !flag.h_teren_fights && !flag.h_teren_no', text: '泰伦还蹲在船尾洗碗，盆瘪了一大块。水里那个人许他一把铐子钥匙，他拿盆把人家砸了回去。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !is.god && !flag.h_map_kept && !flag.h_map_cut', text: '希兰剪了一面船帆，把三十个洞全堵上了。海图她抱在怀里，没舍得剪。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !is.god && !flag.eli_ok', text: '埃利扎尔自己掀翻了一条破船，下面蹲着六个水鬼。岸上笑他疯子的人，一个都不笑了。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2', text: '关潮把议事会那十条大船拖了出来，正好补上桥尾最后一截。几位大人站在岸上，问自己坐哪条船。关潮说：“走路。”' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2', text: '你跑回桥头，才看见第一个铁扣早让人敲掉了。桥没有散，是因为老锄蹲在那里，一只手攥着一根链子头，不知道攥了多久。你把扣子扣回去，他才松手，两只手心全是血。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && flag.h_chu', speaker: '老锄', text: '答应过你的。明天说？' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && !flag.h_chu', speaker: '老锄', text: '明天，我去说？' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2', text: '去说，就是走到十万人面前，告诉他们皇帝是假的。上次他说了一句我是贾赫，换来二十三根骨头，一口扣在头上的锅。' },
+      { if: 'flag.x_a3h_09 && !flag.x_a3h_09c && flag.x_eve_man && var.h_eve >= 2 && is.god', text: '他看了看你，又看了看天上的月亮，补了一句：“你别替我说。”他知道你一张嘴，十万人都得信。' },
       { if: 'flag.x_a3h_09c', text: '你回到桥头，太阳还没有出来，它在等你点头。老锄坐在第一个铁扣旁边，拿袖子擦手心里的血，也在等你。' },
     ],
     choices: [
@@ -1273,7 +1306,7 @@ export const SCENES = {
           ],
         },
         fail: {
-          effects: ['flag x_a3h_09', 'hp -5'],
+          effects: ['flag x_a3h_09', { if: '!is.god', then: ['hp -5'] }],
           text: [
             '你的手刚碰到他后脖子，天就翻了过来。他一个反手把你摔在你自己的船板上，膝盖压着你的胸口，筷子还叼在嘴里。',
             { speaker: '埃拉斯', text: '左肩先动。你跟谁学的？太早了。' },
@@ -1282,8 +1315,8 @@ export const SCENES = {
         },
       },
       {
-        text: '去找希兰，拆自己的皮甲堵洞', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god) && !flag.h_map_cut', once: true,
-        effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'hp -3', 'flag h_map_kept', 'approval siran +2', 'item +s1082_pilot_lamp'],
+        text: '去找希兰，拆自己的皮甲堵洞', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man)) && !flag.h_map_cut', once: true,
+        effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', { if: '!is.god', then: ['hp -3'] }, 'flag h_map_kept', 'approval siran +2', 'item +s1082_pilot_lamp'],
         result: [
           '三十条舢板都在往下沉，得拿防水的皮子堵。手边就一整张羊皮，是希兰画了八年的海图，她闭着眼睛，剪子已经张开了。',
           '你把剪子抽了出来，脱下自己的皮甲，皮靴，皮水袋，一块一块剪给她。一个水鬼刚从洞里冒出头，她抡起你的靴子，把他砸了回去。',
@@ -1294,7 +1327,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '去找希兰，让她剪海图堵洞', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god) && !flag.h_map_kept', once: true,
+        text: '去找希兰，让她剪海图堵洞', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man)) && !flag.h_map_kept', once: true,
         effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag h_map_cut', 'approval siran +1', 'item +s1082_pilot_lamp'],
         result: [
           '三十条舢板都在往下沉，得拿防水的皮子堵。手边就一整张羊皮，是希兰画了八年的海图。剪子下去第一刀，她闭着眼睛。',
@@ -1305,14 +1338,14 @@ export const SCENES = {
         ],
       },
       {
-        text: '去桥尾，看易青按住的是谁', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god)', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'approval yiqing +1'],
+        text: '去桥尾，看易青按住的是谁', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man))', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag h_yiq_seen', { if: '!visited.a2s_05', then: ['flag h_yiq_told'] }, 'approval yiqing +1'],
         result: [
           '那个水鬼的胳膊已经让她拧到了背后，就差一使劲。她使不下去，那是她最小的师弟。',
           { if: '!flag.s_armor', speaker: '小师弟', text: '师姐！议事会说了，我敲掉十个铁扣，就给瞎眼的掌院留一个船上的位子！我的命是你拿金甲换的，我得还掌院一个！' },
           { if: 'flag.s_armor', speaker: '小师弟', text: '师姐！议事会说了，我敲掉十个铁扣，就给你留一个船上的位子！我的命是你拿金甲换的，掌院为这个死了，我不能再叫你死！' },
-          { if: '!visited.a2s_05', speaker: '你', text: '什么叫拿金甲换的？' },
+          { if: '!visited.a2s_05', speaker: '你', text: '{?flag.x_yiq_word:井里的东西，就是为了他说出去的？|什么叫拿金甲换的？}' },
           { if: '!visited.a2s_05', text: '易青松了手，站了一会儿。她打了一辈子人，每次都先说对不住。这一句对不住，她十二年没敢说。' },
-          { if: '!visited.a2s_05', speaker: '易青', text: '1084年，泰伦把他按在刀下面。我说了，金甲藏在溪梁院的井里。人他放了，后来他上山放了火。溪梁院是我烧的。' },
+          { if: '!visited.a2s_05', speaker: '易青', text: '1084年，泰伦把他按在刀下面。我说了，金甲藏在溪梁院的井里。人他放了，后来他上山要甲，放了火。溪梁院等于是我烧的。' },
           { if: 'visited.a2s_05', text: '易青松了手。1084年，泰伦拿六个师弟的命逼她，她说出了金甲藏在井里。溪梁院着火那夜，她当着满院子的人认了，你也在场。' },
           { if: 'visited.a2s_05', speaker: '易青', text: '师父说过，一句话换回来六条命，便宜！你就是那六条里的一条！谁准你拿它去换座位的？' },
           { if: 'visited.a2s_05', text: '小师弟哭着说，那他怎么还。易青把一把铁扣塞进他手里：“下去，给我扣回去。扣错一个，我拧断你的胳膊，再给你接上。”' },
@@ -1323,7 +1356,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '去断口上，找那个腿在抖的亲人', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god)', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1'],
+        text: '去断口上，找那个腿在抖的亲人', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man))', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag h_kin_dive'],
         result: [
           '铁扣掉进河底了，得有人下去摸。他从泰博河的断桥上掉下去过，十四年没敢把头埋进水里。',
           { speaker: '{?origin == \'legion\':阿拉什|}{?origin == \'xia\':宁川|}{?origin == \'river\':阿蓬|}', text: '那天晚上，桥断的时候，我离岸就差三步。我看得见岸上有人伸手。就差三步。' },
@@ -1336,7 +1369,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '去船尾找泰伦，给他一把槊', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god) && !flag.h_teren_no', once: true,
+        text: '去船尾找泰伦，给他一把槊', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man)) && !flag.h_teren_no', once: true,
         effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag h_teren_fights'],
         result: [
           { speaker: '水鬼', text: '敲一个扣子，就给你铐子的钥匙，大船上一个座位。1069年议事会给你五千两，叫你别提刺客的事，你不也收了？' },
@@ -1349,7 +1382,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '去船尾找泰伦，不给他槊', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god) && !flag.h_teren_fights', once: true,
+        text: '去船尾找泰伦，不给他槊', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man)) && !flag.h_teren_fights', once: true,
         effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag h_teren_no'],
         result: [
           { speaker: '水鬼', text: '敲一个扣子，就给你铐子的钥匙，大船上一个座位。1069年议事会给你五千两，叫你别提刺客的事，你不也收了？' },
@@ -1360,7 +1393,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '去找喊话的埃利扎尔：水鬼在哪里？我信你', if: 'flag.x_a3h_09 && (var.h_eve < 2 || is.god) && !flag.eli_ok', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag eli_ok'],
+        text: '去找喊话的埃利扎尔：水鬼在哪里？我信你', if: 'flag.x_a3h_09 && (var.h_eve < 2 || (is.god && flag.x_eve_man)) && !flag.eli_ok', once: true, effects: [{ if: 'var.h_eve >= 2', then: ['flag x_a3h_09c'] }, 'var h_eve +1', 'flag eli_ok'],
         result: [
           '他领你到岸边，指着一条底朝天的破船，说下面有人。旁边看热闹的又笑了。你抓住船帮，一把把船掀了。',
           '船下面蹲着六个水鬼，嘴里叼着芦管，手里拎着锤子，全傻了眼。看热闹的一个都不笑了。',
@@ -1377,7 +1410,51 @@ export const SCENES = {
         ],
       },
       {
-        text: '对老锄说：我陪你去', if: 'flag.x_a3h_09 && (var.h_eve >= 2)', goto: 'f_h_01', effects: ['flag h_chu'],
+        text: '自己跑进城去背他娘，天亮第一个上桥', if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', once: true, effects: ['flag x_eve_man', 'flag h_man_mother', { if: '!is.god', then: ['hp -3'] }],
+        result: [
+          { speaker: '你', text: '你娘住哪条街？你攥紧了，等我回来！' },
+          '你跑进水门，跑过三条黑街，一脚踹开了门。老太太坐在床沿上，不认得你，抄起枕头就打。你把她背起来就跑，她在你背上骂了一路，问你把她的铜夜壶放哪里了。',
+          '二百零六号看见你背上的人，嘴一张，像个小孩一样哭了出来。他把销子插回铁扣里，拿牙咬着锤子，一锤一锤砸到了底。',
+        ],
+      },
+      {
+        text: '把铐子钥匙扔给泰伦，叫他去背那个老太太', tag: '胆大', if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', check: { skill: 'persuasion', dc: 14, alt: ['insight'] }, once: true,
+        ok: {
+          effects: ['flag x_eve_man', 'flag h_man_mother'],
+          text: [
+            '泰伦接住钥匙，看了你半天。议事会的大船就停在水门里，他今晚想走，没有人拦得住。他撒腿跑了。',
+            { speaker: '希兰', text: '你疯了？当年下令砍断那座桥的就是他！' },
+            '过了两刻钟，水门里跑出来一个人，背上趴着个老太太，正拿枕头一下一下砸他的头。二百零六号哭着把销子插了回去。泰伦把铐子自己扣上，钥匙扔还给你：“将就一下。她问我要夜壶。”',
+          ],
+        },
+        fail: {
+          effects: ['flag x_eve_man', 'flag h_man_mother', { if: '!is.god', then: ['hp -5'] }],
+          text: [
+            '泰伦接住钥匙就跑。一刻钟，两刻钟，他没有回来。',
+            { speaker: '二百零六号', text: '你把我娘交给他？交给泰伦！' },
+            '他手一软，销子掉了。你一头扎进黑水里，在桥断开以前捞住了它，{?is.god:捏着两截桥，等了他们半天|两只手让铁扣夹得血肉模糊}。你冒出头来，泰伦才从水门里跑出来，背着个老太太，满头是包：“她不肯走！她拿枕头砸我！”',
+          ],
+        },
+      },
+      {
+        text: '叫人扑上去捆了他，桥上不许讲价', tag: '狠心', if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2', once: true, effects: ['flag x_eve_man', 'flag h_man_tied', 'rep commons -1'],
+        result: [
+          '四个人从桥板上扑下去，把他按进了水里。销子从他手里滑了出去。',
+          '桥从正中间张开一道口子，上面三个打灯笼的一起掉了下去。你扎进水里摸到了销子，砸了回去。三个人捞上来两个。没捞上来的那个，替你照了一夜的亮，你还没有问过他叫什么。',
+          '二百零六号捆在桥尾的柱子上，没有骂你。他只问了一句：“那我娘呢？”',
+        ],
+      },
+      {
+        text: '叫销子自己跳回铁扣里去', tag: '神', if: 'flag.x_a3h_09 && !flag.x_eve_man && var.h_eve >= 2 && is.god', once: true, effects: ['flag x_eve_man', 'flag h_man_mother'],
+        result: [
+          '销子从他手里跳出来，咔嗒一声，自己插了回去。他看看空了的手，又看看你，脸一下子灰了。',
+          { speaker: '二百零六号', text: '……那我娘就没有位子了。' },
+          { speaker: '你', text: '你刚才就该先问我。她第一个上桥。' },
+          '你一步跨进城里，连人带床把老太太搬到了桥头。她睡得正香，翻了个身。',
+        ],
+      },
+      {
+        text: '对老锄说：我陪你去', if: 'flag.x_a3h_09 && flag.x_eve_man && (var.h_eve >= 2)', goto: 'f_h_01', effects: ['flag h_chu'],
         result: [
           { speaker: '你', text: '等人都过了河，我陪你去。再有人扔骨头，我们俩一人挨一半。' },
           '他没有说话，解下腰上的小布袋，把最后一把豆种倒进了你的口袋，拍了拍。',
@@ -1386,7 +1463,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '对老锄说：先别去，把人都送过河再说', if: 'flag.x_a3h_09 && (var.h_eve >= 2)', goto: 'f_h_01',
+        text: '对老锄说：先别去，把人都送过河再说', if: 'flag.x_a3h_09 && flag.x_eve_man && (var.h_eve >= 2)', goto: 'f_h_01',
         result: [
           { speaker: '你', text: '先不说。明天先过人。' },
           '他松了一口气，松完，脸又红了。他点上烟斗，在桥头坐了一夜，每隔一会儿就起来走几步，拿脚试试哪块板子松。松的那几块，天亮的时候全钉牢了。',
@@ -1394,7 +1471,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '告诉他：你去睡觉，明天我把太阳关了', tag: '神', if: 'flag.x_a3h_09 && (var.h_eve >= 2) && is.god && !flag.gd_won', goto: 'gd_h_01',
+        text: '告诉他：你去睡觉，明天我把太阳关了', tag: '神', if: 'flag.x_a3h_09 && flag.x_eve_man && (var.h_eve >= 2) && is.god && !flag.gd_won', goto: 'gd_h_01',
         effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_f', 'flag gd_from_a3', 'level 10'],
         result: [
           { speaker: '老锄', text: '……关了？' },
@@ -1413,14 +1490,21 @@ export const SCENES = {
       { speaker: '老太太', text: '那是我陪嫁！铜的！' },
       { speaker: '你', text: '过了河，我给您买个新的！' },
       { speaker: '老太太', text: '新的能有我坐了六十年的顺溜？' },
+      { if: 'flag.h_man_mother', text: '她是二百零六号的娘，昨晚从城里接出来的。她儿子站在旁边，一句都不敢劝。' },
+      { if: 'flag.h_man_tied', speaker: '老太太', text: '看见我儿子没有？柱营的，二百零六号。他叫我在水门口等他。' },
+      { if: 'flag.h_man_tied', text: '没有人敢看她。她儿子还捆在桥尾的柱子上。你走过去，把绳子割断了，叫他自己来背他娘。' },
       '她一停，后面十二万人全停了，从桥上一直堵到水门里面。正午就天黑，天黑以前，这些人得全过去。',
-      '她后面的男人一弯腰，把她连人带包袱扛上了肩，队伍又往前动了。锅碗瓢盆响成一片，有人背着爹，有人扛着床板，有个小孩抱着一只比他还高的鹅。',
+      '{?flag.h_man_mother || flag.h_man_tied:二百零六号|她后面的男人}一弯腰，把她连人带包袱扛上了肩，队伍又往前动了。锅碗瓢盆响成一片，有人背着爹，有人扛着床板，有个小孩抱着一只比他还高的鹅。',
       { if: "origin == 'river'", text: '桥头第一块板是你铺的。榕湾渡来了三百条船，每条船头都刻着一个名字，全是1069年沉掉的那些船。你母亲那条排在第一个。' },
       { if: 'visited.a2h_07', text: '死了三个儿子的那个女人，背着别人家的老人从你身边走过去：“告诉那位老人家，我牌子还没取呢，叫他活着。”' },
       { if: 'flag.h_ship_wounded', text: '两边的旧伤兵拿盾在桥边站成一排，军团的挨着江右的，替老百姓挡着风。那个新娘挺着肚子站在最前面，谁劝都不肯走。' },
       { if: 'flag.h_ship_village || flag.h_checked', text: '豆坡村的人从桥头排到桥尾，一只手挨一只手地传水桶，一声不响，快得看不清手。' },
       { if: 'flag.h_ship_forty || flag.k_save_drum || flag.x_from_s', text: '小铜锣坐在桥头敲鼓，敲得乱七八糟。他是故意的，十二万人要是踩成一个步子，桥就散了。' },
       { if: 'flag.h_sold', text: '有一边的船工没有来。去年你偷偷放粮的事，他们还记着。桥比画好的窄了一截，两个人并排走，胳膊得蹭着胳膊。' },
+      { if: '!flag.x_from_k', text: '有个女人从对岸逆着人堆挤过来，满脸火药灰，喊得比鼓还响，是娜赫拉。傲山那年分了手，她留在军团守着火药库，一守十年，今天早上抱着钥匙跑了。' },
+      { if: 'flag.x_from_k', text: '有个女人逆着人堆挤过来，满脸是灰，喊得比鼓还响，是娜赫拉。庆功宴那夜你把她从灶间的窗口塞了出去，两年多没有见过面。' },
+      { speaker: '娜赫拉', text: '{?flag.x_from_k:你没死！|军团的火药我昨夜泡了一半！}这桥我算过了！一块板子站六个人！第七个给我下来！' },
+      { if: 'flag.nahra_love', text: '她揪住你的领子，当着几万人亲了你一口，磕破了自己的嘴唇。“还有一件事我一直没算清！”她喊，“算了！不算了！”' },
       '太阳刚离开水面，上游就冒起了黑烟。',
       '八条火船排成一排，顺着水冲下来，烧得噼啪响。领头那条船上站着军团的攻城法师，两只手都是着的。军团要的是一座有人的城，所以要先烧桥，把人全堵回去。',
       { speaker: '军团法师', text: '桥上的人听着！跳水的不烧！' },
@@ -1446,11 +1530,11 @@ export const SCENES = {
         },
         fail: {
           text: ['舵把咔嚓一声断在你手里。你骂了一句，抱住桅杆拿脚踹船底，踹穿了，把船坐沉在江心，一口气呛了半河的水。', '你爬上桥头，咳出一条小鱼。漏过去两条火船，法师站在第二条上，已经看见你了。'],
-          effects: ['hp -10'], combat: { ...FIRESHIP_FIGHT, enemies: [{ id: 's1082_siege_mage', n: 1, name: '军团法师' }, { id: 's1082_beik_marine', n: 1 }, { id: 's1082_guard', n: 2, name: '火船上的亲兵' }] },
+          effects: [{ if: '!is.god', then: ['hp -10'] }], combat: { ...FIRESHIP_FIGHT, enemies: [{ id: 's1082_siege_mage', n: 1, name: '军团法师' }, { id: 's1082_beik_marine', n: 1 }, { id: 's1082_guard', n: 2, name: '火船上的亲兵' }] },
         },
       },
       {
-        text: '拆开三条舢板，叫柱营拿肩膀把桥面扛起来', effects: ['hp -4'],
+        text: '拆开三条舢板，叫柱营拿肩膀把桥面扛起来', effects: [{ if: '!is.god', then: ['hp -4'] }],
         result: [
           { speaker: '你', text: '柱营的！下水！' },
           '两百多个人扑通扑通跳进冰水里，站成三排，把拆下来的桥板扛在了肩膀上。你扛中间那块，水淹到下巴。小姑娘总算系好了鞋带，踩着你的肩膀过去，还低头说了声谢谢。',
@@ -1482,7 +1566,7 @@ export const SCENES = {
         },
         fail: {
           text: ['你和他同时念到了一个字上。火在半路打了个转，不知道该听谁的，干脆两边都烧，你的袖子和他的船帆一起着了。', '六条船瞎了火，歪歪斜斜漂走了。还有两条冲着桥过来，法师站在船头，气得直跺脚。'],
-          effects: ['hp -6'], combat: { ...FIRESHIP_FIGHT, enemies: [{ id: 's1082_siege_mage', n: 1, name: '军团法师' }, { id: 's1082_beik_marine', n: 1 }, { id: 's1082_guard', n: 2, name: '火船上的亲兵' }] },
+          effects: [{ if: '!is.god', then: ['hp -6'] }], combat: { ...FIRESHIP_FIGHT, enemies: [{ id: 's1082_siege_mage', n: 1, name: '军团法师' }, { id: 's1082_beik_marine', n: 1 }, { id: 's1082_guard', n: 2, name: '火船上的亲兵' }] },
         },
       },
       {
@@ -1544,16 +1628,18 @@ export const SCENES = {
           text: ['你连人带帘子撞了进去，帐篷杆子断了，白布兜头罩下来，把两个刀斧手裹成了一个大粽子。你骑在粽子上，一拳一拳往下捣。', '十九个人从布下面爬了出来，一个都没少。豆坡村的婆婆把嘴里的白布一扯，回过头，照着那个粽子狠狠踹了一脚。'],
         },
         fail: {
-          effects: ['flag x_f_h_02', 'hp -8'],
+          effects: ['flag x_f_h_02', { if: '!is.god', then: ['hp -8'] }],
           text: ['斧子砍在你肩膀上，卡住了。刀斧手使劲往外拔，你扛着那把斧子，拿脑袋撞断了他的鼻梁。', '你一手一个，来来回回跑了十趟，把十九个人全拖了出来，血滴了一路。刀斧手捂着鼻子坐在地上，还在道歉：“对不住，吓着孩子了。”'],
         },
       },
       {
-        text: '把手伸到贾埃雷尔面前：我也见过，请我', if: '!flag.x_f_h_02', once: true, effects: ['flag x_f_h_02'],
+        text: '把手伸到贾埃雷尔面前：我也见过，请我', if: '!flag.x_f_h_02', once: true, effects: ['flag x_f_h_02', 'flag h_po_cut', { if: '!is.god', then: ['hp -5'] }],
         result: [
-          '他看着你那只手，没有接。周围全是夸他是好人的老百姓，他不能当着他们的面动你。你把手收回来，自己走进了白帐篷。',
-          '刀斧手举着斧子，没有接到令，不敢砍。你走出来的时候，身后跟着十九个人，一个拉着一个的衣角，嘴里都还塞着白布。三千骑兵全看见了。刚才夸他的那个大嫂，把孩子往身后拽了拽。',
-          { speaker: '贾埃雷尔', text: '你非要让他们看见。' },
+          '他看着你那只手，没有接。周围全是夸他是好人的老百姓，他不能当着他们的面动你。你把手收回来，自己走向白帐篷。你的手刚碰到帘子，里面的刀斧手慌了，第一斧已经劈了下去。',
+          '那一斧奔着一个后生的脖子。豆坡村最老的婆婆一肩膀把他撞开，自己挨了。她咬着嘴里的白布，一声都没有出。帐篷外面，有个小孩正在数过桥的鹅。',
+          '你也没有出声。你掐住一个，拿膝盖顶住另一个的嘴，三个人在地上滚成一团，只听得见喘气。{?is.god:斧子砍在你背上，卷了刃。|你胳膊上挨了一斧，咬着牙没有喊。}等那两个人不动了，你背起婆婆，领着十八个人走了出来，两只手全是血。易青扑上来，按住了婆婆的肩膀。',
+          '三千骑兵全看见了。刚才夸他的那个大嫂，把孩子往身后拽了拽。贾埃雷尔从袖子里抽出一块叠好的白布，递到你面前。',
+          { speaker: '贾埃雷尔', text: '擦擦手。桥上有孩子。' },
         ],
       },
       {
@@ -1577,7 +1663,7 @@ export const SCENES = {
       {
         text: '把木牌举到他脸前：这个人抬过你父亲', tag: '山门', if: "!flag.x_f_h_02 && origin == 'xia'", once: true, effects: ['flag x_f_h_02'],
         result: [
-          { speaker: '你', text: '你父亲中了毒烟，他抬着走了一夜，肩膀都磨烂了。你给他记了个逃兵。' },
+          { speaker: '你', text: '你父亲中了毒烟，他抬着走了三天三夜，肩膀都磨烂了。你给他记了个逃兵。' },
           '贾埃雷尔接过木牌，拿袖子把上面的泥擦干净，双手递还给你。',
           { speaker: '贾埃雷尔', text: '我知道。所以我给他盖的白布，是最好的。' },
           '你一拳打在了他脸上。他摔在地上，没有还手，也没有喊人。你大师兄宁川趁乱一肩膀撞开了帐篷，一只胳膊夹一个，把十九个人全抱了出来，嘴里还念着经。',
@@ -1622,7 +1708,7 @@ export const SCENES = {
     first: ['level 9', 'codex sun_pillar', 'quest q_h stage 15'],
     text: [
       { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', text: '第一匹马踩穿了舢板，第二匹踩着第一匹冲了过来。' },
-      { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', text: '三千骑兵上桥，用不着砍人。马蹄子落在哪里，哪里的板子就碎。贾埃雷尔自己骑在最前面，他要拿自己压断这座桥。' },
+      { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', text: '{?flag.h_riders:剩下的两千七百|三千}骑兵上桥，用不着砍人。马蹄子落在哪里，哪里的板子就碎。贾埃雷尔自己骑在最前面，他要拿自己压断这座桥。' },
       { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', text: '桥上还有两万人。前面的在喊跑，后面的在喊别挤，一个装着双胞胎的箩筐让人从头顶上一双手一双手地往前传。' },
       { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', speaker: '苏摩', text: '退潮了！水往海里抽了！桥一断，全得进海！' },
       { if: '!flag.x_f_h_03 && !flag.x_f_h_03_2', text: '桥头的铁栓吱呀吱呀地响。你站在桥板中间，骑兵离你还有三十步。' },
@@ -1656,12 +1742,12 @@ export const SCENES = {
     choices: [
       {
         text: '冲上去，把骑兵堵在桥板上', if: '!flag.x_f_h_03 && !flag.x_f_h_03_2 && !flag.h_riders',
-        result: ['你捡起一面没人要的锅盖，迎着三千匹马跑了上去。背后有人喊你疯了。你听见弩弦响了一声。'],
+        result: ['豆坡村的婆婆挤到你跟前，{?flag.h_po_cut:肩膀上缠着一圈渗血的布，|}把那口煮豆子的生铁锅盖塞进你怀里：“借你的！要还！”你举着锅盖，迎着三千匹马跑了上去。你听见弩弦响了一声。'],
         combat: BRIDGE_FIGHT,
       },
       {
         text: '冲上去，把剩下的骑兵堵在桥板上', if: '!flag.x_f_h_03 && !flag.x_f_h_03_2 && flag.h_riders',
-        result: ['走掉了三百匹马，剩下的跑得也不齐。有人一边冲一边回头看。你捡起一面没人要的锅盖，迎着他们跑了上去，听见背后弩弦响了一声。'],
+        result: ['走掉了三百匹马，剩下的跑得也不齐。有人一边冲一边回头看。豆坡村的婆婆把那口煮豆子的生铁锅盖塞进你怀里：“借你的！要还！”你举着锅盖迎了上去，听见背后弩弦响了一声。'],
         combat: { ...BRIDGE_FIGHT, enemies: [{ id: 's1082_jaher_guard', n: 2 }] },
       },
       {
@@ -1671,7 +1757,7 @@ export const SCENES = {
           text: ['你一只胳膊箍着铜柱，把另一只手从铜上撕了下来，撕掉了一层皮。你揪住他的领子，一寸一寸往上提。他比你想的轻得多，像个好几天没吃饭的人。', '他趴在烂泥里喘气，看着你抱住柱子的那只胳膊，冒着烟。', { speaker: '贾埃雷尔', text: '我要淹死两万人，你救我。你这笔账算不清。' }, { speaker: '你', text: '我没算。' }],
         },
         fail: {
-          effects: ['hp -12'],
+          effects: [{ if: '!is.god', then: ['hp -12'] }],
           text: ['你一只胳膊箍着铜柱，另一只手揪住了他的领子。桥往海里一拽，他往河里一坠，你的肩膀咔的一声脱了臼，眼前全黑了。你没有松，哪一头都没有松。', '他是自己踩着你的腿爬上来的，爬上来以后，趴在泥里半天没有动。', { speaker: '贾埃雷尔', text: '你这笔账算不清。' }, { speaker: '你', text: '我没算。……你他娘的，帮我把肩膀接上。' }],
         },
       },
@@ -1694,7 +1780,22 @@ export const SCENES = {
       },
       { text: '接着抱，等天黑', if: 'flag.x_f_h_03_2', goto: 'f_h_04', result: ['你换了一口气，把铜柱抱得更紧了一点。地上的月牙越来越细，细得像一根针。然后针也没有了。'] },
       {
-        text: '等天一黑，划船送老锄去两军中间', tag: '改写历史', if: 'flag.x_f_h_03_2',
+        text: '等天一黑，划船送老锄去两军中间', tag: '改写历史', if: 'flag.x_f_h_03_2 && flag.h_sold && !is.god',
+        req: 'flag.h_bell', reqText: '去年你偷偷多放了一船粮，淹死了七个桨手。船工不信你了，没有人肯替你划这条船', goto: 'rw_h_01', effects: ['flag rw_from_f', 'level 9'],
+        result: ['你跳上了最近的一条小船。天，黑了。'],
+      },
+      {
+        text: '等天一黑，划船送老锄去两军中间', tag: '改写历史', if: 'flag.x_f_h_03_2 && !flag.h_sold && !flag.h_chu && !is.god',
+        req: 'flag.h_chu', reqText: '昨晚你叫老锄先别去说，他松了一口气。他自己没有点头，没有人能替他开这个口', goto: 'rw_h_01', effects: ['flag rw_from_f', 'level 9'],
+        result: ['你跳上了最近的一条小船。天，黑了。'],
+      },
+      {
+        text: '等天一黑，划船送老锄去两军中间', tag: '改写历史', if: 'flag.x_f_h_03_2 && !flag.h_sold && flag.h_chu && !(flag.h_banquet || flag.eli_ok) && !is.god',
+        req: 'flag.h_banquet || flag.eli_ok', reqText: '你在贾埃雷尔的酒席上动了刀，六十三个证人没有坐完。埃利扎尔你也没有拦住。军团里没有人肯替老锄作证', goto: 'rw_h_01', effects: ['flag rw_from_f', 'level 9'],
+        result: ['你跳上了最近的一条小船。天，黑了。'],
+      },
+      {
+        text: '等天一黑，划船送老锄去两军中间', tag: '改写历史', if: 'flag.x_f_h_03_2 && (is.god || (!flag.h_sold && flag.h_chu && (flag.h_banquet || flag.eli_ok)))',
         req: 'is.god || (flag.h_bell && flag.h_chu && (flag.h_banquet || flag.eli_ok))',
         reqText: '要敲过船钟让全河停桨，要老锄答应自己去说，还要带那六十三个人赴过贾埃雷尔的宴，或者早早信了埃利扎尔没疯', goto: 'rw_h_01', effects: ['flag rw_from_f', 'level 9'],
         result: [
@@ -1852,7 +1953,7 @@ export const SCENES = {
         result: [
           '你转过身，叫维利斯接着喂。背后先是拳头的声音，后来是筷子断掉的声音，再后来是吵架的声音。',
           '你喝完一碗，回过头。贾埃雷尔还活着，鼻青脸肿，牙掉了两颗，坐在地上。六十三个人正围着他抢。',
-          { speaker: '担架手的寡妇', text: '打死了，谁给我挑水？先去我家！我家男人死了二十五年，水全是我挑的！' },
+          { speaker: '担架手的寡妇', text: '打死了，谁给我挑水？先去我家！我家男人死了二十七年，水全是我挑的！' },
           '他们商量好了。一家半年，挑水劈柴，叫孩子看着他。六十三家排下来，要三十一年半。',
           { speaker: '贾埃雷尔', text: '……我记一下日子。' },
         ],
@@ -1895,10 +1996,11 @@ export const SCENES = {
       '天黑透了，他才走回来，坐到你旁边，拧裤腿上的水。',
       { speaker: '你', text: '怎么样？' },
       { speaker: '老锄', text: '不值得。' },
-      { if: 'flag.h_chu', text: '半夜里，举盾的那四十个老兵摸上了山坡。去年冬天他们认出了他，没敢说。今天桥上那团火又照了一次他的脸，四十个人跪了一地。' },
+      { if: 'flag.h_chu', text: '半夜里，他站了起来，看着你。你答应过他，等人都过了河，就陪他去跟那十万人说。维利斯划船，把你们两个送过了河。' },
+      { if: 'flag.h_chu', text: '河滩上坐着今天举盾的那四十个老兵。去年冬天他们认出了他，没敢说。今天桥上那团火又照了一次他的脸。四十个人跪了一地，没有一个人扔骨头。' },
       { if: 'flag.h_chu', speaker: '老军士', text: '陛下，往后往哪边打？' },
       { if: 'flag.h_chu', speaker: '老锄', text: '回家。' },
-      { if: 'flag.h_chu', text: '四十个人把盾扣在河滩上，天没亮就往西走了。那年冬天，偷偷回家的老兵有一万多，军官问是谁准的，没有一个人肯说。' },
+      { if: 'flag.h_chu', text: '四十个人把盾扣在河滩上，一顶帐篷一顶帐篷地替他传话去了。你陪他坐在河边，看着营火一堆一堆地灭。那年冬天，偷偷回家的老兵有一万多，军官问是谁准的，没有一个人肯说。' },
 
       { if: 'flag.h_list_read', text: '贾埃雷尔念到天亮才念完，嗓子坏了，往后说话跟他父亲一样哑。' },
       { if: 'flag.h_list_burn', text: '贾埃雷尔揣着那半沓烧焦的纸，天没亮就走了，去送第一家。' },
@@ -1922,17 +2024,18 @@ export const SCENES = {
       { if: 'flag.h_ship_forty || flag.x_from_s || (flag.k_save_hasan && flag.k_save_rosa)', text: '老哈桑找着了孙女，孙女比他高出一个头。他踮着脚骂人家：“你欠我的！谁准你长这么快！”罗莎拿他们俩谁先哭跟人打赌，赢了三碗粥。' },
       { if: 'flag.x_from_k && flag.k_save_hasan && !flag.k_save_rosa', text: '老哈桑找着了孙女，孙女比他高出一个头。他踮着脚骂人家：“你欠我的！谁准你长这么快！”' },
       { if: 'flag.x_from_k && flag.k_save_rosa && !flag.k_save_hasan', text: '罗莎在山坡上摆了一张赌桌，拿三碗粥跟人赌，这群人里谁第一个哭。她自己输了。' },
-      { if: 'flag.x_from_k && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '{?flag.k_save_hasan:罗莎和小铜锣|}{?flag.k_save_rosa:老哈桑和小铜锣|}{?flag.k_save_drum:老哈桑和罗莎|}没有走到海边。你把他们俩的号牌摆在最高的那块石头上，朝着海，摆了一夜。' },
+      { if: 'flag.x_from_k && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '{?flag.k_save_hasan:罗莎和小铜锣|}{?flag.k_save_rosa:老哈桑和小铜锣|}{?flag.k_save_drum:老哈桑和罗莎|}没有走到海边。你把他们俩的号牌摆在最高的那块石头上，朝着海，摆了一夜。{?flag.pil_teren:|泰伦自己走了过来，在石头下面跪到天亮。没有人叫他来。}' },
       { if: 'flag.x_leg_drop && (flag.h_ship_forty || flag.x_from_s || flag.k_save_hasan)', text: '骂完孙女，他扭头来骂你：“泰博河里你蹬过我一脚！我鼻子歪了十四年！这个也算你欠的！”' },
       { if: '!flag.h_ship_forty && !flag.crossed', text: '你爬到山坡最高的那块石头上，把罗莎的玻璃弹珠嵌进了石缝里，朝着海。你说过，到了岸上还她。' },
       { if: 'party.varuna', text: '伐鲁纳给十二万人写了新的名册。叫什么，爱吃什么，怕不怕黑。来处那一栏，他全空着。' },
       { if: 'party.yiqing && visited.a2s_05 && !flag.s_armor', text: '易青回了溪梁院。瞎眼的掌院递给她一把扫帚，说后山的落叶攒了五年，都给她留着。{?flag.yiqing_love:她扫完地，写了一封信给你，只有三个字：扫完了。你当天就动了身。|}' },
       { if: 'party.yiqing && flag.s_armor', text: '易青回了溪梁院。她把烧黑的院子扫了一遍，扫到师父坟前，坐下来，跟他说了一夜的话。{?flag.yiqing_love:天亮她写了一封信给你，只有三个字：扫完了。你当天就动了身。|}' },
-      { if: 'party.yiqing && !visited.a2s_05', text: '易青回去认错。1084年泰伦上山放火，是因为她说漏了金甲藏在井里。她在溪梁院门口站了一夜没敢敲门。早上门开了，瞎眼的掌院递给她一把扫帚。{?flag.yiqing_love:她扫完地，写了一封信给你，只有三个字：扫完了。你当天就动了身。|}' },
+      { if: 'party.yiqing && !visited.a2s_05 && !flag.h_yiq_told', text: '易青欠你一句话，过了河才说。1084年，泰伦把刀架在她六个师弟脖子上，她说出了金甲藏在溪梁院的井里。人放回来了，后来泰伦上山要甲，烧了院子。她说完，叫你陪她回去认错。' },
+      { if: 'party.yiqing && !visited.a2s_05', text: '{?flag.h_yiq_told:说好的，你陪易青回去认错。|}她在溪梁院门口站了一夜没敢敲门，你一直拽着她的包袱，怕她跑了。早上门开了，瞎眼的掌院递给她一把扫帚，说我早知道了。{?flag.yiqing_love:她留下来扫了一个月的地，写了一封信给你，只有三个字：扫完了。你当天就动了身。|}' },
       { if: 'party.siran && flag.siran_love', text: '希兰抢了你的船，也抢了你，往那座没有名字的小岛开。你问她还要走多久，她说左边深，右边浅，别废话。' },
       '那都是后来的事了。',
       { if: 'is.god', text: '那天夜里，老锄看了你一会儿，指了指你发亮的胸口：“灯灭了吧。睡觉。”你就灭了。满山坡的人都睡了，天上的星星很多。' },
-      '第二天一早，老锄在你口袋里掏了掏，掏出一把豆种，看了看，少了三颗，瞪了你一眼。他把锄头扛上肩，走出十几步，回过头来。',
+      '第二天一早，{?flag.h_chu:老锄在你口袋里掏了掏，掏出那晚叫你拿着的豆种，数了数，少了三颗，瞪了你一眼。|老锄解下腰上的小布袋，倒出一把豆种，数了数，又装了回去。}他把锄头扛上肩，走出十几步，回过头来。',
       { if: 'flag.h_chu_out', speaker: '你', text: '在岛上我叫你滚，你怎么没滚？' },
       { if: 'flag.h_chu_out', speaker: '老锄', text: '草没锄完。' },
       { speaker: '老锄', text: '走。豆子该下种了。' },

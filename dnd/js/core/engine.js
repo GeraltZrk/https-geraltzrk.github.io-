@@ -121,6 +121,8 @@ export class Engine {
     if (ch.check) out.check = this.previewCheck(ch.check);
     if (ch.cost && ch.cost.gold) out.costText = `${ch.cost.gold} ${this.scenario.coin || '金币'}`;
     if (ch.combat) out.combat = true;
+    // A god can settle everything early. Tell him before he taps that the acts in between fall away.
+    if (/^gd_/.test(ch.goto || '') && /^a[12]/.test(sc.id)) out.skips = true;
     return out;
   }
 

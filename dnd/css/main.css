@@ -312,7 +312,8 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 .opt .meta .pct { color: #b7d6a5; }
 .opt .meta .pct.low { color: #e0a38f; }
 .opt .tagc { color: var(--azure-hi); font-family: var(--sans); font-size: .82em; margin-right: .3em; }
-.opt .why { display: block; font-family: var(--sans); font-size: 12px; color: #e0a38f; }
+.opt .why, .opt .skips { display: block; font-family: var(--sans); font-size: 12px; color: #e0a38f; }
+.opt .skips { color: #b9b29e; }
 .continue-row { display: flex; justify-content: center; padding: 4px 14px 16px; }
 .continue-row .btn { min-width: 200px; font-family: var(--serif); letter-spacing: .3em; text-indent: .3em; }
 

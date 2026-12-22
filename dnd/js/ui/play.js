@@ -175,7 +175,7 @@ function optionButton(app, c, idx, act) {
   };
   return h('button', { class: cls, type: 'button', disabled: !!c.disabled, onclick: go },
     h('span', { class: 'n' }, String(idx + 1)),
-    h('span', { class: 't' }, c.tag ? h('span', { class: 'tagc' }, `[${c.tag}]`) : null, rich(c.text), c.disabled ? h('span', { class: 'why' }, c.disabled) : null),
+    h('span', { class: 't' }, c.tag ? h('span', { class: 'tagc' }, `[${c.tag}]`) : null, rich(c.text), c.skips ? h('span', { class: 'skips' }, '直接进入终章，中间几幕不再发生') : null, c.disabled ? h('span', { class: 'why' }, c.disabled) : null),
     meta.childNodes.length ? meta : null);
 }
 

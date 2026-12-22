@@ -1,1395 +1,1661 @@
-// s1127《余日》：本剧专属纯数据。
+/* 《余日》：除场景、图鉴、敌人、物品以外的全部定义。后日谈先放每个结局的专属卡片（读 fin_*），后面是按人分的通用卡片。 */
 export const META = {
+  rev: 4,
   id: 's1127',
   era: 1127,
   title: '余日',
   coin: '银钱',
   startDate: '1127年12月',
   intro: [
-    '皇帝已死，城门仍要有人开。贾赫遇刺以后，新皇贾埃雷尔试着让帝国容纳更多人的生活，你将走进这段十年的努力。',
-    '军队、城市与亲人各有要保住的东西。第二次刺杀逼近时，你可以继续保护眼前的人，也可以亲自走进宫门，使这个时代不再沿原来的路崩塌。'
+    '1127年冬至，凤凰皇帝贾赫死在天楼。诏书说，凶手是七个刺客，一人一刀。可皇帝死的时候穿的是你的衣服，衣服上有十九个洞。',
+    '诏书还说，给刺客开门的是你弟弟阿穆。他十七岁，缺一颗门牙，当夜就不见了。抓不到他，朝廷抓了你，在你脸上烙了两个字：弑君。从今以后你给死皇帝守棺材，每年冬至挨十九鞭。',
+    '你要找到弟弟，还要找出另外十二刀是谁捅的。先从那天夜里说起。皇帝死的时候，你在哪里？',
   ],
   tracks: [
     {
-      key: 'livelihood',
-      name: '民生',
-      desc: '当地居民的食物、住处、生产与医疗。',
-      start: 5,
-      min: 0,
-      max: 10,
-      labels: [
-        '断炊',
-        '困顿',
-        '维持',
-        '安稳',
-        '充裕'
-      ]
+      key: 'days', name: '余日', desc: '离1137年冬至还有多少天。贾赫的死人名单上写着，名单上的人那天全得死。', start: 2192, min: 0, max: 2192, hidden: true,
+      revealFlag: 'clock_on',
     },
     {
-      key: 'trust',
-      name: '邻里互信',
-      desc: '不同族属与政治立场的人能否共同生活。',
-      start: 3,
-      min: 0,
-      max: 10,
-      labels: [
-        '仇视',
-        '戒备',
-        '试探',
-        '相助',
-        '共担'
-      ]
+      key: 'fear', name: '怕你的人', desc: '从前谁都能踹你一脚。这个数越大，踹你以前先想一想的人越多。', start: 0, min: 0, max: 20,
+      labels: ['没人怕你', '有人绕着走', '将军不敢看你', '满朝闭嘴', '贾赫记得你的名字'],
     },
     {
-      key: 'coercion',
-      name: '军政强制',
-      desc: '军队与地方权力任意征用、扣人与逐户的程度，越低越好。',
-      start: 5,
-      min: 0,
-      max: 10,
-      labels: [
-        '宽缓',
-        '有限',
-        '频繁',
-        '严厉',
-        '窒息'
-      ]
+      key: 'sun', name: '贾赫的胜算', desc: '最后那一仗他有多少把握。拉走他的兵，抢走他的将，这个数就往下掉。', start: 9, min: 0, max: 10, hidden: true,
+      revealFlag: 'jaher_out', labels: ['没人跟他了', '只剩一口气', '半斤八两', '胜券在握', '谁也拦不住'],
     },
     {
-      key: 'compact',
-      name: '共治根基',
-      desc: '地方、守军与居民共同承担和约束权力的能力。',
-      start: 2,
-      min: 0,
-      max: 10,
-      labels: [
-        '各自为政',
-        '联络',
-        '会商',
-        '共守',
-        '自治有序'
-      ]
-    }
+      key: 'phoenix', name: '凤凰旗', desc: '东洲三十七座城，还有多少城头插着帝国的旗。', start: 20, min: 0, max: 20,
+      labels: ['一面不剩', '零零落落', '一半一半', '插满城头', '压得人喘不过气'],
+    },
+    {
+      key: 'road', name: '大道', desc: '黄金大道还能不能走。数越大，带着孩子上路的人越有命走到头。', start: 4, min: 0, max: 10,
+      labels: ['断了', '走不得', '拿命走', '能走', '夜里也能走'],
+    },
   ],
   reputations: [
-    {
-      key: 'court',
-      name: '新皇朝廷',
-      desc: '贾埃雷尔与公开官署对你的信任。',
-      start: 0
-    },
-    {
-      key: 'legion',
-      name: '帝国军团',
-      desc: '士兵与军官对你承担共同职责的看法。',
-      start: 0
-    },
-    {
-      key: 'cities',
-      name: '地方领袖',
-      desc: '各城代表与地方执政者对你的态度。',
-      start: 0
-    },
-    {
-      key: 'commons',
-      name: '居民',
-      desc: '工人、住户与家属对你的信任。',
-      start: 0
-    },
-    {
-      key: 'guilds',
-      name: '商旅行会',
-      desc: '船主、车夫、商人与路务网络对你的评价。',
-      start: 0
-    },
-    {
-      key: 'west',
-      name: '西方继承者',
-      desc: '西方皇族使者与愿意西行者对你的看法。',
-      start: 0
-    }
+    { key: 'court', name: '贾埃雷尔的朝廷', desc: '新皇帝和他的大臣。烙你脸的是他们，给你上药的也是他们。', start: 0 },
+    { key: 'legion', name: '帝国军队', desc: '瓦拉丹和各营将军带的兵。欠饷四个月，人人想回西边的家。', start: 0 },
+    { key: 'cities', name: '三十七城', desc: '交着凤凰税的三十七座城，早就想把城头那面旗扯下来。', start: 0 },
+    { key: 'commons', name: '街坊百姓', desc: '面摊、染坊、混居街。他们见过你挨鞭子，也见过你还手。', start: 0 },
+    { key: 'guilds', name: '船户车夫', desc: '有船有车的人。逃命的时候，全看他们肯不肯载你。', start: 0 },
+    { key: 'west', name: '西边的人', desc: '布勒瓦尔，太阳精灵的老家。贾赫的小女儿杰西丝在那边长大。', start: 0 },
   ],
   origins: [
     {
-      id: 'gate',
-      name: '宫门值守者',
-      region: '天楼旭日殿外门',
-      nationName: '凤凰帝国东部',
-      blurb: '你曾相信只要守住门，门内的人就能维持秩序。皇帝死后，两道相反的命令同时来到你手中。',
-      tags: [
-        '宫门',
-        '军令',
-        '继承'
-      ],
+      id: 'gate', name: '宫门值守者', region: '天楼旭日殿外门', nationName: '凤凰帝国东部',
+      blurb: '皇帝深夜来敲你守的门，借走你的号衣，赏了你一杯热酒。你喝完就睡死了。天亮，皇帝穿着你的衣服死了，全身是刀口，衣服被扔回你脸旁边。', tags: ['守宫门的', '被下过药', '有钥匙'],
       startScene: 'p_gate_01',
       start: {
-        rep: {
-          court: 1,
-          legion: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
+        rep: { court: 1, legion: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2, s1127_old_key: 1 },
+        gold: 60,
+      },
     },
     {
-      id: 'court',
-      name: '巨港城调解人',
-      region: '巨港城公共会厅',
-      nationName: '凤凰帝国东部',
-      blurb: '你帮街坊处理租约、工钱与家庭争执，新皇的使者突然要求你把这些麻烦带进朝廷。',
-      tags: [
-        '城市',
-        '协商',
-        '地方'
-      ],
+      id: 'court', name: '巨港城调解人', region: '巨港城公共会厅', nationName: '凤凰帝国东部',
+      blurb: '弟弟阿穆在宫里当小厮，写信求你接他出去。你回了四个字：再等一年。冬天还没过完，满城贴着你的通缉令，两个军官坐到你的桌子对面，要拿你去换五十两赏钱。', tags: ['断是非的', '欠弟弟一年', '听得出谎话'],
       startScene: 'p_court_01',
-      start: {
-        rep: {
-          cities: 1,
-          commons: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
+      start: { rep: { cities: 1, commons: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2 }, gold: 60 },
     },
     {
-      id: 'river',
-      name: '沿河船户',
-      region: '烟州河港',
-      nationName: '凤凰帝国东部',
-      blurb: '你的船装过军粮，也载过反对征粮的人。皇帝死后，沿河的人正在重新争夺允许谁通过的权力。',
-      tags: [
-        '河运',
-        '亲邻',
-        '去留'
-      ],
+      id: 'river', name: '沿河船户', region: '烟州河港', nationName: '凤凰帝国东部',
+      blurb: '弟弟阿穆替你上岸去领赏钱，没有回来。回来的是一个浑身是血、盖着油布的客人。他扔给你一百两金子，叫你往外划。你划了。天亮，全城都在找那条船。', tags: ['划船的', '收了黑钱', '水上谁也追不到'],
       startScene: 'p_river_01',
-      start: {
-        rep: {
-          guilds: 1,
-          commons: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          healing_potion: 2,
-          bandage: 2
-        },
-        gold: 60
-      }
-    }
+      start: { rep: { guilds: 1, commons: 1 }, world: {  }, flags: [], items: { healing_potion: 2, bandage: 2 }, gold: 60 },
+    },
   ],
   factions: [
     {
-      id: 'reform',
-      name: '改革朝廷',
-      motto: '让诺言成为能够约束发令人的规矩。',
-      blurb: '你相信改革仍可从朝廷内部成立，要求权力履行自己的承诺。',
-      tags: [
-        '改革朝廷'
-      ],
-      start: {
-        rep: {
-          court: 1
-        },
-        world: {
-          compact: 1
-        },
-        flags: []
-      }
+      id: 'reform', name: '执刀（朝廷）', motto: '保住新皇，把十二将踩在脚下，这个帝国我说了算！',
+      blurb: '脸上烙着“弑君”，照样往上爬。替新皇帝贾埃雷尔挡刀，抢兵权，抢军旗，让朝你扔过骨头的将军一个一个跪下叫你大人。最后在金殿上跟仇人单挑。', tags: ['往上爬', '掌兵权', '金殿决斗'],
+      start: { rep: { court: 1 }, world: { fear: 1 }, flags: [] },
     },
     {
-      id: 'cities',
-      name: '地方共治派',
-      motto: '地方应当决定守门人和城中的日子。',
-      blurb: '你支持城市拥有实际决定权，也需要面对地方自身可能发生的夺权。',
-      tags: [
-        '地方共治派'
-      ],
-      start: {
-        rep: {
-          cities: 1
-        },
-        world: {
-          coercion: -1
-        },
-        flags: []
-      }
+      id: 'cities', name: '拔旗（诸城）', motto: '把凤凰旗从东洲每一座城头拔下来，一面不留！',
+      blurb: '领着三十七座城造反。没有刀就敲锅，没有兵就去葱地里跟邻国皇帝摔跤，赢了借兵。一路打回皇宫，亲手爬上旗杆，把最后一面凤凰旗扯下来。', tags: ['造反', '攻城', '街坊起义'],
+      start: { rep: { cities: 1 }, world: { phoenix: -1 }, flags: [] },
     },
     {
-      id: 'neighbors',
-      name: '道路与邻人',
-      motto: '人能留下，也能带着家人离开。',
-      blurb: '你先保护共同生活与去留选择，让彼此依赖的人拥有实际通路。',
-      tags: [
-        '道路与邻人'
-      ],
-      start: {
-        rep: {
-          commons: 1
-        },
-        world: {
-          trust: 1
-        },
-        flags: []
-      }
-    }
+      id: 'neighbors', name: '大道（走路的人）', motto: '这条路归我，谁想打仗，先问我让不让！',
+      blurb: '两边都在杀人，你带着夹在中间的四万人占住一条大路。开客栈，抢新娘，劫人质营，守雄关。谁的兵想从这里过，先把刀交出来。', tags: ['占路称王', '守关', '救人'],
+      start: { rep: { commons: 1 }, world: { road: 1 }, flags: [] },
+    },
   ],
   premades: [
     {
-      id: 'tarim',
-      name: '塔林',
-      gender: 'm',
-      race: 'human',
-      subrace: 'bulwari',
-      cls: 'fighter',
-      subclass: 'fighter_company',
-      background: 'soldier',
-      abil: {
-        str: 15,
-        dex: 13,
-        con: 14,
-        int: 9,
-        wis: 11,
-        cha: 13
-      },
-      profs: [
-        'athletics',
-        'perception'
-      ],
-      portrait: 'gen_human_knight_m',
-      blurb: '守过天楼宫门的老兵，知道忠诚必须回答它保护了谁。',
-      bio: '你从小在军营长大，习惯把命令看作能让人活下去的秩序。一次搜查却使你看见相同制服怎样被用来夺走住户的家。贾赫遇刺以后，你仍愿意守门，只是开始追问门究竟为谁开。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'gate'
-      ]
+      id: 'tarim', name: '塔林', gender: 'm', race: 'human', subrace: 'bulwari', cls: 'fighter', subclass: 'fighter_company',
+      background: 'soldier', abil: { str: 15, dex: 13, con: 14, int: 9, wis: 11, cha: 13 },
+      profs: ['athletics', 'perception'], portrait: 'gen_human_knight_m', blurb: '宫门守卫，力气大，嗓门大。替弟弟打过的架，数不清。',
+      bio: '你是裁缝太监沈缄从雪地里捡回来的，隔年冬天他又捡了阿穆，塞进你被窝里。你当过兵，后来调到旭日殿守小门。阿穆每天给你送饭，总要偷吃一口。你的老毛病是心软，皇帝亲自来借衣服，你没好意思说不。',
+      tags: ['能打', '硬骨头', '宫门'], origins: ['gate'],
     },
     {
-      id: 'elenai',
-      name: '艾莱奈',
-      gender: 'f',
-      race: 'elf',
-      subrace: 'sun_elf',
-      cls: 'wizard',
-      subclass: 'wizard_council',
-      background: 'scholar',
-      abil: {
-        str: 8,
-        dex: 16,
-        con: 13,
-        int: 15,
-        wis: 12,
-        cha: 11
-      },
-      profs: [
-        'arcana',
-        'investigation'
-      ],
-      portrait: 'sun_elf_court_mage_f',
-      blurb: '在宫门修理防护法阵的学者，愿让法术保护可自由离开的人。',
-      bio: '你学过用于守护宫廷的法术，也见过它被拿来封住普通人的退路。父亲曾为远征骄傲，你却在天楼找到真正想留下的邻居。帝国开始更换主人时，你希望自己的知识不再只服务于最难进入的那一间屋。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'gate'
-      ]
+      id: 'elenai', name: '艾莱奈', gender: 'f', race: 'elf', subrace: 'sun_elf', cls: 'wizard', subclass: 'wizard_council',
+      background: 'scholar', abil: { str: 8, dex: 16, con: 13, int: 15, wis: 12, cha: 11 },
+      profs: ['arcana', 'investigation'], portrait: 'sun_elf_court_mage_f', blurb: '守宫门的太阳精灵法师，弟弟是个圆耳朵的人类。',
+      bio: '你是弃儿，沈缄在宫墙下面捡到你，你一只耳朵冻伤了。后来他又捡了人类孩子阿穆，两个人盖一床被子。你会修宫门上的法阵，将军们都说精灵不该认一个小厮当弟弟。你把说这话的人锁在门外冻了一夜。',
+      tags: ['法师', '精灵', '宫门'], origins: ['gate'],
     },
     {
-      id: 'pravi',
-      name: '普拉维',
-      gender: 'f',
-      race: 'harimari',
-      subrace: 'royal_harimari',
-      cls: 'wizard',
-      subclass: 'wizard_council',
-      background: 'scholar',
-      abil: {
-        str: 10,
-        dex: 14,
-        con: 13,
-        int: 15,
-        wis: 12,
-        cha: 11
-      },
-      profs: [
-        'history',
-        'insight'
-      ],
-      portrait: 'harimari_theologian_f',
-      blurb: '熟悉家族旧规的虎人调解者，开始要求规则先看见真正受影响的人。',
-      bio: '你受过严谨的家学，能够解释很多为什么必须如此的说法。第一次替无地住户听诉时，你发现这些解释没有回答人们明天住在哪里。新皇愿意接见地方代表，你决定将那些不够体面的难题一起带进门。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'court'
-      ]
+      id: 'pravi', name: '普拉维', gender: 'f', race: 'harimari', subrace: 'royal_harimari', cls: 'wizard',
+      subclass: 'wizard_council', background: 'scholar', abil: { str: 10, dex: 14, con: 13, int: 15, wis: 12, cha: 11 },
+      profs: ['history', 'insight'], portrait: 'harimari_theologian_f', blurb: '虎人调解人，会法术，断案的时候尾巴拍桌子。',
+      bio: '你被人扔在天楼的洗衣房，沈缄拿碎布给你缝了第一件衣服。你在宫里长大，学会了看文书和听谎话，后来去巨港城替人断是非。阿穆的信你每封都回，最后一封你回得太短。', tags: ['法师', '虎人', '调解人'],
+      origins: ['court'],
     },
     {
-      id: 'samini',
-      name: '莎米妮',
-      gender: 'f',
-      race: 'human',
-      subrace: 'raheni',
-      cls: 'bard',
-      subclass: 'bard_troubadour',
-      background: 'artisan',
-      abil: {
-        str: 8,
-        dex: 14,
-        con: 14,
-        int: 11,
-        wis: 13,
-        cha: 15
-      },
-      profs: [
-        'performance',
-        'persuasion'
-      ],
-      portrait: 'gen_human_rogue_f',
-      blurb: '把工人与住户的经历讲清楚的歌者，不让动听的话代替未付的工钱。',
-      bio: '你在公共会厅帮忙传话，也替工坊写过招工说明。人们愿意听你的声音，你因而更知道一句漂亮承诺怎样使听者暂时忘记追问。前往新朝之前，你答应邻人带回能实际执行的回答。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'court'
-      ]
+      id: 'samini', name: '莎米妮', gender: 'f', race: 'human', subrace: 'raheni', cls: 'bard', subclass: 'bard_troubadour',
+      background: 'artisan', abil: { str: 8, dex: 14, con: 14, int: 11, wis: 13, cha: 15 },
+      profs: ['performance', 'persuasion'], portrait: 'gen_human_rogue_f', blurb: '会厅里说话最好听的人，骂起人来更好听。',
+      bio: '你从小跟阿穆在尚衣局的线筐里捉迷藏，靠唱歌替他挨过尺子。长大以后你去了巨港城，替街坊吵架、讲和、写状子，一张嘴挣两个人的饭钱。你答应过攒够钱就接他出来，钱早就够了，你一直没去。',
+      tags: ['吟游诗人', '嘴硬', '调解人'], origins: ['court'],
     },
     {
-      id: 'xuyan',
-      name: '许砚',
-      gender: 'm',
-      race: 'human',
-      subrace: 'yan',
-      cls: 'ranger',
-      subclass: 'ranger_falah',
-      background: 'sailor',
-      abil: {
-        str: 12,
-        dex: 16,
-        con: 14,
-        int: 9,
-        wis: 14,
-        cha: 10
-      },
-      profs: [
-        'survival',
-        'perception'
-      ],
-      portrait: 'gen_human_rogue_m',
-      blurb: '熟悉河流与堤岸的船户，愿让船载着人到达他们自己选择的岸。',
-      bio: '你继承一条不大的船，认得许多路标，也记得谁家曾经帮助过遇险的乘客。城与城争执时，河水不会替任何人停下，你便学会先把人拉上来再问旗号。皇帝死去以后，你想守住的首先是这种顺序。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'river'
-      ]
+      id: 'xuyan', name: '许砚', gender: 'm', race: 'human', subrace: 'yan', cls: 'ranger', subclass: 'ranger_falah',
+      background: 'sailor', abil: { str: 12, dex: 16, con: 14, int: 9, wis: 14, cha: 10 }, profs: ['survival', 'perception'],
+      portrait: 'gen_human_rogue_m', blurb: '烟州船户，箭射得准，话说得少。',
+      bio: '沈缄捡你回来，你十岁就从宫里翻墙跑了，在烟河上混成了船户。每个月你把船停在天楼水门，阿穆从墙头扔衣服给你，你扔咸鱼给他。冬至那夜你也在等他。', tags: ['弓箭', '水上长大', '船户'],
+      origins: ['river'],
     },
     {
-      id: 'renya',
-      name: '任雅',
-      gender: 'f',
-      race: 'human',
-      subrace: 'yan',
-      cls: 'monk',
-      subclass: 'monk_xia',
-      background: 'sailor',
-      abil: {
-        str: 12,
-        dex: 16,
-        con: 13,
-        int: 9,
-        wis: 15,
-        cha: 10
-      },
-      profs: [
-        'acrobatics',
-        'athletics'
-      ],
-      portrait: 'gen_human_knight_f',
-      blurb: '在甲板与河岸练成身手的船工，习惯用行动给惊慌的人留一处稳地。',
-      bio: '你在一位行脚师父身边学过呼吸与步法，后来回到家中帮助运货。你不愿把师门名义变成别人必须服从的理由，宁可先展示怎样稳住一条将翻的船。当新的军官试图用家属担保航运时，你第一次准备离开熟悉的河埠去问个明白。',
-      tags: [
-        '本作虚构'
-      ],
-      origins: [
-        'river'
-      ]
-    }
+      id: 'renya', name: '任雅', gender: 'f', race: 'human', subrace: 'yan', cls: 'monk', subclass: 'monk_xia',
+      background: 'sailor', abil: { str: 12, dex: 16, con: 13, int: 9, wis: 15, cha: 10 },
+      profs: ['acrobatics', 'athletics'], portrait: 'gen_human_knight_f', blurb: '空着手能打翻一船人，晕车不晕船。',
+      bio: '你跟阿穆都是沈缄捡回来的。你在码头跟一个行脚师父学了拳脚，后来买了条旧船。阿穆的门牙是替你打架打掉的，他说不亏，那天你们赢了。棉袄你只有一件，冬至那夜借给了他。', tags: ['拳脚', '跑得快', '船户'],
+      origins: ['river'],
+    },
   ],
   companions: {
     seran: {
-      id: 'seran',
-      name: '瑟兰',
-      gender: 'm',
-      race: 'elf',
-      subrace: 'sun_elf',
-      cls: 'fighter',
-      subclass: 'fighter_company',
-      abil: {
-        str: 15,
-        dex: 14,
-        con: 13,
-        int: 10,
-        wis: 8,
-        cha: 15
-      },
-      profs: [
-        'athletics',
-        'intimidation',
-        'perception'
-      ],
-      equip: {
-        weapon: 'longsword',
-        armor: 'chain_mail',
-        offhand: 'shield',
-        trinket: null
-      },
-      portrait: 'sun_elf_commandant',
-      blurb: '愿意面对自己曾执行的旧军令，也相信新皇能接受真正约束的军官。'
+      id: 'seran', name: '瑟兰', gender: 'm', race: 'elf', subrace: 'sun_elf', cls: 'fighter', subclass: 'fighter_company',
+      abil: { str: 15, dex: 14, con: 13, int: 10, wis: 8, cha: 15 }, profs: ['athletics', 'intimidation', 'perception'],
+      equip: { weapon: 'longsword', armor: 'chain_mail', offhand: 'shield', trinket: null }, portrait: 'sun_elf_commandant',
+      blurb: '新皇帝的亲卫，太阳精灵。话少，礼数周全，从来不在你面前坐下。',
     },
     vani: {
-      id: 'vani',
-      name: '瓦妮',
-      gender: 'f',
-      race: 'harimari',
-      subrace: 'royal_harimari',
-      cls: 'wizard',
-      subclass: 'wizard_council',
-      abil: {
-        str: 10,
-        dex: 14,
-        con: 13,
-        int: 15,
-        wis: 12,
-        cha: 11
-      },
-      profs: [
-        'history',
-        'investigation',
-        'arcana'
-      ],
-      equip: {
-        weapon: 'quarterstaff',
-        armor: null,
-        offhand: null,
-        trinket: null
-      },
-      portrait: 'harimari_theologian_f',
-      blurb: '坚持当事人先说明自己的意愿，不让家族与统治者替所有人开口的法学者。'
+      id: 'vani', name: '瓦妮', gender: 'f', race: 'harimari', subrace: 'royal_harimari', cls: 'wizard',
+      subclass: 'wizard_council', abil: { str: 10, dex: 14, con: 13, int: 15, wis: 12, cha: 11 },
+      profs: ['history', 'investigation', 'arcana'],
+      equip: { weapon: 'quarterstaff', armor: null, offhand: null, trinket: null }, portrait: 'harimari_theologian_f',
+      blurb: '虎人判官，也是给先帝验尸的人。嘴快，贪吃，赢了官司会当街跳起来。',
     },
     zhulin: {
-      id: 'zhulin',
-      name: '朱林',
-      gender: 'm',
-      race: 'human',
-      subrace: 'yan',
-      cls: 'ranger',
-      subclass: 'ranger_falah',
-      abil: {
-        str: 12,
-        dex: 16,
-        con: 14,
-        int: 9,
-        wis: 14,
-        cha: 10
-      },
-      profs: [
-        'survival',
-        'athletics',
-        'perception'
-      ],
-      equip: {
-        weapon: 'longbow',
-        armor: 'leather',
-        offhand: null,
-        trinket: null
-      },
-      portrait: 'gen_human_rogue_m',
-      blurb: '反对旧征服，也不肯用逐走邻人作为新自由证明的工头。'
+      id: 'zhulin', name: '朱林', gender: 'm', race: 'human', subrace: 'yan', cls: 'ranger', subclass: 'ranger_falah',
+      abil: { str: 12, dex: 16, con: 14, int: 9, wis: 14, cha: 10 }, profs: ['survival', 'athletics', 'perception'],
+      equip: { weapon: 'longbow', armor: 'leather', offhand: null, trinket: null }, portrait: 'gen_human_rogue_m',
+      blurb: '烟州人，弓箭好手。天天坐在第七个刺客的通缉令下面吃面，逢人就说画得不像。',
     },
     maira: {
-      id: 'maira',
-      name: '迈拉',
-      gender: 'f',
-      race: 'elf',
-      subrace: 'sun_elf',
-      cls: 'bard',
-      subclass: 'bard_troubadour',
-      abil: {
-        str: 8,
-        dex: 16,
-        con: 13,
-        int: 12,
-        wis: 10,
-        cha: 16
-      },
-      profs: [
-        'persuasion',
-        'performance',
-        'insight'
-      ],
-      equip: {
-        weapon: 'rapier',
-        armor: 'leather',
-        offhand: null,
-        trinket: null
-      },
-      portrait: 'sun_elf_artist_f',
-      blurb: '往返东西两地的传令者，希望亲人不用变成人质才能支持彼此的选择。'
-    }
+      id: 'maira', name: '迈拉', gender: 'f', race: 'elf', subrace: 'sun_elf', cls: 'bard', subclass: 'bard_troubadour',
+      abil: { str: 8, dex: 16, con: 13, int: 12, wis: 10, cha: 16 }, profs: ['persuasion', 'performance', 'insight'],
+      equip: { weapon: 'rapier', armor: 'leather', offhand: null, trinket: null }, portrait: 'sun_elf_artist_f',
+      blurb: '宫廷信使，背着信筒跑东跑西，开口先哼两句。她想让仗赶快打完。',
+    },
+    dala: {
+      id: 'dala', name: '达拉', gender: 'f', race: 'human', subrace: 'raheni', cls: 'fighter', subclass: 'fighter_knight',
+      abil: { str: 16, dex: 10, con: 16, int: 9, wis: 13, cha: 12 }, profs: ['athletics', 'intimidation', 'insight'],
+      equip: { weapon: 'battleaxe', armor: 'chain_mail', offhand: 'shield', trinket: null }, portrait: 'gen_human_knight_f',
+      blurb: '死人营十九个死囚的头，五十来岁，管谁都叫小崽子。打断过一个精灵军官的鼻梁，判了死罪。',
+    },
+    elizar: {
+      id: 'elizar', name: '埃利扎尔', gender: 'm', race: 'elf', subrace: 'sun_elf', cls: 'barbarian',
+      subclass: 'barbarian_reaver', abil: { str: 18, dex: 12, con: 17, int: 8, wis: 7, cha: 12 },
+      profs: ['athletics', 'intimidation', 'perception'],
+      equip: { weapon: 'maul', armor: 'leather', offhand: null, trinket: null }, portrait: 'sun_elf_grand_captain',
+      blurb: '贾赫的大儿子，废太子，戴着铁面具在塔里关了四十五年。砸门、砸墙、砸人，都是他最拿手的。',
+    },
   },
   quests: {
-    q_main: {
-      title: '余日',
-      desc: '经历两次遇刺之间的改革与随后争权，决定自己的道路。',
-      stages: [
-        '处理第一次死讯中的出身事件。',
-        '参加巨港城改革与听诉。',
-        '建立跨城责任并追查私人宿卫。',
-        '在第二次死讯后保护居民与道路。',
-        '参加1140地方交接。',
-        '决定留下、西行、护路或任职。'
-      ],
-      doneText: '你完成了自己的选择，亲手保护的人与权利将继续影响后来的日子。'
+    q_amu: { title: '找到阿穆', desc: '诏书说弟弟阿穆开门放刺客，事后逃了。你要找到他，当面问清楚。', stages: ['每年冬至停灵殿都会捡到一封他的信。查清信从哪里来，人在哪里。'], doneText: '你找到他了。' },
+    q_twelve: {
+      title: '十二刀', desc: '刺客一共七个，一人一刀。你的衣服上有十九个洞。',
+      stages: ['多出来的十二刀，是贾赫的十二个亲将捅的。一个一个查清楚，是谁，为什么。', '瓦拉丹说了“捅完”，后面十个人就捅完了。让他们一个一个还。'], doneText: '十二个人，十二刀，都算过账了。',
     },
-    q_city: {
-      title: '谁能开口',
-      desc: '使新皇的接纳成为居民可以实际使用的权利。',
-      stages: [
-        '在会厅让当事人发言。',
-        '处理工钱、居留与旧征粮。',
-        '推动公开守卫与共同监督。'
-      ],
-      doneText: '公共会谈开始有了真正负责执行的人。'
+    q_day: { title: '第十个冬至', desc: '贾赫亲笔写的死人名单上有十四个名字，第十个冬至全得死。最后一个是你。', stages: ['1137年12月21日以前，攒够能赢他的本钱。'], doneText: '那一天过去了，你还活着。' },
+    q_k: {
+      title: '坐稳这把椅子', desc: '保住新皇贾埃雷尔，把兵权抢到自己手里。',
+      stages: ['把十二个将军一个一个踩下去，拿到虎符。', '兵权到手了。查清是谁在朝廷里拆你的台。', '朝廷丢了，从头再来。抢回将军、军旗和十九营。', '守住旭日殿，等他进门。', '你离开了朝廷，换了一条路走。'],
+      doneText: '那把椅子，现在没有人敢跟你抢。',
     },
-    q_compact: {
-      title: '不依靠一张椅子',
-      desc: '建立能够承担地方、粮仓与道路的共同关系。',
-      stages: [
-        '听取不同城市的具体条件。',
-        '决定是否支持共同授权。',
-        '在危机中保护能够接手的人。'
-      ],
-      doneText: '共同责任已经由具体的人接住。'
+    q_b: {
+      title: '三十七面旗', desc: '东洲三十七座城，每座城头都插着凤凰旗。全拔下来。',
+      stages: ['从巨港城三十六坊拔起。没有刀，先敲锅。', '守住三十六坊，等别的城跟上来。', '一座城一座城去叫人，还缺兵，缺船。', '过南桥，打进日升宫，扯掉最后一面。', '你离开了三十六坊，换了一条路走。'],
+      doneText: '城头干净了。',
     },
-    q_seran: {
-      title: '照令做过的事',
-      desc: '帮助瑟兰面对旧军令造成的损失。',
-      stages: [
-        '邀请他面对旧征粮问询。',
-        '保护证人与公开陈述。',
-        '拒绝用歉收掩盖真实责任。'
-      ],
-      doneText: '瑟兰承担了自己做过的事，村人得到不以改口为条件的补偿。'
+    q_h: {
+      title: '这条路归我', desc: '黄金大道上到处是逃难的人。占住这条路，让他们活着走到头。',
+      stages: ['开起第一间客栈，把两头收税的都打出去。', '守住石门关，关里有六千户人家。', '石门关烧了。把它抢回来，再凑四万人的车。', '把四万人送出石门关，把追兵关在门外。', '你离开了大道，换了一条路走。'],
+      doneText: '这条路上，没有人敢不问你就动刀。',
     },
-    q_vani: {
-      title: '缇娜的染坊',
-      desc: '保障缇娜自己决定经营、婚姻与住处。',
-      stages: [
-        '听取瓦妮与妹妹的情况。',
-        '阻止先夺产再听诉。',
-        '拒绝以家族看管换取归还财产。'
-      ],
-      doneText: '缇娜保住染坊，也能自己决定怎样生活。'
-    },
-    q_zhulin: {
-      title: '邻人的门',
-      desc: '不让自治变成集体驱逐的借口。',
-      stages: [
-        '与朱林认识工区的居民。',
-        '保护混居街免于袭击。',
-        '拒绝以临时迁出交换安静。'
-      ],
-      doneText: '街坊共同守住现有住户，不再用逐人证明自己的自由。'
-    },
-    q_maira: {
-      title: '两封家书',
-      desc: '让传令者与亲人自行选择去留。',
-      stages: [
-        '认识迈拉的两地亲属。',
-        '分开军籍与家属居留。',
-        '拒绝将伴侣扣作服役担保。'
-      ],
-      doneText: '迈拉与亲人能自己商量去留，不必拿自由抵在军令之下。'
-    },
-    q_rewrite: {
-      title: '共治之日',
-      desc: '在行刺前击败瓦拉丹并约束皇权与地方武力。',
-      stages: [
-        '集齐城军、代表与内廊准备。',
-        '进入会见室亲自制止统领。',
-        '落实皇帝与地方共同承担的安排。'
-      ],
-      doneText: '你亲手改变了1137年的刺杀与东部崩塌。'
-    }
+    q_gate: { title: '那杯酒', desc: '皇帝借衣服那夜赏了你一杯热酒，你睡了好几个时辰。', stages: ['查清酒里放了什么，你睡着的时候这扇门里进出过谁。'], doneText: '那杯酒，你还给他了。' },
+    q_court: { title: '再等一年', desc: '阿穆求你接他出宫，你回信叫他再等一年。', stages: ['把信带在身上。找到他，当面跟他说一声对不起。'], doneText: '你说了：不等了。' },
+    q_river: { title: '一百两金子', desc: '出事那夜，你把一个浑身是血的客人划出了天楼。他付了一百两。', stages: ['找出那个客人是谁，把钱砸回他脸上。'], doneText: '船钱退了。' },
   },
   chapters: [
+    { title: '序章 · 宫门', note: '1级。皇帝来借你的衣服。', scene: 'p_gate_01', if: "origin == 'gate'" },
+    { title: '序章 · 调解人', note: '1级。你的通缉令贴到了自己的会厅门口。', scene: 'p_court_01', if: "origin == 'court'" },
+    { title: '序章 · 船户', note: '1级。船舱里坐着一个浑身是血的客人。', scene: 'p_river_01', if: "origin == 'river'" },
     {
-      title: '宫门值守者',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'p_gate_01',
-      effects: [
-        'level 1',
-        'gold +150',
-        'flag jaher_dead'
-      ]
+      title: '第一幕 · 守棺材的人', note: '2级。脸上烙着字，在将军的寿宴上捡骨头。', scene: 'a1_01',
+      effects: ['level 2', { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] }, 'rest long'],
     },
     {
-      title: '巨港城调解人',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'p_court_01',
-      effects: [
-        'level 1',
-        'gold +150',
-        'flag jaher_dead'
-      ]
+      title: '第一幕 · 劈棺', note: '3级。第四个冬至，你夺过了鞭子。', scene: 'a1_18',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'world fear =7', 'world phoenix =15', 
+        'level 3',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        'companion +vani',
+        'companion +zhulin',
+        'companion +seran',
+        'flag seran_forgiven',
+        'companion +dala',
+        'flag twelve_known',
+        'rest long',
+      ],
     },
     {
-      title: '沿河船户',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'p_river_01',
-      effects: [
-        'level 1',
-        'gold +150',
-        'flag jaher_dead'
-      ]
-    },
-    {
-      title: '第一幕 · 谁能开口',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'a1_01',
-      effects: [
-        'level 2',
-        'gold +150',
-        'flag jaher_dead'
-      ]
-    },
-    {
-      title: '第二幕 · 宫门之内',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'a2_01',
-      effects: [
+      title: '第二幕 · 执刀', note: '4级。守夜的人当上了钦差，带着死人名单进日升宫。', scene: 'a2k_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
         'level 4',
-        'gold +150',
-        'flag jaher_dead',
-        {
-          if: '!party.seran && !flag.seran_left',
-          then: [
-            'companion +seran'
-          ]
-        },
-        {
-          if: '!party.vani && !flag.vani_left',
-          then: [
-            'companion +vani'
-          ]
-        },
-        {
-          if: '!party.zhulin && !flag.zhulin_left',
-          then: [
-            'companion +zhulin'
-          ]
-        }
-      ]
+        'flag clock_on',
+        'flag twelve_known',
+        'flag rt_k',
+        'flag loan_alive',
+        'unflag rt_b',
+        'unflag rt_h',
+        'unflag crossed',
+        { if: '!flag.seran_dead && !flag.seran_sworn && !flag.seran_exposed', then: ['flag seran_forgiven'] },
+        'companion +vani',
+        'companion -zhulin',
+        'companion +seran',
+        'companion +maira',
+        'companion +dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'rest long',
+      ],
     },
     {
-      title: '第三幕 · 没有同一个声音',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'a3_01',
-      effects: [
+      title: '第二幕 · 拔旗', note: '4级。三十六坊还没有一把刀，先拔海关塔那面旗。', scene: 'a2b_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
+        'level 4',
+        'flag clock_on',
+        'flag twelve_known',
+        'unflag rt_k',
+        'flag rt_b',
+        'flag hecheng_alive',
+        'unflag rt_h',
+        'unflag crossed',
+        { if: '!flag.seran_dead && !flag.seran_sworn && !flag.seran_exposed', then: ['flag seran_forgiven'] },
+        'companion -vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion -maira',
+        'companion -dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'rest long',
+      ],
+    },
+    {
+      title: '第二幕 · 大道', note: '4级。抬着棺材出西门，上黄金大道。', scene: 'a2h_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
+        'level 4',
+        'flag clock_on',
+        'flag twelve_known',
+        'unflag rt_k',
+        'unflag rt_b',
+        'flag rt_h',
+        'flag shi_alive',
+        'unflag crossed',
+        { if: '!flag.seran_dead && !flag.seran_sworn && !flag.seran_exposed', then: ['flag seran_forgiven'] },
+        'companion -vani',
+        'companion +zhulin',
+        'companion +seran',
+        'companion -maira',
+        'companion -dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'rest long',
+      ],
+    },
+    {
+      title: '第三幕 · 执刀', note: '6级。你跪在天楼的断头台上，从头开始翻盘。', scene: 'a3k_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =12', 
         'level 6',
-        'gold +150',
-        'flag jaher_dead',
-        'flag jaerel_dead',
-        {
-          if: '!party.seran && !flag.seran_left',
-          then: [
-            'companion +seran'
-          ]
-        },
-        {
-          if: '!party.vani && !flag.vani_left',
-          then: [
-            'companion +vani'
-          ]
-        },
-        {
-          if: '!party.zhulin && !flag.zhulin_left',
-          then: [
-            'companion +zhulin'
-          ]
-        },
-        {
-          if: '!party.maira && !flag.maira_left',
-          then: [
-            'companion +maira'
-          ]
-        }
-      ]
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'flag rt_k',
+        'flag loan_alive',
+        'unflag rt_b',
+        'unflag rt_h',
+        'unflag crossed',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+      ],
     },
     {
-      title: '终章 · 余下的日子',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'f_01',
-      effects: [
-        'level 8',
-        'gold +150',
-        'flag jaher_dead',
-        'flag jaerel_dead',
-        {
-          if: '!party.seran && !flag.seran_left',
-          then: [
-            'companion +seran'
-          ]
-        },
-        {
-          if: '!party.vani && !flag.vani_left',
-          then: [
-            'companion +vani'
-          ]
-        },
-        {
-          if: '!party.zhulin && !flag.zhulin_left',
-          then: [
-            'companion +zhulin'
-          ]
-        },
-        {
-          if: '!party.maira && !flag.maira_left',
-          then: [
-            'companion +maira'
-          ]
-        }
-      ]
+      title: '第三幕 · 拔旗', note: '6级。官兵挨家搜你，街坊替你顶。', scene: 'a3b_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =6', 
+        'level 6',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'flag rt_b',
+        'flag hecheng_alive',
+        'unflag rt_h',
+        'unflag crossed',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+      ],
     },
     {
-      title: '凡人改写 · 共治之日',
-      note: '章节进入补齐该时点的历史状态与等级，具体人物选择仍由玩家继续。',
-      scene: 'rw_01',
-      effects: [
-        'level 5',
-        'gold +150',
-        'flag jaher_dead',
-        'flag city_watch',
-        'flag local_mandate',
-        'flag inner_route',
-        'flag sayi_family_safe',
-        'flag rw_early',
-        {
-          if: '!party.seran && !flag.seran_left',
-          then: [
-            'companion +seran'
-          ]
-        },
-        {
-          if: '!party.vani && !flag.vani_left',
-          then: [
-            'companion +vani'
-          ]
-        },
-        {
-          if: '!party.zhulin && !flag.zhulin_left',
-          then: [
-            'companion +zhulin'
-          ]
-        },
-        {
-          if: '!party.maira && !flag.maira_left',
-          then: [
-            'companion +maira'
-          ]
-        }
-      ]
+      title: '第三幕 · 大道', note: '6级。石门关烧了，最后一间客栈还开着。', scene: 'a3h_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =12', 
+        'level 6',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'unflag rt_b',
+        'flag rt_h',
+        'flag shi_alive',
+        'unflag crossed',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+      ],
     },
     {
-      title: '神的改写 · 余日长明',
-      note: '仍需启用神格。新皇未死时进入1131早期神线，已有死亡记录时保留事实并进入1140晚期复生线。',
-      scene: 'gd_01',
-      effects: [
+      title: '终章 · 执刀', note: '10级。旭日殿，1137年冬至夜。', scene: 'f_k_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'flag rt_k',
+        'flag loan_alive',
+        'unflag rt_b',
+        'unflag rt_h',
+        'companion +vani',
+        'companion -zhulin',
+        'companion -seran',
+        'companion -maira',
+        'companion +dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+        'flag sun_paid',
+      ],
+    },
+    {
+      title: '终章 · 拔旗', note: '10级。1137年冬至早晨，再过一次南桥。', scene: 'f_b_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'world fear =14', 'world phoenix =2', 'world sun =3', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'flag rt_b',
+        'flag hecheng_alive',
+        'unflag rt_h',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion -dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag eliz_ours',
+        'flag b_varadan',
+        'flag b_key',
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+      ],
+    },
+    {
+      title: '终章 · 大道', note: '10级。1137年冬至，四万人出关，追兵到了。', scene: 'f_h_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'unflag rt_b',
+        'flag rt_h',
+        'flag shi_alive',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion +dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag coffin_back',
+        'flag h_kids',
+        'flag maira_back',
+      ],
+    },
+    {
+      title: '凡人改写 · 执刀', note: '10级。三个门槛都过了，约贾赫在冰面上打。', scene: 'rw_k_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'flag rt_k',
+        'flag loan_alive',
+        'unflag rt_b',
+        'unflag rt_h',
+        'companion +vani',
+        'companion -zhulin',
+        'companion -seran',
+        'companion -maira',
+        'companion +dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+        'flag sun_paid',
+        'flag k_ledger',
+        'flag k_legions',
+        'flag k_vow',
+        'flag last_known',
+        'world days =0',
+      ],
+    },
+    {
+      title: '凡人改写 · 拔旗', note: '10级。带着凤凰旗，打到杰西丝家门口去。', scene: 'rw_b_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'flag b_down', 'flag flag_done', 'world fear =14', 'world phoenix =0', 'world sun =0', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'flag rt_b',
+        'flag hecheng_alive',
+        'unflag rt_h',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion -dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag eliz_ours',
+        'flag b_varadan',
+        'flag b_key',
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+        'flag b_folk',
+        'flag b_army',
+        'flag b_letters',
+        'flag last_known',
+        'world days =0',
+      ],
+    },
+    {
+      title: '凡人改写 · 大道', note: '10级。三个门槛都过了，六千户走进军队里去领人。', scene: 'rw_h_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'unflag rt_b',
+        'flag rt_h',
+        'flag shi_alive',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion +dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag coffin_back',
+        'flag h_kids',
+        'flag maira_back',
+        'flag h_camps',
+        'flag h_names',
+        'flag h_lamps',
+        'flag last_known',
+        'world days =0',
+      ],
+    },
+    {
+      title: '神的改写 · 执刀', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_k_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'flag rt_k',
+        'flag loan_alive',
+        'unflag rt_b',
+        'unflag rt_h',
         'unflag gd_from_a1',
         'unflag gd_from_a2',
-        'unflag gd_from_a3',
         'unflag gd_from_f',
-        'level 5',
-        'gold +150',
-        'flag jaher_dead',
-        {
-          if: '!party.seran && !flag.seran_left',
-          then: [
-            'companion +seran'
-          ]
-        },
-        {
-          if: '!party.vani && !flag.vani_left',
-          then: [
-            'companion +vani'
-          ]
-        },
-        {
-          if: '!party.zhulin && !flag.zhulin_left',
-          then: [
-            'companion +zhulin'
-          ]
-        },
-        {
-          if: 'flag.jaerel_dead && !party.maira && !flag.maira_left',
-          then: [
-            'companion +maira'
-          ]
-        },
-        {
-          if: 'flag.jaerel_dead',
-          then: [
-            'flag gd_from_f'
-          ],
-          else: [
-            'flag gd_from_a1'
-          ]
-        }
-      ]
-    }
+        'flag gd_from_a3',
+        'world days =1',
+        'companion +vani',
+        'companion -zhulin',
+        'companion -seran',
+        'companion -maira',
+        'companion +dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+        'flag sun_paid',
+      ],
+    },
+    {
+      title: '神的改写 · 拔旗', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_b_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'world fear =14', 'world phoenix =2', 'world sun =3', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'flag rt_b',
+        'flag hecheng_alive',
+        'unflag rt_h',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_f',
+        'flag gd_from_a3',
+        'world days =1',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion -dala',
+        'companion +elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag eliz_ours',
+        'flag b_varadan',
+        'flag b_key',
+        { if: 'item.s1127_letters < 1', then: ['item +s1127_letters'] },
+      ],
+    },
+    {
+      title: '神的改写 · 大道', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_h_01',
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
+        'level 10',
+        'flag clock_on',
+        'flag twelve_known',
+        'flag kui_known',
+        'flag jaher_out',
+        'unflag rt_k',
+        'unflag rt_b',
+        'flag rt_h',
+        'flag shi_alive',
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_f',
+        'flag gd_from_a3',
+        'world days =1',
+        'companion +vani',
+        'companion +zhulin',
+        'companion -seran',
+        'companion +maira',
+        'companion +dala',
+        'companion -elizar',
+        { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
+        { if: 'item.s1127_whip < 1', then: ['item +s1127_whip'] },
+        { if: 'item.s1127_mask < 1', then: ['item +s1127_mask'] },
+        'flag coffin_back',
+        'flag h_kids',
+        'flag maira_back',
+      ],
+    },
   ],
   endings: {
-    home: {
-      title: '留下的人',
-      subtitle: '在帝国东部崩塌后守住共同生活',
+    second_death: {
+      title: '第二次死', subtitle: '你杀了他，史书记在十年前', art: 'load_12',
       text: [
-        '你留在巨港城，将最早的共同客舍扩成能接待失去住处者的地方。精灵木匠与本地工人一起修门，来者说明自己需要什么，不必先把整个家族的历史交出来受审。',
-        '帝国东部已经散开，地方权力仍会提出新的要求。你与居民共同保留听诉、值守与接应，知道一扇能开门的屋要靠很多人轮流承担，不能只靠你的名声。',
-        '清晨有人来问旧邻居是否还住在这里，你带他沿着修好的街道过去，敲门以前先说明自己是谁。'
+        '史书上写着，皇帝贾埃雷尔死在1137年冬至，凤凰帝国从此散了。它没写的是，贾赫也死在那一夜，死在你手里。',
+        '扔过你骨头的将军，都跪着叫过你大人。巨港城归你管，城外的兵也听你的。阿穆换了一口新棺材。皇帝那口空了出来，正好装贾赫，他十年前就该躺进去。',
+        { if: "origin == 'gate'", text: '自从那年喝了贾赫的热酒，睡过了头，你夜里再也没有睡踏实过。现在每天半夜，阿禾来敲三下你的窗户，喊一声：“都在，没少人。”你应一声，翻个身接着睡。' },
+        { if: "origin == 'court'", text: '阿穆替你藏起来的那道进宫文书，你在他当小厮时睡的铺盖里找着了，叠得小小的，沾着糖渣。你把它压在公堂的桌子上。有人写状子写哭了，你就等他哭完，当天给他判。' },
+        { if: "origin == 'river'", text: '你又做了一件棉袄，跟阿穆借走的那件一个颜色，挂在船舱里，谁冷谁穿。借出去四次，还回来四次。第五个人穿走就没有还，你又做了一件。' },
+        '满城的人都管你叫大人，只有坟地旁边放鹅的老太太不认得你。她问你来看谁，你说看弟弟。她说：“那你劝劝他，他那块地的草长得太高，我的鹅老在里面下蛋。”',
       ],
-      art: 'ev_anb_global_trade'
     },
-    road: {
-      title: '道路无冠',
-      subtitle: '让往来不只依靠同一面军旗',
+    sunrise: {
+      title: '日升', subtitle: '第二把椅子，一样高', art: 'load_11',
       text: [
-        '你沿黄金大道与相连河网继续工作，把修桥、救援与护路拆成各地能够承担的责任。沿途仍有新的国号，货物也仍会被征税，但永久独占整条路的要求不再容易被当成唯一办法。',
-        '车夫与船工知道怎样联系下一处可信的人，失去军籍的士兵能够在维护与护卫中重新谋生。你们没有恢复旧帝国全部威势，却让许多人不必因它崩塌便失去自己的生计。',
-        '下一段桥面要换木板，工人招手叫你来搭把手，你放下行李，与他们一同抬起梁木。'
+        '史书本来要写，贾埃雷尔死在1137年冬至，帝国跟着散了，东洲到处杀精灵。这三件事，一件也没有发生。',
+        '你拿一把斧子拦住了十万人，又在冰面上打赢了贾赫。他写的那张死人名单上有十四个人，从贾埃雷尔到你，过完那个冬至，都回家吃饭去了。',
+        '你从前是给皇帝擦棺材的罪奴，现在坐第二把椅子。理发的师傅每次都小声问，脸上那两个字要不要拿头发遮一遮。你每次都说，剪短点，热。',
+        { if: "origin == 'gate'", text: '阿穆那床蓝布被子，你收在柜子里，每年开春晒一次。那年冬至他把它盖在你身上，自己走了出去。有天夜里贾埃雷尔在你屋里批公文，趴着睡着了。你把被子抱出来，给他盖上，四个角都压好了。' },
+        { if: "origin == 'court'", text: '宫里分给你一座大宅子，你留了朝东的那间屋，摆上床，摆上两床被子。阿穆写过信叫你接他出来，你回了他四个字：再等一年。你跟管家说，这是我弟弟的屋子，天天擦，窗户开着。' },
+        { if: "origin == 'river'", text: '贾赫付的那一百两买了渡船，剩下一只空钱袋，你拿它装鱼食。有个坐船的老太太夸袋口的针脚细。你告诉她，那是养大你的沈公公缝的，他给你弟弟缝的衣服，也是这个针脚。' },
+        '第二年冬至，朝堂上两把椅子都空着。大臣们找了一上午，最后在混居街的面摊上找到了你和贾埃雷尔，两个人正在为谁付钱吵架。',
       ],
-      art: 'ev_anb_global_trade'
     },
-    west: {
-      title: '西行的承诺',
-      subtitle: '将东洲的教训带入仍有力量的新朝',
+    nineteenth: {
+      title: '第十九刀', subtitle: '他们说的贾赫是谁？', art: 'load_17', divine: true,
       text: [
-        '你带着愿意同行的人前往西方，进入杰西丝统治下仍有力量的凤凰政权。新职位给你工具与资源，也让你必须面对自己参与的命令将走进谁的家门。',
-        '东洲的十年没有被整理成只赞颂帝国的故事，你说明贾埃雷尔愿意接纳的努力，也说明私人武装与无法约束的权力怎样毁掉它。家属安置与退伍安排成为你任内不能轻易省掉的一部分。',
-        '第一份要求加快征用的公文送来时，你先叫来实际执行的人，请他把将要经过的村庄讲清楚。'
+        '你替阿穆挨了十九刀，把他从棺材里叫了起来。贾赫没有当上神，新皇帝没有死，帝国没有散，后来那几十年的仗也没有了。',
+        '死人回了家，麻烦不少。户籍册上早就把阿穆划掉了，管册子的小吏不肯改，说没有这个先例。阿穆趴到柜台上，朝他脸上哈了一口热气。小吏磨了墨，把名字写了回去。',
+        { if: "origin == 'gate'", text: '阿穆逢人就讲，那年冬至他给你盖被子，你打着呼噜翻了个身，把他的手压住了，他抽了好几次才抽出来。你说你不打呼噜。他当着一桌子人，从头到尾给你学了一遍。' },
+        { if: "origin == 'court'", text: '你问阿穆，召你进宫的那道文书，他当年为什么藏起来。他说送文书的公公手一直在抖，他一看就晓得不是好事。你问他自己怎么不跑。他低头找了半天筷子，说面坨了。' },
+        { if: "origin == 'river'", text: '那年他借走你的棉袄，现在还给你了。上面十九个洞是他自己补的，一个洞一种颜色。你穿着它撑船，老远就有人喊：“开染坊的，摆个渡！”' },
+        '你是天下最大的神。每天早上，你管的第一件事，是掀开弟弟的被子，叫他起来吃面。',
       ],
-      art: 'ev_anb_global_trade'
     },
-    council: {
-      title: '一城之责',
-      subtitle: '接受权力，也接受居民的追问',
+    phoenix_falls: {
+      title: '凤凰落地', subtitle: '最后一面旗，你亲手扯下来', art: 'load_32',
       text: [
-        '你接下地方会厅的职务，开始处理那些过去能够向别人提出、如今必须由自己回答的问题。粮仓、修桥与守卫都有人等着决定，你不能再只以旁观者的清醒要求所有人同时满意。',
-        '居民保留追问与替换负责人的办法，议事时也会有人指出你的判断有误。你让这种不舒服留在屋里，因为自己见过一个权力只肯听颂词时，门外会发生什么。',
-        '一名年轻工匠带着受伤的同伴来问补偿，守门人让他们直接进来，你放下手里的事，先听清事故在哪里发生。'
+        '凤凰旗在东洲挂了几十年。1137年12月21日，你爬上旗杆，亲手扯下了最后一面。贾赫也在那天死了，死在日升宫门前的台阶上。凤凰帝国到这一天为止。',
+        '三十七座城，从此自己管自己的门。巨港城的新钱不印皇帝的头，印了一口锅。外乡人拿到手，翻来覆去地看，问这是哪一家的家徽。卖菜的说：“我家的。”',
+        '日升宫空了两年，没有人肯搬进去住。第三年，嘴里只剩三颗牙的丁婆婆领着人进去种白菜，说那里太阳好。收下来的第一棵，她抱着送到了你家。',
+        { if: "origin == 'gate'", text: '三十七座城的城门上，都贴着你写的一张告示：1127年冬至，开门放刺客的人不是阿穆。雨淋坏了一张，看门的就自己再抄一张，抄了好多年，有的城抄错了字，意思没有错。' },
+        { if: "origin == 'court'", text: '阿穆那封信，你放进了他的棺材。背面你回的那四个字，“再等一年”，你一笔一笔刮掉了，把纸刮出一个洞。信上只剩下他写的那句：接我出去吧。' },
+        { if: "origin == 'river'", text: '有天夜里，一个蒙着脸的客人来坐船，说话客客气气，塞给你一只钱袋。你把灯举到他脸跟前，叫他摘了布，报上名字。他是给丈母娘送鸡蛋的，吓得打碎了三个。你赔了他六个。' },
+        '你回到家，隔壁的小孩趴在墙头上问：“扯旗的那个是不是你？”你说是。他说：“我家晾衣服的绳子断了，你爬得上去吗？”你爬上去，给他系好了。',
       ],
-      art: 'ev_anb_global_trade'
     },
-    mortal: {
-      title: '共治之日',
-      subtitle: '你让那扇宫门没有关上',
+    counter_march: {
+      title: '反征', subtitle: '十个月，打到她家门口', art: 'ev_surakes_sun_garden',
       text: [
-        '1137年12月21日，贾埃雷尔没有死在原本的行刺中。你在宫门内亲手击败瓦拉丹，拆掉私人军权的控制，并使皇帝与地方共同接受新的权力边界，原本接踵而来的东部全面崩塌没有发生。',
-        '十年后，许多城市已经更换过负责道路、粮仓与守卫的人，有些人在公开问询中失去职位，也有人因做得可靠继续被推举。精灵与本地居民仍会争论，却能要求同一套权力说明为何要进入自己的家。',
-        '三十年后，人们讲起那一夜，会讲城军为何没有被调走，代表为何没有离城，内廊又是怎样打开的，最后才讲你如何夺下统领的长枪。每一项准备都有人实际承担，胜利因此能被后来者学会。',
-        '贾埃雷尔活过原本的死亡，仍会有犯错与衰老的日子。你改变的世界不靠他永远正确，更不靠他永远不死。屋里的椅子能够换人，门外的人仍有权要求回答。'
+        '史书本来要写，1140年杰西丝在布勒瓦尔称帝，建起第二个凤凰帝国，带兵打回东洲。你比她先动身，走了一万里，把旗还到她手里。1140年，哪里都没有打仗。',
+        '从那以后，东边没有皇帝，西边也没有。给皇帝写诏书的先生们没了饭碗，改行替人写喜帖。有一张喜帖开头写的是“奉天承运”，新娘子觉得挺气派，照样发了。',
+        { if: "origin == 'gate'", text: '在布勒瓦尔的第一个晚上，你睡在陌生人家里，门没有闩，半夜也没有起来看。从贾赫那杯下了药的热酒算起，你十二年没有睡过这么长的一觉，醒来的时候，太阳都晒到脚了。' },
+        { if: "origin == 'court'", text: '阿穆那封信，你揣着走了一万里，又揣了回来。到了坟前，你把背面自己写的“再等一年”撕下来烧了，剩下的揣回怀里。你跟他说，路上看见一匹骆驼，长得特别像养大你们的沈公公。' },
+        { if: "origin == 'river'", text: '回来以后，你划着船去了一趟天楼的水门。那年冬至，你在这里等阿穆，等来了别人。你朝台阶上喊了一声：“上来，回家了。”喊完等了一会儿，把空船划了回去。' },
+        '你走了一万里，不要城，不要地，回家种瓜。第一年的瓜让隔壁的猪拱了，你追了它两条街，没有追上。',
       ],
-      art: 'ev_anb_global_trade'
     },
-    divine: {
-      title: '余日长明',
-      subtitle: '让生活不再押在一位君主的呼吸上',
+    phoenix_flown: {
+      title: '凤凰飞了', subtitle: '十万面白布，谁也说不出在替谁打仗', art: 'load_12', divine: true,
       text: [
-        '你亲自解除借继承、谋杀与自治之名夺权的武装，使城市与居民能够决定自己的归属。贾埃雷尔在世，旧帝国却没有原样恢复，他与地方掌权者都受实际的共同责任约束，任何一方都不能再用强征与集体逐人夺走他人的生活。',
-        {
-          if: '!flag.jaerel_dead && flag.gd_from_a1',
-          text: '你在1131年拆掉私人宿卫的控制与强制，后来原本会形成的内廊谋杀没有成形。贾埃雷尔活着参与共同安排，不必死一次才认识到，保护自己的力量也必须保护拒绝他的居民。你保住尚未失去的生命，也让新皇有足够时间学习怎样交出权力。'
-        },
-        {
-          if: '!flag.jaerel_dead && !flag.gd_from_a1',
-          text: '你在1137年的行刺发生以前解除私人武力，已经布置的伏手被直接制止，贾埃雷尔安全离开危险的会见安排。谋杀没有得逞，东部也没有因第二次失去皇帝而全面崩塌。新皇活着面对共同治理，获救不再成为恢复无限权力的借口。'
-        },
-        {
-          if: 'flag.jaerel_dead && flag.jaerel_restored',
-          text: '贾埃雷尔曾在1137年12月21日遇刺，你在后来介入的今日明确使他复生。死亡、悲痛与争权仍被所有人记得，受害者有权讲述自己经历过什么，你没有要求他们用失忆换取亲人重新活着。复生后的他承担新的责任，不能把自己不在时居民取得的权力重新收回。'
-        },
-        '十年、三十年以后，城市能够更换自己的负责者，道路由相连的地方共同维护，退伍者与留居者也能继续保有家。人们会争论新的问题，但不能再靠抬起一支私兵便让整个街区闭口。',
-        '很多年后，一个孩子在会厅问为什么皇帝也要回答普通人的问题，老人把当年的事讲给他听。他先记住的，是那天所有武器真的停下，人们真的回到自己能够选择的生活里。'
+        '史书本来要写，贾埃雷尔遇刺，军队一路抢着烧着往回走，天楼和北渡港又打了几十年。你把旗上的凤凰全放跑了，没有一个兵认得出该替谁打仗，这些事就都没有发生。',
+        '凤凰帝国的旗、皇帝和军队，一天之内都没了，没有死一个人。巨港城的裁缝铺排了半年的队，全是拿着军旗来改裤子的。',
+        { if: "origin == 'gate'", text: '有一年冬至，贾赫扫完街，站在你家门口。你端了一杯热酒出去。他想起那年是他端给你的，捧着杯子不敢喝，问你里面有没有药。你说：“你猜。”他还是喝了。' },
+        { if: "origin == 'court'", text: '宫里的旧箱子打开，全是没有人回的信。有阿穆写的，也有别的小太监写的，都在问什么时候能回家。你一封一封替他们送到，送了一个冬天。有个收信的已经当了爷爷，看完信，哭得像刚离开家。' },
+        { if: "origin == 'river'", text: '你把那一百两船钱退给了贾赫，叫他买扫帚。扫帚只要六个铜板，剩下的他不会花，就天天来坐你的船，一天坐两趟，坐了九年，还剩下大半袋。' },
+        '你是拔旗的神。东洲求你保佑的人不多，来问你晚上吃什么的人不少。',
       ],
-      art: 'load_10',
-      divine: true
-    }
+    },
+    two_gates: {
+      title: '两扇门', subtitle: '四万人，一个没关在外面', art: 'load_26',
+      text: [
+        '1137年冬至，贾埃雷尔死了，凤凰帝国散了，东洲到处杀精灵。你在那一天关上石门关，把贾赫和十万追兵关在门外，把几万个逃命的人送进了两座城。',
+        '史书记了死掉的人。活下来的这几万人，都认得给他们开门的是谁。每年冬至，他们往你的客栈送腌菜，送鞋垫，送活鹅，堆得门都推不开。提珊说再送就得多盖一间，后来真的盖了。',
+        { if: "origin == 'gate'", text: '当年皇帝的诏书上写着：阿穆开门，放进了刺客。你在客栈门口钉了一块板子，也写了一行字：阿穆的{m:哥|f:姐}开门，放进了四万人。' },
+        { if: "origin == 'court'", text: '阿穆在信里叫你接他出去，你让他再等一年，后来就接不到了。现在每年冬至前，你都套上空车，去两座城里接走不动的老人来过节，挨家挨户去背。车上总空着一个座位，放着一包糖。' },
+        { if: "origin == 'river'", text: '你船上多了一条规矩，不管客人给多少钱，先掀开油布看看盖着什么。有一次掀开，是两个私奔的孩子，吓得抱在一起。你把油布给他们盖好，一直送到了对岸。' },
+        '后来那些年，别处打得很凶，黄金大道上长满了草，只有你门前这一段没有长，天天有人踩。',
+      ],
+    },
+    one_banner: {
+      title: '一面旗', subtitle: '十万张弓，没有一张拉开', art: 'ev_elephants_and_peasants',
+      text: [
+        '史书本来要写，贾埃雷尔一死，东洲到处杀精灵，杀了一整个冬天。你带着六千个空着手的女人走进贾赫的军队，把她们的丈夫一个一个领了回来。十万张弓对着你们，没有一张拉开，那场屠杀也就没有发生。',
+        '贾赫把你弟弟的棺材背了三百里，背回了家。写兵书的先生来问他，这一仗是怎么输的。他想了三天，说：“对面开饭了。”先生不肯写，他就不许先生走。',
+        '黄金大道归你管。谁敢在弑君旗下面动手，用不着你出门，那六千个女人先到。她们现在不空手了，手里拿着擀面杖。',
+        { if: "origin == 'gate'", text: '到家后的第一个冬至，有人敲你的门，两重一轻。贾赫端着一杯热酒站在外面，说天冷，喝了。你看着他。他自己先喝了一大口，把剩下的半杯递给你。' },
+        { if: "origin == 'court'", text: '阿穆的信钉在客栈大堂的柱子上，正面是他写的“接我出去吧”，背面是你回的“再等一年”。来找你断案的人看完正面看背面，看完了都坐下来好好说，没有一个肯拖到第二天。' },
+        { if: "origin == 'river'", text: '有一年，贾赫拿着两个自己挣的铜板来坐你的船。你问他去哪里，他说不去哪里，就想正正经经付一次船钱。你把他划到对岸，又划了回来，找给他一个。' },
+        '客栈的狗生了五只小狗，提珊叫孩子们起名字。五只里有三只叫弑君。你在院子里喊一声，跑过来三只狗，外加一个伙计，问你什么事。',
+      ],
+    },
+    war_unarrived: {
+      title: '走不到的仗', subtitle: '每往前一步，刀重一倍', art: 'load_8', divine: true,
+      text: [
+        '史书本来要写，贾埃雷尔死后，东洲各国混战了几十年。你让想杀人的人拿不动刀。贾赫拖着他那把越来越重的剑，走到你面前就再也抬不起来了，那几十年的仗，一场也没有打成。',
+        '架还是要吵的。北边有两座城，为了一条河隔着水对骂了一年，骂出来的话各印了一本书，都卖得很好。后来两座城的人成亲，陪嫁里都要放一本。',
+        { if: "origin == 'gate'", text: '满天下的门都不用人守了，你还是改不了，每天夜里提着灯沿路走一趟。走到阿穆坟前，你跟他报一声：“没出事，睡吧。”再提着灯走回来。' },
+        { if: "origin == 'court'", text: '等你断案的队伍太长，有人背着铺盖来排。你不肯叫他们等，就自己沿着队伍往后走，边走边断，走到最后一个人面前，天刚好黑。那个人不告状，是来还你一把伞的。' },
+        { if: "origin == 'river'", text: '你的船装过一百两金子，装过盖着油布的皇帝，现在天天装花，船舱里全是蜜蜂。阿穆小时候偷蜂蜜，脸蜇得像个馒头，还跟你说不疼。你撑着船，想起来就笑。' },
+        '你是这条路上的神。过路的人不用磕头，把刀放下，进来吃面就行。',
+      ],
+    },
+    take_him_home: {
+      title: '带阿穆回家', subtitle: '面要宽的', art: 'ev_elephants_and_peasants',
+      text: [
+        '贾埃雷尔死了，凤凰帝国散了，史书上写了好几页，没有一页提到你。',
+        '你把弟弟从皇帝的棺材里抬了出来，带回了家。全天下的人都朝那口棺材磕过头，躺在里面的人爱吃宽面，这件事只有你一个人清楚。',
+        { if: "origin == 'gate'", text: '你从前守的是宫门，门里面的人不认得你。现在你守着一棵树，一口锅，一座坟。夜里你还是要起来两次，一次看看火灭了没有，一次看看他。' },
+        { if: "origin == 'court'", text: '你还是替人断是非，就在面锅旁边断，谁先吃完谁先说。断完不收钱，只问一句家里有没有人在等。有人等的，你连碗都不让他洗，催着他快走。' },
+        { if: "origin == 'river'", text: '有个冬至夜，一个客人拍着金子叫你开船，出一百两。你说今天不开。他加到二百两。你把锅盖盖上：“搬把龙椅来也不开。今天我陪我弟弟吃面。”' },
+        '小时候你们偷来的糖，藏在这棵树的树洞里。你每年往里面放一包，每年都有人拿走。村里的孩子一见你就捂着腮帮子跑，你每次都装作不晓得。',
+      ],
+    },
   },
   endingScenes: {
-    home: 'end_home',
-    road: 'end_road',
-    west: 'end_west',
-    council: 'end_council',
-    mortal: 'rw_end',
-    divine: 'gd_end'
+    second_death: 'end_second_death',
+    sunrise: 'rw_k_end',
+    nineteenth: 'gd_k_end',
+    phoenix_falls: 'end_phoenix_falls',
+    counter_march: 'rw_b_end',
+    phoenix_flown: 'gd_b_end',
+    two_gates: 'end_two_gates',
+    one_banner: 'rw_h_end',
+    war_unarrived: 'gd_h_end',
+    take_him_home: 'end_home',
   },
   epilogues: [
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.ending_home',
-      title: '十年后的住户街',
+      if: 'flag.fin_second_death', title: '管事的在堂上',
       text: [
-        '十年后，最早来求住处的孩子已经开始修屋。地方的旗号换过，客舍仍接待愿意共同守规矩的住户，不要求他们先替整个族群受审。'
-      ]
+        '1140年，西边来了个商人，问巨港城的皇帝在哪里。街上的人告诉他：“皇帝没有了。管事的在堂上，脸上有两个字的那个。你去排队。”',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.ending_road',
-      title: '二十年后的路',
+      if: 'flag.fin_second_death', title: '没有人来打的城',
       text: [
-        '二十年后，不同城市之间仍有税与争执，路务却能找到明确的负责者。你建立的联络让落水者与断桥前的车夫不必先问自己是否属于同一个王朝。'
-      ]
+        '帝国东边只剩下巨港城这一圈地。别的城打来打去，打了几十年，没有一支兵走到你城下。有个带兵的说了实话：“守城那个人杀过一个皇帝。我还不是皇帝呢。”',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.ending_west',
-      title: '西方官署里的旧事',
+      if: 'flag.fin_second_death', title: '三百七十四笔',
       text: [
-        '你在西方任职以后，将东洲的失败写进实际用兵与安置的讨论。新的皇权仍会要求扩张，你留下的条件不能保证永远不被挑战，却使参与命令的人必须回答家属与退伍者的问题。'
-      ]
+        '贾赫装成扫地的老葵，喝了十年酒，没有付过钱。全城的酒馆掌柜凑到一起算账，一共三百七十四笔。最后只好拿他那顶破毡帽抵了，现在还挂在南桥酒馆的墙上。',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.ending_council',
-      title: '能够撤换的椅子',
+      if: 'flag.fin_second_death && flag.jaerel_dead', title: '床下面的蜡烛',
       text: [
-        '后来有一次会谈否决了你的安排，你接受重议，也让负责者更换成为可以实际发生的事。城市没有因此失去所有秩序，年轻住户看见一把椅子换人以后，门仍可以打开。'
-      ]
+        '收拾贾埃雷尔的屋子，从床下面拖出来一箱蜡烛，够点四十年。箱盖里贴着一张条子，是写给你的：“要是用不完，你替我点。”你每天夜里拿一支，点在自己窗台上。',
+      ],
     },
     {
-      if: 'flag.rw_won',
-      title: '十年后的新皇',
+      if: 'flag.fin_second_death && (flag.k_gen_whip || flag.k_gen_carry || flag.k_gen_list)', title: '九个将军',
       text: [
-        '贾埃雷尔活过了原本的刺杀，继续面对地方拒绝他的某些安排。共同机构已经能够独立处理粮仓、道路与住户争议，他不用走进每一个院子，诺言才会有效。'
-      ]
+        { if: 'flag.k_gen_whip', text: '你抽过九个将军每人十九鞭。粮道将军一到阴天后背就疼，疼起来就给退伍的老兵多发一份粮。管账的来告状，你说：“让他疼。照发。”' },
+        { if: 'flag.k_gen_carry', text: '九个将军光着脚，在雪里给阿穆抬过棺材。水师将军冻掉了两个脚趾头，逢人就脱靴子：“看见没有？给阿穆抬棺材抬的。”他当了一辈子将军，就爱讲这一件。' },
+        { if: 'flag.k_gen_list', text: '弓营女将告老那天，来求你把她的名字从柱子上划掉。你把笔给了她。她举着笔站到天黑，又把笔还给你，自己走了。第二年冬至，她还是第一个到。' },
+      ],
     },
     {
-      if: 'flag.rw_won',
-      title: '三十年后的城市',
+      if: 'flag.fin_second_death', title: '添油的',
       text: [
-        '三十年后，不同城市更换过代表与守卫负责人。有人离职，有人被质问，也有人继续得到信任。权力变化不再必须从一场暗杀与一次仓促撤军开始。'
-      ]
+        '香灰总管贝洛斯给贾埃雷尔的坟添了三十年灯油，灯只灭过一次。那天刮大风，他举着蜡烛在坟旁边站了一夜，天亮来领罚。你叫他回去睡觉。',
+      ],
     },
     {
-      if: 'flag.rw_won',
-      title: '没有发生的崩塌',
+      if: 'flag.fin_sunrise', title: '两把椅子',
       text: [
-        '东部没有在1137年第二次失去皇帝后全面散入同样的争权。共同关系仍有松紧与变化，地方可以重新谈判，留居精灵与本地居民的生活却不再被一次宫门谋杀一并推翻。'
-      ]
+        '1140年，西边的使者来递国书，看见朝堂上两把椅子一样高，不知道该递给谁。他递给贾埃雷尔，贾埃雷尔推给你，你又推了回去。最后是小满接的，那年他管大印。',
+      ],
     },
     {
-      if: 'flag.rw_won',
-      title: '后来怎样讲那一夜',
+      if: 'flag.fin_sunrise', title: '混居街的喜酒',
       text: [
-        '人们讲起你，既讲最后如何夺枪，也讲城军、代表与萨依为何愿意承担准备。后来者能从中学会共同组织与亲自行动，胜利没有被写成只有偶然好运才会发生的传说。'
-      ]
+        '1137年冬天，混居街本来要被烧光。1200年，街口还是那棵树，有户人家办喜事，新郎是人，新娘是精灵。客人里没有一个听说过，这两种人从前不能坐一张桌子。',
+      ],
     },
     {
-      if: 'flag.gd_won',
-      title: '十年后的公开会厅',
+      if: 'flag.fin_sunrise', title: '贾赫后来怎么样',
       text: [
-        '十年后，皇帝与地方领袖都要回答居民提出的具体问题。你完整解除的强制没有借新名义回来，愿意合作的人能够在真实安全中讨论税、路与职责。'
-      ]
+        { if: 'flag.jaher_sweeps', text: '第十一年冬天，扫地的老头念完牌子去打水，打了水回来，没有低头看，就说了出来：“阿穆，十七岁。”那天他把院子扫了两遍。' },
+        { if: 'flag.jaher_given', text: '贾赫在塔里住了九年。有一天埃利扎尔去送饭，里面没有人骂他。他在门口坐到天黑，第二天叫人来，把那座塔的门全拆了。' },
+        { if: 'flag.jaher_killed', text: '海边那块木板让浪冲走过两次，都是街上的酒馆掌柜凑钱重新立的。他们说，人死了，酒钱还欠着，得有个地方去骂。' },
+        { if: '!flag.jaher_sweeps && !flag.jaher_given && !flag.jaher_killed', text: '贾赫死的那天，敲钟的老头不肯敲。他说十年前已经替这个人敲过了，一个人只管一次。' },
+      ],
     },
     {
-      if: 'flag.gd_won',
-      title: '三十年后的桥',
+      if: 'flag.fin_sunrise', title: '多出来的十九枚',
       text: [
-        '三十年后，桥由相连城市维护，工人能停下危险施工，也能向共同机构追问欠薪。你一次出手恢复的道路继续被使用，不需要你的神性每天重新证明。'
-      ]
+        '梅瑟隆就是当年喊着你的名字，捅了阿穆第九刀的那个将军。罚他数军饷，他数了二十年。死以前他托人送来一只布包，里面是十九枚铜板，说数到最后总是多出来这些，不知道该发给谁。',
+      ],
     },
     {
-      if: 'flag.gd_won',
-      title: '能够留居的后来者',
+      if: 'flag.fin_sunrise', title: '别躲',
       text: [
-        '新的孩子在混居街长大，有人选择远行，有人留下照看亲人。旧征服与刺杀仍在历史里，他们可以听见不同讲述，却不必用赶走邻人证明自己属于哪个故事。'
-      ]
+        '贾赫的小女儿杰西丝二十岁那年从西边写信来，问父亲那一剑要怎么躲。你回她两个字：别躲。她写了三页纸骂你，第二年自己带着剑来了，住了三个月，输了四十一场，走的时候学会了煮面。',
+      ],
     },
     {
-      if: 'flag.gd_won',
-      title: '胜利没有被收回',
+      if: 'flag.fin_sunrise', title: '合脚',
       text: [
-        '许多年后，有人问若你不再具有神性，已经赢得的一切是否会失效。公开会厅照常开门，复原的道路与住处仍在，居民用自己的生活回答：做成的事已经属于他们。'
-      ]
+        '脚疼了一辈子的沃尔津回到西边，开了一家鞋铺，只卖一种厚底鞋，招牌上写着：走一万里不疼。他带去过东洲的十万个兵，人人都来买了一双。',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.gd_from_a1 && !flag.jaerel_dead',
-      title: '1131年尚未失去的人',
+      if: 'flag.fin_sunrise', title: '改了一个词',
       text: [
-        '私人谋杀网络在完全布成以前就被你拆掉，贾埃雷尔活着走过本来危险的1137。人们记得你在1131年提前解除的强制，也记得改革终于不必等另一次死亡才往前走。'
-      ]
+        '六百年后，东洲的孩子还在背贾赫那首诗。原来那句是“再没有世界可以征服”，现在书上印的是“再没有世界需要征服”。先生说，是冰面上那一仗打完以后改的。',
+      ],
     },
     {
-      if: 'flag.gd_won && !flag.gd_from_a1 && !flag.jaerel_dead',
-      title: '没有响起的弩声',
+      if: 'flag.fin_nineteenth', title: '国书上的称呼',
       text: [
-        '你在行刺发生前解除伏手，新皇没有被谋杀。等待在外廊的人没有再一次收到父子相隔十年的死讯，而是看见掌权者活着承认自己必须受到约束。'
-      ]
+        '外国的使者问你算什么官，守门的小兵说：“那是阿穆的{m:哥|f:姐}。”使者照原样抄在了国书上。往后一百年，各国来信，开头写的都是这几个字。',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.jaerel_dead && flag.jaerel_restored',
-      title: '今日重新回来的生命',
+      if: 'flag.fin_nineteenth', title: '十八岁',
       text: [
-        '家属记得贾埃雷尔确曾死去，也记得你介入的今日使他复生。哀悼没有被说成误会，死后各自承担的选择仍有效，新皇先听完幸存者的经历，才参与新的日子。'
-      ]
+        '阿穆终于过了十八岁生日，吃了六碗面。扫地的老头送他一把新扫帚，说是给他拿来指人的。',
+        { if: '!flag.seran_dead', text: '捅过他第十九刀的瑟兰戴着一双新手套来了，伸出手给他握：“这次不凉了。”阿穆握了很久，问他能不能把另一只也给他暖暖。' },
+        { if: 'flag.seran_dead', text: '瑟兰的坟在城外。阿穆切了一块最大的寿糕，跑出去放在他坟上，回来的时候嘴角全是渣。你没有问剩了多少。' },
+      ],
     },
     {
-      if: 'flag.gd_won && is.immortal',
-      title: '长久以后再来',
+      if: 'flag.fin_nineteenth', title: '圆头刀',
       text: [
-        '很多年后你重回会厅，最初获救的孩子已经有了孙辈。你的面容或许未改，屋里的负责者却换了许多人，那些能够被普通人使用的权利仍在继续运作。'
-      ]
+        '阿穆什么都不怕，就是不能看见刀尖朝着他，一看见脸就白了。你们家的菜刀全磨成了圆头的。隔壁学了去，满城学了去，后来东洲家家的菜刀都是圆的，铁匠说这样切菜稳当。',
+      ],
     },
     {
-      if: 'flag.p_gate_god',
-      title: '木楼下的家',
+      if: 'flag.fin_nineteenth', title: '欠一刀，还一包',
       text: [
-        '那次火灾中被完整救出的一家人继续在街上生活，没有被谣言再次赶出旧木楼。孩子长大后还记得，那夜邻人一起扶住了梯子。'
-      ]
+        '瓦拉丹回西边以后，每年冬至给阿穆寄一包糖，附一张条子：欠一刀，还一包。寄到第六年，阿穆写信说牙疼，换点别的吧。第七年寄来的是牙粉。',
+      ],
     },
     {
-      if: 'flag.p_court_god',
-      title: '水闸旁的学徒',
+      if: 'flag.fin_nineteenth', title: '一首跑调的歌',
       text: [
-        '学徒活过水闸的险境，后来教新人如何检查绳轮。他知道是谁停住水流，也知道日常检修与允许工人说危险同样需要有人坚持。'
-      ]
+        '当兵的都回了家，路上没有抢过一粒米。他们一路唱着老葵从前扫地时哼的歌，跑调的。后来全东洲唱这首歌都跑那个调，唱准了，反倒有人说你唱错。',
+      ],
     },
     {
-      if: 'flag.p_river_god',
-      title: '重新系紧的船',
+      if: 'flag.fin_nineteenth', title: '杰西丝来看父亲',
       text: [
-        '老人和女孩继续使用被你托回的小舟，断绳的事没有将他们永远赶出河港。后来系绳时，邻居会先伸手帮忙，而不只站在岸上看。'
-      ]
+        '1140年，杰西丝没有在西边称帝。她走了一万里来看父亲，看见他在扫地，站了很久，抢过扫帚替他扫完了。阿穆背着手看了一圈，说她也没扫干净。',
+      ],
     },
     {
-      if: 'flag.f_god_homes',
-      title: '整条街重新亮灯',
+      if: 'flag.fin_nineteenth', title: '拉三次',
       text: [
-        '由你完整归还的住处一直属于原来的居民，逐户者的武器没有换一面旗就再次夺门。入夜后整条街都有灯，人们能在自己的家里安排明天。'
-      ]
+        '有一年冬至下大雪，贾赫在院子里摔了一跤，爬不起来。阿穆去拉他，拉了三次才拉动。老头坐在雪里问：“你怎么还拉我？”阿穆说：“你躺在这里，我怎么检查？”',
+      ],
     },
     {
-      if: 'flag.council_limits',
-      title: '权力有到期的时候',
+      if: 'flag.fin_nineteenth', title: '阿穆的门槛',
       text: [
-        '你坚持的复议与撤换安排后来真正被使用。执政者若想延长紧急权力，必须面对共同会厅，不能仅以自己宣布仍然紧急便继续发令。'
-      ]
+        '六百年后，旭日殿翻修过三次，嵌着断剑的那道门槛没有人敢换。来看的人排着队，跨过去的时候都要喊一声阿穆。喊错名字的，回去重新排。',
+      ],
     },
     {
-      if: 'flag.local_rights',
-      title: '地方也要回答',
+      if: 'flag.fin_phoenix_falls', title: '四十个凶手',
       text: [
-        '地方掌权者公开承认保护现有住户的责任，后来再有人提议集体逐人，居民能够提出已经共同承担的义务，要求掌权者首先回答。'
-      ]
+        '史官的册子上，有四十个人认了杀皇帝。每年冬至他们凑一桌，轮流讲自己是怎么动手的，一年比一年讲得险。你去过一次，刚说了句“那天我也在”，他们叫你去厨房帮忙端菜。',
+      ],
     },
     {
-      if: 'flag.neighbors_guarded',
-      title: '共同守过的一条街',
+      if: 'flag.fin_phoenix_falls', title: '收税的来了',
       text: [
-        '邻里曾共同值守的经验留下来，遇到新的恐惧时，人们先去找愿意一起听清事实的邻居。旧仇没有消失，新的家却不必每次都为它被拆掉。'
-      ]
+        '第二年，还是有个收凤凰税的官走到了三十六坊。他抬头看见旗杆是空的，站了一会儿，自己把账本撕了，在城里留下来卖豆腐。',
+      ],
     },
     {
-      if: 'flag.departure_choice',
-      title: '不再同时处理的两个名字',
+      if: 'flag.fin_phoenix_falls', title: '敲锅',
       text: [
-        '军籍与家属居留被分开之后，一些人退伍留居，一些人自愿西行。亲属不必因一个人的军令就全部交出自己的住处，去留能够重新被讨论。'
-      ]
+        '三十七座城没有了皇帝，各管各的，隔几年就要吵一次，有两次连刀都拿出来了。每次都有人跑到城头敲锅。听见锅响，别的城就得派人来，坐下把话说完才许走。',
+      ],
     },
     {
-      if: 'flag.handover_done',
-      title: '你不在时的门',
+      if: 'flag.fin_phoenix_falls', title: '没有地方埋',
       text: [
-        '你最后交接的事务有了接手的人，后来来求助者不必等你回来。每次普通的领粮、申诉与修屋，都继续使用你们先前建立的关系。'
-      ]
+        '贾赫的尸首，三十七座城没有一座肯收。苏缇最后点了头，把他埋在三十六坊外面的水沟旁边。丁婆婆在上面插了一把秃扫帚，说不用刻碑了，这样一看就晓得是谁。',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.deputy_caught && !flag.rw_won && !flag.gd_won',
-      title: '粮营的问询',
+      if: 'flag.fin_phoenix_falls', title: '最后一个皇帝',
       text: [
-        '被拘回的副官必须听完每一户的指认。村人追回了被他藏起的余粮，后来的卫队招募也要核问服役者是否参与过扣押，不再用一句奉命行事让全部责任落到无名士兵身上。'
-      ]
+        { if: 'flag.jaerel_gone', text: '海边有个卖盐的，客气得吓人，天一黑就点灯。有人说他长得像死掉的皇帝。他连连摆手：“不敢当，不敢当。听说那位死得很有骨气。”' },
+        { if: '!flag.jaerel_gone', text: '三十六坊的孩子玩打仗，谁都不肯扮皇帝。只有一个怕黑的孩子肯。他说旗杆下面埋着的那个皇帝也怕黑，可是他没有跑。' },
+      ],
     },
     {
-      if: 'flag.canon_done && flag.deputy_barred && !flag.deputy_caught && !flag.rw_won && !flag.gd_won',
-      title: '不能再用的军职',
+      if: 'flag.fin_phoenix_falls && flag.rt_b && !flag.crossed', title: '十七条巷子',
       text: [
-        '副官没有被拘回，撤职与禁用征发权的决定却传到了各村。他曾想投靠的新卫队拒绝收留，粮营家属后来遇见持旧令来索粮的人，能够请共同守卫直接逐走。尚未清偿的损失留在听诉中，失去的军权没有被悄悄还给他。'
-      ]
+        '三千人让贾埃雷尔劝回家的那天晚上，桥头只剩四十个人陪着你。后来官兵追了八个月，他们死了十七个。三十六坊有十七条巷子，改用了他们的名字。迈拉每天去送信，得把这十七个名字从头到尾喊一遍。',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.honsai_news',
-      title: '远地消息继续传来',
+      if: 'flag.fin_counter_march', title: '他们去干什么',
       text: [
-        '勒芒卡死后的争权还会带来新的消息与商旅变化，巨港城保留了接应与核实的办法，没有让每一则尚未确认的传闻都成为派兵夺粮的理由。'
-      ]
+        '东洲的史书有一章叫“反征”，写六万人扛着一面旗走了一万里，打下一座大城，没有要，又走了回来。学生总要问，那他们去干什么？先生说：“还旗。”',
+      ],
     },
     {
-      if: 'flag.canon_done && flag.jaerel_dead && !flag.rw_won && !flag.gd_won && flag.ending_west && flag.west_terms',
-      title: '带进任职的条件',
+      if: 'flag.fin_counter_march', title: '进门先报名字',
       text: [
-        '你西行前核清的家属与服役条件仍能被提出。使者的许诺不只留在一场告别里，后来愿意与你同行的人知道怎样为自己的生活追问实际责任。'
-      ]
+        '杰西丝的宫殿改成了学堂，门口的石头上刻着两种话，意思是一样的：进来先报你自己的名字，不用报你爹的。',
+      ],
     },
     {
-      if: 'party.seran && flag.seran_answered',
-      title: '瑟兰的后来',
+      if: 'flag.fin_counter_march', title: '第十九家客栈',
       text: [
-        '瑟兰继续教士兵先问命令将伤害谁，也保留面对旧征粮受害者的责任。他没有把一次公开承认当成已经获得所有人的原谅。'
-      ]
+        '往后每年开春，都有东洲的老头老太太沿着你走过的路，去西边看外孙。沙漠里的水边开了十九家客栈，第一家的掌柜，就是当年那个牵驴的老太太。她儿子死在外面，客栈里最好的那间房，一直空着，铺盖是新的。',
+      ],
     },
     {
-      if: 'flag.seran_left',
-      title: '瑟兰留下的地方',
+      if: 'flag.fin_counter_march', title: '杰西丝',
       text: [
-        '瑟兰在那次具体的决定后留在需要继续保护的人身边。后来你们各自生活，新的胜利没有假装当时的分歧与离别从未发生。'
-      ]
+        { if: 'flag.jexis_came', text: '杰西丝在你家隔壁住了三年，学会了煮面、排队和骂街。第四年她回布勒瓦尔修水闸去了，走的时候顺走了你的擀面杖。' },
+        { if: '!flag.jexis_came', text: '杰西丝修了一辈子水闸。她三十岁那年布勒瓦尔发大水，城里没有淹死一个人。有人要给她立像，她只提了一条：脸上的疤不许抹掉。' },
+      ],
     },
     {
-      if: 'party.vani && flag.vani_sister_free',
-      title: '瓦妮与染坊',
+      if: 'flag.fin_counter_march', title: '她父亲的碑',
       text: [
-        '缇娜继续自己经营染坊，瓦妮将当事人先发言的办法带到更多地方。姐妹仍会争论，却不必再由家族看管来定义彼此的安全。'
-      ]
+        '贾赫死在日升宫的台阶上，杰西丝派人来，把他的坟迁回了西边。石匠问碑上写哪个头衔，他有二十多个。她想了一夜，叫人刻的是：写过很多信，一次也没有问我吃饭没有。',
+      ],
     },
     {
-      if: 'flag.vani_left',
-      title: '瓦妮留下的地方',
+      if: 'flag.fin_counter_march', title: '瓦拉丹的院子',
       text: [
-        '瓦妮在那次具体的决定后留在需要继续保护的人身边。后来你们各自生活，新的胜利没有假装当时的分歧与离别从未发生。'
-      ]
+        '最先认出杀错人的那个将军瓦拉丹，在那户没有人的屋里住了下来，替那个死在外面的兵守着家。邻居的孩子管他叫爷爷，他教他们放羊，一次也没有教过刀。',
+      ],
     },
     {
-      if: 'party.zhulin && flag.zhulin_neighborhood',
-      title: '朱林守过的门',
+      if: 'flag.fin_phoenix_flown', title: '军旗布',
       text: [
-        '朱林回到工区，教新学徒修桥也教他们面对邻居。对旧征服的记忆留着，任何人都不能再轻易用它要求一整条街先失去家。'
-      ]
+        '那年冬天，东洲新生的孩子都裹着白军旗。这布扯不烂，有一块传了四代人，最后改成一只面口袋，还是没有破。',
+      ],
     },
     {
-      if: 'flag.zhulin_left',
-      title: '朱林留下的地方',
+      if: 'flag.fin_phoenix_flown', title: '三百亩葱',
       text: [
-        '朱林在那次具体的决定后留在需要继续保护的人身边。后来你们各自生活，新的胜利没有假装当时的分歧与离别从未发生。'
-      ]
+        '巨港城外的军营空了，邻国的老皇帝勒芒卡送来种子，里面种了三百亩葱。有过路的人问，从前守在这里的兵呢？拔葱的直起腰来：“我就是。”',
+      ],
     },
     {
-      if: 'party.maira && flag.maira_choice',
-      title: '迈拉的两封家书',
+      if: 'flag.fin_phoenix_flown', title: '十九年',
       text: [
-        '迈拉继续给两地亲人写信，去留由她与他们自己商量。她可以走很远，也可以回来，亲人的自由不再是另一份军令的担保。'
-      ]
+        { if: 'flag.amu_woke', text: '贾赫扫到第十九年冬至，阿穆把他的扫帚收走了：“够了，不用扫了。”第二天一早，街上又有扫地的声音。贾赫自己花钱买了一把新的，看见阿穆出来，往墙角一指：“那里我扫过了。”' },
+        { if: '!flag.amu_woke', text: '贾赫最后那个冬至走不动了，叫人拿椅子把他抬到阿穆的树下面。他念阿穆的名字，念到一半，气接不上了。树上那只小凤凰替他叫了一声。他点点头，说对，就是这个。' },
+      ],
     },
     {
-      if: 'flag.maira_left',
-      title: '迈拉留下的地方',
+      if: 'flag.fin_phoenix_flown', title: '一桌子的亲兄弟',
       text: [
-        '迈拉在那次具体的决定后留在需要继续保护的人身边。后来你们各自生活，新的胜利没有假装当时的分歧与离别从未发生。'
-      ]
+        '贾埃雷尔代写的和解信，一封收三文。他自己也写过一封，寄给让父亲锁在塔里很多年的埃利扎尔，改了十一遍。埃利扎尔拿着信找到码头上来，说字太小，叫他念。他念到第二行就念不下去了，埃利扎尔接过去，自己大声念完了。',
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_disarm',
-      title: '柱前的夺枪',
+      if: 'flag.fin_phoenix_flown', title: '杰西丝的旗',
       text: [
-        '人们记得你贴近长枪，把统领的武器夺到自己手里。城军随后接住兵器，胜利有看得见的动作，也有之后能够接手的责任。'
-      ]
+        '1140年，杰西丝在西边做了一面新的凤凰旗，准备称帝。当天夜里，旗上的凤凰飞走了。她追出去三里地，没有追上，坐在田埂上笑了很久。后来她养鸟，养得很好。',
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_engine',
-      title: '屏风倒下的时候',
+      if: 'flag.fin_phoenix_flown', title: '布不够分吗',
       text: [
-        '暗弩主索被你亲手切断，统领失去安排好的退路。后来检修内廊的人会讲起这次胜利，提醒同伴看清真正的危险怎样藏在普通设施里。'
-      ]
+        '六百年后，学堂里的孩子念到“军旗”两个字，问先生那是什么。先生说，就是一块布，从前的人为它打仗。孩子想了想：“布不够分吗？”',
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_command',
-      title: '被拒绝的私令',
+      if: 'flag.fin_two_gates', title: '门口的碗',
       text: [
-        '持盾者当众拒绝私人命令，你随即亲手夺枪制住统领。人们记住的是公开守约与行动相接的时刻，勇气不只属于最后站在屋中央的人。'
-      ]
+        '两百年后，阿兹卡雷和鸦老克林的街上，家家门口挂着一只空碗。外乡人问挂碗干什么，他们说，祖上是逃难来的，有人开了门，还给盛了一碗面。',
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_magic',
-      title: '定身之后的夺械',
+      if: 'flag.fin_two_gates', title: '关门外面',
       text: [
-        '你用确已掌握的定身术制住统领，再亲手拆开机关与夺枪。胜利不只靠法术的威力，也靠此前已经辨清的通路与能接住后果的人。'
-      ]
+        { if: '!flag.varadan_sent', text: '贾赫在关门外面扫了七年地。第八年开春，你打开小窗，没有人来接面。扫帚靠在门上，地扫得干干净净。你把那碗面放在了扫帚旁边。' },
+        { if: 'flag.varadan_sent', text: '瓦拉丹把贾赫埋在关门外面，自己在旁边搭了间棚子住下。每天早上他也扫门口的雪，扫完敲敲小窗要一碗面，每一碗都给钱。' },
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_service',
-      title: '留下接受质问',
+      if: 'flag.fin_two_gates && flag.varadan_dead', title: '瓦拉丹的马',
       text: [
-        '你继续参与共同事务，也接受居民像质问旧官员一样质问自己。能被问到不舒服的问题，成为你留下保护的一部分日常。'
-      ]
+        '瓦拉丹死在你手里，留下一匹老马。它不让别人碰，你只好自己给它牵了六年缰绳。每天天黑以前，它要走到关门那把刀旁边站一会儿，你就牵着它等，等它自己掉头。',
+      ],
     },
     {
-      if: 'flag.rw_won && flag.rw_roads',
-      title: '把职位交出去以后',
+      if: 'flag.fin_two_gates', title: '四十天',
       text: [
-        '你把职位交给接任者，沿各城检查道路与听诉是否真正可用。共同机构经得起你离开，正说明那夜的胜利没有只换来另一个不可替代的人。'
-      ]
+        '伊洛温守了一辈子阿兹卡雷。当年城里断过粮，她骗你说还够吃四十天。后来她的仓库里存着够七万人吃四年的粮。管账的说太多了，放着会坏。她说：“还会有人来敲门的。坏了你吃。”',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.gd_roads',
-      title: '接手神迹的工人',
+      if: 'flag.fin_two_gates', title: '柜台上的刀',
       text: [
-        '工人接过足够的工具与明确职责，维护由你完整恢复的道路。没有人需要把日常劳动说成神迹尚未完成，既得的胜利与之后的负责能够同时成立。'
-      ]
+        '当兵的路过石门关，都得先把刀押在柜台上，换一块竹牌，走的时候凭牌来取。有三拨人吃完面忘了取。那几把刀现在挂在厨房里，切葱很快。',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.gd_homes',
-      title: '回到能够谋生的街道',
+      if: 'flag.fin_one_banner', title: '活下来的人',
       text: [
-        '你优先帮助失去住处的人重新拥有工具与工作，街道开始响起做工的声音。家不是一次宣布归还便结束的地点，居民终于有能力继续留在那里。'
-      ]
+        '那年冬天本来该死的精灵，后来有人数过，有好几万。这几万人活了下来，开了铺子，生了孩子。其中一个当了先生，写了一本书，讲一个背棺材的皇帝。',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.gd_stay',
-      title: '一张留下的椅子',
+      if: 'flag.fin_one_banner', title: '弑君旗',
       text: [
-        '你留下与愿意留下的人生活，值夜、修屋与做饭仍由大家分担。神也能坐在一张普通的椅子上，不必让每一次相见都变成跪拜与请求。'
-      ]
+        '六百年后，黄金大道上每隔三十里还立着一面旗，上面写着“弑君”。外地人吓一跳，本地人说别怕，那两个字的意思是：这里不许打架。',
+      ],
     },
     {
-      if: 'flag.gd_won && flag.gd_travel',
-      title: '离开以后仍亮着灯',
+      if: 'flag.fin_one_banner', title: '爹教的话',
       text: [
-        '你告别客舍继续远行，屋里的灯照常亮着。居民知道怎样接手自己的日子，已恢复的生活没有因为你走出视线便再次失去保障。'
-      ]
+        '三万个老兵做了上门女婿。二十年以后，东洲有一半的孩子生起气来，骂的都是西边话。问跟谁学的，全说是爹。',
+      ],
     },
     {
-      if: 'flag.jaher_dead',
-      title: '没有复活的父亲',
+      if: 'flag.fin_one_banner', title: '她喊的那个名字',
       text: [
-        '贾赫始终已经在1127遇刺。后来关于帝国、改革与共同生活的争论，都在这个已经发生的事实之后继续，没人需要靠把第一次死亡抹掉才能建立自己的未来。'
-      ]
-    }
+        '瓦拉丹在老太太家挑了九年水。她临走那几天糊涂了，拉着他的手喊弟弟，那是她小时候走丢的弟弟。这个当了九十年亲卫统领的将军跪在床前，应了一声。她又喊，他又应，应到天亮。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '盖面缸的龙袍',
+      text: [
+        '贾埃雷尔在你的客栈住了一个冬天，屋里整夜点着灯。走的时候，他把龙袍落在了后院。你托人捎信问他还要不要，他回了一车灯油。提珊拿那件龙袍盖面缸，发出来的面特别软。',
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '一只羊',
+      text: [
+        '贾赫又活了十六年，每天早上念一遍阿穆，再念一遍伽延，一天也没有落下。',
+        { if: '!flag.jiayan_alive', text: '他死的那天，苏缇牵了一只羊来送他，站了一会儿，说：“行了，羊不用赔了。”' },
+        { if: 'flag.jiayan_alive', text: '他死的那天，伽延牵着羊来送他，羊把他坟上的草啃了个精光。苏缇在后面骂：“没有规矩！”骂完又说：“让它吃吧。”' },
+      ],
+    },
+    {
+      if: 'flag.fin_one_banner', title: '她来接父亲',
+      text: [
+        '1140年，杰西丝派人来东洲，接父亲回去当皇帝。来的人看见他在扫鸡粪，说认错人了，回去了。第二年她自己来了，在客栈里坐下，要了一碗面，问：“扫地的那个，脾气还大不大？”',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '开花的路',
+      text: [
+        '从那以后，黄金大道改了名，叫开花的路。春天走一趟，人人身上都是粉的。官差想板着脸收税，头上顶着花瓣，没有人怕他。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '沙漠里的花',
+      text: [
+        '1140年，杰西丝带着二十万人从西边打过来，走到沙漠里，刀一把比一把重。二十万人只好把刀插在沙子上，自己走回家。那片沙漠，现在年年开花。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived && (var.h_vow == 1 || var.h_vow == 2 || var.h_vow == 3)', title: '那四十个村子',
+      text: [
+        { if: 'var.h_vow == 1', text: '修了十一年房子的那个小兵，把老头的孙子养大了。孙子成亲那天，他坐在后面不肯上来，说自己是抢过你们家的人。新郎官过去把他背到了主桌上：“爹，坐这里。”' },
+        { if: 'var.h_vow == 2', text: '那间漏雨的新房，当兵的修了三十年，越修漏得越多。他媳妇拿盆接水，接成了习惯，有一年不漏了，她半夜醒了好几次，把他踢起来，叫他上去看看。' },
+        { if: 'var.h_vow == 3', text: '有一年冬天，一个女人顺着灯走进了空村子。她六岁那年让过路的商队捡走，只记得家里有张小床。添油的老兵看见她拿起那件小褂子，往自己身上比了比，手里的油洒了一地。' },
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '拔了二十一年',
+      text: [
+        '没耳朵的贾赫每年春天来拔一次刀，拔了二十一年。最后那年他没有拔，在花下面坐到太阳下山，摘了一朵，插在自己那顶破毡帽上。他问你好不好看。你说好看。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '三个国王',
+      text: [
+        '贾埃雷尔当皇帝当到头发全白，最怕开会。三个国王来找他评理，他就把他们领到你的面馆，自己躲到外面，坐在瓦拉丹那座刀桥上给孩子讲故事。天一黑他就叫人点灯，三个国王一吵完，也搬着凳子出来听。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '改行打锅',
+      text: [
+        '东洲的铁匠不打刀了，全改打锅。锅打得太多，卖不出去，谁家娶亲都要收到七八口。有个新娘子嫁过去一看，屋里没有床，全是锅。',
+      ],
+    },
+    {
+      if: 'flag.fin_war_unarrived', title: '花架子',
+      text: [
+        '六百年后，有个做学问的从路边挖出一根长矛，琢磨了半辈子，写了三本书，说这是古人搭的花架子。没有一个人反驳他。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '一碗八个铜板',
+      text: [
+        '面摊开了四十年，招牌换过两块，价钱没有涨过。外面打了几十年仗，走到这棵树下的兵，都先把刀靠在外面，再进来吃面。这是你定的规矩，没有一个人问过凭什么。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '借醋',
+      text: [
+        '有一天，两边正在打仗的兵坐到了一条长凳上，中间隔着一瓶醋。一个说，劳驾，递一下。另一个递了。吃完面，两个人各回各的营，第二天都跟将军说，对面没有人。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '空凳子',
+      text: [
+        '每年冬至，有张凳子不许别人坐。有个孩子问那是谁的位子。你说：“一个没耳朵的老头，叫贾赫。他年年问我弟弟叫什么，年年记不住。”孩子说：“我记住了。叫阿穆。”',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '第八刀',
+      text: [
+        '有一年，面摊上来了个说西边话的老头，当兵的都叫他瓦拉丹统领。他吃完面，在阿穆坟前站到天黑。第二天早上，拴马桩上多了一匹好马，马脖子上挂着块木牌，上面写着：第八刀是我。',
+      ],
+    },
+    {
+      if: 'flag.fin_take_him_home', title: '缺一颗门牙',
+      text: [
+        '那条街上的孩子没有一个见过阿穆，可是人人都说得出来：十七岁，缺一颗门牙，爱吃宽面，偷过一包糖。问他们怎么听来的，他们说，卖面的天天讲。',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_b && (flag.fin_second_death || flag.fin_sunrise || flag.fin_nineteenth)', title: '三十六坊的锅',
+      text: [
+        '你带着三十六坊的人扯过旗，后来自己住进了那座宫。丁婆婆提着一口锅来看你，守门的不让进，她就坐在台阶上敲锅，边敲边喊：“出来！让我看看你胖了没有！”',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_h && (flag.fin_second_death || flag.fin_sunrise || flag.fin_nineteenth)', title: '那间屋的租钱',
+      text: [
+        '你离开石门关那天，提珊说你的屋子给你留着，租钱照算。过了二十年，她带着账本找到宫里来，算盘打了一上午，最后收了你一碗面，临走又说面太淡，欠着。',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_k && (flag.fin_phoenix_falls || flag.fin_counter_march || flag.fin_phoenix_flown)', title: '十九营来看你',
+      text: [
+        '你从宫里走出来扯旗，十九营的老弟兄骂了你好几年。帝国没了以后，达拉领着他们找到你家门口，一人踹了你一脚。踹完十八脚，她问：“晚上吃什么？”',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_h && (flag.fin_phoenix_falls || flag.fin_counter_march || flag.fin_phoenix_flown)', title: '扣着的碗',
+      text: [
+        '你离开石门关那天，提珊把你的碗扣在了架子上，谁也不许用。过了好些年，你回去吃面。她把碗拿下来，吹掉上面的灰，给你盛满了，一个字没提你当年是怎么走的。',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_k && (flag.fin_two_gates || flag.fin_one_banner || flag.fin_war_unarrived)', title: '铺盖卷',
+      text: [
+        '你从宫里走的时候，什么都没有带。过了一年，小满背着你的铺盖卷找到了石门关，鞋都走烂了。他说：“大人，被子我晒过了。”说完自己先躺在上面，睡了一天一夜。',
+      ],
+    },
+    {
+      if: 'flag.crossed && flag.rt_b && (flag.fin_two_gates || flag.fin_one_banner || flag.fin_war_unarrived)', title: '另一只鞋',
+      text: [
+        '你离开三十六坊那天，有个寡妇追出来，把一只鞋扔在你背上，骂你走了就别回来。几年以后她到石门关做买卖，在你柜台前面红了半天脸，把另一只鞋也给了你。',
+      ],
+    },
+    {
+      title: '瓦妮',
+      text: [
+        { if: 'flag.vani_kept && !flag.rw_won && !flag.gd_won', text: '瓦妮是东洲第一个虎人大法官。她把自己签过的第一份假文书裱起来，挂在公堂正中，来告状的人都得先看一眼。' },
+        { if: '(flag.k_court_done || flag.fin_second_death) && !flag.vani_kept && !flag.rw_won && !flag.gd_won', text: '瓦妮还是判官。她见了你就站起来，叫一声“大人”，坐下接着吃饼。她再没叫过你的名字。' },
+        { if: '!flag.k_court_done && !flag.vani_kept && !flag.fin_second_death && !flag.rw_won && !flag.gd_won', text: '瓦妮把官帽还了，在妹妹缇娜的染坊隔壁租了一间屋，替人写状子。一张两文，管饭就免。' },
+        { if: 'flag.rw_won', text: '瓦妮判到第两千件案子那天，请全街吃饼。第一件案子她自己重新判了一遍，被告是她，罚俸十年。' },
+        { if: 'flag.gd_won', text: '瓦妮见过神以后，照样每天审偷鸡的。有人问她神长什么样，她说：“欠我三顿饭，没还。”' },
+      ],
+    },
+    {
+      title: '瑟兰',
+      text: [
+        { if: 'flag.seran_dead && flag.b_steps', text: '瑟兰死在日升宫的台阶上。抬他的人掰不开他的手，只好连刀一起埋了。' },
+        { if: 'flag.k_seran_went && !flag.b_steps', text: '瑟兰死在贾赫的大帐门口。他一个人去的，七个亲卫倒在他前面。你把他埋在阿穆旁边，他那个位置，刚好挡着风。' },
+        { if: 'flag.seran_dead && flag.seran_corridor && !flag.k_seran_went && !flag.b_steps', text: '瑟兰死在日升宫的长廊里，身上十一处刀伤。他说过他还差十一刀没还。' },
+        { if: 'flag.seran_dead && !flag.seran_corridor && !flag.b_steps', text: '瑟兰的坟在巨港城外，碑是朝廷立的，写着“殉职”。每年有人在碑前面放一把生锈的刀。' },
+        { if: '!flag.seran_dead && flag.seran_left && flag.fin_two_gates', text: '瑟兰让你赶走以后，再也没有回来过。每年开春，关外的山坡上会多出一棵新栽的树。你数过，有十八棵了。第十九棵栽下去那天，你提着一碗面，在树旁边等着。' },
+        { if: '!flag.seran_dead && !(flag.seran_left && flag.fin_two_gates)', text: '瑟兰找铁匠把当年捅第十九刀的那把刀打成了一把铲子，每年开春出去种树。种到第十九棵，他停了一天，又接着种。' },
+      ],
+    },
+    {
+      if: 'flag.zl_pact || flag.rt_k || flag.rt_b || flag.rt_h || flag.walked_away', title: '朱林',
+      text: [
+        { if: 'flag.zl_dead && !flag.fin_phoenix_flown', text: '朱林替你喝了那杯毒酒，坟上写着他自己的名字。苏缇叫人重新画了一张像贴在碑上，这次鼻子画对了。' },
+        { if: 'flag.zl_dead && flag.fin_phoenix_flown', text: '朱林替你喝了那杯毒酒，坟上写着他自己的名字，不写第七个刺客。苏缇每年给他烧一件棉袄，尺寸是照他量的。' },
+        { if: '!flag.zl_dead && flag.zl_saved', text: '朱林换过衣服，要替你去喝那杯毒酒，让你拦了下来。每年到了那一天，他都提一壶好酒来找你，先给自己倒，先喝一口，再给你倒：“没有毒。”' },
+        { if: '!flag.zl_dead && !flag.zl_saved', text: '第七个刺客朱林再也没有拿弓对着人。他那张通缉令传到后来，成了街上小孩学画画的样子，鼻子一年比一年画得大。' },
+      ],
+    },
+    {
+      if: 'flag.rt_k || flag.rt_b || flag.rt_h', title: '迈拉',
+      text: [
+        { if: 'flag.maira_love && (flag.maira_back || !flag.maira_sold) && (flag.fin_two_gates || flag.fin_one_banner || flag.fin_war_unarrived || flag.fin_take_him_home)', text: '迈拉把信筒挂在你们家的墙上，里面插着葱。她每天早上唱歌，唱得很好听，做饭很难吃。' },
+        { if: 'flag.maira_love && (flag.maira_back || !flag.maira_sold) && !(flag.fin_two_gates || flag.fin_one_banner || flag.fin_war_unarrived || flag.fin_take_him_home)', text: '迈拉还在外面送家书，一个月有二十天在路上。她每次回来，老远就在街口唱你们跳过舞的那支曲子。你在屋里听见了，先把锅架上，不让她做饭。' },
+        { if: 'flag.maira_sold && !flag.maira_back', text: '每年冬天你都会收到一封没有落款的信，里面只有一句话：对不起。字是迈拉的。' },
+        { if: 'flag.maira_free && !flag.maira_back && !flag.maira_love && !flag.maira_sold && !flag.fin_phoenix_falls && !flag.fin_counter_march && !flag.fin_phoenix_flown', text: '迈拉把信筒砸了，沿着黄金大道唱歌卖艺。有人出一百两请她送一封密信，她把那个人踹进了水沟。' },
+        { if: '!(flag.maira_love && (flag.maira_back || !flag.maira_sold)) && !(flag.maira_sold && !flag.maira_back) && !(flag.maira_free && !flag.maira_back && !flag.maira_love && !flag.maira_sold && !flag.fin_phoenix_falls && !flag.fin_counter_march && !flag.fin_phoenix_flown)', text: '迈拉还在送信，只送家书。信封口开着，她说看一眼里面写的是平安，她才肯跑。' },
+      ],
+    },
+    {
+      if: 'flag.eliz_ours || flag.k_dummy_done || flag.k_camp_done || flag.eliz_fed', title: '埃利扎尔',
+      text: [
+        { if: 'flag.eliz_ours || flag.k_dummy_done', text: '埃利扎尔不戴面具了。脸上全是铁刺扎的疤，小孩见了就哭。后来他学会了做鬼脸，小孩见了就笑。' },
+        { if: '!flag.eliz_ours && !flag.k_dummy_done && !flag.gd_won', text: '埃利扎尔又回了塔里，自己把门锁上，钥匙挂在门外面的钉子上。送饭的说，他现在会说谢谢了。' },
+        { if: '!flag.eliz_ours && !flag.k_dummy_done && flag.gd_won', text: '塔上的铁链断了，疯皇子埃利扎尔自己走了下来，走到海边，把铁面具扔进水里。他蹲在那里看自己的脸，看了一下午，说：“我以为更丑。”' },
+      ],
+    },
+    {
+      title: '达拉',
+      text: [
+        '达拉写好的十九封抚恤信，一封也没有寄。她拿来点火烤了一只羊。领过的棺材钱早就喝光了，讨债的上门，她说：“人没死，你叫我赔什么？”',
+      ],
+    },
+    {
+      title: '小满',
+      text: [
+        { if: 'flag.taught_xiaoman', text: '小满会写自己的名字了。你教过他半个“满”字，另外半个是他自己找人问来的。后来他教别人家的孩子认字，第一课也只教半个，说另一半你们自己去找，找着了记得牢。' },
+        { if: '!flag.taught_xiaoman && !flag.fin_take_him_home', text: '小满会写自己的名字了。他没有姓，自己挑了一个，一共三个字，写了整整一面墙。墙是别人家的，他又花了三天擦干净。' },
+        { if: '!flag.taught_xiaoman && flag.fin_take_him_home', text: '小满把名字写在你家墙上，写了整整一面。后来你刷过三次墙，每次都绕开那一块。他有了儿子，又带着儿子来，在旁边写了一个小的。' },
+      ],
+    },
+    {
+      title: '沈缄',
+      text: [
+        { if: 'flag.shen_forgiven && flag.shen_burned && !flag.gd_k_won', text: '沈缄的两只手让炭火烧坏了，穿不了针。每年他坐在旁边念，左一针，右一针，你照着缝。阿穆那件衣服的领口，你缝了三年，名字才不歪。' },
+        { if: 'flag.shen_forgiven && !(flag.shen_burned && !flag.gd_k_won)', text: '沈缄每年给阿穆做一件新衣服，领口的名字绣对了。做到第十一件，他眼睛花了，穿不上针，叫你替他穿。' },
+        { if: 'flag.shen_cast', text: '沈缄在城门外面替人补衣裳，一个补丁一文钱。你从他摊子前面走过，他低着头，手里的针停住了。' },
+        { if: 'flag.shen_dead', text: '收拾沈缄屋子的时候，你在他自己那件旧衣服的领口里面，找到了你的名字，绣得很小。' },
+        { if: '!flag.shen_forgiven && !flag.shen_cast && !flag.shen_dead && !flag.gd_k_won && !flag.amu_woke && flag.shen_father', text: '你叫过沈缄一声爹。他到老都把这件事挂在嘴上，见谁都说。有人问他，那孩子为什么叫你，他就不说了，低头去找他的针。' },
+        { if: '!flag.shen_forgiven && !flag.shen_cast && !flag.shen_dead && !flag.gd_k_won && !flag.amu_woke && !flag.shen_father', text: '沈缄告老那天，走到阿穆坟前坐下，把三十年用剩的线头全烧了。' },
+        { if: '!flag.shen_forgiven && !flag.shen_cast && !flag.shen_dead && (flag.gd_k_won || flag.amu_woke)', text: '沈缄看见阿穆活着站在门口，扑通跪下了。阿穆问他有没有糖。' },
+      ],
+    },
+    {
+      title: '苏缇和伽叶',
+      text: [
+        { if: 'flag.jiayan_alive && (flag.walked_away || flag.fin_second_death || flag.fin_one_banner || flag.fin_war_unarrived)', text: '儿子伽延活着回来了，苏缇把他那块墓碑搬回家压咸菜缸。碑上刻着：偷过一只羊。伽延每次来捞咸菜，都要跟客人解释半天。' },
+        { if: 'flag.jiayan_alive && !(flag.walked_away || flag.fin_second_death || flag.fin_one_banner || flag.fin_war_unarrived)', text: '每年开春，有个放羊的年轻人从下游来看苏缇，住三天就走。街坊问是谁，她说是远房侄子。那孩子长得跟她一模一样。' },
+        { if: '!flag.jiayan_alive && flag.suti_truth', text: '你对苏缇说过实话，她儿子伽延是白白给人顶了罪。墓碑是她自己刻的：偷过一只羊，没有杀过人。每年冬至，碑前都拴着一只羊，天黑了她再牵回去。' },
+        { if: '!flag.jiayan_alive && flag.suti_lied && !flag.suti_truth', text: '你哄苏缇说，她儿子死的时候一点没疼。她信了很多年。后来有一天她问你：“你那天是哄我的吧？”又说：“没事，我爱听。”' },
+        '苏缇的女儿伽叶当了城里的弓箭教头。每天黄昏她领着一群孩子从桥头跑到城门，三百步，后面没有人放箭。',
+        { if: 'flag.b_tied', text: '围城那年，你让人捆了去，把她从敌营里换了回来。捆你的那根绳子她留着，拿来拴书包。学生要是嫌累，她就把绳子拿出来晃一晃。' },
+      ],
+    },
+    {
+      title: '塔塔卡',
+      text: [
+        { if: '(flag.jaerel_dead && !flag.fin_two_gates) || (flag.walked_away && !flag.jaerel_gone)', text: '贾埃雷尔死后，塔塔卡把满手的戒指一个一个摘下来，换了三十条船，走了。她舱里那盏灯一夜一夜亮着，因为他怕黑。' },
+        { if: 'flag.fin_two_gates', text: '塔塔卡用三十条船把粮送进两座城，船钱一文没要。她在石门旁边住了下来，每天天黑去给贾埃雷尔点灯。有一年风大，灯吹灭了，她骂了他半夜，又给点上了。' },
+        { if: '!flag.jaerel_dead && !flag.fin_two_gates && !(flag.walked_away && !flag.jaerel_gone)', text: '塔塔卡还是一生气就摘戒指砸人。贾埃雷尔额头上一共有七个印子，他能说出每一个是哪年砸的。' },
+      ],
+    },
+    {
+      if: 'flag.jaerel_dead && !flag.rw_won && !flag.gd_won', title: '纳撒琳',
+      text: [
+        '史书说影卫纳撒琳后来成了神。她跟贾埃雷尔吵翻的时候说过，你去送死，我不看。他下葬那天夜里，她在坟前站到天亮，手里提着一盏灯。',
+      ],
+    },
+    {
+      title: '勒芒卡',
+      text: [
+        { if: '!flag.gd_b_won && !flag.gd_h_won', text: '1140年，白洪幸的老皇帝勒芒卡死在自己的葱地里，手里还攥着一把葱。他没有留下继承人，大臣们为那把椅子打了起来，把葱全踩坏了。' },
+        { if: 'flag.gd_b_won || flag.gd_h_won', text: '1140年，白洪幸的老皇帝勒芒卡死在自己的葱地里，手里还攥着一把葱。他没有留下继承人，大臣们想打也打不起来，吵了三天，先去把葱收了。' },
+        { if: 'flag.b_army', text: '死以前一个月，他派人来叫你，跟你摔了第二跤。他赢了。' },
+      ],
+    },
+    {
+      if: '!flag.rw_won && !flag.gd_won', title: '杰西丝',
+      text: [
+        '1140年，杰西丝在布勒瓦尔称帝，国号还叫凤凰。那年她二十岁。史书后来叫她“烧死的女皇”。',
+      ],
+    },
+    {
+      if: 'flag.fin_two_gates || flag.fin_one_banner', title: '提珊和亚尔',
+      text: [
+        '亚尔是从军营里跑出来的老兵，修了四十年客栈的门板，那扇门到现在还是关不严。提珊骂了他四十年。她走了以后，他一次也没有再修，冬天就坐在漏风的地方。',
+      ],
+    },
+    {
+      if: 'flag.fin_two_gates || flag.fin_one_banner', title: '阿福',
+      text: [
+        '阿福二十岁那年，戴着他爹的玉扳指，当上了石门关的弓手。上任第一天，他把靶子全转了个方向，背朝着大路，省得射着过路的人。',
+        { if: 'flag.h_burnt', text: '他爹的两只手到老也没有伸直过，那年客栈着火，是你把逃命的口子堵死的。他每年冬天来吃一碗面，拿不了筷子，要你喂。你喂了，他就吃完。' },
+      ],
+    },
+    {
+      if: '(flag.fin_two_gates || flag.fin_one_banner) && !flag.h_liang_dead', title: '铁匠老梁',
+      text: [
+        '铁匠老梁戒了赌。他说全靠提珊跟他打了一个赌，赌他戒不掉，押二十两。他赢了。提珊到现在没有给钱，他每个月去要一次，要不到，就在那里吃一顿。',
+      ],
+    },
+    {
+      if: 'flag.fam_rescued', title: '满周岁的那个孩子',
+      text: [
+        '落石口那天夜里，你从粮车里救出来两百户人家，有个女孩正好满周岁。她长大成亲，要给你写喜帖，不晓得你叫什么，就在红纸上画了一张脸。脸上那两个字，她写对了。',
+      ],
+    },
+    {
+      if: 'flag.fam_owed && (flag.fin_second_death || flag.fin_sunrise || flag.fin_nineteenth || flag.fin_phoenix_falls || flag.fin_counter_march)', title: '她没跑',
+      text: [
+        '落石口那天夜里，你收了瓦拉丹的钱，让粮车往西走了。车上有个女人托你给她男人捎话，说她没跑。左撇子老兵回到西边，她在码头上等着，闺女已经会跑了。他托人捎来一封信，只有两句：“她没跑。她说这句话早就叫你带给我了。”',
+      ],
+    },
+    {
+      if: 'flag.cook_saved', title: '白送的馒头',
+      text: [
+        '你替停灵殿的厨子挡过一刀，救下他一家五口。他在你家对门开了馒头铺，每天第一笼先端给你，回去站在街心大声喊：“我什么也没看见！这是白送的！”',
+      ],
+    },
+    {
+      if: 'flag.tower_done', title: '阿豆的牙',
+      text: [
+        '阿豆就是灯塔岛上那个假扮你弟弟的孩子，那年他为了五两银子，把自己的门牙卖了。后来他打鱼，成了家。儿子七岁掉了门牙，他抱着孩子坐船来找你：“你看看，像不像？”你看了很久，说像。',
+      ],
+    },
+    {
+      if: 'flag.b_soup && !flag.rt_k', title: '前四碗',
+      text: [
+        '围城那年，有个饿急了的年轻军官游过河来，趴在城墙下面喝了你四碗汤。后来他在榕津开了间汤铺，不管谁来，前四碗不要钱。他媳妇说，也不看看有几个人喝得下第五碗。',
+      ],
+    },
+    {
+      if: 'flag.fin_second_death || flag.fin_sunrise', title: '阿禾的衣服',
+      text: [
+        '阿禾十七岁那年，贾赫也想借他的衣服，叫他去替死，是你站在他那扇小门前面拦了下来。他守了四十年门，告老那天把号衣送来给你看，领口上“阿禾”两个字还在：“大人，一次也没有借出去过。”',
+      ],
+    },
+    {
+      if: 'flag.loan_alive', title: '洛安',
+      text: [
+        '洛安不当殿卫了，在巨港城弹棉花。当年你跪着挨鞭子，他偷偷往你背上塞棉花，塞了四年。他说手艺就是那时候练出来的。',
+      ],
+    },
+    {
+      if: 'flag.hecheng_alive', title: '何澄',
+      text: [
+        '盐贩子何澄娶了亲，喜酒请你坐上席，礼单上你的名字后面写着：免收。他说这不算盐账，盐账是盐账。第二天他来借钱，买了一头驴。',
+      ],
+    },
+    {
+      if: 'flag.shi_alive', title: '石奶奶',
+      text: [
+        '石奶奶是第一个当街叫你英雄的人。她的面摊又支起来了，豁口的大碗换了一只新的。她用不惯，自己拿石头磕了个口子。',
+      ],
+    },
+    {
+      if: '(flag.rt_k || flag.rt_b || flag.rt_h) && !(flag.loan_alive && flag.hecheng_alive && flag.shi_alive)', title: '南桥上的坟',
+      text: [
+        '南桥那一夜没有活下来的人，坟都在桥头。',
+        { if: '!flag.loan_alive', text: '殿卫洛安的坟上放着一团棉花。他替皇帝挡了一箭，那天他才十九岁。' },
+        { if: '!flag.hecheng_alive', text: '盐贩子何澄的坟上有人撒了一把盐。他欠你的那一船，你在账本上划掉了。' },
+        { if: '!flag.shi_alive', text: '面摊石奶奶的坟前摆着那只豁口大碗。她用菜刀割断了缆绳，自己没上船。' },
+      ],
+    },
+    {
+      title: '还活着的几个',
+      text: [
+        { if: 'flag.romi_freed', text: '掌旗兵罗米退了伍，回家养鸽子。他说这辈子不想再举任何东西。' },
+        '步军将军卡西尔再也没朝谁扔过骨头。落石口那条路塌过一次，他每年掏钱雇人去修。',
+        '刽子手老范把斧子卖了，改行杀猪。他逢人就说，这辈子有一个人，他砍了两次都没砍成。',
+        { if: '!flag.gk_sit && !flag.fin_second_death', text: '香灰总管贝洛斯的两只手心各留了一块疤，火炭烫的。你家冬天生炉子，他抢着来捧炭。' },
+      ],
+    },
+    {
+      if: '!flag.fin_phoenix_flown', title: '天楼',
+      text: [
+        { if: '!flag.rw_won && !flag.gd_won', text: '帝国散了以后，天楼自己立了国，跟北渡港打了几十年。两边都说自己打赢了，两边的船都沉在同一片海里。' },
+        { if: 'flag.rw_won || flag.gd_won', text: '天楼和北渡港没有打起来。两边的船在烟河口遇上，第一年互相骂，第二年互相借盐。' },
+      ],
+    },
+    {
+      if: 'is.god && !flag.gd_won', title: '街坊的神',
+      text: [
+        '你是神，这件事街坊慢慢都晓得了。他们求你的都是小事：找猫，退烧，把下雨的云往菜地那边挪一挪。有个小孩求你，明天别叫他背书。第二天，先生家的公鸡没有打鸣，先生睡到了中午。',
+      ],
+    },
+    {
+      if: 'is.immortal && flag.fin_nineteenth', title: '补了四百次的袜子',
+      text: [
+        '阿穆活到八十三岁，牙又掉光了。走以前，他把那双袜子还给你，说你留着穿。三百年过去了，那双袜子你补了四百多次，早就没有一根线是原来的，补丁还是歪的。',
+      ],
+    },
+    {
+      if: 'is.immortal && !flag.fin_sunrise && !flag.fin_nineteenth && !flag.fin_counter_march && !flag.fin_phoenix_flown', title: '一百年以后',
+      text: [
+        '一百年以后，认得你的人都不在了，你一点没有变。每年冬至你还是下两碗面，一碗放在阿穆坟前，一碗自己吃。你活了这么久，补袜子还是补得歪。',
+      ],
+    },
+    {
+      if: "origin == 'gate'", title: '那一夜是谁守门',
+      text: [
+        '天楼有一本册子，记着每天夜里谁守门。1127年冬至那一格，写的是你的名字。你把它划了，写上：阿穆，替岗。',
+        { if: 'flag.gd_k_won || flag.amu_woke', text: '阿穆看见了，拿过笔，在后面又添了一行：工钱没给。' },
+        { if: '!flag.gd_k_won && !flag.amu_woke', text: '后来新来的守卫第一天上岗，都要先把这一格念一遍。' },
+      ],
+    },
+    {
+      if: "origin == 'court'", title: '小板凳',
+      text: [
+        '会厅里有一条矮板凳，给跟着爹娘来打官司的孩子坐。阿穆小时候天天坐在那里等你收工，等一天，在板凳腿上划一道，划满了四条腿。',
+        { if: 'flag.gd_k_won || flag.amu_woke', text: '他回来以后又去坐过，膝盖都顶到下巴了，还是等到你收工，两个人一起回家。' },
+        { if: '!flag.gd_k_won && !flag.amu_woke', text: '木匠要给板凳上漆，你没有让他漆那四条腿。现在天一黑你就收工，后面还有人，就请到家里去断。' },
+      ],
+    },
+    {
+      if: "origin == 'river'", title: '水门的台阶',
+      text: [
+        '天楼水门的台阶下面，每天夜里都泊着一条空船，点着灯，船桨是现成的。这是你雇人放的，谁半夜要出来，跳上去就能走。',
+        { if: 'flag.gd_k_won || flag.amu_woke', text: '阿穆用过一次，为了去对岸吃一碗夜宵，忘了把船还回来，扣了他半个月的糖。' },
+        { if: '!flag.gd_k_won && !flag.amu_woke', text: '有一年夜里，船真的不见了。第三天有人把它划了回来，船舱里放着一篮鸡蛋。' },
+      ],
+    },
+    {
+      if: '!flag.gd_k_won && !flag.amu_woke', title: '袜子',
+      text: [
+        '阿穆的坟前，每年冬至都有人放袜子，有熟人放的，也有不认得的人放的。你把它们收起来，分给在桥下面过夜的孩子。有一双补得特别歪，你看了看，自己留下了。',
+      ],
+    },
+    {
+      if: "origin == 'gate'", title: '脸上的字 · 宫门',
+      text: [
+        '脸上那两个字一直没有掉。有个新来的守门小兵不识字，问你写的是什么。你说：“弑君。”他想了想，说：“那你进门得登记。”',
+      ],
+    },
+    {
+      if: "origin == 'court'", title: '脸上的字 · 调解人',
+      text: [
+        '两边吵得最凶的时候，你把头发撩起来，指一指脸上那两个字：“这个案子，当年也说是铁证如山。坐下，我慢慢问，今天问完。”',
+      ],
+    },
+    {
+      if: "origin == 'river'", title: '脸上的字 · 船户',
+      text: [
+        '你的船头画着跟脸上一样的两个字。河上的孩子不认得，管它叫“四君船”。过关卡的时候，没有人敢收它的税。',
+      ],
+    },
   ],
   flagNotes: {
-    a1_god_hostages: '第一幕家属院全部扣押者已被神力完整释放',
-    a2_god_family: '第二幕萨依等宿卫家属已被神力完整救出',
-    a3_god_granary: '第三幕粮仓与领粮者被神力完整保住',
-    camp_broken: '瓦拉丹留下的私人粮营已被拆散，无法再继续勒索村庄',
-    deputy_caught: '粮营副官已在1139年当场或1140年追索中被拘回，须接受家属与村民的公开问询',
-    deputy_fled: '粮营副官曾趁救人空隙逃走，沿河报信在终章兑现，之后归案也保留逃亡事实',
-    deputy_barred: '副官尚未归案时已被公开撤职并禁止征发，各村与卫队实际执行',
-    camp_claim_tested: '旧营仍可用的事实削弱了必须征地建私人营地的说法',
-    canon_done: '已完成四个正史生活结局之一',
-    city_watch: '城军已接受共同供给与公开守约，不再服从私人借饷的随意调动',
-    command_chain: '已追到钥匙船只与私人副官之间的实际传递关系',
-    council_limits: '地方紧急权力具有到期复议及可撤换的约束',
-    departure_choice: '军籍、退伍、居留与家属去留已被分开处理',
-    ending_council: '正史结局选择在地方会厅承担可被质问的权力',
-    ending_home: '正史结局选择留居巨港城守护共同住户',
-    ending_road: '正史结局选择经营共同道路与河运',
-    ending_west: '正史结局选择西行进入杰西丝政权任职',
-    f_god_homes: '终章整条被逐街区的住处被神力完整归还',
-    false_riot_seen: '已看见工区冒名袭击及宿卫装备线索',
-    false_search_seen: '已看见针对地方代表的假搜查与拦截',
-    forged_west: '冒用杰西丝名义的私令已被揭穿或保存供核实',
-    gd_from_a1: '神线于1131改革阶段进入，贾埃雷尔活着，完整行刺网络尚未成形',
-    gd_from_a2: '神线于1137行刺前进入，伏手已准备但新皇尚活',
-    gd_from_a3: '神线于1138进入，贾埃雷尔已死，地方与退军正在争权',
-    gd_from_f: '神线于1140交接进入，死亡与东部崩塌已发生',
-    gd_homes: '神胜后优先安置被夺家屋与工作的居民',
-    gd_roads: '神胜后优先让共同路务接手已经恢复的道路',
-    gd_stay: '神胜后选择留下参与日常生活',
-    gd_travel: '神胜后选择继续远行，地方自行接手',
-    gd_won: '玩家已完成全局决定性神迹，解除夺权武力、恢复生活并在需要时复生新皇',
-    grain_returned: '村庄已领回基本生活粮，家属不被军籍连坐',
-    granary_kept: '中央粮仓未被私兵夺去，居民仍能领粮',
-    handover_done: '未完成事务已交给实际愿意接手的人',
-    highway_kept: '西路桥已获得实际加固与持续维护安排',
-    homes_kept: '1140遭新卫队逐户的居民已保住或拿回住处',
-    honsai_news: '已核实勒芒卡1140死讯与尚未确定的争权消息',
-    hostages_seen: '已取得宿卫私人扣押家属的实际见证',
-    inner_route: '萨依与可信宿卫已将内廊侧门和换岗交给公开保护安排',
-    inquiry_open: '新皇已准许追查具体宿卫与借饷链条',
-    jaerel_dead: '贾埃雷尔已于1137年12月21日遇刺，晚入神线也不清除此已发生事实',
-    jaerel_restored: '玩家已在晚入神线的当前时刻明确复生贾埃雷尔，死亡记忆仍保留',
-    jaher_dead: '贾赫已于1127年12月21日遇刺，全部路线保留这一历史事实',
-    local_mandate: '各城已授权共同承担粮仓、道路与紧急治理，并承认对驻军的真实决定权',
-    local_rights: '地方掌权者承认保护全部现有住户',
-    maira_choice: '迈拉与伴侣不被人质担保限制，可自行决定去留',
-    maira_left: '玩家接受军方扣留伴侣后迈拉留守申诉，永久离队',
-    marriage_heard: '跨族伴侣已直接陈述自己希望保留的家庭与居留',
-    neighbors_guarded: '街区居民已有共同值守与通报的实际安排',
-    news_checked: '对勒芒卡称帝消息区分已确认事实与传闻',
-    p_boat_saved: '被剪断系绳的小舟与船上家属已回岸',
-    p_common_berth: '船户出身已找到各族乘客可共同下船的旧埠',
-    p_court_god: '在调解人序章停住水与绳轮救学徒的局部神迹',
-    p_gate_god: '在宫门序章完整救下木楼住户的局部神迹',
-    p_house_saved: '天楼失火木楼的一家三口已获救',
-    p_orders_known: '宫门出身已核实互相冲突的两道真实命令与作用对象',
-    p_private_pay: '已注意私人借饷正在形成不同于公开军令的指挥链',
-    p_river_god: '在船户序章托回小舟的局部神迹',
-    p_settlers_known: '船户已促使村庄听见留居木匠的实际工作与共同责任',
-    p_water_saved: '水闸里被绳轮困住的学徒已获救',
-    p_workers_paid: '调解人出身已使染坊工人领到具体欠薪或当日生活粮',
-    private_ranks_split: '私兵家属获退路，愿意退出者已离营',
-    promises_kept: '已生效的补偿与权利有接手者继续履行',
-    retreat_a1_03: '在军饷不能抢来战败或撤离后，实际由接应与撤救继续：达拉与清醒的士兵护住粮铺后门，你带住户离开持刀者，官署随后接管救济发放。',
-    retreat_a1_11: '在不准开口的证人战败或撤离后，实际由接应与撤救继续：公开城兵赶来接住证人，你们退到问询院里，私兵仍控制外面的部分街道。',
-    retreat_a1_18: '在试探公开守卫战败或撤离后，实际由接应与撤救继续：工人扑灭近处火势并救出住户，你们退回会厅，袭击者遗下的装备仍能供调查。',
-    retreat_a2_05: '在河道拦截战败或撤离后，实际由接应与撤救继续：共同船工从侧舷接走代表，你们带伤退到旧埠，部分货物仍被拦截者拿走。',
-    retreat_a2_11: '在染坊门口战败或撤离后，实际由接应与撤救继续：工人把缇娜和工资箱接进听诉室，你们守不住染坊门口，却保住当事人继续申诉的能力。',
-    retreat_a2_16: '在留居街的夜晚战败或撤离后，实际由接应与撤救继续：邻居将受威胁的家庭接到共同院里，你们退出窄街，留居问题仍将在下一场听诉中继续。',
-    retreat_a3_03: '在宫门外的夺粮者战败或撤离后，实际由接应与撤救继续：公开守卫从仓内接应，你们带住户退进后院，私兵没能夺走粮仓，外围摊棚却遭破坏。',
-    retreat_a3_08: '在自己称作总督的人战败或撤离后，实际由接应与撤救继续：工人借你们拖住骑手的空隙走出便道，共同守卫从坡后接应。人和工具获救，关卡仍需地方后续拆除。',
-    retreat_a3_16: '在结束一座私营战败或撤离后，公开守卫接走家属，私兵弃营，副官趁救人时逃走，去向由deputy_fled及终章追索分别记录',
-    retreat_f_02: '在新卫队的旧办法战败或撤离后，实际由接应与撤救继续：居民共同占住会厅，地方领袖不得不叫停逐户，已夺钥匙被交还。你们没有赢下街战，却保住住户回家的结果。',
-    retreat_p_court_05: '在会厅门外的刀战败或撤离后，实际由接应与撤救继续：朱林叫来工人隔开追兵，你带同伴脱离包围，会厅的裁决仍需继续争取执行。',
-    retreat_p_gate_03: '在借搜查之名战败或撤离后，实际由接应与撤救继续：邻居与公开巡逻兵赶来，你们保住掌柜和孩子，冒名者带走部分财物后逃散。',
-    retreat_p_river_04: '在桥边的旗战败或撤离后，实际由接应与撤救继续：老船工解开侧缆，带船与被威胁的船工转入支道，关卡收走了留在岸边的部分货物。',
-    road_workers_free: '南路被扣工人与工具已经获救',
-    roads_shared: '道路维修与永久独占已分开，共同维护开始',
-    rw_command: '凡人决战使盾兵拒绝私令再亲手夺枪获胜',
-    rw_disarm: '凡人决战以近身架枪夺械获胜',
-    rw_early: '凡人改写由冬季筹备入口开始，有时间连续落实至12月21日',
-    rw_engine: '凡人决战切断暗弩并亲手夺枪获胜',
-    rw_last: '凡人改写由12月21日宫门关闭前开始，需立即使用已经完成的准备',
-    rw_magic: '凡人决战用已会定身术制人再亲手拆弩夺枪获胜',
-    rw_mechanism: '已辨明内廊暗弩主索，决战可亲手拆解',
-    rw_range_read: '已看清统领长枪回收时的肩线与空隙',
-    rw_roads: '凡人胜后选择交出职位并检查共同道路',
-    rw_service: '凡人胜后选择留在共同治理中接受质问',
-    rw_won: '玩家在行刺前亲自击败瓦拉丹并救下贾埃雷尔',
-    safe_muster: '居民与公开守卫有明确安全集合处',
-    sayi_family_safe: '萨依家属已离开扣押，具有真实安全退路',
-    sayi_heard: '萨依已说明隐藏换岗与家属威胁',
-    seran_answered: '瑟兰公开承担旧军令责任且村人不必改口也能得到补偿',
-    seran_left: '玩家用歉收掩盖强征后瑟兰留在问询院，永久离队',
-    stopwork_right: '工人与官署已试行危险施工可先停止再共同复核的办法',
-    succession_verified: '已核对继承消息与当下命令，不凭名字交出仓库',
-    vani_left: '玩家接受家族扣留缇娜后瓦妮留下争取自由，永久离队',
-    vani_sister_free: '缇娜同时保住染坊与自行决定住处婚姻的自由',
-    warning_given: '贾埃雷尔已当面听过对私人指挥链的警告',
-    west_terms: '西行任职与家属安置的具体条件已经核问',
-    witness_entered: '旧征粮证人已经安全进入公开问询院',
-    zhulin_left: '玩家接受集体迁出后朱林陪住户离开，永久离队',
-    zhulin_neighborhood: '混居街现有住户获准留下，各方共同守门'
-  }
+    sip: '只抿了一口，看见两行脚印',
+    amu_shield: '替阿穆认了开门的罪',
+    jiayan_alive: '神救下了伽延，只有你和苏缇知道，她在人前照样说儿子死了',
+    p7_done: '第一个冬至的鞭子抽完了',
+    letter_close: '看细了阿穆的信，认得他写的“好”字',
+    kui_lesson: '跟老葵学会了怎么挨打',
+    read_to_him: '把阿穆的信念给棺材里的皇帝听过',
+    summons_lost: '召令被阿穆藏了',
+    crowd_tianlou: '天楼人喊过放人',
+    jr_wet: '贾埃雷尔掉进河里，你捞过他',
+    claimed_kill: '当街认下弑君',
+    named_loud: '当众报了第十四刀',
+    orik_down: '奥瑞克倒下了',
+    orik_tag: '拿了奥瑞克的腰牌',
+    zl_pact: '答应过朱林',
+    vani_slip: '听见瓦妮说“那孩子”',
+    cook_saved: '保下了作假证的厨子',
+    eliz_fed: '给疯皇子上过药',
+    suti_truth: '对苏缇说了实话：她儿子只偷了一只羊',
+    suti_lied: '哄苏缇说她儿子走的时候不疼',
+    twelve_known: '知道是十二将',
+    seran_dead: '瑟兰死了',
+    seran_sworn: '瑟兰留下替你守门',
+    seran_exposed: '瑟兰当着街坊认了第十九刀',
+    seran_forgiven: '你替瑟兰挡过了追兵',
+    taught_xiaoman: '教过小满写字',
+    fam_owed: '两百户人质你没有救，拿了钱和文书',
+    fam_rescued: '两百户人质救下来了',
+    whip3_done: '第三个冬至的鞭子抽完了',
+    tower_done: '认出灯塔里的阿穆是假的',
+    adou_here: '带着假阿穆阿豆回来，当面指认沈缄',
+    shen_key: '从沈缄手里拿到了停灵殿的钥匙',
+    shen_loud: '把沈缄吊在井口，满街都听见了',
+    shen_father: '叫过沈缄一声爹',
+    clock_on: '倒计时开始',
+    coffin_done: '棺材劈开了',
+    rt_k: '第二幕走执刀',
+    loan_alive: '殿卫洛安活着',
+    rt_paid: '付代价改的路',
+    rt_b: '第二幕走拔旗',
+    hecheng_alive: '盐贩子何澄活着',
+    rt_h: '第二幕走大道',
+    shi_alive: '面摊石奶奶活着',
+    walked_away: '走的是回家',
+    home_a1: '南桥那夜就回了家',
+    gd_from_a1: '神在南桥上喊了贾赫',
+    fin_take_him_home: '看过结局〈带阿穆回家〉',
+    last_known: '知道本来该死的是自己',
+    k_list_done: '名单念过了',
+    k_read_all: '十四个名字全喊给殿外的兵听了',
+    mes_ate: '梅瑟隆撕下自己的名字吞了',
+    k_doubt: '看出贾埃雷尔撒谎时脚尖朝着门',
+    kui_fished: '从江里捞过老葵',
+    romi_freed: '救下了掌旗兵罗米',
+    k_checked_hands: '查过三百双手，放过了老葵',
+    shen_burned: '沈缄的手被炭烧坏了，穿不了针',
+    k_burned_letter: '当众烧了第五封信',
+    k_bath_done: '澡堂刺客打退了',
+    k_killer_alive: '澡堂的刺客抓了活口',
+    k_var_bet: '和瓦拉丹打赌：谁的刀先架到贾赫脖子上，输的牵马',
+    k_camp_done: '拦住了停不下手的埃利扎尔',
+    k_vani_confessed: '瓦妮早就跟你招了假文书',
+    k_kui_drink: '和老葵在马棚喝过酒',
+    zl_owes: '劝朱林放下了刀，他欠你一条命',
+    kui_known: '知道老葵就是贾赫',
+    k_tent_done: '和老葵在帐篷里动过手',
+    k_told_kui: '告诉过全营老葵就是贾赫',
+    k_chase_done: '藏在信箱里没被搜出来',
+    maira_free: '放她走了',
+    k_court_done: '当堂驳倒了梅瑟隆',
+    vani_kept: '当众替瓦妮说话',
+    jaher_out: '贾赫公开现身',
+    nineteen_lost: '十九营跪了',
+    k_took_seal: '假跪，拿走了大将军印',
+    xm_half: '小满站起来一半，把刀推给了你',
+    corridor_done: '从长廊跑出来了',
+    seran_corridor: '瑟兰守了长廊',
+    crossed: '换过边',
+    home_a2: '第九个冬至那夜回的家',
+    gd_from_a2: '神在第九个冬至喊了贾赫',
+    k_dummy_done: '假人堆里躲过了刺客',
+    shen_forgiven: '饶了沈缄',
+    shen_cast: '赶走了沈缄',
+    shen_dead: '杀了沈缄',
+    k_ledger: '七个将军的画押在你手里',
+    k_banner_done: '三面军旗夺到手了',
+    k_legions: '三个军团倒了旗，跟着你',
+    nineteen_back: '十九营回来了',
+    sun_paid: '贾赫当街还过酒钱，执刀线的棺材也从这里回到你手里',
+    k_vow: '贾埃雷尔答应过你，他会活着',
+    k_shield: '答应替他挡第一剑',
+    k_eliz_word: '教过埃利扎尔回嘴：“我没问你。”',
+    k_two_names: '血衣领口绣上了阿穆的名字',
+    gd_from_a3: '神在前夜喊了贾赫',
+    home_f: '最后一仗以前回的家',
+    gd_from_f: '神在最后一仗里喊了贾赫',
+    f_k_beaten: '决斗打输了',
+    k_as_mortal: '神说好今晚不用神力，照凡人版往下走',
+    jd_one: '贾赫一刀毙命',
+    jaerel_dead: '贾埃雷尔死了',
+    jaher_dead: '贾赫死了',
+    jd_nineteen: '贾赫挨了十九刀',
+    jd_named: '贾赫念出了阿穆的名字才死',
+    fin_second_death: '看过结局〈第二次死〉',
+    k_saw_sword: '看出贾赫每一剑都先算好你往哪边躲',
+    k_ice_done: '冰面上又站起来了',
+    rw_won: '凡人改写了历史',
+    rw_k_won: '冰面上打赢了贾赫',
+    k_bell_done: '半夜的钟响完了，贾埃雷尔还活着',
+    jaher_sweeps: '贾赫留下扫地',
+    jaher_given: '贾赫交给了埃利扎尔',
+    jaher_killed: '你亲手杀了贾赫',
+    k_suti_judged: '贾埃雷尔由苏缇罚，每天早上去她铺子门口认错',
+    k_ten_lashes: '你当街抽了皇帝十下，一年一下',
+    fin_sunrise: '看过结局〈日升〉',
+    gd_won: '神改写了历史',
+    gd_k_won: '神挨完了十九刀',
+    gk_stand: '以后谁也跪不下去',
+    gk_burn: '龙椅劈了煮面',
+    gk_sit: '贝洛斯替你坐龙椅',
+    fin_nineteenth: '看过结局〈第十九刀〉',
+    b_paper: '贾埃雷尔把“永免盐税”写下来盖了印',
+    b_salt: '河滩变成了盐滩，三千人没有散',
+    b_pots: '三十六坊敲起了锅',
+    zl_spared: '苏缇饶了朱林',
+    zl_maimed: '朱林的手伤了',
+    b_damir: '水师将军达米尔败了',
+    b_told: '告诉了众人，老葵就是贾赫',
+    b_hid: '瞒着众人，说老葵偷钱跑了',
+    b_cows: '混进了弓营的牛圈',
+    b_soup: '给过饿兵汤，后来带队搜城的军官就是他',
+    b_tied: '把伽叶换下来了，自己被绑了',
+    gallows_done: '毒酒那一关过了',
+    zl_dead: '朱林替你死了',
+    zl_saved: '朱林没死成，被你拦住了',
+    b_folk: '三十七城肯听你的',
+    b_lead: '首领的旗你接了，苏缇给你当先锋',
+    b_army: '勒芒卡把兵借给了你',
+    b_varadan: '瓦拉丹带兵来投',
+    b_tataka: '答应给贾埃雷尔一条活路',
+    eliz_ours: '疯子站你这边',
+    b_elizdown: '埃利扎尔被打倒了',
+    b_stall: '贾赫在榕津开的价，你没有答应',
+    b_letters: '贾赫教剑的信册在你手里',
+    b_key: '宫门钥匙到手了，贾埃雷尔的影卫给的',
+    b_doc: '瓦妮写好了真的验尸文书，死者阿穆',
+    b_steps: '瑟兰先朝贾赫走了过去',
+    b_down: '贾赫倒在台阶上了',
+    flag_done: '旗杆下和贾埃雷尔的事了结了',
+    jaerel_gone: '假死，走了',
+    fin_phoenix_falls: '看过结局〈凤凰落地〉',
+    b_west300: '从火里背出了杰西丝扔下的三百个兵',
+    rw_b_won: '布勒瓦尔城门楼上打赢了杰西丝',
+    b_shield: '十一位将军的刀拦下来了',
+    crown_nails: '皇冠打成了钉子',
+    crown_vote: '布勒瓦尔的人自己选城主',
+    jexis_came: '杰西丝跟你回了东洲',
+    fin_counter_march: '看过结局〈反征〉',
+    gd_b_won: '神放走了凤凰',
+    b_banner: '三十七面白旗定下来了',
+    flag_blank: '三十七面白旗，什么也不画',
+    flag_patch: '第一面白旗中间缝了一块歪补丁',
+    amu_woke: '神把阿穆叫醒了',
+    fin_phoenix_flown: '看过结局〈凤凰飞了〉',
+    h04_b: '抢亲抢成了',
+    maira_love: '跳过那支舞',
+    maira_told: '早早告诉她阿穆是怎么死的，她就不卖关',
+    h07_b: '当面回了瓦拉丹的话',
+    h08_b: '拦住了瑟兰和瓦拉丹那一架',
+    seran_kept: '知道实情以后还是留下了瑟兰',
+    seran_left: '把瑟兰赶走了',
+    h_burnt: '火里没留口子，阿福他爹的两只手烧坏了',
+    h10_b: '查内鬼的那一夜，挑了一扇门守',
+    maira_sold: '她卖了关',
+    h_liang_dead: '铁匠老梁卖关被赶出去，死了，千斤闸由提珊修',
+    h_god_walls: '三千人前一夜就领进来了',
+    h12_b: '石门开了，瓦拉丹进来了',
+    h_opened: '石门是你亲手开的',
+    sword_broken: '你的剑被瓦拉丹打断了',
+    fort_burned: '石门关烧了',
+    h13_b: '老葵问的话，你答过了',
+    h31_b: '最后一间客栈里先动了手',
+    h_camps: '三个营跟了你',
+    h33_b: '瓦拉丹的老兵名册摆到桌上了',
+    v_bet: '和瓦拉丹打赌：贾赫叫不出阿穆的名字，石门关就还你',
+    h_names: '老兵名册在你手里',
+    h_lamps: '灭灯夜你守住了混居街',
+    h35_b: '夺下了瓦拉丹的刀',
+    varadan_branded: '烙回去了',
+    h36_b: '把藏在面车里的贾埃雷尔瞒过去了',
+    h_jaerel: '皇帝藏在你车上',
+    coffin_back: '棺材抬回来了',
+    maira_back: '让她进了门',
+    h38_b: '伊洛温肯开吊篮了',
+    h_kids: '两千个孩子先送进了阿兹卡雷',
+    h_rope: '试过千斤闸的绳子，一斧就断',
+    hf1_b: '挡住了第一拨前锋',
+    hf1_c: '贾埃雷尔朝他父亲走过去了',
+    jaher_shut: '贾赫被关在门外',
+    hf3_b: '在门槛上拦住了瓦拉丹',
+    varadan_dead: '杀了瓦拉丹',
+    varadan_sent: '叫瓦拉丹回去，把那一刀捅对',
+    fin_two_gates: '看过结局〈两扇门〉',
+    hr1_b: '混进敌营没被认出来',
+    hr4_b: '打赢了落单的贾赫',
+    rw_h_won: '十万人坐下了，贾赫只剩一个人',
+    hr5_b: '背棺材的贾赫摔倒过一次',
+    hr6_b: '井边那碗毒水查清了，是苏缇下的',
+    h08_c: '两张字条比过了，亚尔没让人吊死',
+    zl_unstrung: '苏缇剪断了朱林的弓弦',
+    zl_chores: '朱林留在苏缇家劈柴',
+    zl_back: '朱林劈完柴回来了',
+    suti_silent: '你拦了苏缇的剪刀，她不再跟你说话',
+    suti_judged: '苏缇自己跟贾赫算了账',
+    fin_one_banner: '看过结局〈一面旗〉',
+    gd_h_won: '神让这条路上打不成仗',
+    fin_war_unarrived: '看过结局〈走不到的仗〉',
+  },
 };

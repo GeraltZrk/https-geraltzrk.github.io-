@@ -88,7 +88,9 @@ export class App {
     this.scenario = scenario;
     this.engine = new Engine(this.db, scenario, state);
     this.engine.manualCompanions = !this.settings.autoCompanions;
+    this.lastTime = null;
     this.engine.on((type, data) => {
+      this.lastTime = null;
       if (type === 'enter' || data.fight) this.autosave();   // data.fight: the page after a battle, so closing the tab there does not undo it
       if (type === 'enter' && this.engine.state.phase === 'ending') this.recordEnding();
     });
@@ -108,6 +110,7 @@ export class App {
       }
       this.attach(scenario, state);
       this.engine.start();
+      this.lastTime = this.engine.recap().flatMap((g) => g.lines).slice(-3);   // '上回说到', until the player moves on
       this.show('play');
       return true;
     } catch (e) {

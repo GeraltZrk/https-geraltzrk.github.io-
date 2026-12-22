@@ -81,6 +81,22 @@ export class Engine {
     return this.view();
   }
 
+  /** The story so far in plain words: one line for every scene the player has left behind, oldest first, grouped by chapter. */
+  recap() {
+    const st = this.state;
+    const lines = this.scenario.recap || {};
+    const groups = [];
+    for (const id of Object.keys(st.visited)) {   // the keys keep the order of the first visits
+      const sc = (this.scenario.scenes || {})[id];
+      if (!sc) continue;
+      if (sc.chapter || !groups.length) groups.push({ chapter: sc.chapter || null, lines: [] });
+      if (id === st.scene && st.visited[id] === 1 && st.phase !== 'ending') continue;   // still on screen: its line would give it away
+      const text = lines[id] ? this.paragraphs(Array.isArray(lines[id]) ? lines[id] : [lines[id]]).map((p) => p.text).join('') : '';
+      if (text) groups[groups.length - 1].lines.push({ id, text });
+    }
+    return groups.filter((g) => g.lines.length);
+  }
+
   start() {
     if (!this.state.stats.startedAt) this.state.stats.startedAt = Date.now();
     if (this.state.phase === 'combat' && this.state.combat) return this.view();

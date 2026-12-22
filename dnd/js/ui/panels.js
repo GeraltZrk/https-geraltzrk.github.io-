@@ -181,7 +181,10 @@ function questTab(ctx) {
   const st = app.state;
   const defs = app.scenario.quests || {};
   const ids = Object.keys(st.quests).filter((id) => st.quests[id].stage > 0 || st.quests[id].done);
-  if (!ids.length) return h('p', { class: 'muted' }, '目前没有进行中的任务。');
+  const story = app.engine.recap();
+  const page = h('div');
+  if (story.length) page.appendChild(h('div', { class: 'section-title' }, '眼下的任务'));
+  if (!ids.length) page.appendChild(h('p', { class: 'muted' }, '目前没有进行中的任务。'));
   const box = h('div', { class: 'list' });
   const order = (q) => (q.done ? 2 : q.failed ? 3 : 1);
   ids.sort((a, b) => order(st.quests[a]) - order(st.quests[b]));
@@ -193,6 +196,19 @@ function questTab(ctx) {
       h('b', null, def.title, q.done ? h('span', { class: 'chip good', style: { marginLeft: '8px' } }, '完成') : q.failed ? h('span', { class: 'chip bad', style: { marginLeft: '8px' } }, '失败') : null),
       h('div', { class: 'd' }, q.done && def.doneText ? def.doneText : stageText || def.desc || ''))));
   }
+  page.appendChild(box);
+  if (story.length) page.appendChild(storySoFar(story));
+  return page;
+}
+
+/** 前情提要: a plain sentence per scene. Earlier chapters are folded, the present one is open. */
+function storySoFar(groups) {
+  const box = h('div', { class: 'recap' }, h('div', { class: 'section-title' }, '前情提要'));
+  groups.forEach((g, i) => {
+    const last = i === groups.length - 1;
+    box.appendChild(h('details', { class: 'fold', open: last }, h('summary', null, g.chapter || '开头'),
+      h('ol', { class: 'fold-body' }, g.lines.map((l) => h('li', null, rich(l.text))))));
+  });
   return box;
 }
 

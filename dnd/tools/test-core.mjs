@@ -337,4 +337,28 @@ b.hit('boss', 100); b.e.finishCombat(); assert.equal(saveProblem(b.st, lost), 's
 assert.ok(buildCharacter(db, { ...heroOf(old), equip: { weapon: 'no_such_item' } }).equip.weapon in db.items, 'lost gear is replaced by the starting gear');
 delete old.hero; const reborn = buildCharacter(db, heroOf(old));
 assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepEqual(reborn.abil, wz.abil); assert.equal(reborn.equip.weapon, 'staff');
+
+// --- the story so far
+{
+  const say = (text) => ({ text: [text], choices: [{ text: '走', goto: 'r2' }] });
+  const sc = { ...scenario, scenes: {
+    r1: { id: 'r1', chapter: '序章 · 桥', ...say('一') },
+    r2: { id: 'r2', text: ['二'], choices: [{ text: '放人', effects: ['flag spared'], goto: 'r3' }, { text: '杀', goto: 'r3' }] },
+    r3: { id: 'r3', chapter: '第一幕 · 城', text: ['三'], choices: [{ text: '走', goto: 'r4' }] },
+    r4: { id: 'r4', text: ['四'], ending: 'fin' } },
+  recap: { r1: '{pc}过了桥。', r2: [{ if: 'flag.spared', text: '你放了他。' }, { if: '!flag.spared', text: '你杀了他。' }], r3: '城门开了。', r4: '完了。' } };
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz }));
+  e.enter('r1'); assert.deepEqual(e.recap(), [], 'the scene on screen is not told in advance');
+  e.choose(0); if (e.state.phase === 'result') e.proceed();
+  assert.deepEqual(e.recap().map((g) => [g.chapter, g.lines.map((l) => l.text)]), [['序章 · 桥', [`${wz.name}过了桥。`]]]);
+  e.choose(0); if (e.state.phase === 'result') e.proceed();
+  const saved = new Engine(db, sc, importCode(exportCode(e.state)));
+  assert.deepEqual(saved.recap().map((g) => g.lines.map((l) => l.text)), [[`${wz.name}过了桥。`, '你放了他。']], 'the lines follow the choices and survive a save');
+  e.choose(0); if (e.state.phase === 'result') e.proceed();
+  assert.deepEqual(e.recap().map((g) => g.chapter), ['序章 · 桥', '第一幕 · 城']);
+  assert.equal(e.recap()[1].lines.at(-1).text, '完了。', 'an ending counts as told');
+  assert.deepEqual(new Engine(db, scenario, newGame(db, scenario, { originId: 'lorent', character: wz })).recap(), [], 'campaigns without lines have no story page');
+  const bad = validateScenario({ ...sc, recap: { nowhere: '没有这一场。', r1: '{没有}' } }, db);
+  assert.ok(bad.errors.some((x) => /recap nowhere: no such scene/.test(x)) && bad.errors.some((x) => /recap r1: unknown token/.test(x)) && bad.warnings.some((x) => /recap: 3 scene\(s\) without a line/.test(x)), `${bad.errors} ${bad.warnings}`);
+}
 console.log('ALL CORE TESTS PASSED');

@@ -1,3162 +1,694 @@
-// s1444 / meta.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1444《送神》剧本信息：引子、出身、阵营、同伴、任务、跳章、结局、后日谈。
 export const META = {
- "id": "s1444",
- "era": 1444,
- "title": "送神",
- "coin": "金冠",
- "startDate": "1444年奈拉月11日",
- "intro": [
-  "灰元 1444 年奈拉月十一日，午后。下卡斯托纳斯的旧集市旁，人类英雄科琳和兽人大酋长杜坎森在同一场战斗中身亡。战事告终，两具遗体还留在原地。",
-  "当晚，各营队长用两只酒桶架起一扇门板当桌子，争到半夜才定下一道军令：每营出一人，收殓这一仗里所有无人认领的死者，事毕为止。第一位要收的就是杜坎森。边区兵要把他悬首示众，他的儿子要接他回家，连死灵法师都来开过价了。",
-  "五个人扶着同一辆板车。来之前，你属于哪个营？"
- ],
- "tracks": [
-  {
-   "key": "embers",
-   "name": "兽人战火",
-   "desc": "杜坎森留下的氏族仍在东坎诺。数值越高，他们越可能重新集结开战。",
-   "start": 5,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "冷灰",
-    "余温",
-    "暗火",
-    "复燃",
-    "燎原"
-   ]
-  },
-  {
-   "key": "room",
-   "name": "绿皮处境",
-   "desc": "表示兽人和地精在东坎诺能否定居。数值越高，他们越容易在城里获得住处和承认。",
-   "start": 2,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "见绿就杀",
-    "墙根下面",
-    "划地而居",
-    "同街不同灶",
-    "一口锅里吃饭"
-   ]
-  },
-  {
-   "key": "unburied",
-   "name": "未葬遗骸",
-   "desc": "表示有多少死者尚未安葬，或被死灵法术驱使。数值越高，收尸队面前要办的事越多。",
-   "start": 3,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "入土为安",
-    "坟多野少",
-    "白骨露野",
-    "白骨有价",
-    "死人当差"
-   ]
-  },
-  {
-   "key": "peace",
-   "name": "帝国和平",
-   "desc": "表示九十五年紫丁香战争后的帝国和平还能维持多久。数值低，各方更接近重新开战。数值高，威克斯皇帝仍控制着局面。",
-   "start": 6,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "第五场紫丁香战争",
-    "各家磨刀",
-    "面和心不和",
-    "太平",
-    "威克斯说了算"
-   ]
-  },
-  {
-   "key": "word",
-   "name": "神王死讯",
-   "desc": "表示有多少人听过神王已死的消息。数值越高，消息传得越广。",
-   "start": 0,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "没人知道",
-    "几个人知道",
-    "神殿里在传",
-    "街上在传",
-    "天下皆知"
-   ]
-  },
-  {
-   "key": "scale",
-   "name": "神位归属",
-   "desc": "表示神位归属偏向谁。数值低，偏向神王长子阿德安。数值高，偏向战功卓著的科琳。",
-   "start": 0,
-   "min": -5,
-   "max": 5,
-   "labels": [
-    "长子当立",
-    "偏向阿德安",
-    "悬而未决",
-    "偏向科琳",
-    "剑上天"
-   ]
-  }
- ],
- "reputations": [
-  {
-   "key": "corintar",
-   "name": "科琳塔尔",
-   "desc": "科琳留下的人。如今蓝牙带兵，多米尼克立教，愚足管着耳目。",
-   "start": 0
-  },
-  {
-   "key": "companies",
-   "name": "冒险团",
-   "desc": "东坎诺的十几支冒险团，再加上山下那些打着探险队旗号的矮人。他们欠着饷，记着仇，不过账还是认的。",
-   "start": 0
-  },
-  {
-   "key": "league",
-   "name": "东坎诺旧贵族",
-   "desc": "伯爵联盟、马尔霍德，还有卡斯托纳斯的那些世家。这里的房子原本都是他们的。",
-   "start": 0
-  },
-  {
-   "key": "clans",
-   "name": "兽人氏族",
-   "desc": "留在地面上没走的兽人和地精。有想种地的，也有想再打一次的。",
-   "start": 0
-  },
-  {
-   "key": "throne",
-   "name": "帝国朝廷",
-   "desc": "皇帝、巴兹伍德，还有替威克斯当耳目的那些人。",
-   "start": 0
-  },
-  {
-   "key": "moon",
-   "name": "月党",
-   "desc": "达梅里亚的旧部。有流亡在外的，有装聋作哑的，也有手里还握着枪杆的。",
-   "start": 0
-  },
-  {
-   "key": "temples",
-   "name": "神殿",
-   "desc": "人类各位神的祭司，再算上挂在魔导院名下的编年史家。",
-   "start": 0
-  }
- ],
- "origins": [
-  {
-   "id": "corintar",
-   "name": "科琳的队伍",
-   "region": "东坎诺 · 卡斯托纳斯",
-   "flag": "B02",
-   "nationName": "科琳塔尔",
-   "blurb": "你跟着红发扈从科琳，从血腐阶梯一路打到卡斯托纳斯。今天她倒在你前方二十步的地方。上次她死去，三个时辰后又醒了过来，所以你们决定守着她。",
-   "tags": [
-    "信众",
-    "本地人",
-    "亲历者"
-   ],
-   "startScene": "p_corintar_01",
-   "start": {
-    "rep": {
-     "corintar": 2,
-     "clans": -1,
-     "temples": 1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "shield_strap": 1
-    },
-    "gold": 15
-   }
-  },
-  {
-   "id": "sons",
-   "name": "达梅里亚之子",
-   "region": "东坎诺 · 卡斯托纳斯",
-   "flag": "B07",
-   "nationName": "达梅里亚之子",
-   "blurb": "紫丁香战争里，达梅里亚一方输了。大公死在皇宫，少主罗吉尔躺进棺材装死，才逃出帝国。你们如今在东坎诺替别人收复失地，身后还挂着皇帝发的通缉令。",
-   "tags": [
-    "流亡者",
-    "月党",
-    "败军"
-   ],
-   "startScene": "p_sons_01",
-   "start": {
-    "rep": {
-     "moon": 2,
-     "throne": -2,
-     "companies": 1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "moon_badge": 1
-    },
-    "gold": 10
-   }
-  },
-  {
-   "id": "wex",
-   "name": "皇帝的差事",
-   "region": "东坎诺 · 卡斯托纳斯",
-   "flag": "A30",
-   "nationName": "威克斯",
-   "blurb": "你效力于紫丁香战争的赢家威克斯皇帝。替他管密探的巴兹伍德交给你一封信，命你私下清点卡斯托纳斯的城门，查清每一道门掌握在谁手里。清点完之后怎么办，信上没有写。",
-   "tags": [
-    "帝国",
-    "密探",
-    "胜者"
-   ],
-   "startScene": "p_wex_01",
-   "start": {
-    "rep": {
-     "throne": 2,
-     "moon": -2,
-     "league": 1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "bardswood_letter": 1
-    },
-    "gold": 30
-   }
-  },
-  {
-   "id": "grudge",
-   "name": "负怨者兵团",
-   "region": "东坎诺 · 卡斯托纳斯",
-   "flag": "H97",
-   "nationName": "负怨者兵团",
-   "blurb": "负怨者兵团替矮人追讨世仇，按件收费。你受派查验杜坎森的遗体。只有亲眼确认他死了，玛瑙之门那笔血债才销得掉。",
-   "tags": [
-    "矮人",
-    "债主",
-    "外人"
-   ],
-   "startScene": "p_grudge_01",
-   "start": {
-    "rep": {
-     "companies": 2,
-     "clans": -2
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "grudge_page": 1
-    },
-    "gold": 25
-   }
-  },
-  {
-   "id": "tide",
-   "name": "退潮的人",
-   "region": "东坎诺 · 卡斯托纳斯",
-   "flag": "B01",
-   "nationName": "绿潮",
-   "blurb": "过去二十年，你或随绿潮打仗，或被掳去做工。撤退号响时你没能出城。如今你困在人类阵地，手背的绿色印记让人一眼便认出你的来历。",
-   "tags": [
-    "兽人",
-    "败军",
-    "非人"
-   ],
-   "startScene": "p_tide_01",
-   "start": {
-    "rep": {
-     "clans": 2,
-     "companies": -2,
-     "corintar": -1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "chain_link": 1
-    },
-    "gold": 0
-   }
-  }
- ],
- "factions": [
-  {
-   "id": "heirs",
-   "name": "承嗣派",
-   "motto": "名分定了，刀才收得回去。",
-   "blurb": "血统、遗嘱、长子继承，都可以。你主张事先讲明谁来继位，免得上一任一死，众人就拔剑争位。",
-   "tags": [
-    "谱系",
-    "名分"
-   ],
-   "origins": [
-    "sons",
-    "wex",
-    "grudge",
-    "tide"
-   ],
-   "start": {
-    "rep": {
-     "league": 1,
-     "temples": 1
-    },
-    "world": {
-     "scale": -1
-    },
-    "flags": []
-   }
-  },
-  {
-   "id": "tried",
-   "name": "试炼派",
-   "motto": "谁扛得动，谁来扛。",
-   "blurb": "科琳曾是扈从，杜坎森连氏族都没有。你相信继承人得凭本领赢得位置，做不好也该退位。兽人称它为夺斗，卡斯塔诺人称它为试炼。",
-   "tags": [
-    "功劳",
-    "比试"
-   ],
-   "start": {
-    "rep": {
-     "corintar": 1,
-     "companies": 1
-    },
-    "world": {
-     "scale": 1
-    },
-    "flags": []
-   }
-  },
-  {
-   "id": "crownless",
-   "name": "无冕派",
-   "motto": "椅子空着，天也没塌。",
-   "blurb": "过去二十年，东坎诺的幸存者没有国王，也能开会、订约、安葬死者。你愿意让王位继续空着，大家有事坐下来商量。",
-   "tags": [
-    "立约",
-    "砸链子"
-   ],
-   "origins": [
-    "corintar",
-    "sons",
-    "grudge",
-    "tide"
-   ],
-   "start": {
-    "rep": {
-     "clans": 1,
-     "companies": 1
-    },
-    "world": {
-     "room": 1
-    },
-    "flags": []
-   }
-  }
- ],
- "premades": [
-  {
-   "id": "gicela",
-   "name": "东墙的吉塞拉",
-   "gender": "f",
-   "race": "human",
-   "subrace": "escanni",
-   "cls": "fighter",
-   "background": "soldier",
-   "abil": {
-    "str": 16,
-    "dex": 14,
-    "con": 14,
-    "int": 8,
-    "wis": 13,
-    "cha": 10
-   },
-   "profs": [
-    "perception",
-    "survival"
-   ],
-   "portrait": "gen_human_knight_f",
-   "blurb": "科琳故乡遭焚时，吉塞拉也在那个村子里。那年她才四岁。",
-   "bio": "1424 年东墙起火，有人把她塞进了一辆往西去的粪车。她是在阿巴兰的难民营里长大的，在那里学会了排队，也学会了抢饭。去年她跟着援军打了回来，路过自家的地，没认出来。",
-   "tags": [
-    "简单上手"
-   ],
-   "origins": [
-    "corintar"
-   ]
-  },
-  {
-   "id": "aucan",
-   "name": "奥坎·西尔·维尔西尔",
-   "gender": "m",
-   "race": "human",
-   "subrace": "escanni",
-   "cls": "bard",
-   "background": "noble",
-   "abil": {
-    "str": 9,
-    "dex": 15,
-    "con": 13,
-    "int": 10,
-    "wis": 13,
-    "cha": 15
-   },
-   "profs": [
-    "performance",
-    "insight",
-    "perception"
-   ],
-   "portrait": "gen_human_rogue_m",
-   "blurb": "在科琳身边，奥坎是最不引人注意的那一个。有人当着他的面，都能把他的名字叫错。",
-   "bio": "他是法拉内安的贵族子弟，样样都会一点，哪样都不出挑。家没了以后，他带着一营难民在维尔西尔的瓦砾堆里过日子。后来给科琳当过联络人、斥候和伙夫。他写的诗倒比他这个人有名。",
-   "tags": [
-    "正史人物"
-   ],
-   "origins": [
-    "corintar"
-   ]
-  },
-  {
-   "id": "ademar",
-   "name": "阿德玛·西纳·丹瓦尔",
-   "gender": "m",
-   "race": "human",
-   "subrace": "damerian",
-   "cls": "cleric",
-   "background": "squire",
-   "abil": {
-    "str": 13,
-    "dex": 11,
-    "con": 14,
-    "int": 9,
-    "wis": 15,
-    "cha": 13
-   },
-   "profs": [
-    "religion",
-    "medicine"
-   ],
-   "portrait": "gen_human_knight_m",
-   "blurb": "阿德玛是侍奉阿德安的随军祭司。有一次棺内没有遗体，他仍照规矩做完了整场葬礼。",
-   "bio": "1443 年少主罗吉尔要装死逃出帝国，棺材总得有个祭司来送。他一路念着悼词走过了阿巴兰，后面还跟着威克斯的兵。躺在棺材里的那位后来活得好好的，那场葬礼到底算不算数，他到现在也没想好。",
-   "tags": [
-    "治疗"
-   ],
-   "origins": [
-    "sons"
-   ]
-  },
-  {
-   "id": "cella",
-   "name": "瑟拉·塔克斯威克",
-   "gender": "f",
-   "race": "half_elf",
-   "cls": "sorcerer",
-   "background": "apprentice",
-   "abil": {
-    "str": 8,
-    "dex": 14,
-    "con": 14,
-    "int": 12,
-    "wis": 10,
-    "cha": 17
-   },
-   "profs": [
-    "deception",
-    "persuasion"
-   ],
-   "portrait": "sun_elf_court_mage_f",
-   "blurb": "瑟拉还没从西尔穆纳学院毕业。手里的魔杖是赊的，那枚戒指倒是刚从当铺赎回来的。",
-   "bio": "她父亲是个精灵，从来没露过面，只留给她一身不用学就会的法术。魔杖和戒指是学院教她使的。城破那年学院停了课，欠她的津贴到现在也没发。她跟着达梅里亚之子，为的就是讨回这笔钱。",
-   "tags": [
-    "施法"
-   ],
-   "origins": [
-    "sons"
-   ]
-  },
-  {
-   "id": "carsten",
-   "name": "哈德威克的卡斯滕",
-   "gender": "m",
-   "race": "human",
-   "subrace": "alenic",
-   "cls": "fighter",
-   "background": "soldier",
-   "abil": {
-    "str": 16,
-    "dex": 12,
-    "con": 15,
-    "int": 8,
-    "wis": 14,
-    "cha": 10
-   },
-   "profs": [
-    "perception",
-    "insight"
-   ],
-   "portrait": "gen_human_knight_m",
-   "blurb": "三卫出身的威克斯大剑手。去年进攻皇宫那一夜，他排在队尾。要是谁问起，他一律答“什么也没看见”。",
-   "bio": "1443 年攻打皇宫，他没轮上进王座厅，事后却被叫到花园里挖了一整夜的坑。上面交代他：你什么也没看见。这句话他照着说了一年，说得连自己都快信了。",
-   "tags": [
-    "简单上手"
-   ],
-   "origins": [
-    "wex"
-   ]
-  },
-  {
-   "id": "rosamond",
-   "name": "林伍德的罗莎蒙德",
-   "gender": "f",
-   "race": "human",
-   "subrace": "alenic",
-   "cls": "rogue",
-   "background": "scribe",
-   "abil": {
-    "str": 9,
-    "dex": 15,
-    "con": 11,
-    "int": 14,
-    "wis": 13,
-    "cha": 13
-   },
-   "profs": [
-    "deception",
-    "persuasion",
-    "sleight",
-    "perception"
-   ],
-   "portrait": "gen_human_rogue_f",
-   "blurb": "紫庭派来的公证人，负责清点战利品。必要的时候，连人也在清点之列。",
-   "bio": "她的本行，是别人分赃的时候坐在旁边记数，记完了让各方按手印。巴兹伍德看中了她两样，一是字写得小，二是嘴闭得紧。她看中这趟差事的只有一样，津贴是按天算的。",
-   "tags": [
-    "交涉"
-   ],
-   "origins": [
-    "wex"
-   ]
-  },
-  {
-   "id": "thora",
-   "name": "索拉·石账",
-   "gender": "f",
-   "race": "dwarf",
-   "subrace": "ruby_dwarf",
-   "cls": "cleric",
-   "background": "acolyte",
-   "abil": {
-    "str": 13,
-    "dex": 8,
-    "con": 16,
-    "int": 10,
-    "wis": 15,
-    "cha": 13
-   },
-   "profs": [
-    "history",
-    "medicine"
-   ],
-   "portrait": "dwarven_theologian_f",
-   "blurb": "索拉是负怨者兵团的祭司，管账，也当真喜欢这些账。吃饭时她也要把账本摊开，每顿念一页。",
-   "bio": "她供奉的是祖先，而祖先留下来的东西里面，就数账最多。兵团的账本归她背着，足有四十斤重，外面包着油布。她亲手划掉的账只有三笔，每划掉一笔，她就给欠债那家的后人写一封信，告诉他们两清了。",
-   "tags": [
-    "治疗"
-   ],
-   "origins": [
-    "grudge"
-   ]
-  },
-  {
-   "id": "pip",
-   "name": "皮普·枝下",
-   "gender": "m",
-   "race": "halfling",
-   "cls": "rogue",
-   "background": "criminal",
-   "abil": {
-    "str": 8,
-    "dex": 17,
-    "con": 12,
-    "int": 10,
-    "wis": 13,
-    "cha": 15
-   },
-   "profs": [
-    "sleight",
-    "acrobatics",
-    "perception",
-    "investigation"
-   ],
-   "portrait": "gnome_spymaster",
-   "blurb": "皮普是汤姆斯桥来的半身人。有人问起他的职业，他就请人看合同。上面写着“开锁的”。",
-   "bio": "地精挖的洞矮人钻不进去，兵团就照老规矩雇了个半身人。他家三代人都接这种活，传下来一套撬棍和一句话：先问清楚谁背你出来。干粮是他自己带的，带了很多。",
-   "tags": [
-    "潜行"
-   ],
-   "origins": [
-    "grudge"
-   ]
-  },
-  {
-   "id": "krug",
-   "name": "克鲁格·半吼",
-   "gender": "m",
-   "race": "orc",
-   "subrace": "green_orc",
-   "cls": "barbarian",
-   "background": "hunter",
-   "abil": {
-    "str": 17,
-    "dex": 13,
-    "con": 15,
-    "int": 8,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "athletics",
-    "intimidation"
-   ],
-   "portrait": "green_orc_grand_captain",
-   "blurb": "克鲁格是嗜血者氏族的狂战士。今天他吼到半截突然清醒，才发现撤退的族人已经走出了一整条街。",
-   "bio": "他十六岁那年独自猎了一头野猪，喝了血，从那以后一上阵就什么都不记得。今天午后也是这样。等他醒过来，斧子卡在一扇门上，满街说的全是人类的话。他的酋长死在三条街外。",
-   "tags": [
-    "简单上手"
-   ],
-   "origins": [
-    "tide"
-   ]
-  },
-  {
-   "id": "snik",
-   "name": "斯尼克·门把手",
-   "gender": "m",
-   "race": "goblin",
-   "cls": "wizard",
-   "background": "merchant",
-   "abil": {
-    "str": 8,
-    "dex": 16,
-    "con": 13,
-    "int": 16,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "arcana",
-    "history"
-   ],
-   "portrait": "exodus_goblin_court_mage",
-   "blurb": "斯尼克曾给书贩跑腿。这个洞穴地精认得的通用语文字，比多数骑士都多。",
-   "bio": "兽人抢来的书没人要，地精书贩子就论斤收。他替东家跑了八年腿，一路上把货翻了个遍，照着一本缺页的课本学会了三样小法术。今天奴工的链子断了。他第一件事就是回去找那本书。",
-   "tags": [
-    "施法"
-   ],
-   "origins": [
-    "tide"
-   ]
-  }
- ],
- "races": [
-  "human",
-  "elf",
-  "half_elf",
-  "dwarf",
-  "halfling",
-  "gnome",
-  "half_orc",
-  "orc",
-  "goblin",
-  "kobold",
-  "gnoll",
-  "ogre"
- ],
- "companions": {
-  "ushka": {
-   "id": "ushka",
-   "name": "乌什卡",
-   "gender": "f",
-   "race": "orc",
-   "subrace": "green_orc",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "abil": {
-    "str": 17,
-    "dex": 13,
-    "con": 15,
-    "int": 8,
-    "wis": 12,
-    "cha": 10
-   },
-   "profs": [
-    "athletics",
-    "survival",
-    "medicine"
-   ],
-   "equip": {
-    "weapon": "blade_and_hammer",
-    "armor": "chain_shirt",
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "green_orc_commandant_f",
-   "blurb": "烂刀氏族派年轻兽人外出巡游。乌什卡是自愿来的，要替杜坎森举行兽人的葬礼归尘礼。你若问她骨头该如何处理，她会像木匠谈起木料一样认真回答。"
-  },
-  "tan": {
-   "id": "tan",
-   "name": "阿坦",
-   "gender": "m",
-   "race": "human",
-   "subrace": "escanni",
-   "cls": "cleric",
-   "subclass": "cleric_regent",
-   "abil": {
-    "str": 14,
-    "dex": 11,
-    "con": 14,
-    "int": 8,
-    "wis": 16,
-    "cha": 12
-   },
-   "profs": [
-    "religion",
-    "history"
-   ],
-   "equip": {
-    "weapon": "procession_head",
-    "armor": "chain_shirt",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "gen_human_mage_m",
-   "blurb": "阿坦十六岁，守着万神道上一座屋顶已经塌掉的神王庙。晨祷本有四十一句，他每天到第四十句就停下来。"
-  },
-  "nixee": {
-   "id": "nixee",
-   "name": "妮克西",
-   "gender": "f",
-   "race": "goblin",
-   "cls": "warlock",
-   "subclass": "warlock_archfey",
-   "abil": {
-    "str": 8,
-    "dex": 15,
-    "con": 14,
-    "int": 11,
-    "wis": 12,
-    "cha": 15
-   },
-   "profs": [
-    "deception",
-    "persuasion",
-    "nature"
-   ],
-   "equip": {
-    "weapon": "dagger",
-    "armor": "leather",
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "exodus_goblin_trader_f",
-   "blurb": "妮克西是地鹰氏族的地精，黄眼睛，替愚者亲王办事。在她看来，每件事都有价钱，也都有相应的规矩。若有疑问，她能给你报出条数。"
-  },
-  "garaele": {
-   "id": "garaele",
-   "name": "加莱尔·守昔者",
-   "gender": "f",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "cleric",
-   "subclass": "cleric_regent",
-   "abil": {
-    "str": 13,
-    "dex": 12,
-    "con": 14,
-    "int": 9,
-    "wis": 15,
-    "cha": 12
-   },
-   "profs": [
-    "history",
-    "religion",
-    "insight"
-   ],
-   "equip": {
-    "weapon": "mace",
-    "armor": "chain_shirt",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "sun_elf_natural_scientist_f",
-   "blurb": "加莱尔是编年史家，四十三岁在精灵中还很年轻。她遇事不慌，偏爱在旁人最不想被打扰的时候，问出最要紧的那个问题。"
-  },
-  "belgrak": {
-   "id": "belgrak",
-   "name": "贝尔格拉克·穴居者",
-   "gender": "m",
-   "race": "dwarf",
-   "subrace": "ruby_dwarf",
-   "cls": "fighter",
-   "subclass": "fighter_company",
-   "abil": {
-    "str": 15,
-    "dex": 13,
-    "con": 16,
-    "int": 8,
-    "wis": 12,
-    "cha": 11
-   },
-   "profs": [
-    "athletics",
-    "history",
-    "intimidation"
-   ],
-   "equip": {
-    "weapon": "warhammer",
-    "armor": "chain_mail",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "dwarven_commandant",
-   "blurb": "科琳的老伙伴，一位红宝石矮人。听贝尔格拉克说一件往事，总是先听到数目，再听到发生了什么，最后才是年份。"
-  }
- },
- "quests": {
-  "q_cart": {
-   "title": "收尸队的军令",
-   "desc": "军令要求各营各出一人，收殓此役中无人认领的死者，直到差事办完。",
-   "stages": [
-    "把杜坎森的遗体运出城，决定如何安置。",
-    "有人进山后逾期未归，去寻找他们。",
-    "查清帝国花圃下埋的是谁，带回遗体。",
-    "等待妖精回信，再去寻找最后一位死者。",
-    "带队回到卡斯托纳斯。"
-   ],
-   "doneText": "军令到底撤不撤，最后是你们自己定的。"
-  },
-  "q_dragon": {
-   "title": "消失的银龙",
-   "desc": "阿坦托你们出城时打听，这二十年里，银龙为何始终没有来救卡斯塔诺。",
-   "stages": [
-    "出城后向沿路的人打听银龙的消息。",
-    "查证“神王在生卡斯塔诺的气”的传言。",
-    "记下井壁上刻着的名字。",
-    "精灵的卡斯特拉尔就是人类的卡斯特洛斯，去找他的神殿。",
-    "亲眼看看神殿墙上留下的记录。"
-   ],
-   "doneText": "阿坦已经知道银龙的去向。明早的祷词念多少句，留给他自己决定。"
-  },
-  "q_korgus": {
-   "title": "杜坎森的遗体",
-   "desc": "杜坎森躺在板车上。四家都愿意出价，却没一家打算给他安葬。",
-   "stages": [
-    "天亮前将板车推出城。",
-    "守住板车，有人在路上打它的主意。",
-    "决定把杜坎森交给谁，或安葬在哪里。"
-   ],
-   "doneText": "杜坎森的遗体已有去处。名册上是写下他的名字，还是留一格空白，由你们决定。"
-  },
-  "q_sightings": {
-   "title": "三起银龙目击",
-   "desc": "加莱尔按编年史家的赏格付钱，请你们查证三次银龙现身的传闻。",
-   "stages": [
-    "到渔村查验所谓的“龙皮”。",
-    "到蓝宝石望，找那位一直仰头看的老妇人。",
-    "登上焦塔，查明银光来自哪里。"
-   ],
-   "doneText": "三次都没找到真龙。加莱尔还是把赏金如数付了。"
-  },
-  "q_compact": {
-   "title": "卡斯托纳斯由谁治理",
-   "desc": "各冒险团即将撤走。几位代表围着门板搭的桌子，还没谈妥由谁治理这座城。",
-   "stages": [
-    "趁各冒险团还在，决定如何处置卡斯托纳斯的管辖权。"
-   ],
-   "doneText": "各冒险团已经离席。这座城接下来怎么办，要看他们出门前谈成了多少。"
-  },
-  "q_debt": {
-   "title": "地鹰的地契",
-   "desc": "科琳答应给地鹰氏族一块可以安居的土地。她已经死了，氏族的人还在等。",
-   "stages": [
-    "找一位肯承认科琳承诺的人。",
-    "取得盖印的地契。",
-    "守住康原。"
-   ],
-   "doneText": "妮克西把欠条撕成两半，递了一半给你。这笔账终于清了。"
-  },
-  "q_ushka": {
-   "title": "骑士的第十二条规矩",
-   "desc": "乌什卡把骑士应守的十一条规矩，刻在随身的木签上。",
-   "stages": [
-    "请乌什卡讲讲木签上的十一条规矩。",
-    "五年后，再看看她在山里新刻的内容。",
-    "教她按帝国手续先递文书，再申辩。"
-   ],
-   "doneText": "第十二条由她自己拟定。乌什卡犹豫了许久，还是递给了你。"
-  },
-  "q_parents": {
-   "title": "逾期未归的探险队",
-   "desc": "加莱尔的父母随阿斯拉探险队进山，约定的归期已经过了。",
-   "stages": [
-    "向探险队打听他们进山的路线。",
-    "到交轨大厅寻找线索。",
-    "前往泵房。"
-   ],
-   "doneText": "你找到了守昔者夫妇。清点回来的人时，数目也终于对上了。"
-  },
-  "q_list": {
-   "title": "兵团的三百一十二笔旧账",
-   "desc": "贝尔格拉克的名单从议会之门记起。第一笔已是灰前五千八百八十八年的往事。",
-   "stages": [
-    "照着名单找人，设法把人带回来。"
-   ],
-   "doneText": "这趟进山，到此结束。划账也好，背人也好，你记得自己最后做的是哪一件事。"
-  },
-  "q_duke": {
-   "title": "郁金香下的大公",
-   "desc": "德利安写信说，皇宫花圃下面埋着几个人，他知道埋在哪里。",
-   "stages": [
-    "到阿德蕾西娅堡会见德利安。",
-    "庆典前夜去花圃第七畦。",
-    "决定将证据交给谁，以及大公的安葬地点。"
-   ],
-   "doneText": "花圃里的旧事，德利安终于有了交代。"
-  },
-  "q_door": {
-   "title": "妖精的回信",
-   "desc": "妮克西说她的东家守着一扇门。想让他开门，得拿金币以外的东西交换。",
-   "stages": [
-    "等妮克西东家回信。",
-    "九个冬天后，去敲那扇门。"
-   ],
-   "doneText": "你们穿门而过。回身望去，已经找不到进来的路。"
-  },
-  "q_wall": {
-   "title": "诸神之王的神殿",
-   "desc": "精灵航海志记下了天空之神的神殿。海路已经断了，仍可穿过林子去找。",
-   "stages": [
-    "穿过树林。",
-    "沿塞拉河向上游走。",
-    "查看神殿壁画。",
-    "选好要带回去的东西。"
-   ],
-   "doneText": "你们走出神殿。外面已是 1472 年。"
-  },
-  "q_southgate": {
-   "title": "再守卡斯托纳斯",
-   "desc": "熊心带着氏族，已到卡斯托纳斯白墙以南。",
-   "stages": [
-    "熊心预计六日抵达南门，在那之前做好准备。",
-    "守住南门。",
-    "十一日，到约定的空地去。"
-   ],
-   "doneText": "南门的事了结了。门外没有留下一具没人认领的尸首。"
-  },
-  "q_o_corintar": {
-   "title": "科琳的盾带",
-   "desc": "抬起科琳的遗体时，她盾上的一截皮带绷断了。",
-   "stages": [
-    "决定是否交还盾带。",
-    "应泛神会议之请，出面作证。",
-    "到壁画前想清楚，科琳升入的是谁的天界。"
-   ],
-   "doneText": "那截盾带已有归处。它能证明什么，你也已经作了选择。"
-  },
-  "q_o_sons": {
-   "title": "军士长的遗愿",
-   "desc": "军士长想葬在月神之耳，特意嘱咐要选一个看得见月亮的晚上。",
-   "stages": [
-    "带好包里的骨灰。",
-    "少主来信，请你阻止旁人利用父亲的遗骨号召旧部。"
-   ],
-   "doneText": "骨灰最后去了哪里，你心里清楚。军士长那封写着遗愿的嘱托，也可以收起来了。"
-  },
-  "q_o_wex": {
-   "title": "清点城门",
-   "desc": "巴兹伍德先生要你清点卡斯托纳斯的城门，记清每座门由谁控制。",
-   "stages": [
-    "将城门数目和守军情况写信报告巴兹伍德。",
-    "回去当面述职。"
-   ],
-   "doneText": "你终于知道，最后一封报告该交到谁手里。"
-  },
-  "q_o_grudge": {
-   "title": "玛瑙之门的旧账",
-   "desc": "账上欠债的是杜坎森。兵团要求先确认死者身份，再谈勾销。",
-   "stages": [
-    "查验杜坎森的遗体。",
-    "把查验结果带回去，决定这笔账能否勾销。",
-    "参加兵团发起的远征。"
-   ],
-   "doneText": "查验和远征都已结束，兵团合上了账本。"
-  },
-  "q_o_tide": {
-   "title": "氏族的三条路",
-   "desc": "古拉德想留下种地，阿罗莎愿意追随科琳，古尔赞则要再打一场。",
-   "stages": [
-    "先设法活过今晚。",
-    "按你在火边作的决定，跟下去看。"
-   ],
-   "doneText": "从那一夜的营火走到今天，你已经看见这条路通向哪里。"
-  }
- },
- "chapters": [
-  {
-   "title": "序章 · 科琳的队伍",
-   "note": "1 级，一个人。科琳刚倒下。",
-   "scene": "p_corintar_01",
-   "if": "origin == 'corintar'"
-  },
-  {
-   "title": "序章 · 达梅里亚之子",
-   "note": "1 级，一个人。北城一条世家的街。",
-   "scene": "p_sons_01",
-   "if": "origin == 'sons'"
-  },
-  {
-   "title": "序章 · 皇帝的差事",
-   "note": "1 级，一个人。峭壁区的屋顶。",
-   "scene": "p_wex_01",
-   "if": "origin == 'wex'"
-  },
-  {
-   "title": "序章 · 负怨者兵团",
-   "note": "1 级，一个人。南城，一路估价。",
-   "scene": "p_grudge_01",
-   "if": "origin == 'grudge'"
-  },
-  {
-   "title": "序章 · 退潮的人",
-   "note": "1 级，一个人。手背不再变色。",
-   "scene": "p_tide_01",
-   "if": "origin == 'tide'"
-  },
-  {
-   "title": "第一幕 · 没人肯埋的兽人",
-   "note": "2 级，乌什卡在队。序章里对那个快死的人说了实话。",
-   "scene": "a1_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第二幕 · 再没人见过的矮人",
-   "note": "4 级，乌什卡、阿坦、妮克西在队。尸首沉了湖，城没人管。",
-   "scene": "a2_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第三幕 · 郁金香下面的大公",
-   "note": "6 级，加莱尔入队。贝尔格拉克再没人见过。",
-   "scene": "a3_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    },
-    "level 6",
-    "companion +garaele",
-    "flag parents_buried_deep",
-    "flag castellar_seen",
-    "flag dookanil_known",
-    "flag belgrak_lost",
-    "flag notebook_kept",
-    "quest q_parents start",
-    "quest q_parents done",
-    "quest q_list start",
-    "quest q_list fail",
-    "quest q_cart stage 3",
-    "quest q_dragon stage 3",
-    "quest q_ushka stage 2",
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 3"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第四幕 · 诸神之王",
-   "note": "8 级，九年过去了。证据没动，皇后死了，大公埋在月神之耳。",
-   "scene": "a4_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    },
-    "level 6",
-    "companion +garaele",
-    "flag parents_buried_deep",
-    "flag castellar_seen",
-    "flag dookanil_known",
-    "flag belgrak_lost",
-    "flag notebook_kept",
-    "quest q_parents start",
-    "quest q_parents done",
-    "quest q_list start",
-    "quest q_list fail",
-    "quest q_cart stage 3",
-    "quest q_dragon stage 3",
-    "quest q_ushka stage 2",
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 3"
-     ]
-    },
-    "level 8",
-    "flag log_read",
-    "flag bearing_known",
-    "flag wound_seen",
-    "flag proof_kept",
-    "flag tilda_true",
-    "flag adenn_damesear",
-    "flag door_letter_sent",
-    "world peace -1",
-    "quest q_duke start",
-    "quest q_duke done",
-    "quest q_door start",
-    "quest q_cart stage 4",
-    "quest q_dragon stage 4",
-    "quest q_ushka stage 3",
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex stage 2"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "终章 · 卡斯托纳斯，又一次",
-   "note": "10 级。出林的时候外面是 1472 年。门砌上了，杖放回了神龛。",
-   "scene": "f_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    },
-    "level 6",
-    "companion +garaele",
-    "flag parents_buried_deep",
-    "flag castellar_seen",
-    "flag dookanil_known",
-    "flag belgrak_lost",
-    "flag notebook_kept",
-    "quest q_parents start",
-    "quest q_parents done",
-    "quest q_list start",
-    "quest q_list fail",
-    "quest q_cart stage 3",
-    "quest q_dragon stage 3",
-    "quest q_ushka stage 2",
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 3"
-     ]
-    },
-    "level 8",
-    "flag log_read",
-    "flag bearing_known",
-    "flag wound_seen",
-    "flag proof_kept",
-    "flag tilda_true",
-    "flag adenn_damesear",
-    "flag door_letter_sent",
-    "world peace -1",
-    "quest q_duke start",
-    "quest q_duke done",
-    "quest q_door start",
-    "quest q_cart stage 4",
-    "quest q_dragon stage 4",
-    "quest q_ushka stage 3",
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex stage 2"
-     ]
-    },
-    "level 10",
-    "flag toll_years",
-    "flag contract_staff",
-    "flag staff_seen",
-    "flag war_of_two_seen",
-    "flag tan_read_it",
-    "flag rite_done",
-    "flag wall_sealed",
-    "flag staff_returned",
-    "var rites =3",
-    "quest q_door stage 2",
-    "quest q_door done",
-    "quest q_ushka done",
-    "quest q_wall start",
-    "quest q_wall done",
-    "quest q_cart stage 5",
-    "quest q_dragon stage 5",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 3"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "改写线 · 共约",
-   "note": "10 级，四个同伴都在队。1472 年奈拉月 2 日，卡斯托纳斯的门板桌边。古尔赞带着十四个氏族，六日到南门。你不守门，要在他到之前立一纸共约，再自己出门去见他。",
-   "scene": "rw_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    },
-    "level 6",
-    "companion +garaele",
-    "flag parents_buried_deep",
-    "flag castellar_seen",
-    "flag dookanil_known",
-    "flag belgrak_lost",
-    "flag notebook_kept",
-    "quest q_parents start",
-    "quest q_parents done",
-    "quest q_list start",
-    "quest q_list fail",
-    "quest q_cart stage 3",
-    "quest q_dragon stage 3",
-    "quest q_ushka stage 2",
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 3"
-     ]
-    },
-    "level 8",
-    "flag log_read",
-    "flag bearing_known",
-    "flag wound_seen",
-    "flag proof_kept",
-    "flag tilda_true",
-    "flag adenn_damesear",
-    "flag door_letter_sent",
-    "world peace -1",
-    "quest q_duke start",
-    "quest q_duke done",
-    "quest q_door start",
-    "quest q_cart stage 4",
-    "quest q_dragon stage 4",
-    "quest q_ushka stage 3",
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex stage 2"
-     ]
-    },
-    "level 10",
-    "flag toll_years",
-    "flag contract_staff",
-    "flag staff_seen",
-    "flag war_of_two_seen",
-    "flag tan_read_it",
-    "flag rite_done",
-    "flag wall_sealed",
-    "flag staff_returned",
-    "var rites =3",
-    "quest q_door stage 2",
-    "quest q_door done",
-    "quest q_ushka done",
-    "quest q_wall start",
-    "quest q_wall done",
-    "quest q_cart stage 5",
-    "quest q_dragon stage 5",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 3"
-     ]
-    },
-    "flag pixiebury_warned",
-    "flag groundhawk_deed",
-    "flag dookanil_told",
-    "flag wall_rubbed",
-    "flag tan_told",
-    "flag rw_table_marks",
-    "flag rw_gurzan_word",
-    "flag rw_deep_marker",
-    {
-     "if": "item.mural_rubbing < 1",
-     "then": [
-      "item +mural_rubbing"
-     ]
-    },
-    "world room =6",
-    "world unburied =2",
-    "world embers =6",
-    "world word =5",
-    "rep clans +2",
-    "rep corintar +2",
-    "rep companies +2",
-    "var rites =5",
-    "date 1472年奈拉月2日",
-    "loc 下城 · 旧集市旁边的空地"
-   ]
-  },
-  {
-   "title": "改写线 · 诸神之王",
-   "note": "先在作弊菜单里升神，再跳到这里。1472 年奈拉月，古尔赞兵临城下，天上那把椅子空了一千四百多年。你一个人去把两件事都了结。",
-   "scene": "gd_01",
-   "effects": [
-    "level 2",
-    "companion +ushka",
-    "flag p_truth",
-    "quest q_cart start",
-    "quest q_dragon start",
-    "codex greentide",
-    "codex corin",
-    "codex agrados",
-    "codex standing_order",
-    "codex truce_table",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar start"
-     ]
-    },
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons start",
-      {
-       "if": "item.sergeant_urn < 1",
-       "then": [
-        "item +sergeant_urn"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex start"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge start",
-      "flag body_verified"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "quest q_o_tide start"
-     ]
-    },
-    "level 4",
-    "companion +tan",
-    "companion +nixee",
-    "flag goblins_hidden",
-    "flag korgus_lake",
-    "flag roll_seen",
-    "flag spirits_heard",
-    "flag testimony_host",
-    "flag compact_none",
-    "quest q_korgus start",
-    "quest q_korgus done",
-    "quest q_sightings start",
-    "quest q_sightings done",
-    "quest q_compact start",
-    "quest q_compact done",
-    "quest q_debt start",
-    "quest q_ushka start",
-    "quest q_cart stage 2",
-    "quest q_dragon stage 2",
-    "codex castonath",
-    "codex korgus",
-    "codex khak_bazi",
-    "codex castellos",
-    "codex dawn_office",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'tide'",
-     "then": [
-      "flag road_ghurad",
-      "quest q_o_tide stage 2"
-     ]
-    },
-    "level 6",
-    "companion +garaele",
-    "flag parents_buried_deep",
-    "flag castellar_seen",
-    "flag dookanil_known",
-    "flag belgrak_lost",
-    "flag notebook_kept",
-    "quest q_parents start",
-    "quest q_parents done",
-    "quest q_list start",
-    "quest q_list fail",
-    "quest q_cart stage 3",
-    "quest q_dragon stage 3",
-    "quest q_ushka stage 2",
-    {
-     "if": "origin == 'grudge'",
-     "then": [
-      "quest q_o_grudge stage 3"
-     ]
-    },
-    "level 8",
-    "flag log_read",
-    "flag bearing_known",
-    "flag wound_seen",
-    "flag proof_kept",
-    "flag tilda_true",
-    "flag adenn_damesear",
-    "flag door_letter_sent",
-    "world peace -1",
-    "quest q_duke start",
-    "quest q_duke done",
-    "quest q_door start",
-    "quest q_cart stage 4",
-    "quest q_dragon stage 4",
-    "quest q_ushka stage 3",
-    {
-     "if": "origin == 'sons'",
-     "then": [
-      "quest q_o_sons stage 2"
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "quest q_o_wex stage 2"
-     ]
-    },
-    "level 10",
-    "flag toll_years",
-    "flag contract_staff",
-    "flag staff_seen",
-    "flag war_of_two_seen",
-    "flag tan_read_it",
-    "flag rite_done",
-    "flag wall_sealed",
-    "flag staff_returned",
-    "var rites =3",
-    "quest q_door stage 2",
-    "quest q_door done",
-    "quest q_ushka done",
-    "quest q_wall start",
-    "quest q_wall done",
-    "quest q_cart stage 5",
-    "quest q_dragon stage 5",
-    {
-     "if": "origin == 'corintar'",
-     "then": [
-      "quest q_o_corintar stage 3"
-     ]
-    },
-    "flag pixiebury_warned",
-    "flag groundhawk_deed",
-    "flag dookanil_told",
-    "flag wall_rubbed",
-    "flag tan_told",
-    "flag rw_table_marks",
-    "flag rw_gurzan_word",
-    "flag rw_deep_marker",
-    {
-     "if": "item.mural_rubbing < 1",
-     "then": [
-      "item +mural_rubbing"
-     ]
-    },
-    "world room =6",
-    "world unburied =2",
-    "world embers =6",
-    "world word =5",
-    "rep clans +2",
-    "rep corintar +2",
-    "rep companies +2",
-    "var rites =5",
-    "date 1472年奈拉月2日",
-    "loc 下城 · 旧集市旁边的空地",
-    "flag gd_late",
-    "flag god_revealed"
-   ]
-  }
- ],
- "flagNotes": {
-  "p_truth": "序章里对那个快死的人说了实话",
-  "p_lied": "序章里对那个快死的人说了好听的",
-  "saw_her_look": "看清了科琳倒下前脸朝哪边",
-  "vigil_knelt": "守夜时跟着跪了",
-  "urn_promised": "答应过军士长，把他埋在月神之耳",
-  "rogier_counted": "帝国的书办数到了罗吉尔",
-  "sons_knelt": "达梅里亚之子到科琳倒下的空地上跪过",
-  "dug_the_pit": "你去年在皇宫花园里挖过那个坑",
-  "rogier_spotted": "在桥上认出了罗吉尔，还数了他的人",
-  "letter_shown": "亮过巴兹伍德的信",
-  "report1_true": "第一只信鸽写的是真话",
-  "report1_false": "第一只信鸽写的是假话",
-  "knows_underpass": "知道地下通道的水闸在哪里",
-  "body_verified": "在尸首上验到了杜坎印记",
-  "p_surrendered": "序章里扔过兵器",
-  "cart_known": "出城时走漏了风声",
-  "goblins_hidden": "地下通道的地精藏起来了",
-  "goblins_armed": "地下通道的地精拿上了兵器",
-  "goblins_handed": "地下通道的地精交给了边区兵",
-  "goblin_speaker": "地精推了一个说话的人",
-  "rose_chain_freed": "灰烬玫瑰那串“仆役”放了",
-  "rose_chain_bought": "从灰烬玫瑰手里赎了两个“仆役”",
-  "rose_chain_ignored": "给灰烬玫瑰的“仆役”队让了路",
-  "jar_broken": "夜袭里砸了魂罐",
-  "ghost_taken": "杜坎森的鬼魂被死语者带走了",
-  "korgus_rite": "杜坎森做了归尘礼",
-  "korgus_son": "杜坎森交给了古尔赞",
-  "korgus_spike": "杜坎森的头挂上了城门",
-  "korgus_sold": "杜坎森卖给了铁杖骑士团",
-  "korgus_lake": "杜坎森沉了银池湖",
-  "korgus_carver": "杜坎森交给了雕骨者",
-  "gurzan_owes": "古尔赞欠你们一份情",
-  "gurzan_grudge": "古尔赞记着你们一笔仇",
-  "ushka_warned": "乌什卡说过“第二次我走”",
-  "entry_struck": "玛瑙之门那一条划掉了",
-  "roll_seen": "看过萨什卷",
-  "roll_told": "在会上念了卷子里那句话",
-  "morningstar_hint": "知道元老会里有晨星会的人",
-  "spirits_heard": "听到了树灵说“银的那位”",
-  "shout_answered": "在试炼山上喊过，北要塞有人应",
-  "avatar_carleon": "替卡莱昂作过化身的保",
-  "avatar_gryf": "替小格里夫作过化身的保",
-  "sightings_exposed": "当众揭穿了三起银龙现身的真相",
-  "has_vote": "你在第十次泛神会议上有一票",
-  "testimony_hers": "作证：那一下是她自己选的",
-  "testimony_host": "作证：功劳在全军",
-  "testimony_king": "作证时替阿坦问了“王在哪里”",
-  "groundhawk_deed": "蓝牙认了康原那块地",
-  "pixiebury_warned": "给古拉德报过信，有人替碎心者作保",
-  "compact_league": "城约：卡斯托纳斯归伯爵联盟",
-  "compact_corintar": "城约：卡斯托纳斯归科琳塔尔",
-  "compact_free": "城约：卡斯托纳斯自己管自己",
-  "compact_none": "城约没谈成，城没人管",
-  "compact_sealed": "城约上有帝国的印",
-  "moot_defused": "银现月的聚会被搅散了，或者谈成了",
-  "road_ghurad": "你在火边选了古拉德的路：留下来种地",
-  "road_arosha": "你在火边选了阿罗莎的路：跟科琳的人走",
-  "road_gurzan": "你在火边选了古尔赞的路：再来一次",
-  "khug_goblins_out": "把玛瑙之门的地精住户赶走了",
-  "khug_goblins_lease": "跟玛瑙之门的地精住户立了租约",
-  "rail_bones": "收了死铁道上的遗骨",
-  "rail_contract": "跟铁路潜伏者立了通行的约",
-  "brack_bought": "堵了布拉克的嘴",
-  "lied_to_garaele": "泵房那天对加莱尔说了好听的",
-  "parents_buried_deep": "守昔者夫妇就地埋在了山里",
-  "parents_carried": "守昔者夫妇被抬出了山",
-  "company_whole": "负怨者兵团没散",
-  "castellar_seen": "井壁上读到了“天上的卡斯特拉尔”",
-  "dookanil_known": "知道了“杜坎尼尔”这个音",
-  "brok_lives": "布罗克活着出了山",
-  "belgrak_lost": "贝尔格拉克再没人见过",
-  "belgrak_saved": "把贝尔格拉克背出来了",
-  "belgrak_struck": "贝尔格拉克当众划了一条账",
-  "dookanil_told": "山里那句话带出去了",
-  "dookanil_mocked": "那句话是被人当笑话传出去的",
-  "names_filed": "两个名字报给了编年史家会",
-  "notebook_order": "拓片本交给了编年史家会",
-  "notebook_kept": "拓片本加莱尔自己留着",
-  "notebook_sold": "拓片本背着加莱尔卖了",
-  "creed_carried": "接了多米尼克托带的信条",
-  "creed_delivered": "信条送到了神殿区",
-  "tilda_with": "蒂尔达跟着队伍",
-  "bilge_graves": "给舱底区的无名尸立了坟",
-  "log_read": "读了月焰号航海志",
-  "log_copied": "抄了航海志",
-  "log_stolen": "把航海志拿走了",
-  "log_filed": "航海志两头登记，上交了",
-  "bearing_known": "记下了神殿的方位",
-  "digger_talked": "挖坑的人开口了",
-  "digger_safe": "把挖坑的人送走了",
-  "digger_given": "把挖坑的人交给了蒂尔达",
-  "clan_charter": "拿到了给东坎诺氏族的特许",
-  "tilda_blindsided": "瞒着蒂尔达办了要紧事",
-  "garden_alarm": "在皇宫花园里惊动了守卫",
-  "wound_seen": "验了伤：从后往前，窄刃",
-  "daras_seen": "庆典前认出了达拉斯",
-  "empress_saved": "皇后没死",
-  "daras_fled": "帮达拉斯跑了",
-  "proof_bardswood": "证据给了巴兹伍德",
-  "proof_moon": "证据给了月党",
-  "proof_published": "证据印出去了",
-  "proof_kept": "证据留在了自己手里",
-  "rogier_pardoned": "替罗吉尔讨到了赦令",
-  "emperor_duel_won": "照三卫的规矩赢了皇帝一场",
-  "tilda_true": "蒂尔达的最后一份报告照实写了",
-  "tilda_false": "蒂尔达的最后一份报告照你的意思写了",
-  "tilda_burned": "蒂尔达把密码本烧了",
-  "door_letter_sent": "妮克西给东家写了信",
-  "adenn_damesear": "大公埋在了月神之耳",
-  "adenn_rogier": "大公交给了罗吉尔",
-  "adenn_left": "大公留在了花圃下面",
-  "urn_buried": "军士长下葬了",
-  "arun_notes": "手里有阿鲁恩的笔记",
-  "blackbranch_deal": "接了黑枝亲王的价：回去以后非说不可",
-  "toll_nixee": "过路费：妮克西留在了愚者宫里",
-  "toll_years": "过路费：再添十年",
-  "toll_story": "过路费：先把这趟的故事讲给了亲王",
-  "toll_staff": "过路费：答应回程把权杖留给亲王",
-  "lies_cursed": "身上带着血律的霉运",
-  "lies_confessed": "把每一句谎都当众说了",
-  "garaele_leaving": "加莱尔决定出林后回月山",
-  "contract_staff": "血约里还的是那根杖",
-  "relic_given": "血约里还的是一件信物",
-  "staff_seen": "见过断权杖",
-  "war_of_two_seen": "看过二人之战那一幅",
-  "tan_read_it": "最后一幅是阿坦自己看的",
-  "tan_shielded": "最后一幅你替阿坦挡了",
-  "rite_done": "第一场丧事办了",
-  "wall_rubbed": "拓了壁画",
-  "wall_sealed": "把壁画厅的门砌死了",
-  "wall_defaced": "凿了最后一幅",
-  "tan_stayed": "阿坦留在了阿伦蒂尔",
-  "staff_home": "断权杖带回了坎诺",
-  "staff_returned": "断权杖放回了神龛",
-  "staff_fey": "断权杖给了愚者亲王",
-  "contract_broken": "毁了血约",
-  "garaele_left": "加莱尔回了月山",
-  "ushka_left": "乌什卡离队了",
-  "tan_told": "让阿坦去告诉拜王的人",
-  "tan_silent": "跟阿坦约好不说",
-  "tan_forced": "逼阿坦照常宣讲银龙必再临",
-  "tan_morningstar": "阿坦去了晨星会",
-  "told_dominic": "把真相告诉了多米尼克",
-  "temples_first": "先关起门告诉了神殿",
-  "ushka_spoke": "“造我们的人不配我们替他死”在古尔赞的火边说了",
-  "arosha_at_table": "阿罗莎上了门板桌",
-  "bones_at_gate": "借了白骨守南门",
-  "underpass_held": "地下通道有人守",
-  "staff_to_dominic": "断权杖交给了多米尼克",
-  "staff_to_temples": "断权杖交给了神殿",
-  "told_printed": "交给编年史家会刻了版",
-  "sold_morningstar": "卖给了那位元老",
-  "prophecy_known": "知道阿格拉多斯教团的那则预言",
-  "prophecy_told": "把预言公开了",
-  "skyking_slur": "“他们的神杀了我们的王”传开了",
-  "southgate_held": "南门守住了",
-  "claimant_kalista": "陪卡莉斯塔上了试炼山",
-  "claimant_arosha": "陪阿罗莎上了试炼山",
-  "conclave_held": "万神道上的会开成了",
-  "gurzan_treaty": "跟古尔赞谈成了",
-  "gurzan_soul_taken": "洛朗收了古尔赞的魂",
-  "laurens_stopped": "拦下了洛朗",
-  "gurzan_buried": "给古尔赞做了归尘礼",
-  "gurzan_returned": "古尔赞交给氏族抬回去了",
-  "sided_gurzan": "你站到了古尔赞那一边",
-  "god_revealed": "第一次当众显了身份",
-  "god_shrine": "路边有人给你立了龛",
-  "god_judged_council": "替第十次泛神会议裁决了",
-  "entry_313": "负怨者的名单上多了关于你的一条",
-  "rail_woken": "让死铁道跑了一天",
-  "god_opened_shaft": "掀开铅封下到井底，带回了半块陶范",
-  "god_sided_throne": "从半空里拿下了刺向皇后的刀",
-  "god_duel_emperor": "应了皇帝的战，赢了",
-  "god_answered_for_him": "告诉阿坦，往后的晨祷由你来听",
-  "fourth_offered": "会上把那把椅子摆到了你面前",
-  "rw_table_marks": "各家在门板上刻过记号：门板桌有事，各家来人",
-  "rw_gurzan_word": "古尔赞答应过：再去卡斯托纳斯，先到门板桌坐一坐",
-  "rw_deep_marker": "贾尔蒙在章程上添过一条：门板桌有事，山里来人",
-  "rw_line": "走上了凡人改写线：不守门，立共约",
-  "rw_late": "是六日天亮前在南门才决定不落闸的",
-  "rw_read_gurzan": "看出了古尔赞不想再埋人",
-  "rw_won_duel": "按夺斗的规矩亲手赢了古尔赞",
-  "rw_won_word": "念名册、说出山里那句话，让古尔赞认了输",
-  "rw_won_pair": "和同伴一起进圈，替死人讨到了那句话",
-  "rw_scarred": "夺斗里挨了古尔赞一肘，留了伤",
-  "rw_dush_dead": "夜袭板车的食狗者酋长杜什被放倒了",
-  "rw_dush_taken": "杜什被活捉了",
-  "rw_plank_burned": "记名字的门板被烧焦了一个角",
-  "rw_jars_broken": "洛朗的魂罐当众开了封",
-  "rw_jars_sealed": "洛朗的旧罐子封存了，不许再添",
-  "rw_seat_self": "你自己在誓石前立了誓，做了卡斯托纳斯的主人",
-  "rw_seat_kalista": "你扶立了卡莉斯塔·黑塔",
-  "rw_seat_arosha": "你扶立了阿罗莎·伐橡者",
-  "rw_seat_table": "城归门板桌，你是第一任执约人",
-  "rw_heaven_adean": "会上定了：阿德安继天位，科琳为王庭之剑",
-  "rw_heaven_corin": "会上定了：科琳继天位，阿德安主祭",
-  "rw_heaven_empty": "会上定了：那把椅子立作先王的灵座，永不继位",
-  "rw_proof_shared": "证物交给了两殿合管的库房",
-  "rw_signed": "共约立成了，二十七个手印",
-  "rw_day_shared": "约上写了：奈拉月十一日三个名字是同一天",
-  "rw_korgus_read": "古尔赞当众念了名册上他父亲的那一行",
-  "rw_burial_law": "乌什卡的葬律写进了共约",
-  "rw_order_closed": "各家在军令下面写了“事毕”",
-  "rw_order_kept": "军令没有撤，往后约地的无主尸首还归这辆车",
-  "gd_line": "走上了神的改写线：一个人去把事情了结",
-  "gd_from_a1": "是 1445 年在古尔赞的火边动身的",
-  "gd_from_a2": "是 1450 年出山以后动身的",
-  "gd_from_a3": "是 1452 年没等妖精回信就动身的",
-  "gd_from_a4": "是在壁画前面动身的，没有走妖精的路",
-  "gd_late": "是 1472 年古尔赞兵临城下以后才出手的",
-  "gd_retake": "出手的时候城已经破了",
-  "gd_after": "出手的时候南门的仗已经打完了",
-  "gd_cart": "是推着板车去的",
-  "gd_gurzan_stands": "古尔赞是站着立的誓",
-  "gd_gurzan_knelt": "古尔赞跪了，说是替他父亲补的",
-  "gd_gurzan_chief": "古尔赞坐上了他父亲留下的首位，向你低了头",
-  "gd_city_kalista": "卡斯托纳斯交给了卡莉斯塔·黑塔",
-  "gd_city_arosha": "卡斯托纳斯交给了阿罗莎·伐橡者",
-  "gd_city_table": "卡斯托纳斯交给了门板桌，各家轮流坐",
-  "gd_staff": "断权杖的宝石在你手里合上了",
-  "gd_wall_signed": "在壁画的“终”字下面刻了一行：丧事已办",
-  "gd_dragon": "让全城抬头看见了银龙",
-  "gd_seated": "给先王主了丧，坐上了他的位子",
-  "god_healed_street": "序章里把一条街的伤兵都治好了",
-  "god_sergeant_lives": "军士长被你治好了，没有死",
-  "god_sealed_corin": "替全军问过：她走了，谁也不能再把她拉起来",
-  "god_spared_row": "墙根下那三十一个俘虏归了收尸队",
-  "god_healed_watcher": "治好了蓝宝石望的老太太，陪她下了塔",
-  "god_claimed_body": "让四家都把手从杜坎森的遗体上拿开了",
-  "god_no_avatar": "当众说了你不是谁的化身",
-  "god_moon_shaft": "把山挪开一道缝，让月光照进了泵房",
-  "god_walked_list": "陪贝尔格拉克把三百一十二条走完了",
-  "a3_daras_spared": "达拉斯没有交给卫兵，跟着车走了",
-  "toll_waived": "在愚者宫的矮凳上坐了一夜，过路费免了",
-  "god_broke_morningstar": "当众喊出了元老的席次，晨星会散了",
-  "god_opened_jars": "洛朗的魂罐在你面前自己开了封",
-  "a3_god_burned": "魔导院的封条在你面前失了效"
- },
- "endings": {
-  "funeral": {
-   "title": "送神",
-   "subtitle": "万神道，1472 年奈拉月",
-   "art": "load_17",
-   "text": [
-    "那年冬天，会议只对一件事达成共识：诸神之王卡斯特洛斯已经死了。至于谁来继位，各方都同意暂且放下。",
-    "人类信奉的众神仍叫“摄政王庭”。如今，人们总算知道他们替谁摄政了。每逢君王加冕，神王的权杖照常摆在一旁，再没人伸手去拿。",
-    "教派后来还是分了家，可那已经是下一代人的事。他们分家的时候，两边手里都有收尸队带回来的东西可以对质，东坎诺没有一座庙因为这件事挨过火把。阿坦念完了第四十一句。"
-   ]
-  },
-  "sword": {
-   "title": "剑上天",
-   "subtitle": "天位无主，科琳以功继之",
-   "art": "load_8",
-   "text": [
-    "从此东坎诺只奉科琳为神。愿意向她低头的兽人，终于可以留在自己的家里。",
-    "西方诸殿拒绝承认科琳。她的信条允许百姓驱逐失德的君主，这话传进帝国时，那里的皇帝才死了两年。教派战争提前了一代。如今洛朗这样的人拿起武器，还有经书可引。",
-    "有人把达梅里亚的王冠送到蓝牙面前。他看了一眼，让来人把它带回去。"
-   ]
-  },
-  "eldest": {
-   "title": "长子",
-   "subtitle": "王倦勤，长子摄事",
-   "art": "ev_adeanic_war",
-   "text": [
-    "各国的君主都保住了王冠。从此谁能坐上鸽座，神殿就承认谁有资格统治。至于王位是怎么到手的，再无人过问。",
-    "科琳的信徒在王庭里自成一派，说话相当不客气。可一提到百姓能否反抗昏君，神殿便先堵住了他们的嘴。"
-   ]
-  },
-  "standing": {
-   "title": "军令未撤",
-   "subtitle": "军令还钉在门上",
-   "text": [
-    "1490 年，恩德拉尔率船抵达阿伦蒂尔。1518 年，宣称神王已死的小册子已随处可见。加莱尔一生都没有公开表态。",
-    "你们埋下的人，二十八年里没有一个被挖出来当旗子、当苦力。古尔赞、皮克精之墓和鸽座后来的事，有几件是顺着你们当年的处置走的。从那以后，阿坦每天早晨都要念完四十句祷词。"
-   ]
-  },
-  "mantle": {
-   "title": "卡斯坦的披风",
-   "subtitle": "喊一嗓子，有人应",
-   "text": [
-    "开春后，城里有人巡夜，有人管粮价，百姓也知道该依哪条法律办事。新君誓言里说要“永说真话”。登基第一年，城墙上究竟发生了什么，全城都知道了。",
-    {
-     "if": "flag.claimant_kalista",
-     "text": "戴上王冠的是卡莉斯塔·黑塔。伯爵联盟各家第一次并排站在誓石下，约好把旧账留到来年再算。"
-    },
-    {
-     "if": "flag.claimant_arosha",
-     "text": "阿罗莎·伐橡者戴上了王冠。人类和兽人有了同一位君主。城门口新贴的告示，每一张都用两种语言。"
-    },
-    "誓石前替她作证的是你。往后城里的人说起这顶王冠，都要带上收尸队。",
-    "用不了一代人，新王国就会想起昔日的疆界。西边的帝国已经开始整军。"
-   ]
-  },
-  "dookansday": {
-   "title": "杜坎之日",
-   "subtitle": "奈拉月 11 日，银瀑边",
-   "art": "ev_orc_with_axe",
-   "text": [
-    "二十八年来，氏族不肯讲和，一直是同一个理由：先去求和的族人，最后都被拴上了奴隶贩子的铁链。",
-    "接下来几年，氏族在卡斯托纳斯定居。下城的地精工匠第一次按自己的个头装门把手，回家终于够得着了。"
-   ]
-  },
-  "accord": {
-   "title": "共约",
-   "subtitle": "卡斯托纳斯，1472 年奈拉月十一日",
-   "art": "ev_the_covenant",
-   "text": [
-    "1472 年，第二次卡斯托纳斯之战没有打。杜坎森的小儿子古尔赞·熊心带着十四个氏族到了白墙南门，在两军之间他自己划的那个圈里输给了你。五天以后，他在约上按了手印，是二十七个手印里的第一个。东坎诺没有再荒下去。冒险团的混战，巫师王，靠死人修墙收税的王国，在这片地上都没有出现。",
-    "约有五条，按在收尸队那扇记名字的门板背面：死者归己，活人不上链，地各有主，城归共约，奈拉月十一日是同一天。从白墙到艾伦河上游，本地人把这片地叫作约地。卡斯托纳斯{?flag.rw_seat_self:重新有了主人：你在誓石上立了誓，朝山下喊的那一声，城里和氏族的营地都应了|}{?flag.rw_seat_kalista:重新有了主人：卡莉斯塔·黑塔在誓石上立了誓，你站在她身后作见证|}{?flag.rw_seat_arosha:重新有了主人：阿罗莎·伐橡者在誓石上立了誓，你站在她身后作见证，城门口的告示从此用两种话写|}{?flag.rw_seat_table:没有立王：誓词刻在门板桌上，城归桌边的二十七家，第一任执约人是你|}。",
-    "诸神之王卡斯特洛斯的丧事也办了。他死了一千四百七十二年，死讯是你当着第十一次泛神会议说出来的，证物是你摆在长凳上的。{?flag.rw_heaven_adean:神位当场定了：阿德安继天位，科琳为王庭之剑。|}{?flag.rw_heaven_corin:神位当场定了：科琳继天位，阿德安主祭一切典礼。|}{?flag.rw_heaven_empty:神位当场定了：先王的椅子立作灵座，诸神同席，不分上下。|}多米尼克和阿德安的大主祭签在同一张纸上。此后神位每有变动，都由会议当众投票，没有人为这件事动过刀。",
-    {
-     "if": "flag.rw_order_closed",
-     "text": "庙门上那道军令钉了二十八年，写着“事毕为止”。立约的第二天，各家在它下面写了“事毕”。板车停在门板桌旁边，车上是空的。"
-    },
-    {
-     "if": "flag.rw_order_kept",
-     "text": "庙门上那道军令钉了二十八年，你没有撤。仗不打了，无人认领的死者仍然归这辆车，跟车的人由二十七家轮流出。立约后的第一个春天，车上是空的。"
-    }
-   ]
-  },
-  "fourth": {
-   "title": "诸神之王",
-   "subtitle": "“摄政”二字，从这一年起废止",
-   "art": "ev_dragon_fly",
-   "divine": true,
-   "text": [
-    "诸神之王卡斯特洛斯死了一千四百多年，一直没有人给他办丧事。丧事是你办的，他的位子你坐了。泛神会议一百一十七票，没有反对，没有弃权。王庭从这一年起不再叫“摄政王庭”。后来本该为那把空椅子打的教派战争，一场也没有打起来，因为椅子上有人了。",
-    {
-     "if": "!flag.gd_late",
-     "text": "兽人氏族的第二次大潮没有来。古尔赞原本要花二十七年聚齐的那一万一千人，始终没有走上白墙南门外的那面坡。东坎诺全境的链子是在你说完一句话的时候同时开的，从那以后，这片地上没有人再被拴过。"
-    },
-    {
-     "if": "flag.gd_late && !flag.gd_retake",
-     "text": "兽人氏族的第二次大潮停在了白墙南门外。十四个氏族、一万一千人的兵器落在坡上，没有一件再被捡起来对着这座城。东坎诺全境的链子是在你说完一句话的时候同时开的，从那以后，这片地上没有人再被拴过。"
-    },
-    {
-     "if": "flag.gd_retake",
-     "text": "兽人氏族进了卡斯托纳斯，又自己退了出去，走之前扑灭了火，扫干净了占过的街。城是你一个人走到银瀑边要回来的。东坎诺全境的链子是在你说完一句话的时候同时开的，从那以后，这片地上没有人再被拴过。"
-    },
-    "焦土是跟着你的脚步返青的，只用了一季，一千四百块界石立回了原处。被死灵法术拉起来的白骨在同一天全部躺下，再没有站起来过。卡斯托纳斯{?flag.gd_city_kalista:交给了卡莉斯塔·黑塔，她每年奈拉月十一日把账送到门板桌上，谁都可以查|}{?flag.gd_city_arosha:交给了阿罗莎·伐橡者，卡斯塔诺的旧都由一个兽人管着钥匙，全城没有一个人戴链子|}{?flag.gd_city_table:交给了门板桌，各家轮流坐，一家一年，第一年坐的是下城的地精坊|}。",
-    "万神道的庙门上，那道“事毕为止”的军令还钉着，下面多了两个字，是你写的。当年签这道军令的队长，没有一个活到能说“事毕”的那一天。你不会死，所以这两个字第一次写得下去。"
-   ]
-  }
- },
- "endingScenes": {
-  "funeral": "end_funeral",
-  "sword": "end_sword",
-  "eldest": "end_eldest",
-  "standing": "end_standing",
-  "mantle": "end_mantle",
-  "dookansday": "end_dookansday",
-  "accord": "rw_end",
-  "fourth": "gd_end"
- },
- "epilogues": [
-  {
-   "if": "(world.embers <= 3 || (world.embers <= 7 && flag.southgate_held)) && !flag.rw_line && !flag.gd_line",
-   "title": "{?world.embers <= 3:长者郡的集|第二次}",
-   "text": [
-    {
-     "if": "world.embers <= 3",
-     "text": "兽人的第二次大潮始终没来。银现月 4 日的氏族聚会逐渐成了牲口集。可到了每年奈拉月 11 日，艾伦河上照常漂满断链和蘑菇。"
-    },
-    {
-     "if": "world.embers <= 3 && flag.gurzan_treaty",
-     "text": "古尔赞放在门板桌上那节断链，一直没有人来收走。"
-    },
-    {
-     "if": "world.embers >= 4 && world.embers <= 7",
-     "text": "1472 年那一仗，{?flag.arosha_at_table:阿罗莎|蓝牙}砍掉了古尔赞的手。{?flag.laurens_stopped:洛朗那只空罐子到底没装上东西。|洛朗收了他的魂，装魂的罐子挂在腰上，排在第三个。}嗜血者氏族没过两代人就散了，只剩一个名字留下来吓唬小孩。"
-    }
-   ]
-  },
-  {
-   "if": "(world.embers >= 8 && flag.southgate_held) && !flag.rw_line && !flag.gd_line",
-   "title": "守住了",
-   "text": [
-    "南门守住了。城外的墓坑填土三次才填平。三十年后，仍有边区兵不肯和兽人同桌，连饭菜也要分开灶做。"
-   ]
-  },
-  {
-   "title": "{?world.room >= 7:一口锅|皮克精之墓}",
-   "text": [
-    {
-     "if": "world.room <= 2 && !visited.end_sword",
-     "text": "1467 年，灰烬玫瑰兵团和马尔霍德洗劫皮克精之墓。古拉德负伤西逃，次年让位。到 1520 年代，维特斯克码头已开始贩卖兽人，门口公然贴着价钱。"
-    },
-    {
-     "if": "(world.room >= 3 && world.room <= 6) || (world.room <= 2 && visited.end_sword)",
-     "text": "皮克精之墓没有烧掉，可康原还是丢了。1470 年代灰烬玫瑰兵团来夺地，亏得蓝牙出面保人，地鹰氏族才一家一家迁进了科琳塔尔的地界。那张地契压在一只木匣子下面，再没用上。"
-    },
-    {
-     "if": "world.room >= 7",
-     "text": "皮克精之墓没有烧掉，城里的歌一路往外传。卡斯托纳斯的下城也有了地精坊，坊里每扇门上都装着两个把手，一高一低。"
-    }
-   ],
-   "if": "!flag.rw_line && !flag.gd_line"
-  },
-  {
-   "title": "{?world.unburied >= 7:白骨有价|坟}",
-   "text": [
-    {
-     "if": "world.unburied <= 2",
-     "text": "东坎诺的坟比村庄还多，每座坟都记着死者的姓名。死灵法师找不到无人认领的尸体，埃斯蒂尔王国晚了一代才兴起。瓦丽娜仍抱怨手里没有材料。"
-    },
-    {
-     "if": "world.unburied >= 3 && world.unburied <= 6",
-     "text": "洛朗后来成了东坎诺最早的几个巫师王之一。瓦丽娜拿死人去修城墙，管这个叫节省。"
-    },
-    {
-     "if": "world.unburied >= 7",
-     "text": "{?flag.bones_at_gate:南门是靠死人守住的。|东坎诺的死人比活人还好使唤，拉车、垒墙、守夜，一概不要饷。}那年冬天，卡斯托纳斯没有一个人挨饿。铁杖骑士团读了你们带回来的东西，得出的结论是：神王的位子既然空着，有本事的就该去坐。"
-    },
-    {
-     "if": "flag.bilge_graves",
-     "text": "安本科斯特舱底区的那排无名坟，后来年年都有人去扫。扫坟的人也不知道里面埋的是谁。"
-    }
-   ],
-   "if": "!flag.rw_line && !flag.gd_line"
-  },
-  {
-   "title": "{?world.peace <= 3:第五场|鸽座}",
-   "text": [
-    {
-     "if": "world.peace <= 3",
-     "text": "1467 年，奥坎娜病逝。她的儿子奥坎带着她的断枪出征。罗吉尔已过六十，仍率军向西。阿登终于等到一场以他为名的战争，西坎诺却又过不上太平日子了。"
-    },
-    {
-     "if": "world.peace >= 4 && world.peace <= 6",
-     "text": "1468 年新任大魔导师行就职礼，西尔加里昂家的法师当场用预言术把王座厅那一晚演了出来。1470 年皇帝中风死了，当选的新皇是珍珠边地的人。没过几年，威克斯就派人把珍珠边地一块一块拆掉了。"
-    },
-    {
-     "if": "world.peace >= 7",
-     "text": "皇帝那句假话始终没有被人戳穿。太平日子多撑了二十年，鸽座也越来越像威克斯家的祖产。"
-    }
-   ],
-   "if": "!flag.rw_line && !flag.gd_line"
-  },
-  {
-   "if": "(world.word >= 3 && world.word <= 6 && visited.end_standing) && !flag.rw_line && !flag.gd_line",
-   "title": "走漏",
-   "text": [
-    "消息没能保密到 1518 年。先是神殿区的酒馆里有人窃窃私语，后来泰卢姆的传令员直接站上木桶，当街把事情从头到尾说了出来。",
-    {
-     "if": "flag.blackbranch_deal",
-     "text": "最早把神王已死这件事讲开的是黑枝亲王的骑士。他就在深林旁边讲，一个字都没改。"
-    },
-    "加莱尔照常不承认，也不否认。"
-   ]
-  },
-  {
-   "if": "(flag.korgus_rite || flag.korgus_son || flag.korgus_spike || flag.korgus_sold || flag.korgus_lake || flag.korgus_carver) && !flag.rw_line && !flag.gd_line",
-   "title": "杜坎森",
-   "text": [
-    {
-     "if": "flag.korgus_rite",
-     "text": "死齿氏族准备过一副新躯体，想召回杜坎森的魂。1452 年，坚定大队毁掉了它。即使躯体完好，死灵法师也找不到他的一块骨头。乌什卡的木签又多了一道刻痕。"
-    },
-    {
-     "if": "flag.korgus_son",
-     "text": "1472 年竖在南门外的那面骨旗就是杜坎森的骨头。古尔赞败了以后，那副骨头该归谁，氏族里又吵了一次。"
-    },
-    {
-     "if": "flag.korgus_spike",
-     "text": "杜坎森的头在白墙的门上挂了三年，掉下来那天没有人去捡。兽人小孩学会的第一句人类的话，就是那座门的名字。"
-    },
-    {
-     "if": "flag.korgus_sold",
-     "text": "卖尸首得的那箱金冠拿去发了三个营的抚恤。可这一来，1452 年死齿的斯劳手里拿的就是杜坎森的真尸首了。坚定大队多死了四十个人，才把它毁掉。"
-    },
-    {
-     "if": "flag.korgus_lake",
-     "text": "每年奈拉月 11 日，都有人往银池湖里扔蘑菇。湖边的渔民说，那一天的网特别沉。"
-    },
-    {
-     "if": "flag.korgus_carver",
-     "text": "雕骨者的酋长阿祖科尔把那副骨头雕了九年。雕完那天他当众宣布，杜坎森的魂已经上路转世了。氏族上下如今都在等着认一个孩子。"
-    },
-    {
-     "if": "flag.ghost_taken",
-     "text": "杜坎森的鬼魂关在死语者的罐子里，被审问了二十年。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.compact_league || flag.compact_corintar || flag.compact_free || flag.compact_none) && !flag.rw_line && !flag.gd_line",
-   "title": "城",
-   "text": [
-    {
-     "if": "flag.compact_none",
-     "text": "这座城长期无人治理。直到 1479 年真霜月 17 日，先锋行会才收复南城。"
-    },
-    {
-     "if": "flag.compact_league",
-     "text": "黑塔家管收税，世家管巡夜。门板桌后来搬进了北城的一间库房，桌腿下面垫着两块砖。"
-    },
-    {
-     "if": "flag.compact_corintar",
-     "text": "城归科琳塔尔管。城里的孩子都是听着科琳的歌长大的，巡夜的人盾上个个画着红底的剑。门板桌搬进了军团广场，可谁也不敢去坐。"
-    },
-    {
-     "if": "flag.compact_free",
-     "text": "城约一年议一次，各冒险团、世家和氏族各出一个人。门板桌还留在那块空地上，门板前后换过七扇，酒桶一直是原来那两只。"
-    },
-    {
-     "if": "flag.compact_sealed",
-     "text": "城约的抄本上盖着帝国的印，印泥是紫色的。"
-    }
-   ]
-  },
-  {
-   "title": "{?flag.empress_saved:玫瑰与鸽子|庆典}",
-   "text": [
-    {
-     "if": "flag.empress_saved",
-     "text": "皇后活了下来，威克斯与洛伦特的婚盟因此又维持了几年。{?flag.daras_fled:达拉斯逃到了外地。后来有人在塔兰顿见过他，靠缝寿衣过活。|达拉斯在牢里做了八年的寿衣。}"
-    },
-    {
-     "if": "!flag.empress_saved",
-     "text": "皇后死在了三十年庆典上，联姻也就作废了。皇帝随后派人去杀罗吉尔，没杀成，罗吉尔却从此走路有点跛。"
-    }
-   ],
-   "if": "!flag.rw_line && !flag.gd_line"
-  },
-  {
-   "if": "(flag.proof_bardswood || flag.proof_moon || flag.proof_published || flag.proof_kept) && !flag.rw_line && !flag.gd_line",
-   "title": "那个窟窿",
-   "text": [
-    {
-     "if": "flag.proof_bardswood",
-     "text": "巴兹伍德把蜡模收进抽屉，锁好，把钥匙挂上脖子。他从此没再开过抽屉，也一直没舍得扔掉蜡模。"
-    },
-    {
-     "if": "flag.proof_moon",
-     "text": "奥坎娜把那张口供钉在了帐子里，正对着床。她每天早上一起来就先看它一眼。"
-    },
-    {
-     "if": "flag.proof_published",
-     "text": "帝国各地的酒馆都有人比划那一刀，说是用窄刃从背后刺入的。故事每转一道手，那把刀就又长了几寸。"
-    },
-    {
-     "if": "flag.proof_kept",
-     "text": "证据一直压在你们车上没动。到了 1468 年，台上的法师把那一晚演了出来。台下有人想赖，是你们车上那块蜡模让他们赖不掉。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.adenn_damesear || flag.adenn_rogier || flag.adenn_left) && !flag.rw_line && !flag.gd_line",
-   "title": "大公的坟",
-   "text": [
-    {
-     "if": "flag.adenn_damesear",
-     "text": "月神之耳的山坡上有块无字碑。只要夜里看得见月亮，碑前往往会多出一枝郁金香。"
-    },
-    {
-     "if": "flag.adenn_rogier",
-     "text": "塔兰顿城堡里多了一座龛。罗吉尔每天从那里经过都要停一停，有时候就站在那里看兵书。"
-    },
-    {
-     "if": "flag.adenn_left",
-     "text": "皇宫的花圃里新栽了郁金香，是红的。德利安后来被人刺死了。他死前见没见着这些花，各人说法不一。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.belgrak_lost || flag.belgrak_saved || flag.belgrak_struck) && !flag.rw_line && !flag.gd_line",
-   "title": "名单",
-   "text": [
-    {
-     "if": "flag.belgrak_lost",
-     "text": "再没人见过贝尔格拉克。雷萨格从此不提他的名字，要是有人先提，他便立刻沉下脸。"
-    },
-    {
-     "if": "flag.belgrak_saved",
-     "text": "1475 年玛瑙之门重立的那天，贝尔格拉克也到场了。他坐在最后一排，手里攥着那份名单。上面三百一十二条，他一条也没再去讨。"
-    },
-    {
-     "if": "flag.belgrak_struck",
-     "text": "账本上第一次有人划掉了自家的一条。兵团里有一半人从此不认他，他也不在乎。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.wall_sealed || flag.wall_defaced || flag.wall_rubbed) && !flag.rw_line && !flag.gd_line",
-   "title": "那面墙",
-   "text": [
-    {
-     "if": "flag.wall_sealed",
-     "text": "1490 年以后，陆续有人找到那扇门。他们看到的，只是一个早已被人从外面一砖一砖砌死的入口。"
-    },
-    {
-     "if": "flag.wall_defaced",
-     "text": "后来的人只看得出最后一幅被人凿过。凿的人显然是不想让人知道什么，结果人人都在猜。"
-    },
-    {
-     "if": "flag.wall_rubbed",
-     "text": "拓片一共四张纸，{?visited.end_funeral:收在万神道那座庙的供桌下|收在一只樟木箱子里}，旁边压着石头。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.staff_home || flag.staff_returned || flag.staff_fey) && !flag.rw_line && !flag.gd_line",
-   "title": "那根杖",
-   "text": [
-    {
-     "if": "flag.staff_home && flag.staff_to_dominic",
-     "text": "多米尼克得到了断杖。他拿它主持过许多次仪式，却一次也没把它当拐杖用。"
-    },
-    {
-     "if": "flag.staff_home && flag.staff_to_temples",
-     "text": "断杖收进了神殿的库房，登记的时候写的名目是“来历待考”。"
-    },
-    {
-     "if": "flag.staff_home && !flag.staff_to_dominic && !flag.staff_to_temples",
-     "text": "{?visited.end_funeral:断杖横放在那张空台子上，后来再也没人拿起来过。|断杖一直放在板车上，压着别的东西。}"
-    },
-    {
-     "if": "flag.staff_returned",
-     "text": "断杖放回了那座小龛，龛前照常有人来供贝珠。供的人并不知道它出过一趟远门。"
-    },
-    {
-     "if": "flag.staff_fey",
-     "text": "断杖如今在愚者亲王的宫里。听说妖精们拿它当门闩用。"
-    }
-   ]
-  },
-  {
-   "if": "met.ushka && (party.ushka || (!flag.rw_line && !flag.gd_line))",
-   "title": "{?party.ushka:锤子|罐子}",
-   "text": [
-    {
-     "if": "party.ushka && !flag.rw_line",
-     "text": "乌什卡回到烂刀氏族，教了三十年的巡游规矩。轮到她自己受归尘礼时，主持的是她的徒弟，磨骨足足用了两天。"
-    },
-    {
-     "if": "party.ushka && flag.rw_line",
-     "text": "乌什卡留在了约地，在各家的坟场教了三十年的巡游规矩。轮到她自己受归尘礼时，主持的是她的徒弟，磨骨足足用了两天。"
-    },
-    {
-     "if": "!party.ushka && world.unburied >= 5",
-     "text": "洛朗的架子上多了一只罐子，罐口的蜡封上压着一枚兽人的指印。乌什卡的魂在里面。"
-    },
-    {
-     "if": "!party.ushka && world.unburied <= 4",
-     "text": "洛朗少了一只手。剑之誓约的人说，那是被一个兽人女人砍掉的，砍完她还把那只手磨成了粉。"
-    }
-   ]
-  },
-  {
-   "if": "met.tan && !flag.rw_line && !flag.gd_line",
-   "title": "阿坦",
-   "text": [
-    {
-     "if": "flag.tan_told",
-     "text": "1520 年，第十一次泛神会议上，有人问阿坦，神死了，怎么不见他伤心？他说：“我伤心过了。比你们早大半辈子。”"
-    },
-    {
-     "if": "flag.tan_morningstar",
-     "text": "阿坦把第四十一句改了，改成了求鸦王。有没有回音，没有人敢问。"
-    },
-    {
-     "if": "flag.tan_stayed",
-     "text": "1490 年，恩德拉尔的人在林子旁边遇见一个老头，说的是坎诺话。他先问今年是哪一年，接着问卡斯托纳斯那座庙的屋顶修上了没有。"
-    },
-    {
-     "if": "!flag.tan_told && !flag.tan_morningstar && !flag.tan_stayed",
-     "text": "1520 年，会上终于有人把神王已死这句话说了出来。后排坐着一位东坎诺口音的老祭司，听完松了一口气。他的晨祷已经念了七十多年，每天四十句。"
-    }
-   ]
-  },
-  {
-   "if": "met.nixee",
-   "title": "{?flag.toll_nixee:傻子|欠条}",
-   "text": [
-    {
-     "if": "flag.toll_nixee",
-     "text": "有些人在深林里迷了路，却不知怎么又走了出来，摊开手，掌心多了一张写着价钱的树皮。树皮上是妮克西的笔迹。"
-    },
-    {
-     "if": "!flag.toll_nixee && visited.end_dookansday",
-     "text": "妮克西带着地精先走了一步。第一条规矩本来就是活着。"
-    },
-    {
-     "if": "!flag.toll_nixee && !visited.end_dookansday",
-     "text": "康原{?world.room >= 6 || flag.rw_line || flag.gd_line:保住了，她成了地鹰氏族第一个跟人类签约没吃亏的人|还是丢了，她把地契折成小方块，塞进了鞋里}。她还给氏族立了新规矩：跟人类签约之前，先看看对方埋不埋自己的死人。"
-    }
-   ]
-  },
-  {
-   "if": "met.garaele",
-   "title": "{?flag.garaele_left:不承认，也不否认|1802 年冬}",
-   "text": [
-    {
-     "if": "flag.garaele_left",
-     "text": "加莱尔回了月山。三百年里不断有人登门，问她见没见过那面墙。她从来没有承认过，也没有否认过。"
-    },
-    {
-     "if": "!flag.garaele_left && !flag.rw_line && !flag.gd_line",
-     "text": "1802 年冬天，加莱尔死在安本科斯特。屋里堆的全是纸。遗稿里有一页只写了一个日期：1472 年奈拉月 11 日。{?visited.end_standing:日期下面是空的。|日期下面写得满满的，字很小，署名排在最后。}"
-    },
-    {
-     "if": "!flag.garaele_left && (flag.rw_line || flag.gd_line)",
-     "text": "1802 年冬天，加莱尔死在安本科斯特。屋里堆的全是纸。遗稿里有一页，顶上写着一个日期：1472 年奈拉月 11 日。日期下面写得满满的，字很小，她的署名排在最前面。"
-    }
-   ]
-  },
-  {
-   "if": "origin == 'corintar'",
-   "title": "那截皮带",
-   "text": [
-    {
-     "if": "item.shield_strap && visited.end_sword",
-     "text": "科琳的盾带后来被奉为圣物，装在玻璃匣里，就陈列在她倒下的空地旁。隔着玻璃，还看得见皮上的两个铆钉孔。"
-    },
-    {
-     "if": "item.shield_strap && !visited.end_sword",
-     "text": "那截盾带你一直带在身上，皮子都磨得发亮了。你死时，照你的意思拿它陪了葬。"
-    },
-    {
-     "if": "!item.shield_strap",
-     "text": "那截盾带早就不在你手里了。它后来去了哪里，你打听过两次，都没问出来。"
-    }
-   ]
-  },
-  {
-   "if": "origin == 'sons'",
-   "title": "那顶王冠",
-   "text": [
-    "罗吉尔死于 1473 年。他的旧部把达梅里亚的王冠送到蓝牙面前。蓝牙没有接，蓝牙的大儿子也没接。",
-    {
-     "if": "flag.f_crown_yes",
-     "text": "去递王冠的人里面有你。你双手捧着它进了蓝牙的帐子，又双手捧着它出来了。他没有接。"
-    },
-    {
-     "if": "flag.f_crown_no",
-     "text": "去递王冠的人里面没有你。蓝牙没接王冠的事，你是在塔兰顿的城门外面听说的。"
-    },
-    "后来戴上它的是蓝牙的小儿子，那年十八岁。"
-   ]
-  },
-  {
-   "if": "origin == 'wex'",
-   "title": "最后一封报告",
-   "text": [
-    {
-     "if": "flag.f_report_sent",
-     "text": "最后一封报告{?var.honest_reports > var.false_reports:句句属实|修饰得十分漂亮}，顺利送到巴兹伍德手上。他活到 1609 年，始终把这封信单独收在抽屉里。"
-    },
-    {
-     "if": "flag.f_report_clerk",
-     "text": "最后一封报告钉在了旧集市的告示板上，被雨泡烂了。后来又有人抄了三次。巴兹伍德活到了 1609 年，这一份他是从别人的信里读到的。"
-    },
-    {
-     "if": "flag.f_report_burned",
-     "text": "最后一封报告烧掉了。巴兹伍德活到了 1609 年，这封信他等过，后来也就不等了。"
-    },
-    {
-     "if": "!flag.f_report_sent && !flag.f_report_clerk && !flag.f_report_burned",
-     "text": "最后一封报告{?var.honest_reports > var.false_reports:写的是实话|写得很好看}。巴兹伍德活到了 1609 年，那封信他一直收在抽屉里，跟别的信分开放着。"
-    }
-   ]
-  },
-  {
-   "if": "origin == 'grudge'",
-   "title": "账本",
-   "text": [
-    "账本翻到玛瑙之门那一页，{?flag.entry_struck:那笔债已经勾销，旁边是你的签名|那笔债仍在，页背多了一行小字}。1475 年，矮人重新回到山堡定居。"
-   ]
-  },
-  {
-   "if": "origin == 'tide'",
-   "title": "手背",
-   "text": [
-    "你的手背上，那抹绿色始终没有褪去。",
-    {
-     "if": "flag.road_ghurad",
-     "text": "你跟着古拉德种地去了。第一年的麦子被雹子打了，第二年有了收成。"
-    },
-    {
-     "if": "flag.road_arosha",
-     "text": "你跟了阿罗莎，在林木之墙上站过岗。墙那边的人后来都管你叫邻居。"
-    },
-    {
-     "if": "flag.road_gurzan",
-     "text": "你走的是古尔赞那条路，一直走到了头。氏族里的孩子后来学规矩，学的是你从收尸队带回去的那几条。"
-    }
-   ]
-  },
-  {
-   "if": "faction == 'heirs'",
-   "title": "谱",
-   "text": [
-    "后来有人把家谱上缺的事补了进去。补写的那一笔，是照你当年在仓房里说的那句话写的。"
-   ]
-  },
-  {
-   "if": "faction == 'tried'",
-   "title": "应声",
-   "text": [
-    "只要喊出声，就有人应。那天山下应声的人里，有一半是冲着收尸队来的。"
-   ]
-  },
-  {
-   "if": "faction == 'crownless'",
-   "title": "空椅子",
-   "text": [
-    "神王的座位空着的那些年，第一个想坐上去的是晨星会，那个夜里拜鸦王的秘密会社。{?flag.southgate_held:你们拦住了他们，只是拦得不太体面。|他们用了十年，才把你们当年在地下通道里砸掉的东西重新置办齐。}"
-   ]
-  },
-  {
-   "if": "(is.god) && !flag.gd_line",
-   "title": "多一座龛",
-   "text": [
-    "万神道替你留了一座龛。各殿为香火钱的归属争了三年。你曾坐在最后一排听过一次，没有人认出你。"
-   ]
-  },
-  {
-   "if": "(is.god) && !flag.gd_line",
-   "title": "多米尼克的问题",
-   "text": [
-    "多米尼克年过九十，仍在追问你和科琳是什么关系。你的回答没有两次相同，他照样逐句记下，最后足足记满四本。"
-   ]
-  },
-  {
-   "if": "(is.god) && !flag.gd_line",
-   "title": "收尸的神",
-   "text": [
-    "你仍留在板车旁。乌什卡总说可惜，一个不会死的人，偏偏把埋葬死者的手艺学得这么好。"
-   ]
-  },
-  {
-   "if": "(is.god) && !flag.gd_line",
-   "title": "诏令",
-   "text": [
-    "各殿花了三年查考那道禁止神亲临人间的诏令。结论是立诏的神王已死，诏令作废。原先争执不下的两派都请你作证，听完以后，都在你的证词上签了字。"
-   ]
-  },
-  {
-   "if": "(is.god) && !flag.gd_line",
-   "title": "第三百一十三条",
-   "text": [
-    {
-     "if": "flag.god_walked_list",
-     "text": "红宝石领的账上有这样一条：“某神，玛瑙之门，一四二四，已到。”最后两个字是贝尔格拉克亲手改的，原先那两个字他用一道横线划掉了。"
-    },
-    {
-     "if": "!flag.god_walked_list",
-     "text": "红宝石领的账上还有一笔未清：“某神，玛瑙之门，一四二四，未到。”{?flag.entry_313:是贝尔格拉克亲手写下的。|是后来的账房补写的。}"
-    },
-    {
-     "if": "!flag.god_walked_list",
-     "text": "每一任管账的都翻到过这一条，看完都说，这一位迟早会来。"
-    }
-   ]
-  },
-  {
-   "if": "is.god && flag.god_answered_for_him && !flag.gd_line",
-   "title": "晨祷",
-   "text": [
-    "每天天一亮，你都听得见晨祷。起先是一个人的声音，后来成了两个人，再后来换成了一个年轻的。第四十一句始终没有人念。"
-   ]
-  },
-  {
-   "if": "(is.immortal) && !flag.gd_line",
-   "title": "1530 年，那块空地",
-   "text": [
-    "蓝牙去世时一百零五岁。他想在科琳倒下的地方火化，人们照办了。曾围坐门板桌的人，如今到场的只有你和加莱尔。她回头望着你：“又是我们俩。”"
-   ]
-  },
-  {
-   "if": "(is.immortal) && !flag.gd_line",
-   "title": "待收",
-   "text": [
-    "在死神奈拉特的名册里，你名下依旧空白。每年奈拉月 11 日，巷口总有个红袍人。有人猜他来收你，也有人猜他只想讨口饭。他从未朝你走过来。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "约地，1482 年",
-   "text": [
-    "立约十年，界石重立了一千四百块，每一块上刻着相邻两家的名字。卡斯托纳斯从一万二千人涨到了六万。下城有了地精坊，坊里每扇门上装两个把手，一高一低。",
-    "西边印的地图上，从白墙到艾伦河上游，从银池湖到长者郡，只标着一个名字：卡斯托纳斯共约。1474 年，帝国在阿巴兰同约地划了界，界约上盖着紫印。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "熊心",
-   "text": [
-    "古尔赞活到 1491 年，死在长者郡，受的是归尘礼。他那只手一直在，魂没有进过谁的罐子。嗜血者氏族没有散，银现月 4 日的氏族聚会成了约地最大的牲口集。",
-    {
-     "if": "flag.rw_won_duel && item.gurzan_axe >= 1",
-     "text": "有人问起 1472 年，他总是先说斧子。他这辈子只丢过一把斧子，夺走它的人把斧柄朝前递了回来。"
-    },
+  id: 's1444',
+  rev: 1,
+  era: 1444,
+  title: '送神',
+  coin: '金冠',
+  startDate: '1444年奈拉月11日',
+  intro: [
+    '兽人大酋长是你杀的。他掐着你的脖子问你叫什么名字，你说了，顺手捅穿了他的喉咙。',
+    '功劳记在了死去的圣女科琳头上。你站出来说了一句实话，挨了二十军棍，脖子上挂着“冒功”的木牌，被罚去推尸车。当天夜里，有人拿铁锹活埋你。',
+    '坑里，你旁边那具尸体睁开了眼。大酋长叫出了你的名字，他说：“天下只有我能替你作证。”',
+  ],
+  tracks: [
     {
-     "if": "flag.rw_won_duel && item.gurzan_axe < 1",
-     "text": "有人问起 1472 年，他说他砍满了三斧，对面的人一步没有动，也没有还手。他父亲到死也没有碰上过这样的，他碰上了，所以他活到了老。"
+      key: 'days', name: '剩下的日子', desc: '离卡斯坦月 1 日还有几天。那天各神殿投票立神王，兽人立大酋长，人类的领主上山立皇帝。', start: 51, min: 0, max: 51,
+      labels: ['就是今天', '最后几天', '不到三个星期', '一个多月', '刚开始'],
     },
     {
-     "if": "flag.rw_won_word",
-     "text": "有人问起 1472 年，他说九个人带着斧子进过他的圈，他都赢了。第十个空着手进来，把他父亲的名字念对了，他没有东西可砍。"
+      key: 'white', name: '左手的白', desc: '你的左手从指尖开始变白，力气大得出奇。用一次，白的地方往上长一截，耳朵里的祷告就多几百句。', start: 1, min: 0, max: 10,
+      labels: ['指尖', '手腕', '手肘', '肩膀', '心口'],
     },
-    {
-     "if": "flag.rw_won_pair",
-     "text": "有人问起 1472 年，他说那天他砍的是一句话。有人替那句话挨了斧，没有让开，话就立住了。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "没有打起来的仗",
-   "text": [
-    "1519 年，昂特拉斯没有人写宣言。1572 年没有十字军。1620 年和 1675 年，科琳的信众和阿德安的信众各自在庙里过节，没有打仗。1560 年下的雨是清的。",
-    "约地的孩子在课本里读到，第十一次泛神会议是 1472 年在一顶帐子里开的，会上给一位死了一千四百多年的王发了丧。",
-    {
-     "if": "flag.rw_heaven_adean",
-     "text": "阿德安坐天位，科琳的剑挂在他的右手边。两家的祭司每年奈拉月十日一起给先王上香。"
-    },
-    {
-     "if": "flag.rw_heaven_corin",
-     "text": "科琳坐天位。她每一任大祭司的就任礼，都由阿德安的主祭来主持。"
-    },
-    {
-     "if": "flag.rw_heaven_empty",
-     "text": "那把椅子一直空着，诸神同席。阿德安和科琳的座位挨着，五十年里没有人提过谁该坐得高一点。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "白骨",
-   "text": [
-    "约的第一条不许驱使死人。约地每一具尸首都有人埋，每一座坟都有名字，死灵法师在这里找不到一具可用的尸体。埃斯蒂尔王国没有出现。",
+    { key: 'word', name: '真相传开', desc: '有多少人知道，大酋长到底是谁杀的，科琳到底是怎么死的。', start: 0, min: 0, max: 10, labels: ['没人知道', '几个人知道', '营里在传', '满街在传', '全天下都知道'] },
+    { key: 'embers', name: '兽人战火', desc: '大酋长死了，他的二十个氏族还在东坎诺。数值越高，越可能再打起来。', start: 5, min: 0, max: 10, labels: ['冷灰', '余温', '暗火', '复燃', '燎原'] },
+  ],
+  reputations: [
+    { key: 'corintar', name: '科琳塔尔', desc: '科琳留下的那支队伍，蓝牙带兵，多米尼克审案，洛朗管死人。', start: 0 },
+    { key: 'companies', name: '冒险团', desc: '东坎诺的十几支冒险团，加上负怨者的矮人和北要塞的守兵。他们先问军饷，再认本事。', start: 0 },
+    { key: 'league', name: '世家', desc: '卡斯托纳斯的世家和回来要地的旧领主。', start: 0 },
+    { key: 'clans', name: '兽人氏族', desc: '大酋长留下的二十个氏族，还有地下通道里的地精。', start: 0 },
+    { key: 'throne', name: '帝国朝廷', desc: '威克斯皇帝，还有替他当密探的那些人。', start: 0 },
+    { key: 'moon', name: '月党', desc: '流亡的达梅里亚人，跟着少主罗吉尔。', start: 0 },
+    { key: 'temples', name: '神殿', desc: '各位神的祭司，新年第一天他们要投票。', start: 0 },
+  ],
+  origins: [
     {
-     "if": "flag.rw_jars_broken",
-     "text": "洛朗没有成为巫师王。他腰上的皮扣一直空着，剑之誓约后来替门板桌押送争地的文书。"
+      id: 'corintar', name: '科琳的队伍', region: '东坎诺 · 卡斯托纳斯', flag: 'B02', nationName: '科琳塔尔',
+      blurb: '你在科琳背后站了一年，她的后背归你管。那天有人在你耳朵边喊：“去吧，她身后有我！”你往前冲了六步，她就死了。全队没有一个人肯跟你说话，你也想不起来喊话的是谁。', tags: ['离开了六步', '全队不理你', '谁喊的那句话'],
+      startScene: 'p_corintar_01',
+      start: { rep: { corintar: 2, clans: -1, temples: 1 }, world: {}, flags: [], items: { shield_strap: 1 }, gold: 15 },
     },
     {
-     "if": "flag.rw_jars_sealed",
-     "text": "洛朗没有成为巫师王。他那七只罐子到死没有再添一只，死后照约的第一条开了封。"
+      id: 'sons', name: '达梅里亚之子', region: '东坎诺 · 卡斯托纳斯', flag: 'B07', nationName: '达梅里亚之子',
+      blurb: '前年皇宫里，流亡的大公背上插着匕首死了，有人冲进来，看见匕首在你手里。你是去替他拔刀的，没有人信。今天你又杀了一个大人物，还是没有人信。', tags: ['杀大公的人', '流亡军', '说真话没人信'],
+      startScene: 'p_sons_01',
+      start: { rep: { moon: 2, throne: -2, companies: 1 }, world: {}, flags: [], items: { moon_badge: 1 }, gold: 10 },
     },
-    "瓦丽娜后来雇活人修墙。她每年向门板桌抱怨一次工钱，每年照付。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "没有烧的城",
-   "text": [
     {
-     "if": "flag.pixiebury_warned",
-     "text": "皮克精之墓一直没有烧。1467 年的那场火没有来，古拉德老死在自己的床上，碎心者的歌传进了西边的酒馆。"
+      id: 'wex', name: '皇帝的差事', region: '东坎诺 · 卡斯托纳斯', flag: 'A30', nationName: '威克斯',
+      blurb: '皇帝的密令是等科琳打赢，就射死她，你的妹妹扣在他们手里。你扣扳机以前换了靶子，箭射进了大酋长的喉咙。灭口的命令已经在路上了，来杀你的是跟你扛了三年梯子的兄弟。', tags: ['换了靶子', '妹妹是人质', '灭口的在路上'],
+      startScene: 'p_wex_01',
+      start: { rep: { throne: 2, moon: -2, league: 1 }, world: {}, flags: [], items: { bardswood_letter: 1 }, gold: 30 },
     },
     {
-     "if": "!flag.pixiebury_warned",
-     "text": "皮克精之墓在 1467 年被烧过一次。立约以后，约地出钱把它重建了起来。立约那天来的四十个人，都住回了原来的街。"
+      id: 'grudge', name: '负怨者兵团', region: '东坎诺 · 卡斯托纳斯', flag: 'H97', nationName: '负怨者兵团',
+      blurb: '二十年前玛瑙之门陷落，死了一千三百个矮人，你父亲也在里面。你来给仇人验尸，他却还活着，是你一锤把他钉死的。他睁开眼告诉你：那扇门，是你父亲关的。', tags: ['来收血债', '父亲关的门', '兵团不认账'],
+      startScene: 'p_grudge_01', start: { rep: { companies: 2, clans: -2 }, world: {}, flags: [], items: { grudge_page: 1 }, gold: 25 },
     },
-    "维特斯克的码头上没有卖过一个兽人。康原一直归地鹰氏族，写在约的第三条里。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "城",
-   "text": [
     {
-     "if": "flag.rw_seat_self",
-     "text": "你做了二十年卡斯坦。你定下的规矩里，后人记得最牢的是这一条：新主人上山立誓的那天，要先到门板桌旁边，把名册从第一行念到最后一行。1492 年，你把誓石让给了门板桌推举的下一位。"
+      id: 'tide', name: '退潮的人', region: '东坎诺 · 卡斯托纳斯', flag: 'B01', nationName: '绿潮',
+      blurb: '你在大酋长的战鼓车上锁了三年，用自己的锁链勒死了他。跟你锁在一起的结拜哥哥马布格发了誓：谁勒死了大酋长，他就亲手剐了谁。他天天求你帮他找凶手。', tags: ['奴隶', '结拜哥哥要剐你', '手还在变白'],
+      startScene: 'p_tide_01',
+      start: { rep: { clans: 2, companies: -2, corintar: -1 }, world: {}, flags: [], items: { chain_link: 1 }, gold: 0 },
     },
+  ],
+  factions: [
     {
-     "if": "flag.rw_seat_kalista",
-     "text": "卡莉斯塔·黑塔在位二十二年。她照自己当年排好的次序，把城墙一段一段修了一遍，账目每年奈拉月十一日摆在门板桌上，谁都可以翻。她每年请你去看一次账，你每年都去。"
+      id: 'heirs', name: '承嗣派', motto: '大酋长是我杀的，二十个氏族归我！',
+      blurb: '兽人的规矩：谁亲手杀了大酋长，谁就接下他的氏族、他的仇人和他的儿子。把这份家产收到手，给没地方去的兽人打下一块不用再跑的地。他儿子得管你叫父亲，也最想要你的命。', tags: ['兽人认你当爹', '亲儿子要你的手', '打下一座城'],
+      start: { rep: { league: 1, temples: 1 }, world: { embers: -1 }, flags: [] },
     },
     {
-     "if": "flag.rw_seat_arosha",
-     "text": "阿罗莎·伐橡者在位十七年。城门口的告示一直用两种话写，人类的那一种是你教她的。边区老兵的儿子里，有人进了她的卫队。"
+      id: 'tried', name: '试炼派', motto: '椅子空着，我来坐！', blurb: '试炼山顶那把皇帝的椅子空了四百多年，你一道一道打上去，当人类的新皇帝。捅死科琳的洛朗也在往上爬，他身后跟着四千个死人。',
+      tags: ['背着仇人登山', '从此说不了假话', '跟凶手抢皇位'], start: { rep: { corintar: 1, companies: 1 }, world: {}, flags: [] },
     },
-    {
-     "if": "flag.rw_seat_table",
-     "text": "卡斯托纳斯一直没有王。你做完第一任执约人，任满那天把凳子让了出去，坐到了桌子的另一头。到 1522 年，执约人传到第十七任，其中有四个兽人，两个地精，一个矮人。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && (flag.rw_deep_marker || flag.belgrak_saved)",
-   "title": "玛瑙之门，1475 年",
-   "text": [
-    "1475 年，矮人重立了玛瑙之门，那座 1424 年被绿潮攻破的山城。同一天，矮人之路的头三段通了车。车票是地精卖的，兽人和人同价。",
-    {
-     "if": "flag.belgrak_saved",
-     "text": "贝尔格拉克坐在第一排。他先报了数目：五十一年，一道门，三段路。然后他说，今年是 1475 年，这一笔可以记了。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.tan",
-   "title": "晨祷，四十一句",
-   "text": [
-    "阿坦念了一辈子晨祷，四十一句，最后一句是“愿先王安息”。他后来收的徒弟，只学过这一个版本。",
-    "1520 年有人问他，神位的事要是当年没有定下来，如今会是什么样。他说不知道。那一年每天早晨他都照常念完了，什么事也没有出。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_burial_law",
-   "title": "葬律",
-   "text": [
-    "乌什卡刻在第一条下面的那句话，后来刻在了约地每一处坟场的门上，氏族的字在左，人类的字在右：不拘哪一族的死人，都埋到谁也用不上为止。",
-    "五十年里，约地没有一具尸首被人唤起来干过活。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "抬门板的人",
-   "text": [
-    "约地的人把 1444 到 1472 年叫“抬尸的二十八年”，把 1472 年叫立约年。这里的孩子没有听过“冒险团时代”这个词，因为没有过那样一个时代。",
-    "旧集市旁的空地上立了一块碑。奈拉月十一日的三个名字刻在同一面：科琳陨日，杜坎森陨日，断链日。{?flag.rw_day_shared:那一行是照你在约上的笔迹刻的。|}",
-    "你在约地没有封号。人们提起你，说的是“抬门板的人”。南门外那块里程石旁边，每年都有氏族的孩子用树枝划一个十步宽的圈，轮流扮你{?flag.rw_scarred:，扮你的那个要在胸口画一道疤|}。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "王庭",
-   "text": [
-    "此后五十年，坎诺的君王加冕都到卡斯托纳斯来，等你点头。帝国的皇帝来过，洛伦特的国王也来过，没有一位带着兵。",
-    "正史里，神王已死的消息要到 1518 年才被人印成小册子，满街散发。这一年没有人印它。早在你坐上那把椅子的那一天，这件事就当着一百一十七位主祭说完了，没有什么是瞒着的。",
-    "西边的人管你叫诸神之王。东坎诺的人不这么叫，他们叫你“主丧的王”。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "断链日",
-   "text": [
-    "你话音落下的时候，从白墙到维特斯克的码头，东坎诺的链子都开了。正史里，维特斯克的码头到 1520 年代会明码标价卖兽人。这座码头后来一个人也没有卖过，卖的是长者郡的牲口和艾伦河两岸的麦子。",
-    "东坎诺的铁匠从此不打链子，这一行的手艺到第三代就失传了。他们改打门把手。下城地精坊的每一扇门上都装两个，一高一低。",
-    "每年到了那一天，氏族的孩子把旧铁箍扔进艾伦河，人类的孩子也跟着扔。铁箍不够用，后来改成了扔石子。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "一季",
-   "text": [
-    "第二年，东坎诺收了二十年来的第一季麦子，卡斯托纳斯在南门外盖了三座新仓，氏族的车和人类的车排在同一条队里。十年后，这座城的人口翻了五倍。",
-    "正史里，这片地要荒上几十年，由十八支冒险团各占一块，互相打，也同氏族打，后世管那一段叫“冒险团时代”。东坎诺的孩子没有听说过这个词。那些队长的后人，如今大半在种地。",
-    "旧日庇护地的那枝新芽，十年长到了三人高。黑枝亲王的乌鸦一直守着它。西边新印的地图上，这片地只标一个名字，用的是你的名号。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "没有打起来的仗",
-   "text": [
-    "1519 年，昂特拉斯没有人写宣言。1520 年不用再开会，那次会早就开过了。1572 年没有十字军。1620 年和 1675 年的两场科琳战争没有打，本该死在那两场仗里的人，各自过完了一辈子。1560 年起本该下二十年的红雨，一滴也没有落。",
-    "多米尼克活到九十多岁，问你的问题记了四本。最后一本的最后一页是你的回答，他抄完那一页，在下面写了两个字：过秤。那以后他没有再问过。"
-   ]
-  },
-  {
-   "if": "flag.gd_line && !flag.gurzan_soul_taken && !flag.gurzan_buried && !flag.gurzan_returned",
-   "title": "熊心",
-   "text": [
-    "古尔赞活到了 1491 年，死在长者郡，受的是归尘礼。正史里他会在 1472 年被人砍掉剩下的那只手，魂被收进罐子。他那只手一直在，嗜血者氏族也没有散，每年银现月 4 日的氏族聚会成了东坎诺最大的牲口集。",
     {
-     "if": "flag.gd_gurzan_stands",
-     "text": "氏族的孩子问起那一天，他总是说，他是站着立的誓，那一位没有让他跪。那把断了头的斧柄，后来和门板收在了一处。"
+      id: 'crownless', name: '无冕派', motto: '天上没人，椅子拆了！', blurb: '所有人都说神王在天上看着。找到他早就死了的证据，当着一万人把他叫出来，让大家自己看。他们会先把你绑上火刑柱。',
+      tags: ['一万人要烧你', '自己人卖了你', '叫神出来对质'], start: { rep: { clans: 1, companies: 1 }, world: { word: 1 }, flags: [] },
     },
+  ],
+  premades: [
     {
-     "if": "flag.gd_gurzan_knelt",
-     "text": "氏族的孩子问起那一天，他总是说，他这辈子只跪过一次，是替他父亲跪的，跪完是那一位伸手把他拉起来的。"
+      id: 'gicela', name: '东墙的吉塞拉', gender: 'f', race: 'human', subrace: 'escanni', cls: 'fighter', background: 'soldier',
+      abil: { str: 16, dex: 14, con: 14, int: 8, wis: 13, cha: 10 }, profs: ['perception', 'survival'], portrait: 'gen_human_knight_f',
+      blurb: '她替科琳扛左边那面盾。冲出去的那六步，她每晚在梦里重走一遍。', bio: '四岁那年东墙的村子着了火，有人把她塞进一辆往西去的粪车，她在难民营里长大，学会了排队，也学会了抢饭。去年她跟着援军打了回来，路过自己家的地，没认出来。',
+      tags: ['简单上手'], origins: ['corintar'],
     },
-    {
-     "if": "flag.gd_gurzan_chief",
-     "text": "他在父亲留下的首位上一直坐到去世，是氏族里坐得最久的大酋长。有人问他那个位子是谁给的，他说没有人给，是有人指了指，说了一句“你坐，我看着”。"
-    }
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "躺下的",
-   "text": [
-    "从那一天起，东坎诺再没有一具白骨站起来过。正史里，死灵法师瓦丽娜会拿死人建起埃斯蒂尔王国，法师骑士洛朗会成为东坎诺的第一个巫师王。这两件事都没有发生。洛朗腰上的皮扣一直空着，他晚年在科琳塔尔教年轻人用剑。",
-    "瓦丽娜替你管了三十年的账，东坎诺每一座坟的姓名、日子和去向都在她的册子里。她到老都在抱怨一件事：活人干活要饷，逢年过节还要歇工。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "晨祷",
-   "text": [
-    "{?met.tan:阿坦活到了九十多岁。他每天清晨念四十一句，一句不少，每天都有人应。|万神道的祭司每天清晨念四十一句，一句不少，每天都有人应。}五十年后，各殿新入门的小祭司已经不知道这篇祷词曾经只念到四十句。",
     {
-     "if": "met.tan",
-     "text": "他去世的那天早晨，第四十一句是你替他念的。念完你自己应了一声。"
+      id: 'aucan', name: '奥坎·西尔·维尔西尔', gender: 'm', race: 'human', subrace: 'escanni', cls: 'bard', background: 'noble',
+      abil: { str: 9, dex: 15, con: 13, int: 10, wis: 13, cha: 15 }, profs: ['performance', 'insight', 'perception'],
+      portrait: 'gen_human_rogue_m', blurb: '全军都在唱的那首科琳之歌是他写的。最后一段是假的，他在场，他知道。',
+      bio: '法拉内安的贵族子弟，样样都会一点，哪样都不出挑，有人当着他的面都能把他的名字叫错。多米尼克叫他把歌的结尾改成“同归于尽”，他改了，从那天起他不敢听人唱这首歌。', tags: ['正史人物'], origins: ['corintar'],
     },
-    {
-     "if": "flag.gd_dragon",
-     "text": "蓝宝石望那座塌了半边的塔修好了，墙上刻着“银龙于此再临”。这一次是真的，全城的人都抬头看见过。"
-    }
-   ]
-  },
-  {
-   "if": "is.immortal && flag.gd_line",
-   "title": "1530 年，那块空地",
-   "text": [
-    "蓝牙去世时一百零五岁。他想在科琳倒下的那块空地上火化，人们照办了。当年围坐门板桌的人，到场的只剩你和加莱尔。举火把的是古尔赞的孙子，他是自己从长者郡走来的，没有人请。",
-    "加莱尔回头看了看你，又看了看那个举火把的年轻兽人，说：“又是我们俩。这次多了一个。”"
-   ]
-  },
-  {
-   "title": "名册",
-   "text": [
-    "军令下面，这些年添上的姓名{?var.rites >= 6:已经写满了半扇门|不算长，可每一行都有人来认过}。",
     {
-     "if": "flag.korgus_rite || flag.korgus_lake",
-     "text": "科尔古斯·杜坎森。"
+      id: 'ademar', name: '阿德玛·西纳·丹瓦尔', gender: 'm', race: 'human', subrace: 'damerian', cls: 'cleric', background: 'squire',
+      abil: { str: 13, dex: 11, con: 14, int: 9, wis: 15, cha: 13 }, profs: ['religion', 'medicine'], portrait: 'gen_human_knight_m',
+      blurb: '大公断气的时候他正在念送终的经文，念到一半伸手去拔刀。那段经文到今天没念完。', bio: '他是达梅里亚的随军祭司。少主罗吉尔躺进棺材装死逃出帝国，送葬的也是他，一路念着悼词走过了关卡，威克斯的兵在后面跟了一路。', tags: ['治疗'],
+      origins: ['sons'],
     },
     {
-     "if": "!flag.korgus_rite && !flag.korgus_lake",
-     "text": "第一行空着一格，旁边写着“杜坎森，去向见别处”。"
+      id: 'cella', name: '瑟拉·塔克斯威克', gender: 'f', race: 'half_elf', cls: 'sorcerer', background: 'apprentice',
+      abil: { str: 8, dex: 14, con: 14, int: 12, wis: 10, cha: 17 }, profs: ['deception', 'persuasion'], portrait: 'sun_elf_court_mage_f',
+      blurb: '那天晚上她的法术失了手，王座厅的灯全灭了，所以没有人看清是谁捅的大公。', bio: '她还没从学院毕业，手里的魔杖是赊的。父亲是个精灵，从来没露过面，只留给她一身不用学就会的法术。她一害怕，附近的灯就灭。', tags: ['施法'],
+      origins: ['sons'],
     },
     {
-     "if": "flag.urn_buried",
-     "text": "军士长，月神之耳，有月亮的晚上。"
+      id: 'carsten', name: '哈德威克的卡斯滕', gender: 'm', race: 'human', subrace: 'alenic', cls: 'fighter', background: 'soldier',
+      abil: { str: 16, dex: 12, con: 15, int: 8, wis: 14, cha: 10 }, profs: ['perception', 'insight'], portrait: 'gen_human_knight_m',
+      blurb: '妹妹莉泽每个月给他写一封信。最近三封，字太工整了。', bio: '三卫出身的威克斯大剑手，个子大，胆子也大，只怕收不到信。前年攻打皇宫那天夜里，他被叫到花园里挖了一整夜的坑，上面交代他：你什么也没看见。', tags: ['简单上手'],
+      origins: ['wex'],
     },
-    {
-     "if": "flag.parents_buried_deep || flag.parents_carried",
-     "text": "守昔者夫妇，两个人，一块碑。"
+    {
+      id: 'rosamond', name: '林伍德的罗莎蒙德', gender: 'f', race: 'human', subrace: 'alenic', cls: 'rogue', background: 'scribe',
+      abil: { str: 9, dex: 15, con: 11, int: 14, wis: 13, cha: 13 }, profs: ['deception', 'persuasion', 'sleight', 'perception'],
+      portrait: 'gen_human_rogue_f', blurb: '全威克斯最好的弩手，一辈子只射偏过一次，就是这次。',
+      bio: '她本来是个公证人，别人分赃，她坐在旁边记数。巴兹伍德看中她嘴紧，后来发现她弩射得更好。她妹妹莉泽从那天起就被“请”去做客了。', tags: ['交涉'], origins: ['wex'],
     },
     {
-     "if": "!flag.brok_lives",
-     "text": "布罗克，红宝石领，铲子留给了车上。"
+      id: 'thora', name: '索拉·石账', gender: 'f', race: 'dwarf', subrace: 'ruby_dwarf', cls: 'cleric', background: 'acolyte',
+      abil: { str: 13, dex: 8, con: 16, int: 10, wis: 15, cha: 13 }, profs: ['history', 'medicine'], portrait: 'dwarven_theologian_f',
+      blurb: '她替兵团记了十二年账。父亲那一条是她亲手抄的：下落不明。', bio: '负怨者兵团的祭司，账本归她背，足有四十斤。她划掉过三笔账，每划掉一笔，就给欠债那家的后人写一封信，告诉他们两清了。', tags: ['治疗'],
+      origins: ['grudge'],
     },
-    {
-     "if": "flag.adenn_damesear || flag.adenn_rogier",
-     "text": "阿登·天枪。"
+    {
+      id: 'pip', name: '皮普·枝下', gender: 'm', race: 'halfling', cls: 'rogue', background: 'criminal',
+      abil: { str: 8, dex: 17, con: 12, int: 10, wis: 13, cha: 15 }, profs: ['sleight', 'acrobatics', 'perception', 'investigation'],
+      portrait: 'gnome_spymaster', blurb: '守门的矮人把他从渡口捡回来，当儿子养。门破那天，养父把他塞进通风井，自己去关了里门。',
+      bio: '汤姆斯桥来的半身人，替矮人兵团开锁、钻洞。他在通风井里待了一夜，听见有人在外面拍门，拍到天亮。这件事他从来没有跟兵团的人说过。', tags: ['潜行'], origins: ['grudge'],
     },
     {
-     "if": "flag.gurzan_buried",
-     "text": "古尔赞·熊心，归尘礼，磨了两天。"
+      id: 'krug', name: '克鲁格·半吼', gender: 'm', race: 'orc', subrace: 'green_orc', cls: 'barbarian', background: 'hunter',
+      abil: { str: 17, dex: 13, con: 15, int: 8, wis: 12, cha: 10 }, profs: ['athletics', 'intimidation'],
+      portrait: 'green_orc_grand_captain', blurb: '大酋长嫌他冲锋的时候喊得太响，割了他半条舌头。他还是跟了八年。',
+      bio: '嗜血者氏族的狂战士，十六岁独自猎过一头野猪。舌头少了半条以后他说话漏风，新兵笑他，他就让新兵也喊一声冲锋试试。', tags: ['简单上手'], origins: ['tide'],
+    },
+    {
+      id: 'snik', name: '斯尼克·门把手', gender: 'm', race: 'goblin', cls: 'wizard', background: 'merchant',
+      abil: { str: 8, dex: 16, con: 13, int: 16, wis: 12, cha: 10 }, profs: ['arcana', 'history'], portrait: 'exodus_goblin_court_mage',
+      blurb: '他给大酋长的营帐看了三年门，偷学了萨满的法术。没有人想过地精会偷这个。', bio: '这个洞穴地精给书贩跑过腿，认得的字比多数骑士都多。大酋长喊他从来不叫名字，只喊“门把手”。', tags: ['施法'], origins: ['tide'],
+    },
+  ],
+  races: ['human', 'elf', 'half_elf', 'dwarf', 'halfling', 'gnome', 'half_orc', 'orc', 'goblin', 'kobold', 'gnoll', 'ogre'],
+  companions: {
+    ushka: {
+      id: 'ushka', name: '乌什卡', gender: 'f', race: 'orc', subrace: 'green_orc', cls: 'fighter', subclass: 'fighter_company',
+      abil: { str: 17, dex: 13, con: 15, int: 8, wis: 12, cha: 10 }, profs: ['athletics', 'survival', 'medicine'],
+      equip: { weapon: 'blade_and_hammer', armor: 'chain_shirt', offhand: null, trinket: null }, portrait: 'green_orc_commandant_f',
+      blurb: '烂刀氏族的女兽人，专管送死人：烧肉，磨骨头，念名字。她是大酋长的长女，父亲从来没有认过她。她跟着你的车，等着亲手磨了他的骨头。',
+    },
+    tan: {
+      id: 'tan', name: '阿坦', gender: 'm', race: 'human', subrace: 'escanni', cls: 'cleric', subclass: 'cleric_regent',
+      abil: { str: 14, dex: 11, con: 14, int: 8, wis: 16, cha: 12 }, profs: ['religion', 'history'],
+      equip: { weapon: 'procession_head', armor: 'chain_shirt', offhand: 'shield', trinket: null }, portrait: 'gen_human_mage_m',
+      blurb: '十六岁的小祭司，守着一座没有屋顶的神王庙，每天做四十一句晨祷，等神王回他一句话。你骗他的次数多了，他会不信你。',
     },
-    {
-     "if": "visited.end_funeral",
-     "text": "最后一行写的是卡斯特洛斯。下面有人添了两个字：事毕。"
+    nixee: {
+      id: 'nixee', name: '妮克西', gender: 'f', race: 'goblin', cls: 'warlock', subclass: 'warlock_archfey',
+      abil: { str: 8, dex: 15, con: 14, int: 11, wis: 12, cha: 15 }, profs: ['deception', 'persuasion', 'nature'],
+      equip: { weapon: 'dagger', armor: 'leather', offhand: null, trinket: null }, portrait: 'exodus_goblin_trader_f',
+      blurb: '黄眼睛的女地精，替三百个没地方住的族人来讨债。科琳许过他们一块地，科琳死了，没人认账，她就盯上了你。',
     },
-    {
-     "if": "!visited.end_funeral",
-     "text": "最后一行空着。"
-    }
-   ],
-   "if": "!flag.rw_line && !flag.gd_line"
+    garaele: {
+      id: 'garaele', name: '加莱尔·守昔者', gender: 'f', race: 'elf', subrace: 'moon_elf', cls: 'cleric', subclass: 'cleric_regent',
+      abil: { str: 13, dex: 12, con: 14, int: 9, wis: 15, cha: 12 }, profs: ['history', 'religion', 'insight'],
+      equip: { weapon: 'mace', armor: 'chain_shirt', offhand: 'shield', trinket: null }, portrait: 'sun_elf_natural_scientist_f',
+      blurb: '月精灵编年史家，四十三岁，手指上全是墨。大决斗那天她在屋顶上画画，画下了杀科琳的人的背影。',
+    },
+    belgrak: {
+      id: 'belgrak', name: '贝尔格拉克·穴居者', gender: 'm', race: 'dwarf', subrace: 'ruby_dwarf', cls: 'fighter', subclass: 'fighter_company',
+      abil: { str: 15, dex: 13, con: 16, int: 8, wis: 12, cha: 11 }, profs: ['athletics', 'history', 'intimidation'],
+      equip: { weapon: 'warhammer', armor: 'chain_mail', offhand: 'shield', trinket: null }, portrait: 'dwarven_commandant',
+      blurb: '替矮人看守试炼山山门的老兵，山里的机关他闭着眼睛都摸得到。他有一件事憋了二十年，一喝酒就想说。',
+    },
+  },
+  quests: {
+    q_proof: {
+      title: '大酋长是我杀的', desc: '全军都信科琳跟大酋长同归于尽。只有你和躺在车上的大酋长知道不是。公祭那天他要被当众烧掉，烧了就再没有人能替你作证。',
+      stages: ['推着尸车，把大酋长平安运到公祭。', '当着一万人的面，说出大酋长是谁杀的。', '三家人堵在断桥两头，决定跟谁走。'], doneText: '话你已经当众说出口了，信不信由他们。',
+    },
+    q_corin: { title: '谁捅死了科琳', desc: '她的裹尸布里有一条木头做的左腿，背上有一个刀口。', stages: ['弄清楚她的左腿去了哪里。', '她是被人从背后捅死的，找出那个人。'], doneText: '是洛朗捅死了科琳。他说只想借她三个时辰。' },
+    q_korgus: {
+      title: '跟大酋长的约定', desc: '他替你作证，你答应最后跟他堂堂正正再打一场。他说那天是没吃早饭。', stages: ['管好他的尸首，还有他的嘴。', '你的左手原来是他的，他原来又是捡来的，得想想怎么还。', '该了结了。'],
+      doneText: '你跟大酋长的约定了结了。他嘴上没认输。',
+    },
+    q_h: {
+      title: '二十个氏族归我', desc: '照兽人的规矩，大酋长的家产归杀了他的人。氏族归你，仇人归你，儿子也归你。',
+      stages: ['落大雪以前，给兽人打下一座过冬的城。', '左手没了，氏族散了，大酋长也被抢走了。十天之内抢回来。', '新年第一天，进圈跟古尔赞夺斗。'], doneText: '二十个氏族有了去处。',
+    },
+    q_t: {
+      title: '椅子空着，我来坐', desc: '试炼山停了四百多年，你的手一按，它醒了。洛朗比你先上了山。',
+      stages: ['一道一道过完试炼。', '洛朗叫死人捅死了你，全天下都当你死了。从坟里爬出去，把东西一样一样拿回来。', '新年第一天，王冠落下来以前赶到山顶。'], doneText: '山顶那把椅子有了结果。',
+    },
+    q_c: {
+      title: '天上没人', desc: '你当着一万人喊了一句天上没人。多米尼克贴出告示，二十八天以后烧死你。',
+      stages: ['找到神王死了的证据，叫各族的人自己签一张约。', '约书烧了，阿坦走了，你绑在火刑柱上。先活下来，再把人找回来。', '新年第一天，当着一万人请神王降罪。'], doneText: '有人在天上答了话，大家也都看见了他是谁。',
+    },
+    q_o_corintar: {
+      title: '她身后有谁', desc: '有人在你耳朵边喊了一句“去吧，她身后有我”，你往前冲了六步，科琳就死了。', stages: ['想起来喊话的人是谁。', '喊话的是洛朗，他等了一年，就等你离开那六步。', '再站到那一格上，这次一步不退。'],
+      doneText: '同样的六步，这次你没有离开。',
+    },
+    q_o_sons: {
+      title: '大公背上的匕首', desc: '达梅里亚人里，一半管你叫杀大公的。你是去替他拔刀的。', stages: ['找一个能替你说话的人。', '大公的魂在洛朗的罐子里，他亲口说你是来拔刀的。', '让罗吉尔当着全军听见这句话。'],
+      doneText: '罗吉尔当众把银月旗交还给了你。',
+    },
+    q_o_wex: {
+      title: '妹妹的信', desc: '莉泽的信越写越工整，信纸上有股汤味。皇帝的人拿她当人质。', stages: ['弄清楚莉泽关在哪里。', '她就在卡斯托纳斯，关在奥特拉克元老手里。把她带出来。', '皇帝的亲笔信到了，给他一个答复。'],
+      doneText: '莉泽自己走进门来，问有没有吃的。',
+    },
+    q_o_grudge: {
+      title: '门是谁关的', desc: '大酋长说，关上玛瑙之门的是你父亲，他把自己的一千三百个兵关在了外面。',
+      stages: ['弄清楚那道关门的命令是谁下的。', '送信的是贝尔格拉克，下命令的是国王，你父亲是照办。', '把账本上你父亲那一行改对。'], doneText: '账本上，你父亲的名字后面写着两个字：奉命。',
+    },
+    q_o_tide: { title: '马布格的誓', desc: '结拜哥哥发了誓，要剐了勒死大酋长的人。他还不知道就是你。', stages: ['瞒着他，或者找个时候告诉他。', '他知道是你了，刀在他手里。', '这个誓怎么算，有个说法。'], doneText: '马布格的誓有了了结。' },
+  },
+  chapters: [
+    { title: '序章 · 科琳的队伍', note: '1 级，一个人。大酋长掐着你的脖子。', scene: 'p_corintar_01', if: "origin == 'corintar'" },
+    { title: '序章 · 达梅里亚之子', note: '1 级，一个人。手里只有一根旗杆。', scene: 'p_sons_01', if: "origin == 'sons'" },
+    { title: '序章 · 皇帝的差事', note: '1 级，一个人。弩已经上了弦。', scene: 'p_wex_01', if: "origin == 'wex'" },
+    { title: '序章 · 负怨者兵团', note: '1 级，一个人。你来给仇人验尸。', scene: 'p_grudge_01', if: "origin == 'grudge'" },
+    { title: '序章 · 退潮的人', note: '1 级，一个人。脚上锁着链子。', scene: 'p_tide_01', if: "origin == 'tide'" },
+    {
+      title: '第一幕 · 尸车', note: '2 级，乌什卡在队。大酋长躺在你车上，还剩五十天。', scene: 'a1_01',
+      effects: ['level 2', 'companion +ushka', 'flag korgus_here', 'rest long'],
+    },
+    {
+      title: '第一幕 · 公祭', note: '3 级，乌什卡、阿坦、妮克西在队。去劫牢，离公祭还有五天。', scene: 'a1_12',
+      effects: [
+        'level 3',
+        'companion +ushka',
+        'companion +tan',
+        'companion +nixee',
+        'flag korgus_here',
+        'flag leg_found',
+        'flag stab_known',
+        'item +wooden_leg',
+        'quest q_proof start',
+        'quest q_korgus start',
+        'quest q_corin start',
+        'rest long',
+      ],
+    },
+    {
+      title: '第二幕 · 承嗣 · 认父', note: '4 级。三千兽人等着看，古尔赞跪不跪。', scene: 'a2h_01',
+      effects: ['level 4', 'flag rt_h', 'flag korgus_here', 'flag laurens_known', 'quest q_korgus start', 'rest long'],
+    },
+    {
+      title: '第二幕 · 试炼 · 上山', note: '4 级。手按在誓石上，说一句假话就碎骨头。', scene: 'a2t_01',
+      effects: ['level 4', 'flag rt_t', 'flag korgus_here', 'flag laurens_known', 'flag laurens_lesson', 'quest q_korgus start', 'rest long'],
+    },
+    {
+      title: '第二幕 · 无冕 · 渎神', note: '4 级。一万人举着火把追你，铁门还关着。', scene: 'a2c_01',
+      effects: ['level 4', 'flag rt_c', 'flag korgus_here', 'flag laurens_known', 'item +wooden_leg', 'quest q_korgus start', 'rest long'],
+    },
+    {
+      title: '第三幕 · 承嗣 · 独臂', note: '6 级，左臂没了。还剩十天，把丢的东西抢回来。', scene: 'a3h_01',
+      effects: [
+        'level 6',
+        'flag rt_h',
+        'flag one_arm',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag h_knelt',
+        'flag h_fort',
+        'flag h_swap',
+        'flag laurens_chained',
+        'world white =0',
+        'companion +ushka',
+        'companion +belgrak',
+        'companion +nixee',
+        'quest q_korgus start',
+        'quest q_h start',
+        'rest long',
+      ],
+    },
+    {
+      title: '第三幕 · 试炼 · 死人上山', note: '6 级，你刚从自己的坟里爬出来。还剩十天。', scene: 'a3t_01',
+      effects: [
+        'level 6',
+        'flag rt_t',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag t_oath',
+        'flag t_golem',
+        'flag laurens_stabbed',
+        'world white =5',
+        'companion +garaele',
+        'companion +belgrak',
+        'companion +tan',
+        'item +wooden_leg',
+        'quest q_korgus start',
+        'quest q_t start',
+        'rest long',
+      ],
+    },
+    {
+      title: '第三幕 · 无冕 · 请神', note: '6 级，绑在火刑柱上，火已经点着了。', scene: 'a3c_01',
+      effects: [
+        'level 6',
+        'flag rt_c',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag c_mural',
+        'flag c_rubbing',
+        'flag gurzan_joined',
+        'flag nixee_sold',
+        'flag tan_voice',
+        'flag ushka_wax',
+        'flag korgus_here',
+        'world white =6',
+        'companion +ushka',
+        'quest q_korgus start',
+        'quest q_c start',
+        'rest long',
+      ],
+    },
+    {
+      title: '终章 · 承嗣 · 夺斗', note: '9 级。新年第一天，跟古尔赞进圈。', scene: 'f_h_01',
+      effects: [
+        'level 8',
+        'flag rt_h',
+        'flag one_arm',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag h_knelt',
+        'flag h_fort',
+        'flag h_swap',
+        'flag laurens_chained',
+        'world white =0',
+        'companion +ushka',
+        'companion +belgrak',
+        'companion +nixee',
+        'flag h_moot',
+        'flag h_korgus_back',
+        'flag korgus_here',
+        'flag horn_told',
+        'flag h_letters',
+        'quest q_korgus start',
+        'quest q_h start',
+        'rest long',
+      ],
+    },
+    {
+      title: '终章 · 试炼 · 加冕', note: '9 级。王冠离洛朗的头还有一寸。', scene: 'f_t_01',
+      effects: [
+        'level 8',
+        'flag rt_t',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag t_oath',
+        'flag t_golem',
+        'flag laurens_stabbed',
+        'world white =5',
+        'companion +garaele',
+        'companion +belgrak',
+        'companion +tan',
+        'flag t_jar',
+        'flag t_corin_body',
+        'flag t_dominic',
+        'flag t_letters',
+        'flag t_korgus_done',
+        'flag t_citadel',
+        'flag korgus_here',
+        'quest q_korgus start',
+        'quest q_t start',
+        'rest long',
+      ],
+    },
+    {
+      title: '终章 · 无冕 · 对质', note: '9 级。你站上火刑台，请神王来劈你。', scene: 'f_c_01',
+      effects: [
+        'level 8',
+        'flag rt_c',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag c_mural',
+        'flag c_rubbing',
+        'flag gurzan_joined',
+        'flag nixee_sold',
+        'flag tan_voice',
+        'flag ushka_wax',
+        'flag korgus_here',
+        'world white =6',
+        'companion +ushka',
+        'flag c_pact2',
+        'flag c_tan',
+        'flag c_letters',
+        'flag c_truebook',
+        'flag c_company',
+        'companion +garaele',
+        'companion +nixee',
+        'quest q_korgus start',
+        'quest q_c start',
+        'rest long',
+      ],
+    },
+    {
+      title: '凡人改写 · 二十氏族之父', note: '9 级。六万兽人，走正门进城。', scene: 'rw_h_01',
+      effects: [
+        'level 8',
+        'flag rt_h',
+        'flag one_arm',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag h_knelt',
+        'flag h_fort',
+        'flag h_swap',
+        'flag laurens_chained',
+        'world white =0',
+        'companion +ushka',
+        'companion +belgrak',
+        'companion +nixee',
+        'flag h_moot',
+        'flag h_korgus_back',
+        'flag korgus_here',
+        'flag horn_told',
+        'flag h_letters',
+        'quest q_korgus start',
+        'quest q_h start',
+        'rest long',
+      ],
+    },
+    {
+      title: '凡人改写 · 卡斯坦', note: '9 级。把科琳抬上山，让她自己说。', scene: 'rw_t_01',
+      effects: [
+        'level 8',
+        'flag rt_t',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag t_oath',
+        'flag t_golem',
+        'flag laurens_stabbed',
+        'world white =5',
+        'companion +garaele',
+        'companion +belgrak',
+        'companion +tan',
+        'flag t_jar',
+        'flag t_corin_body',
+        'flag t_dominic',
+        'flag t_letters',
+        'flag t_korgus_done',
+        'flag t_citadel',
+        'flag korgus_here',
+        'item +corin_jar',
+        'quest q_korgus start',
+        'quest q_t start',
+        'rest long',
+      ],
+    },
+    {
+      title: '凡人改写 · 空椅', note: '9 级。当犯人混进祭司投票的大会。', scene: 'rw_c_01',
+      effects: [
+        'level 8',
+        'flag rt_c',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag c_mural',
+        'flag c_rubbing',
+        'flag gurzan_joined',
+        'flag nixee_sold',
+        'flag tan_voice',
+        'flag ushka_wax',
+        'flag korgus_here',
+        'world white =6',
+        'companion +ushka',
+        'flag c_pact2',
+        'flag c_tan',
+        'flag c_letters',
+        'flag c_truebook',
+        'flag c_company',
+        'companion +garaele',
+        'companion +nixee',
+        'item +mural_piece',
+        'quest q_korgus start',
+        'quest q_c start',
+        'rest long',
+      ],
+    },
+    {
+      title: '神的改写 · 断链', note: '要有神力。没有神力，会退回决战前夜。', scene: 'gd_h_01',
+      effects: [
+        'level 8',
+        'flag rt_h',
+        'flag one_arm',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag h_knelt',
+        'flag h_fort',
+        'flag h_swap',
+        'flag laurens_chained',
+        'world white =0',
+        'companion +ushka',
+        'companion +belgrak',
+        'companion +nixee',
+        'flag h_moot',
+        'flag h_korgus_back',
+        'flag korgus_here',
+        'flag horn_told',
+        'flag h_letters',
+        'flag gd_from_a3',
+        'quest q_korgus start',
+        'quest q_h start',
+        'rest long',
+      ],
+    },
+    {
+      title: '神的改写 · 诸神之王', note: '要有神力。没有神力，会退回决战前夜。', scene: 'gd_t_01',
+      effects: [
+        'level 8',
+        'flag rt_t',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag t_oath',
+        'flag t_golem',
+        'flag laurens_stabbed',
+        'world white =5',
+        'companion +garaele',
+        'companion +belgrak',
+        'companion +tan',
+        'flag t_jar',
+        'flag t_corin_body',
+        'flag t_dominic',
+        'flag t_letters',
+        'flag t_korgus_done',
+        'flag t_citadel',
+        'flag korgus_here',
+        'flag gd_from_a3',
+        'quest q_korgus start',
+        'quest q_t start',
+        'rest long',
+      ],
+    },
+    {
+      title: '神的改写 · 送神', note: '要有神力。没有神力，会退回决战前夜。', scene: 'gd_c_01',
+      effects: [
+        'level 8',
+        'flag rt_c',
+        'flag arm_truth',
+        'flag laurens_known',
+        'flag c_mural',
+        'flag c_rubbing',
+        'flag gurzan_joined',
+        'flag nixee_sold',
+        'flag tan_voice',
+        'flag ushka_wax',
+        'flag korgus_here',
+        'world white =6',
+        'companion +ushka',
+        'flag c_pact2',
+        'flag c_tan',
+        'flag c_letters',
+        'flag c_truebook',
+        'flag c_company',
+        'companion +garaele',
+        'companion +nixee',
+        'flag gd_from_a3',
+        'quest q_korgus start',
+        'quest q_c start',
+        'rest long',
+      ],
+    },
+  ],
+  endings: {
+    elderlan: { title: '长者郡', subtitle: '书上只写了古尔赞。他左边那把椅子空着，谁坐谁挨打。', art: 'ev_adventurers_estate', text: ['（待写）'] },
+    north_citadel: { title: '北要塞', subtitle: '山顶那把椅子上坐着一个死人，山门口站着一个活人。', art: 'ev_high_temple_in_distance', text: ['（待写）'] },
+    unclaimed: { title: '无人认领', subtitle: '地图上有一条山谷，写着“无主之地”。那里住着四千户人。', art: 'ev_far_and_wide', text: ['（待写）'] },
+    cart_goes_on: { title: '推车的人', subtitle: '车还在走，换了个推车的。', art: 'load_17', text: ['（待写）'] },
+    father_of_clans: { title: '二十氏族之父', subtitle: '六万兽人进了卡斯托纳斯，走的是正门。', art: 'ev_orc_with_axe', text: ['（待写）'] },
+    castan_again: { title: '卡斯坦', subtitle: '椅子我坐了。不服的，每年今天上山来打。', art: 'ev_the_covenant', text: ['（待写）'] },
+    empty_chair: { title: '空椅', subtitle: '全天下的祭司投票，投出来一把空椅子。', art: 'ev_high_temple_city', text: ['（待写）'] },
+    chainbreaker: { title: '断链', subtitle: '从今往后，谁也叫不动兽人。', art: 'ev_dwarven_dungeon_ongoing', divine: true, text: ['（待写）'] },
+    king_of_gods: { title: '诸神之王', subtitle: '一千四百四十四年的祷告，你一夜答完。', art: 'ev_big_star_in_sky', divine: true, text: ['（待写）'] },
+    send_off: { title: '送神', subtitle: '椅子劈了当柴烧，把他好好送走。', art: 'ev_castellos_is_dead', divine: true, text: ['（待写）'] },
+  },
+  endingScenes: {
+    elderlan: 'end_h', north_citadel: 'end_t', unclaimed: 'end_c', cart_goes_on: 'end_cart', father_of_clans: 'rw_h_end',
+    castan_again: 'rw_t_end', empty_chair: 'rw_c_end', chainbreaker: 'gd_h_end', king_of_gods: 'gd_t_end', send_off: 'gd_c_end',
+  },
+  epilogues: [
+    { if: 'flag.ushka_love', title: '骨头和被子', text: ['乌什卡跟你过日子，睡觉时刀放在枕头下，换成了锤子，后来两样都不放了。'] },
+    { if: 'party.ushka && !flag.ushka_love', title: '归尘礼', text: ['乌什卡走遍各氏族替人磨骨头，见谁都说：我阿爸认过我。'] },
+    { if: 'flag.garaele_love', title: '没有假话的书', text: ['加莱尔的书写完了，第一章的开头是你的名字，写对了。'] },
+    { if: 'flag.c_truebook || flag.garaele_told', title: '那只手', text: ['加莱尔的右手一直没好利索，改用左手写字，字更难看了，没有人仿得了。'] },
+    { if: 'flag.belgrak_dead', title: '第三道门', text: ['试炼山里多了一个矮人形状的石墩，路过的人都拍一下。加莱尔在上面刻了一行字：关门的命令是他送的，他不知道里面写了什么。'] },
+    { if: 'party.belgrak && !flag.belgrak_dead', title: '别拧，跑', text: ['贝尔格拉克回了红宝石领，见到玛瑙之门的孤儿就请喝酒，喝完了再说。'] },
+    { if: 'flag.tan_dead', title: '四十一句', text: ['阿坦的庙修好了屋顶。每天早上有三百个孩子轮着去念，一人念一句，念不完的明天接着念。'] },
+    { if: '!flag.tan_dead && (flag.c_tan || flag.t_tan_told)', title: '他不求回话了', text: ['阿坦不求回话了。他自己给别人回信。'] },
+    { if: 'flag.nixee_deed && (flag.h_deed_paid || flag.nixee_paid)', title: '地契', text: ['妮克西把地契裱起来挂在墙上，按手印的那只手有没有都无所谓，反正画得清楚。'] },
+    { if: 'flag.nixee_cold', title: '欠账', text: ['妮克西每年来信一封，只写数目，利滚利。最后一封夹着一张船票，请你去玩。'] },
+    { if: 'flag.gurzan_marshal || flag.gurzan_joined', title: '熊抓的', text: ['古尔赞跟孩子们讲左眼是熊抓的，熊越讲越大，到后来有六条腿。'] },
+    { if: 'flag.gurzan_free', title: '一个人走的', text: ['古尔赞往北走了，走之前在你营门口坐到天亮，斧子留下了。'] },
+    { if: 'flag.gurzan_dead', title: '两堆灰', text: ['古尔赞和父亲的灰一起撒的，分了两把，乌什卡说他们俩挤在一起要打架。'] },
+    { if: 'flag.laurens_walks', title: '十二个名字', text: ['洛朗拄着拐，在血腐阶梯的河边给人摆渡。不收兽人的钱。'] },
+    { if: 'flag.laurens_free', title: '南边的罐子', text: ['南边传来一个拄剑的法师的消息，他走过的地方，坟都是空的。你磨好了剑。'] },
+    { if: 'flag.laurens_dead', title: '蓝手套', text: ['洛朗那只缺两根手指的蓝手套，埋在离科琳六步远的地方。'] },
+    { if: 'flag.dominic_placard', title: '十二营', text: ['多米尼克挂着“冒功”的牌子走遍十二营，每到一营喊一遍“我冤枉了人”。走到第七营，有人给了他一碗水。'] },
+    { if: 'flag.dominic_spared', title: '端盆', text: ['多米尼克在瘟疫营端了一冬天的盆，没有再替任何人称过罪。'] },
+    { if: 'flag.ottrac_jailed', title: '汤', text: ['奥特拉克的牢房每天有人送汤，是下城的人送的，每一碗都写着一个名字。'] },
+    { if: 'flag.horn_told', title: '靴子', text: ['老霍恩找回了那双靴子，不合脚，照样穿着。'] },
+    { if: 'flag.wish_1 || flag.wish_2', title: '黑羽毛', text: ['海默的老娘后来也来领尸，她不知道儿子打人时在笑。你把那根黑羽毛烧了。'] },
+    { if: 'flag.gunther_hid', title: '这一具还热着', text: ['冈瑟后来洗了一个月的澡。谁在他旁边敲木板，他就闭上眼睛躺下。'] },
+    { if: 'flag.sold_deed', title: '谁杀的', text: ['没人记得大酋长是谁杀的了。只有加莱尔的书里写着。乌什卡也记得，因为你又告诉过她一遍。'] },
+    { if: 'flag.tusk_knelt || flag.tusk_told', title: '蓝牙', text: ['蓝牙当了一辈子大团长，到死没叫过科琳的名字，只有喝醉了那一次，叫得很清楚。'] },
+    { if: 'flag.daras_alive || flag.ottog_alive', title: '五个人里剩下的', text: ['每年奈拉月 11 日，看见过科琳是怎么死的那几个人凑在一起喝一顿，先给死了的倒一碗。'] },
+    { if: 'var.names >= 4', title: '记得', text: ['你把记下的死人名字交给了加莱尔。她那本书的最后几页，全是名字。'] },
+    { if: "origin == 'corintar'", title: '六步', text: ['你老了以后在自家院子里量过，从门口到井边，正好六步。'] },
+    { if: "origin == 'sons'", title: '旗子', text: ['银月旗在罗吉尔书房里挂着，铜尖还是弯的，他不许人修。'] },
+    { if: "origin == 'wex'", title: '莉泽的信', text: ['莉泽写信给你，字又歪又大，这次真是她自己写的。'] },
+    { if: "origin == 'grudge'", title: '奉命', text: ['红宝石领的账本翻到玛瑙之门那一页，你父亲名字后面写着两个字：奉命。下命令的国王写在他前面。'] },
+    { if: "origin == 'tide'", title: '颜色', text: ['你的手后来停在了一个颜色上，你自己挑的，不告诉别人。'] },
+    { if: 'flag.t_dominic', title: '倒着念', text: ['奈拉特的祭司从此把判词先倒着念一遍，念得通的才许往外送。这条规矩是多米尼克定的。'] },
+    { if: 'flag.t_map_orc && flag.fin_t', title: '一块黑矿石', text: ['你放在石头堆顶上的那块兽人矿石，没有人敢拿下来。有个兽人矿村的村长爬上去看了一眼，回头去北要塞谢你，扛了一头猪。'] },
+    { if: 'flag.crossed', title: '从那边过来的人', text: ['你先跟着一边走，半路又去了另一边。两边喝酒都给你留了位子，两边都说你是他们的人。'] },
+    { if: 'flag.rt_paid', title: '半路插进来的', text: ['当年骂你插队的那个人，后来逢人就说，那天在断桥上他第一个看出你行。'] },
+    { if: 'world.white >= 8', title: '冷手', text: ['你那只手夏天冰西瓜很好用。你耳朵不好使，要跟你说话得扯你的袖子。可是哪家孩子发烧，你比邻居先知道。'] },
+    { if: 'is.god && !flag.gd_won', title: '没用上的神力', text: ['你本来可以一句话办完，你偏偏一步一步走完了。大酋长到最后都在骂你傻。'] },
+    { if: 'flag.nixee_hand && !flag.nixee_paid', title: '三百张船票', text: ['地鹰氏族有一百多人坐船走了。妮克西没上船，她站在码头上，用那只好手数了三遍人数。'] },
+  ],
+  flagNotes: {
+    p_name_true: '大酋长问你叫什么，你说了真名', p_name_other: '大酋长问你叫什么，你报了别人的名字', p_spat: '大酋长问你叫什么，你吐了他一口血', p_silent: '大酋长问你叫什么，你没有答',
+    glove_seen: '看清了那只缺两根手指的蓝铁手套', lips_seen: '看清了科琳回头喊的是两个字的名字', p_read: '审判那天照着判词念了', p_x_beaten: '在《冒功》选了：照念：科琳杀了他，我什么也没做',
+    p_spoke: '审判那天说了实话', p_called_tusk: '审判那天喊蓝牙替你作证', p_smashed: '审判那天砸了东西', p_x_still: '在《靴子归谁》选了：听死人的，闭上眼装死',
+    p_x_rope: '在《靴子归谁》选了：小声问他：你是谁？', p_x_shovel: '在《靴子归谁》选了：冲上面喊：靴子归你们，拉我上去！', korgus_here: '大酋长在你车上', name_will: '记住了小威尔的名字',
+    p_x_hum: '在《缝进去》选了：用鼻子哼昨晚鼓手教你们唱的家乡歌', p_x_bite: '在《缝进去》选了：一口咬住穿过来的线，不松嘴', p_x_grab: '在《缝进去》选了：隔着布抓住他的手指头',
+    p_x_girl: '在《靶子》选了：问奥托格：换了你，你射谁？', p_x_dead: '在《按到底》选了：报真名，用手掌把箭按到底', p_x_ladder: '在《天下只有我能替你作证》选了：冲奥托格喊：你闺女问起我，你怎么说？',
+    p_x_brok: '在《渣坑》选了：回头往坡上滚，用身子撞打手的腿', tide_lied: '答应替马布格找凶手，没告诉他就是你', a1_x_01: '本场开关：第一步做完了', a1_x_ottog: '在《他要吃的》选了：先把捆过你的那根绳子还给奥托格',
+    a1_x_03: '本场开关：第一步做完了', laurens_lesson: '洛朗教过你剑', told_names: '把看见的人的名字告诉了洛朗', lied_names: '对洛朗说了假名字', kept_names: '没告诉洛朗谁看见了',
+    wish_1: '拿海默的命跟梦里的声音做过买卖', a1_x_04: '本场开关：第一步做完了', leg_found: '知道科琳的左腿是木头的', tusk_stopped: '拦住蓝牙，没让他砍', a1_x_06: '本场开关：第一步做完了',
+    tusk_told: '蓝牙说了实话', a1_x_07: '本场开关：第一步做完了', soup_drunk: '喝过奥特拉克元老的汤', a1_x_tan07: '在《狗洞》选了：对阿坦说：奥特拉克是好人', ushka_left: '乌什卡走了',
+    ushka_held: '乌什卡差点走，没走成', nixee_deed: '在妮克西的地契上按过白手印，许了地', ottog_alive: '奥托格还活着', ottog_dead: '奥托格死了', a1_x_half: '在《屋顶上画画的人》选了：抢画跑',
+    stab_known: '知道科琳是被捅死的', a1_x_word: '在《屋顶上画画的人》选了：冲楼下的兽人奴仆用兽人话喊：科琳是人类自己捅死的！去告诉古尔赞！', a1_x_12: '本场开关：第一步做完了',
+    wish_2: '叫梦里的声音让半条街的人睡着过', daras_alive: '达拉斯还活着', a1_x_13: '本场开关：第一步做完了', daras_dead: '达拉斯死了',
+    a1_x_tan13: '在《一条街一条街地搜》选了：对阿坦说：没事，他们都好好的', golem_seen: '知道石像在给大酋长跪', gurzan_told: '告诉过古尔赞他父亲听得见', ushka_back: '把乌什卡找回来了',
+    a1_x_brandoc: '在《公祭前夜》选了：找老布兰多克喝酒', own_clue: '出身的私债有了线索', horn_told: '告诉了老霍恩他儿子埋在哪', a1_x_tan16: '在《公祭前夜》选了：对阿坦说：没有',
+    holy_hand: '被人当成圣手供起来过', rt_h: '走承嗣这条路：二十个氏族归我', gd_from_a1: '从第一幕上的天', rt_t: '走试炼这条路：椅子空着我来坐', rt_c: '走无冕这条路：天上没人',
+    a1_x_18: '本场开关：第一步做完了', a1_x_mother: '在《供起来》选了：对她说实话：我听得见你，可是我办不到', holy_used: '用圣手的名头下过令', a1_x_19: '本场开关：第一步做完了',
+    brandoc_spoke: '老布兰多克当众说了三句话', korgus_spoke: '大酋长当众替你作证', a1_x_tan19: '在《别烧他》选了：对阿坦说：是神迹', a1_x_mabug: '在《别烧他》选了：对马布格说：对，都是为了那三百个人', a1_x_mabug_wait: '答应马布格，跑出去以后亲口告诉他',
+    laurens_known: '知道捅死科琳的是洛朗', a1_x_21: '本场开关：第一步做完了', rt_paid: '断桥上半路改了主意，付过代价', walked_away: '撒手不干了，推车走了', fin_cart: '走到了结局《推车的人》',
+    h_knelt: '古尔赞跪过', h_x_louder: '对古尔赞说过“大点声，后排没听见”', gurzan_eye: '古尔赞左眼没了，说是熊抓的', h_swap: '换回了六十个人', h_x_jib_alive: '吉布活了过来',
+    h_x_glove: '手套缝死了，用左手得先撕开线', h_x_told_camp: '当着全营认了账，喊过吉布的名字', h_ruled: '拿那只白手叫酋长们跪过', h_x_tied: '你把锁链交到马布格手里',
+    h_x_charge: '一句话叫四百人冲上去送死，乌什卡走了，后来又回来', gd_from_a2: '从第二幕上的天', h_x_saved_first: '冰窟窿里先拽的是古尔赞', arm_truth: '知道你的左手是神王的左臂',
+    h_told: '大酋长的遗嘱当众说完了', own_turn: '出身的私债翻过来了', ushka_love: '你和乌什卡好上了', h_x_pipe: '贝尔格拉克讲过进城的石洞', h_x_tickets: '妮克西告诉过你，有人出三百张船票买你',
+    h_x_mabug: '陪马布格埋过人', h_fort: '有了过冬的城', h_x_wall: '古尔赞带人爬了北墙', h_x_chair: '左边那把椅子有了主意', h_deed_paid: '磨坊街给了地精',
+    nixee_cold: '还欠着妮克西的债，她冷了脸', laurens_chained: '洛朗锁在你的车尾', h_x_sober: '尝出酒里有药', gurzan_hurt: '古尔赞问过父亲有没有夸过他', h_x_covered: '替大酋长撒过谎',
+    h_x_offered: '把左边的椅子让给古尔赞', h_x_eyes: '断胳膊的时候一直看着古尔赞的眼睛', one_arm: '左臂没了', mabug_dead: '马布格替你死了', h_x_crawl: '断胳膊的时候喊了大酋长，他朝你爬过来',
+    h_x_worthy: '断胳膊的时候对古尔赞说：你配', h_x_nails: '断胳膊的时候抓住古尔赞的手腕，要疼一起疼', h_x_sit: '听那个声音说过“我坐着呢”', crossed: '第二幕末尾换过边',
+    h_x_unlock: '解开过洛朗一只手', h_x_loan: '输给碎剑者的酋长，借来四百人', h_x_blade_dead: '碎剑者的酋长死了，换了他妹妹', h_x_blade_hand: '碎剑者的酋长来当你的左手',
+    h_x_mabug_lift: '喊住了被缝成卫兵的马布格', h_korgus_back: '尸首抢回来了', h_x_slaugh_works: '斯劳把一百多只手送回家', h_x_bait: '学了洛朗的一招：卖个破绽',
+    h_x_foot: '学了洛朗的一招：绊脚', h_x_teeth: '学了洛朗的一招：用牙', h_drum: '乌什卡改了第七拍，把洛朗从冰河里叫了回来', h_letters: '看过三摞信', ottrac_talk: '奥特拉克当着你的面全招了',
+    ottrac_held: '奥特拉克在你手里', h_x_south: '骗鸦王往南追，刺客少一半', h_x_grain: '白得六十车粮食', gurzan_begged: '他跪着求过你', h_x_promise: '答应过古尔赞，那只手你来管',
+    h_x_maug_free: '莫古妮娅走了', h_x_maug_cook: '莫古妮娅留下洗锅', h_x_maug_dead: '莫古妮娅死了', gunther_hid: '冈瑟打了败仗躲起来装死，叫你逮住了', h_moot: '二十酋长认了你',
+    h_x_dad: '大酋长说了为什么不认自己的儿女', h_x_song: '陪古尔赞唱完乌格的歌', gd_from_a3: '从决战前夜上的天', own_done: '出身的私债了结了', gd_from_f: '从终章上的天',
+    h_x_name_bear: '古尔赞给自己取名熊心', f_voice: '鸦王借古尔赞的嘴说话', ottrac_dead: '奥特拉克死了', ottrac_jailed: '奥特拉克关进了牢里',
+    laurens_walks: '洛朗自己把腿还了，拄着拐走回来', laurens_dead: '洛朗死了', dominic_placard: '多米尼克挂着“冒功”的牌子走了十二营', gurzan_dead: '古尔赞死了',
+    gurzan_free: '放古尔赞走了', gurzan_marshal: '古尔赞当了元帅', korgus_burned: '大酋长拿回了手，自己走进火里', korgus_fought: '欠大酋长的那一架打完了', fin_h: '走到了结局《长者郡》',
+    rw_won: '凡人改写做成了', rw_h_won: '大酋长在墙头当众说了实话，六万人进了城', carleon_yield: '八百条命，你放过了卡莱昂', carleon_dead: '杀了卡莱昂', h_x_drew: '叫卡莱昂拔过一次剑',
+    fin_rw_h: '走到了结局《二十氏族之父》', gd_x_black: '黑皮兽人有了名字', h_x_sorry: '杜卡涅尔认了错', gd_won: '神的改写做成了', gd_h_won: '扯断了拴着兽人的链子',
+    gd_x_sleep: '让大酋长睡着了', gd_x_work: '大酋长醒着，要替三千家干一百年的活', gd_x_knife: '把刀交给了那三千家的人，大酋长由她们定', gd_x_kneel: '叫大酋长一家一家去磕头',
+    fin_gd_h: '走到了结局《断链》', t01_b: '本场开关：第一步做完了', t_oath: '在誓石上起过誓，从此说不了假话', t_said_laurens: '在誓石上当众说过科琳是洛朗杀的', t02_b: '本场开关：第一步做完了',
+    t_cook: '厨子波利答应过你', t_map_orc: '往石头堆上放的是谁家的石头：兽人的', t03_b: '本场开关：第一步做完了', t_map_human: '往石头堆上放的是人类的石头', t_map_one: '往石头堆上放石头，不分哪家都算',
+    t04_b: '本场开关：第一步做完了', t_boots: '知道科琳的罐子塞在洛朗当枕头的靴子里', t05_b: '本场开关：第一步做完了', tusk_knelt: '蓝牙认了账', t06_b: '本场开关：第一步做完了',
+    t07_b: '本场开关：第一步做完了', t_golem: '石像给你跪过', garaele_told: '加莱尔认了她写的那九个字', t08_b: '本场开关：第一步做完了', t_truepage: '加莱尔写的那张真话揣在你怀里，后来多了一个刀洞',
+    garaele_love: '你和加莱尔好上了', t09_b: '本场开关：第一步做完了', t_tan_told: '阿坦知道那不是神', t10_b: '本场开关：第一步做完了', belgrak_dead: '贝尔格拉克死了',
+    tan_lost: '阿坦陷在山里断了腿，被守兵背了回来', korgus_wedge: '大酋长当过门楔', t11_b: '本场开关：第一步做完了', laurens_stabbed: '被洛朗叫起来的死人捅过一刀',
+    t_gave_hand: '最后一剑以后伸手拉过洛朗', t13_b: '本场开关：第一步做完了', t3_01_b: '本场开关：第一步做完了', t_dead_name: '你的名字从军令上划掉了，全军当你死了', t3_02_b: '本场开关：第一步做完了',
+    t3_03_b: '本场开关：第一步做完了', jars_smashed: '洛朗的罐子全砸了', t_jar: '科琳的罐子在你手里', t_dominic: '多米尼克站到你这边', t3_04_b: '本场开关：第一步做完了',
+    t_rod: '把二十军棍还给了多米尼克', t3_05_b: '本场开关：第一步做完了', t_corin_body: '科琳的遗体还在', t3_06_b: '本场开关：第一步做完了', t_letters: '看过三摞信',
+    t3_07_b: '本场开关：第一步做完了', t_fed: '先喂饱大酋长再打', t_korgus_done: '跟大酋长那一架打完了', t3_08_b: '本场开关：第一步做完了', t_cobalt: '钴蓝兵团缴械跟了你',
+    t_citadel: '北要塞八百人给你开了门', t_word: '答应过洛朗：开口说话的要不是他，你就砍了他的头', t3_09_b: '本场开关：第一步做完了', t_eve_draw: '前夜让加莱尔画了像', t3_09_c: '本场开关：第二步做完了',
+    t_eve_jar: '前夜陪了蓝牙和罐子', t_eve_tan: '前夜教阿坦骂人', t_f02_b: '本场开关：第一步做完了', t_f03_b: '本场开关：第一步做完了', t_f03_lost: '本场开关：跟洛朗打输过一次',
+    laurens_free: '洛朗带着罐子走了', laurens_lamed: '打断了洛朗那条白腿', has_both: '神王的手和腿一度都在你身上', t_f04_b: '本场开关：第一步做完了', t_f04_lost: '本场开关：跟鸦王打输过一次',
+    t_sat: '你坐过那把椅子', t_f04_c: '本场开关：第二步做完了', fin_t: '走到了结局《北要塞》', t_w02_b: '本场开关：第一步做完了', t_w03_b: '本场开关：第一步做完了',
+    rw_t_won: '科琳自己走进了封神大会', t_w04_b: '本场开关：第一步做完了', t_w04_lost: '本场开关：跟皇帝打输了', t_w04_c: '本场开关：第二步做完了',
+    rw_t_emp_home: '皇帝回去，当众说他是怎么坐上皇位的', rw_t_emp_stay: '皇帝留在山上劈柴', t_w05_b: '本场开关：第一步做完了', t_w05_c: '本场开关：第二步做完了',
+    fin_rw_t: '走到了结局《卡斯坦》', gd_t_korgus: '天上带着大酋长', t_g01_b: '本场开关：第一步做完了', gd_t_golem: '天上带着石像', gd_t_climbers: '天上带着台阶上所有没走完的人',
+    t_g04_b: '本场开关：第一步做完了', gd_t_kaz_dead: '掐死了鸦王', gd_t_won: '把鸦王从神王的椅子上赶了下来', gd_t_kaz_jar: '把鸦王关进了罐子', gd_t_kaz_home: '把鸦王埋在他父亲旁边',
+    t_g05_b: '本场开关：第一步做完了', fin_gd_t: '走到了结局《诸神之王》', c01_b: '本场开关：第一步做完了', c_preached: '地下通道的人开了门', c_leg_given: '木腿扔给了多米尼克',
+    c_boy: '抱着七岁的托比一起跳下桥', gurzan_joined: '古尔赞是你的人', c03_b: '本场开关：第一步做完了', c_altered: '抄罪状的时候改了一句', ushka_wax: '教过乌什卡拿蜡堵耳朵',
+    c_burned: '烧过抄书楼', c_script: '偷了多米尼克的底稿', forgot_tan: '把阿坦忘了', forgot_nixee: '把妮克西忘了', forgot_ushka: '把乌什卡忘了',
+    sold_deed: '把杀大酋长的功劳卖给了妖精', c_half_price: '邪术师只丢了半段记忆', c_mural: '看过壁画', c06_b: '本场开关：第一步做完了', c_rubbing: '手里有壁画的凭据',
+    c_recalled: '把忘了的人想起来了', c07_b: '本场开关：第一步做完了', c_korgus_count: '听大酋长数过他杀的人', c_shouted: '在塔顶喊过神王死了，死了三个人',
+    c_dominic_key: '多米尼克给的塔顶钥匙', c09_b: '本场开关：第一步做完了', c_pact: '立了约书', c_told_nixee: '地给了寡妇，当面告诉过妮克西', c_tan_truth: '跟阿坦说了实话',
+    tan_voice: '阿坦答应了那个声音', c_god_beds: '神亲手治好了三百个孩子', nixee_sold: '妮克西把你卖了', nixee_hand: '妮克西断了一只手', c_west: '先救地精', c_east: '先救自己带来的人',
+    c_recant: '你喊三千人说你是骗子，他们说了，从南门活着走了', c12_b: '本场开关：第一步做完了', c13_b: '本场开关：第一步做完了', c31_b: '本场开关：第一步做完了', c_names: '在火刑柱上念过死人的名字',
+    dominic_owes: '你救过多米尼克', c_shoe: '知道阿坦关在哪扇门后面', c33_b: '本场开关：第一步做完了', c_company: '冈瑟带着他的雇佣兵过来了', c_truebook: '加莱尔撕了假书',
+    ushka_dirge: '乌什卡唱着送葬歌陪父亲走完了', korgus_walked: '大酋长挨家认了账', c36_b: '本场开关：第一步做完了', c_letters: '看过三摞信', c37_b: '本场开关：第一步做完了',
+    c_tan: '阿坦答应：那声音一撒谎，他就闭嘴', nixee_paid: '欠妮克西的地给了', c38_b: '本场开关：第一步做完了', c_pact2: '三千手印按在墙上', c39_b: '本场开关：第一步做完了',
+    dominic_stood: '多米尼克第一个站了起来', fc03_b: '本场开关：第一步做完了', fc03_lost: '本场开关：跟鸦王打输过一次', fc03_c: '本场开关：第二步做完了', tan_dead: '阿坦摔死了',
+    fc04_b: '本场开关：第一步做完了', dominic_spared: '多米尼克去瘟疫营端盆', dominic_dead: '多米尼克死了', fc04_d: '本场开关：第三步做完了', fc04_c: '本场开关：第二步做完了',
+    korgus_gone: '你把手还给神王，大酋长跟着走了', fin_c: '走到了结局《无人认领》', rw_c_won: '三百个祭司都认了神王已死', rc04_b: '本场开关：第一步做完了', rc04_lost: '本场开关：跟鸦王打输过一次',
+    c_chair_door: '神王的空椅子搬到了门口', rc05_b: '本场开关：第一步做完了', c_chair_kept: '神王的空椅子留在原处', c_law_god: '约书第一条：不许替别人的神说话', rc05_c: '本场开关：第二步做完了',
+    c_law_land: '约书第一条：谁种的地归谁', c_law_dead: '约书第一条：不许叫死人来吵架', rc05_d: '本场开关：第三步做完了', fin_rw_c: '走到了结局《空椅》', gd_c_won: '把神王的椅子劈了',
+    gc04_b: '本场开关：第一步做完了', c_crow_truth: '告诉了鸦王，父亲死前喊的是他', fin_gd_c: '走到了结局《送神》',
   },
-  {
-   "if": "flag.rw_line",
-   "title": "门板",
-   "text": [
-    "第四扇门板后来收在万神道的庙里。正面是收尸队二十八年的名册，人的名字和兽人的名字混在一起。背面是二十七个手印，最大的那一个是用仅有的一只手按的。{?flag.rw_plank_burned:烧焦的那个角一直留着。|}",
-    {
-     "if": "flag.rw_order_closed",
-     "text": "庙门上的军令还在。下面有三种笔迹的“事毕”，还有一截画出来的断链。"
-    },
-    {
-     "if": "flag.rw_order_kept",
-     "text": "庙门上的军令还在，下面没有添字。板车每年换一次车轴，跟车的人由二十七家轮流出。"
-    }
-   ]
-  }
- ]
 };

@@ -188,6 +188,8 @@ export const RECAP = {
     { if: 'flag.jaher_given', text: '你把贾赫交给埃利扎尔关进塔里。' },
     { if: 'flag.jaher_killed && !flag.k_late_kill', text: '你杀了贾赫。' },
     { if: 'flag.k_late_kill', text: '你留了贾赫一命。' },
+    { if: 'flag.k_vala_dead', text: '你杀了瓦拉丹。' },
+    { if: 'flag.k_vala_spared', text: '瓦拉丹去给阿穆守坟。' },
   ],
   rw_k_06: [
     { text: '你和贾埃雷尔当街听人告状，布贩苏缇告朝廷拿她儿子伽延顶罪，贾埃雷尔认了自己早就知道，' },

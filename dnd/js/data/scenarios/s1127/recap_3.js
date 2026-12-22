@@ -64,7 +64,7 @@ export const RECAP = {
   a2h_12: [
     { if: 'flag.h_god_walls', text: '瓦拉丹一个人走进关来，' },
     { if: '!flag.h_god_walls && flag.h_opened', text: '你趁着浓烟开门接进三千个人质，瓦拉丹的马队也跟了进来，' },
-    { if: '!flag.h_god_walls && !flag.h_opened', text: '守门的丈夫们不许你放闸，开门接进三千个人质，瓦拉丹的马队也跟了进来，' },
+    { if: '!flag.h_god_walls && !flag.h_opened', text: '你放千斤闸放到一半，守门的丈夫们拿肩膀顶住，接进了三千个人质，瓦拉丹也带兵钻了进来，' },
     { if: 'flag.sword_broken', text: '烧了石门关，打断你的剑，他认出老葵教你的是贾赫的剑法。' },
     { if: '!flag.sword_broken', text: '要烧掉石门关，你灭了火，砍断他的刀，他认出老葵教你的是贾赫的剑法。' },
   ],

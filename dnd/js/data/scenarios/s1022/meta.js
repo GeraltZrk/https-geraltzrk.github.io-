@@ -1486,7 +1486,7 @@ export const META = {
     {
       if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_cold_march',
       title: '船册',
-      text: ['姐姐没有回月火号。她在往北的路上教大家打活扣，绑雪橇，绑帐篷，绑孩子。亲王的船册一直给你们姐弟留着那两行。后来他的女儿拉娜哈莉嫁给了精灵将军贾赫，婚礼上念船册，念到你们的时候，全船站了起来。'],
+      text: ['姐姐没有回月火号。她在往北的路上教大家打活扣，绑雪橇，绑帐篷，绑孩子。亲王的船册一直给你们{m:姐弟|f:姐妹}留着那两行。后来他的女儿拉娜哈莉嫁给了精灵将军贾赫，婚礼上念船册，念到你们的时候，全船站了起来。'],
     },
     {
       if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_high_hopes',
@@ -1570,7 +1570,7 @@ export const META = {
       title: '瓦勒兰',
       text: ['他回了恩特本，把城门驿馆重新盖了起来，自己当掌柜。住店的问他从前是干什么的，他说杀过人，二十三个。有的客人连夜退房，有的客人陪他坐了一晚上。'],
     },
-    { if: 'flag.vezina_dead && !flag.fin_nobody', title: '薇齐娜', text: ['她的小本子在你手里，最后一页记着你的绳痕，写的是真数。旁边画了一条线，线下面写着：比我报的多一圈，他早就知道。'] },
+    { if: 'flag.vezina_dead && !flag.fin_nobody', title: '薇齐娜', text: ['她的小本子在你手里，最后一页记着你的绳痕，写的是真数。旁边画了一条线，线下面写着：比我报的多一圈，{ta}早就知道。'] },
     {
       if: 'flag.vez_loyal && !flag.vez_eye_ok && !flag.vezina_dead && !flag.fin_nobody',
       title: '薇齐娜',

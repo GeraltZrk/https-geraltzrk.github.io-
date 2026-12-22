@@ -148,7 +148,7 @@ a2h_02: {
           '你叫扎斯拉先带人走，自己转身站到了摄政背后。',
           { speaker: '摄政', text: '那三个法师归我，掷弹兵归你。别踩我的脚。' },
         ],
-        enemies: [{ id: 'linked_grenadier', n: 2, name: '王军掷弹兵', hpMult: 1.5 }],
+        enemies: [{ id: 'linked_grenadier', n: 2, name: '王军掷弹兵', hpMult: 2.35 }],
         fleeable: false,
         specials: [
           {
@@ -211,7 +211,7 @@ a2h_02: {
         combat: {
           title: '峡谷口',
           intro: ['你从雪里爬出来，摄政把后背让给了你。', { speaker: '摄政', text: '那三个法师归我，掷弹兵归你。别再踹雪了。' }],
-          enemies: [{ id: 'linked_grenadier', n: 2, name: '王军掷弹兵', hpMult: 1.5 }],
+          enemies: [{ id: 'linked_grenadier', n: 2, name: '王军掷弹兵', hpMult: 2.35 }],
           fleeable: false,
           specials: [
             {
@@ -316,7 +316,7 @@ a2h_03: {
           { speaker: '征召官', text: '这里还有个会打的！一起带走！' },
           { speaker: '布莉妲', text: '你打左边！我打那个当官的！' },
         ],
-        enemies: [{ id: 'link_officer', n: 1, name: '征召官', hpMult: 1.3 }, { id: 'royal_fusilier', n: 2, name: '王军兵', hpMult: 1.4 }],
+        enemies: [{ id: 'link_officer', n: 1, name: '征召官', hpMult: 1.79 }, { id: 'royal_fusilier', n: 2, name: '王军兵', hpMult: 1.93 }],
         allies: [{ id: 'village_militia', n: 1, name: '布莉妲' }],
         fleeable: false,
         specials: [
@@ -382,7 +382,7 @@ a2h_03: {
             { speaker: '征召官', text: '全村都带走！一个一个查！' },
             { speaker: '布莉妲', text: '你打左边！我打那个当官的！' },
           ],
-          enemies: [{ id: 'link_officer', n: 1, name: '征召官', hpMult: 1.3 }, { id: 'royal_fusilier', n: 2, name: '王军兵', hpMult: 1.4 }],
+          enemies: [{ id: 'link_officer', n: 1, name: '征召官', hpMult: 1.79 }, { id: 'royal_fusilier', n: 2, name: '王军兵', hpMult: 1.93 }],
           allies: [{ id: 'village_militia', n: 1, name: '布莉妲' }],
           fleeable: false,
           specials: [
@@ -485,7 +485,7 @@ a2h_04: {
           '你踩着栏杆往讲台上跳。四个亨里克的人挡在讲台前面，手里拎着椅子腿。',
           { speaker: '亨里克', text: '拦住{ta}！别打脸，打脸要赔钱！' },
         ],
-        enemies: [{ id: 'thug', n: 4, name: '动手的议员', hpMult: 1.5 }],
+        enemies: [{ id: 'thug', n: 4, name: '动手的议员', hpMult: 2.16 }],
         fleeable: true,
         specials: [
           {
@@ -759,7 +759,7 @@ a2h_06: {
           { speaker: '押船军官', text: '拦住{ta}！要活的！陛下说了要活的！' },
           { speaker: '卡米尔', text: '我还躺在这里呢……' },
         ],
-        enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 1.4 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 1.5 }],
+        enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 0.89 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 0.95 }],
         fleeable: false,
         specials: [
           {
@@ -808,7 +808,7 @@ a2h_06: {
           '军官弯下腰来看你醒了没有。你一头撞在他鼻子上。',
           { speaker: '押船军官', text: '药呢？不是说睡到天黑吗？' },
         ],
-        enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 1.4 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 1.5 }],
+        enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 0.89 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 0.95 }],
         fleeable: false,
         specials: [
           {
@@ -889,7 +889,7 @@ a2h_06: {
             '你抄起舱板上的铁钩，先砸军官，再砸船底。',
             { speaker: '押船军官', text: '拦住{ta}！要活的！陛下说了要活的！' },
           ],
-          enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 1.4 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 1.5 }],
+          enemies: [{ id: 'link_officer', n: 1, name: '押船军官', hpMult: 0.89 }, { id: 'royal_fusilier', n: 2, name: '王家火枪兵', hpMult: 0.95 }],
           fleeable: false,
           specials: [
             {
@@ -983,7 +983,7 @@ a2h_07: {
           '你和扎斯拉撞出大厅，一路跑上坝顶。天上有东西扑下来，带起的风差点把你掀进水里，是一头狮鹫。',
           { speaker: '狮鹫骑士', text: '离闸门远一点！国王要活的，没说不许断腿！' },
         ],
-        enemies: [{ id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 1.1 }, { id: 'royal_fusilier', n: 3, name: '王军前锋', hpMult: 1.4 }],
+        enemies: [{ id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 0.49 }, { id: 'royal_fusilier', n: 3, name: '王军前锋', hpMult: 0.63 }],
         allies: [{ id: 'ungulan_aux', n: 2, name: '林墙老兵' }],
         fleeable: false,
         specials: [
@@ -1040,7 +1040,7 @@ a2h_07: {
             '你们一前一后冲上坝顶。天上有东西扑下来，带起的风差点把你掀进水里，是一头狮鹫。',
             { speaker: '狮鹫骑士', text: '离闸门远一点！国王要活的，没说不许断腿！' },
           ],
-          enemies: [{ id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 1.1 }, { id: 'royal_fusilier', n: 3, name: '王军前锋', hpMult: 1.4 }],
+          enemies: [{ id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 0.49 }, { id: 'royal_fusilier', n: 3, name: '王军前锋', hpMult: 0.63 }],
           allies: [{ id: 'ungulan_aux', n: 2, name: '林墙老兵' }],
           fleeable: false,
           specials: [
@@ -1391,7 +1391,7 @@ a2h_10: {
           { speaker: '你', text: '一夜！你有一夜工夫告诉我！' },
           { speaker: '扎斯拉', text: '告诉你，国王就听见了！打吧，打完我要去接人！' },
         ],
-        enemies: [{ id: 'zathra_foe', n: 1, name: '扎斯拉', hpMult: 1.25 }],
+        enemies: [{ id: 'zathra_foe', n: 1, name: '扎斯拉', hpMult: 1.49 }],
         fleeable: false,
         noAwe: true,
         beats: [

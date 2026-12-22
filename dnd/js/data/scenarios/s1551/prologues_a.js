@@ -467,7 +467,7 @@ export const SCENES = {
               '第一个亲兵抡着棍子冲过来，第二个绕到了你背后。',
               { speaker: '亲兵', text: '渎神贼家的，把牙留下！' },
             ],
-            enemies: [{ id: 's1551_street_thug', name: '泽隆达尔的亲兵' }],
+            enemies: [{ id: 's1551_street_thug', hpMult: 0.8, name: '泽隆达尔的亲兵' }],
             specials: [
               {
                 id: 'kick_pot',
@@ -548,7 +548,7 @@ export const SCENES = {
             '第一个亲兵抡着棍子冲过来，第二个绕到了你背后。',
             { speaker: '亲兵', text: '渎神贼家的，把牙留下！' },
           ],
-          enemies: [{ id: 's1551_street_thug', name: '泽隆达尔的亲兵' }],
+          enemies: [{ id: 's1551_street_thug', hpMult: 0.8, name: '泽隆达尔的亲兵' }],
           specials: [
             {
               id: 'kick_pot',
@@ -612,7 +612,7 @@ export const SCENES = {
             '第一个亲兵抡着棍子冲过来，第二个绕到了你背后。',
             { speaker: '亲兵', text: '渎神贼家的，把牙留下！' },
           ],
-          enemies: [{ id: 's1551_street_thug', name: '泽隆达尔的亲兵' }],
+          enemies: [{ id: 's1551_street_thug', hpMult: 0.8, name: '泽隆达尔的亲兵' }],
           specials: [
             {
               id: 'kick_pot',

@@ -547,7 +547,7 @@ a3k_04b: {
     label: '掀翻桌子，动手',
     title: '着火的宴会厅',
     intro: ['你一脚踹翻长桌，点着的酒流了一地，火苗贴着地板往四面跑。', { speaker: '卡拉斯', text: '我的地毯！你们看什么！开枪啊！' }],
-    enemies: [{ id: 'calas', n: 1 }, { id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 0.75 }, { id: 'wyv_dragoon', n: 1 }],
+    enemies: [{ id: 'calas', n: 1, hpMult: 1.88 }, { id: 'griffon_knight', n: 1, name: '狮鹫骑士', hpMult: 1.41 }, { id: 'wyv_dragoon', n: 1, hpMult: 1.88 }],
     fleeable: false,
     specials: [
       {
@@ -1034,7 +1034,7 @@ a3k_08: {
       combat: {
         title: '围杀夜',
         intro: [{ speaker: '埃米尔', text: '杀{ta}！杀了{ta}，国王这个国就是我们的！弗雷德里克，你站着干什么！' }, '第四席弗雷德里克拔出剑，手在抖：“我说过，太早了。”'],
-        enemies: [{ id: 'emil', n: 1 }, { id: 'seat_wizard', n: 1, name: '弗雷德里克' }],
+        enemies: [{ id: 'emil', n: 1, hpMult: 1.4 }, { id: 'seat_wizard', n: 1, name: '弗雷德里克', hpMult: 1.4 }],
         allies: [{ id: 'regent_spent', n: 1, name: '摄政', hpMult: 0.4 }],
         noAwe: true,
         fleeable: false,
@@ -1097,7 +1097,7 @@ a3k_08: {
       combat: {
         title: '围杀夜',
         intro: ['黑暗里只看得见一个瘦高的影子。他没有往前走，抬起了一根手指。', { speaker: '里安', text: '我什么都没看见！我只管看门！' }],
-        enemies: [{ id: 'regent', n: 1 }],
+        enemies: [{ id: 'regent', n: 1, hpMult: 1.4 }],
         allies: [{ id: 'seat_wizard', n: 1, name: '阿莉亚' }, { id: 'seat_wizard', n: 1, name: '里安' }],
         rounds: 6,
         noAwe: true,
@@ -1166,7 +1166,7 @@ a3k_08: {
       combat: {
         title: '围杀夜',
         intro: ['黑暗里八席已经自己打成了一团，谁也看不清谁。那个瘦高的影子不管他们，一步一步朝这张桌子走过来。', { speaker: '摄政', text: '我数六下。' }],
-        enemies: [{ id: 'regent', n: 1 }],
+        enemies: [{ id: 'regent', n: 1, hpMult: 1.4 }],
         allies: [{ id: 'seat_wizard', n: 1, name: '维林迪尔' }],
         rounds: 6,
         noAwe: true,

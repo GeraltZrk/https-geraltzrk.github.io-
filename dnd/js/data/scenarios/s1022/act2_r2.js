@@ -1382,7 +1382,7 @@ export const SCENES = {
         combat: {
           title: '蛇怪',
           intro: ['你闭着眼往前冲，一脑袋撞在冰凉的鳞上。它疼得叫了起来，整个山洞都在响。', { speaker: '克拉丽蒙德', text: '好！就这么叫！你们都别喊疼，一喊，我就分不清是谁！' }],
-          enemies: [{ id: 'basilisk' }],
+          enemies: [{ id: 'basilisk', hpMult: 1.3 }],
           allies: [{ id: 'knight', name: '克拉丽蒙德' }],
           beats: [
             {

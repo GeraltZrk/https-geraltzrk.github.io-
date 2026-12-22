@@ -988,7 +988,7 @@ p_court_04: {
           '里卡德卡在门缝里喊你的名字，舅舅一把将他拽了出去。你转过身，一根棍子已经到了眼前。',
           { speaker: '老家丁', text: '别动手，{m:少爷|f:小姐}。您躺下，大家都省事。' },
         ],
-        enemies: [{ id: 'noble_retainer', name: '伯爵家的家丁', n: 2, hpMult: 0.5 }],
+        enemies: [{ id: 'old_servant', name: '伯爵家的家丁', n: 2 }],
         specials: [
           {
             id: 'oil', name: '踢翻灯油', desc: '墙根放着一桶点灯的油，柱子上插着火把。成功时烧到所有敌人，造成 1d8 点火焰伤害。',
@@ -1064,7 +1064,7 @@ p_court_04: {
             '你把手抽回来，掉了一层皮。家丁抡起棍子，又往后缩了缩。',
             { speaker: '老家丁', text: '伯爵说了，别打坏胸口！' },
           ],
-          enemies: [{ id: 'noble_retainer', name: '伯爵家的家丁', n: 2, hpMult: 0.5 }],
+          enemies: [{ id: 'old_servant', name: '伯爵家的家丁', n: 2 }],
           specials: [
             {
               id: 'oil', name: '踢翻灯油', desc: '墙根放着一桶点灯的油，柱子上插着火把。成功时烧到所有敌人，造成 1d8 点火焰伤害。',
@@ -1120,7 +1120,7 @@ p_court_04: {
           '他说完就哭了。鼻子没有流血，这句是真话。',
           '里卡德趁他哭，从门缝里钻了出去。你一脚踢翻墙根的油桶，扯下火把扔过去，火燎了你的手，也扑了两个家丁一身。',
         ],
-        enemies: [{ id: 'noble_retainer', name: '着了火的家丁', n: 2, hpMult: 0.3 }],
+        enemies: [{ id: 'old_servant', name: '着了火的家丁', n: 2, hpMult: 0.7 }],
         specials: [
           {
             id: 'strap', name: '甩皮带绊人', desc: '石床上有割断的皮带。成功时所有敌人倒地 1 回合。',
@@ -1170,7 +1170,7 @@ p_court_04: {
           '踹完，他看着自己的脚，愣在那里。里卡德趁机从你胳膊下面溜了出去。',
           { speaker: '老家丁', text: '伯爵，您踹的是{ta}的脸！说好了不打坏的！' },
         ],
-        enemies: [{ id: 'noble_retainer', name: '伯爵家的家丁', n: 2, hpMult: 0.5 }],
+        enemies: [{ id: 'old_servant', name: '伯爵家的家丁', n: 2 }],
         specials: [
           {
             id: 'oil', name: '踢翻灯油', desc: '墙根放着一桶点灯的油，柱子上插着火把。成功时烧到所有敌人，造成 1d8 点火焰伤害。',

@@ -186,7 +186,7 @@ export const SCENES = {
             { speaker: '陆掌门', text: '打！打赢了我跟你走，打输了你给他磕三天头！' },
             '她一脚把门踹飞，门板从你头上飞过去。御犛门剩下的二十几个弟子全爬上了墙头，没有一个敢劝。',
           ],
-          enemies: [{ id: 'lu_zhen', hpMult: 1.5 }],
+          enemies: [{ id: 'lu_zhen', hpMult: 1.95 }],
           rounds: 3,
           fleeable: false,
           specials: [
@@ -521,7 +521,7 @@ export const SCENES = {
             { if: '!flag.gong_fei', text: '你三步就到了他面前。冯椿放下房梁，两只手把斧柄横在身前，步子一动不动。' },
             { speaker: '冯椿', text: '右肩低了。师父怎么教你的？右肩低了！' },
           ],
-          enemies: [{ id: 'feng_chun' }],
+          enemies: [{ id: 'feng_chun', hpMult: 1.4 }],
           fleeable: false,
           specials: [
             {
@@ -955,14 +955,14 @@ export const SCENES = {
         text: '买下宋长生账本里夹着的那张石堤图',
         if: 'var.a3g06 < 2 && !party.yaze && !party.kazu && !flag.g_stone700',
         once: true,
-        effects: ['gold -10', 'flag g_stone700', 'var a3g06 +1'],
+        effects: [{ if: 'gold >= 10', then: ['flag x_a3g06_paid'] }, 'gold -10', 'flag g_stone700', 'var a3g06 +1'],
         result: [
           '宋长生砍完他那二十五斧，坐下来翻账本，中间掉出一张折了四折的纸。你一把按住。是石堤的图，第七百尺左边第三块石头上，画着一个红圈。',
           { speaker: '宋长生', text: '老贼婆萧英从工兵营偷的，押在我这里赊了两口棺材。十个钱。' },
           { speaker: '你', text: '我们都要闷死在这里了，你还收钱？' },
           { speaker: '宋长生', text: '要是出去了呢？' },
-          { if: 'gold >= 1', text: '他数完你的钱，就着快灭的灯照了照，把图拍在你手上。' },
-          { if: 'gold < 1', text: '他翻遍你的口袋，没有翻出几个，叹口气，在账本上添了一笔：“欠着，棺材钱里一起扣。”' },
+          { if: 'flag.x_a3g06_paid', text: '他数完你的钱，就着快灭的灯照了照，把图拍在你手上。' },
+          { if: '!flag.x_a3g06_paid', text: '他翻遍你的口袋，没有翻出几个，叹口气，在账本上添了一笔：“欠着，棺材钱里一起扣。”' },
           { speaker: '宋长生', text: '红圈那块是松的，里面撑着木楔。敲了楔子，一撬，三千尺全断。送你一句，不要钱。' },
         ],
       },
@@ -1391,7 +1391,7 @@ export const SCENES = {
             { speaker: '基托坎', text: '五十两！是那个五十两！匾也来了，哈哈，都来了！' },
             '他爬起来，脖子扭得咔咔响，一只手抄起长柄斧，另一只手来抓你背上的匾。你只要拖住他，拖到阿岩砸开牢门。',
           ],
-          enemies: [{ id: 'kitokan', hpMult: 0.5 }],
+          enemies: [{ id: 'kitokan', hpMult: 1.2 }],
           rounds: 3,
           fleeable: false,
           specials: [
@@ -1763,7 +1763,7 @@ export const SCENES = {
             { if: 'flag.gong_fei', text: '你没有功夫，他没有力气。两个柴门的人，都只剩下劈柴那一下。' },
             { if: '!flag.gong_fei', text: '他单手把斧子往前一送，跟三十三年前公斗首座，起手是同一招。' },
           ],
-          enemies: [{ id: 'moguwon_seated' }],
+          enemies: [{ id: 'moguwon_seated', hpMult: 1.7 }],
           fleeable: false,
           specials: [
             {
@@ -2221,7 +2221,7 @@ export const SCENES = {
             { speaker: '你', text: '踢沙子。' },
             '他一脚把沙子踢在你脸上。',
           ],
-          enemies: [{ id: 'benan_visor' }],
+          enemies: [{ id: 'benan_visor', hpMult: 1.7 }],
           fleeable: false,
           specials: [
             {

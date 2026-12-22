@@ -208,7 +208,7 @@ export const SCENES = {
           text: '“我算老几？”他把棍子在手心里敲了敲，“冬至你归将军打，今天归我打。”四个人散开了，两个堵街口，两个朝你走过来。',
           combat: {
             title: '面摊前的一架',
-            enemies: [{ id: 's1127_hall_guard', name: '巡兵', n: 2, hpMult: 0.6 }],
+            enemies: [{ id: 's1127_hall_rookie', name: '巡兵', n: 2, hpMult: 0.8 }],
             intro: [
               { speaker: '带头的巡兵', text: '打脸！把那两个字打烂，省得刁民见了就磕头！' },
               { speaker: '石奶奶', text: '孩子，你往左躲！我泼汤了！' },

@@ -599,7 +599,7 @@ a2k_04: {
       combat: {
         title: '八席的晚饭',
         intro: ['墙上那面旧军旗后面，伸出来一只骨头手。', '穿旧军服的骷髅撞破墙板走进来，一脚一个，把地上的酒杯踩得粉碎。领头的是玛丽尔德的侍从，黑袍子，拿着一根骨矛。', { speaker: '侍从', text: '谁拦老师，谁死！' }, '有个人贴着你的背站住了，是国王的徒弟埃蕾洛娜，反手握着刀。埃蕾洛娜：“别回头。你后面归我。”'],
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'skeleton_legionary', n: 2 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'skeleton_legionary', n: 2, hpMult: 2.8 }],
         allies: [{ id: 'erelorna', n: 1, hpMult: 0.35 }],
         fleeable: false,
         specials: [
@@ -656,7 +656,7 @@ a2k_04: {
       combat: {
         title: '八席的晚饭',
         intro: ['墙上那面旧军旗后面，伸出来一只骨头手。', '穿旧军服的骷髅撞破墙板走进来，一脚一个，把地上的酒杯踩得粉碎。领头的是玛丽尔德的侍从，黑袍子，拿着一根骨矛。', { speaker: '侍从', text: '谁拦老师，谁死！' }, '有个人贴着你的背站住了，是国王的徒弟埃蕾洛娜，反手握着刀。埃蕾洛娜：“别回头。你后面归我。”'],
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'skeleton_legionary', n: 1 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'skeleton_legionary', n: 1, hpMult: 2.8 }],
         allies: [{ id: 'erelorna', n: 1, hpMult: 0.35 }],
         fleeable: false,
         specials: [
@@ -714,7 +714,7 @@ a2k_04: {
         combat: {
           title: '八席的晚饭',
           intro: ['墙上那面旧军旗后面，伸出来一只骨头手。', '穿旧军服的骷髅撞破墙板走进来，一脚一个，把地上的酒杯踩得粉碎。领头的是玛丽尔德的侍从，黑袍子，拿着一根骨矛。', { speaker: '侍从', text: '谁拦老师，谁死！' }, '有个人贴着你的背站住了，是国王的徒弟埃蕾洛娜，反手握着刀。埃蕾洛娜：“别回头。你后面归我。”'],
-          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'skeleton_legionary', n: 2 }],
+          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'skeleton_legionary', n: 2, hpMult: 2.8 }],
           allies: [{ id: 'erelorna', n: 1, hpMult: 0.35 }],
           fleeable: false,
           specials: [
@@ -765,7 +765,7 @@ a2k_04: {
         combat: {
           title: '八席的晚饭',
           intro: ['墙上那面旧军旗后面，伸出来一只骨头手。', '穿旧军服的骷髅撞破墙板走进来，一脚一个，把地上的酒杯踩得粉碎。领头的是玛丽尔德的侍从，黑袍子，拿着一根骨矛。', { speaker: '侍从', text: '谁拦老师，谁死！' }, '有个人贴着你的背站住了，是国王的徒弟埃蕾洛娜，反手握着刀。埃蕾洛娜：“别回头。你后面归我。”'],
-          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'skeleton_legionary', n: 2 }],
+          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'skeleton_legionary', n: 2, hpMult: 2.8 }],
           allies: [{ id: 'erelorna', n: 1, hpMult: 0.35 }],
           fleeable: false,
           specials: [
@@ -820,7 +820,7 @@ a2k_04: {
       combat: {
         title: '八席的晚饭',
         intro: ['墙上那面旧军旗后面，伸出来一只骨头手。', '穿旧军服的骷髅撞破墙板走进来，一脚一个，把地上的酒杯踩得粉碎。领头的是玛丽尔德的侍从，黑袍子，拿着一根骨矛。', { speaker: '侍从', text: '谁拦老师，谁死！' }, '有个人贴着你的背站住了，是国王的徒弟埃蕾洛娜，反手握着刀。埃蕾洛娜：“别回头。你后面归我。”'],
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'skeleton_legionary', n: 2 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'skeleton_legionary', n: 2, hpMult: 2.8 }],
         allies: [{ id: 'erelorna', n: 1, hpMult: 0.35 }],
         fleeable: false,
         specials: [
@@ -1247,7 +1247,7 @@ a2k_06: {
         intro: ['两具尸妖一左一右走进帐篷，锈剑拖在地上，火星子一路往里窜。', { speaker: '侍从', text: '老师说要活的。没说要整的。' }],
         fleeable: false,
         allies: [{ id: 'royal_fusilier', n: 3, name: '第九团的兵' }],
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'wight', n: 2, hpMult: 0.7 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'wight', n: 2, hpMult: 1.96 }],
         specials: [
           {
             id: 'cory', name: '喊出科里的名字', desc: '他活着的时候，是你们自己人',
@@ -1304,7 +1304,7 @@ a2k_06: {
           intro: ['两具尸妖一左一右走进帐篷，锈剑拖在地上，火星子一路往里窜。', { speaker: '侍从', text: '老师说要活的。没说要整的。' }],
           fleeable: false,
         allies: [{ id: 'royal_fusilier', n: 2, name: '第九团的兵' }],
-          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'wight', n: 2, hpMult: 0.7 }],
+          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'wight', n: 2, hpMult: 1.96 }],
           specials: [
             {
               id: 'cory', name: '喊出科里的名字', desc: '他活着的时候，是你们自己人',
@@ -1357,7 +1357,7 @@ a2k_06: {
           intro: ['两具尸妖一左一右走进帐篷，锈剑拖在地上，火星子一路往里窜。', { speaker: '侍从', text: '老师说要活的。没说要整的。' }],
           fleeable: false,
         allies: [{ id: 'royal_fusilier', n: 1, name: '第九团的兵' }],
-          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'wight', n: 2, hpMult: 0.7 }],
+          enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'wight', n: 2, hpMult: 1.96 }],
           specials: [
             {
               id: 'cory', name: '喊出科里的名字', desc: '他活着的时候，是你们自己人',
@@ -1412,7 +1412,7 @@ a2k_06: {
         intro: ['两具尸妖一左一右走进帐篷，锈剑拖在地上，火星子一路往里窜。', { speaker: '侍从', text: '老师说要活的。没说要整的。' }],
         fleeable: false,
         allies: [{ id: 'royal_fusilier', n: 1, name: '第九团的兵' }],
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'wight', n: 1, hpMult: 0.7 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'wight', n: 1, hpMult: 1.96 }],
         specials: [
           {
             id: 'cory', name: '喊出科里的名字', desc: '他活着的时候，是你们自己人',
@@ -1467,7 +1467,7 @@ a2k_06: {
         title: '四十张空铺',
         intro: ['两具尸妖一左一右走进帐篷，锈剑拖在地上，火星子一路往里窜。', { speaker: '侍从', text: '老师说要活的。没说要整的。' }],
         fleeable: false,
-        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从' }, { id: 'wight', n: 2, hpMult: 0.7 }],
+        enemies: [{ id: 'black_acolyte', n: 1, name: '黑袍侍从', hpMult: 2.8 }, { id: 'wight', n: 2, hpMult: 1.96 }],
         allies: [{ id: 'wight', n: 1, name: '科里' }, { id: 'royal_fusilier', n: 1, name: '第九团的兵' }],
         specials: [
           {
@@ -1648,7 +1648,7 @@ a2k_07: {
             fail: { text: '塔尔也看见了。塔尔：“五场了！老师说得对，你快跟他们一样了！”' },
           },
         ],
-        enemies: [{ id: 'thal', n: 1, hpMult: 0.85 }, { id: 'wight', n: 2, hpMult: 0.6 }],
+        enemies: [{ id: 'thal', n: 1, hpMult: 1.1 }, { id: 'wight', n: 2, hpMult: 0.77 }],
         beats: [
           { when: 'round 2', effects: [{ if: 'flag.k_awake', then: ['heal 3d8'] }], text: [{ if: 'flag.k_awake', text: '昨夜被你吹哨叫醒的那几个营一直没睡，天没亮就列好了阵。他们第一个冲到你身边，把受伤的人拖到了后面。' }, { if: '!flag.k_awake', text: '两边的人撞在一起。死人不喊疼，活人喊得更响。' }] },
           { when: 'foe:thal 60%', text: [{ speaker: '塔尔', text: '你们也会来我们这边！已经来了五十一个！不信自己去认！' }, '白墙十一个，刀锋堡四十个，正好五十一。那是你丢的兵。你手里慢了一下。'] },
@@ -1706,7 +1706,7 @@ a2k_07: {
             fail: { text: '塔尔也看见了。塔尔：“五场了！老师说得对，你快跟他们一样了！”' },
           },
         ],
-        enemies: [{ id: 'thal', n: 1, hpMult: 0.85 }, { id: 'wight', n: 2, hpMult: 0.6 }],
+        enemies: [{ id: 'thal', n: 1, hpMult: 1.1 }, { id: 'wight', n: 2, hpMult: 0.77 }],
         beats: [
           { when: 'round 1', text: '歌声从山坡上滚下来，前排的死人歪着头听。有几个活着的时候也会唱这一首，脚在地上跟着打拍子。', applyFoes: { cond: 'exposed', turns: 2 } },
           { when: 'round 2', effects: [{ if: 'flag.k_awake', then: ['heal 3d8'] }], text: [{ if: 'flag.k_awake', text: '昨夜被你吹哨叫醒的那几个营一直没睡，天没亮就列好了阵。他们第一个冲到你身边，把受伤的人拖到了后面。' }, { if: '!flag.k_awake', text: '两边的人撞在一起。死人不喊疼，活人喊得更响。' }] },
@@ -1765,7 +1765,7 @@ a2k_07: {
             fail: { text: '塔尔也看见了。塔尔：“五场了！老师说得对，你快跟他们一样了！”' },
           },
         ],
-        enemies: [{ id: 'thal', n: 1, hpMult: 0.85 }, { id: 'wight', n: 2, hpMult: 0.6 }],
+        enemies: [{ id: 'thal', n: 1, hpMult: 1.1 }, { id: 'wight', n: 2, hpMult: 0.77 }],
         beats: [
           { when: 'round 1', text: '塔尔没想到你会自己走到他跟前。他的咒语念错了一个词。', applyFoes: { cond: 'exposed', turns: 1 }, dmgFoes: '1d10' },
           { when: 'round 2', effects: [{ if: 'flag.k_awake', then: ['heal 3d8'] }], text: [{ if: 'flag.k_awake', text: '昨夜被你吹哨叫醒的那几个营一直没睡，天没亮就列好了阵。他们第一个冲到你身边，把受伤的人拖到了后面。' }, { if: '!flag.k_awake', text: '两边的人撞在一起。死人不喊疼，活人喊得更响。' }] },
@@ -1824,7 +1824,7 @@ a2k_07: {
             fail: { text: '塔尔也看见了。塔尔：“五场了！老师说得对，你快跟他们一样了！”' },
           },
         ],
-        enemies: [{ id: 'thal', n: 1, hpMult: 0.85 }, { id: 'wight', n: 1, hpMult: 0.6 }],
+        enemies: [{ id: 'thal', n: 1, hpMult: 1.1 }, { id: 'wight', n: 1, hpMult: 0.77 }],
         beats: [
           { when: 'round 2', effects: [{ if: 'flag.k_awake', then: ['heal 3d8'] }], text: [{ if: 'flag.k_awake', text: '昨夜被你吹哨叫醒的那几个营一直没睡，天没亮就列好了阵。他们第一个冲到你身边，把受伤的人拖到了后面。' }, { if: '!flag.k_awake', text: '两边的人撞在一起。死人不喊疼，活人喊得更响。' }] },
           { when: 'foe:thal 60%', text: [{ speaker: '塔尔', text: '你们也会来我们这边！已经来了五十一个！不信自己去认！' }, '白墙十一个，刀锋堡四十个，正好五十一。那是你丢的兵。你手里慢了一下。'] },
@@ -1988,7 +1988,7 @@ a2k_09: {
         title: '两副碗筷',
         intro: [{ speaker: '玛丽尔德', text: '你坐下就好了。坐下，就不疼了。' }, { if: 'partysize > 0', text: '楼梯上传来踹门声。你叫他们别跟来，他们到底还是跟来了。' }],
         fleeable: false,
-        enemies: [{ id: 'marilde', n: 1, hpMult: 0.85 }],
+        enemies: [{ id: 'marilde', n: 1, hpMult: 2.36 }],
         specials: [
           {
             id: 'oven', name: '把烤饼炉子踢翻', desc: '一炉红炭，就在她椅子后面',
@@ -2055,7 +2055,7 @@ a2k_09: {
           title: '两副碗筷',
           intro: [{ speaker: '玛丽尔德', text: '你坐下就好了。坐下，就不疼了。' }, { if: 'partysize > 0', text: '楼梯上传来踹门声。你叫他们别跟来，他们到底还是跟来了。' }],
           fleeable: false,
-          enemies: [{ id: 'marilde', n: 1, hpMult: 0.85 }],
+          enemies: [{ id: 'marilde', n: 1, hpMult: 2.36 }],
           specials: [
             {
               id: 'oven', name: '把烤饼炉子踢翻', desc: '一炉红炭，就在她椅子后面',
@@ -2123,7 +2123,7 @@ a2k_09: {
           title: '两副碗筷',
           intro: [{ speaker: '玛丽尔德', text: '你坐下就好了。坐下，就不疼了。' }, { if: 'partysize > 0', text: '楼梯上传来踹门声。你叫他们别跟来，他们到底还是跟来了。' }],
           fleeable: false,
-          enemies: [{ id: 'marilde', n: 1, hpMult: 0.6 }],
+          enemies: [{ id: 'marilde', n: 1, hpMult: 1.67 }],
           specials: [
             {
               id: 'oven', name: '把烤饼炉子踢翻', desc: '一炉红炭，就在她椅子后面',

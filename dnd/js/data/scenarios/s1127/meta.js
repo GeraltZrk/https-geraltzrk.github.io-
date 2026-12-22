@@ -17,7 +17,7 @@ export const META = {
       revealFlag: 'clock_on',
     },
     {
-      key: 'fear', name: '怕你的人', desc: '从前谁都能踹你一脚。这个数越大，踹你以前先想一想的人越多。', start: 0, min: 0, max: 10,
+      key: 'fear', name: '怕你的人', desc: '从前谁都能踹你一脚。这个数越大，踹你以前先想一想的人越多。', start: 0, min: 0, max: 20,
       labels: ['没人怕你', '有人绕着走', '将军不敢看你', '满朝闭嘴', '贾赫记得你的名字'],
     },
     {
@@ -25,7 +25,7 @@ export const META = {
       revealFlag: 'jaher_out', labels: ['没人跟他了', '只剩一口气', '半斤八两', '胜券在握', '谁也拦不住'],
     },
     {
-      key: 'phoenix', name: '凤凰旗', desc: '东洲三十七座城，还有多少城头插着帝国的旗。', start: 8, min: 0, max: 10,
+      key: 'phoenix', name: '凤凰旗', desc: '东洲三十七座城，还有多少城头插着帝国的旗。', start: 20, min: 0, max: 20,
       labels: ['一面不剩', '零零落落', '一半一半', '插满城头', '压得人喘不过气'],
     },
     {
@@ -201,7 +201,7 @@ export const META = {
     },
     {
       title: '第一幕 · 劈棺', note: '3级。第四个冬至，你夺过了鞭子。', scene: 'a1_18',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'world fear =7', 'world phoenix =15', 
         'level 3',
         { if: 'item.s1127_coat < 1', then: ['item +s1127_coat'] },
         'companion +vani',
@@ -215,7 +215,7 @@ export const META = {
     },
     {
       title: '第二幕 · 执刀', note: '4级。守夜的人当上了钦差，带着死人名单进日升宫。', scene: 'a2k_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
         'level 4',
         'flag clock_on',
         'flag twelve_known',
@@ -239,7 +239,7 @@ export const META = {
     },
     {
       title: '第二幕 · 拔旗', note: '4级。三十六坊还没有一把刀，先拔海关塔那面旗。', scene: 'a2b_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
         'level 4',
         'flag clock_on',
         'flag twelve_known',
@@ -263,7 +263,7 @@ export const META = {
     },
     {
       title: '第二幕 · 大道', note: '4级。抬着棺材出西门，上黄金大道。', scene: 'a2h_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =8', 'world phoenix =13', 
         'level 4',
         'flag clock_on',
         'flag twelve_known',
@@ -287,7 +287,7 @@ export const META = {
     },
     {
       title: '第三幕 · 执刀', note: '6级。你跪在天楼的断头台上，从头开始翻盘。', scene: 'a3k_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =12', 
         'level 6',
         'flag clock_on',
         'flag twelve_known',
@@ -305,7 +305,7 @@ export const META = {
     },
     {
       title: '第三幕 · 拔旗', note: '6级。官兵挨家搜你，街坊替你顶。', scene: 'a3b_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =6', 
         'level 6',
         'flag clock_on',
         'flag twelve_known',
@@ -323,7 +323,7 @@ export const META = {
     },
     {
       title: '第三幕 · 大道', note: '6级。石门关烧了，最后一间客栈还开着。', scene: 'a3h_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'world fear =12', 'world phoenix =12', 
         'level 6',
         'flag clock_on',
         'flag twelve_known',
@@ -341,7 +341,7 @@ export const META = {
     },
     {
       title: '终章 · 执刀', note: '10级。旭日殿，1137年冬至夜。', scene: 'f_k_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -366,7 +366,7 @@ export const META = {
     },
     {
       title: '终章 · 拔旗', note: '10级。1137年冬至早晨，再过一次南桥。', scene: 'f_b_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'world fear =14', 'world phoenix =2', 'world sun =3', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -393,7 +393,7 @@ export const META = {
     },
     {
       title: '终章 · 大道', note: '10级。1137年冬至，四万人出关，追兵到了。', scene: 'f_h_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -419,7 +419,7 @@ export const META = {
     },
     {
       title: '凡人改写 · 执刀', note: '10级。三个门槛都过了，约贾赫在冰面上打。', scene: 'rw_k_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -449,7 +449,7 @@ export const META = {
     },
     {
       title: '凡人改写 · 拔旗', note: '10级。带着凤凰旗，打到杰西丝家门口去。', scene: 'rw_b_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'flag b_down', 'flag flag_done', 'world fear =14', 'world phoenix =0', 'world sun =0', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -481,7 +481,7 @@ export const META = {
     },
     {
       title: '凡人改写 · 大道', note: '10级。三个门槛都过了，六千户走进军队里去领人。', scene: 'rw_h_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -512,7 +512,7 @@ export const META = {
     },
     {
       title: '神的改写 · 执刀', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_k_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag k_dummy_done', 'flag k_banner_done', 'flag nineteen_back', 'world fear =15', 'world phoenix =12', 'world sun =3', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -542,7 +542,7 @@ export const META = {
     },
     {
       title: '神的改写 · 拔旗', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_b_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag b_stall', 'world fear =14', 'world phoenix =2', 'world sun =3', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -574,7 +574,7 @@ export const META = {
     },
     {
       title: '神的改写 · 大道', note: '10级。先在作弊菜单里升神，再喊他出来。', scene: 'gd_h_01',
-      effects: [
+      effects: ['flag orik_down', 'flag vani_slip', 'flag whip3_done', 'flag tower_done', 'flag coffin_done', 'flag varadan_branded', 'flag h38_b', 'world fear =16', 'world phoenix =12', 'world sun =5', 
         'level 10',
         'flag clock_on',
         'flag twelve_known',
@@ -611,11 +611,11 @@ export const META = {
     },
     sunrise: {
       title: '日升', subtitle: '第二把椅子，一样高', art: 'load_11',
-      text: ['史书本来要写，贾埃雷尔死在1137年冬至，帝国跟着散了，东洲到处杀精灵。这三件事，一件也没有发生。', '死人名单上有十四个名字，头一个是他，最后一个是你。你拿一把斧子拦住了十万人，又在冰面上打赢了贾赫。他现在天天放一碗面在你桌上，烦得很。'],
+      text: ['史书本来要写，贾埃雷尔死在1137年冬至，帝国跟着散了，东洲到处杀精灵。这三件事，一件也没有发生。', '死人名单上有十四个名字，第一个是他，最后一个是你。你拿一把斧子拦住了十万人，又在冰面上打赢了贾赫。他现在天天放一碗面在你桌上，烦得很。'],
     },
     nineteenth: {
       title: '第十九刀', subtitle: '他们说的贾赫是谁？', art: 'load_17', divine: true,
-      text: ['你替阿穆挨了十九刀，把他从棺材里叫了起来。贾赫没有当上神，新皇帝没有死，帝国没有散，后来那几十年的仗也没有了。', '你是天下最大的神。每天早上，你管的头一件事，是掀开弟弟的被子，叫他起来吃面。'],
+      text: ['你替阿穆挨了十九刀，把他从棺材里叫了起来。贾赫没有当上神，新皇帝没有死，帝国没有散，后来那几十年的仗也没有了。', '你是天下最大的神。每天早上，你管的第一件事，是掀开弟弟的被子，叫他起来吃面。'],
     },
     phoenix_falls: { title: '凤凰落地', subtitle: '最后一面旗，你亲手扯下来', art: 'load_32', text: ['凤凰旗在东洲挂了几十年。1137年12月21日，你爬上旗杆，亲手扯下了最后一面。贾赫也在那天死了，死在日升宫门前的台阶上。', '三十七座城，从此自己管自己的门。你把那面旗缝成一床被子，盖在了你弟弟身上。'] },
     counter_march: {
@@ -640,7 +640,7 @@ export const META = {
     },
     take_him_home: {
       title: '带阿穆回家', subtitle: '面要宽的', art: 'ev_elephants_and_peasants',
-      text: ['贾埃雷尔死了，凤凰帝国散了，史书上写了好几页，没有一页提到你。', '你把弟弟从皇帝的棺材里抬了出来，带回了家。全天下的人都朝那口棺材磕过头，只有你知道，躺在里面的人爱吃宽面。'],
+      text: ['贾埃雷尔死了，凤凰帝国散了，史书上写了好几页，没有一页提到你。', '你把弟弟从皇帝的棺材里抬了出来，带回了家。全天下的人都朝那口棺材磕过头，躺在里面的人爱吃宽面，这件事只有你一个人清楚。'],
     },
   },
   endingScenes: {
@@ -1037,7 +1037,7 @@ export const META = {
       title: '天楼',
       text: [
         { if: '!flag.rw_won && !flag.gd_won', text: '帝国散了以后，天楼自己立了国，跟北渡港打了几十年。两边都说自己打赢了，两边的船都沉在同一片海里。' },
-        { if: '!(!flag.rw_won && !flag.gd_won)', text: '天楼和北渡港没有打起来。两边的船在烟河口遇上，头一年互相骂，第二年互相借盐。' },
+        { if: '!(!flag.rw_won && !flag.gd_won)', text: '天楼和北渡港没有打起来。两边的船在烟河口遇上，第一年互相骂，第二年互相借盐。' },
       ],
     },
     { if: "origin == 'gate'", title: '脸上的字 · 宫门', text: ['脸上那两个字一直没有掉。有个新来的守门小兵不识字，问你写的是什么。你说：“弑君。”他想了想，说：“那你进门得登记。”'] },

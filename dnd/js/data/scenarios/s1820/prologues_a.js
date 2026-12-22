@@ -4,29 +4,26 @@
 // ───────────── 打架 ─────────────
 
 const FIGHT_p_anbennar_03 = {
-  title: '两个狱卒',
+  title: '瘦狱卒',
   intro: [
     '瘦狱卒抽出警棍，胖狱卒一把拽住了他的胳膊。',
     { speaker: '胖狱卒', text: '别打脸！将军说了，要像自己吊的！' },
+    '瘦狱卒甩开他，一个人朝你冲了过来。胖狱卒贴着墙，一步也没有往前挪。',
   ],
-  enemies: [{ id: 'jailer', n: 2 }],
+  enemies: [{ id: 'jailer', name: '瘦狱卒' }],
   specials: [{
     id: 'sp1', name: '滚汤', desc: '抄起汤车上的另一锅滚汤，泼出去',
     check: { skill: 'athletics', dc: 11 },
     success: { text: '满满一锅滚汤泼了出去。狱卒一边跳一边脱衣服，扣子崩得到处都是。', dmgAll: '2d4', type: 'fire' },
     fail: { text: '锅把太烫，你手一抖，半锅汤浇在了自己脚背上。', selfDmg: '1' },
   }],
-  beats: [{
-    when: 'foes 1', end: 'win',
-    text: [
-      '剩下的那个不打了，扭头就跑。跑出门还不忘把门反锁，锁了两遍，这是将军立的规矩。',
-      '他锁完抬起头，隔着铁栏看见你手里也有一把钥匙，脸一下子垮了。',
-    ],
-  }],
+  beats: [],
   fleeable: false,
   win: {
     goto: 'p_anbennar_03',
     text: [
+      '瘦狱卒趴下了。胖狱卒扭头就跑，跑出门还不忘把门反锁，锁了两遍，这是将军立的规矩。',
+      '他锁完抬起头，隔着铁栏看见你手里也有一把钥匙，脸一下子垮了。',
       '你开了门，拖着手铐往外走。四〇七还站在原地，朝空碗里舀了一勺汤，报了一声：“第四锅。”',
       { if: '!flag.p_anbennar_03_ten', text: '钟敲了十点。它忽然放下勺子，转向皇宫废墟那边，伸出两只手，去推一扇不存在的门。推不开，它就一直推。狱卒说得对，这台机器坏得不轻。' },
     ],
@@ -45,12 +42,12 @@ const FIGHT_p_anbennar_03 = {
 // 等它发病，成了：一个狱卒被你锁进牢房，只打一个
 const FIGHT_p_anbennar_03_2 = {
   ...FIGHT_p_anbennar_03,
-  title: '一个狱卒',
+  title: '胖狱卒',
   intro: [
     '瘦狱卒在铁栏里面摇着门骂娘。胖狱卒抡起一大串钥匙，那里面没有一把能开这扇门，能开的那把在你手里。',
     { speaker: '胖狱卒', text: '你别乱来啊！我上有老下有小！' },
   ],
-  enemies: [{ id: 'jailer' }],
+  enemies: [{ id: 'jailer', name: '胖狱卒' }],
   beats: [],
   win: {
     goto: 'p_anbennar_03',
@@ -66,7 +63,7 @@ const FIGHT_p_anbennar_03_2 = {
     ],
   },
 };
-// 占了先手：开打以前两个狱卒都先掉一截血
+// 占了先手：开打以前他先掉一截血
 const FIGHT_p_anbennar_03_3 = {
   ...FIGHT_p_anbennar_03,
   beats: [{ when: 'round 1', dmgFoes: '1d4' }, ...FIGHT_p_anbennar_03.beats],
@@ -140,10 +137,10 @@ const FIGHT_p_lorent_03_2 = {
 const FIGHT_p_concord_03 = {
   title: '走私船的水手',
   intro: [
-    '两个水手扔了锤子，摘下货钩朝你扑过来。',
+    '前头那个水手摘下货钩，朝你扑过来。后头那个让浪拍了个跟头，抱住一根柱子，说什么也不撒手。',
     { speaker: '船长', text: '别打死！打死了你们赔！那是四百金冠！' },
   ],
-  enemies: [{ id: 'deckhand', n: 2 }],
+  enemies: [{ id: 'deckhand' }],
   specials: [
     {
       id: 'sp1', name: '吊货', desc: '砍断吊货的绳子',
@@ -153,7 +150,7 @@ const FIGHT_p_concord_03 = {
     },
   ],
   beats: [{
-    when: 'foes 1', dmgParty: '1d4', dmgFoes: '1d4',
+    when: 'foe 50%', dmgParty: '1', dmgFoes: '1d4',
     text: [
       '一个大浪迎头打上来，甲板竖得像一面墙，你和水手一起滑到了船舷边。',
       '水还没退，舱口下面传来乌戈的喊声：“快点！水到脖子了！”',
@@ -196,14 +193,6 @@ const FIGHT_p_concord_03_2 = {
     '剩下的那个水手偏不信邪，摘下货钩扑了过来。',
     { speaker: '船长', text: '别打死！打死了你赔！那是四百金冠！' },
   ],
-  enemies: [{ id: 'deckhand' }],
-  beats: [{
-    when: 'foe 50%', dmgParty: '1d4', dmgFoes: '1d4',
-    text: [
-      '一个大浪迎头打上来，甲板竖得像一面墙，你和水手一起滑到了船舷边。',
-      '水还没退，舱口下面传来乌戈的喊声：“快点！水到脖子了！”',
-    ],
-  }],
 };
 
 // ───────────── 每场末尾几条路都要落到的那几句 ─────────────

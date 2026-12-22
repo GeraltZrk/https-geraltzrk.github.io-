@@ -7,9 +7,9 @@ const BED_BOTH = {
   intro: '你一脚把被子踹到了他们脸上。',
   fleeable: false,
   enemies: [
-    { id: 'noble_retainer', n: 2, name: '贵族家丁' },
-    { id: 'wyv_patrolman', name: '独臂上尉罗克' },
-    { id: 'wyv_patrolman', name: '飞龙心的兵' },
+    { id: 'noble_retainer', n: 2, name: '贵族家丁', hpMult: 1.76 },
+    { id: 'wyv_patrolman', name: '独臂上尉罗克', hpMult: 1.76 },
+    { id: 'wyv_patrolman', name: '飞龙心的兵', hpMult: 1.76 },
   ],
   specials: [
     {
@@ -66,8 +66,8 @@ const BED_WYVERN = {
   intro: '独臂上尉拿肩膀顶住枪托，扣下了扳机。',
   fleeable: false,
   enemies: [
-    { id: 'wyv_patrolman', name: '独臂上尉罗克' },
-    { id: 'wyv_patrolman', name: '飞龙心的兵' },
+    { id: 'wyv_patrolman', name: '独臂上尉罗克', hpMult: 1.76 },
+    { id: 'wyv_patrolman', name: '飞龙心的兵', hpMult: 1.76 },
   ],
   specials: [
     {
@@ -126,8 +126,8 @@ const HUNT = {
   intro: '绊马索飞了过来，烧血人跟着扑了上来。',
   fleeable: false,
   enemies: [
-    { id: 'burnblood', hpMult: 1.25 },
-    { id: 'noble_retainer', name: '阿莱克的跟班' },
+    { id: 'burnblood', hpMult: 2.38 },
+    { id: 'noble_retainer', name: '阿莱克的跟班', hpMult: 1.9 },
   ],
   specials: [
     {
@@ -201,8 +201,8 @@ const CAGE_HUNT = {
   intro: '绊马索飞了过来，烧血人丢下笼子，扑向了你。',
   fleeable: false,
   enemies: [
-    { id: 'burnblood', hpMult: 1.25 },
-    { id: 'noble_retainer', n: 2, name: '阿莱克的跟班' },
+    { id: 'burnblood', hpMult: 1.89 },
+    { id: 'noble_retainer', n: 2, name: '阿莱克的跟班', hpMult: 1.51 },
   ],
   specials: [
     {

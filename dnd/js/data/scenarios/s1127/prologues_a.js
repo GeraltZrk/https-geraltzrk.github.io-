@@ -129,7 +129,7 @@ export const SCENES = {
       { text: '把衣服摔到他脸上：我弟弟在哪！',
         combat: {
           title: '三轮的赌',
-          enemies: [{ id: 's1127_hall_guard', name: '殿前卫', hpMult: 0.6 }],
+          enemies: [{ id: 's1127_hall_rookie', name: '殿前卫' }],
           intro: [
             '血衣糊在瓦拉丹脸上，慢慢滑下来，在他鼻子上留了一道红印。两个殿前卫同时拔了刀。',
             { speaker: '瓦拉丹', text: '一个上。{m:他|f:她}刚睡醒，两个打一个不好看。我押{m:他|f:她}撑三轮。' },
@@ -488,7 +488,7 @@ export const SCENES = {
       { text: '拿棺材堵住台阶，先挡住暴民',
         combat: {
           title: '棺材挡路',
-          enemies: [{ id: 's1127_rioter', name: '铁匠', hpMult: 1.4 }],
+          enemies: [{ id: 's1127_rioter', name: '铁匠', hpMult: 1.1 }],
           intro: [
             '你把棺材一横，正好卡死台阶。铁匠一锤砸在棺盖上，金漆崩了你一脸。',
             { speaker: '铁匠', text: '我跟你没仇！棺材留下，你走！' },
@@ -501,7 +501,7 @@ export const SCENES = {
               fail: { text: '灯油泼在自己脚下，你先摔了一跤。', selfDmg: '1d4' } },
           ],
           beats: [
-            { when: 'round 3', summon: [{ id: 's1127_rioter', name: '扛旗杆的', hpMult: 0.6 }], text: [
+            { when: 'round 3', summon: [{ id: 's1127_rioter', name: '扛旗杆的', hpMult: 0.4 }], text: [
               '又冲上来一个，举着扯烂的凤凰旗，拿旗杆当枪使。沈缄从你背后扔出去一把剪子，正中那人的脚背。',
               { speaker: '沈缄', text: '别碰{m:他|f:她}！' },
             ] },
@@ -693,7 +693,7 @@ export const SCENES = {
       { text: '夺过那把杀猪刀，杀出会厅',
         combat: {
           title: '五十两',
-          enemies: [{ id: 'vagrant_bandit', name: '矮军官', hpMult: 0.8 }],
+          enemies: [{ id: 'vagrant_bandit', name: '矮军官', hpMult: 0.7 }],
           intro: [
             '你从卖油的手里夺过杀猪刀，一脚踹开椅子。',
             { speaker: '矮军官', text: '一个断案的，还会使刀？' },
@@ -1140,7 +1140,7 @@ export const SCENES = {
       { text: '不讲理的先打服',
         combat: {
           title: '棺材上的公堂',
-          enemies: [{ id: 's1127_rioter', name: '拽头发的汉子', hpMult: 1.2 }],
+          enemies: [{ id: 's1127_rioter', name: '拽头发的汉子' }],
           intro: [
             '你从棺材上跳下来，一脚踹在那个拽头发的汉子腰上。洗衣丫头爬起来，躲到了你背后。',
             { speaker: '拽头发的汉子', text: '弑君的，还护着皇帝家的狗？' },
@@ -1156,7 +1156,7 @@ export const SCENES = {
               '他打不过，回手一刀割断了狗绳。一条大黑狗扑了过来。',
               { speaker: '杀猪的女人', text: '谁叫你放狗的！不要脸！' },
               '她抄起一块猪骨头扔了出去，六条狗跟着骨头跑了，最凶的那条没有跑。',
-            ], summon: [{ id: 'grey_wolf', name: '大黑狗', hpMult: 0.5 }] },
+            ], summon: [{ id: 'grey_wolf', name: '大黑狗', hpMult: 0.25 }] },
           ],
           win: { effects: ['xp 50', 'gold +10'], goto: 'p_court_07', text: [
             '汉子坐在地上，被自己放的狗舔了一脸。杀猪的女人拍着巴掌笑，笑完把刀一举，叫几千人让出一条路来。',

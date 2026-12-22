@@ -19,6 +19,15 @@ export const ENEMIES = {
       { name: '戟杆扫膝', hit: 4, dmg: '1d6+2', type: 'bludgeoning', recharge: 5, apply: { cond: 'slowed', turns: 2, save: { abil: 'con', dc: 12 } }, text: '{name}掉转戟杆，照着膝盖就是一下。' },
     ],
   },
+  s1127_hall_rookie: {
+    id: 's1127_hall_rookie', name: '殿前新兵', en: 'Palace Recruit', type: 'humanoid', level: 1,
+    hp: 9, ac: 12, init: 1, saves: { str: 2, dex: 1, con: 2, int: 0, wis: 0, cha: 0 }, xp: 25, ai: 'cunning',
+    desc: '刚穿上号衣的新兵，戟杆比人还高，下手没轻没重。',
+    attacks: [
+      { name: '长戟', hit: 3, dmg: '1d6+1', type: 'slashing', weight: 3 },
+      { name: '戟杆扫膝', hit: 3, dmg: '1d4+1', type: 'bludgeoning', recharge: 5, apply: { cond: 'slowed', turns: 1, save: { abil: 'con', dc: 11 } }, text: '{name}掉转戟杆，照着膝盖就是一下。' },
+    ],
+  },
   s1127_orik: {
     id: 's1127_orik', name: '奥瑞克', en: 'Orik', type: 'humanoid', level: 3,
     hp: 48, ac: 14, init: 2, saves: { str: 5, dex: 2, con: 4, int: 0, wis: 1, cha: 2 }, xp: 300, ai: 'brute',
@@ -417,6 +426,17 @@ export const ENEMIES = {
       { name: '撕披风蒙头', hit: 11, dmg: '2d8+6', type: 'slashing', recharge: 5, apply: { cond: 'blinded', turns: 1, save: { abil: 'dex', dc: 17 } }, text: '{name}一把扯下披风蒙在你头上，剑从布后面捅过来。' },
       { name: '点着的长街', dmg: '6d6', type: 'fire', aoe: { save: { abil: 'dex', dc: 17, half: true } }, recharge: 5, minRound: 2, weight: 6, text: '{name}划着了火，整条街一起烧起来。' },
       { name: '换左手', buff: { cond: 'hasted', turns: 3 }, uses: 1, minRound: 3, text: '{name}把剑换到左手：“信里没写这个吧？”' },
+    ],
+  },
+  s1127_jexis_duel: {
+    id: 's1127_jexis_duel', name: '杰西丝', en: 'Jexis, Alone', type: 'humanoid', level: 10,
+    hp: 72, ac: 17, init: 6, saves: { str: 7, dex: 9, con: 6, int: 6, wis: 7, cha: 9 }, xp: 3000, ai: 'cunning',
+    traits: { boss: true }, condImmune: ['frightened'],
+    desc: '贾赫的女儿，十七岁。没有兵，没有马，只有一把剑，和你学的是同一套。',
+    attacks: [
+      { name: '同一招切葱', hit: 9, dmg: '1d8+5', type: 'slashing', multi: 2, weight: 3 },
+      { name: '撕披风蒙头', hit: 9, dmg: '2d8+5', type: 'slashing', recharge: 5, apply: { cond: 'blinded', turns: 1, save: { abil: 'dex', dc: 16 } }, text: '{name}一把扯下披风蒙在你头上，剑从布后面捅过来。' },
+      { name: '换左手', buff: { cond: 'hasted', turns: 2 }, uses: 1, minRound: 3, text: '{name}把剑换到左手：“信里没写这个吧？”' },
     ],
   },
   s1127_firebird: {

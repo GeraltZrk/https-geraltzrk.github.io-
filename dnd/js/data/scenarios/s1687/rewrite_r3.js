@@ -4,9 +4,9 @@
 const WAGON = {
   title: '坡顶的马车',
   enemies: [
-    { id: 'link_officer_vet', name: '里安的军官', hpMult: 1.3 },
-    { id: 'link_officer_vet', name: '押车的副官' },
-    { id: 'royal_fusilier_vet', n: 3 },
+    { id: 'link_officer_vet', name: '里安的军官', hpMult: 0.86 },
+    { id: 'link_officer_vet', name: '押车的副官', hpMult: 0.66 },
+    { id: 'royal_fusilier_vet', n: 3, hpMult: 0.66 },
   ],
   specials: [
     {
@@ -62,9 +62,9 @@ const WAGON = {
 const BATTERY = {
   title: '炮台台阶',
   enemies: [
-    { id: 'link_officer_vet', name: '里安的亲信', hpMult: 1.4 },
-    { id: 'link_officer_vet', name: '炮台军官' },
-    { id: 'royal_fusilier_vet', n: 4 },
+    { id: 'link_officer_vet', name: '里安的亲信', hpMult: 0.83 },
+    { id: 'link_officer_vet', name: '炮台军官', hpMult: 0.59 },
+    { id: 'royal_fusilier_vet', n: 4, hpMult: 0.59 },
   ],
   allies: [{ id: 'ludan', name: '鲁丹' }],
   specials: [
@@ -148,7 +148,7 @@ const DUEL = {
     { if: 'is.caster && !is.god', text: '你冲他亮了亮两只空手，让他先出剑。他法术全丢了，看出来你是在让他。他说：“谢谢。”' },
     { if: 'is.god', text: '你把神力收到一边，也只拿了一把剑。他看得出来，朝你点了点头。' },
   ],
-  enemies: [{ id: 'camir', hpMult: 0.75 }],
+  enemies: [{ id: 'camir', hpMult: 2.22 }],
   specials: [
     {
       id: 'rw_h_chair',

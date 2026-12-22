@@ -784,7 +784,7 @@ export const SCENES = {
       { if: 'is.god', text: '他抬起手，要叫人放箭，手心里多出了一张欠条。他撕了一张，又长出来一张。撕到第七张，他抬头看了你一眼，把手放下了。' },
       { speaker: '卖饼的', text: '没钱？没钱拿东西抵！' },
       '金马归了卖饼的。金车归了补锅的，他当场就去拧轮子。剃头的要了皇冠，说熔了能打三把剃刀。',
-      '笼子归你。瓦妮钻出来，一头撞进你怀里，撞得你肋骨生疼。她瘦得只剩一把骨头，劲倒是一点没小。',
+      '笼子归你。瓦妮一头撞进你怀里，撞得你肋骨生疼。她瘦得只剩一把骨头，劲倒是一点没小。',
       { speaker: '瓦妮', text: '两个月！一张饼就这么大！我记着呢，这笔也得跟他算！' },
       '老太太绕着棺材转了一圈，拍了拍盖子。',
       { speaker: '卖酒的老太太', text: '这口木头好，抵我的。' },
@@ -1176,10 +1176,11 @@ export const SCENES = {
       '十把刀围成一圈，刀尖全朝着你。',
       '一炷香以前，他戴着破毡帽来到小门口，端着一杯热酒，来找守门的孩子借衣服。他抬起灯，照见了你的脸。',
       { if: "origin == 'gate'", speaker: '你', text: '陛下，衣服脱给你，天亮还得了吗？' },
-      { if: "origin != 'gate'", speaker: '你', text: '阿禾回家了。今晚这扇门我守。' },
+      { if: "origin != 'gate'", speaker: '你', text: '今晚换岗了。这扇门我守。' },
       '他低头看你的领口，看那件血衣上的十九个洞，笑了笑。笑得很短，比在刑场上短得多。',
       { if: 'flag.k_two_names', text: '领口上绣着两个名字。他念出了你的，手指停在旁边那两个字上，想了半天：“阿穆。这又是谁？”' },
       '然后他把酒泼了，领着你走进旭日殿。还是那张床，还是那盏灯。满朝的人跪在两边，等着看他从床上站起来，重新当一次皇帝。',
+      '小门在你身后没有关严。达拉、瓦妮和埃利扎尔就躲在门房里，等你动手。贾赫不知道。',
       '他往床边一坐，把你推到了将军们中间。',
       { speaker: '贾赫', text: '十年前你们捅的那个，是替我的。今天这个是真的。来吧，都是老手了。' },
       '第一个动的是瓦拉丹。亲卫统领，跟了贾赫九十年，第八刀就是他捅的。他拔出刀，走到你面前，忽然回过头。',
@@ -1199,7 +1200,7 @@ export const SCENES = {
           '你把那张死人名单抖开，举到灯下。阿穆的棺材里找出来的，贾赫的亲笔，十四个名字，日子就写在最下面。',
           { speaker: '你', text: '今天就是第十个冬至。他杀完我，天亮以前就轮到你们。单子上连次序都排好了，要不要我念？' },
           '卡西尔走了出来。落石口塌方那年，是你把这个步军将军从土里刨出来的。他把刀架在瓦拉丹那把刀旁边，手很稳：“不用念。我排第六。”',
-          '接着是第三把。弓营女将搭着箭，箭尖对准了贾赫的眉心：“你说过要射死我。你先试试。”',
+          '接着是第三把。弓营女将搭着箭，箭尖对准了贾赫的眉心：“{?flag.k_ledger:你说我敢签字，就把我射死在城门口。我签了。|十年前我射错了人。今天这一箭，我看清楚了。}”',
         ],
       },
       {
@@ -1212,7 +1213,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '一句话不说，朝贾赫走过去', if: 'world.fear >= 7', goto: 'f_k_01b', effects: ['world sun -1'],
+        text: '一句话不说，朝贾赫走过去', if: 'world.fear >= 12', goto: 'f_k_01b', effects: ['world sun -1'],
         result: [
           '你抬脚就走，朝着刀尖走。挡在你面前的是驿报将军，你没有停。他的刀尖离你胸口还有一寸，他往后退了一步，再退一步，让到了旁边。',
           '第二个人让开了，第三个人让开了。这一年里他们夜夜检查床头，看你有没有坐在那里。你走到哪里，刀就从哪里低下去。',
@@ -1237,9 +1238,11 @@ export const SCENES = {
       { if: 'flag.k_ledger', text: '他话没有喊完，左边的水师将军手腕一转，刀尖对准了贾赫。' },
       { if: 'flag.k_ledger', speaker: '梅瑟隆', text: '四……四把。我们六把！' },
       { if: 'flag.k_ledger', text: '掌旗将军转了过去。粮道将军转了过去。驿报，殿门，一把接一把。你春天里一家一家坐在床头要来的手印，今晚全算了数。梅瑟隆扳着手指头，越扳越少。' },
+      { if: 'flag.k_ledger', text: '达拉一脚踹开小门，提着刀冲进来，后面跟着瓦妮和埃利扎尔。她正好听见他数数。' },
       { if: 'flag.k_ledger', speaker: '达拉', text: '八把！你们就剩两把！你娘怎么教你数数的？' },
       { if: '!flag.k_ledger', text: '你等着第四把。水师将军扔了刀，钻到了柱子后面。粮道、掌旗、驿报跟着他钻，四个将军挤一根柱子。殿门将军把大门锁死，拎着铜锤站到了贾赫那一边。你没有拿到他们的手印，今晚只有三把刀是你的。' },
-      { if: '!flag.k_ledger', speaker: '达拉', text: '这次你倒数对了！三把就够宰你！' },
+      { if: '!flag.k_ledger', text: '达拉一脚踹开小门，提着刀冲进来，后面跟着瓦妮和埃利扎尔。' },
+      { if: '!flag.k_ledger', speaker: '达拉', text: '三把，这次你倒数对了！三把就够宰你！' },
       { if: 'flag.mes_ate', text: '“名单上没有我！”梅瑟隆冲着你喊，“我那一行我吃了！我亲口吃的！”贾赫看了他一眼：“我记得。我写的。”' },
       '骑军将军是最后那一把。他掉头扑到窗口，举起号角，朝外面吹。',
       { if: 'flag.k_legions', text: '他吹了三遍。他手下那三个倒了旗的军团就在宫墙外面，听得清清楚楚，没有一匹马动。跳窗进来的只有凤凰亲卫。' },
@@ -1261,7 +1264,7 @@ export const SCENES = {
         result: [{ speaker: '你', text: '少报的那三下，我替你记到今天。' }, '他一鞭子抽过来，你没有退，让鞭梢缠在胳膊上，拽着它往前走。他脚下打滑，被你一步一步拖了过来。'],
         combat: {
           title: '梅瑟隆', intro: [{ speaker: '梅瑟隆', text: '拦住{m:他|f:她}！一人赏一千两！不，八百！' }],
-          enemies: [{ id: 's1127_meselon' }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
+          enemies: [{ id: 's1127_meselon', hpMult: 1.4 }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
           specials: [{ id: 'count', name: '跟他一起数', desc: '他一数就乱', check: { skill: 'performance', alt: ['deception'], dc: 14 }, success: { text: '“三。”“七。”“十二。”你在旁边乱报数，他鞭子抽着抽着就忘了抽到第几下，绊倒了自己。', dmgAll: '3d8', applyAll: { cond: 'dazed', turns: 2 } }, fail: { text: '这次他居然没有数错。', selfDmg: '2d6' } }],
           beats: [
             { when: 'foe 50%', applyFoes: { cond: 'exposed', turns: 2 }, text: ['梅瑟隆一边往后退，一边嚷嚷。', { speaker: '梅瑟隆', text: '我就捅过一刀！抽过你十下！' }, { speaker: '达拉', text: '十九下！又数错了！' }] },
@@ -1276,7 +1279,7 @@ export const SCENES = {
         result: ['你一脚蹬在柱子上，从三个亲卫头顶翻了过去。梅瑟隆还在往前面看，嘴里数着：“一个，两个，怎么少了一个？”', '你落在他肩膀上。地砖都裂了。'],
         combat: {
           title: '梅瑟隆', intro: [{ speaker: '梅瑟隆', text: '在上面！在我上面！快把{m:他|f:她}弄下来！' }],
-          enemies: [{ id: 's1127_meselon', hpMult: 0.9 }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
+          enemies: [{ id: 's1127_meselon', hpMult: 1.2 }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
           beats: [
             { when: 'round 2', applyParty: { cond: 'slowed', turns: 1 }, text: '三个亲卫转过身，把你一个人围在了中间。你跳得太远了，达拉他们还隔着半个大殿。' },
             { when: 'foe 50%', applyFoes: { cond: 'exposed', turns: 2 }, text: ['梅瑟隆一边往后退，一边嚷嚷。', { speaker: '梅瑟隆', text: '我就捅过一刀！抽过你十下！' }, { speaker: '达拉', text: '十九下！又数错了！' }] },
@@ -1290,7 +1293,7 @@ export const SCENES = {
         result: ['你一刀劈断了梅瑟隆的帽缨，他抱着头叫了起来。殿门将军把钥匙往嘴里一叼，抡起铜锤挡在了他前面。', { speaker: '殿门将军', text: '门关好了！今天谁也别想出去！' }, { speaker: '卡西尔', text: '将军，左边两个归我！欠你的命，我今天还！' }],
         combat: {
           title: '三把刀', intro: [{ speaker: '梅瑟隆', text: '他们就三个！我数对了！上！' }],
-          enemies: [{ id: 's1127_meselon' }, { id: 's1127_phoenix_guard', n: 3 }, { id: 's1127_hall_guard', name: '殿门将军的守陵兵' }], fleeable: false,
+          enemies: [{ id: 's1127_meselon', hpMult: 1.4 }, { id: 's1127_phoenix_guard', n: 3 }, { id: 's1127_hall_guard', name: '殿门将军的守陵兵' }], fleeable: false,
           specials: [{ id: 'count', name: '跟他一起数', desc: '他一数就乱', check: { skill: 'performance', alt: ['deception'], dc: 14 }, success: { text: '“三。”“七。”“十二。”你在旁边乱报数，他鞭子抽着抽着就忘了抽到第几下，绊倒了自己。', dmgAll: '3d8', applyAll: { cond: 'dazed', turns: 2 } }, fail: { text: '这次他居然没有数错。', selfDmg: '2d6' } }],
           beats: [
             { when: 'foe 50%', applyFoes: { cond: 'exposed', turns: 2 }, text: ['梅瑟隆一边往后退，一边嚷嚷。', { speaker: '梅瑟隆', text: '我就捅过一刀！抽过你十下！' }, { speaker: '达拉', text: '十九下！又数错了！' }] },
@@ -1317,7 +1320,7 @@ export const SCENES = {
           effects: ['damage 2d6'],
           combat: {
             title: '梅瑟隆', intro: [{ speaker: '梅瑟隆', text: '拦住{m:他|f:她}！一人赏一千两！不，八百！十二！十三！' }],
-            enemies: [{ id: 's1127_meselon' }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
+            enemies: [{ id: 's1127_meselon', hpMult: 1.4 }, { id: 's1127_phoenix_guard', n: 3 }], fleeable: false,
             specials: [{ id: 'count', name: '跟他一起数', desc: '他一数就乱', check: { skill: 'performance', alt: ['deception'], dc: 14 }, success: { text: '“三。”“七。”“十二。”你在旁边乱报数，他鞭子抽着抽着就忘了抽到第几下，绊倒了自己。', dmgAll: '3d8', applyAll: { cond: 'dazed', turns: 2 } }, fail: { text: '这次他居然没有数错。', selfDmg: '2d6' } }],
             beats: [
               { when: 'foe 50%', applyFoes: { cond: 'exposed', turns: 2 }, text: ['梅瑟隆一边往后退，一边嚷嚷。', { speaker: '梅瑟隆', text: '我就捅过一刀！抽过你十下！' }, { speaker: '达拉', text: '十九下！又数错了！' }] },
@@ -1336,7 +1339,7 @@ export const SCENES = {
     first: [{ if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin == 'court'", then: ['quest q_court done'] }, { if: "origin == 'river'", then: ['quest q_river done'] }],
     text: [
       '他从瓦拉丹手里拿走了刀。瓦拉丹低头看着自己的空手，没看清是怎么拿走的。',
-      '满殿的将军一起往后退。贾赫提着刀，绕着你走了半圈，看你的脚怎么站，看你的肩膀松不松。他还跟从前在马棚里教你的时候一样挑剔。',
+      '满殿的将军一起往后退。贾赫提着刀，绕着你走了半圈，看你的脚怎么站，看你的肩膀松不松。他还跟从前教你挨打的时候一样挑剔。',
       { speaker: '贾赫', text: '你比他们都强。我找了两百年，才找着这么一个。别让我失望。' },
       { if: 'flag.seran_corridor && !flag.seran_dead', text: '瑟兰拄着枪往前站了一步。贾赫连头也没有回：“第十九个，坐下。”' },
       { if: '!(flag.seran_corridor && !flag.seran_dead)', text: '达拉提着刀往前站了一步。贾赫连头也没有回：“小崽子的头儿，坐下。”达拉站着没有坐，可是她也没有再往前。' },
@@ -1366,7 +1369,7 @@ export const SCENES = {
           specials: [{ id: 'nododge', name: '迎着他的刀往前走一步', desc: '他教过你：剑来了就躲。他算准了你会躲', check: { abil: 'con', dc: 15 }, success: { text: '他的刀砍在你肩膀上，砍空了一半力气。你撞进他怀里，一头磕在他鼻梁上。', dmgAll: '4d8' }, fail: { text: '他早一步收了刀，拿刀柄砸在你头上：“胆子有了，慢了点。”', selfDmg: '2d8' } }],
           beats: [
             { when: 'foe 70%', text: [{ speaker: '贾赫', text: '吐气！跟你说过多少遍！' }, '你下意识地吐了一口气。然后更恨他了。'] },
-            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '十年前他就是这么抽你的，左边脸，连响声都一样。'] },
+            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '从前他教你的时候就是这么抽的，左边脸，连响声都一样。'] },
             { when: 'hero 30%', effects: ['heal 4d8'], text: ['你趴在地上，手里全是自己的血。他停了手，往后退了两步，等着。', { speaker: '贾赫', text: '才打了一半。起来。' }] },
             { when: 'foe 10%', end: 'win', text: '最后一下，你没有想招式，抡圆了就砸。他膝盖一弯，整个大殿都听见了那一声响。' },
           ],
@@ -1384,7 +1387,7 @@ export const SCENES = {
           specials: [{ id: 'nododge', name: '迎着他的刀往前走一步', desc: '他教过你：剑来了就躲。他算准了你会躲', check: { abil: 'con', dc: 15 }, success: { text: '他的刀砍在你肩膀上，砍空了一半力气。你撞进他怀里，一头磕在他鼻梁上。', dmgAll: '4d8' }, fail: { text: '他早一步收了刀，拿刀柄砸在你头上：“胆子有了，慢了点。”', selfDmg: '2d8' } }],
           beats: [
             { when: 'foe 70%', text: [{ speaker: '贾赫', text: '吐气！跟你说过多少遍！' }, '你下意识地吐了一口气。然后更恨他了。'] },
-            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '十年前他就是这么抽你的，左边脸，连响声都一样。'] },
+            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '从前他教你的时候就是这么抽的，左边脸，连响声都一样。'] },
             { when: 'hero 30%', effects: ['heal 4d8'], text: ['你趴在地上，手里全是自己的血。他停了手，往后退了两步，等着。', { speaker: '贾赫', text: '才打了一半。起来。' }] },
             { when: 'foe 10%', end: 'win', text: '最后一下，你没有想招式，抡圆了就砸。他膝盖一弯，整个大殿都听见了那一声响。' },
           ],
@@ -1402,7 +1405,7 @@ export const SCENES = {
           specials: [{ id: 'nododge', name: '迎着他的刀往前走一步', desc: '他教过你：剑来了就躲。他算准了你会躲', check: { abil: 'con', dc: 15 }, success: { text: '他的刀砍在你肩膀上，砍空了一半力气。你撞进他怀里，一头磕在他鼻梁上。', dmgAll: '4d8' }, fail: { text: '他早一步收了刀，拿刀柄砸在你头上：“胆子有了，慢了点。”', selfDmg: '2d8' } }],
           beats: [
             { when: 'foe 70%', text: [{ speaker: '贾赫', text: '吐气！跟你说过多少遍！' }, '你下意识地吐了一口气。然后更恨他了。'] },
-            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '十年前他就是这么抽你的，左边脸，连响声都一样。'] },
+            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '从前他教你的时候就是这么抽的，左边脸，连响声都一样。'] },
             { when: 'hero 30%', effects: ['heal 4d8'], text: ['你趴在地上，手里全是自己的血。他停了手，往后退了两步，等着。', { speaker: '贾赫', text: '才打了一半。起来。' }] },
             { when: 'foe 10%', end: 'win', text: '最后一下，你没有想招式，抡圆了就砸。他膝盖一弯，整个大殿都听见了那一声响。' },
           ],
@@ -1438,7 +1441,7 @@ export const SCENES = {
           specials: [{ id: 'nododge', name: '迎着他的刀往前走一步', desc: '他教过你：剑来了就躲。他算准了你会躲', check: { abil: 'con', dc: 15 }, success: { text: '他的刀砍在你肩膀上，砍空了一半力气。你撞进他怀里，一头磕在他鼻梁上。', dmgAll: '4d8' }, fail: { text: '他早一步收了刀，拿刀柄砸在你头上：“胆子有了，慢了点。”', selfDmg: '2d8' } }],
           beats: [
             { when: 'foe 70%', text: [{ speaker: '贾赫', text: '吐气！跟你说过多少遍！' }, '你下意识地吐了一口气。然后更恨他了。'] },
-            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '十年前他就是这么抽你的，左边脸，连响声都一样。'] },
+            { when: 'foe 45%', dmgFoes: '2d8', text: ['当的一声，他一刀打断了你的刀。你抓起地上的刀鞘，抽在他脸上。', '从前他教你的时候就是这么抽的，左边脸，连响声都一样。'] },
             { when: 'hero 30%', effects: ['heal 4d8'], text: ['你趴在地上，手里全是自己的血。他停了手，往后退了两步，等着。', { speaker: '贾赫', text: '才打了一半。起来。' }] },
             { when: 'foe 10%', end: 'win', text: '最后一下，你没有想招式，抡圆了就砸。他膝盖一弯，整个大殿都听见了那一声响。' },
           ],
@@ -1460,7 +1463,7 @@ export const SCENES = {
       { if: '!flag.k_as_mortal', speaker: '贾赫', text: '儿子，把剑给我。快点。' },
       { if: '!flag.k_as_mortal', text: '满殿的人都看着这个天下最怕死的人。他的手自己往前伸了一寸，剑鞘磕在药箱上，咔哒咔哒地响。' },
       { if: '!flag.k_as_mortal', text: '床头放着贾赫登基要戴的金面具。他看着那张金脸，开了口，声音小得像在屋里自言自语。' },
-      { if: '!flag.k_as_mortal', speaker: '贾埃雷尔', text: '我早知道你不是我父亲。可我朝这张面具跪了五十八年，膝盖不认人。' },
+      { if: '!flag.k_as_mortal', speaker: '贾埃雷尔', text: '五十八年前，这张面具就换了人戴。我早知道你不是我父亲。可我天天朝它跪，跪到今天，膝盖不认人。' },
       { if: '!flag.k_as_mortal', text: '他吸了一口气，从肚子里喊了出来。' },
       { if: '!flag.k_as_mortal', text: '“不！”', cls: 'blow' },
       { if: '!flag.k_as_mortal', text: '屋梁上的灰都震了下来。贾赫愣住了。他伸着手，像是没有听懂这个字。然后他反手夺过剑，一剑捅了过去。' },
@@ -1469,10 +1472,13 @@ export const SCENES = {
       { if: '!is.god && flag.k_shield', text: '你答应过，第一剑你来挨。你扑到他前面，剑从你肋下扎了进去。贾赫一脚把你踹开，拔出剑，又是一剑。' },
       { if: '!is.god && flag.k_vow', text: '贾埃雷尔答应过你，说完就往旁边躲。他回头看了一眼，你就在他身后，躲开了，这一剑就是你的。' },
       { if: '!is.god && flag.k_vow', text: '他没有躲。' },
-      { if: '!is.god && !flag.k_vow', text: '贾埃雷尔想躲，两条腿软得像面条，一步也没有迈出去。' },
+      { if: '!is.god && !flag.k_vow', text: '贾埃雷尔想躲，两条腿不听使唤，一步也没有迈出去。' },
       { if: '!is.god || flag.k_as_mortal', text: '剑从他胸口进去，从后背出来。他两只手一起抓住剑身，死死抓着不放，血从手指缝里往外流。贾赫往回拔，拔不动。' },
       { if: '!is.god || flag.k_as_mortal', speaker: '贾埃雷尔', text: '快点！我怕疼！' },
-      { if: '!is.god || flag.k_as_mortal', text: '你捡起了瓦拉丹那把刀，朝贾赫走过去。他看看自己拔不出来的剑，又看看你，忽然想起一件事来。' },
+      { if: '(!is.god || flag.k_as_mortal) && flag.f_k_beaten', text: '你先吐了一口气。这是他教的，挨打先吐气。然后你拿断刀撑着地，站了起来。' },
+      { if: '!is.god || flag.k_as_mortal', text: '你捡起了瓦拉丹那把刀，朝贾赫走过去。他手里没有剑了，往小门那边又看了一眼。门开着，外面只有雪。' },
+      { if: '!is.god || flag.k_as_mortal', text: '这一次，没有人戴着他的面具，替他死。' },
+      { if: '!is.god || flag.k_as_mortal', text: '他把头转回来，看着你，忽然想起一件事。' },
       { if: '!is.god || flag.k_as_mortal', speaker: '贾赫', text: '你弟弟，叫什么来着？' },
     ],
     choices: [
@@ -1538,7 +1544,10 @@ export const SCENES = {
 
       { if: 'flag.k_dawn_done', text: '九个将军在你面前跪成了一排，把刀放在地上。十年前捅过阿穆的，活着的全在这里。' },
       { if: 'flag.k_dawn_done', text: '瓦拉丹跪在最左边，眼睛盯着你腰上缠的那条鞭子。他们把开门放刺客的罪名扣在阿穆头上，你替他挨了三年，一共五十七下，抽你的就是这一条。' },
-      { if: 'flag.k_dawn_done', speaker: '瓦拉丹', text: '贾赫的账清了。我们的还没有。您说，怎么还。' },
+      { if: 'flag.k_dawn_done && !flag.crossed', speaker: '瓦拉丹', text: '在澡堂里我说过，等他一死我就杀你。你活着，满天下都记得我捅的是个孩子。' },
+      { if: 'flag.k_dawn_done && !flag.crossed', text: '他把自己那把刀推到了你脚边，刀柄朝着你。' },
+      { if: 'flag.k_dawn_done && !flag.crossed', speaker: '瓦拉丹', text: '现在我想叫他们记得。贾赫的账清了，我们的还没有。您说，怎么还。' },
+      { if: 'flag.k_dawn_done && flag.crossed', speaker: '瓦拉丹', text: '贾赫的账清了。我们的还没有。您说，怎么还。' },
       { if: 'flag.k_dawn_done && flag.k_ledger', speaker: '粮道将军', text: '我昨晚转了刀的。能不能……少算一点？' },
       { if: 'flag.k_dawn_done && !flag.k_ledger', speaker: '粮道将军', text: '我昨晚躲在柱子后面。我谁也没帮！能不能少算一点？' },
       { if: 'flag.k_dawn_done', text: '弓营女将一巴掌抽在他后脑勺上，抽完自己先哭了。' },

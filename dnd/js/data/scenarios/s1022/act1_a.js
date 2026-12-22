@@ -792,7 +792,7 @@ export const SCENES = {
             '你没有理那个声音，推着舵往右一靠，两条船帮咣地撞在一起。你光着脚跳了过去，瓦勒兰穿着一身铁甲跟在后面，砸得整条快船往下一沉。',
             { speaker: '打手', text: '是那个绞不死的！让我试试！' },
           ],
-          enemies: [{ id: 'thug', n: 2, hpMult: 0.8 }, { id: 'crossbowman', hpMult: 0.8 }],
+          enemies: [{ id: 'thug', n: 2, hpMult: 0.65 }, { id: 'crossbowman', hpMult: 0.6 }],
           specials: [
             {
               id: 'rudder',
@@ -838,7 +838,7 @@ export const SCENES = {
             '你没有理那个声音。画舫比快船高出一大截，你抓着绸帘子荡了下去，正落在他们甲板上。瓦勒兰没有抓帘子，他直接跳了下来，砸断了一根桨。',
             { speaker: '打手', text: '是那个绞不死的！太后说了，船要完整的，人不用！' },
           ],
-          enemies: [{ id: 'thug', n: 2, hpMult: 0.8 }, { id: 'crossbowman', hpMult: 0.8 }, { id: 'village_militia', name: '画舫上的水手', hpMult: 0.8 }],
+          enemies: [{ id: 'thug', n: 2, hpMult: 0.65 }, { id: 'crossbowman', hpMult: 0.6 }, { id: 'village_militia', name: '画舫上的水手', hpMult: 0.5 }],
           specials: [
             {
               id: 'rudder',
@@ -969,7 +969,7 @@ export const SCENES = {
             { speaker: '瓦勒兰', text: '那我也算一个。' },
             '巴里把戴伦放回船上，提着一把汤勺，也跟着下来了。',
           ],
-          enemies: [{ id: 'roen_arthelis', hpMult: 0.75 }, { id: 'man_at_arms', name: '罗恩的扈从', hpMult: 0.5 }],
+          enemies: [{ id: 'roen_arthelis', hpMult: 0.65 }, { id: 'man_at_arms', name: '罗恩的扈从', hpMult: 0.5 }],
           pcMustStand: true,
           specials: [
             {
@@ -1074,7 +1074,7 @@ export const SCENES = {
               '他连架势都没摆，闭着眼睛就砍了过来。他的扈从叹了口气，也拔了剑。',
               { speaker: '瓦勒兰', text: '两个打一个，那我也算一个。' },
             ],
-            enemies: [{ id: 'roen_arthelis', hpMult: 0.75 }, { id: 'man_at_arms', name: '罗恩的扈从', hpMult: 0.5 }],
+            enemies: [{ id: 'roen_arthelis', hpMult: 0.65 }, { id: 'man_at_arms', name: '罗恩的扈从', hpMult: 0.5 }],
             pcMustStand: true,
             specials: [
               {

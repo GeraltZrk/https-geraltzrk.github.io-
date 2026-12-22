@@ -1253,7 +1253,7 @@ export const SCENES = {
           combat: {
             title: '驯师的谷仓',
             intro: [{ speaker: '梅尔科尔', text: '那是我爹传给我的哨子！你们两个，给我撕了{m:他|f:她}！' }],
-            enemies: [{ id: 'melcor_handler' }, { id: 'enthralled_soldier', n: 2 }],
+            enemies: [{ id: 'melcor_handler', hpMult: 1.25 }, { id: 'enthralled_soldier', n: 2 }],
             beats: [
               { when: 'round 2', text: '老戏子钻到桌子下面，抱着头喊：“别打我！我只是个演员！我演过月神！”' },
               { when: 'foe 50%', text: ['梅尔科尔伸手到滚汤里去捞哨子，烫得直跳。', { speaker: '卡斯坦', text: '你捞啊！老娘给你添把柴！' }], applyFoes: { cond: 'dazed', turns: 1 } },
@@ -1272,7 +1272,7 @@ export const SCENES = {
           combat: {
             title: '驯师的谷仓',
             intro: [{ speaker: '梅尔科尔', text: '坐下。趴下。装死。哎呀，{m:他|f:她}怎么不听？那就咬。' }],
-            enemies: [{ id: 'melcor_handler' }, { id: 'enthralled_soldier', n: 3 }],
+            enemies: [{ id: 'melcor_handler', hpMult: 1.25 }, { id: 'enthralled_soldier', n: 3 }],
             beats: [
               { when: 'round 2', text: '老戏子钻到桌子下面，抱着头喊：“别打我！我只是个演员！我演过月神！”' },
               { when: 'foe 50%', text: ['梅尔科尔自己把哨子扔了出去。', { speaker: '梅尔科尔', text: '停！停！我给他们当牛做马，也没说要给他们送命！' }], applyFoes: { cond: 'dazed', turns: 1 } },
@@ -1308,7 +1308,7 @@ export const SCENES = {
         combat: {
           title: '驯师的谷仓',
           intro: [{ speaker: '梅尔科尔', text: '上啊！{m:他|f:她}就一张嘴！' }, '打手们互相看了看，每人往耳朵里塞了一团稻草。'],
-          enemies: [{ id: 'melcor_handler' }, { id: 'thug', n: 3 }],
+          enemies: [{ id: 'melcor_handler', hpMult: 1.25 }, { id: 'thug', n: 3 }],
           beats: [
             { when: 'round 2', text: '老戏子钻到桌子下面，抱着头喊：“别打我！我只是个演员！我演过月神！”' },
             { when: 'foe 50%', text: ['梅尔科尔喊打手来扶他。打手耳朵里塞着稻草，冲他点点头，往反方向冲了过去。'], applyFoes: { cond: 'dazed', turns: 1 } },
@@ -1335,7 +1335,7 @@ export const SCENES = {
         combat: {
           title: '驯师的谷仓',
           intro: [{ speaker: '梅尔科尔', text: '补上！今天就把那一具给我补上！' }],
-          enemies: [{ id: 'melcor_handler' }, { id: 'enthralled_soldier', n: 3 }],
+          enemies: [{ id: 'melcor_handler', hpMult: 1.25 }, { id: 'enthralled_soldier', n: 3 }],
           beats: [
             { when: 'round 1', text: '哨子又破了一声音。三个人还歪着头，在等他把话说清楚。', applyFoes: { cond: 'stunned', turns: 1 } },
             { when: 'round 2', text: '老戏子钻到桌子下面，抱着头喊：“别打我！我只是个演员！我演过月神！”' },
@@ -1600,7 +1600,7 @@ export const SCENES = {
     combat: {
       title: '你神志不清',
       intro: [{ speaker: '加里昂', text: '先看反应。跟着我的手指，别眨眼。' }],
-      enemies: [{ id: 'garion_wise' }],
+      enemies: [{ id: 'garion_wise', hpMult: 0.5 }],
       rounds: 3,
       roundsOutcome: 'lose',
       noAwe: true,
@@ -1783,7 +1783,7 @@ export const SCENES = {
     combat: {
       title: '栈桥上的瘦高个',
       intro: '船横在栈桥外面，你的同伴隔着水帮你。巴里不认得你，可他看不惯两个打一个，抓起土豆就往学生头上扔：“打病人算什么本事！”',
-      enemies: [{ id: 'war_mage', n: 2, name: '加里昂的学生' }],
+      enemies: [{ id: 'war_mage', n: 2, name: '加里昂的学生', hpMult: 0.65 }],
       specials: [
         {
           id: 'reverse',

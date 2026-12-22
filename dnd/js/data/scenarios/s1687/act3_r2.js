@@ -562,7 +562,7 @@ a3l_04: {
       combat: {
         title: '王宫屋顶',
         intro: [{ speaker: '老门房', text: '三十年了，没有人从我这道门硬闯过。您也别当这个头。' }],
-        enemies: [{ id: 'steward_guard', n: 3 }],
+        enemies: [{ id: 'steward_guard', n: 3, hpMult: 1.68 }],
         fleeable: false,
         specials: [
           {
@@ -629,7 +629,7 @@ a3l_04: {
       combat: {
         title: '王宫屋顶',
         intro: [{ speaker: '老门房', text: '三十年了，没有人从我这道门硬闯过。您也别当这个头。' }],
-        enemies: [{ id: 'steward_guard', n: 2 }],
+        enemies: [{ id: 'steward_guard', n: 2, hpMult: 1.68 }],
         fleeable: false,
         specials: [
           {
@@ -698,7 +698,7 @@ a3l_04: {
       combat: {
         title: '王宫屋顶',
         intro: [{ speaker: '老门房', text: '三十年了，没有人从我这道门硬闯过。您也别当这个头。' }],
-        enemies: [{ id: 'steward_guard', n: 2 }],
+        enemies: [{ id: 'steward_guard', n: 2, hpMult: 1.68 }],
         fleeable: false,
         specials: [
           {
@@ -789,7 +789,7 @@ a3l_04: {
         combat: {
           title: '王宫屋顶',
           intro: [{ speaker: '老门房', text: '三十年了，没有人从我这道门硬闯过。您也别当这个头。' }],
-          enemies: [{ id: 'steward_guard', n: 2 }],
+          enemies: [{ id: 'steward_guard', n: 2, hpMult: 1.68 }],
           fleeable: false,
           specials: [
             {
@@ -1407,7 +1407,7 @@ a3l_08: {
       combat: {
         title: '焦塔里的刀',
         intro: [{ speaker: '埃蕾洛娜', text: '你的肺是我挑的，你的命也是我挑的！还给我！' }, '她话没说完，人已经到了，刀从你看不见的那一边递了过来。'],
-        enemies: [{ id: 'erelorna', n: 1 }],
+        enemies: [{ id: 'erelorna', n: 1, hpMult: 1.45 }],
         fleeable: false,
         noAwe: true,
         specials: [
@@ -1472,7 +1472,7 @@ a3l_08: {
       combat: {
         title: '焦塔里的刀',
         intro: [{ speaker: '埃蕾洛娜', text: '你别过来！我叫你别过来！' }, '她抽出靴子里另一把刀，闭着眼睛朝你扑了过来。'],
-        enemies: [{ id: 'erelorna', n: 1, hpMult: 0.75 }],
+        enemies: [{ id: 'erelorna', n: 1, hpMult: 1.09 }],
         fleeable: false,
         noAwe: true,
         specials: [

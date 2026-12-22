@@ -209,7 +209,7 @@ export const SCENES = {
             '桨带着水抡过去，瓦拉丹往旁边让了一步，抱起了胳膊。',
             { speaker: '瓦拉丹', text: '别插手，让他跟{m:他|f:她}打。我押{m:他|f:她}撑三下。' },
           ],
-          enemies: [{ id: 's1127_hall_guard', name: '殿前卫', hpMult: 0.6 }],
+          enemies: [{ id: 's1127_hall_rookie', name: '殿前卫' }],
           specials: [
             { id: 'rope', name: '一脚踹开缆绳', desc: '他一只脚踩在你的船帮上，船一走，他就得劈叉。', check: { skill: 'acrobatics', alt: ['sleight'], dc: 11 },
               success: { text: '船猛地荡开，殿前卫两条腿越分越远，扑通一声摔进台阶下的水里。', dmgAll: '2d4', type: 'bludgeoning', applyAll: { cond: 'prone', turns: 1 } },
@@ -615,7 +615,7 @@ export const SCENES = {
               fail: { text: '老篙比你早晃了十年船，你先坐下了。', selfDmg: '1d4' } },
           ],
           beats: [
-            { when: 'round 2', summon: [{ id: 's1127_rioter', n: 1, name: '老篙的侄子' }],
+            { when: 'round 2', summon: [{ id: 's1127_rioter', n: 1, name: '老篙的侄子', hpMult: 0.6 }],
               text: ['又一条小船撞上来，跳过来一个后生，手里举着一根旗杆。', { speaker: '老篙的侄子', text: '叔！跟{m:他|f:她}废什么话！' }] },
             { when: 'round 3', applyFoes: { cond: 'dazed', turns: 1 },
               text: ['背后咕咚一声，你的旧船沉到了底，只剩那截歪桅杆露在水面上。老篙扭头看了一眼。他认得那条船，也认得那根桅杆。'] },

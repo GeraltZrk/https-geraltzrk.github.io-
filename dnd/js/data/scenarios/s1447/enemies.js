@@ -15,6 +15,14 @@ export const ENEMIES = {
       { name: '盾墙', buff: { cond: 'shielded', turns: 2, all: true }, uses: 1, text: '{name}把盾沿搭上了旁边那面盾。' },
     ],
   },
+  command_recruit: {
+    id: 'command_recruit', name: '步军什卒', en: 'Command Recruit', type: 'humanoid', level: 1,
+    desc: '命令秩序的新兵，铁片甲大了一号，矛端得很直。他还没有离开过队正的哨子，一个人落单就慌。',
+    hp: 11, ac: 13, init: 0, saves: S(1, 1, 1, 0, 0, -1), xp: 25, ai: 'brute',
+    attacks: [
+      { name: '矛刺', hit: 3, dmg: '1d6+1', type: 'piercing', weight: 3 },
+    ],
+  },
   command_sergeant: {
     id: 'command_sergeant', name: '队正', en: 'Band Sergeant', type: 'humanoid', level: 3,
     desc: '管三个什的军士，腰上挂着一只铜哨。他吹一声，手下三十个人就换一个阵。',
@@ -180,6 +188,29 @@ export const ENEMIES = {
       { name: '帅哨', buff: { cond: 'emboldened', turns: 2, all: true }, recharge: 5, text: '{name}吹了一声长哨，身后的兵一齐往前压了一步。' },
     ],
   },
+  // 单打独斗用的两套：伤害照一个人扛得住的来，血也只有一个人砍得完的量。
+  kitokan_solo: {
+    id: 'kitokan_solo', name: '基托坎·猪裔', en: 'Kitokan, Alone at Table', type: 'humanoid', level: 7,
+    desc: '猪令的元帅，五十岁，饭吃到一半，战猪不在帐里，身边也没有人敢上来帮他。他嘴里嚼着东西也能跟你打。',
+    hp: 66, ac: 15, init: 1, saves: S(7, 1, 6, 2, 3, 3), xp: 1200, ai: 'brute',
+    traits: { boss: true }, condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '长柄斧', hit: 6, dmg: '2d8+4', type: 'slashing', weight: 3 },
+      { name: '拿肚子撞人', hit: 7, dmg: '2d6+4', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } }, recharge: 5, minRound: 2, text: '{name}把肚子一挺，整个人压了过来。' },
+      { name: '肉汤里也有骨头', heal: '2d8+4', uses: 1, minRound: 2, weight: 12, text: '{name}抄起汤碗灌了一大口，连骨头一起嚼了，抹抹嘴接着打。' },
+    ],
+  },
+  moguwon_duel: {
+    id: 'moguwon_duel', name: '莫古翁·狼裔', en: 'Moguwon, One on One', type: 'humanoid', level: 9,
+    desc: '莫古翁一个人站在你面前，不让任何人上来。他右手比左手粗一圈，打人的时候像在教徒弟。',
+    hp: 84, ac: 16, init: 3, saves: S(7, 4, 7, 5, 6, 5), xp: 2500, ai: 'cunning',
+    traits: { boss: true }, condImmune: ['frightened', 'charmed'],
+    attacks: [
+      { name: '第一下，直的', hit: 8, dmg: '2d8+5', type: 'bludgeoning', weight: 3 },
+      { name: '第二下，扫小腿', hit: 8, dmg: '2d6+5', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'dex', dc: 15 } }, minRound: 2, weight: 3, text: '{name}没有看你的脚，斧背贴着地扫了过去。' },
+      { name: '第三下，歪的', hit: 9, dmg: '4d8+5', type: 'bludgeoning', recharge: 5, minRound: 3, weight: 8, text: '{name}的第三下歪着劈了下来：“看清楚，歪的也能打死人。”' },
+    ],
+  },
   xia_master: {
     id: 'xia_master', name: '各派掌门', en: 'Xia Master', type: 'humanoid', level: 8,
     desc: '仙界一派的掌门，功夫练了几十年，一对一没有输过几次。',
@@ -241,6 +272,18 @@ export const ENEMIES = {
       { name: '贯枪', hit: 8, dmg: '3d8+4', type: 'piercing', apply: { cond: 'bleeding', turns: 2, save: { abil: 'con', dc: 14 } }, recharge: 5, minRound: 2, text: '{name}把枪抽回到腰后，整个人跟着枪尖一起到了。' },
       { name: '回身扫枪', dmg: '2d8', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 14, half: true } }, apply: { cond: 'prone', turns: 1, save: { abil: 'dex', dc: 14 } }, recharge: 5, text: '{name}把枪抡圆了，枪杆扫倒一片。' },
       { name: '枪尖顶住喉咙', hit: 7, dmg: '1d6+4', type: 'piercing', apply: { cond: 'exposed', turns: 2, save: { abil: 'wis', dc: 14 } }, uses: 1, text: '{name}的枪尖停在对手喉咙前面一寸：“再动一下试试。”' },
+    ],
+  },
+  // 擂台上的那一场：她不打算打死人，枪枪留着力。
+  zhu_ring: {
+    id: 'zhu_ring', name: '朱掌门', en: 'Master Zhu in the Ring', type: 'humanoid', level: 4,
+    desc: '戟林的掌门朱瑞蓉，枪法公认第一。左肩比右肩低。今天她只用一只手，出枪留着力，嘴上一点也不留。',
+    hp: 84, ac: 15, init: 5, saves: S(4, 6, 4, 2, 5, 4), xp: 450, ai: 'cunning',
+    traits: { boss: true }, condImmune: ['frightened'],
+    attacks: [
+      { name: '枪杆抽人', hit: 5, dmg: '1d6+2', type: 'bludgeoning', weight: 3 },
+      { name: '枪尖顶住喉咙', hit: 5, dmg: '1d4+2', type: 'piercing', apply: { cond: 'exposed', turns: 1, save: { abil: 'wis', dc: 12 } }, uses: 1, text: '{name}的枪尖停在对手喉咙前面一寸：“再动一下试试。”' },
+      { name: '贯枪', hit: 6, dmg: '2d8+2', type: 'piercing', uses: 1, minRound: 3, weight: 6, text: '{name}把枪抽回到腰后，整个人跟着枪尖一起到了。' },
     ],
   },
   zhu_winch: {

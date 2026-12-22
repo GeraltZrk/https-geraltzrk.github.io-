@@ -18,28 +18,28 @@ const UN03_WAKE = [
 const FIGHT_p_unowned_03 = {
   title: '报废班',
   intro: [
-    '两个人一人一把大铁钳，堵在拆解台前面。',
+    '头一个人抄起大铁钳，堵在拆解台前面。',
     { speaker: '报废班工人', text: '都愣着干什么？拆啊！' },
     { speaker: '另一个工人', text: '头儿不动了。头儿？头儿，你倒是说句话！' },
-    '头儿还竖着四根手指，张着嘴。',
+    '头儿还竖着四根手指，张着嘴。第二个人蹲在他跟前使劲摇他的腿，头一个人只好自己上了。',
   ],
-  enemies: [{ id: 'scrap_crew', n: 2 }],
+  enemies: [{ id: 'scrap_crew' }],
   specials: [
     {
       id: 'sp1',
       name: '传送带',
       desc: '踢开传送带的闸',
       check: { skill: 'athletics', dc: 11 },
-      success: { text: '你一脚踹开了闸。传送带猛地往前一蹿，把他们俩掀翻在带子上，一路送进了装箱口。爬出来的时候，两个人脑门上各贴着一张标签：小心轻放。', dmgAll: '1d6', type: 'bludgeoning' },
+      success: { text: '你一脚踹开了闸。传送带猛地往前一蹿，把他掀翻在带子上，一路送进了装箱口。他爬出来的时候，脑门上贴着一张标签：小心轻放。', dmgAll: '1d6', type: 'bludgeoning' },
       fail: { text: '你踹错了闸。传送带倒着走，把你自己往后送了三步。' },
     },
   ],
   beats: [
     {
-      when: 'foes 1',
+      when: 'foe 50%',
       applyFoes: { cond: 'frightened', turns: 2 },
       text: [
-        '剩下的那个往后退，后背撞上了一台机器。机器没有动，它的锤子正举在他头顶上。',
+        '他捂着肚子往后退，后背撞上了一台机器。机器没有动，它的锤子正举在他头顶上。',
         { speaker: '报废班工人', text: '我一天拆三台。你们谁是谁，我、我记不住啊……' },
         '他抬头看着那把锤子，腿软了。',
       ],
@@ -50,7 +50,7 @@ const FIGHT_p_unowned_03 = {
     goto: 'p_unowned_04',
     effects: ['gold +4'],
     text: [
-      '两把铁钳都掉在了地上。',
+      '铁钳掉在了地上。蹲着的那个抬头看了看你，自己把手举了起来。',
       ...UN03_WAKE.slice(0, 1),
       { if: '!flag.p_unowned_03_sleeve', text: '格鲁姆的手脚一能动，先钻到了料架后面，撅着屁股往外推钱。' },
       { if: '!flag.p_unowned_03_sleeve', speaker: '格鲁姆', text: '别过来！这是今晚的定金，都给你！' },
@@ -69,13 +69,13 @@ const FIGHT_p_unowned_03 = {
     ],
   },
 };
-// 躲在门后先下手：开打以前两个人都先挨一下
+// 躲在门后先下手：开打以前他先挨一下
 const FIGHT_p_unowned_03_2 = {
   ...FIGHT_p_unowned_03,
   intro: [
     '第一个人一只脚刚跨进来，你的铁管就到了，当的一声敲在他后脑勺上。他往后一仰，把第二个也撞倒了。',
     { speaker: '报废班工人', text: '谁？谁打我？头儿，是不是你？' },
-    '两个人骂骂咧咧地爬起来，抄起了大铁钳。',
+    '第二个磕晕了，躺着没动。头一个骂骂咧咧地爬起来，抄起了大铁钳。',
   ],
   beats: [{ when: 'round 1', dmgFoes: '1d4' }, ...FIGHT_p_unowned_03.beats],
 };
@@ -95,24 +95,15 @@ const FIGHT_p_karshyr_04 = {
     '两个水兵端着刺刀跳上船，靴子上的铜扣擦得锃亮。',
     { speaker: '狮军团的水兵', text: '活的一万，死的五千！打腿！' },
     { speaker: '另一个水兵', text: '你会不会算账？别打，抱住！' },
+    '说话的这个一脚踩在鱼鳞上，滑出了船舷，两只手扒着船帮挂在外面。冲到你跟前的只剩一个。',
   ],
-  enemies: [{ id: 'lion_marine', n: 2 }],
+  enemies: [{ id: 'lion_marine' }],
   specials: [LION_SPECIAL],
-  beats: [
-    {
-      when: 'foes 1',
-      end: 'win',
-      text: [
-        '剩下的那个看看倒下的同伴，又看看你，一步一步退到了船舷旁边。',
-        { speaker: '狮军团的水兵', text: '五千我也不要了！' },
-        '他捏住鼻子，跳了海。',
-      ],
-    },
-  ],
+  beats: [],
   fleeable: false,
   win: {
     goto: 'p_karshyr_04',
-    text: ['水面上漂着两顶军帽。小艇上的人拿桨划水，越划越远，谁也不肯第一个再上来。', '你踩着一条又一条没人要的船，跑到了湾口。'],
+    text: ['你一脚把他踹下了海。挂在船舷外面的那个看看水里的同伴，又抬头看看你。', { speaker: '另一个水兵', text: '五千我也不要了！' }, '他捏住鼻子，松开了手。', '水面上漂着两顶军帽。小艇上的人拿桨划水，越划越远，谁也不肯第一个再上来。', '你踩着一条又一条没人要的船，跑到了湾口。'],
   },
   lose: {
     goto: 'p_karshyr_04',

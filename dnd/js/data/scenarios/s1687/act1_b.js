@@ -9,7 +9,7 @@ const FERRY_END = [
 const FERRY = {
   title: '河心的飞龙',
   intro: '飞龙踩着碎船板站在水里，一口咬断了竹篙头。骑手举起了骑枪，芦苇丛里的枪口也转了过来。',
-  enemies: [{ id: 'wyvern_outrider', n: 1 }, { id: 'wyv_patrolman', n: 2 }],
+  enemies: [{ id: 'wyvern_outrider', n: 1, hpMult: 3 }, { id: 'wyv_patrolman', n: 2, hpMult: 3 }],
   allies: [{ id: 'village_militia', n: 1, name: '布莉妲' }],
   specials: [
     {
@@ -72,7 +72,7 @@ const BAIT = [
 const WALL = {
   title: '白墙：特里斯坦',
   intro: ['特里斯坦的飞龙贴着地面转了个弯，骑枪的枪头包着布。他真的不想弄死你。', { speaker: '特里斯坦', text: '站着别动，就疼一下！' }],
-  enemies: [{ id: 'tristan', n: 1 }, { id: 'wyv_dragoon', n: 2 }],
+  enemies: [{ id: 'tristan', n: 1, hpMult: 1.76 }, { id: 'wyv_dragoon', n: 2, hpMult: 1.76 }],
   specials: [
     {
       id: 'tail', name: '拽倒飞龙的尾巴', desc: '飞龙每次掉头，尾巴都会扫过地面。抱住它，往反方向拽。',
@@ -109,7 +109,7 @@ const WALL = {
     ],
   },
 };
-const WALL_FEW = [{ id: 'tristan', n: 1 }, { id: 'wyv_dragoon', n: 1 }];
+const WALL_FEW = [{ id: 'tristan', n: 1, hpMult: 1.76 }, { id: 'wyv_dragoon', n: 1, hpMult: 1.76 }];
 const NINTH = [{ id: 'royal_fusilier', n: 1, name: '第九团火枪手' }];
 const SPEARS = [{ id: 'ungulan_aux', n: 1, name: '林墙的长矛手' }];
 const GATE = {
@@ -150,7 +150,7 @@ const CART = {
 const ROUT = {
   title: '逆着六千个逃兵',
   intro: '两个吓疯了的王军卫兵挥着刀冲过来，见人就砍，嘴里喊着：“水！水上来了！”一个飞龙心的骑兵追在他们后面。',
-  enemies: [{ id: 'panicked_guard', n: 2 }, { id: 'wyv_dragoon', n: 1 }],
+  enemies: [{ id: 'panicked_guard', n: 2, hpMult: 0.6 }, { id: 'wyv_dragoon', n: 1, hpMult: 0.6 }],
   specials: [
     {
       id: 'banner', name: '扶起军旗', desc: '第九团的旗倒在泥里，没有人管。把它举起来，让发疯的人有个东西可看。',
@@ -247,7 +247,7 @@ a1_12: {
         '骑枪擦着你的腰过去，带走一条肉。飞龙扑得太猛，收不住，一头撞上河滩，折了半边爪子。水里的人得了空，抓着碎木板拼命往岸上扑腾。',
         { speaker: '布莉妲', text: '你疯了！那是你自己的命！' },
       ],
-      combat: { ...FERRY, enemies: [{ id: 'wyvern_outrider', n: 1, hpMult: 0.8 }, { id: 'wyv_patrolman', n: 2 }] },
+      combat: { ...FERRY, enemies: [{ id: 'wyvern_outrider', n: 1, hpMult: 2.4 }, { id: 'wyv_patrolman', n: 2, hpMult: 3 }] },
     },
     {
       text: '一头扎进河里，先把一个打冷枪的拖下水',
@@ -258,7 +258,7 @@ a1_12: {
         '你贴着河底摸到芦苇丛，抓住一只脚踝，往下一拽。那个兵连喊都没来得及喊，冒了两串泡，丢下枪爬到对岸跑了。',
         '另一个回过头，看见你从他脚边的水里站了起来，湿淋淋的，手里拿着刀。飞龙也掉头了。',
       ],
-      combat: { ...FERRY, enemies: [{ id: 'wyvern_outrider', n: 1 }, { id: 'wyv_patrolman', n: 1 }] },
+      combat: { ...FERRY, enemies: [{ id: 'wyvern_outrider', n: 1, hpMult: 3 }, { id: 'wyv_patrolman', n: 1, hpMult: 3 }] },
     },
     {
       text: '对河水说：站住',

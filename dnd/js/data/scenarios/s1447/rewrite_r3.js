@@ -503,7 +503,7 @@ export const SCENES = {
             { speaker: '你', text: '你当年打我的时候，也是这么跟自己说的？' },
             '他没有答话，第一下已经到了你眉毛上。',
           ],
-          enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+          enemies: [{ id: 'moguwon_duel' }],
           pcMustStand: true,
           fleeable: false,
           specials: [
@@ -534,7 +534,7 @@ export const SCENES = {
             { speaker: '你', text: '没舍得。' },
             '他低头看了看手里的柴火棍，把它握紧了：“那今天劈坏它。”',
           ],
-          enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+          enemies: [{ id: 'moguwon_duel' }],
           pcMustStand: true,
           fleeable: false,
           specials: [
@@ -567,7 +567,7 @@ export const SCENES = {
             { speaker: '莫古翁', text: '不蒙了。叫他们看清楚是谁。' },
             '他一上来就用了全力。你还没站稳，肋骨上先挨了一棍，半边身子都麻了。',
           ],
-          enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+          enemies: [{ id: 'moguwon_duel' }],
           pcMustStand: true,
           fleeable: false,
           specials: [
@@ -599,7 +599,7 @@ export const SCENES = {
             '他脸上没有一点高兴的样子，是真生气了。他站起来，用右手指着你的右耳朵，怕你听不见，一个字一个字地吼。',
             { speaker: '莫古翁', text: '对面的人开口说话，你别停手！第二条！记住了没有！还有一下！' },
           ],
-          enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+          enemies: [{ id: 'moguwon_duel' }],
           pcMustStand: true,
           fleeable: false,
           specials: [
@@ -645,7 +645,7 @@ export const SCENES = {
             { speaker: '莫古翁', text: '这就对了！对面的人开口说话，你别停手！第二条，过了！还有一下！' },
             '这一下，你先手。',
           ],
-          enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+          enemies: [{ id: 'moguwon_duel' }],
           pcMustStand: true,
           fleeable: false,
           specials: [
@@ -697,7 +697,7 @@ export const SCENES = {
           combat: {
             title: '第三下',
             intro: ['莫古翁捂着脸站起来，自己也在笑，笑得直咳嗽。', { speaker: '莫古翁', text: '好！第二条，你给我讲了一遍！还有一下，这一下没有笑话了。' }],
-            enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+            enemies: [{ id: 'moguwon_duel' }],
             pcMustStand: true,
             fleeable: false,
             specials: [
@@ -741,7 +741,7 @@ export const SCENES = {
           combat: {
             title: '第三下',
             intro: ['你俩几乎是一起爬起来的。莫古翁摸着额头上的包，指着你，手指头都在抖，不知道是气的还是笑的。', { speaker: '莫古翁', text: '跟谁学的？跟我学的？那也算第二条过了。还有一下。' }],
-            enemies: [{ id: 'moguwon', hpMult: 0.35 }],
+            enemies: [{ id: 'moguwon_duel' }],
             pcMustStand: true,
             fleeable: false,
             specials: [
@@ -1051,7 +1051,7 @@ export const SCENES = {
             '贝南愣了一下，慢慢站了起来，五年来第一次站得那么直。',
             { speaker: '贝南', text: '那我可不让你。你当什长的时候，我就没让过你。' },
           ],
-          enemies: [{ id: 'benan_visor' }],
+          enemies: [{ id: 'benan_visor', hpMult: 1.8 }],
           fleeable: false,
           specials: [
             {

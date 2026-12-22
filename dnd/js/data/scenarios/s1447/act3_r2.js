@@ -1817,7 +1817,7 @@ export const SCENES = {
             { speaker: '朱掌门', text: '我一只手打你，一只脚转绞盘。够了。' },
             '枪尖一抖，三点寒光同时到了你眼前。你低头滚过去，斧子砍在绞盘的木架上，木屑飞了她一脸。',
           ],
-          enemies: [{ id: 'zhu_winch' }],
+          enemies: [{ id: 'zhu_winch', hpMult: 1.5 }],
           specials: [
             {
               id: 'handle',
@@ -1892,7 +1892,7 @@ export const SCENES = {
             { speaker: '你', text: '转啊。你转。' },
             '她使劲蹬了一脚。绞盘没有动，你疼得眼前全黑了，另一只手还攥着斧子。',
           ],
-          enemies: [{ id: 'zhu_winch' }],
+          enemies: [{ id: 'zhu_winch', hpMult: 1.5 }],
           specials: [
             {
               id: 'handle',
@@ -1972,7 +1972,7 @@ export const SCENES = {
             { speaker: '朱掌门', text: '别念了。我都背得出来。' },
             '你接着念。',
           ],
-          enemies: [{ id: 'zhu_winch', hpMult: 0.9 }],
+          enemies: [{ id: 'zhu_winch', hpMult: 1.35 }],
           specials: [
             {
               id: 'handle',
@@ -2321,7 +2321,7 @@ export const SCENES = {
             { speaker: '贝南', text: '谁赢，谁背这十块牌。背一辈子。' },
             '五个扣面甲的兵往后退，靠在墙上，给你们让出了地方。有人在面甲后面小声数着拍子，是你当年教他们出刀的拍子。',
           ],
-          enemies: [{ id: 'benan_visor' }],
+          enemies: [{ id: 'benan_visor', hpMult: 1.5 }],
           specials: [
             {
               id: 'drill',

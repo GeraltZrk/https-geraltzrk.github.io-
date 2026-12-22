@@ -1033,7 +1033,7 @@ export const SCENES = {
             '凯伦勒住了马。他一直等到你站稳，把兵器攥紧，才重新放平长枪。你要是再倒下，今天就没有人拦在桥上了。',
             { speaker: '坎雷克的声音', text: '他还等你！我花了一个月才把他叫起来，他还等你！' },
           ],
-          enemies: [{ id: 'caylen_rider' }],
+          enemies: [{ id: 'caylen_rider', hpMult: 1.3 }],
           pcMustStand: true,
           beats: [
             {
@@ -1187,7 +1187,7 @@ export const SCENES = {
             '二十间屋子一起炸了锅。喊得够响，救下来十四间。有六扇窗户里，灯晃了两下，灭了。',
             { speaker: '坎雷克', text: '您听我把话……' },
           ],
-          enemies: [{ id: 'canrec_grey' }],
+          enemies: [{ id: 'canrec_grey', hpMult: 1.25 }],
           rounds: 4,
           roundsOutcome: 'win',
           beats: [
@@ -1525,7 +1525,7 @@ export const SCENES = {
               { speaker: '先知', text: '昨晚我看过一遍。那根针，我以为扎进去了。' },
               { speaker: '薇齐娜', text: '您也有看错的时候？那我今天要多看看。' },
             ],
-            enemies: [{ id: 'wereraven_seer' }],
+            enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
             beats: [
               {
                 when: 'foe 50%',
@@ -1583,7 +1583,7 @@ export const SCENES = {
           combat: {
             title: '先知来收人',
             intro: [{ speaker: '先知', text: '一只眼睛，不够抵。' }, '他抽出杖，绕过她朝你走来。蹲在地上的薇齐娜伸出一只手，抱住了他的腿。'],
-            enemies: [{ id: 'wereraven_seer' }],
+            enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
             beats: [
               {
                 when: 'foe 50%',
@@ -1647,7 +1647,7 @@ export const SCENES = {
             { speaker: '薇齐娜', text: '因为{ta}会给我留饭！我回来得再晚，锅里都有一碗！你们八年没给我留过一顿饭！' },
             '针掉在地上，滚进了楼板缝。先知张了张嘴，没有话说。他举起了爪子。',
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             { when: 'round 1', text: '先知没让她说第二句。黑羽一抖，一群渡鸦劈头盖脸扑了过来。', dmgParty: '1d8 slashing' },
             {
@@ -1713,7 +1713,7 @@ export const SCENES = {
             '薇齐娜捂着左眼，血顺着手腕往下流，站得笔直。',
             { speaker: '薇齐娜', text: '看见没有？我下得了手。对自己。' },
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             {
               when: 'foe 50%',
@@ -1777,7 +1777,7 @@ export const SCENES = {
             { speaker: '薇齐娜', text: '演得像不像？' },
             '手腕一翻，针扎进了先知的手背，把他的右手钉在了桌子上。',
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             { when: 'round 1', text: '先知右手让针钉在桌上，一使劲，桌子跟着走。他拔了两下没拔出来。', applyFoes: { cond: 'stunned', turns: 1 } },
             {
@@ -1858,7 +1858,7 @@ export const SCENES = {
             { speaker: '你', text: '她要在，自己就打了。' },
             '他举起了爪子。',
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             {
               when: 'foe 50%',
@@ -1918,7 +1918,7 @@ export const SCENES = {
             '屋顶上安静了。一千只渡鸦，一声也没叫。',
             { speaker: '先知', text: '……合上。我叫你合上！' },
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             {
               when: 'round 1',
@@ -1982,7 +1982,7 @@ export const SCENES = {
             { speaker: '瓦勒兰', text: '她临走前托我看着您吃饭。今天这顿，您还没吃。' },
             '他把剑换到了左手。',
           ],
-          enemies: [{ id: 'wereraven_seer' }],
+          enemies: [{ id: 'wereraven_seer', hpMult: 1.35 }],
           beats: [
             {
               when: 'foe 50%',
@@ -2235,7 +2235,7 @@ export const SCENES = {
             { if: 'class == \'bard\'', text: '你听见桌子下面雷安在哼歌，是那首哄孩子睡觉的。你会唱。你把调子接了过去，太后的脚步慢了半拍。' },
             { speaker: '戴伦', text: '她左脚！她左脚先动！' },
           ],
-          enemies: [{ id: 'ioriel_redrose' }],
+          enemies: [{ id: 'ioriel_redrose', hpMult: 1.35 }],
           beats: [
             {
               when: 'foe 50%',

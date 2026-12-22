@@ -4,7 +4,7 @@ export const ITEMS = {
   s1127_old_key: { id: 's1127_old_key', name: '旧钥匙', desc: '天楼旭日殿小门的钥匙。那天夜里，皇帝就从这扇门借走了你的衣服。', value: 0, relic: true },
   s1127_amu_letter: { id: 's1127_amu_letter', name: '阿穆的信', desc: '弟弟从天楼寄来的：“接我出去吧。”背面是你回的四个字：再等一年。', value: 0, relic: true },
   s1127_hundred_gold: { id: 's1127_hundred_gold', name: '一百两金子', desc: '出事那夜，一个浑身是血的客人付的船钱。你一两没花过。', value: 0, relic: true },
-  s1127_bone: { id: 's1127_bone', name: '羊骨头', desc: '寿宴上奥瑞克将军啃剩的。刀印边上缺了一角，跟血衣第十四个洞一模一样。', value: 0, relic: true },
+  s1127_bone: { id: 's1127_bone', name: '羊骨头', desc: '寿宴上奥瑞克将军啃剩的。刀印缺了一角，跟血衣第十四个洞一模一样。', value: 0, relic: true },
   s1127_seran_blade: { id: 's1127_seran_blade', name: '第十九刀', desc: '亲卫瑟兰的佩刀。他双手捧给你，说第十九个洞是这把刀捅的。命中 +1。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['versatile', 'finesse'], bonus: 1 } },
   s1127_axe: { id: 's1127_axe', name: '开棺斧', desc: '停灵殿劈柴用的斧子，劈开过皇帝的棺材，刃口上还沾着金漆。', value: 0, relic: true, weapon: { dmg: '1d10', type: 'slashing', props: ['versatile'], bonus: 1 } },
   s1127_whip: { id: 's1127_whip', name: '冬至的鞭子', desc: '抽过你五十七下。第四年冬至，你从瓦拉丹手里把它夺了过来。', value: 0, relic: true, weapon: { dmg: '1d8', type: 'slashing', props: ['finesse', 'light'], bonus: 1 } },

@@ -353,7 +353,7 @@ export const SCENES = {
             { speaker: '你', text: '就我一个。我赢了，你开门。我输了，你也开门，踩着我出去。' },
             '她身后的两个弟子要上，她说了声“看着学”，矛已经到了你脸前。',
           ],
-          enemies: [{ id: 'xia_master', name: '柳蘅', hpMult: 0.7 }, { id: 'xia_disciple', n: 2 }],
+          enemies: [{ id: 'xia_master', name: '柳蘅', hpMult: 0.55 }, { id: 'xia_disciple', n: 2, hpMult: 0.6 }],
           fleeable: false,
           specials: [{
             id: 'blind', name: '闭上眼，落第三斧', desc: '莫古翁的第二条规矩：别拿眼睛看要砍的地方。', check: { skill: 'perception', alt: ['athletics'], dc: 13 },
@@ -1156,7 +1156,7 @@ export const SCENES = {
             '你一斧劈下去。他拿舀水的葫芦瓢接住了。瓢没有碎，你的虎口裂了，血顺着斧柄往下淌。他还在流眼泪。',
             { speaker: '高首座', text: '疼吧？我早说让你多吃点。' },
           ],
-          enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 2 }],
+          enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 2 }],
           fleeable: false,
           specials: [{
             id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1201,7 +1201,7 @@ export const SCENES = {
               { speaker: '你', text: '全听见了。' },
               { speaker: '高首座', text: '那你也别走了。' },
             ],
-            enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 2 }],
+            enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 2 }],
             fleeable: false,
             specials: [{
               id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1239,7 +1239,7 @@ export const SCENES = {
               '他说着弯下腰，像要去替死人理衣领。树根从你背后抽了过来，他先动的手。',
               { speaker: '高首座', text: '别动，孩子，一会儿就好。' },
             ],
-            enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 2 }],
+            enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 2 }],
             fleeable: false,
             specials: [{
               id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1279,7 +1279,7 @@ export const SCENES = {
             { speaker: '高首座', text: '我的菜！你们烧我的菜干什么！' },
             '两个巡夜的武僧看见火光，翻过了篱笆。',
           ],
-          enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 2 }, { id: 'jiangliu_monk', n: 2 }],
+          enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 2 }, { id: 'jiangliu_monk', n: 2 }],
           fleeable: false,
           specials: [{
             id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1323,7 +1323,7 @@ export const SCENES = {
               { speaker: '高首座', text: '你怎么学得跟我一样坏了。' },
               { speaker: '你', text: '你教的。' },
             ],
-            enemies: [{ id: 'gao_roots' }, { id: 'root_hand' }],
+            enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand' }],
             fleeable: false,
             specials: [{
               id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1361,7 +1361,7 @@ export const SCENES = {
               '四条树根围住了你。高首座把空碗用袖子擦干净，放在田埂上。',
               { speaker: '高首座', text: '你躺下，我给你也掖一掖。' },
             ],
-            enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 3 }],
+            enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 3 }],
             fleeable: false,
             specials: [{
               id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },
@@ -1456,7 +1456,7 @@ export const SCENES = {
             { speaker: '你', text: '算。放。' },
             '菜园轰的一声亮了，卡祖自己的眉毛也没了一半。高首座扑过去拿袖子打火，打的是他的萝卜。两个巡夜的武僧看见火光，翻过了篱笆。',
           ],
-          enemies: [{ id: 'gao_roots' }, { id: 'root_hand', n: 2 }, { id: 'jiangliu_monk', n: 2 }],
+          enemies: [{ id: 'gao_roots', hpMult: 0.85 }, { id: 'root_hand', n: 2 }, { id: 'jiangliu_monk', n: 2 }],
           fleeable: false,
           specials: [{
             id: 'glove', name: '扯他右手的手套', desc: '他打架的时候，右手一直往身后藏。', check: { skill: 'sleight', alt: ['athletics'], dc: 14 },

@@ -47,6 +47,8 @@
   "a1_19",
   "a1_20",
   "end_away",
+  "end_away_stay",
+  "end_away_go",
   "a2c_01",
   "a2c_02",
   "a2c_03",
@@ -237,7 +239,9 @@
    "a1_18",
    "a1_19",
    "a1_20",
-   "end_away"
+   "end_away",
+   "end_away_stay",
+   "end_away_go"
   ],
   "act2_r1.js": [
    "a2c_01",
@@ -782,6 +786,9 @@
   "a1_16_rat",
   "a1_16_told",
   "a3s_08b_x",
+  "a2s_09b_x",
+  "a3s_06_drum",
+  "gd_s_01_x",
   "rw_s_04_x3",
   "a2w_05b_x",
   "a2w_06_x",
@@ -803,6 +810,15 @@
   "p_estuary_04_sea",
   "p_estuary_05_fish",
   "p_estuary_05_net",
+  "p_estuary_06_x",
+  "p_estuary_06_sold",
+  "p_estuary_06_wife",
+  "a1_03_x",
+  "a1_03_x2",
+  "a1_left_seven",
+  "a1_left_girl",
+  "a1_left_granny",
+  "a1_08_x",
   "p_tea_05b_duel",
   "a1_15_girl",
   "a1_15_paid",
@@ -831,6 +847,8 @@
   "a3s_08_ear",
   "a3s_08_salt",
   "a3s_09_fed",
+  "a3s_07_x",
+  "f_s_01_x",
   "f_s_04_mar",
   "rw_s_05_x",
   "gd_s_03_x",
@@ -849,6 +867,7 @@
   "rw_w_05_x",
   "rw_w_05_iou",
   "rw_w_05_kin",
-  "gd_w_04_wind"
+  "gd_w_04_wind",
+  "away_went"
  ]
 }

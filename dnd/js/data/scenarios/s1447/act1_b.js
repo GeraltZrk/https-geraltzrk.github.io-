@@ -390,7 +390,7 @@ export const SCENES = {
             { speaker: '冯椿', text: '院子里还有没睡的吧？都出来，一起打！' },
             '柳蘅一脚踢上院门，插死门闩，把两个护院关在外面，才提着矛转过身来。',
           ],
-          enemies: [{ id: 'feng_chun' }],
+          enemies: [{ id: 'feng_chun', hpMult: 1.15 }],
           fleeable: false,
           beats: [
             {

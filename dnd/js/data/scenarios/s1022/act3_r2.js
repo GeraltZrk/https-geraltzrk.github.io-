@@ -2546,7 +2546,7 @@ export const SCENES = {
             { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
             '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
           ],
-          enemies: [{ id: 'old_emperor' }],
+          enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
           allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '卡斯坦“五十四世”' }],
           beats: [
             {
@@ -2615,7 +2615,7 @@ export const SCENES = {
             { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
             '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
           ],
-          enemies: [{ id: 'old_emperor' }],
+          enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
           allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '加雷克' }],
           beats: [
             {
@@ -2698,7 +2698,7 @@ export const SCENES = {
               { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
               '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
             ],
-            enemies: [{ id: 'old_emperor' }],
+            enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
             allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '卡斯坦“五十四世”' }],
             beats: [
               { when: 'round 1', dmgFoes: '4d6 psychic', applyFoes: { cond: 'dazed', turns: 2 } },
@@ -2771,7 +2771,7 @@ export const SCENES = {
               { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
               '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
             ],
-            enemies: [{ id: 'old_emperor' }],
+            enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
             allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '卡斯坦“五十四世”' }],
             beats: [
               {
@@ -2855,7 +2855,7 @@ export const SCENES = {
               { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
               '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
             ],
-            enemies: [{ id: 'old_emperor' }],
+            enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
             allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '加雷克' }],
             beats: [
               { when: 'round 1', dmgFoes: '4d6 psychic', applyFoes: { cond: 'dazed', turns: 2 } },
@@ -2928,7 +2928,7 @@ export const SCENES = {
               { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
               '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
             ],
-            enemies: [{ id: 'old_emperor' }],
+            enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
             allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '加雷克' }],
             beats: [
               {
@@ -3000,7 +3000,7 @@ export const SCENES = {
             { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
             '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
           ],
-          enemies: [{ id: 'old_emperor' }],
+          enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
           allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '卡斯坦“五十四世”' }],
           beats: [
             { when: 'round 1', dmgFoes: '3d6 psychic', applyFoes: { cond: 'dazed', turns: 1 } },
@@ -3072,7 +3072,7 @@ export const SCENES = {
             { speaker: '老皇帝', text: '砍啊。先砍{?flag.cand_liv:她|他}，再砍我。' },
             '那具烂身子又站了起来，把{?flag.cand_liv:卡斯坦|加雷克}拽到身前挡着，从石桌旁边抄起一把乌钢剑。那是他二十来岁登基时用的。一个死过两次的老头，站得笔直。',
           ],
-          enemies: [{ id: 'old_emperor' }],
+          enemies: [{ id: 'old_emperor', hpMult: 1.2 }],
           allies: [{ id: 'lorentish_knight', name: '克拉丽蒙德' }, { id: 'man_at_arms', name: '加雷克' }],
           beats: [
             { when: 'round 1', dmgFoes: '3d6 psychic', applyFoes: { cond: 'dazed', turns: 1 } },

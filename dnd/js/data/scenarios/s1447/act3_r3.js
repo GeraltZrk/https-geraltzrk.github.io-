@@ -401,7 +401,7 @@ export const SCENES = {
             { speaker: '你', text: '念。' },
             '他没有念，他去抓斧子。',
           ],
-          enemies: [{ id: 'kitokan', hpMult: 0.2 }],
+          enemies: [{ id: 'kitokan_solo' }],
           specials: [
             {
               id: 'brazier',
@@ -481,7 +481,7 @@ export const SCENES = {
             { speaker: '巴鲁吉', text: '条文没写不许掀桌子。' },
             '基托坎从汤里捞出斧子，朝你扑了过来。',
           ],
-          enemies: [{ id: 'kitokan', hpMult: 0.2 }],
+          enemies: [{ id: 'kitokan_solo' }],
           specials: [
             {
               id: 'brazier',
@@ -570,7 +570,7 @@ export const SCENES = {
             '帐外有人扒着门缝看见了，扯着嗓子喊了出来：“{pc}！是{pc}！”',
             '八天了，第一次有人叫你的名字。三万人的营地，一层一层传了出去，全是你的名字。',
           ],
-          enemies: [{ id: 'kitokan', hpMult: 0.2 }],
+          enemies: [{ id: 'kitokan_solo' }],
           specials: [
             {
               id: 'brazier',
@@ -782,7 +782,7 @@ export const SCENES = {
         combat: {
           title: '九千人听谁的',
           intro: ['你劈断木杠滚了出去。亲兵队长拎着阔刃斧等在那里，眼睛通红。', { speaker: '亲兵队长', text: '元帅那顿饭没吃完，我替他吃！' }],
-          enemies: [{ id: 'boar_loyal', n: 2 }, { id: 'command_footman', n: 2 }],
+          enemies: [{ id: 'boar_loyal', n: 2, hpMult: 0.65 }, { id: 'command_footman', n: 2 }],
           specials: [
             {
               id: 'jar',
@@ -2275,7 +2275,7 @@ export const SCENES = {
           combat: {
             title: '第三十天',
             intro: ['骗不过他，只好硬拖。他坐着没动，单手抄起了斧子。', { speaker: '莫古翁', text: '没满。走开。' }],
-            enemies: [{ id: 'moguwon_seated', hpMult: 0.5 }],
+            enemies: [{ id: 'moguwon_seated', hpMult: 1.2 }],
             rounds: 5,
             specials: [
               {
@@ -2343,7 +2343,7 @@ export const SCENES = {
             '他听见“没满”两个字，反而坐得更直了，单手抄起了斧子。',
             { speaker: '莫古翁', text: '那就别碰我。' },
           ],
-          enemies: [{ id: 'moguwon_seated', hpMult: 0.5 }],
+          enemies: [{ id: 'moguwon_seated', hpMult: 1.2 }],
           rounds: 5,
           specials: [
             {

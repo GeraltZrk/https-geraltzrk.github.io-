@@ -11,7 +11,7 @@ const COOK_WHY = [
 const KITCHEN = {
   title: '御膳房',
   intro: [{ speaker: '家丁', text: '厨子也反了！两个一起打死，赏钱照领！' }],
-  enemies: [{ id: 'noble_retainer', n: 2, name: '家丁' }],
+  enemies: [{ id: 'noble_retainer', n: 2, name: '家丁', hpMult: 0.6 }],
   allies: [{ id: 'village_militia', name: '厨子巴特' }],
   specials: [{ id: 'oil', name: '一锅滚油', desc: '灶上还有一锅炸鱼的油，泼向两个家丁。', check: { skill: 'sleight', dc: 12 },
     success: { text: '滚油泼了出去，两个家丁一起跳脚。巴特心疼得直叫：“我炸鱼的油！”', dmgAll: '1d8', type: 'fire' },
@@ -41,7 +41,7 @@ const KITCHEN = {
 const FISHCART = {
   title: '鱼车',
   intro: [{ speaker: '伊迪丝', text: '左边那个归我，右边归你。别从车上掉下去，后面还有四百个。' }],
-  enemies: [{ id: 'noble_retainer', n: 2, name: '阿莱克家的家丁' }],
+  enemies: [{ id: 'noble_retainer', n: 2, name: '阿莱克家的家丁', hpMult: 0.6 }],
   allies: [{ id: 'ancardian_rifle', name: '伊迪丝' }],
   specials: [{ id: 'fishcart', name: '掀翻鱼筐', desc: '把整筐冻鱼朝两个家丁推过去。', check: { skill: 'athletics', dc: 12 },
     success: { text: '半车冻鱼轰地倒了下去，砸得两个家丁抱着头跳脚。', dmgAll: '1d8', type: 'bludgeoning' },
@@ -307,7 +307,7 @@ p_wand_03: {
       combat: {
         ...KITCHEN,
         intro: [{ speaker: '巴特', text: '客人，我们这里的锅都有脾气。' }, '他从炉边抄起了烤整猪的长铁叉。'],
-        enemies: [{ id: 'noble_retainer', name: '歪鼻子的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '家丁' }],
+        enemies: [{ id: 'noble_retainer', name: '歪鼻子的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '家丁', hpMult: 0.7 }],
         beats: [
           { when: 'round 2', applyFoes: { cond: 'dazed', turns: 1 }, text: [
             '巴特刚才坐的那口锅里，响亮地打了个喷嚏。',
@@ -343,7 +343,7 @@ p_wand_03b: {
         '他一松手，菲掉下来，顺势一脚踹在他膝盖上。巴特已经从炉边抄起了烤整猪的长铁叉。',
         { speaker: '巴特', text: '半袋？我女儿就值半袋？' },
       ],
-      combat: { ...KITCHEN, enemies: [{ id: 'noble_retainer', name: '歪鼻子的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '家丁' }] } },
+      combat: { ...KITCHEN, enemies: [{ id: 'noble_retainer', name: '歪鼻子的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '家丁', hpMult: 0.7 }] } },
     { text: '把剔鱼刀扔给菲：接着！',
       result: [
         '刀柄上的蓝布在空中转了两圈，菲伸手接住。她没有学过打架，只会剔鱼。她照着剔鱼的手法，在揪着她的那只手背上划了一刀。',
@@ -1097,7 +1097,7 @@ p_musket_03b: {
         { speaker: '巴特', text: '那筐是退不了的！' },
         '第二个家丁回头一看，棍子慢了半拍。伊迪丝拐过石墙，把缰绳扔给巴特的女儿，抽出了刺刀。',
       ],
-      combat: { ...FISHCART, enemies: [{ id: 'noble_retainer', name: '一头鱼鳞的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '阿莱克家的家丁' }] } },
+      combat: { ...FISHCART, enemies: [{ id: 'noble_retainer', name: '一头鱼鳞的家丁', hpMult: 0.5 }, { id: 'noble_retainer', name: '阿莱克家的家丁', hpMult: 0.7 }] } },
     { text: '拖着绳子扑过去，用后背替伊迪丝挨那一棍', effects: ['hp -4'],
       result: [
         '棍子砸在你背上，你听见自己的骨头响了一声。伊迪丝趁这一下，擦着石墙拐了过去，车帮刮掉一层皮。',

@@ -296,7 +296,7 @@ export const SCENES = {
             '另外四百九十八个人没有动。朱有田拿过你扔下的勺子，挨个往前走。他是朱掌门的爹，一万七千六百零三号民夫，走到谁跟前都是同一句。',
             { speaker: '朱有田', text: '孩子，碗呢？没碗就拿手接，吹一吹。' },
           ],
-          enemies: [{ id: 'kitokan' }, { id: 'boar_loyal', n: 2 }],
+          enemies: [{ id: 'kitokan', hpMult: 1.5 }, { id: 'boar_loyal', n: 2 }],
           allies: [{ id: 'brovag' }, { id: 'tian_guizhi' }],
           fleeable: false,
           specials: [
@@ -341,7 +341,7 @@ export const SCENES = {
             { speaker: '基托坎', text: '抢锅！……抢啊！' },
             '他喊了三遍。只有一个小兵回了头，嘴里塞着粥：“元帅，您也排队吧，挺快的。”',
           ],
-          enemies: [{ id: 'kitokan' }],
+          enemies: [{ id: 'kitokan', hpMult: 1.5 }],
           allies: [{ id: 'brovag' }, { id: 'tian_guizhi' }],
           fleeable: false,
           specials: [
@@ -388,7 +388,7 @@ export const SCENES = {
               { speaker: '基托坎', text: '抢锅！你们聋了？抢锅！' },
               '朱掌门的爹朱有田拿着勺子，正挨个问他的兵：“孩子，碗呢？”没有人回头看他。基托坎的脸从红变成了紫，一把掀了案板。',
             ],
-            enemies: [{ id: 'kitokan' }],
+            enemies: [{ id: 'kitokan', hpMult: 1.5 }],
             allies: [{ id: 'brovag' }, { id: 'tian_guizhi' }],
             fleeable: false,
             beats: [
@@ -418,7 +418,7 @@ export const SCENES = {
               { speaker: '基托坎', text: '抢锅！' },
               '另外四百九十八个兵低着头，把手伸向了朱有田的勺子。他喊了三遍，没有第三个人站出来。',
             ],
-            enemies: [{ id: 'kitokan' }, { id: 'boar_loyal', n: 2 }],
+            enemies: [{ id: 'kitokan', hpMult: 1.5 }, { id: 'boar_loyal', n: 2 }],
             allies: [{ id: 'brovag' }, { id: 'tian_guizhi' }],
             fleeable: false,
             beats: [
@@ -698,7 +698,7 @@ export const SCENES = {
             { speaker: '你', text: '下一个四万，用不着你数。' },
             '她把枪杆夹在胳膊下面，笑了一声，两只脚一起蹬了下去。',
           ],
-          enemies: [{ id: 'zhu_winch' }],
+          enemies: [{ id: 'zhu_winch', hpMult: 1.5 }],
           fleeable: false,
           specials: [
             {
@@ -994,7 +994,7 @@ export const SCENES = {
             '莫古翁看见了。他从石阶上走下来，站到你面前，把柴斧横过来，先行了个同门的礼。',
             { speaker: '莫古翁', text: '好。这才像一架。' },
           ],
-          enemies: [{ id: 'moguwon', hpMult: 1.4 }],
+          enemies: [{ id: 'moguwon', hpMult: 2.24 }],
           allies: [{ id: 'tian_guizhi' }, { id: 'brovag' }],
           fleeable: false,
           specials: [
@@ -1042,7 +1042,7 @@ export const SCENES = {
             { speaker: '朱有田', text: '盟主，我没有多大力气。你拿去用。' },
             '后面的手一只接一只按了上来，四万人把你从地上推了起来。',
           ],
-          enemies: [{ id: 'moguwon', hpMult: 1.2 }],
+          enemies: [{ id: 'moguwon', hpMult: 1.92 }],
           allies: [{ id: 'tian_guizhi' }, { id: 'brovag' }],
           fleeable: false,
           specials: [
@@ -1082,7 +1082,7 @@ export const SCENES = {
             { speaker: '莫古翁', text: '第三下还是歪的。' },
             { speaker: '你', text: '锄头本来就是歪的。' },
           ],
-          enemies: [{ id: 'moguwon', hpMult: 1.4 }],
+          enemies: [{ id: 'moguwon', hpMult: 2.24 }],
           allies: [{ id: 'tian_guizhi' }, { id: 'brovag' }],
           fleeable: false,
           specials: [
@@ -1589,7 +1589,7 @@ export const SCENES = {
             '他把九块牌子挂回腰上，拔出军刀。五个戴面甲的兵往后退，围成了一圈，粥碗还端在手里。',
             { speaker: '贝南', text: '谁也不许插手！今天是我跟他！' },
           ],
-          enemies: [{ id: 'benan_visor' }],
+          enemies: [{ id: 'benan_visor', hpMult: 1.8 }],
           fleeable: false,
           specials: [
             {

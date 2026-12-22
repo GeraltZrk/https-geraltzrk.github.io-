@@ -27,7 +27,7 @@ export const ITEMS = {
     id: 's1750_crooked_nail', name: '钉歪的钉子', desc: '雷诺钉了一辈子钉子，只有这颗是歪的。戴着它，体质豁免有优势，受到的治疗多 2 点。', value: 0,
     slot: 'trinket', passives: { saveAdv: ['con'], healBonus: 2 },
   },
-  s1750_calendar_key: { id: 's1750_calendar_key', name: '风历院的钥匙', desc: '小小一把铜钥匙，玛丽安把它放进你手心的时候，手是热的。', value: 0, quest: true },
+  s1750_calendar_key: { id: 's1750_calendar_key', name: '风历院的钥匙', desc: '小小一把铜钥匙，开风历院的铁门。你从玛丽安腰带上偷来的，为它全场两百个人脱了鞋。', value: 0, quest: true },
   s1750_temple_spear: {
     id: 's1750_temple_spear', name: '庙卫长枪', desc: '辛陀送的，五十年前高庙卫兵用的枪，枪尖很窄。命中和伤害 +2。', value: 180,
     weapon: { dmg: '1d10', type: 'piercing', props: ['versatile'], bonus: 2 },

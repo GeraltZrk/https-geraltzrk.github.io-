@@ -8,7 +8,7 @@ const DRUM = [
 
 const WALL = {
   title: '这次没有水线',
-  enemies: [{ id: 'camir' }, { id: 'ludan', hpMult: 0.5 }],
+  enemies: [{ id: 'camir', hpMult: 1.56 }, { id: 'ludan', hpMult: 0.78 }],
   allies: [{ id: 'ungulan_aux' }],
   fleeable: false,
   specials: [
@@ -70,7 +70,7 @@ const RIVER_BEATS = [
 
 const RIVER = {
   title: '瓦莱内河',
-  enemies: [{ id: 'adean_marshal', name: '帝国老元帅' }, { id: 'knight', n: 2, name: '帝国骑士' }],
+  enemies: [{ id: 'adean_marshal', name: '帝国老元帅', hpMult: 1.8 }, { id: 'knight', n: 2, name: '帝国骑士', hpMult: 1.8 }],
   fleeable: false,
   specials: [
     {
@@ -495,7 +495,7 @@ rw_k_03: {
           '埃蕾洛娜从泥里弹了起来，刀换到左手。她往旁边一让，营门口同时站了三个她。',
           { speaker: '埃蕾洛娜', text: '两年前我绑你的时候，你可没有这么精神。' },
         ],
-        enemies: [{ id: 'erelorna' }],
+        enemies: [{ id: 'erelorna', hpMult: 1.5 }],
         rounds: 4,
         fleeable: false,
         specials: [
@@ -1013,7 +1013,7 @@ rw_k_06: {
       if: '!flag.rw_k_06_s2',
       effects: ['world consent +1'],
       combat: { ...RIVER,
-        enemies: [{ id: 'adean_marshal', name: '帝国老元帅' }, { id: 'knight', n: 1, name: '帝国骑士' }],
+        enemies: [{ id: 'adean_marshal', name: '帝国老元帅', hpMult: 1.8 }, { id: 'knight', n: 1, name: '帝国骑士', hpMult: 1.8 }],
         intro: [
           '你把嗓子喊出了血。对岸没有人动，都当你在使诈。',
           '一个炮手看看脚边快死的小法师，骂了句脏话，把火绳一扔，抓住了他的手。两个人各咳了一声，小法师坐了起来。',

@@ -16,6 +16,10 @@ import { SCENES as REWRITE_R2 } from './rewrite_r2.js';
 import { SCENES as ACT2_R3 } from './act2_r3.js';
 import { SCENES as ACT3_R3 } from './act3_r3.js';
 import { SCENES as REWRITE_R3 } from './rewrite_r3.js';
+import { RECAP as R0 } from './recap_0.js';
+import { RECAP as R1 } from './recap_1.js';
+import { RECAP as R2 } from './recap_2.js';
+import { RECAP as R3 } from './recap_3.js';
 
 export default {
   ...META,
@@ -28,4 +32,5 @@ export default {
     ...ACT2_R2, ...ACT3_R2, ...REWRITE_R2,
     ...ACT2_R3, ...ACT3_R3, ...REWRITE_R3,
   },
+  recap: { ...R0, ...R1, ...R2, ...R3 },
 };

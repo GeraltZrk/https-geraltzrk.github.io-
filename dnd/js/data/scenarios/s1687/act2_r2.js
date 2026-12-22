@@ -271,7 +271,7 @@ a2l_02b: {
       { speaker: '法师军官', text: '埃蕾洛娜女士，您再不让开，明天的讣告上就是两个名字。' },
       { speaker: '埃蕾洛娜', text: '你把埃米尔的名字写上，我就让。' },
     ],
-    enemies: [{ id: 'link_officer', name: '没戴徽记的军官' }, { id: 'man_at_arms', n: 2, name: '埃米尔的扈兵' }],
+    enemies: [{ id: 'link_officer', name: '没戴徽记的军官', hpMult: 2.34 }, { id: 'man_at_arms', n: 2, name: '埃米尔的扈兵', hpMult: 2.34 }],
     fleeable: false,
     specials: [
       { id: 'cage_chain', name: '用笼子的铁链勒住他', desc: '你和埃蕾洛娜各拽一头，隔着栏杆套住离得最近的人。',
@@ -1083,7 +1083,7 @@ a2l_08b: {
       { speaker: '军官', text: '明天的告示我都想好了：拐带王孙，死在宫门口。一个字都不用多编。' },
       { speaker: '里卡德', text: '我没有被拐！是我叫{ta}带我走的！' },
     ],
-    enemies: [{ id: 'link_officer', name: '埃米尔的军官' }, { id: 'royal_fusilier', n: 2 }],
+    enemies: [{ id: 'link_officer', name: '埃米尔的军官', hpMult: 1.12 }, { id: 'royal_fusilier', n: 2, hpMult: 1.12 }],
     fleeable: false,
     specials: [
       { id: 'toss_kid', name: '把孩子推到石狮子后面', desc: '腾出左手，趁他们不敢开枪，一头撞过去。',
@@ -1465,7 +1465,7 @@ a2l_11b: {
       { speaker: '克雷戈尔', text: '让开，这是我们八家的家事。' },
       { speaker: '你', text: '一万七千户的家事。' },
     ],
-    enemies: [{ id: 'seat_wizard', name: '克雷戈尔' }, { id: 'royal_fusilier', name: '克雷戈尔的枪手' }],
+    enemies: [{ id: 'seat_wizard', name: '克雷戈尔', hpMult: 1.46 }, { id: 'royal_fusilier', name: '克雷戈尔的枪手', hpMult: 1.46 }],
     fleeable: false, noAwe: true,
     specials: [
       { id: 'push_statue', name: '推倒老议长的石像', desc: '石像有一人半高，倒下来正好砸在走廊中间。',

@@ -7,6 +7,8 @@ const give = (id) => ({ if: `item.${id} < 1`, then: [`item +${id}`] });
 const ENGINEER = { if: "origin != 'deserter'", then: ['companion +yaze', 'quest q_yaze start'], else: ['companion +kazu', 'quest q_kazu start'] };
 const LIUHENG = ['companion +liuheng', 'quest q_liuheng start'];
 const RAGHU = ['companion +raghu', 'quest q_raghu start'];
+// 第二幕末罗怙已经当众认了白旗的事。
+const RAGHU_TOLD = ['companion +raghu', 'flag raghu_told', 'quest q_raghu done'];
 const JIVAKA = ['companion +jivaka', 'quest q_jivaka start'];
 const HOME = [
   { if: "origin == 'sect'", then: ['quest q_home_sect stage 2'] },
@@ -14,15 +16,15 @@ const HOME = [
   { if: "origin == 'deserter'", then: ['quest q_home_deserter stage 2'] },
 ];
 // 第二幕开头：4 级，同伴按路线。
-const act2 = (rt, mates) => ['level 4', `flag ${rt}`, ...HOME, 'quest q_main start', give('woodcutter_axe'), ...mates, 'rest long'];
+const act2 = (rt, mates) => ['level 4', `flag ${rt}`, 'flag knows_bishi', 'flag saw_ticket', 'world seal =0', 'world league =1', 'world gates =8', 'world order =2', ...HOME, 'quest q_main stage 3', give('woodcutter_axe'), ...mates, 'rest long'];
 // 第三幕开头：6 级，第二幕最常见的走法。
-const act3 = (rt, quest, flags, mates) => ['level 6', `flag ${rt}`, 'flag knows_1419', 'flag clk_days', ...flags.map((f) => `flag ${f}`), ...HOME, 'quest q_main done', `quest ${quest} stage 2`, give('woodcutter_axe'), give('luobo_mine'), ...mates, 'rest long'];
+const act3 = (rt, quest, flags, mates) => ['level 6', `flag ${rt}`, 'flag knows_1419', 'flag knows_bishi', 'flag saw_ticket', 'flag clk_days', 'world seal =0', 'world dike =0', 'world gates =4', 'world order =4', ...flags.map((f) => `flag ${f}`), ...HOME, 'quest q_main done', `quest ${quest} stage 2`, give('woodcutter_axe'), give('luobo_mine'), ...mates, 'rest long'];
 
-const ACT3_G = act3('rt_g', 'q_guard', ['gong_fei', 'zhu_dead', 'g_truth', 'g_stone700', 'g_gao_kept'], [...LIUHENG, ...JIVAKA]);
-const ACT3_P = act3('rt_p', 'q_people', ['p_took_blame', 'liu_sold'], [...JIVAKA, ENGINEER]);
-const ACT3_V = act3('rt_v', 'q_venge', ['v_heard', 'v_3000', 'v_xiaoyi'], [ENGINEER]);
+const ACT3_G = act3('rt_g', 'q_guard', ['gong_fei', 'zhu_dead', 'g_truth', 'g_stone700', 'g_gao_kept'], [...LIUHENG, ...RAGHU_TOLD, ...JIVAKA, ENGINEER]);
+const ACT3_P = act3('rt_p', 'q_people', ['p_took_blame', 'liu_sold', 'p_bean', 'p_spring1', 'p_file'], [...RAGHU_TOLD, ...JIVAKA, ENGINEER]);
+const ACT3_V = act3('rt_v', 'q_venge', ['v_heard', 'v_3000', 'v_xiaoyi', 'raghu_told'], [ENGINEER, 'quest q_raghu done']);
 const RW_P = ['flag p_seals', 'flag p_orcs', 'flag p_names'];
-const RW_V = ['flag v_pig', 'flag v_coal30', 'flag v_witness', give('gao_glove'), ...LIUHENG];
+const RW_V = ['flag v_pig', 'flag v_coal30', 'flag v_witness', 'flag v_taught', give('gao_glove'), 'companion +raghu', ...LIUHENG];
 
 export const META = {
   id: 's1447',
@@ -332,15 +334,15 @@ export const META = {
     { title: '第二幕 · 守山 · 一千五百天', note: '4 级，四个同伴。你替八派断后，回到江流堡，大厅里正在给你办丧事。', scene: 'a2g_01', effects: act2('rt_g', [...LIUHENG, ...RAGHU, ...JIVAKA, ENGINEER]) },
     { title: '第二幕 · 济世 · 一人一颗豆', note: '4 级，四个同伴。三千佃户锁在水田里，锁他们的令上盖着你的印。', scene: 'a2p_01', effects: act2('rt_p', [...LIUHENG, ...RAGHU, ...JIVAKA, ENGINEER]) },
     { title: '第二幕 · 雪耻 · 第三下是歪的', note: '4 级，两个同伴。你握了大元帅的手，他给你一头咬死过人的战猪。', scene: 'a2v_01', effects: act2('rt_v', [...RAGHU, ENGINEER]) },
-    { title: '第三幕 · 守山 · 三文一件', note: '6 级，柳蘅和耆婆在队。江流堡破了，你的功夫废了，只会劈柴。', scene: 'a3g_01', effects: ACT3_G },
-    { title: '第三幕 · 济世 · 活棺材', note: '6 级，耆婆和雅泽在队，逃兵出身是卡祖。你被装进棺材扔进江里，棺材浮起来了。', scene: 'a3p_01', effects: ACT3_P },
+    { title: '第三幕 · 守山 · 三文一件', note: '6 级，四个同伴。江流堡破了，你的功夫废了，只会劈柴。', scene: 'a3g_01', effects: ACT3_G },
+    { title: '第三幕 · 济世 · 活棺材', note: '6 级，罗怙、耆婆和雅泽在队，逃兵出身是卡祖。你被装进棺材扔进江里，棺材浮起来了。', scene: 'a3p_01', effects: ACT3_P },
     { title: '第三幕 · 雪耻 · 没有名字的人', note: '6 级，雅泽在队，逃兵出身是卡祖。你被公开处死，戴上黑面具，去铁匠棚打镣。', scene: 'a3v_01', effects: ACT3_V },
-    { title: '终章 · 守山', note: '9 级。第三十天，你上了九百级石阶。', scene: 'f_g_01', effects: [...ACT3_G, 'level 9', 'rest long'] },
-    { title: '终章 · 济世', note: '9 级。第三十天，朱掌门在转绞盘。', scene: 'f_p_01', effects: [...ACT3_P, 'level 9', 'rest long'] },
-    { title: '终章 · 雪耻', note: '9 级，柳蘅归队。当着三万人审高首座。', scene: 'f_v_01', effects: [...ACT3_V, 'flag v_pig', ...LIUHENG, 'level 9', 'rest long'] },
+    { title: '终章 · 守山', note: '9 级。第三十天，你上了九百级石阶。', scene: 'f_g_01', effects: [...ACT3_G, 'quest q_guard stage 3', 'level 9', 'rest long'] },
+    { title: '终章 · 济世', note: '9 级，柳蘅归队。第三十天，朱掌门在转绞盘。', scene: 'f_p_01', effects: [...ACT3_P, 'quest q_people stage 3', 'flag p_seals', 'flag p_orcs', 'flag p_names', 'flag p_gao_turn', 'flag liu_back', ...LIUHENG, 'level 9', 'rest long'] },
+    { title: '终章 · 雪耻', note: '9 级，柳蘅和罗怙归队。当着三万人审高首座。', scene: 'f_v_01', effects: [...ACT3_V, 'quest q_venge stage 3', 'flag v_pig', 'flag v_witness', 'flag v_taught', 'companion +raghu', ...LIUHENG, 'level 9', 'rest long'] },
     { title: '凡人改写 · 守山 · 断堤', note: '8 级。撬断石堤，四十个人接力，当众打赢莫古翁。', scene: 'rw_g_01', effects: [...ACT3_G, 'var gate_n =4', 'level 8', 'rest long'] },
     { title: '凡人改写 · 济世 · 满江', note: '8 级。四万人撬断石堤，砸了总镣。', scene: 'rw_p_01', effects: [...ACT3_P, ...RW_P, 'var gate_n =4', 'level 8', 'rest long'] },
-    { title: '凡人改写 · 雪耻 · 两条规矩', note: '8 级，柳蘅归队。首座和大元帅，两个位子一起拿下。', scene: 'rw_v_01', effects: [...ACT3_V, ...RW_V, 'var gate_n =4', 'level 8', 'rest long'] },
+    { title: '凡人改写 · 雪耻 · 两条规矩', note: '8 级，柳蘅和罗怙归队。首座和大元帅，两个位子一起拿下。', scene: 'rw_v_01', effects: [...ACT3_V, ...RW_V, 'var gate_n =4', 'level 8', 'rest long'] },
     { title: '神的改写 · 守山 · 坐破蒲团', note: '先在作弊菜单里升神，再跳到这里。', scene: 'gd_g_01', effects: [...ACT3_G, 'flag gd_from_a3', 'level 8', 'rest long'] },
     { title: '神的改写 · 济世 · 还气', note: '先在作弊菜单里升神，再跳到这里。', scene: 'gd_p_01', effects: [...ACT3_P, 'flag gd_from_a3', 'level 8', 'rest long'] },
     { title: '神的改写 · 雪耻 · 一声令', note: '先在作弊菜单里升神，再跳到这里。', scene: 'gd_v_01', effects: [...ACT3_V, 'flag gd_from_a3', 'level 8', 'rest long'] },
@@ -378,6 +380,7 @@ export const META = {
     x_a105_grain: '上任当晚，你叫八派开仓放粮',
     x_a105_duel: '上任当晚，你约了朱掌门上擂台',
     x_a105_asked: '上任当晚，你问了上一个盟主怎么死的',
+    x_a3g06_paid: '宋长生那张石堤图，你当场付清了十个钱',
     x_a106_done: '量脚那场的前半段走完了',
     zhu_knelt: '七天里你叫朱掌门跪过',
     called_letter: '你当众说穿高首座漏念了两个字',

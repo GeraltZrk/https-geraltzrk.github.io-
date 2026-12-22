@@ -239,7 +239,7 @@ export const SCENES = {
             '门口的灯笼一晃。巡夜的两个步卒看见了砸开的镣，举起了枪。',
           ],
           enemies: [
-            { id: 'command_footman', n: 2 },
+            { id: 'command_recruit', n: 2 },
           ],
           fleeable: false,
           specials: [
@@ -306,7 +306,7 @@ export const SCENES = {
             '他的肩膀一直在抖。门口的灯笼一晃，巡夜的两个步卒看见了砸开的镣。',
           ],
           enemies: [
-            { id: 'command_footman', n: 2 },
+            { id: 'command_recruit', n: 2 },
           ],
           fleeable: false,
           specials: [
@@ -374,7 +374,7 @@ export const SCENES = {
               { speaker: '巡夜的步卒', text: '什长？你打自己人？来人！' },
             ],
             enemies: [
-              { id: 'command_footman', n: 2 },
+              { id: 'command_recruit', n: 2 },
             ],
             fleeable: false,
             specials: [
@@ -442,7 +442,7 @@ export const SCENES = {
               { speaker: '巡夜的步卒', text: '什长？你打自己人？来人！' },
             ],
             enemies: [
-              { id: 'command_footman', n: 2 },
+              { id: 'command_recruit', n: 2 },
             ],
             fleeable: false,
             specials: [
@@ -1790,7 +1790,7 @@ export const SCENES = {
             '他抬脚就要踩上去。那是柴门挂了两百年的匾。',
           ],
           enemies: [
-            { id: 'command_footman', n: 3 },
+            { id: 'command_footman', n: 3, hpMult: 0.7 },
           ],
           fleeable: false,
           specials: [
@@ -1835,8 +1835,8 @@ export const SCENES = {
           title: '第一斧',
           intro: ['你横着斧子站到沟口当中，冲后面喊：“走！别回头，走！”几十个人贴着沟壁往外挪，有人背着老娘，有人抱着锅。', '两个斥候松开了座狼的绳子。'],
           enemies: [
-            { id: 'command_scout', n: 2 },
-            { id: 'worg' },
+            { id: 'command_scout', n: 2, hpMult: 0.7 },
+            { id: 'worg', hpMult: 0.7 },
           ],
           fleeable: false,
           specials: [

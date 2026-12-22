@@ -1,7 +1,7 @@
 // s1687《八席》/ rewrite_r2.js：改写线《共担》和神线《雨证》。去向和标记照 SCENES_2.md 的同名条目。
 
 // ---- 门上的名字：几种守法共用的零件
-const DOOR_FOES = [{ id: 'ludan', n: 1, name: '鲁丹' }, { id: 'linked_grenadier_vet', n: 2, name: '王宫掷弹兵' }];
+const DOOR_FOES = [{ id: 'ludan', n: 1, name: '鲁丹', hpMult: 2.08 }, { id: 'linked_grenadier_vet', n: 2, name: '王宫掷弹兵', hpMult: 2.08 }];
 const DOOR_SPECIALS = [
   {
     id: 'door_slam',
@@ -78,7 +78,7 @@ const HAND_FIGHT = {
     '规矩只有一条：谁松手，谁淹死。',
     { if: 'origin == \'court\'', text: '他抬剑之前先朝你行了一个礼，腰弯得跟宫里开舞那天一样低。你在他宫里住过，这个礼你也会还。' },
   ],
-  enemies: [{ id: 'camir', n: 1, name: '卡米尔' }],
+  enemies: [{ id: 'camir', n: 1, name: '卡米尔', hpMult: 1.3 }],
   specials: [
     {
       id: 'pull_hand',
@@ -299,7 +299,7 @@ rw_l_02: {
         '第十几个进来的人没有找名字。他从怀里掏出一瓶灯油，摔在了菲脚边，又把墙上的灯扯下来，砸了上去。',
         '装订匠一锥子扎在他屁股上，名册还是着了一个角。鲁丹趁着乱，已经踏进了门。',
       ],
-      combat: { title: '门上的名字', intro: ['鲁丹堵在半开的门口。跟着他的只剩一个掷弹兵，另一个正坐在你的长凳上喝汤。'], enemies: [DOOR_FOES[0], { id: 'linked_grenadier_vet', n: 1, name: '王宫掷弹兵' }], specials: DOOR_SPECIALS, beats: DOOR_BEATS, rounds: 6, noAwe: true, win: DOOR_WIN, lose: DOOR_LOSE },
+      combat: { title: '门上的名字', intro: ['鲁丹堵在半开的门口。跟着他的只剩一个掷弹兵，另一个正坐在你的长凳上喝汤。'], enemies: [DOOR_FOES[0], { id: 'linked_grenadier_vet', n: 1, name: '王宫掷弹兵', hpMult: 2.08 }], specials: DOOR_SPECIALS, beats: DOOR_BEATS, rounds: 6, noAwe: true, win: DOOR_WIN, lose: DOOR_LOSE },
     },
     {
       text: '门堵死，谁也不放进来，你自己站门洞',
@@ -1475,7 +1475,7 @@ gd_l_end: {
     '往后几百年，坎诺的法官开庭以前，都要先把手伸出窗外。手是干的，才能坐下。八席没有了，法师不受审的那条法律也没有了。',
     '想过办法的人很多。有人戴手套，手套湿了。有人打伞，雨从伞里面下。有位伯爵花大价钱，请了个老实人替他伸手。',
     '那个老实人的手是干的。伯爵坐在屋里，湿了一椅子。',
-    { if: 'flag.gd_law_death', text: '叫人替水从此是死罪。头一年判了七个，第二年判了一个，第三年刑场上长了草，有人在那里放羊。' },
+    { if: 'flag.gd_law_death', text: '叫人替水从此是死罪。第一年判了七个，第二年判了一个，第三年刑场上长了草，有人在那里放羊。' },
     { if: '!flag.gd_law_death && flag.gd_law_drink', text: '席主们把欠的雨一场一场喝了回来，喝完一场，走回来一个人。最胖的那个喝了九年。梅塔当了厨子，炒豌豆的手艺全城第一，谁碗里剩一颗，她就站在旁边看着，看到他吃完。' },
     { if: '!flag.gd_law_death && !flag.gd_law_drink', text: '那两个母亲后来成了邻居。那男孩挑水挑到二十岁，个子比扁担还高。他头生的女儿叫艾妲，九岁生日那天，他关起门哭了一场，又出来切蛋糕。' },
     { if: 'flag.gd_l_05_bell', text: '开庭的钟还是像敲锅。铸匠们提过好几次，说能修好听。没人肯修，全城的孩子一听见它，就跑出来伸手。' },

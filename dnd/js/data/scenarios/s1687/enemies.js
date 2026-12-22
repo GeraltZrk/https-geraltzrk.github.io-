@@ -12,6 +12,14 @@ export const ENEMIES = {
       { name: '抱摔', hit: 4, dmg: '1d4+2', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 11 } }, weight: 2, text: '{name}扔了棍子，拦腰抱了上来。' },
     ],
   },
+  old_servant: {
+    id: 'old_servant', name: '伯爵家的家丁', en: 'Old Family Servant', type: 'humanoid', level: 1,
+    desc: '老伯爵家里的旧家丁，工钱欠了半年。他们从小看着你长大，棍子抡得很响，落下来总要收几分力。',
+    hp: 5, ac: 11, init: 0, saves: S(1, 0, 1, 0, 0, 0), xp: 25, ai: 'brute',
+    attacks: [
+      { name: '棍子', hit: 2, dmg: '1d4', type: 'bludgeoning', weight: 3 },
+    ],
+  },
   wyv_patrolman: {
     id: 'wyv_patrolman', name: '飞龙心巡逻兵', en: 'Wyvernheart Patrolman', type: 'humanoid', level: 1,
     desc: '替飞龙心王国守渡口、收过路钱的兵。枪是旧的，人也懒，对付带刀的客商足够了。',
@@ -35,8 +43,8 @@ export const ENEMIES = {
     desc: '照弗恩人的样式练出来的骑马火枪兵，下了马也能打。他们是飞龙心军中少数拿足饷的人。',
     hp: 28, ac: 14, init: 2, saves: S(3, 2, 2, 0, 1, 0), xp: 100, ai: 'cunning',
     attacks: [
-      { name: '马刀', hit: 5, dmg: '1d6+2', type: 'slashing', multi: 2, weight: 3 },
-      { name: '短枪齐射', hit: 5, dmg: '2d6+2', type: 'piercing', recharge: 5, weight: 4, text: '{name}抽出短枪，贴着马脖子开了火。' },
+      { name: '马刀', hit: 5, dmg: '1d10+3', type: 'slashing', multi: 2, weight: 3 },
+      { name: '短枪齐射', hit: 5, dmg: '2d10+3', type: 'piercing', recharge: 5, weight: 4, text: '{name}抽出短枪，贴着马脖子开了火。' },
     ],
   },
   burnblood: {
@@ -45,7 +53,7 @@ export const ENEMIES = {
     hp: 38, ac: 13, init: 3, saves: S(4, 3, 4, -2, 1, -2), xp: 150, ai: 'brute',
     resist: ['fire', 'poison'], condImmune: ['poisoned', 'frightened'],
     attacks: [
-      { name: '撕咬', hit: 5, dmg: '2d6+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '撕咬', hit: 5, dmg: '2d8+5', type: 'piercing', multi: 2, weight: 3 },
       { name: '毒血', hit: 5, dmg: '1d6+3', type: 'slashing', extra: { dmg: '1d6', type: 'poison' }, apply: { cond: 'poisoned', turns: 2, save: { abil: 'con', dc: 13 } }, recharge: 4, weight: 4, text: '{name}撞了上来，伤口里的血溅了人一身。' },
     ],
   },
@@ -54,8 +62,8 @@ export const ENEMIES = {
     desc: '骑着半大双足飞龙的斥候。飞龙还没长到能驮重甲，骑手只带一支短骑枪，靠的是从天上扑下来的那一下。',
     hp: 36, ac: 14, init: 4, saves: S(3, 3, 3, 0, 1, 0), xp: 150, ai: 'cunning',
     attacks: [
-      { name: '俯冲', hit: 6, dmg: '1d10+3', type: 'piercing', extra: { dmg: '1d8', type: 'piercing' }, recharge: 4, weight: 8, text: '飞龙收起翅膀，{name}压低了枪尖。' },
-      { name: '短骑枪', hit: 5, dmg: '1d8+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '俯冲', hit: 6, dmg: '2d10+4', type: 'piercing', extra: { dmg: '1d8', type: 'piercing' }, recharge: 4, weight: 8, text: '飞龙收起翅膀，{name}压低了枪尖。' },
+      { name: '短骑枪', hit: 5, dmg: '1d10+4', type: 'piercing', multi: 3, weight: 3 },
       { name: '尾刺', hit: 5, dmg: '1d6+3', type: 'piercing', apply: { cond: 'poisoned', turns: 2, save: { abil: 'con', dc: 13 } }, weight: 2 },
     ],
   },
@@ -64,8 +72,8 @@ export const ENEMIES = {
     desc: '飞龙心的飞龙骑手，三十出头。贵族断了摄政的粮，他是少数还肯替摄政卖命的军官，带着骑枪和手枪摸黑来了。',
     hp: 60, ac: 15, init: 3, saves: S(4, 3, 3, 1, 2, 3), xp: 300, ai: 'cunning',
     attacks: [
-      { name: '骑枪突刺', hit: 6, dmg: '2d6+3', type: 'piercing', multi: 3, weight: 3 },
-      { name: '手枪', hit: 6, dmg: '2d8+3', type: 'piercing', recharge: 5, weight: 3 },
+      { name: '骑枪突刺', hit: 6, dmg: '3d8+4', type: 'piercing', multi: 3, weight: 3 },
+      { name: '手枪', hit: 6, dmg: '3d10+4', type: 'piercing', recharge: 5, weight: 3 },
       { name: '号令', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}喊了一句弗恩话，他的人往前压了一步。' },
     ],
   },
@@ -75,7 +83,7 @@ export const ENEMIES = {
     hp: 900, ac: 17, init: 4, saves: S(3, 5, 8, 8, 7, 6), xp: 700, ai: 'caster',
     traits: { boss: true }, condImmune: ['frightened', 'charmed', 'asleep', 'stunned', 'paralyzed'], resist: ['fire', 'cold', 'force'],
     attacks: [
-      { name: '一指', hit: 8, dmg: '3d8+4', type: 'force', multi: 3, weight: 3, text: '{name}朝这边看了一眼，抬了一根手指。' },
+      { name: '一指', hit: 8, dmg: '3d8+6', type: 'force', multi: 4, weight: 3, text: '{name}朝这边看了一眼，抬了一根手指。' },
       { name: '地火', dmg: '5d6', type: 'fire', aoe: { save: { abil: 'dex', dc: 15, half: true } }, recharge: 5, minRound: 2, weight: 5, text: '火从泥水下面翻了上来。' },
       { name: '替兵挡', buff: { cond: 'exposed', turns: 1 }, recharge: 4, weight: 4, text: '{name}转过半个身子，把一面盾张在了他的兵头顶上。' },
     ],
@@ -113,7 +121,7 @@ export const ENEMIES = {
     desc: '王军的火枪兵。跟他们连着心的法师军官一乱，他们也跟着乱，见人就刺，自己挨了打也不知道疼。',
     hp: 34, ac: 13, init: 1, saves: S(3, 1, 3, 0, 0, 0), xp: 150, ai: 'brute', condImmune: ['frightened', 'charmed'],
     attacks: [
-      { name: '刺刀猛刺', hit: 6, dmg: '1d8+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '刺刀猛刺', hit: 6, dmg: '1d10+5', type: 'piercing', multi: 2, weight: 3 },
       { name: '不要命', buff: { cond: 'reckless', turns: 1 }, recharge: 4, weight: 2, text: '{name}喊着一个不在场的人的名字冲了上来。' },
     ],
   },
@@ -122,8 +130,8 @@ export const ENEMIES = {
     desc: '死灵席主玛丽尔德的门人，战斗法师。他们相信死人能替活人干活，活人就不必再替谁去死。',
     hp: 78, ac: 15, init: 3, saves: S(1, 3, 4, 6, 4, 3), xp: 550, ai: 'caster', resist: ['necrotic'],
     attacks: [
-      { name: '骨矛', hit: 7, dmg: '2d8+4', type: 'piercing', multi: 3, weight: 3 },
-      { name: '枯萎之触', hit: 7, dmg: '3d6+4', type: 'necrotic', lifesteal: true, recharge: 4, weight: 4 },
+      { name: '骨矛', hit: 7, dmg: '3d10+5', type: 'piercing', multi: 3, weight: 3 },
+      { name: '枯萎之触', hit: 7, dmg: '4d8+6', type: 'necrotic', lifesteal: true, recharge: 4, weight: 4 },
       { name: '瞬盾', buff: { cond: 'arcane_shield', turns: 1 }, uses: 1, weight: 2, text: '{name}身前亮了一下。' },
       { name: '唤起', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}念了一句，倒在地上的同伴又动了。' },
     ],
@@ -134,7 +142,7 @@ export const ENEMIES = {
     hp: 128, ac: 16, init: 4, saves: S(1, 4, 5, 7, 5, 4), xp: 900, ai: 'caster',
     traits: { boss: true }, resist: ['necrotic'], condImmune: ['frightened'],
     attacks: [
-      { name: '骨矛', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 3, weight: 3 },
+      { name: '骨矛', hit: 8, dmg: '3d8+5', type: 'piercing', multi: 3, weight: 3 },
       { name: '惧咒', dmg: '3d8', type: 'psychic', aoe: { save: { abil: 'wis', dc: 15, half: true } }, apply: { cond: 'frightened', turns: 2, save: { abil: 'wis', dc: 15 } }, recharge: 5, minRound: 2, weight: 6, text: '{name}喊出了老师的名字，在场的人同时往后退。' },
       { name: '黑军', heal: '3d8+6', recharge: 6, minRound: 3, weight: 3, text: '{name}脚下的石缝里伸出几只白骨的手，替他挡在前面。' },
     ],
@@ -158,7 +166,7 @@ export const ENEMIES = {
     desc: '王军的法师军官，穿秘银胸甲的洪裔。全团的心神接在他身上，他的心神接在国王身上。他一乱，身边的兵跟着乱。',
     hp: 62, ac: 15, init: 3, saves: S(1, 3, 4, 6, 5, 4), xp: 450, ai: 'caster',
     attacks: [
-      { name: '塑能一击', hit: 7, dmg: '2d6+4', type: 'force', multi: 2, weight: 4 },
+      { name: '塑能一击', hit: 7, dmg: '2d10+5', type: 'force', multi: 2, weight: 4 },
       { name: '瞬盾', buff: { cond: 'arcane_shield', turns: 1, all: true }, recharge: 5, weight: 3, text: '{name}身前的盾亮了一下就灭了，只朝着打过来的方向。' },
       { name: '稳住', dmg: '1d6', type: 'psychic', apply: { cond: 'dazed', turns: 1, save: { abil: 'wis', dc: 14 } }, recharge: 4, minRound: 2, weight: 3, text: '{name}看了过来。你的手慢了半拍，像是有人替你犹豫了一下。' },
     ],
@@ -169,7 +177,7 @@ export const ENEMIES = {
     hp: 46, ac: 15, init: 2, saves: S(4, 2, 4, 0, 2, 0), xp: 250, ai: 'brute',
     attacks: [
       { name: '齐射', hit: 6, dmg: '2d12+3', type: 'piercing', recharge: 4, weight: 5, text: '一排枪同时放平，同时打响。' },
-      { name: '刺刀', hit: 6, dmg: '1d8+4', type: 'piercing', multi: 2, weight: 3 },
+      { name: '刺刀', hit: 6, dmg: '1d10+5', type: 'piercing', multi: 2, weight: 3 },
     ],
   },
 
@@ -257,8 +265,8 @@ export const ENEMIES = {
     hp: 230, ac: 18, init: 6, saves: S(4, 9, 6, 4, 6, 8), xp: 4200, ai: 'cunning',
     traits: { boss: true }, condImmune: ['frightened', 'charmed'],
     attacks: [
-      { name: '连刺两剑', hit: 10, dmg: '3d8+6', type: 'piercing', multi: 3, weight: 4, text: '{name}往前跨了半步，第一剑还没收回去，第二剑已经到了。' },
-      { name: '叫名字', dmg: '1d8', type: 'psychic', apply: { cond: 'stunned', turns: 1, save: { abil: 'wis', dc: 16 } }, recharge: 5, weight: 5, text: '{name}叫了一声对面那个人的名字，像在营火边上打招呼。' },
+      { name: '连刺两剑', hit: 10, dmg: '5d10+8', type: 'piercing', multi: 2, weight: 4, text: '{name}往前跨了半步，第一剑还没收回去，第二剑已经到了。' },
+      { name: '叫名字', dmg: '1d8', type: 'psychic', apply: { cond: 'stunned', turns: 1, save: { abil: 'wis', dc: 16 } }, recharge: 5, weight: 5, text: '{name}叫了一声对面那个人的名字，像在营火旁边打招呼。' },
       { name: '格挡反击', buff: { cond: 'shielded', turns: 2 }, recharge: 4, weight: 3, text: '{name}把剑横过来，等着你先动手。' },
       { name: '横扫', dmg: '5d8', type: 'slashing', aoe: { save: { abil: 'dex', dc: 16, half: true } }, recharge: 5, minRound: 2, weight: 5, text: '{name}踩着积水转了一圈，剑尖带起一道水。' },
       { name: '呛着水打', buff: { cond: 'reckless', turns: 2 }, uses: 1, minRound: 4, weight: 6, text: '{name}咳出一口水，拿袖子擦了嘴，不再防了，只管往前刺。' },
@@ -270,7 +278,7 @@ export const ENEMIES = {
     hp: 165, ac: 17, init: 6, saves: S(1, 7, 3, 5, 7, 8), xp: 2100, ai: 'cunning',
     traits: { boss: true }, condImmune: ['charmed'],
     attacks: [
-      { name: '反手刀', hit: 8, dmg: '2d8+5', type: 'slashing', multi: 3, weight: 4, text: '{name}从你看不见的那一边递过来一刀。' },
+      { name: '反手刀', hit: 8, dmg: '3d8+6', type: 'slashing', multi: 3, weight: 4, text: '{name}从你看不见的那一边递过来一刀。' },
       { name: '牵心术', dmg: '2d6', type: 'psychic', apply: { cond: 'stunned', turns: 1, save: { abil: 'wis', dc: 15 } }, recharge: 5, weight: 5, text: '{name}轻轻勾了一下手指，你的胳膊自己放了下来。' },
       { name: '幻影', buff: { cond: 'blurred', turns: 2 }, recharge: 4, weight: 4, text: '{name}往旁边一让，屋里同时站了三个她。' },
       { name: '满屋的刀', dmg: '5d6', type: 'psychic', aoe: { save: { abil: 'wis', dc: 15, half: true } }, recharge: 5, minRound: 2, weight: 5, text: '三个{name}一起抬手，你分不清哪一把刀是真的。' },
@@ -294,7 +302,7 @@ export const ENEMIES = {
     hp: 160, ac: 16, init: 2, saves: S(2, 2, 7, 8, 5, 6), xp: 2100, ai: 'caster',
     traits: { boss: true },
     attacks: [
-      { name: '金冠雨', hit: 8, dmg: '2d8+4', type: 'force', multi: 3, weight: 4, text: '{name}往空中撒了一把金冠，每一枚都朝你脸上飞。' },
+      { name: '金冠雨', hit: 8, dmg: '4d8+6', type: 'force', multi: 3, weight: 4, text: '{name}往空中撒了一把金冠，每一枚都朝你脸上飞。' },
       { name: '塌桥', dmg: '5d6', type: 'bludgeoning', aoe: { save: { abil: 'dex', dc: 15, half: true } }, apply: { cond: 'prone', turns: 1, save: { abil: 'dex', dc: 15 } }, recharge: 5, weight: 6, text: '{name}跺了一脚，所有人脚下的地面一起陷了下去。' },
       { name: '拿自己人挡', buff: { cond: 'shielded', turns: 2 }, recharge: 4, weight: 4, text: '{name}一把拽过离得最近的人，躲到他后面：“对不住，回头加钱。”' },
       { name: '讲价', heal: '3d8+6', uses: 1, minRound: 3, weight: 5, text: '{name}摸出一瓶药灌下去：“别打了，开个价。你要多少？”' },
@@ -306,7 +314,7 @@ export const ENEMIES = {
     hp: 175, ac: 18, init: 2, saves: S(8, 2, 7, 0, 5, 3), xp: 2100, ai: 'brute',
     traits: { boss: true }, condImmune: ['frightened'],
     attacks: [
-      { name: '长剑', hit: 9, dmg: '2d10+6', type: 'slashing', multi: 3, weight: 4 },
+      { name: '长剑', hit: 9, dmg: '4d10+8', type: 'slashing', multi: 3, weight: 4 },
       { name: '盾撞', hit: 9, dmg: '4d6+6', type: 'bludgeoning', apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 15 } }, recharge: 4, weight: 4, text: '{name}把盾往前一顶，整个人压了上来。' },
       { name: '盾墙', buff: { cond: 'shielded', turns: 2, all: true }, recharge: 5, weight: 4, text: '{name}喊了一声“并排”，他的人把盾扣成了一堵墙。' },
       { name: '还站着', heal: '3d8+6', uses: 1, minRound: 3, weight: 5, text: '{name}嘴唇青得发紫，吐了一口水，把盾重新举了起来。' },
@@ -318,7 +326,7 @@ export const ENEMIES = {
     hp: 120, ac: 15, init: 5, saves: S(1, 6, 3, 4, 2, 6), xp: 1400, ai: 'cunning',
     traits: { boss: true },
     attacks: [
-      { name: '手枪两发', hit: 7, dmg: '2d8+5', type: 'piercing', multi: 3, weight: 4, text: '{name}两只手各拿一支手枪，左边一枪，右边一枪。' },
+      { name: '手枪两发', hit: 7, dmg: '3d8+6', type: 'piercing', multi: 2, weight: 4, text: '{name}两只手各拿一支手枪，左边一枪，右边一枪。' },
       { name: '躲到仆人后面', buff: { cond: 'shielded', turns: 2 }, recharge: 4, weight: 4, text: '{name}蹲了下去，把端盘子的仆人往前一推。' },
       { name: '喊卫兵', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 2, weight: 5, text: '{name}扯着嗓子喊：“谁打死他，我赏一座庄子！”' },
       { name: '掀桌子', dmg: '5d6', type: 'fire', aoe: { save: { abil: 'dex', dc: 14, half: true } }, uses: 1, minRound: 2, weight: 5, text: '{name}把满桌点着的酒一起掀了过来。' },
@@ -351,7 +359,7 @@ export const ENEMIES = {
     hp: 250, ac: 18, init: 3, saves: S(8, 2, 8, 5, 6, 7), xp: 4200, ai: 'brute',
     traits: { boss: true }, condImmune: ['frightened'],
     attacks: [
-      { name: '军刀', hit: 10, dmg: '3d10+6', type: 'slashing', multi: 3, weight: 4 },
+      { name: '军刀', hit: 10, dmg: '4d10+8', type: 'slashing', multi: 3, weight: 4 },
       { name: '炮火齐放', dmg: '6d8', type: 'fire', aoe: { save: { abil: 'dex', dc: 16, half: true } }, recharge: 5, weight: 6, text: '{name}放下胳膊，河对岸三十门炮一起响了。' },
       { name: '老兵阵', buff: { cond: 'shielded', turns: 2, all: true }, recharge: 5, weight: 4, text: '{name}敲了两下刀鞘，他的老兵不用口令就靠拢了。' },
       { name: '死战', buff: { cond: 'raging', turns: 3 }, uses: 1, minRound: 3, weight: 6, text: '{name}摘了帽子递给副官：“这一顶替我收好。”' },

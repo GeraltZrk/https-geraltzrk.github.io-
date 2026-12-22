@@ -59,3 +59,9 @@ s1563 finish w8c22oj97 (wf_a5b24a3e-525, wf_drama6) | s1750 finish wzxuj7a8a (wf
 s1447 C whq50ll6j (wf_a7112091-44e) | s1820 C wwc1wjwy3 (wf_d5615135-e19) | s1820 D whmh4zncb (wf_b49ddb8b-3d9) | s1022 C wnh3oiol6 (wf_376b013c-ce0) act3_r2
 s1751 C wbk7pnkiv (wf_1c64faf4-6c7) | s1444 C w9cy0sfsq (wf_c10973ad-cdc) | s1082 C wg5oqo9zw (wf_536fc91a-e63)
 The first runs (A, B) of s1447 s1820 s1022 s1751 s1444 s1082 go on with their living agents; their "failed" files are covered by C/D.
+done: s1447 A, B (rest in C) | s1820 B (rest in C), D | s1751 A, C (rest in B w5ngm9j8e)
+s1447 written 12:35 (checkpoint 7eec98e, 177 scenes). finish w0zrh1b6z (wf_b723e8dd-85f)   [12:35]
+s1424 design done 12:41 (checkpoint aad7d21, 163 scenes). write (wf_drama7.js) A wuiz0rtqo (wf_067163e2-ece) | B wyxux9mme (wf_5922f0f5-f30)   [12:42]
+s1022 written 12:41 (checkpoint 21c08da, 199 scenes). finish w847jfmu5 (wf_976a26b7-4f6)   [12:41]
+s1820 written 12:45 (checkpoint 9f574a6, 180 scenes). finish wx2jc5t5e (wf_0dde0760-868)   [12:45]
+s1082 written 12:51 (checkpoint 5e21ab1, 178 scenes). finish w6jae52b4 (wf_70a299ed-e39)   [12:51]

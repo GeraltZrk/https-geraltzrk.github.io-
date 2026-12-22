@@ -38,7 +38,7 @@ export const ITEMS = {
   },
   s1751_dragon_scale: {
     id: 's1751_dragon_scale', name: '胳膊上的鳞', en: 'Scales on Your Arm', value: 0, quest: true,
-    desc: '你左胳膊上长出来的三片青鳞，碰到河水会发烫。你把手伸进灯座救人的时候，从河里那条龙身上带走了一块。',
+    desc: '你右胳膊上长出来的三片青鳞，碰到河水会发烫。你把手伸进灯座救人的时候，从河里那条龙身上带走了一块。',
   },
   s1751_dora_wrench: {
     id: 's1751_dora_wrench', name: '朵拉的扳手', en: "Dora's Wrench", value: 0, quest: true,

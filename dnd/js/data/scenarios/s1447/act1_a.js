@@ -5,9 +5,9 @@
 
 const ZHU_FIGHT = {
   title: '别赢',
-  enemies: [{ id: 'zhu_spear', hpMult: 0.7 }],
+  enemies: [{ id: 'zhu_ring' }],
   rounds: 4,
-  roundsOutcome: 'lose',
+  roundsOutcome: 'win',
   fleeable: false,
   specials: [
     {
@@ -76,7 +76,7 @@ const ZHU_FIGHT = {
 
 const SHANG_FIGHT = {
   title: '抢功的人',
-  enemies: [{ id: 'shang_bow', hpMult: 0.7 }, { id: 'wudik_archer' }],
+  enemies: [{ id: 'shang_bow', hpMult: 0.4 }, { id: 'wudik_archer', hpMult: 0.5 }],
   fleeable: false,
   specials: [
     {
@@ -905,7 +905,7 @@ export const SCENES = {
             { speaker: '扫地的老太太', text: '骗我的那几个？好，好。刻深一点。' },
             '刻到第三个，两个护院提着灯笼冲进了月门。他们看见碑，看见你，灯笼差点掉在地上。',
           ],
-          enemies: [{ id: 'jiangliu_monk', n: 2 }],
+          enemies: [{ id: 'jiangliu_monk', n: 2, hpMult: 0.8 }],
           fleeable: false,
           specials: [
             {
@@ -964,7 +964,7 @@ export const SCENES = {
               '画像廊里挂满了历代首座，每张画都画着右手，手心上全是一圈一样的冻疤。只有最后一张戴着手套，那是高首座。你刚看到这里，护院的扁担就砸进来了。',
               '柳蘅把老太太推到柱子后面，矛杆一横，堵在了门口。',
             ],
-            enemies: [{ id: 'jiangliu_monk', n: 2 }],
+            enemies: [{ id: 'jiangliu_monk', n: 2, hpMult: 0.8 }],
             fleeable: false,
             specials: [
               {

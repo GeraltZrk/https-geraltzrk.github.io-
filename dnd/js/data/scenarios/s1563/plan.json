@@ -52,6 +52,7 @@
   "a1_20",
   "a1_21",
   "end_away",
+  "end_away_02",
   "a2b_01",
   "a2b_02",
   "a2b_03",
@@ -130,6 +131,8 @@
   "f_c_02",
   "f_c_03",
   "f_c_04",
+  "f_c_04b",
+  "f_c_04c",
   "end_c",
   "a3g_01",
   "a3g_02",
@@ -247,7 +250,8 @@
    "a1_19",
    "a1_20",
    "a1_21",
-   "end_away"
+   "end_away",
+   "end_away_02"
   ],
   "act2_r1.js": [
    "a2b_01",
@@ -336,6 +340,8 @@
    "f_c_02",
    "f_c_03",
    "f_c_04",
+   "f_c_04b",
+   "f_c_04c",
    "end_c"
   ],
   "act3_r3.js": [
@@ -519,6 +525,10 @@
   "know_carriage",
   "got_door",
   "got_button",
+  "varila_hoarse",
+  "craft_plate",
+  "chain_coins",
+  "kayd_arm",
   "know_hides",
   "shaniya_forest",
   "shaniya_kiln",
@@ -549,6 +559,7 @@
   "hides_returned",
   "called_cala",
   "chair_out",
+  "t_cellar",
   "craft_ledger",
   "chain_irons",
   "coast_sat",

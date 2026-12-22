@@ -1,0 +1,361 @@
+// s1687《八席》/ act3_r1.js：骨架。每一场照 SCENES_1.md 的同名条目写满正文，去向和标记照这里。
+export const SCENES = {
+
+a3k_01: {
+  id: 'a3k_01',
+  title: '又有人掀石板',
+  chapter: '一统 · 他朝你跪下',
+  text: ['（待写）'],
+  first: [
+    { if: 'flag.crossed', then: ['flag marilde_dead', 'flag rule_three', 'flag regent_jailed'] },
+    { if: 'flag.from_h', then: ['flag h_mother'] },
+    { if: 'flag.from_h && flag.tryan_dead', then: ['unflag tryan_dead', 'flag tryan_saved', 'companion +tryan'] },
+    'quest q_main stage 3',
+  ],
+  choices: [
+    { text: '说实话：他死了，卡拉斯伯爵害的', goto: 'a3k_02', effects: ['flag told_truth'] },
+    { text: '撒谎：还下，每天都下', goto: 'a3k_02', effects: ['flag told_lie'] },
+    { text: '告诉他：你每次让三步，他早看出来了。他死了', if: 'flag.lionel_friend', goto: 'a3k_02', effects: ['flag told_truth', 'flag k_move'] },
+    { text: '先拉我上去，再问', once: true, result: ['（待写）'] },
+  ],
+},
+
+a3k_02: {
+  id: 'a3k_02',
+  title: '舞池',
+  art: 'ev_diverse_court',
+  text: ['（待写）'],
+  first: ['world ruin +1', 'var beat =0'],
+  choices: [
+    { text: '把茜比拉的手按到她侍女手里：攥住！', if: 'var.beat < 3', once: true, effects: ['var beat +1', 'flag saved_cib'], result: ['（待写）'] },
+    {
+      text: '掰开总管的手，叫他跟里卡德一老一小拉住',
+      if: 'var.beat < 3',
+      once: true,
+      effects: ['var beat +1', 'flag saved_ricard', 'flag steward_owes'],
+      result: ['（待写）'],
+    },
+    { text: '把老伯爵阿德马尔拖回人堆里', if: 'var.beat < 3', once: true, effects: ['var beat +1', 'flag saved_uncle'], result: ['（待写）'] },
+    { text: '冲到门口，抓住站岗的丹', if: 'var.beat < 3', once: true, effects: ['var beat +1', 'flag saved_dan'], result: ['（待写）'] },
+    {
+      text: '站上桌子喊：谁也别松手！大家一起咳！',
+      if: 'var.beat < 3 && flag.ninth_eight',
+      once: true,
+      effects: ['var beat +1', 'flag hands_ring', 'flag steward_owes'],
+      result: ['（待写）'],
+    },
+    {
+      text: '打个响指，三百双手谁也松不开',
+      tag: '神',
+      if: 'is.god && var.beat < 3',
+      once: true,
+      effects: [
+        'var beat =3',
+        'flag saved_cib',
+        'flag saved_ricard',
+        'flag steward_owes',
+        'flag saved_uncle',
+        'flag saved_dan',
+        'flag hands_ring',
+        'flag k_ballgod',
+      ],
+      result: ['（待写）'],
+    },
+    { text: '门开了，往大殿跑', if: 'var.beat >= 3', goto: 'a3k_03' },
+  ],
+},
+
+a3k_03: {
+  id: 'a3k_03',
+  title: '跪错了人',
+  text: ['（待写）'],
+  choices: [
+    { text: '抓住摄政的手，替他咽一口', if: '!flag.a3k_03_s2', once: true, effects: ['flag a3k_03_s2'], result: ['（待写）'] },
+    { text: '刀架在他脖子上：先发誓听我的，我才救你', if: '!flag.a3k_03_s2', once: true, effects: ['flag k_sworn', 'flag a3k_03_s2'], result: ['（待写）'] },
+    { text: '告诉卡米尔：叫你的人放下枪，不然我让他死', if: '!flag.a3k_03_s2', once: true, effects: ['flag a3k_03_s2'], result: ['（待写）'] },
+    { text: '拉他起来：跟我走', if: 'flag.a3k_03_s2', goto: 'a3k_04', effects: ['flag regent_hound'] },
+    { text: '叫他跪着，等我跟国王把话说完', if: 'flag.a3k_03_s2', goto: 'a3k_04', effects: ['flag k_owned_hall', 'flag regent_hound'] },
+    { text: '对卡米尔说：你也看见了，他跪的是谁', if: 'flag.a3k_03_s2', goto: 'a3k_04', effects: ['flag regent_hound'] },
+    {
+      text: '叫满殿的水退回喷泉里',
+      tag: '神',
+      if: 'flag.a3k_03_s2 && is.god',
+      goto: 'gd_k_01',
+      effects: [
+        'unflag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_n',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        'flag gd_from_a3',
+        'flag rt_k',
+        'flag regent_hound',
+      ],
+    },
+  ],
+},
+
+// 待写战斗：calas×1，griffon_knight×1，wyv_dragoon×1
+a3k_04: {
+  id: 'a3k_04',
+  title: '带火的酒',
+  text: ['（待写）'],
+  first: ['rest long', 'item +straw_wine'],
+  choices: [
+    {
+      text: '把他的亲笔信拍在桌上，叫他自己念',
+      if: 'flag.calas_letter',
+      goto: 'a3k_05',
+      effects: ['flag calas_read', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }],
+    },
+    {
+      text: '从伯爵怀里抢出那封信，叫他自己念',
+      if: '!flag.calas_letter',
+      check: { skill: 'sleight', dc: 14 },
+      ok: { text: '（待写）', effects: ['flag calas_read', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }], goto: 'a3k_05' },
+      fail: { text: '（待写）', effects: ['hp -4', 'flag calas_read', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }], goto: 'a3k_05' },
+    },
+    {
+      text: '签过字的九个留下，别人放下杯子滚出去',
+      goto: 'a3k_05',
+      effects: ['flag purge_nine', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }],
+    },
+    {
+      text: '对摄政说：关门，一个都别放',
+      goto: 'a3k_05',
+      effects: ['flag purge_all', 'world ruin +2', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }],
+    },
+    {
+      text: '自己认：字是我签的',
+      if: 'flag.calas_signed',
+      goto: 'a3k_05',
+      effects: ['flag k_signed', { if: 'flag.calas_signed && !flag.k_signed', then: ['flag k_denied'] }],
+    },
+  ],
+},
+
+a3k_05: {
+  id: 'a3k_05',
+  title: '弟弟的坟',
+  text: ['（待写）'],
+  first: ['rest short', 'flag regent_name', 'codex corvan', 'codex year_1615'],
+  choices: [
+    { text: '把蒂尔达那页纸一个字一个字念给他听', if: '!flag.a3k_05_s2', once: true, effects: ['flag k_asked', 'flag a3k_05_s2'], result: ['（待写）'] },
+    { text: '跳进坑里躺到他旁边，把手伸给他：就这么简单', if: '!flag.a3k_05_s2', once: true, effects: ['flag a3k_05_s2'], result: ['（待写）'] },
+    { text: '骗他：一张旧收条', if: '!flag.a3k_05_s2', once: true, effects: ['flag a3k_05_s2'], result: ['（待写）'] },
+    { text: '拿起錾子，把“病死”凿掉，刻上：替哥哥淹死', if: 'flag.a3k_05_s2', goto: 'a3k_06', effects: ['flag grave_promise'] },
+    { text: '把錾子递给他：你自己刻', if: 'flag.a3k_05_s2', goto: 'a3k_06' },
+    { text: '一脚把碑踹倒：先去杀人，杀完回来立新的', if: 'flag.a3k_05_s2', goto: 'a3k_06' },
+  ],
+},
+
+a3k_06: {
+  id: 'a3k_06',
+  title: '她替你',
+  text: ['（待写）'],
+  first: ['world waterline =7'],
+  choices: [
+    { text: '拉住这只卖过你的手：一人一半', goto: 'a3k_07', effects: ['flag ere_drank', 'flag two_hands_k'] },
+    { text: '松开手，让她喝，这是她欠你的', goto: 'a3k_07', effects: ['flag ere_drank', 'flag ere_white'] },
+    { text: '推开她，自己喝', goto: 'a3k_07', effects: ['hp -14', 'flag ere_refused'] },
+    { text: '把整场雨折起来，塞进茜比拉的伞里', goto: 'a3k_07', effects: ['flag ere_drank'] },
+  ],
+},
+
+a3k_07: {
+  id: 'a3k_07',
+  title: '第五把椅子',
+  art: 'ev_mages_estate',
+  text: ['（待写）'],
+  first: ['rest long'],
+  choices: [
+    { text: '把碑上你的名字改成埃米尔，送到八席厅门口', if: '!flag.a3k_07_s2', once: true, effects: ['flag k_stone'], result: ['（待写）'] },
+    {
+      text: '第五把椅子，让特里安去坐',
+      if: '!flag.a3k_07_s2',
+      once: true,
+      effects: ['flag tryan_seat', 'quest q_tryan stage 2', 'flag a3k_07_s2'],
+      result: ['（待写）'],
+    },
+    { text: '第五把椅子，让茜比拉去坐', if: '!flag.a3k_07_s2', once: true, effects: ['flag cib_seat', 'flag a3k_07_s2'], result: ['（待写）'] },
+    { text: '自己坐，把手伸给席主阿莉亚：摸我', if: '!flag.a3k_07_s2', once: true, effects: ['flag cib_seat', 'flag a3k_07_s2'], result: ['（待写）'] },
+    { text: '告诉摄政：两杯毒酒，还有一杯是我的', if: 'flag.a3k_07_s2', goto: 'a3k_08', effects: ['flag warned_regent'] },
+    { text: '骗摄政：都在，请你喝庆功酒', if: 'flag.a3k_07_s2', goto: 'a3k_08' },
+    { text: '劝摄政：今晚就走，我送你出城', if: 'flag.a3k_07_s2', goto: 'a3k_08', effects: ['flag warned_regent'] },
+  ],
+},
+
+// 待写战斗：emil×1，seat_wizard×1，regent×1，seat_wizard×2，regent×1
+a3k_08: {
+  id: 'a3k_08',
+  title: '围杀夜',
+  art: 'ev_mages_estate_mad',
+  text: ['（待写）'],
+  first: [{ if: 'flag.from_h && flag.zath_betrayed', then: ['flag zath_back', 'companion +zathra'] }],
+  choices: [
+    { text: '把毒酒泼在埃米尔脸上，站到摄政身边', if: '!flag.a3k_08_s2', once: true, effects: ['flag a3k_08_s2'], result: ['（待写）'] },
+    { text: '拔刀，站到八席这边', if: '!flag.a3k_08_s2', once: true, effects: ['flag a3k_08_s2'], result: ['（待写）'] },
+    { text: '把卡米尔按到桌下：你还欠着我，不许死', if: '!flag.a3k_08_s2', once: true, effects: ['flag k_kingsaved', 'flag a3k_08_s2'], result: ['（待写）'] },
+    { text: '答应他：里奥的碑，我去改成真话', if: 'flag.a3k_08_s2 && !flag.grave_promise', once: true, effects: ['flag k_wyv'], result: ['（待写）'] },
+    {
+      text: '叫他科尔万，一刀了结他',
+      if: 'flag.a3k_08_s2',
+      goto: 'a3k_09',
+      effects: [
+        'flag regent_dead',
+        'flag five_dead',
+        { if: 'flag.tryan_seat', then: ['flag tryan_dead', 'companion -tryan'] },
+        { if: 'flag.cib_seat', then: ['flag cib_dead', 'item +parasol'] },
+        { if: 'flag.grave_promise', then: ['flag k_wyv'] },
+      ],
+    },
+    {
+      text: '下雨了，把手伸给他：这一场两个人喝',
+      if: 'flag.a3k_08_s2',
+      goto: 'a3k_09',
+      effects: [
+        'flag regent_dead',
+        'flag five_dead',
+        { if: 'flag.tryan_seat', then: ['flag tryan_dead', 'companion -tryan'] },
+        { if: 'flag.cib_seat', then: ['flag cib_dead', 'item +parasol'] },
+        { if: 'flag.grave_promise', then: ['flag k_wyv'] },
+      ],
+    },
+    {
+      text: '摆上里奥内的棋盘，跟他下完',
+      if: 'flag.a3k_08_s2',
+      goto: 'a3k_09',
+      effects: [
+        'flag regent_dead',
+        'flag five_dead',
+        { if: 'flag.tryan_seat', then: ['flag tryan_dead', 'companion -tryan'] },
+        { if: 'flag.cib_seat', then: ['flag cib_dead', 'item +parasol'] },
+        { if: 'flag.grave_promise', then: ['flag k_wyv'] },
+      ],
+    },
+  ],
+},
+
+a3k_09: {
+  id: 'a3k_09',
+  title: '你淹不淹我',
+  text: ['（待写）'],
+  choices: [
+    { text: '拽！', if: '!flag.a3k_09_s2', once: true, effects: ['flag k_did_pull', 'flag a3k_09_s2'], result: ['（待写）'] },
+    { text: '把水线甩回他脸上：我不是你', if: '!flag.a3k_09_s2', once: true, effects: ['flag k_no_pull', 'flag a3k_09_s2'], result: ['（待写）'] },
+    { text: '躺到他旁边，跟他一起看天花板', if: '!flag.a3k_09_s2', once: true, effects: ['flag k_no_pull', 'flag a3k_09_s2'], result: ['（待写）'] },
+    { text: '指着墙上的名字，一个一个念给他听', if: 'flag.a3k_09_s2 && flag.names11', once: true, effects: ['flag camir_heard11'], result: ['（待写）'] },
+    {
+      text: '把他拽起来：王冠戴好，跟我去敲门',
+      if: 'flag.a3k_09_s2 && !flag.k_owned',
+      goto: 'f_k_01',
+      effects: ['gold -100', 'flag k_owned', 'flag camir_knocked', 'level 8', 'rest long'],
+    },
+    { text: '拽着他去：我敲过了，这次你自己敲', if: 'flag.a3k_09_s2 && flag.k_owned', goto: 'f_k_01', effects: ['flag camir_knocked', 'level 8', 'rest long'] },
+    { text: '不去。睡一觉，等第八场', if: 'flag.a3k_09_s2', goto: 'f_k_01', effects: ['level 8', 'rest long'] },
+  ],
+},
+
+f_k_01: {
+  id: 'f_k_01',
+  title: '第八场',
+  chapter: '一统 · 第八场',
+  text: ['（待写）'],
+  first: [
+    'world waterline =8',
+    'level 10',
+    'flag truth_shared',
+    'learn line_share',
+    'codex share',
+    'codex hand_night_full',
+    { if: 'flag.edith_left', then: ['unflag edith_left', 'companion +edith'] },
+    'quest q_crown stage 3',
+  ],
+  choices: [
+    { text: '握住托比母亲的手', goto: 'f_k_02' },
+    { text: '握住你母亲的手', goto: 'f_k_02' },
+    { text: '握住埃蕾洛娜的手', if: 'flag.ere_drank', goto: 'f_k_02' },
+    { text: '握住厨子女儿菲的手', if: 'flag.fay_kept || flag.fay_sent', goto: 'f_k_02' },
+    {
+      text: '站起来，把整场雨接在手心里',
+      tag: '神',
+      if: 'is.god',
+      goto: 'gd_k_01',
+      effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_n', 'unflag gd_from_a3', 'unflag gd_from_f', 'flag gd_from_f', 'flag rt_k'],
+    },
+  ],
+},
+
+f_k_02: {
+  id: 'f_k_02',
+  title: '什么味道',
+  text: ['（待写）'],
+  choices: [
+    {
+      text: '把他那件披风给他披上：井底冷',
+      if: 'flag.camir_cloak && !flag.k_cloak_off',
+      once: true,
+      effects: ['flag k_cloak_on', 'item -camir_cape'],
+      result: ['（待写）'],
+    },
+    {
+      text: '把他那件披风扔在他脸上',
+      if: 'flag.camir_cloak && !flag.k_cloak_on',
+      once: true,
+      effects: ['flag k_cloak_off', 'item -camir_cape'],
+      result: ['（待写）'],
+    },
+    { text: '伸手拉他起来：坐回去，往后你听我的', goto: 'f_k_03' },
+    {
+      text: '把他拽下台阶：这把椅子我要了',
+      req: 'is.god || (flag.k_owned && (flag.ere_drank || flag.steward_owes) && flag.k_wyv)',
+      reqText: '需要：替你死的人，你一家一家上门认过账。埃蕾洛娜替你喝过水，或者总管欠你一条命。摄政把飞龙心的兵交给了你。',
+      goto: 'rw_k_01',
+    },
+    {
+      text: '连他肺里那一口也收走',
+      tag: '神',
+      if: 'is.god',
+      goto: 'gd_k_01',
+      effects: ['unflag gd_from_a1', 'unflag gd_from_a2', 'unflag gd_from_n', 'unflag gd_from_a3', 'unflag gd_from_f', 'flag gd_from_f', 'flag rt_k'],
+    },
+    { text: '把披风扔在他面前，转身走', goto: 'end_away', effects: ['flag walked_away', 'flag left_late'] },
+  ],
+},
+
+f_k_03: {
+  id: 'f_k_03',
+  title: '自己该站哪里',
+  text: ['（待写）'],
+  choices: [
+    { text: '总管问他该站哪里：椅子后面的地上，我坐过，不凉', if: '!flag.f_k_03_s2', once: true, effects: ['flag f_k_03_s2'], result: ['（待写）'] },
+    { text: '总管问他该站哪里：原地，站一辈子', if: '!flag.f_k_03_s2', once: true, effects: ['flag f_k_03_s2'], result: ['（待写）'] },
+    { text: '总管问他该站哪里：门外', if: '!flag.f_k_03_s2', once: true, effects: ['flag f_k_03_s2'], result: ['（待写）'] },
+    { text: '把戒指上的名字念给全厅：每把空椅子刻一个孩子', if: 'flag.f_k_03_s2 && origin == \'wand\'', goto: 'end_k', effects: ['quest q_debt done'] },
+    { text: '把戒指给奥琪嬷嬷：孩子一个都不许再卖', if: 'flag.f_k_03_s2 && origin == \'wand\'', goto: 'end_k', effects: ['quest q_debt done'] },
+    { text: '把十二枚金冠拍在亨里克脸上，叫他下来', if: 'flag.f_k_03_s2 && origin == \'musket\'', goto: 'end_k', effects: ['quest q_debt done'] },
+    { text: '把钱还给亨里克：把卖掉的人一个一个赎回来', if: 'flag.f_k_03_s2 && origin == \'musket\'', goto: 'end_k', effects: ['quest q_debt done'] },
+    { text: '认舅舅，叫他每晚去舞厅点三十一盏灯', if: 'flag.f_k_03_s2 && origin == \'court\'', goto: 'end_k', effects: ['quest q_debt done'] },
+    { text: '不认舅舅，请他念完那三十一个名字，回乡下去', if: 'flag.f_k_03_s2 && origin == \'court\'', goto: 'end_k', effects: ['quest q_debt done'] },
+  ],
+},
+
+end_k: {
+  id: 'end_k',
+  title: '上游',
+  chapter: '尾声 · 上游',
+  art: 'ev_diverse_court',
+  enter: [
+    'flag fin_k',
+    'quest q_crown done',
+    'quest q_main done',
+    { if: 'quest.q_tryan', then: [{ if: 'flag.tryan_dead', then: ['quest q_tryan fail'], else: ['quest q_tryan done'] }] },
+    { if: 'quest.q_edith', then: ['quest q_edith done'] },
+    { if: 'quest.q_tilda', then: ['quest q_tilda done'] },
+    { if: 'quest.q_zathra', then: [{ if: 'flag.mog_dead', then: ['quest q_zathra fail'], else: ['quest q_zathra done'] }] },
+  ],
+  text: ['（待写）'],
+  ending: 'end_k',
+},
+
+};

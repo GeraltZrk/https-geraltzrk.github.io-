@@ -363,10 +363,10 @@ export const SCENES = {
       {
         text: '你憋得住：拨浪鼓和断枪尖都拿',
         if: "race == 'lizardfolk' || subrace == 'sea_elf' || class == 'monk' || class == 'druid'",
-        effects: ['flag s_bones', 'flag s_got_rattle', 'flag s_spear_tip', 'hp -3'],
+        effects: ['flag s_bones', 'flag s_got_rattle', 'flag s_spear_tip', { if: '!is.god', then: ['hp -3'] }],
         result: [
           '别人的一口气，够你用三回。你等两只瓶子叫累了，才伸手掰开那只最小的手，取走拨浪鼓，又从旁边那具大人的肋骨里拔下枪尖。那个大人的胳膊还护着孩子。',
-          '你爬出井口，鼻子里全是血，两样东西都藏在怀里。六十个兵伸手来拉你，他们每一杆枪的枪尖上，都是同一个船锚。',
+          '你爬出井口，{?is.god:头发上还滴着水|鼻子里全是血}，两样东西都藏在怀里。六十个兵伸手来拉你，他们每一杆枪的枪尖上，都是同一个船锚。',
         ],
         goto: 'a2s_04',
       },
@@ -631,9 +631,9 @@ export const SCENES = {
       },
       {
         text: '抄起墙边那杆长枪，顶住他的胸口',
-        effects: ['hp -5', 'flag s_sinda_trick'],
+        effects: [{ if: '!is.god', then: ['hp -5'] }, 'flag s_sinda_trick'],
         result: [
-          '七十岁的人，放下筷子，只伸出右手一拧，枪就到了他那边，枪杆顺势磕在你下巴上，磕得你满嘴是血。',
+          '七十岁的人，放下筷子，只伸出右手一拧，枪就到了他那边，枪杆顺势磕在你下巴上，{?is.god:当的一声，枪杆弯了。他看了看枪杆，把它在膝盖上扳直了。|磕得你满嘴是血。}',
           { speaker: '辛陀', text: '枪尖抬高了，下面全是空的。看好，手腕往里拧，人就跟着枪走。再来一次。' },
           '他把枪杆塞回你手里，真的又教了你一遍。你学会了，反手一枪，挑翻了那杯酒。',
           '酒泼了他一袖子。他看看袖子，又看看你，大笑起来，叫兵放了素嬷。那天夜里她搬进了粥铺，达耶大娘拿着粥勺守门。第二天一早，六十个兵用石灰填平了庙前街的河床。',
@@ -1948,15 +1948,15 @@ export const SCENES = {
       { if: '!flag.face_chipped', text: '你抬起头看着第一排。你心想，这么多人，总会有一个肯出声。' },
 
       { if: 'flag.face_chipped && !is.god', text: '你脸上没有红印。一片白瓷从你脸上掉下来，在石板上摔成了几十片。十万人的码头，没有一点声音。' },
-      { if: 'flag.face_chipped && is.god', text: '你脸上没有红印。这一下你躲得开，你没有躲。一片白瓷从你脸上掉下来，在石板上摔成了几十片。你没有去捡，你想看看这座城里谁会去捡。' },
+      { if: 'flag.face_chipped && is.god', text: '你脸上没有红印。他的虎口倒裂开了。你抬起手，自己从脸上掰下一块白瓷，松开手指。瓷片在石板上摔成了几十片。你没有去捡，你想看看这座城里谁会去捡。' },
       { if: 'flag.face_chipped && flag.lost_ear', text: '安静得你以为自己另一只耳朵也聋了。' },
       { if: 'flag.face_chipped', text: '卖油的站在第一排，低着头。达耶大娘低着头。素嬷把蓝布衣裳举到胸口，庙丁朝她走了一步，她又放下了。' },
       { if: 'flag.face_chipped', text: '辛陀的手停在半空，放不下来。' },
       { if: "flag.face_chipped && origin != 'estuary'", text: '被按在地上的雷诺忽然挣起来，喊得嗓子都劈了。' },
-      { if: "flag.face_chipped && origin != 'estuary'", speaker: '雷诺', text: '元帅！那是你女儿抱着逃出来的孩子！那天守门的是我，我没有开枪！' },
+      { if: "flag.face_chipped && origin != 'estuary'", speaker: '雷诺', text: '元帅！那是你女儿生的！你是{ta}外公！她抱着孩子逃出来那天，守门的是我，我没有开枪！' },
       { if: "flag.face_chipped && origin == 'estuary'", text: '半截灯绳从你领口滑了出来，是你娘给你系上的，你从小戴到大。辛陀盯着那个绳结，嗓子哑了：“这个结是我教我女儿打的。你娘叫什么？”' },
       { if: "flag.face_chipped && origin == 'estuary'", speaker: '雷诺', text: '元帅！她叫须摩提！那是你的{m:外孙|f:外孙女}！她抱着孩子逃出来那天，守门的是我！' },
-      { if: 'flag.face_chipped', text: '辛陀的女儿须摩提没有病死。1731 年，他怕她说出 1699 年的事，亲手把她送进了玫瑰院，公司在那座岛上关活人，喂药。第二年，她抱着一个婴儿逃了出来，那个婴儿就是你。后来她守外沙洲的灯塔，1737 年灭了灯，沉了四十条船。全城骂了十四年的灭灯人，就是她。那一夜以后，再也没有人见过她。', cls: 'reveal' },
+      { if: 'flag.face_chipped', text: '辛陀的女儿须摩提没有病死。1731 年，他怕她说出 1699 年的事，亲手把她送进了玫瑰院，公司在那座岛上关活人，喂药。第二年，她抱着刚出生的你逃了出来。后来她守外沙洲的灯塔，1737 年灭了灯，沉了四十条船。全城骂了十四年的灭灯人，就是她。那一夜以后，再也没有人见过她。', cls: 'reveal' },
       { if: 'flag.face_chipped', speaker: '你', text: '是你把她送进去的？' },
       { if: 'flag.face_chipped', speaker: '辛陀', text: '他们说只关三天。我每天去码头等。我等了三天，又等了三天。' },
       { if: 'flag.face_chipped', speaker: '你', text: '你今天也要把我送进去。' },
@@ -2046,10 +2046,10 @@ export const SCENES = {
         ],
       },
       {
-        text: '拿出船票，叫雷诺送你走（故事到此结束）', if: 'flag.face_chipped', goto: 'end_away', effects: ['flag walked_away'],
+        text: '{?flag.a1_ticket:拿出船票，|}叫雷诺送你走（故事到此结束）', if: 'flag.face_chipped', goto: 'end_away', effects: ['flag walked_away'],
         result: [
-          { speaker: '你', text: '你说过，这张票哪天都能用。' },
-          '雷诺看了看那张船票，看了你很久。他什么也没有问，走到车前面，一拳打晕了赶车的，自己坐了上去。副官的人在后面喊，他抽了马一鞭子。',
+          { speaker: '你', text: '{?flag.a1_ticket:你说过，这张票哪天都能用。|你给过我一张船票，我没有要。现在还能走吗？}' },
+          '雷诺{?flag.a1_ticket:看了看那张船票，|}看了你很久。他什么也没有问，走到车前面，一拳打晕了赶车的，自己坐了上去。副官的人在后面喊，他抽了马一鞭子。',
           '车没有往旧仓街拐，往码头去了。你听见身后很远的地方，有人在喊你的名字，听声音像是卖油的。你没有回头。',
         ],
       },

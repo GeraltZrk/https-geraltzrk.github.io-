@@ -772,7 +772,7 @@ export function useSpecial(ctx, specialId, checkFn) {
   const branch = res.success ? sp.success : sp.fail;
   logLine(c, `${state.pc.name}尝试：${sp.name}${sp.check ? `（${res.text || ''}）` : ''}——${res.success ? '成功' : '失败'}。`, res.success ? 'hit' : 'miss');
   if (branch) {
-    if (branch.text) logLine(c, branch.text, 'special');
+    if (branch.text) tell(ctx, branch.text, 'special');   // one sentence or story paragraphs, like a beat
     if (branch.dmgAll) for (const e of living(c, 'enemy')) dealDamage(ctx, currentUnit(c), e, R.rollDice(branch.dmgAll).total, branch.type || 'bludgeoning');
     if (branch.applyAll) for (const e of living(c, 'enemy')) addCond(ctx, e, branch.applyAll, null);
     if (branch.selfDmg) dealDamage(ctx, null, currentUnit(c), R.rollDice(branch.selfDmg).total, branch.type || 'bludgeoning');

@@ -78,7 +78,8 @@ export function applyEffects(list, ctx) {
         let v = d.rel ? before + d.n : d.n;
         if (def) v = Math.max(def.min ?? -99, Math.min(def.max ?? 99, v));
         state.world[args[0]] = v;
-        if (def && v !== before) notes.push({ kind: 'world', text: `世界局势：${def.name} ${R.fmtMod(v - before)}` });
+        // both values, because “还剩 -1” reads as if less than nothing were left; a clock the player has not been shown yet stays silent
+        if (def && v !== before && !(def.hidden && def.revealFlag && !state.flags[def.revealFlag])) notes.push({ kind: 'world', text: `局势：${def.name} ${before} → ${v}` });
         break;
       }
       case 'gold': {

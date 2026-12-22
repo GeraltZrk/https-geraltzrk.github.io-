@@ -1,4 +1,4 @@
-{"format":1,"version":"5021f1145748","date":"2026-12-22","total":41023417,"files":[
+{"format":1,"version":"07c166d9a1aa","date":"2026-12-22","total":41023667,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1062,8 +1062,8 @@
 {"p":"css/main.css","s":39296,"h":"b2b9d164e88006adb4dfb0355a35996ae4fb0f9a5b41efd99d34dc63cff27524"},
 {"p":"index.html","s":2227,"h":"6ed9884bd16abb587b153dffc31ef0a9cb61c527bbda4dcb32b91bebd28a9f03"},
 {"p":"js/app.js","s":6838,"h":"46ac7d8500a6f85f2a409bb5bdbed9d1e3c778abbcd8d581075478610dcbbb0c"},
-{"p":"js/core/combat.js","s":48614,"h":"c8389bf5acaa8d79ab1b5496c9e51ebf33a5de63e8bcb0b2c49bbe59bc18c85b"},
-{"p":"js/core/effects.js","s":14026,"h":"e7c95adc07bc3b4dfb89655c55f3fff25f980430253b6d10bdcc2982ed3e2ea1"},
+{"p":"js/core/combat.js","s":48664,"h":"1518ac4f97fce9fc580ebe5e758b47e1349c7bd892b1dea1dfb150f10561bd7b"},
+{"p":"js/core/effects.js","s":14226,"h":"720a13b42f81b4229d87d4cb79925228b850e902908ae83ed4a41be22abc7adf"},
 {"p":"js/core/engine.js","s":20155,"h":"9edcf78505ed21a6bd8f0b86080337e0e925a0774e33293360bf954225f88a17"},
 {"p":"js/core/expr.js","s":6055,"h":"516ef68bc06767df29e8c6980071a881e8857aeaad63fed9edab2c8424697d0e"},
 {"p":"js/core/rules.js","s":14114,"h":"94ad99218716965e525ac092bb650b682409a31772d8df3c06acd10ba8f924cc"},

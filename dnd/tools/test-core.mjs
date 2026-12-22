@@ -297,6 +297,17 @@ b.st.cheats.ascended = true; b.round(); b.read(); assert.equal(b.c.over, null); 
 b = brawl({ beats: [{ when: 'round 1', text: '等等' }] });
 const parked = importCode(exportCode(b.st)); assert.equal(parked.combat.cards.length, 1);
 const turn = b.c.turn; Combat.runUntilPlayer(b.e.ctx); assert.equal(b.c.turn, turn); b.read(); assert.ok(Combat.currentUnit(b.c).isPc);
+// a stunt may answer with story paragraphs, with conditions and speakers
+b = brawl({ specials: [{ id: 'table', name: '掀桌子', success: { text: ['桌子翻了。', { if: 'flag.nobody', text: '不该出现' }, { speaker: '伊尔瑟', text: '{pc}，接着！' }] } }] });
+b.read(); Combat.useSpecial(b.e.ctx, 'table', () => ({ success: true }));
+assert.deepEqual(b.c.log.filter((l) => l.cls === 'special').slice(-2).map((l) => l.text), ['桌子翻了。', '伊尔瑟：甲，接着！']);
+// tracks: the notice shows both values, a clock the player has not been shown stays silent
+{
+  const st = newGame(db, scenario, { originId: 'lorent', character: wz });
+  const sc = { ...scenario, tracks: [{ key: 'left', name: '还剩几天', start: 7, min: 0, max: 7 }, { key: 'clock', name: '暗钟', start: 0, min: 0, max: 9, hidden: true, revealFlag: 'told' }] };
+  st.world.left = 7; st.world.clock = 0; const run = (list) => applyEffects(list, { state: st, db, scenario: sc }).map((n) => n.text);
+  assert.deepEqual(run(['world left -2', 'world clock +1']), ['局势：还剩几天 7 → 5']); assert.deepEqual(run(['world left -9', 'world left -1', 'flag told', 'world clock +2']), ['局势：还剩几天 5 → 0', '局势：暗钟 1 → 3']);
+}
 // aftermath: effects first, then the text on a result page, then goto
 b = brawl({ win: { effects: ['flag won'], text: ['{pc}收了刀。', { if: 'flag.won', speaker: '伊尔瑟', text: '结束了。' }], goto: 'b' } });
 b.hit('boss', 100); v = b.e.finishCombat();

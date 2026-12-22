@@ -166,6 +166,8 @@ export const RECAP = {
     { if: 'flag.queen_saved', text: '王后的酒是他下的毒，他的兵把刀转过来对准了他。' },
   ],
   gd_h_04: [
+    { if: 'flag.gd_sahrek_told', text: '沙雷克来认罪，塞利姆是他奉贾希德的令捂死的，' },
+    '毗罗阇接了血爪家的旗，',
     '王子恨父亲不敢替王后出头，一剑扎进国王的肩膀，',
     { if: 'flag.gd_king_peeled', text: '你揭下国王的脸，让大家看见是他自己迎上去的。' },
     { if: 'flag.gd_king_spoke', text: '你叫国王当众认错，王子又转身护住了他。' },

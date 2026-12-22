@@ -629,7 +629,6 @@ export const SCENES = {
         if: 'flag.a3h_03_out && visited.a2l_09',
         speaker: '赫曼特森',
         text: '他旁边还坐着八千把刀。罗耶瓦沙帕尔刚丢，右翼今晚一走，雄流城明天就没了。我不敢动他。',
-        cls: 'blow',
       },
       { if: 'flag.a3h_03_out', speaker: '你', text: '那我呢？' },
       { if: 'flag.a3h_03_out', speaker: '赫曼特森', text: '许给他了。说好打完仗交人，他连打完仗都不肯等。' },

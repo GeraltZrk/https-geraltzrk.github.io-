@@ -56,7 +56,8 @@ export function fight(eng, rnd) {
       const t = pool.length ? pool[Math.floor(rnd() * pool.length)] : null;
       Combat.useAbility(eng.ctx, u, a.id, t ? t.uid : null);
     } else if (acts.items.length && roll > 0.95 && !c.acted) Combat.useItem(eng.ctx, acts.items[0].id, friends[0] && friends[0].uid);
-    if (!c.over && !c.acted && foes.length) { Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); while (!c.over && c.attacksLeft > 0 && Combat.living(c, 'enemy').length) Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); }
+    if (!c.over && !Combat.canAct(c)) { Combat.runUntilPlayer(eng.ctx, false); continue; }
+    if (!c.over && !c.acted && foes.length) { Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); while (!c.over && Combat.canAct(c) && c.attacksLeft > 0 && Combat.living(c, 'enemy').length) Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); }
     if (!c.over) { Combat.endTurn(eng.ctx); Combat.runUntilPlayer(eng.ctx, false); }
   }
   if (!c.over) throw new Error('soft-lock: combat did not finish in 400 player turns');

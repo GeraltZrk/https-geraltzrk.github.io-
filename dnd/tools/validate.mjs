@@ -174,15 +174,16 @@ export function validateScenario(sc, db) {
   }
 
   function checkFoes(where, list) {
-    for (const e of list || []) { if (!db.enemies[e.id]) E(where, `unknown enemy "${e.id}"`); if (e.n !== undefined && (e.n < 1 || e.n > 8)) E(where, 'enemy count 1..8'); }
+    for (const e of list || []) { if (!e || !db.enemies[e.id]) { E(where, `unknown enemy "${e && e.id}"`); continue; } if (e.n !== undefined && !(Number.isInteger(e.n) && e.n >= 1 && e.n <= 8)) E(where, 'enemy count 1..8'); }
   }
 
   function checkBeat(where, enc, b) {
+    if (!b || typeof b !== 'object') { E(where, 'a beat must be an object { when, … }'); return; }
     for (const k of Object.keys(b)) if (!BEAT_KEYS.includes(k)) E(where, `unknown field "${k}"`);
     const w = parseWhen(b.when);
     if (!w) E(where, `bad when "${b.when}" (use round N | foe N% | foe:<enemyId> N% | hero N% | foes N | ally down)`);
     else {
-      const all = [...(enc.enemies || []), ...enc.beats.flatMap((x) => (Array.isArray(x.summon) ? x.summon : []))];
+      const all = [...(enc.enemies || []), ...enc.beats.flatMap((x) => (x && Array.isArray(x.summon) ? x.summon : []))].filter(Boolean);
       if (w.id && !db.enemies[w.id]) E(where, `unknown enemy "${w.id}" in when "${b.when}"`);
       else if (w.id && !all.some((e) => e.id === w.id)) E(where, `when "${b.when}": this enemy is not in the fight`);
       if (w.kind === 'foes' && w.n >= all.reduce((s, e) => s + (e.n || 1), 0)) W(where, `when "${b.when}": there are never more than ${w.n} enemies`);
@@ -193,7 +194,11 @@ export function validateScenario(sc, db) {
     checkEffects(where, b.effects);
     if (b.summon !== undefined && !Array.isArray(b.summon)) E(where, 'summon must be a list [{ id, n }]');
     else checkFoes(where, b.summon);
-    for (const k of ['applyFoes', 'applyParty']) if (b[k] && !db.conditions[b[k].cond]) E(where, `${k}: unknown condition "${b[k].cond}"`);
+    for (const k of ['applyFoes', 'applyParty']) {
+      if (!b[k]) continue;
+      if (!db.conditions[b[k].cond]) E(where, `${k}: unknown condition "${b[k].cond}"`);
+      if (b[k].turns !== undefined && !(Number.isInteger(b[k].turns) && b[k].turns > 0)) E(where, `${k}: turns must be a whole number, got "${b[k].turns}"`);
+    }
     for (const k of ['dmgFoes', 'dmgParty', 'healFoe']) {
       if (b[k] === undefined) continue;
       try { rollDice(k === 'healFoe' ? b[k] : parseDamage(b[k], b.type).dice); } catch (e) { E(where, `${k}: "${b[k]}" is not dice (use '2d6' or '2d6 fire')`); }

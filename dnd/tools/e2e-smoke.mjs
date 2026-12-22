@@ -110,7 +110,12 @@ async function run(name, contextOpts) {
     if (await cont.count()) { if (!shots.result) { shots.result = true; await shot('14-result'); } await cont.first().click(); await page.waitForTimeout(100); continue; }
     const opts = page.locator('.options .opt:not([disabled])');
     const n = await opts.count();
-    if (n) { await opts.nth(steps % n).click(); await page.waitForTimeout(100); continue; }
+    if (n) {
+      await opts.nth(steps % n).click(); await page.waitForTimeout(100);
+      const top = await page.evaluate(() => { const e = document.querySelector('.event, .combat'); return e && !document.querySelector('.modal-wrap') ? e.getBoundingClientRect().top : 0; });
+      if (top < 0) errors.push(`the page after a choice opens ${Math.round(-top)} px below its top`);
+      continue;
+    }
     await page.waitForTimeout(150);
   }
   await shot('18-after');

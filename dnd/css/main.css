@@ -42,7 +42,8 @@ html[data-text="l"] { --fs: 19px; }
 html[data-text="xl"] { --fs: 21px; }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; max-width: 100%; overflow-x: hidden; }
+html, body { margin: 0; height: 100%; max-width: 100%; overscroll-behavior-y: none; }
+body { overflow-x: hidden; }   /* on html as well, body would become its own scroller and window.scrollTo (top of a new scene) would do nothing */
 /* flex/grid children must be allowed to shrink, or one wide scroller blows up the whole layout on phones */
 .page, .page *, .play, .play *, .modal-box * { min-width: 0; }
 body {
@@ -53,7 +54,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
 }
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spacing: .04em; }
@@ -399,7 +399,7 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 .clog .beat { font-family: var(--serif); color: #5a3a14; }
 .beat-wrap { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 560px); place-content: center; padding: 16px; background: rgba(5, 9, 11, .78); cursor: pointer; animation: fade .15s; }
 .beat-card { display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px - var(--safe-t) - var(--safe-b)); animation: rise .22s; }
-.beat-card .event-body { min-height: 0; overflow-y: auto; }
+.beat-card .event-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .beat-card .continue-row { padding-top: 2px; }
 
 /* ---------- ending ---------- */

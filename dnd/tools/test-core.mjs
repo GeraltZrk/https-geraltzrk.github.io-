@@ -6,6 +6,7 @@ import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProble
 import { applyEffects, parseEffect, levelUp } from '../js/core/effects.js';
 import { Engine } from '../js/core/engine.js';
 import * as Combat from '../js/core/combat.js';
+import { validateScenario } from './validate.mjs';
 
 R.setRng(R.seededRng(42));
 
@@ -262,6 +263,36 @@ for (const end of ['win', 'lose', 'fled']) {
   b = brawl({ beats: [{ when: 'foe 50%', text: '停手', end }, { when: 'foe 20%', text: '不该出现' }], lose: { goto: 'dead' }, fled: { goto: 'a' } });
   b.hit('boss', 90); assert.equal(b.c.over, end); assert.deepEqual(b.shown(), ['停手']);
 }
+// two ways to name the same enemy still go from high to low
+b = brawl({ beats: [{ when: 'foe:boss 30%', text: '30' }, { when: 'foe 60%', text: '60' }] });
+b.hit('boss', 80); assert.deepEqual(b.read(), ['60', '30']);
+// thresholds jumped over by the blow that ended the first phase do not play in the second
+b = brawl({ beats: [...steps3, { when: 'foe 0%', even_if_dead: true, text: '再起', healFoe: '40' }] });
+b.hit('boss', 100); assert.deepEqual(b.read(), ['再起']);
+b.hit('boss', 5); assert.deepEqual(b.read(), []);
+b.hit('boss', 15); assert.deepEqual(b.read(), ['25']);
+// a beat strikes down the one whose turn it is: hero and companion both stop, and nobody is left waiting
+b = brawl({ beats: [{ when: 'foe 90%', dmgParty: '1' }] });
+b.st.pc.hp = 1; b.hit('boss', 20); assert.equal(b.c.over, null); assert.equal(Combat.canAct(b.c), false);
+b = brawl({ beats: [{ when: 'foe 99%', dmgParty: '500' }] });
+b.st.cheats.immortal = true; Object.assign(b.st.companions.ilse, { cls: 'fighter', level: 12 });   // two or more strikes a turn
+for (let i = 0; i < 6 && !b.unit('ilse').down; i++) { Combat.endTurn(b.e.ctx); Combat.runUntilPlayer(b.e.ctx); }
+const fell = b.c.log.findIndex((l) => l.cls === 'down');
+assert.ok(fell > 0, 'she fell to the beat'); assert.ok(!b.c.log.slice(fell).some((l) => l.text.startsWith(b.unit('ilse').name + '用')), 'and struck no more');
+// healing effects in a beat get the fallen back on their feet
+b = brawl({ beats: [{ when: 'ally down', effects: ['heal 2d8'], text: '起来' }] });
+b.hurt('ilse', 99); assert.equal(b.unit('ilse').down, false); assert.ok(b.st.companions.ilse.hp > 0);
+// a full field, reinforcements in the middle of a companion's turn, and names beyond the eighth
+b = brawl({ enemies: [{ id: 'boss' }, { id: 'minion', n: 8 }], beats: [{ when: 'round 2', summon: [{ id: 'minion', n: 8 }] }] });
+b.round(); assert.equal(Combat.living(b.c, 'enemy').length, 17); assert.equal(new Set(Combat.unitsOf(b.c, 'enemy').map((u) => u.name)).size, 17);
+b.round(); assert.equal(b.c.round, 3);
+// a queued beat after one that ends the fight; invincible and ascended heroes
+b = brawl({ beats: [{ when: 'foe 50%', text: '走', end: 'fled' }, { when: 'foe 50%', text: '不该出现', summon: [{ id: 'minion' }] }], lose: { text: '退了。', goto: 'dead' } });
+b.hit('boss', 60); assert.deepEqual(b.read(), ['走']); assert.equal(b.e.finishCombat().paragraphs[0].text, '退了。', 'fled falls back to lose');
+b = brawl({ beats: [{ when: 'round 2', dmgParty: '500', applyParty: { cond: 'poisoned', turns: 2 }, text: '崩塌' }, { when: 'hero 50%', text: '不该出现' }] });
+b.st.cheats.god = true; b.round(); assert.deepEqual(b.read(), ['崩塌']); assert.equal(b.st.pc.hp, b.st.pc.maxHp); assert.equal(b.unit('pc').conds.length, 0);
+b = brawl({ beats: [{ when: 'round 2', dmgParty: '500', text: '崩塌' }] });
+b.st.cheats.ascended = true; b.round(); b.read(); assert.equal(b.c.over, null); assert.equal(b.st.pc.hp, b.st.pc.maxHp);
 // the fight waits while a card is on screen, also across a save
 b = brawl({ beats: [{ when: 'round 1', text: '等等' }] });
 const parked = importCode(exportCode(b.st)); assert.equal(parked.combat.cards.length, 1);
@@ -274,6 +305,20 @@ assert.equal(new Engine(bdb, b.e.scenario, importCode(exportCode(b.st))).start()
 v = b.e.proceed(); assert.equal(v.id, 'b');
 b = brawl({ beats: [{ when: 'round 1', end: 'fled' }], lose: { text: '你退了回去。', goto: 'dead' } });
 v = b.e.finishCombat(); assert.equal(v.type, 'result'); assert.equal(b.e.proceed().type, 'ending');
+// the validator reports mistakes in the new fields instead of crashing on them
+const wrong = (enc, re) => { const sc = { ...scenario, scenes: { ...scenario.scenes, brawl: { id: 'brawl', text: ['开打。'], combat: { enemies: [{ id: 'goblin' }], win: 'b', ...enc } } } }; const r = validateScenario(sc, db); assert.ok(r.errors.some((x) => re.test(x)), `${re}: ${r.errors}`); };
+wrong({ beats: [null] }, /must be an object/);
+wrong({ beats: [{ when: 'foe 50', text: '一' }] }, /bad when/);
+wrong({ beats: [{ when: 'foe:nobody 50%', text: '一' }] }, /unknown enemy "nobody"/);
+wrong({ beats: [{ when: 'round 2', summon: [null] }] }, /unknown enemy/);
+wrong({ beats: [{ when: 'round 2', summon: [{ id: 'goblin', n: '两' }] }] }, /enemy count/);
+wrong({ beats: [{ when: 'round 2', applyFoes: { cond: 'nothing' } }] }, /unknown condition "nothing"/);
+wrong({ beats: [{ when: 'round 2', applyFoes: { cond: 'burning', turns: '两' } }] }, /turns/);
+wrong({ beats: [{ when: 'round 2', effects: ['flg x'] }] }, /unknown effect/);
+wrong({ lose: { text: '输了。' } }, /lose needs goto/);
+// the chapter card belongs to the first arrival, not to every return to a hub after a choice
+const hub = new Engine(db, { ...scenario, scenes: { ...scenario.scenes, hub: { id: 'hub', chapter: '第一幕 · 桥', text: ['桥。'], choices: [{ text: '看看', result: '水很急。' }] } } }, newGame(db, scenario, { originId: 'lorent', character: wz }));
+assert.equal(hub.enter('hub').chapterOpens, true); hub.choose(0); assert.equal(hub.proceed().chapterOpens, false); assert.equal(hub.enter('hub').chapterOpens, false);
 
 // --- saves from before a campaign was rewritten
 const old = importCode(exportCode(newGame(db, scenario, { originId: 'lorent', character: wz })));
@@ -284,6 +329,12 @@ delete old.rev; assert.equal(saveProblem(old, scenario), null, 'saves without re
 old.scene = 'gone'; assert.equal(saveProblem(old, scenario), 'scene');
 old.pc.level = 9; old.pc.learned.push('fireball');
 assert.equal(heroOf(old).level, 5, 'the hero as first created'); assert.deepEqual(heroOf(old).learned, []);
+// a fight or a result page in the save may lead to a scene that is gone
+b = brawl({ win: { text: '赢了。', goto: 'b' } });
+const lost = { ...b.e.scenario, scenes: { ...b.e.scenario.scenes } }; delete lost.scenes.b;
+assert.equal(saveProblem(b.st, b.e.scenario), null); assert.equal(saveProblem(b.st, lost), 'scene');
+b.hit('boss', 100); b.e.finishCombat(); assert.equal(saveProblem(b.st, lost), 'scene');
+assert.ok(buildCharacter(db, { ...heroOf(old), equip: { weapon: 'no_such_item' } }).equip.weapon in db.items, 'lost gear is replaced by the starting gear');
 delete old.hero; const reborn = buildCharacter(db, heroOf(old));
 assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepEqual(reborn.abil, wz.abil); assert.equal(reborn.equip.weapon, 'staff');
 console.log('ALL CORE TESTS PASSED');

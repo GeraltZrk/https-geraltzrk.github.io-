@@ -113,7 +113,7 @@ export class Engine {
     if (st.phase === 'combat' && st.combat) return { type: 'combat', combat: st.combat };
     const sc = this.scene();
     const base = {
-      id: sc.id, title: sc.title ? this.interpolate(sc.title) : null, chapter: sc.chapter || null, chapterOpens: !!sc.chapter && st.visited[sc.id] === 1, art: sc.art || null,
+      id: sc.id, title: sc.title ? this.interpolate(sc.title) : null, chapter: sc.chapter || null, chapterOpens: !!sc.chapter && st.visited[sc.id] === 1 && !Object.keys(st.picked).some((k) => k.startsWith(sc.id + '#')), art: sc.art || null,
       date: st.date, location: st.location, notes: st.notes || [],
     };
     if (st.phase === 'result' && st.pending) {

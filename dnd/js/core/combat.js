@@ -260,6 +260,13 @@ function addCond(ctx, target, spec, src) {
   return true;
 }
 
+function standUp(ctx, u) {
+  const sheet = sheetOf(ctx.state, u);
+  u.down = false; delete u.low;
+  if (sheet) sheet.down = false;
+  logLine(ctx.state.combat, `${u.name}重新站了起来。`, 'heal');
+}
+
 function healUnit(ctx, u, amount, sourceName) {
   const c = ctx.state.combat;
   const sheet = sheetOf(ctx.state, u);
@@ -267,7 +274,7 @@ function healUnit(ctx, u, amount, sourceName) {
   const max = getMaxHp(ctx, u);
   const before = tgt.hp;
   tgt.hp = Math.min(max, Math.max(0, tgt.hp) + amount);
-  if (u.down && tgt.hp > 0) { u.down = false; delete u.low; if (sheet) sheet.down = false; logLine(c, `${u.name}重新站了起来。`, 'heal'); }
+  if (u.down && tgt.hp > 0) standUp(ctx, u);
   if (tgt.hp > before) logLine(c, `${u.name}恢复 ${tgt.hp - before} 点生命${sourceName ? `（${sourceName}）` : ''}。`, 'heal');
   const actor = currentUnit(c);
   if (actor && tgt.hp > before) bump(c, actor.uid, 'healed', tgt.hp - before);
@@ -366,7 +373,8 @@ function runBeats(ctx) {
   while (!c.over) {
     const due = beats.filter((x) => !c.beatsDone[x.i] && beatDue(ctx, x.b, x.w));
     if (!due.length) return;
-    const same = due.filter((x) => x.w.kind === due[0].w.kind && x.w.id === due[0].w.id);
+    const whose = (w) => w.kind + (w.kind === 'foe' ? w.id || firstFoe(c).defId : '');   // 'foe 60%' and 'foe:boss 30%' may be the same enemy
+    const same = due.filter((x) => whose(x.w) === whose(due[0].w));
     const next = same.reduce((a, x) => ((x.w.kind === 'round' ? x.w.n < a.w.n : x.w.n > a.w.n) ? x : a));
     c.beatsDone[next.i] = true;
     if (next.w.kind === 'ally') c.alliesFallen -= 1;
@@ -378,11 +386,15 @@ function playBeat(ctx, b) {
   const { state } = ctx;
   const c = state.combat;
   c.notes = [...(c.notes || []), ...applyEffects(b.effects, ctx)];
+  for (const u of unitsOf(c, 'ally')) if (u.down && u.sheet && getHp(ctx, u) > 0) standUp(ctx, u);   // 'heal', 'hp full' and 'rest' reach the fallen too
   tell(ctx, b.text, 'beat', true);
   if (b.healFoe) {
     const foe = firstFoe(c);
-    if (foe.dead && b.even_if_dead) { foe.dead = false; delete foe.low; state.stats.kills -= 1; }   // he gets up again: second phase
+    const back = foe.dead && b.even_if_dead;   // he gets up again: second phase
+    if (back) { foe.dead = false; delete foe.low; state.stats.kills -= 1; }
     if (alive(foe)) healUnit(ctx, foe, R.rollDice(b.healFoe).total, null);
+    // thresholds the killing blow jumped over belong to the first phase: they must not play now
+    if (back) c.enc.beats.forEach((x, i) => { const w = parseWhen(x.when); if (w && w.kind === 'foe' && (!w.id || w.id === foe.defId) && w.n * foe.maxHp >= foe.hp * 100) c.beatsDone[i] = true; });
   }
   for (const [key, side] of [['dmgFoes', 'enemy'], ['dmgParty', 'ally']]) {
     if (!b[key]) continue;
@@ -394,6 +406,9 @@ function playBeat(ctx, b) {
   if (b.applyParty) for (const u of living(c, 'ally')) addCond(ctx, u, b.applyParty, null);
   if (b.end) finish(ctx, b.end);
 }
+
+/** False when the unit whose turn it is has just been struck down (by a beat, or by a stunt gone wrong): it may not act on. */
+export function canAct(c) { return alive(currentUnit(c)); }
 
 /** The player has read the card on screen. The fight stands still until the last card is put away. */
 export function dismissCard(ctx, manualCompanions = false) {
@@ -900,7 +915,7 @@ function companionAct(ctx, u) {
   else if (qBuff && c.round <= 3) useAbility(ctx, u, qBuff.id, u.uid);
   else if (qHit) useAbility(ctx, u, qHit.id, lowFoe().uid);
   else if (qHide) useAbility(ctx, u, qHide.id, u.uid);
-  if (c.over) return;
+  if (c.over || !alive(u)) return;   // a beat may have ended the fight or struck her down
 
   const mainAction = () => {
     foes = living(c, 'enemy');
@@ -923,7 +938,7 @@ function companionAct(ctx, u) {
     if (paid.length && bigFight && R.rand() < 0.75 && estimate(ctx, u, paid[0], foes) > Math.max(weaponEst, bestFree ? estimate(ctx, u, bestFree, foes) : 0)) { useAbility(ctx, u, paid[0].id, lowFoe().uid); return; }
     if (bestFree) { useAbility(ctx, u, bestFree.id, lowFoe().uid); return; }
     c.acted = true; c.attacksLeft = 1 + (pas.extraAttack || 0);
-    while (c.attacksLeft > 0 && !c.over) {
+    while (c.attacksLeft > 0 && !c.over && alive(u)) {
       const t = lowFoe();
       if (!t) break;
       c.attacksLeft -= 1;
@@ -932,9 +947,9 @@ function companionAct(ctx, u) {
     }
   };
   mainAction();
-  if (c.over) return;
+  if (c.over || !alive(u)) return;
   // action surge and the like: a second main action
-  if (qSurge && canAfford(ctx, u, qSurge).ok && c.acted) { useAbility(ctx, u, qSurge.id, u.uid); if (!c.over && !c.acted) mainAction(); }
+  if (qSurge && canAfford(ctx, u, qSurge).ok && c.acted) { useAbility(ctx, u, qSurge.id, u.uid); if (!c.over && !c.acted && alive(u)) mainAction(); }
 }
 
 /**
@@ -972,4 +987,4 @@ export function autoResolve(ctx, maxRounds = 40) {
 
 /** Cheat helpers */
 export function cheatWin(ctx) { const c = ctx.state.combat; if (!c || c.over) return; for (const u of living(c, 'enemy')) { u.hp = 0; u.dead = true; } logLine(c, '（作弊）敌人全数倒下。', 'cheat'); finish(ctx, 'win'); }
-export function cheatHealAll(ctx) { const c = ctx.state.combat; for (const ch of partySheets(ctx.state)) { ch.hp = ch.maxHp; ch.down = false; } if (c) for (const u of unitsOf(c, 'ally')) { u.down = false; if (!u.sheet) u.hp = u.maxHp; } }
+export function cheatHealAll(ctx) { const c = ctx.state.combat; for (const ch of partySheets(ctx.state)) { ch.hp = ch.maxHp; ch.down = false; } if (c) for (const u of unitsOf(c, 'ally')) { u.down = false; delete u.low; if (!u.sheet) u.hp = u.maxHp; } }

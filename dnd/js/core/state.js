@@ -39,7 +39,8 @@ export function buildCharacter(db, spec) {
   if (!spec.abilFinal) for (const a of Object.keys(bonus)) abil[a] += bonus[a];
   const bg = db.backgrounds && db.backgrounds[spec.background];
   const profs = new Set([...(spec.profs || []), ...((bg && bg.profs) || []), ...((race && race.profs) || []), ...((sr && sr.profs) || [])]);
-  const equip = Object.assign({ weapon: null, offhand: null, armor: null, trinket: null }, spec.equip || cls.startEquip || {});
+  const own = spec.equip && Object.values(spec.equip).every((id) => !id || db.items[id]);   // a hero from an old save may own things that no longer exist
+  const equip = Object.assign({ weapon: null, offhand: null, armor: null, trinket: null }, (own ? spec.equip : cls.startEquip) || {});
   const ch = {
     name: spec.name || '无名氏', gender: spec.gender || 'm', race: spec.race, subrace: spec.subrace || (race.subraces && race.subraces[0] && race.subraces[0].id) || null,
     cls: spec.cls, subclass: spec.subclass || null, background: spec.background || null, portrait: spec.portrait || null,
@@ -104,8 +105,10 @@ export function heroOf(state) {
 /** Can this save go on in the campaign as it is now? Returns 'rev' (campaign rewritten), 'scene' (its scene is gone) or null (fine). */
 export function saveProblem(state, scenario) {
   if ((state.rev || 0) !== (scenario.rev || 0)) return 'rev';
-  const goto = state.phase === 'result' && state.pending && state.pending.goto;
-  return !scenario.scenes[state.scene] || (goto && !scenario.scenes[goto]) ? 'scene' : null;
+  const pending = (state.phase === 'result' && state.pending) || {};
+  const fight = (state.phase === 'combat' && state.combat && state.combat.enc) || pending.combat || {};   // the encounter is stored in the save, with its exits
+  const ahead = [state.scene, pending.goto, ...['win', 'lose', 'fled'].map((k) => fight[k] && (fight[k].goto || (typeof fight[k] === 'string' && fight[k])))];
+  return !scenario.scenes[state.scene] || ahead.some((id) => id && !scenario.scenes[id]) ? 'scene' : null;
 }
 
 export function newGame(db, scenario, { originId, factionId, character, difficulty = 'normal', cheats = null }) {

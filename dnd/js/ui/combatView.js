@@ -14,7 +14,7 @@ function afterAction(app) {
   if (c && !c.over) {
     const acts = Combat.availableActions(ctxOf(app));
     const quickLeft = acts.abilities.some((a) => a.quick && !a.disabled);
-    if (c.acted && (c.attacksLeft || 0) <= 0 && !quickLeft) endTurn(app, true);
+    if (!Combat.canAct(c) || (c.acted && (c.attacksLeft || 0) <= 0 && !quickLeft)) endTurn(app, true);
   }
   ui.pending = null;
   app.refresh();
@@ -155,7 +155,7 @@ function beatCard(app, card) {
   const eng = app.engine;
   const shown = Date.now();
   const next = (e) => {
-    if (!e.target.closest('.btn') && Date.now() - shown < 500) return;   // the tail of a double tap on "攻击" must not skip the scene
+    if (Date.now() - shown < (e.target.closest('.btn') ? 250 : 500)) return;   // the tail of a double tap (on 攻击, or on the 继续 of the card before) must not skip the scene
     Combat.dismissCard(eng.ctx, eng.manualCompanions);
     app.refresh();
   };

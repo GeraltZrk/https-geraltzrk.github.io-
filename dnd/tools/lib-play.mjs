@@ -64,6 +64,9 @@ export function fight(eng, rnd) {
   return c.over;
 }
 
+const RAW = /[{}]|\[object |undefined|NaN/;   // what a player must never read
+const words = (o) => (Array.isArray(o) ? o.flatMap(words) : o && typeof o === 'object' ? Object.values(o).flatMap(words) : typeof o === 'string' ? [o] : []);
+
 export function playOnce(db, sc, origin, faction, seed, opts = {}) {
   const rnd = R.seededRng(seed);
   R.setRng(rnd);
@@ -77,6 +80,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
   const out = { origin: origin.id, faction: faction ? faction.id : null, cls: ch.cls, race: ch.race, seed, steps: 0, ending: null, problem: null, visited: null, fights: 0, losses: 0, trace: [] };
   const fought = {};
   const tell = opts.tell || (() => {});   // tools/transcript.mjs writes down what the player sees
+  const look = (where, ...shown) => { if (out.raw) return; const t = words(shown).find((x) => RAW.test(x)); if (t) out.raw = `raw code on the page at ${where}: ${t.slice(0, 90)}`; };
   tell('start', { state, ch, origin, faction });
   try {
     let v = eng.start();
@@ -85,8 +89,15 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       const st = eng.state;
       autoLevel(st, db, rnd);
       if (opts.trace) out.trace.push(`${st.scene} [${v.type}]`);
-      if (v.type !== 'combat') tell('view', v, st);
-      if (v.type === 'ending') { out.ending = v.ending; if (!opts.noEpilogue) tell('epilogue', eng.epilogue()); break; }
+      if (v.type !== 'combat') { tell('view', v, st); look(st.scene, v.title, v.paragraphs, v.answer && v.answer.paragraphs, (v.choices || []).map((c) => [c.text, c.disabled]), (v.notes || []).map((n) => n.text)); }
+      if (v.type === 'ending') {
+        out.ending = v.ending;
+        const after = eng.epilogue();
+        look(`the ending ${v.ending}`, after.title, after.subtitle, after.paragraphs, after.slides.map((s) => [s.title, s.paragraphs]));
+        look('the story so far', eng.recap());
+        if (!opts.noEpilogue) tell('epilogue', after);
+        break;
+      }
       if (v.type === 'gameover') { out.losses++; if (!eng.undo()) { out.problem = `gameover at ${st.scene} with no undo`; break; } eng.state.cheats.god = true; v = eng.view(); continue; }
       if (v.type === 'combat') {
         out.fights++;
@@ -95,6 +106,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
         const res = fight(eng, rnd);
         if (res === 'lose') out.losses++;
         tell('fight', { enc: st.combat.enc, log: st.combat.log, result: res, round: st.combat.round });
+        look(`the fight in ${st.scene}`, st.combat.log.map((l) => l.text));
         v = eng.finishCombat();
         if (v.type === 'result' && !st.pending.goto && !st.pendingEnding) { out.problem = `soft-lock: the text after the fight (${res}) at scene ${st.scene} has no goto`; break; }
         continue;
@@ -114,6 +126,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       if (opts.trace) out.trace.push(`    > ${pick.tag ? '[' + pick.tag + '] ' : ''}${pick.text}`);
       v = eng.choose(pick.i);
     }
+    if (out.raw && !out.problem) out.problem = out.raw;
     if (!out.ending && !out.problem) out.problem = `no ending after ${STEP_LIMIT} steps (last scene ${eng.state.scene})`;
     out.godSeen = !!eng.state.cheats.ascended;
     out.visited = Object.keys(eng.state.visited);

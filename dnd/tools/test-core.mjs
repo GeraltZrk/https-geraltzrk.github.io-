@@ -331,6 +331,15 @@ wrong({ lose: { text: '输了。' } }, /lose needs goto/);
 const hub = new Engine(db, { ...scenario, scenes: { ...scenario.scenes, hub: { id: 'hub', chapter: '第一幕 · 桥', text: ['桥。'], choices: [{ text: '看看', result: '水很急。' }] } } }, newGame(db, scenario, { originId: 'lorent', character: wz }));
 assert.equal(hub.enter('hub').chapterOpens, true); hub.choose(0); assert.equal(hub.proceed().chapterOpens, false); assert.equal(hub.enter('hub').chapterOpens, false);
 
+// --- a page announces only the codex entries it speaks of, and tokens may stand inside a condition
+{
+  const sc = { ...scenario, codex: { tower: { title: '白塔', text: ['…'] }, king: { title: '受慑者卡斯坦五十三世', text: ['…'] }, tide: { title: '绿潮', text: ['…'] } },
+    scenes: { ...scenario.scenes, c1: { id: 'c1', first: ['codex tower', 'codex king', 'codex tide', 'gold +5'], text: ['卡斯坦五十三世抬起头。', { speaker: '他', text: '{?flag.met:{pc}，{ta}又来了，{?flag.twice:第三次|第二次}。|你是谁？}' }], choices: [{ text: '走', goto: 'b' }] } } };
+  const e = new Engine(db, sc, newGame(db, sc, { originId: 'lorent', character: buildCharacter(db, { name: '甲', cls: 'fighter', race: 'human', abil: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 } }) }));
+  let v = e.enter('c1'); assert.deepEqual(v.notes.map((n) => n.id || n.kind), ['king', 'good']); assert.ok(e.state.codex.tower && e.state.codex.tide, 'the others are filed all the same');
+  assert.equal(v.paragraphs[1].text, '你是谁？'); e.state.flags.met = true; assert.match(e.view().paragraphs[1].text, /^[^{}|]+，[他她]又来了，第二次。$/); e.state.flags.twice = true; assert.match(e.view().paragraphs[1].text, /第三次。$/);
+}
+
 // --- staying in a scene: the answer and the options that are left share one page, and nothing is told twice
 {
   const sc = { ...scenario, scenes: {

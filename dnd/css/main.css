@@ -123,6 +123,8 @@ p { margin: 0 0 .9em; }
 .chip.gold { background: #6d5320; color: #f6e7b8; border-color: var(--gold); }
 .chip.good { background: #dcebc9; color: #2f5320; border-color: #8fb46e; }
 .chip.bad { background: #f0cfc7; color: #7c2218; border-color: #c98274; }
+.chip.codex[type="button"] { font: inherit; font-size: 12.500px; line-height: 1.7; padding: .3em .7em; cursor: pointer; }
+.chip.codex[type="button"]:active { filter: brightness(.93); }
 .chip.world { background: #d4dfee; color: #1f3c5e; border-color: #7fa0c9; }
 .chip.item, .chip.codex, .chip.quest { background: #efe1b6; color: #5a4310; border-color: #c2a251; }
 .chip.xp, .chip.level { background: #e3d3ee; color: #4b2d6b; border-color: #a78bc4; }

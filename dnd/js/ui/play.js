@@ -4,7 +4,7 @@ import { paint, paintPortrait, setBackdrop, sceneArt } from './art.js';
 import * as R from '../core/rules.js';
 import { divineTitle } from '../core/state.js';
 import { renderCombat } from './combatView.js';
-import { openPanel } from './panels.js';
+import { openPanel, openCodexEntry } from './panels.js';
 import { openSystem } from './system.js';
 import { openCheats } from './cheats.js';
 import { openLevelUp } from './levelup.js';
@@ -38,9 +38,12 @@ function topbar(app) {
     st.cheats.debug ? h('span', { class: 'muted small' }, st.scene) : null);
 }
 
-function notesRow(notes) {
+function notesRow(app, notes) {
   if (!notes || !notes.length) return null;
-  return h('div', { class: 'notes' }, notes.map((n) => h('span', { class: 'chip ' + (n.kind || 'info') }, n.text)));
+  const all = Object.assign({}, app.db.codex, app.scenario.codex);
+  return h('div', { class: 'notes' }, notes.map((n) => (n.kind === 'codex' && all[n.id]
+    ? h('button', { type: 'button', class: 'chip codex', title: '看这一条图鉴', onclick: () => openCodexEntry(app, all[n.id]) }, icon('book', 13), `${n.title} ›`)
+    : h('span', { class: 'chip ' + (n.kind || 'info') }, n.text))));
 }
 
 export function paragraphNodes(paragraphs) {
@@ -133,7 +136,7 @@ function eventView(app, view) {
   if (told && told.roll) body.appendChild(rollBox(told.roll));
   if (view.answer) for (const n of paragraphNodes(view.answer.paragraphs)) body.appendChild(n);
   for (const n of paragraphNodes(view.paragraphs)) body.appendChild(n);
-  const notes = notesRow(view.notes);
+  const notes = notesRow(app, view.notes);
   if (notes) body.appendChild(notes);
   if (st.pc.pendingLevels > 0) {
     body.appendChild(h('div', { class: 'notes' }, button('升级！', () => openLevelUp(app), { class: 'primary small', icon: 'star' })));

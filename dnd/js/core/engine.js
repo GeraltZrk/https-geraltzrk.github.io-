@@ -15,6 +15,14 @@ function mark(p) {
   return (n >>> 0).toString(36);
 }
 
+/** Does a text speak of a codex entry? Half of the title in one piece is enough: 受慑者卡斯坦五十三世 is meant by 卡斯坦五十三世. */
+const speaksOf = (text, title) => {
+  const t = title.replace(/（.*?）/g, '');
+  const need = Math.min(t.length, Math.max(2, Math.ceil(t.length / 2)));
+  for (let i = 0; i + need <= t.length; i++) if (text.includes(t.slice(i, i + need))) return true;
+  return false;
+};
+
 export class Engine {
   constructor(db, scenario, state) {
     this.db = db;
@@ -43,16 +51,19 @@ export class Engine {
     const race = this.db.races[pc.race];
     const cls = this.db.classes[pc.cls];
     const origin = (this.scenario.origins || []).find((o) => o.id === st.origin);
-    return String(text)
-      .replace(/\{\?([^:{}]+):([^|{}]*)(?:\|([^{}]*))?\}/g, (m, cond, a, b) => (this.test(cond.trim()) ? a : (b || '')))
+    const own = (s) => () => String(s).replace(/[{}|]/g, '');   // names are typed in by the player
+    let s = String(text)
       .replace(/\{m:([^|{}]*)\|f:([^{}]*)\}/g, (m, a, b) => (pc.gender === 'f' ? b : a))
-      .replace(/\{pc\}/g, pc.name)
-      .replace(/\{god\}/g, divineTitle(st))
+      .replace(/\{pc\}/g, own(pc.name))
+      .replace(/\{god\}/g, own(divineTitle(st)))
       .replace(/\{ta\}/g, pc.gender === 'f' ? '她' : '他')
-      .replace(/\{race\}/g, race ? race.name : pc.race)
-      .replace(/\{cls\}/g, cls ? cls.name : pc.cls)
-      .replace(/\{origin\}/g, origin ? origin.name : '')
-      .replace(/\{nation\}/g, origin ? (origin.nationName || origin.name) : '');
+      .replace(/\{race\}/g, own(race ? race.name : pc.race))
+      .replace(/\{cls\}/g, own(cls ? cls.name : pc.cls))
+      .replace(/\{origin\}/g, own(origin ? origin.name : ''))
+      .replace(/\{nation\}/g, own(origin ? (origin.nationName || origin.name) : ''));
+    // conditions from the inside out: they may hold a name, a pronoun or another condition
+    for (let was = ''; s !== was && s.includes('{?');) { was = s; s = s.replace(/\{\?([^:{}]+):([^|{}]*)(?:\|([^{}]*))?\}/g, (m, cond, a, b) => (this.test(cond.trim()) ? a : (b || ''))); }
+    return s;
   }
 
   paragraphs(list) {
@@ -134,7 +145,17 @@ export class Engine {
     return out;
   }
 
+  /** What stands on the page now. It announces only the codex entries it speaks of, the others are filed without a word. */
   view() {
+    const v = this.page();
+    if (v.notes && v.notes.some((n) => n.kind === 'codex' && n.title)) {
+      const said = [...(v.paragraphs || []), ...(v.earlier || []), ...((v.answer && v.answer.paragraphs) || [])].map((p) => `${p.speaker || ''} ${p.text}`).concat(v.title || '', (v.choices || []).map((c) => c.text)).join(' ');
+      v.notes = v.notes.filter((n) => n.kind !== 'codex' || !n.title || speaksOf(said, n.title));
+    }
+    return v;
+  }
+
+  page() {
     const st = this.state;
     if (st.phase === 'combat' && st.combat) return { type: 'combat', combat: st.combat };
     const sc = this.scene();

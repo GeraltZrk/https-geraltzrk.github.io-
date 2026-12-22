@@ -162,7 +162,7 @@ export function applyEffects(list, ctx) {
         }
         break;
       }
-      case 'codex': if (!state.codex[args[0]]) { state.codex[args[0]] = true; const e = scenario.codex && scenario.codex[args[0]] || (db.codex && db.codex[args[0]]); if (e) notes.push({ kind: 'codex', text: `图鉴更新：${e.title}` }); } break;
+      case 'codex': if (!state.codex[args[0]]) { state.codex[args[0]] = true; const e = scenario.codex && scenario.codex[args[0]] || (db.codex && db.codex[args[0]]); if (e) notes.push({ kind: 'codex', id: args[0], title: e.title, text: `图鉴更新：${e.title}` }); } break;
       case 'quest': {
         const id = args[0];
         const q = state.quests[id] || (state.quests[id] = { stage: 0, done: false, failed: false });

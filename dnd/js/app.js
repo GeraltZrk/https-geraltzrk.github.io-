@@ -8,6 +8,9 @@ import { setBackdrop } from './ui/art.js';
 import { renderTitle } from './ui/title.js';
 import { renderNewGame } from './ui/newgame.js';
 import { renderPlay } from './ui/play.js';
+import { loadWithRetry } from './ui/loading.js';
+import { register } from './offline/client.js';
+import { storageOk } from './offline/transfer.js';
 
 export class App {
   constructor(root) {
@@ -21,6 +24,7 @@ export class App {
     this.screen = 'title';
     this.params = {};
     this.loaded = {};
+    this.storageOk = storageOk();
     this.applySettings();
     window.addEventListener('keydown', (e) => this.onKey(e));
   }
@@ -60,7 +64,7 @@ export class App {
     if (this.loaded[id]) return this.loaded[id];
     const entry = this.scenarios.find((s) => s.id === id);
     if (!entry) throw new Error('未知剧本 ' + id);
-    const mod = await entry.load();
+    const mod = await loadWithRetry(entry.title, entry.load);
     const scenario = mod.default || mod.scenario;
     mergeScenarioData(this.db, scenario);
     this.loaded[id] = scenario;
@@ -75,6 +79,7 @@ export class App {
     this.engine.start();
     this.autosave();
     this.show('play');
+    if (!this.storageOk) toast('这个浏览器不保存进度，离开前记得在“系统”里带走存档', 'bad', 6000);
   }
 
   attach(scenario, state) {
@@ -97,6 +102,7 @@ export class App {
       this.show('play');
       return true;
     } catch (e) {
+      if (e.quiet) return false;
       console.error(e);
       toast('读取失败：' + e.message, 'bad');
       return false;
@@ -154,9 +160,7 @@ export function boot() {
   window.__app = app;
   setBackdrop('title');
   app.show('title');
-  // Offline cache. Sandboxed frames (embedded previews, the standalone build) refuse service workers, sometimes by throwing.
-  try {
-    if (!window.__NO_SW && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
-  } catch (e) { /* no offline cache here */ }
+  // Offline cache: https, or this computer itself while testing. Copies that cannot have one say so in the panel.
+  register();
   return app;
 }

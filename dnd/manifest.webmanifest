@@ -1,8 +1,7 @@
 {
-  "id": "./",
   "name": "安本纳尔：命运之骰",
   "short_name": "命运之骰",
-  "description": "以安本纳尔世界为舞台的同人跑团模拟器。三个时代，三场改变哈兰命运的战役。",
+  "description": "以安本纳尔世界为舞台的同人跑团游戏。十二个时代，十二场战役，装好以后断网也能玩。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -11,7 +10,8 @@
   "background_color": "#0c1418",
   "theme_color": "#0c1418",
   "icons": [
-    { "src": "./assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/ui/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

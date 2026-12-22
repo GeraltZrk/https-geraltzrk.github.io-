@@ -23,11 +23,12 @@
 
 - 线上：仓库的 GitHub Pages 地址后面加 `/dnd/`。
 - 本地：在这个目录里起一个静态服务器，比如 `python3 -m http.server 8765`，然后开 `http://localhost:8765/`。直接双击 `index.html` 不行，浏览器不让本地文件加载模块。
-- 手机：用浏览器打开后“添加到主屏幕”，之后像 App 一样全屏打开，离线也能玩。
+- 手机断网玩：把网页添加到主屏幕，从图标打开，在标题画面点“离线游玩”下载离线包。详细步骤见 `docs/OFFLINE.md`。
 
-- 不想起服务器：`node tools/build-standalone.mjs <输出目录>` 会打出一个单独的文件夹，里面的 `index.html` 双击就能玩（所有代码合进一个文件，头像打成一个包）。加 `--artifact` 则打成可以发布到 claude.ai 的页面。
+- 不想起服务器：`node tools/build-standalone.mjs <输出目录>` 打出一个文件夹，里面的 `index.html` 双击就能玩。加 `--single` 只打出一个 `anbennar-dnd.html`，所有内容都在里面。加 `--artifact` 打成可以发布到 claude.ai 的页面。
+- 发布新版本之前要运行 `node tools/build-offline.mjs`，不然离线包会对不上。
 
-存档在浏览器本地，共有自动档和手动档位。换设备的话，在“系统 → 存档”里导出一串存档码，到另一台设备上导入。
+存档在浏览器本地，共有自动档和手动档位。换设备的话，用“存档搬家”把全部存档存成文件或复制成一串文字，到另一台设备上导入。
 
 ## 作弊
 
@@ -45,8 +46,10 @@
 
 ```
 index.html, css/, sw.js     页面、样式、离线缓存
+offline-manifest.json       离线包的文件清单，由工具生成
 js/core/                    规则、状态、条件与效果、剧情引擎、战斗
 js/ui/                      各个界面
+js/offline/                 离线包和存档搬家
 js/data/                    职业、种族、法术、物品、怪物
 js/data/scenarios/<id>/     剧本：BIBLE.md 是设定和场景表，其余是场景数据
 assets/                     从模组仓库导出的载入图、事件插画、头像、国旗
@@ -60,5 +63,7 @@ tools/                      校验、自动试玩、美术导出脚本
 node tools/test-core.mjs          # 规则和引擎的单元测试
 node tools/validate.mjs           # 检查所有剧本的引用、条件、效果和文风
 node tools/autoplay.mjs s1444     # 随机走完整个剧本若干遍，找死路
+node tools/build-offline.mjs      # 发布前生成离线包的文件清单
+node tools/test-offline.mjs       # 离线包、存档搬家、单文件版和页面版的浏览器测试
 node tools/e2e-smoke.mjs <地址> <截图目录> <剧本序号0-2> <步数>   # 用浏览器在桌面和手机尺寸各走一遍
 ```

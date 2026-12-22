@@ -40,7 +40,7 @@ function stepScenario(app, p, go) {
   for (const s of app.scenarios) {
     const card = h('button', { class: 'frame card' + (p.scenarioId === s.id ? ' sel' : ''), type: 'button', onclick: async () => {
       try { await app.loadScenario(s.id); setBackdrop(s.art); go(1, { scenarioId: s.id, originId: null, factionId: null, premadeId: null, custom: blankCustom() }); }
-      catch (e) { console.error(e); toast('剧本载入失败：' + e.message, 'bad'); }
+      catch (e) { if (e.quiet) return; console.error(e); toast('剧本载入失败：' + e.message, 'bad'); }
     } },
       paint(h('div', { class: 'card-art' }, h('span', { class: 'year' }, s.yearLabel)), s.art),
       h('div', { class: 'card-body' }, h('h3', null, s.title), h('div', { class: 'tags' }, (s.tags || []).map((t) => h('span', { class: 'tag' }, t))), h('p', null, s.blurb)));

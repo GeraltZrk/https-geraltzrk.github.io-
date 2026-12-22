@@ -2,6 +2,7 @@
 import { h, button, modal, toast, confirmDialog, field } from './dom.js';
 import * as State from '../core/state.js';
 import { CREDITS } from '../data/credits.js';
+import { openTransfer } from './transfer.js';
 
 const SLOTS = ['1', '2', '3', '4', '5', '6'];
 
@@ -47,7 +48,8 @@ export function openSystem(app, tab = 'main') {
       box.appendChild(h('div', { class: 'li' }, h('div', { class: 'grow' }, h('b', null, `存档 ${s}`), h('div', { class: 'd' }, saveLine(app, info)), info ? h('div', { class: 'd' }, `${info.title || ''}　${fmtWhen(info.when)}`) : null),
         button('保存', () => { const go = () => { app.save(s); draw(); }; if (info) confirmDialog(`覆盖存档 ${s}？`, go); else go(); }, { class: 'small primary' })));
     }
-    box.appendChild(h('div', { class: 'section-title' }, '导出存档码以便换设备继续'));
+    box.appendChild(button('存档搬家：带走全部存档', () => openTransfer(app, draw), { class: 'block', icon: 'save' }));
+    box.appendChild(h('div', { class: 'section-title' }, '只带走现在这一局'));
     const ta = h('textarea', { readonly: true, onfocus: (e) => e.target.select() });
     ta.value = State.exportCode(app.state);
     box.appendChild(ta);
@@ -69,8 +71,9 @@ export function openSystem(app, tab = 'main') {
         s !== 'auto' ? button('删除', () => confirmDialog(`删除存档 ${s}？`, () => { State.deleteSlot(s); draw(); }), { class: 'small ghost' }) : null));
     }
     if (!any) box.appendChild(h('p', { class: 'muted' }, '暂无可读取的存档。'));
-    box.appendChild(h('div', { class: 'section-title' }, '导入存档码'));
-    const ta = h('textarea', { placeholder: '在此粘贴已导出的存档码' });
+    box.appendChild(button('存档搬家：从文件或存档码导入', () => openTransfer(app, draw), { class: 'block', icon: 'save' }));
+    box.appendChild(h('div', { class: 'section-title' }, '用一局的存档码直接开始'));
+    const ta = h('textarea', { placeholder: '粘贴以 ANB1 开头的存档码' });
     box.appendChild(ta);
     box.appendChild(button('导入并载入游戏', async () => { const st = State.importCode(ta.value); if (!st) { toast('未能识别存档码，请检查是否复制完整。', 'bad'); return; } const ok = await app.resume(st); if (ok) { m.close(); toast('已读取'); } }, { class: 'block' }));
     return box;

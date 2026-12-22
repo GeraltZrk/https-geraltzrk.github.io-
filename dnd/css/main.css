@@ -138,6 +138,56 @@ p { margin: 0 0 .9em; }
 .title-menu { display: grid; gap: 10px; width: min(320px, 86vw); }
 .title-menu .btn { min-height: 48px; font-family: var(--serif); font-size: 17px; letter-spacing: .3em; text-indent: .3em; }
 .title-foot { font-size: 12px; color: var(--text-dim); max-width: 560px; line-height: 1.6; }
+.title-menu .chip { letter-spacing: 0; text-indent: 0; font-family: var(--sans); font-size: 11.5px; font-weight: 400; }
+.title-warn { max-width: 420px; padding: 9px 12px; border: 1px solid var(--blood-hi); border-radius: 3px; background: rgba(70, 26, 20, .75); font-size: 13px; line-height: 1.6; text-align: left; }
+
+/* ---------- offline play, save transfer, loading ---------- */
+.offline-card { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; margin-bottom: 12px; border: 1px solid var(--slate-4); border-left: 4px solid var(--gold); border-radius: 3px; background: rgba(0, 0, 0, .28); }
+.offline-card .ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(185, 147, 88, .16); color: var(--gold-hi); }
+.offline-card b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.45; color: #f1ead6; margin-bottom: 2px; }
+.offline-card .d { font-size: 14px; line-height: 1.65; color: var(--text); }
+.offline-card .d:empty { display: none; }
+.offline-card.good { border-left-color: var(--leaf-hi); }
+.offline-card.good .ic { background: rgba(127, 174, 92, .18); color: var(--leaf-hi); }
+.offline-card.bad { border-left-color: var(--blood-hi); }
+.offline-card.bad .ic { background: rgba(168, 64, 47, .22); color: #eb9a8b; }
+.offline-card.busy { border-left-color: var(--azure-hi); }
+.offline-card.busy .ic { background: rgba(63, 127, 166, .25); color: var(--azure-hi); }
+.progress { margin-bottom: 12px; }
+.progress .row { margin-top: 8px; }
+.progress-text { font-variant-numeric: tabular-nums; font-size: 14px; }
+.bar.offline-bar { height: 14px; }
+.bar.offline-bar i { background: linear-gradient(var(--gold-hi), var(--gold-lo)); }
+.next { margin: 12px 0 0; padding: 10px 12px; border-radius: 3px; background: rgba(185, 147, 88, .13); font-size: 14px; line-height: 1.65; }
+.modal-body > .btn.block + .btn.block, .fold .btn.block + .btn.block { margin-top: 8px; }
+.steps-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
+.steps-list li { display: flex; gap: 11px; align-items: flex-start; }
+.steps-list .no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gold-lo); color: var(--gold-hi); font-size: 13px; }
+.steps-list b { font-weight: 600; font-size: 15px; line-height: 26px; }
+.steps-list .d, .fold .d { font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+.steps-list .done { opacity: .6; }
+.steps-list .done .no { border-color: var(--leaf-hi); color: var(--leaf-hi); }
+.steps-list .now .no { background: var(--gold); border-color: var(--gold-hi); color: #1b1408; font-weight: 700; }
+.fold { border: 1px solid var(--slate-4); border-radius: 3px; margin-top: 8px; background: rgba(0, 0, 0, .18); }
+.fold summary { padding: 11px 12px; cursor: pointer; color: var(--gold-hi); font-size: 14.5px; }
+.fold-body { padding: 4px 12px 12px; }
+.address { display: block; padding: 10px 12px; border: 1px dashed var(--gold-lo); border-radius: 3px; color: var(--azure-hi); font-size: 13.5px; line-height: 1.5; word-break: break-all; }
+.gap { height: 14px; }
+.gap + .section-title { margin-top: 2px; }
+.offline-foot { margin-top: 16px; text-align: center; }
+.lead { line-height: 1.7; }
+.modal-body p.small { line-height: 1.65; }
+.notice-bad { padding: 9px 12px; border: 1px solid var(--blood-hi); border-radius: 3px; background: rgba(88, 32, 25, .5); font-size: 14px; line-height: 1.6; margin: 0; }
+textarea.code { height: 90px; word-break: break-all; }
+.li.stack { display: grid; gap: 6px; }
+.li .over { color: #eb9a8b; }
+.li .over:empty { display: none; }
+.modal-wrap.loading-wrap { place-items: center; padding: 20px; z-index: 60; }
+.loading-box { width: min(360px, 100%); padding: 22px 18px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.loading-box p { margin: 0; line-height: 1.7; }
+.loading-box .list { width: 100%; margin-top: 4px; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--slate-4); border-top-color: var(--gold-hi); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .title-foot a { color: var(--gold); }
 
 /* ---------- generic page (new game etc.) ---------- */

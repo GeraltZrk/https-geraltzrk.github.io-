@@ -943,7 +943,7 @@ export const SCENES = {
       { if: '!flag.x_a1_06_ring', speaker: '你', text: '那你怎么不抢？' },
       { if: '!flag.x_a1_06_ring', speaker: '盖林', text: '抢过。攥着环站了半天，没有一个听我的，差点让他们剁了。抢环的人，自己脖子上也得有铁。' },
       { if: '!flag.x_a1_06_ring', text: '他拿弓梢敲了敲你的领子，当的一声。' },
-      { if: '!flag.x_a1_06_ring', speaker: '盖林', text: '我找了二十年，没找着这么个倒霉蛋。你去。' },
+      { if: '!flag.x_a1_06_ring', speaker: '盖林', text: '我找了十四年，没找着这么个倒霉蛋。你去。' },
       { if: '!flag.x_a1_06_ring', speaker: '你', text: '头领死了，手下为什么会疯？' },
       { if: '!flag.x_a1_06_ring', speaker: '盖林', text: '灌药陪葬，他们管这叫送头领。你问这句话，又用掉他两口气。' },
       { if: '!flag.x_a1_06_ring && prof.medicine', text: '昨夜那些死人，嘴里干干净净，一点药味都没有。你没顾上跟他争。' },

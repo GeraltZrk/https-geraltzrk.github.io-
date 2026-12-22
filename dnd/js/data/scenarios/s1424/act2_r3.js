@@ -1109,7 +1109,7 @@ export const SCENES = {
             '卖饼的喊：“别点火！”晚了。轰的一声，剑和人都从你面前飞走了。',
           ] } },
         effects: ['flag x_a2l_08_pin'] },
-      { text: '搬开烧红的砖，把他拖出来', if: 'flag.x_a2l_08_pin', goto: 'a2l_09', effects: ['flag caero_doubt', 'hp -5', 'rep eye -2', 'quest q_caero stage 2'],
+      { text: '搬开烧红的砖，把他拖出来', if: 'flag.x_a2l_08_pin', goto: 'a2l_09', effects: ['flag caero_doubt', 'flag armos_words', 'hp -5', 'rep eye -2', 'quest q_caero stage 2'],
         result: [
           '砖是红的。你一块一块往外搬，手心烫掉一层皮，粘在了砖上。他不骂了，瞪着你的手。',
           { speaker: '凯罗', text: '你为什么救我？' },

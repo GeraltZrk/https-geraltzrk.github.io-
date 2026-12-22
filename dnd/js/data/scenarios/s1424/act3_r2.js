@@ -199,6 +199,7 @@ export const SCENES = {
       { if: 'flag.x_a3m01_pen && !flag.x_a3m01_hands && flag.crossed', text: '身后一片叮当响。三十六个聋兵连夜追了上来，跑在最前面的是卖鱼的老鲱鱼，嗓门全城第一。' },
       { if: 'flag.x_a3m01_pen && !flag.x_a3m01_hands && flag.crossed', speaker: '老鲱鱼', text: '走也不说一声！说了我也听不见！' },
       { if: '(!flag.crossed || flag.x_a3m01_pen) && !flag.x_a3m01_hands', text: '路口挤着两万七千人，吵成了一锅。一半要往南翻山，一半要往西过界桥，去阿巴兰。' },
+      { if: '(!flag.crossed || flag.x_a3m01_pen) && !flag.x_a3m01_hands && item.royal_seal >= 1', text: '你掏出国王鞍袋里的那张地图。他死以前拿红笔圈了一座桥，就是界桥。' },
       { if: '!flag.x_a3m01_hands && flag.apron_up && !flag.crossed', text: '织布的姑娘举着竹竿，竿子顶上是玛格达的围裙，还沾着面粉。风往哪边吹，就有人跟着往哪边走。' },
       { if: '!flag.x_a3m01_hands && flag.route_m && !flag.crossed', text: '管狼的女头领卡拉骑着狼从队尾跑回来。' },
       { if: 'flag.x_a3m01_pen && !flag.x_a3m01_hands && flag.crossed', text: '一个骑狼的女兽人挤到你跟前。她叫卡拉，四十岁，替这些人挡过人类自己的枪。' },
@@ -871,6 +872,7 @@ export const SCENES = {
       { if: "var.vin04 >= 1 && flag.crossed && origin == 'gate'", speaker: '哈尔伦', text: '你在那边打仗，我前天夜里才带着人逃出来。布兰玛一看见我就弯腰捡石头。' },
       { if: "var.vin04 >= 1 && flag.crossed && origin == 'eye'", speaker: '科拉琳德', text: '{?flag.from_l:砸聋你以后，我就来了这里。|卡斯托纳斯城破那天，我跟着你们出来的，一直走在队尾。}{?flag.from_l || flag.iron_late:断腿夹着板子，抬担架走不快。|}抬了十一个，活了七个。' },
       { if: "var.vin04 >= 1 && origin == 'eye' && flag.grain_all && !flag.name_clear", speaker: '科拉琳德', text: '听说认罪书让里凯恩烧了。那我当着大家说：狼门是我卖的，不是{ta}。' },
+      { if: "var.vin04 >= 1 && origin == 'eye'", speaker: '科拉琳德', text: '第二封信你也看过了。我后悔晚了一个时辰，又搭进去一个阿尔莫斯。' },
       { if: 'var.vin04 >= 1', text: `骂过${T04}的人又围了上来，里三层外三层。这次没有人喊叛徒，也没有人让路。` },
       { if: "var.vin04 >= 1 && origin == 'march'", speaker: '托马尔', text: '灰岩哨四十三条命。昨天那一碗，够不够还？' },
       { if: "var.vin04 >= 1 && origin != 'march'", speaker: N04, text: '狼门死了两万人。昨天那一碗，够不够还？' },
@@ -2043,7 +2045,7 @@ export const SCENES = {
       {
         text: '掏出东坎诺的裁决录，翻到他家那一页，念',
         result: [
-          '你从怀里掏出东坎诺的裁决录，那是你从东墙镇的火里抢出来的，第一页烧穿了一个洞。你翻到守夜堡那一页，大声念。',
+          '你从怀里掏出一本裁决录。东墙镇着火那夜你抢出来一箱，随身带着这一本，第一页烧穿了一个洞。你翻到守夜堡那一页，大声念。',
           { speaker: '你', text: '你爷爷打了败仗往回跑。东坎诺人替他守着这座桥，守到最后一个阿巴兰兵过完，没有收他一文钱。' },
           '里卡德的老婆抱着孩子，从他背后走了出来。',
           { speaker: '里卡德的老婆', text: '念大声点。你爷爷的事，你从来没跟我说过。' },

@@ -180,7 +180,7 @@ export const META = {
       profs: ['arcana', 'history'],
       portrait: 'dwarven_trader_f',
       blurb: '账房里的符文匠，山堡的每一袋粮食都经过她的手。',
-      bio: '玛瑙矮人管了几千年的账，安薇是总账官莫丽的学生，她算过山堡还能撑到今年秋天。她丈夫布兰玛说过：哪天你守门守死了，我就把你的酒全喝了。',
+      bio: '玛瑙矮人管了几千年的账，安薇是总账官莫丽的学生，她算过山堡还能撑到今年秋天。她爱人布兰玛说过：哪天你守门守死了，我就把你的酒全喝了。',
       tags: ['施法者'], origins: ['gate'],
     },
     {
@@ -1266,7 +1266,7 @@ export const META = {
     { if: 'flag.bridge_open && !flag.fin_ringeach && !flag.fin_mudbell', title: '里卡德', text: ['里卡德当了侯爵，守夜堡的大门再也没有锁过。他对新来的守军只说一句：先数人，再关门。'] },
     { if: 'flag.ew_held', title: '东墙的桥', text: ['东墙镇口的桥栏上全是刀口，是溃兵守桥那两天砍出来的。路过的人都要伸手摸一下。'] },
     { if: 'flag.ew_folk', title: '东墙的镇长', text: ['东墙的镇长老太太逢人就说，是她带着全镇的人冲出来的。没有人揭穿她。她当时趴在你肩膀上，拿拐杖敲了一路你的头。'] },
-    { if: 'flag.ew_relic', title: '裁决录', text: ['你从东墙的火里抱出来的那本裁决录还在用。四百年的案子一件没少，只是第一页上有个烧穿的洞。'] },
+    { if: 'flag.ew_relic', title: '裁决录', text: ['你从东墙的火里抢出来的那箱裁决录还在用。四百年的案子一件没少，只是有一本的第一页上烧穿了一个洞。'] },
     { if: 'flag.king_dead && !flag.gd_won && !flag.fin_lonefort && var.lastword == 1', title: '国王', text: ['国王温斯坦四世埋在{?flag.king_home && !flag.fin_gatefight:北要塞}{?flag.king_home && flag.fin_gatefight:卡斯托纳斯城外}{?!flag.king_home:愚猎谷}。坟上挂着一只铃，因为他最后碰了碰你的铃，说：现在它响了。'] },
     { if: 'flag.king_dead && !flag.gd_won && !flag.fin_lonefort && var.lastword == 2', title: '国王', text: ['国王温斯坦四世埋在{?flag.king_home && !flag.fin_gatefight:北要塞}{?flag.king_home && flag.fin_gatefight:卡斯托纳斯城外}{?!flag.king_home:愚猎谷}。坟前有一道没有门板的门。他最后看着关死的白墙说：这次也没有人拦。你去。'] },
     { if: 'flag.king_dead && !flag.gd_won && !flag.fin_lonefort && var.lastword == 3', title: '国王', text: ['国王温斯坦四世埋在{?flag.king_home && !flag.fin_gatefight:北要塞}{?flag.king_home && flag.fin_gatefight:卡斯托纳斯城外}{?!flag.king_home:愚猎谷}。碑上刻着他最后那句话：她叫你动手，你别听。看碑的人都要问，她是谁。'] },
@@ -1275,7 +1275,7 @@ export const META = {
     // ---- 那几年
     { if: 'world.bell >= 8', title: '锅盖', text: ['那几年生的孩子，玩打仗都抢着演你。家里没有铃，就拿两只锅盖敲，敲到挨打为止。'] },
     { if: 'world.bell <= 3 && !flag.gd_won', title: '羊铃', text: ['铃匠的生意坏了好几年。谁家给羊挂了铃，邻居半夜都要爬起来骂。'] },
-    { if: 'world.host >= 8', title: '三个手势', text: ['跟过你的人后来认人不看脸，看手。会打聋兵那三个手势的，进门先给一碗热的。'] },
+    { if: 'world.host >= 8', title: '看手', text: ['跟过你的人后来认人不看脸，看手。会举手叫聋兵摇铃的，进门先给一碗热的。'] },
     { if: 'world.alive >= 7', title: '灶', text: ['那年冬天，活下来的人比谁算的都多。十几家合用一口灶，天天为谁先烧饭吵架。'] },
     { if: 'world.alive <= 3 && !flag.gd_won', title: '烟囱', text: ['第二年春天，玛瑙路两边的地里全是草。走上一整天，只看见一根烟囱在冒烟。'] },
     { if: 'world.tide >= 8 && (flag.fin_lonefort || flag.fin_bridgebell || flag.fin_emptyforge || flag.fin_mudbell)', title: '磨盘', text: ['第一场雪还没有下，兽人的狼已经在银池湖边喝水。湖边的磨坊主连磨盘都没来得及卸。'] },

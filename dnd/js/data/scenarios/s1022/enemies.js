@@ -328,7 +328,7 @@ export const ENEMIES = {
         aoe: { save: { abil: 'wis', dc: 17, half: true } },
         recharge: 5,
         minRound: 2,
-        text: '{name}翻开名册，念的是你一个死去的亲人。书页里真有人应了一声。',
+        text: '{name}翻开名册，念的是一个你认得的死人。书页里真有人应了一声。',
         apply: { cond: 'frightened', turns: 1, save: { abil: 'wis', dc: 17 } },
       },
       {

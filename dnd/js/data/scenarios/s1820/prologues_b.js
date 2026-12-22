@@ -81,14 +81,18 @@ const FIGHT_p_unowned_03_2 = {
 };
 
 // 二副被烙的那一段，几条路共用。
-const BRAND_TAIL = [
-  { speaker: '贡萨洛', text: '拿我一千金冠去卡齿轮？那就是偷。{?flag.p_karshyr_02_quiet:昨天那个贼字烙在左边，今天再给你烙一个右边的。|偷东西的，烙一个贼字。}' },
+const BRAND_REST = [
   '火盆就摆在你的笼子前面，他要你看清楚。',
   { speaker: '二副', text: '{pc}，我儿子出去了没有？' },
   { speaker: '你', text: '出去了。一条都没少。' },
   '二副笑了。烙铁落了下去，他笑完了才叫出声来。',
   '贡萨洛在火盆上烤了烤手，走到你跟前蹲下。',
   { speaker: '贡萨洛', text: '开船，去安本科斯特。买你的是条龙，你猜它爱吃生的，还是熟的？' },
+];
+
+const BRAND_TAIL = [
+  { speaker: '贡萨洛', text: '拿我一千金冠去卡齿轮？那就是偷。{?flag.p_karshyr_02_quiet:昨天那个贼字烙在左边，今天再给你烙一个右边的。|偷东西的，烙一个贼字。}' },
+  ...BRAND_REST,
 ];
 
 // 钱袋卡住绞盘
@@ -197,7 +201,7 @@ const SIGN_41 = [
   { speaker: '拍卖行的车夫', text: '从现在起你叫四十一号。开春上台拍卖，谁买走这张欠条，你就跟谁走。' },
 ];
 
-const ETTA_RUN = '矮人秘书把果酱罐夹在胳膊下面，拽着你就跑：“快走。买得起的人，也抢得起。”';
+const ETTA_RUN = '{?faction == \'shield\':从后台过的时候，你抄起佩尔裁纸的刀，一刀割断了四十二号手上的绳子。瘸腿老兵拎起一条板凳，回身就去堵门。|}矮人秘书把果酱罐夹在胳膊下面，拽着你就跑：“快走。买得起的人，也抢得起。”';
 
 const GONG_TAIL = ['满海都是没有人管的船。身后敲起了锣：“一万金冠跑了！快追！”'];
 
@@ -232,7 +236,8 @@ const NOTE_TAIL = [
   '一枚铜板砸在你脸上。眉骨破了，血流进了眼睛里。',
   { speaker: '贡萨洛', text: '贼的工钱。' },
   '他展开一张条子念给你听。没有署名，下面按着一枚爪印，跟悬赏上那枚一样大。',
-  { speaker: '贡萨洛', text: '“送去拍卖行。我自己来看。”听见没有？你娘打下来的那条龙，要亲自来看你。' },
+  { speaker: '贡萨洛', text: '我本来要在码头直接交货，一手交人，一手拿钱。谁知道有人花了钱，非要把你摆上台拍卖。你看，买主也答应了。“送去拍卖行。我自己来看。”' },
+  { speaker: '贡萨洛', text: '听见没有？你娘打下来的那条龙，要亲自来看你。' },
 ];
 
 export const SCENES = {
@@ -1115,11 +1120,13 @@ export const SCENES = {
             '老炉工一把扳下炉门。咣的一声，七八三撞在铁门上，停住了。',
             { speaker: '格鲁姆', text: '好了。乖，给我。' },
             '你看着他的眼睛，把纸从门缝里塞了进去。四十个金冠，一眨眼就烧没了。',
-            '他没有喊，也没有扑过去捞。他抡起铁管，照着你的膝盖就是一下。你倒下去，他又补了一下。',
-            { speaker: '格鲁姆', text: '单子我今晚就能重抄一张。你的膝盖，你抄一个给我看看。' },
+            { if: '!is.god', text: '他没有喊，也没有扑过去捞。他抡起铁管，照着你的膝盖就是一下。你倒下去，他又补了一下。' },
+            { if: '!is.god', speaker: '格鲁姆', text: '单子我今晚就能重抄一张。你的膝盖，你抄一个给我看看。' },
+            { if: 'is.god', text: '他没有喊，也没有扑过去捞。他抡起铁管，照着你的膝盖就是一下。当的一声，铁管弯了，他两只手震得直甩。' },
+            { if: 'is.god', speaker: '格鲁姆', text: '单子我今晚就能重抄一张！打不动你，我还打不动它？' },
             ...PUSH_AGAIN,
           ],
-          effects: ['hp -4'],
+          effects: [{ if: '!is.god', then: ['hp -4'] }],
           goto: 'p_unowned_06b',
         },
         fail: {
@@ -1315,20 +1322,23 @@ export const SCENES = {
     date: '1820年花始月1日',
     art: 'ev_diverse_court',
     text: [
-      { if: '!flag.p_unowned_07_sold && !flag.p_unowned_02_god', text: '“废品一件。”拍卖官佩尔念完，拿袖子擦了擦你的脑门。厂里标废铁的粉笔掺了油，两个月了，字还在。' },
-      { if: '!flag.p_unowned_07_sold && flag.p_unowned_02_god', text: '“废品一件。”拍卖官佩尔念完，在你脑门上找了半天，也没有找到字。单子上是这么写的，他只好照念。' },
-      { if: '!flag.p_unowned_07_sold', text: '这两个月你一直锁在旧斗兽场的兽笼里。每个礼拜，那个矮人女人都来敲一敲笼子，让看守数一遍你的牙，数完给一枚银币。' },
-      { if: '!flag.p_unowned_07_sold', text: '今天是开春第一场拍卖，看台上坐了一千多人。' },
-      { if: '!flag.p_unowned_07_sold && ' + M, speaker: '佩尔', text: '机器，七号线出的，开过口，厂里不保修。谁出钱，归谁。没有人要的，今晚进炉子。' },
-      { if: '!flag.p_unowned_07_sold && ' + W, speaker: '佩尔', text: '共和国不许卖人，我们卖的是{ta}的欠条。谁买了欠条，人就跟谁走。没有人要的，今晚进炉子。' },
-      { if: '!flag.p_unowned_07_sold', text: '格鲁姆坐在最后一排嗑瓜子。他听说拍得高了，厂里还能再分他一份。老汉克和七号线的几个工人逃了班，挤在门口，帽子压得很低。' },
-      { if: '!flag.p_unowned_07_sold && !flag.p_unowned_03_saved', text: '老汉克的右手缠着绷带。元旦那天夜里，格鲁姆废了他两根手指。他朝你晃了晃左手，意思是：这只也能牵女儿进教堂。' },
-      { if: '!flag.p_unowned_07_sold && flag.p_unowned_03_saved && ' + M, text: '老汉克摊开右手给你看，五根手指，一根没少。上个月他女儿结婚，他就是拿这只手牵她进的教堂。' },
-      { if: '!flag.p_unowned_07_sold && flag.p_unowned_03_saved && ' + W, text: '他们旁边还站着一台戴工帽的机器，正在问看门的今天礼拜几。是二一二，元旦那天你把芯给它推回去的那台。' },
-      { if: '!flag.p_unowned_07_sold && is.god', text: '兽笼的锁，你一根手指就能捏碎。你忍了两个月没有动，就为了看看是谁肯出钱让人数你的牙。' },
-      { if: '!flag.p_unowned_07_sold', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_unowned_07_sold', speaker: '看台上的人', text: '白送我也不要！还得自己抬回去！' },
-      { if: '!flag.p_unowned_07_sold', text: '全场哄笑。佩尔掏出怀表，看了看离午饭还有多久。格鲁姆砸破你眉骨的那枚铜板，就在你手心里。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && !flag.p_unowned_02_god', text: '“废品一件。”拍卖官佩尔念完，拿袖子擦了擦你的脑门。厂里标废铁的粉笔掺了油，两个月了，字还在。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && flag.p_unowned_02_god', text: '“废品一件。”拍卖官佩尔念完，在你脑门上找了半天，也没有找到字。单子上是这么写的，他只好照念。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '这两个月你一直锁在旧斗兽场的兽笼里。每个礼拜，那个矮人女人都来敲一敲笼子，让看守数一遍你的牙，数完给一枚银币。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '今天是开春第一场拍卖，看台上坐了一千多人。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && ' + M, speaker: '佩尔', text: '机器，七号线出的，开过口，厂里不保修。谁出钱，归谁。没有人要的，今晚进炉子。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && ' + W, speaker: '佩尔', text: '共和国不许卖人，我们卖的是{ta}的欠条。谁买了欠条，人就跟谁走。没有人要的，今晚进炉子。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '格鲁姆坐在最后一排嗑瓜子。他听说拍得高了，厂里还能再分他一份。老汉克和七号线的几个工人逃了班，挤在门口，帽子压得很低。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && !flag.p_unowned_03_saved', text: '老汉克的右手缠着绷带。元旦那天夜里，格鲁姆废了他两根手指。他朝你晃了晃左手，意思是：这只也能牵女儿进教堂。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && flag.p_unowned_03_saved && ' + M, text: '老汉克摊开右手给你看，五根手指，一根没少。上个月他女儿结婚，他就是拿这只手牵她进的教堂。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && flag.p_unowned_03_saved && ' + W, text: '他们旁边还站着一台戴工帽的机器，正在问看门的今天礼拜几。是二一二，元旦那天你把芯给它推回去的那台。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && is.god', text: '兽笼的锁，你一根手指就能捏碎。你忍了两个月没有动，就为了看看是谁肯出钱让人数你的牙。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', speaker: '看台上的人', text: '白送我也不要！还得自己抬回去！' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '全场哄笑。佩尔掏出怀表，看了看离午饭还有多久。格鲁姆砸破你眉骨的那枚铜板，就在你手心里。' },
+      { if: '!flag.p_unowned_07_sold && flag.auc_again', text: '佩尔的槌子还举在半空。戴草帽的人问他，过秤的时候能不能把铁链也算上。' },
+      { if: '!flag.p_unowned_07_sold && flag.auc_again', speaker: '佩尔', text: '最后问一遍。一枚铜板，有人要没有？' },
+      { if: '!flag.p_unowned_07_sold && flag.auc_again', text: '门口的老汉克急得直搓帽子。你手心里那枚铜板攥热了。' },
       { if: 'flag.p_unowned_07_sold', text: '格鲁姆第一个跑到台前，两只手伸得笔直，指缝里还夹着瓜子皮。' },
       { if: 'flag.p_unowned_07_sold', speaker: '格鲁姆', text: '三十万！我那份是多少？' },
       { if: 'flag.p_unowned_07_sold', speaker: '佩尔', text: '成交价一枚铜板，手续费三枚，有人替您付过了。您那一份是零。来，在零后面签个名。' },
@@ -1369,6 +1379,7 @@ export const SCENES = {
         once: true,
         check: { skill: 'acrobatics', dc: 14, alt: ['athletics'] },
         ok: {
+          effects: ['flag auc_again'],
           text: [
             '你踩着三排人的帽子跑到了门口。老汉克已经替你把门拉开了。',
             '门外停着三辆铁笼车，车夫们正坐在车辕上吃早饭，专等着收流拍的货。六个人放下饭盒，一起看着你。',
@@ -1382,19 +1393,20 @@ export const SCENES = {
             { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
             { speaker: '格鲁姆', text: '打轻点！打坏了我少分钱！' },
           ],
-          effects: ['hp -3'],
+          effects: ['hp -3', 'flag auc_again'],
         },
       },
       {
         text: '闭着嘴，等流拍',
         if: '!flag.p_unowned_07_sold',
         once: true,
+        effects: ['flag auc_again'],
         result: [
           '你闭着嘴。一千多人也闭着嘴。佩尔打了个哈欠，合上了本子。',
           { speaker: '佩尔', text: '没有人要，那就进炉子，按斤算。' },
           '后排有个戴草帽的人立刻站了起来，手里已经提好了秤。',
           { speaker: '戴草帽的人', text: '进炉子多可惜。明早有船去马利安德，甘蔗地里什么都收，我也按斤算。' },
-          '他隔着整个看台打量你，嘴里已经在报数了。',
+          '他隔着整个看台打量你，嘴里已经在报数了。数你牙的那个矮人女人坐在前排，手抬到一半，又停住了。',
         ],
       },
       {
@@ -1708,7 +1720,7 @@ export const SCENES = {
         },
       },
       {
-        text: '喊贡萨洛回来，说海图在你身上，把他锁进水牢',
+        text: '喊贡萨洛回来，说真海图在你靴筒里，把他锁进水牢',
         check: { skill: 'deception', dc: 14, alt: ['athletics'] },
         ok: {
           text: [
@@ -1930,7 +1942,8 @@ export const SCENES = {
           '二副扑过去，拿背挡在孩子前面。枪响了。子弹打在他背着的钱袋上，一千金冠替他挡了这一下，漏了一地。',
           { speaker: '最小的孩子', text: '拔出来啦！' },
           '铁链哗啦沉回水里，三十条船全冲了出去。二副把孩子夹在胳膊下面，使劲一扔，扔进了他儿子的船。他自己没有来得及跳。',
-          ...BRAND_TAIL,
+          { speaker: '贡萨洛', text: '拿我的钱袋去挡我的子弹？那就是偷。{?flag.p_karshyr_02_quiet:昨天那个贼字烙在左边，今天再给你烙一个右边的。|偷东西的，烙一个贼字。}' },
+          ...BRAND_REST,
         ],
         goto: 'p_karshyr_05',
       },
@@ -2068,16 +2081,19 @@ export const SCENES = {
     date: '1820年花始月1日',
     art: 'ev_diverse_court',
     text: [
-      { if: '!flag.p_karshyr_06_sold', text: '“卡尔希尔水手，肩上烙过字，会游泳。”拍卖官佩尔念完，抬头问你，“还会什么？”' },
-      { if: '!flag.p_karshyr_06_sold', speaker: '你', text: '还会咬人。' },
-      { if: '!flag.p_karshyr_06_sold', speaker: '佩尔', text: '写上，会咬人。' },
-      { if: '!flag.p_karshyr_06_sold', text: '佩尔瘦得像根衣架，一心惦记着午饭。共和国不许卖人，他卖的是欠条，谁买了欠条，上面的人就跟谁走。你的那张是贡萨洛写的：欠布西拉尔三十条船的缆绳，外加裤腰带一条。' },
-      { if: '!flag.p_karshyr_06_sold', text: '贡萨洛坐在过道上，手已经伸出来等着接钱了。他等这一万金冠，等了一路。' },
-      { if: '!flag.p_karshyr_06_sold', text: '条子上写着：我自己来看。三十年前被你娘一炮打下来的那条龙，今天就坐在这屋里，长着人的样子。' },
-      { if: '!flag.p_karshyr_06_sold', text: '一千多张脸，你一排一排看过去。有一个人腿跷在前排椅背上，左手戴着手套，右手没有戴。他也在看你，先看胳膊，再看肩膀，像在肉铺里挑肉。隔着整个场子，你闻见了铜和火的味道。' },
-      { if: '!flag.p_karshyr_06_sold && is.god', text: '他的鼻子动了动，也闻见了你。他坐直了一点，把跷着的腿放了下来。' },
-      { if: '!flag.p_karshyr_06_sold', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_karshyr_06_sold', text: '没有人举手。贡萨洛砸破你眉骨的那枚铜板，就在你手心里。血还没有干。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '“卡尔希尔水手，肩上烙过字，会游泳。”拍卖官佩尔念完，抬头问你，“还会什么？”' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', speaker: '你', text: '还会咬人。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', speaker: '佩尔', text: '写上，会咬人。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '佩尔瘦得像根衣架，一心惦记着午饭。共和国不许卖人，他卖的是欠条，谁买了欠条，上面的人就跟谁走。你的那张是贡萨洛写的：欠布西拉尔三十条船的缆绳，外加裤腰带一条。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '贡萨洛坐在过道上，手已经伸出来等着接钱了。他等这一万金冠，等了一路。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '条子上写着：我自己来看。三十年前被你娘一炮打下来的那条龙，今天就坐在这屋里，长着人的样子。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '一千多张脸，你一排一排看过去。有一个人腿跷在前排椅背上，左手戴着手套，右手没有戴。他也在看你，先看胳膊，再看肩膀，像在肉铺里挑肉。隔着整个场子，你闻见了铜和火的味道。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again && is.god', text: '他的鼻子动了动，也闻见了你。他坐直了一点，把跷着的腿放了下来。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '没有人举手。贡萨洛砸破你眉骨的那枚铜板，就在你手心里。血还没有干。' },
+      { if: '!flag.p_karshyr_06_sold && flag.auc_again', text: '佩尔的槌子还举在半空。戴草帽的人已经提着秤走到了台边，伸手捏了捏你的胳膊。' },
+      { if: '!flag.p_karshyr_06_sold && flag.auc_again', speaker: '佩尔', text: '最后问一遍。一枚铜板，有人要没有？' },
+      { if: '!flag.p_karshyr_06_sold && flag.auc_again', text: '戴手套的那个人把腿放了下来。你手心里那枚铜板攥热了。' },
       { if: 'flag.p_karshyr_06_sold', text: '贡萨洛第一个冲到台前，两只手伸得笔直。' },
       { if: 'flag.p_karshyr_06_sold', speaker: '贡萨洛', text: '钱呢？我的一万金冠呢？' },
       { if: 'flag.p_karshyr_06_sold', speaker: '佩尔', text: '没成交的价钱，您回家自己写着玩。成交价一枚铜板，手续费三枚。您还欠我们两枚。' },
@@ -2118,6 +2134,7 @@ export const SCENES = {
         once: true,
         check: { skill: 'acrobatics', dc: 14, alt: ['athletics'] },
         ok: {
+          effects: ['flag auc_again'],
           text: [
             '你踩着三排人的肩膀跑到了门口，一把推开大门。',
             '门外停着三辆铁笼车，车夫们正坐在车辕上吃早饭，专等着收流拍的货。六个人放下饭盒，一起看着你。最旁边那只笼子，跟装你的那只一个样，还带着螃蟹味。',
@@ -2131,17 +2148,18 @@ export const SCENES = {
             { speaker: '贡萨洛', text: '打轻点！那是一万金冠！' },
             { speaker: '佩尔', text: '跑过一次的，起价还是一枚铜板。' },
           ],
-          effects: ['hp -3'],
+          effects: ['hp -3', 'flag auc_again'],
         },
       },
       {
         text: '闭着嘴，等流拍',
         if: '!flag.p_karshyr_06_sold',
         once: true,
+        effects: ['flag auc_again'],
         result: [
           '你闭着嘴。一千多人也闭着嘴。佩尔打了个哈欠，合上了本子。',
           { speaker: '佩尔', text: '没人要的，明早装船送马利安德甘蔗地，按斤算。' },
-          '后排有个戴草帽的人立刻站了起来，手里已经提好了秤。',
+          '后排有个戴草帽的人立刻站了起来，手里已经提好了秤。前排有个矮人女人把手抬到一半，又停住了。',
           '戴手套的那个人皱起了眉头，好像有人要把他订好的菜端到别的桌上去。贡萨洛急得满头是汗，冲他直使眼色。',
         ],
       },

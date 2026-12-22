@@ -1223,7 +1223,7 @@ export const META = {
       ],
     },
     real_dark: {
-      title: '这回是真的',
+      title: '这次是真的',
       subtitle: '1082年的天黑是算好的，这一场是你关的',
       art: 'ev_surakes_sun_garden',
       divine: true,

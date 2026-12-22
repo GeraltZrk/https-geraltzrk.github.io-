@@ -714,7 +714,7 @@ export const SCENES = {
       { if: 'flag.t_s24a && !flag.t_s24b && (flag.s_thief_freed)', text: '第二十七张上，丁阿谷的名字划掉了，旁边歪歪扭扭写着罗小勺。那个印是拿萝卜刻的，照着你的印刻的。' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '信徒哆哆嗦嗦，把墙上最大的一张念给你听。' },
       { if: 'flag.t_s24a && !flag.t_s24b', speaker: '信徒', text: '圣岛和约，第九条。每年九人，两国轮流出，送庙点灯。今年轮到龙令。' },
-      { if: 'flag.t_s24a && !flag.t_s24b && (flag.art9_half)', text: '这一条你在圣岛档房里看过。那天龙令的签名让韩肃吃了，你手里只抢到半枚官印。墙上这一张是全的，签名是诺里科·龙裔。' },
+      { if: 'flag.t_s24a && !flag.t_s24b && (flag.art9_half)', text: '这一条你在圣岛档房里看过。诺里科签名的那一角，是你亲手撕下来的，还在你身上。墙上这一张是新的，她又签了一遍。' },
       { if: 'flag.t_s24a && !flag.t_s24b', speaker: '信徒', text: '元帅说，您的印最好用。您抓的都是坏人，没了也没有人来问。' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '你抓了七天坏人，全是在给她挑柴火。', cls: 'blow' },
       { if: 'flag.t_s24a && !flag.t_s24b', text: '灯座里的人睁开了眼睛。头发全白，脸皱得像八十岁，你认了很久。' },

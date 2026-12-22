@@ -1134,7 +1134,7 @@ export const META = {
     a1_owes_favor: '不赌眼睛，拿欠柳七娘一件事换了通行牌',
     a1_let_go: '放走了最后一个刺客',
     a1_river_map: '从档房带走了旧河道图',
-    art9_half: '从和约上抢到半枚龙令大营的官印',
+    art9_half: '从和约上撕下了诺里科的签名',
     asked_signer: '当面问过陆承礼：灯律上第一个签字的是谁',
     banquet_ate: '把红纸塞进嘴里吃了',
     banquet_lu_cuffed: '把陆承礼扣在第一把椅子上了',

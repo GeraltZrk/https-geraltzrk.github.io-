@@ -1,4 +1,4 @@
-/* 护生的两条改写线：凡人《够了》，神《这回是真的》。
+/* 护生的两条改写线：凡人《够了》，神《这次是真的》。
    两段的场次：第一段读 !flag.x_<场次>，第二段读 flag.x_<场次>。
    TAIL_* 是几条岔路共用的收尾，接在选项结果后面。 */
 const NOT_ALLOWED_FIGHT = {
@@ -1398,7 +1398,7 @@ export const SCENES = {
   },
 
   gd_h_01: {
-    id: 'gd_h_01', title: '两边都在向你祷告', chapter: '神 · 这回是真的', art: 'ev_big_star_in_sky',
+    id: 'gd_h_01', title: '两边都在向你祷告', chapter: '神 · 这次是真的', art: 'ev_big_star_in_sky',
     loc: '两边军队中间', date: '那一天',
     first: ['level 10', 'codex sun_cult', 'quest q_h start'],
     text: [
@@ -1859,7 +1859,7 @@ export const SCENES = {
   },
 
   gd_h_end: {
-    id: 'gd_h_end', title: '这回是真的', art: 'ev_surakes_sun_garden',
+    id: 'gd_h_end', title: '这次是真的', art: 'ev_surakes_sun_garden',
     loc: '泰博河的桥头 · 榕湾渡', date: '那年以后',
     first: [
       'quest q_h done',

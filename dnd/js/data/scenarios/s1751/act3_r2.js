@@ -960,7 +960,7 @@ export const SCENES = {
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', speaker: '韩肃', text: '是我。元帅叫我杀你。那晚掐你，后来往酒里下毒，都是这只手。砍了它。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.hansu_bowl', speaker: '韩肃', text: '那碗毒酒，手倒的。喝下去，是我。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.hansu_saved', speaker: '韩肃', text: '你灌了我一夜的药。你救错了。' },
-      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '一张纸从他怀里掉出来，落在火堆旁边，是元帅诺里科亲笔写的：查到名册的人，杀。他揣了半年，没有告诉你，也没有照办。' },
+      { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10', text: '一张纸从他怀里掉出来，落在火堆旁边，是元帅诺里科亲笔写的：查到名册的人，杀。他在圣岛档房里跪着给你看过这张纸。他揣了半年，没有照办。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && origin == \'wuhyun\'', speaker: '韩肃', text: '还有老元帅。七年前，放刺客进帐的，也是它。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && origin == \'wuhyun\'', text: '老元帅遇刺那夜，守帐的是你。你替这件事背了七年的罪，套了七年的骡子挽具。' },
       { if: '!flag.r4b_loose && !flag.hansu_dead && !visited.a2s_10 && flag.love_hansu', text: '昨天夜里，这只手还替你掖过被子。' },

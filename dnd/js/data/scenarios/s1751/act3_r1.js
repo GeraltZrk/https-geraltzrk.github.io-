@@ -1689,7 +1689,7 @@ export const SCENES = {
       { if: '(!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)) && flag.k_quiet_night', text: '闭嘴的那一夜，满城没有一家喊出死人的名字，他到今天只有裁缝这一具身子，所以他急了。' },
       { if: '(!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)) && !flag.k_quiet_night', text: '他左右还走着三个人，也歪着头。闭嘴那一夜你开了门，有三家跟着喊出了声，这三个就是那天夜里让他穿走的。' },
       { if: '!flag.t_k39 || (visited.a2s_13 && !flag.hansu_dead && !flag.t_k39b)', text: '他走十步，停一停，看看你。离你还有四十步。' },
-      { if: '!flag.t_k39 && !flag.hansu_dead', text: '韩肃站在你和诃利秣中间。他忽然转过身，背对着那四百把刀，往火盆里扔了一张纸。纸上盖着诺里科元帅的红印，是杀你的手令。他从去年冬天揣到现在，跟你说是借条。' },
+      { if: '!flag.t_k39 && !flag.hansu_dead', text: '韩肃站在你和诃利秣中间。他忽然转过身，背对着那四百把刀，往火盆里扔了一张纸。纸上盖着诺里科元帅的红印，是杀你的那道手令，在圣岛档房里，他跪着给你看过。他说纸在他身上，她就不会派别人来杀你。他从去年冬天揣到了现在。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', text: '纸烧完了，他摘下左手的手套。你认识他半年，没见他摘过。他把那只手放在自己脖子上，五根指头张开，比给你看。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', speaker: '韩肃', text: '出事那天夜里，掐你脖子的是这只手。' },
       { if: '!flag.t_k39 && !flag.hansu_dead', text: '你后颈上那五个指印早就没有了。你摸了摸，还知道它们在哪里，一个一个全对得上。' },

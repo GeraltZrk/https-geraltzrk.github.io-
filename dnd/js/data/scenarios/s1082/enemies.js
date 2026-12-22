@@ -4,7 +4,7 @@ export const ENEMIES = {
     id: 's1082_scout',
     name: '洪赛斥候',
     type: 'humanoid',
-    desc: '河水齐胸，他一只手举着火把，一只手拿刀，脚底下全是圆石头，站都站不稳。',
+    desc: '河水齐胸，他一只手举着火把，一只手拿刀，脚下全是圆石头，站都站不稳。',
     hp: 9,
     ac: 12,
     init: 1,

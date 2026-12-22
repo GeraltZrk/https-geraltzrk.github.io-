@@ -1,5 +1,5 @@
 // Browser smoke test: drives a new game through the UI and saves screenshots.
-// Usage: node tools/e2e-smoke.mjs [baseUrl] [outDir] [campaign index 0-2] [steps]
+// Usage: node tools/e2e-smoke.mjs [baseUrl] [outDir] [campaign index, from 0] [steps]
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 
 const base = process.argv[2] || 'http://localhost:8765/';
 const out = process.argv[3] || '/tmp/anb-shots';
-const WHICH = parseInt(process.argv[4] || '0', 10);   // which campaign card to pick (0, 1, 2)
+const WHICH = parseInt(process.argv[4] || '0', 10);   // which campaign card to pick, counted from 0
 const STEPS = parseInt(process.argv[5] || '40', 10);  // how many steps to walk
 fs.mkdirSync(out, { recursive: true });
 
@@ -22,19 +22,21 @@ async function run(name, contextOpts) {
   await page.goto(base);
   await page.waitForSelector('.title-menu');
   await shot('01-title');
-  await page.click('text=新的战役');
+  await page.click('text=开始新游戏');
   await page.waitForSelector('.cards .card');
   await shot('02-scenario');
+  const campaigns = await page.locator('.cards .card').count();
+  if (!(WHICH >= 0 && WHICH < campaigns)) { await browser.close(); throw new Error(`campaign index must be 0..${campaigns - 1}, got ${process.argv[4]}`); }
   await page.locator('.cards .card').nth(WHICH).click();
-  await page.waitForSelector('.steps span.on:has-text("国家")');
+  await page.waitForSelector('.steps span.on:has-text("出身")');
   await shot('03-origin');
   await page.locator('.cards .card').first().click();
   await page.waitForTimeout(150);
   if (await page.locator('.steps span.on:has-text("阵营")').count()) { await shot('04-faction'); await page.locator('.cards .card').first().click(); }
-  await page.waitForSelector('.steps span.on:has-text("人物")');
+  await page.waitForSelector('.steps span.on:has-text("角色")');
   await shot('05-character');
   // custom builder
-  await page.click('text=自己捏一个');
+  await page.click('text=自建角色');
   await page.waitForSelector('.pick-list');
   const panels = page.locator('.frame.panel');
   await panels.nth(0).locator('.pick').first().click();

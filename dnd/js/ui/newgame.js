@@ -39,7 +39,7 @@ function stepScenario(app, p, go) {
   const cards = h('div', { class: 'cards' });
   for (const s of app.scenarios) {
     const card = h('button', { class: 'frame card' + (p.scenarioId === s.id ? ' sel' : ''), type: 'button', onclick: async () => {
-      try { await app.loadScenario(s.id); setBackdrop(s.art); go(1, { scenarioId: s.id, originId: null, factionId: null, premadeId: null, custom: blankCustom() }); }
+      try { await app.loadScenario(s.id); setBackdrop(s.art); go(1, { scenarioId: s.id, originId: null, factionId: null, premadeId: null, charMode: null, hero: null, custom: blankCustom() }); }
       catch (e) { console.error(e); toast('剧本载入失败：' + e.message, 'bad'); }
     } },
       paint(h('div', { class: 'card-art' }, h('span', { class: 'year' }, s.yearLabel)), s.art),
@@ -73,7 +73,7 @@ function stepOrigin(app, p, sc, go) {
   return box;
 }
 
-function factionsFor(sc, originId) {
+export function factionsFor(sc, originId) {
   return (sc.factions || []).filter((f) => !f.origins || f.origins.includes(originId));
 }
 
@@ -93,25 +93,37 @@ function premadesFor(sc, originId) {
   return (sc.premades || []).filter((c) => !c.origins || c.origins.includes(originId));
 }
 
+/** A hero carried over from an old save must still be playable in this campaign. */
+export function heroFits(db, sc, hero) {
+  return !!(hero && db.races[hero.race] && db.classes[hero.cls] && allowed(sc.races, hero.race) && allowed(sc.classes, hero.cls));
+}
+
+function charCard(db, c, sel, onclick) {
+  const cls = db.classes[c.cls];
+  const race = db.races[c.race];
+  return h('button', { class: 'frame card compact' + (sel ? ' sel' : ''), type: 'button', onclick },
+    h('div', { class: 'card-body' },
+      h('div', { class: 'head' }, paintPortrait(h('div', { class: 'portrait' }), c.portrait), h('div', null, h('h3', null, c.name), h('div', { class: 'muted small' }, `${race ? race.name : ''} · ${cls ? cls.name : ''}`))),
+      h('p', null, c.blurb), h('div', { class: 'tags' }, (c.tags || []).map((t) => h('span', { class: 'tag' }, t)))));
+}
+
 function stepCharacter(app, p, sc, go) {
   const db = app.db;
   const box = h('div', { style: { display: 'grid', gap: '14px' } });
   const mode = p.charMode || 'premade';
   const pre = premadesFor(sc, p.originId);
   box.appendChild(h('div', { class: 'tabs', style: { margin: 0 } },
+    p.hero ? h('button', { type: 'button', class: mode === 'same' ? 'on' : '', onclick: () => go(3, { charMode: 'same' }) }, '原来的角色') : null,
     h('button', { type: 'button', class: mode === 'premade' ? 'on' : '', onclick: () => go(3, { charMode: 'premade' }) }, '预设角色'),
     h('button', { type: 'button', class: mode === 'custom' ? 'on' : '', onclick: () => go(3, { charMode: 'custom' }) }, '自建角色')));
+  if (mode === 'same') {
+    box.appendChild(h('div', { class: 'cards' }, charCard(db, { ...p.hero, blurb: '你在旧存档里用的角色，从 1 级重新开始。' }, true, () => go(4))));
+    return box;
+  }
   if (mode === 'premade') {
     if (!pre.length) box.appendChild(h('p', { class: 'muted' }, '这个出身暂时没有预设角色，请自建角色。'));
     const cards = h('div', { class: 'cards' });
-    for (const c of pre) {
-      const cls = db.classes[c.cls];
-      const race = db.races[c.race];
-      cards.appendChild(h('button', { class: 'frame card compact' + (p.premadeId === c.id ? ' sel' : ''), type: 'button', onclick: () => go(4, { premadeId: c.id, charMode: 'premade' }) },
-        h('div', { class: 'card-body' },
-          h('div', { class: 'head' }, paintPortrait(h('div', { class: 'portrait' }), c.portrait), h('div', null, h('h3', null, c.name), h('div', { class: 'muted small' }, `${race ? race.name : ''} · ${cls ? cls.name : ''}`))),
-          h('p', null, c.blurb), h('div', { class: 'tags' }, (c.tags || []).map((t) => h('span', { class: 'tag' }, t))))));
-    }
+    for (const c of pre) cards.appendChild(charCard(db, c, p.premadeId === c.id, () => go(4, { premadeId: c.id, charMode: 'premade' })));
     box.appendChild(cards);
     return box;
   }
@@ -294,7 +306,8 @@ function stepConfirm(app, p, sc, go) {
   const faction = (sc.factions || []).find((f) => f.id === p.factionId);
   let ch;
   try {
-    if (p.charMode === 'premade' && p.premadeId) {
+    if (p.charMode === 'same') ch = buildCharacter(db, p.hero);
+    else if (p.charMode === 'premade' && p.premadeId) {
       const pre = sc.premades.find((x) => x.id === p.premadeId);
       ch = buildCharacter(db, Object.assign({ abilFinal: true }, pre));
     } else {

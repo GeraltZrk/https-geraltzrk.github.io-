@@ -39,6 +39,7 @@ node tools/check-part.mjs <剧本id> act2.js
 
 ```js
 export default {
+  rev: 2,                                    // 剧情版本号，不写 = 0。推倒重写后加 1，旧存档会提示重新开始，不会接到新剧情里
   id: 's1444', era: 1444, title: '……', coin: '金冠',
   startDate: '1444年11月11日',
   intro: ['出身选择页顶部的两三段引子'],
@@ -69,14 +70,16 @@ export default {
 a1_010: {
   id: 'a1_010',
   title: '事件窗口标题（可省）',
-  chapter: '第一幕 · 灰烬之路',        // 只在每幕第一个场景写
+  chapter: '第一幕 · 灰烬之路',        // 只在每幕第一个场景写。第一次进入时显示成整行的大标题，最后一个“·”后面的字最大
   art: '美术key',                      // 见 js/data/art.js；没有合适的就不写
   loc: '东坎诺 · 卡斯托纳斯', date: '1444年11月12日',   // 变了才写
   text: [
     '普通段落。',
     { speaker: '科琳', text: '带说话人的台词，不要再加引号。' },
     { if: "race == 'elf'", text: '满足条件才出现的段落。' },
-    { text: '旁白式的小字。', cls: 'aside' },          // cls: aside | letter
+    { text: '旁白式的小字。', cls: 'aside' },          // cls: aside | letter | blow | reveal
+    { text: '门从里面锁上了。', cls: 'blow' },         // 一击：单独一行的大字，只写一句短话
+    { text: '信是你父亲写的。', cls: 'reveal' },       // 揭秘：带框的卡片，相邻的几段会合成一张
   ],
   first: ['只在第一次进入时执行的效果'],
   enter: ['每次进入都执行的效果'],
@@ -85,6 +88,8 @@ a1_010: {
   // ending: '结局id'                  // 终幕场景
 }
 ```
+
+`blow` 用在一下子的冲击上，24 字以内，一场最多一次。`reveal` 只用来揭开玩家一直想知道的事，一幕一两张就够。两种都可以带 `speaker` 和 `if`，在选项结果、战斗余波和中途节拍里也能用。
 
 每个场景必须有出口：`choices` / `next` / `combat` / `ending` 之一。
 
@@ -174,7 +179,7 @@ learn 能力id      log 一句话记录      toast 一句话提示     ending �
 ```js
 combat: {
   title: '桥头伏击',
-  intro: '开战时战报里的第一句描写。',
+  intro: '开战时战报里的第一句描写。',              // 也可以写成段落数组，这时会先弹出一张卡片
   enemies: [ { id: 'orc_raider', n: 3 }, { id: 'orc_chief', name: '裂牙' } ],
   allies: [ { id: 'militia', n: 2 } ],            // 可省：站在我方的 NPC
   specials: [ { id: 'rope', name: '砍断吊桥绳索', desc: '让桥上的敌人掉下去',
@@ -185,7 +190,61 @@ combat: {
   win:  { effects: ['xp 100'], goto: '…' },         // 必须有 goto
   lose: { effects: [...], goto: '…' },              // 不写 = 全灭游戏结束。主线战斗尽量写 lose：被俘、被救、丢东西
   fled: { goto: '…' },                              // 不写则用 lose
+  // win、lose、fled 都可以加 text：打完以后先显示这段文字，再去 goto
+  beats: [ Beat… ],                                 // 可省：打到一半发生的事，见下
   reward: ['gold +30', 'item +healing_potion'],
+}
+```
+
+### 战斗余波
+
+`win`、`lose`、`fled` 里的 `text` 可以是一句话，也可以是段落数组，格式和场景正文一样（`speaker`、`if`、`cls`、`{…}` 记号都能用）。先执行 `effects`，再显示文字。写了 `text` 就必须写 `goto`。
+
+### 中途节拍
+
+`beats` 里每一条只触发一次。触发时战斗停下来，弹出一张卡片，玩家点一下继续，战报里也会留下这些话。
+
+`when` 的写法：
+
+| 写法 | 什么时候触发 |
+|---|---|
+| `'round 3'` | 第 3 轮开始 |
+| `'foe 50%'` | 第一个敌人（一般是头目）的生命降到 50% 或更低 |
+| `'foe:orc_shaman 50%'` | 指定 id 的敌人降到 50% 或更低 |
+| `'hero 30%'` | 主角的生命降到 30% 或更低 |
+| `'foes 1'` | 敌人倒下或逃走后，只剩 1 个 |
+| `'ally down'` | 有同伴倒下 |
+
+触发以后可以做这些事，都可省，从上到下依次执行：
+
+| 字段 | 作用 |
+|---|---|
+| `effects` | 和别处的效果一样，先于文字执行 |
+| `text` | 段落，格式同正文。不写就不弹卡片 |
+| `healFoe: '2d8'` | 第一个敌人回血 |
+| `dmgFoes` `dmgParty` | 对全体敌人或我方造成伤害，写 `'2d6'` 或 `'2d6 fire'`，不写类型算钝击 |
+| `summon: [{ id, n, name? }]` | 敌方增援，排在这一轮最后行动 |
+| `applyFoes` `applyParty` | 施加状态，写 `{ cond, turns }` |
+| `end: 'win'`（或 `'lose'` `'fled'`） | 立刻结束战斗，走对应的结局 |
+
+一刀砍过几个血线，就从高到低依次触发。一刀直接砍死，血线节拍不再触发，除非写了 `even_if_dead: true`。`{ when: 'foe 0%', even_if_dead: true, healFoe: '40' }` 可以让头目倒下后再站起来，进入第二阶段。
+
+头目战的例子：
+
+```js
+combat: {
+  title: '断桥',
+  enemies: [ { id: 'orc_warlord', name: '裂牙' } ],
+  intro: [ '吊桥在你脚下晃。', { speaker: '裂牙', text: '过桥要留下一只手。左手右手，你自己挑。' } ],
+  beats: [
+    { when: 'foe 60%', text: [ '他看了看腰上的血，把盾扔进了河里。', { speaker: '裂牙', text: '那就两只手都留下。' } ],
+      applyFoes: { cond: 'emboldened', turns: 3 } },
+    { when: 'foe 25%', effects: ['flag bridge_cut'], dmgParty: '1d6', summon: [ { id: 'goblin', n: 2 } ],
+      text: [ { text: '桥断了。', cls: 'blow' }, { if: 'party.ilse', speaker: '伊尔瑟', text: '抓住绳子！' } ] },
+  ],
+  win:  { effects: ['xp 200'], goto: 'a1_12',
+          text: [ '裂牙跪在桥头，盯着你的刀。', { text: '刀柄上刻的是他弟弟的名字。', cls: 'reveal' } ] },
+  lose: { effects: ['item -longsword'], goto: 'a1_12b', text: '你在河滩上醒来，刀不见了。' },
 }
 ```
 

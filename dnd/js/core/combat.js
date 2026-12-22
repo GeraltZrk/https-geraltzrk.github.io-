@@ -74,51 +74,83 @@ function saveRoll(ctx, unit, abil) {
 export function unitsOf(c, side) { return c.order.map((id) => c.units[id]).filter((u) => u.side === side); }
 export function living(c, side) { return unitsOf(c, side).filter(alive); }
 
+/** Lowest hit points a unit has been brought to by wounds; beats with a threshold read this, so healing in between hides nothing. */
+function markLow(ctx, u) { u.low = Math.min(u.low ?? getMaxHp(ctx, u), Math.max(0, getHp(ctx, u))); }
+
 function bump(c, uid, key, n) {
   if (!c.stats) c.stats = {};
   const s = c.stats[uid] || (c.stats[uid] = { dealt: 0, taken: 0, healed: 0 });
   s[key] += n;
 }
 
+/** Write story paragraphs into the log; with `card` they also interrupt the fight on screen (see dismissCard). */
+function tell(ctx, list, cls, card) {
+  const c = ctx.state.combat;
+  if (!list) return;
+  const paragraphs = ctx.say([].concat(list));
+  for (const p of paragraphs) logLine(c, p.speaker ? `${p.speaker}：${p.text}` : p.text, cls);
+  if (card && paragraphs.length) (c.cards = c.cards || []).push({ paragraphs });
+}
+
 function logLine(c, text, cls) { c.log.push({ text, cls: cls || '', round: c.round }); if (c.log.length > 200) c.log.shift(); }
 
 // ---------------------------------------------------------------------------
+function addUnit(c, u) {
+  do u.uid = 'u' + (uidSeq++); while (c.units[u.uid]);   // the counter restarts when a saved fight is loaded
+  c.units[u.uid] = u;
+  c.order.push(u.uid);
+  return u;
+}
+
+const SUFFIX = '甲乙丙丁戊己庚辛';
+
+/** Put `spec.n` creatures on the field. Reinforcements act last in the round and never reuse a name already taken. */
+function addNpc(ctx, side, spec, reinforcement) {
+  const { state, db } = ctx;
+  const c = state.combat;
+  const diff = DIFF[state.difficulty] || DIFF.normal;
+  const def = db.enemies[spec.id];
+  if (!def) throw new Error(`unknown enemy ${spec.id}`);
+  const n = spec.n || 1;
+  const base = spec.name || def.name;
+  const taken = reinforcement ? Object.values(c.units).map((u) => u.name) : [];
+  const added = [];
+  for (let i = 0, k = 0; i < n; i++, k++) {
+    const baseHp = typeof def.hp === 'number' ? def.hp : R.rollDice(def.hp).total;
+    const hp = Math.max(1, Math.round(baseHp * (side === 'enemy' ? diff.hp : 1) * (spec.hpMult || 1)));
+    const letter = () => base + (SUFFIX[k] || k + 1);
+    while (taken.includes(letter())) k++;
+    const name = n > 1 || taken.includes(base) ? letter() : base;
+    added.push(addUnit(c, { side, defId: def.id, def, name, hp, maxHp: hp, conds: [], init: R.d20().kept + (def.init || 0), uses: {}, boss: !!(def.traits && def.traits.boss) }));
+  }
+  return added;
+}
+
 export function startCombat(ctx, enc) {
   const { state, db } = ctx;
-  const diff = DIFF[state.difficulty] || DIFF.normal;
-  const c = { enc, round: 1, order: [], turn: 0, units: {}, log: [], over: null, usedSpecials: {}, quickUsed: false, acted: false, started: true, stats: {} };
-  const add = (u) => { u.uid = 'u' + (uidSeq++); c.units[u.uid] = u; c.order.push(u.uid); return u; };
+  const c = { enc, round: 1, order: [], turn: 0, units: {}, log: [], over: null, usedSpecials: {}, quickUsed: false, acted: false, started: true, stats: {}, beatsDone: {}, cards: [] };
+  state.combat = c;
   // allies
   const pcInit = R.d20().kept + R.abilMod(state.pc.abil.dex) + R.passivesOf(state.pc, db).init;
-  add({ side: 'ally', sheet: 'pc', name: state.pc.name, isPc: true, conds: [], init: pcInit, uses: {} });
+  addUnit(c, { side: 'ally', sheet: 'pc', name: state.pc.name, isPc: true, conds: [], init: pcInit, uses: {} });
   if (state.pc.hp <= 0) state.pc.hp = 1;
   for (const id of state.party) {
     const ch = state.companions[id];
     if (!ch || ch.gone) continue;
     if (ch.hp <= 0) ch.hp = 1;
-    add({ side: 'ally', sheet: id, name: ch.name, conds: [], init: R.d20().kept + R.abilMod(ch.abil.dex) + R.passivesOf(ch, db).init, uses: {} });
+    addUnit(c, { side: 'ally', sheet: id, name: ch.name, conds: [], init: R.d20().kept + R.abilMod(ch.abil.dex) + R.passivesOf(ch, db).init, uses: {} });
   }
-  const addNpc = (side, spec) => {
-    const def = db.enemies[spec.id];
-    if (!def) throw new Error(`unknown enemy ${spec.id}`);
-    const n = spec.n || 1;
-    for (let i = 0; i < n; i++) {
-      const baseHp = typeof def.hp === 'number' ? def.hp : R.rollDice(def.hp).total;
-      const hp = Math.max(1, Math.round(baseHp * (side === 'enemy' ? diff.hp : 1) * (spec.hpMult || 1)));
-      const name = spec.name ? (n > 1 ? `${spec.name}${'甲乙丙丁戊己庚辛'[i] || i + 1}` : spec.name) : (n > 1 ? `${def.name}${'甲乙丙丁戊己庚辛'[i] || i + 1}` : def.name);
-      add({ side, defId: def.id, def, name, hp, maxHp: hp, conds: [], init: R.d20().kept + (def.init || 0), uses: {}, boss: !!(def.traits && def.traits.boss) });
-    }
-  };
-  for (const spec of enc.enemies || []) addNpc('enemy', spec);
-  for (const spec of enc.allies || []) addNpc('ally', spec);
+  for (const spec of enc.enemies || []) addNpc(ctx, 'enemy', spec);
+  c.firstFoe = (unitsOf(c, 'enemy')[0] || {}).uid;
+  for (const spec of enc.allies || []) addNpc(ctx, 'ally', spec);
   c.order.sort((a, b) => c.units[b].init - c.units[a].init || (c.units[a].side === 'ally' ? -1 : 1));
-  state.combat = c;
   state.stats.fights += 1;
-  if (enc.intro) logLine(c, enc.intro, 'intro');
+  // a plain sentence opens the log; a scripted exchange (array) also gets a card, or the first blows would scroll it away
+  tell(ctx, enc.intro, 'intro', Array.isArray(enc.intro) && !state.cheats.noEncounter);
   logLine(c, `第 1 轮。先攻顺序：${c.order.map((id) => c.units[id].name).join(' → ')}`, 'round');
   if (state.cheats.noEncounter) { finish(ctx, 'win'); return c; }
   if (state.cheats.ascended) divineAwe(ctx);
-  if (c.over) return c;
+  if (checkOver(ctx)) return c;
   beginTurn(ctx);
   return c;
 }
@@ -184,6 +216,7 @@ function advance(ctx) {
     c.round += 1;
     logLine(c, `第 ${c.round} 轮。`, 'round');
     if (c.enc.rounds && c.round > c.enc.rounds) { finish(ctx, c.enc.roundsOutcome || 'win'); }
+    checkOver(ctx);
   }
 }
 
@@ -234,7 +267,7 @@ function healUnit(ctx, u, amount, sourceName) {
   const max = getMaxHp(ctx, u);
   const before = tgt.hp;
   tgt.hp = Math.min(max, Math.max(0, tgt.hp) + amount);
-  if (u.down && tgt.hp > 0) { u.down = false; if (sheet) sheet.down = false; logLine(c, `${u.name}重新站了起来。`, 'heal'); }
+  if (u.down && tgt.hp > 0) { u.down = false; delete u.low; if (sheet) sheet.down = false; logLine(c, `${u.name}重新站了起来。`, 'heal'); }
   if (tgt.hp > before) logLine(c, `${u.name}恢复 ${tgt.hp - before} 点生命${sourceName ? `（${sourceName}）` : ''}。`, 'heal');
   const actor = currentUnit(c);
   if (actor && tgt.hp > before) bump(c, actor.uid, 'healed', tgt.hp - before);
@@ -257,6 +290,7 @@ function dealDamage(ctx, src, target, amount, type, opts = {}) {
   const tgt = sheet || target;
   if (tgt.tempHp > 0 && dmg > 0) { const used = Math.min(tgt.tempHp, dmg); tgt.tempHp -= used; dmg -= used; }
   tgt.hp -= dmg;
+  if (dmg > 0) markLow(ctx, target);
   if (src) bump(c, src.uid, 'dealt', Math.min(dmg, Math.max(0, tgt.hp + dmg)));
   bump(c, target.uid, 'taken', dmg);
   const typeName = DMG_TYPES[type] || type || '';
@@ -274,6 +308,7 @@ function dealDamage(ctx, src, target, amount, type, opts = {}) {
       logLine(c, `${target.name}倒下了，又站了起来。伤口合上的速度比血流出来还快。`, 'heal');
     } else if (sheet) {
       target.down = true; sheet.down = true; target.conds = [];
+      if (!target.isPc) c.alliesFallen = (c.alliesFallen || 0) + 1;
       logLine(c, `${target.name}倒地不起！`, 'down');
     } else {
       target.dead = true;
@@ -283,8 +318,92 @@ function dealDamage(ctx, src, target, amount, type, opts = {}) {
   return dmg;
 }
 
+// ---------------------------------------------------------------------------
+// Beats: scripted moments in the middle of a fight. They are looked at between actions (checkOver), never halfway through one.
+
+/** 'round N' | 'foe N%' | 'foe:<enemyId> N%' | 'hero N%' | 'foes N' | 'ally down' → its parts, or null when malformed. */
+export function parseWhen(src) {
+  const s = String(src).trim();
+  if (s === 'ally down') return { kind: 'ally', n: 0 };
+  let m = s.match(/^(round|foes) (\d+)$/);
+  if (m) return m[1] === 'round' && +m[2] < 1 ? null : { kind: m[1], n: +m[2] };
+  m = s.match(/^(hero|foe|foe:([\w-]+)) (\d+)%$/);
+  if (m && +m[3] <= 100) return { kind: m[2] ? 'foe' : m[1], id: m[2] || null, n: +m[3] };
+  return null;
+}
+
+/** '2d6' or '2d6 fire' → { dice, type } */
+export function parseDamage(src, type = 'bludgeoning') {
+  const m = String(src).trim().match(/^(.+?)\s+([a-z]+)$/);
+  return m && DMG_TYPES[m[2]] ? { dice: m[1], type: m[2] } : { dice: String(src), type };
+}
+
+const firstFoe = (c) => c.units[c.firstFoe] || unitsOf(c, 'enemy')[0];
+
+function beatDue(ctx, b, w) {
+  const c = ctx.state.combat;
+  const wounded = (u) => u && u.low !== undefined && (alive(u) || b.even_if_dead) && u.low * 100 <= w.n * getMaxHp(ctx, u);
+  switch (w.kind) {
+    case 'round': return c.round >= w.n;
+    case 'foe': return w.id ? unitsOf(c, 'enemy').some((u) => u.defId === w.id && wounded(u)) : wounded(firstFoe(c));
+    case 'hero': return wounded(unitsOf(c, 'ally').find((u) => u.isPc));
+    case 'foes': {
+      const all = unitsOf(c, 'enemy');
+      const left = all.filter(alive).length;
+      return left < all.length && left <= w.n && (left > 0 || w.n === 0 || !!b.even_if_dead);
+    }
+    case 'ally': return c.alliesFallen > 0;
+    default: return false;
+  }
+}
+
+/** Play every beat whose moment has come. Thresholds of the same kind go in the order they were passed: 60% before 30%. */
+function runBeats(ctx) {
+  const c = ctx.state.combat;
+  if (!c.enc.beats) return;
+  c.beatsDone = c.beatsDone || {};
+  const beats = c.enc.beats.map((b, i) => ({ b, i, w: parseWhen(b.when) })).filter((x) => x.w);
+  while (!c.over) {
+    const due = beats.filter((x) => !c.beatsDone[x.i] && beatDue(ctx, x.b, x.w));
+    if (!due.length) return;
+    const same = due.filter((x) => x.w.kind === due[0].w.kind && x.w.id === due[0].w.id);
+    const next = same.reduce((a, x) => ((x.w.kind === 'round' ? x.w.n < a.w.n : x.w.n > a.w.n) ? x : a));
+    c.beatsDone[next.i] = true;
+    if (next.w.kind === 'ally') c.alliesFallen -= 1;
+    playBeat(ctx, next.b);
+  }
+}
+
+function playBeat(ctx, b) {
+  const { state } = ctx;
+  const c = state.combat;
+  c.notes = [...(c.notes || []), ...applyEffects(b.effects, ctx)];
+  tell(ctx, b.text, 'beat', true);
+  if (b.healFoe) {
+    const foe = firstFoe(c);
+    if (foe.dead && b.even_if_dead) { foe.dead = false; delete foe.low; state.stats.kills -= 1; }   // he gets up again: second phase
+    if (alive(foe)) healUnit(ctx, foe, R.rollDice(b.healFoe).total, null);
+  }
+  for (const [key, side] of [['dmgFoes', 'enemy'], ['dmgParty', 'ally']]) {
+    if (!b[key]) continue;
+    const { dice, type } = parseDamage(b[key], b.type);
+    for (const u of living(c, side)) dealDamage(ctx, null, u, R.rollDice(dice).total, type);
+  }
+  for (const spec of b.summon || []) logLine(c, `${addNpc(ctx, 'enemy', spec, true).map((u) => u.name).join('、')}加入了战斗。`, 'special');
+  if (b.applyFoes) for (const u of living(c, 'enemy')) addCond(ctx, u, b.applyFoes, null);
+  if (b.applyParty) for (const u of living(c, 'ally')) addCond(ctx, u, b.applyParty, null);
+  if (b.end) finish(ctx, b.end);
+}
+
+/** The player has read the card on screen. The fight stands still until the last card is put away. */
+export function dismissCard(ctx, manualCompanions = false) {
+  ctx.state.combat.cards.shift();
+  return runUntilPlayer(ctx, manualCompanions);
+}
+
 function checkOver(ctx) {
   const c = ctx.state.combat;
+  if (!c.over) runBeats(ctx);
   if (c.over) return true;
   if (living(c, 'enemy').length === 0) { finish(ctx, 'win'); return true; }
   const pcUnit = unitsOf(c, 'ally').find((u) => u.isPc);
@@ -298,7 +417,7 @@ function finish(ctx, result) {
   const c = state.combat;
   if (c.over) return;
   c.over = result;
-  c.notes = [];
+  c.notes = c.notes || [];
   if (result === 'win') {
     let xp = 0;
     for (const u of unitsOf(c, 'enemy')) xp += (u.def && u.def.xp) || 0;
@@ -453,7 +572,7 @@ function payCost(ctx, unit, ability) {
   if (cost.slot) { const idx = findSlot(sheet, cost.slot); if (idx >= 0) sheet.slots[idx] -= 1; }
   if (cost.res && sheet.res[cost.res]) sheet.res[cost.res].cur -= (cost.n || 1);
   if (cost.uses) { sheet.uses = sheet.uses || {}; sheet.uses[ability.id] = (sheet.uses[ability.id] || 0) + 1; }
-  if (cost.hp) sheet.hp -= cost.hp;
+  if (cost.hp) { sheet.hp -= cost.hp; markLow(ctx, unit); }
 }
 
 // ---------------------------------------------------------------------------
@@ -826,6 +945,7 @@ export function runUntilPlayer(ctx, manualCompanions = false) {
   const { state } = ctx;
   const c = state.combat;
   for (let guard = 0; guard < 500 && !c.over; guard++) {
+    if (c.cards && c.cards.length) return c;   // a beat is on screen: wait for dismissCard
     const u = currentUnit(c);
     if (!alive(u)) { endTurn(ctx, true); continue; }
     if (u.isPc || (u.sheet && manualCompanions)) return c;
@@ -851,5 +971,5 @@ export function autoResolve(ctx, maxRounds = 40) {
 }
 
 /** Cheat helpers */
-export function cheatWin(ctx) { const c = ctx.state.combat; if (!c || c.over) return; for (const u of living(c, 'enemy')) { u.hp = 0; u.dead = true; } logLine(c, '（作弊）敌人全数倒下。', 'cheat'); checkOver(ctx); }
+export function cheatWin(ctx) { const c = ctx.state.combat; if (!c || c.over) return; for (const u of living(c, 'enemy')) { u.hp = 0; u.dead = true; } logLine(c, '（作弊）敌人全数倒下。', 'cheat'); finish(ctx, 'win'); }
 export function cheatHealAll(ctx) { const c = ctx.state.combat; for (const ch of partySheets(ctx.state)) { ch.hp = ch.maxHp; ch.down = false; } if (c) for (const u of unitsOf(c, 'ally')) { u.down = false; if (!u.sheet) u.hp = u.maxHp; } }

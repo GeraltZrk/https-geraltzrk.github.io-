@@ -90,13 +90,31 @@ export function restCharacter(ch, db, kind) {
   ch.conds = (ch.conds || []).filter((c) => c.persist);
 }
 
+/** What it takes to build this character again from scratch (see buildCharacter). */
+function characterSpec(pc) {
+  const { name, gender, race, subrace, cls, subclass, background, portrait, level, abil, profs, expertise, equip, learned, feats, bio } = pc;
+  return JSON.parse(JSON.stringify({ name, gender, race, subrace, cls, subclass, background, portrait, level, abil, profs, expertise, equip, learned, feats, bio, abilFinal: true }));
+}
+
+/** The hero of a save as they were on the first day. Saves from before this was recorded keep the ability scores they have now. */
+export function heroOf(state) {
+  return state.hero || { ...characterSpec(state.pc), level: 1, subclass: null, equip: null, learned: [], feats: [] };
+}
+
+/** Can this save go on in the campaign as it is now? Returns 'rev' (campaign rewritten), 'scene' (its scene is gone) or null (fine). */
+export function saveProblem(state, scenario) {
+  if ((state.rev || 0) !== (scenario.rev || 0)) return 'rev';
+  const goto = state.phase === 'result' && state.pending && state.pending.goto;
+  return !scenario.scenes[state.scene] || (goto && !scenario.scenes[goto]) ? 'scene' : null;
+}
+
 export function newGame(db, scenario, { originId, factionId, character, difficulty = 'normal', cheats = null }) {
   const origin = scenario.origins.find((o) => o.id === originId) || scenario.origins[0];
   const state = {
     v: SAVE_VERSION,
-    scenario: scenario.id, origin: origin.id, nation: origin.nation || origin.id, faction: factionId || null,
+    scenario: scenario.id, rev: scenario.rev || 0, origin: origin.id, nation: origin.nation || origin.id, faction: factionId || null,
     difficulty,
-    pc: character,
+    pc: character, hero: characterSpec(character),
     party: [], companions: {},
     inv: {}, gold: 0,
     flags: {}, vars: {}, rep: {}, world: {},

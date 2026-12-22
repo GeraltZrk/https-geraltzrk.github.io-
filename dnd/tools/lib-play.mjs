@@ -41,6 +41,7 @@ export function fight(eng, rnd) {
   const c = eng.state.combat;
   let guard = 0;
   while (!c.over && guard++ < 400) {
+    if (c.cards && c.cards.length) { Combat.dismissCard(eng.ctx, false); continue; }
     const u = Combat.currentUnit(c);
     if (!u.sheet) { Combat.endTurn(eng.ctx); Combat.runUntilPlayer(eng.ctx, false); continue; }
     const acts = Combat.availableActions(eng.ctx);
@@ -58,7 +59,7 @@ export function fight(eng, rnd) {
     if (!c.over && !c.acted && foes.length) { Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); while (!c.over && c.attacksLeft > 0 && Combat.living(c, 'enemy').length) Combat.attackAction(eng.ctx, Combat.living(c, 'enemy')[0].uid); }
     if (!c.over) { Combat.endTurn(eng.ctx); Combat.runUntilPlayer(eng.ctx, false); }
   }
-  if (!c.over) throw new Error('combat did not finish in 400 player turns');
+  if (!c.over) throw new Error('soft-lock: combat did not finish in 400 player turns');
   return c.over;
 }
 
@@ -73,6 +74,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
   if (opts.prepare) opts.prepare(state, rnd);
   const eng = new Engine(db, sc, state);
   const out = { origin: origin.id, faction: faction ? faction.id : null, cls: ch.cls, race: ch.race, seed, steps: 0, ending: null, problem: null, visited: null, fights: 0, losses: 0, trace: [] };
+  const fought = {};
   try {
     let v = eng.start();
     for (let step = 0; step < STEP_LIMIT; step++) {
@@ -82,7 +84,16 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       if (opts.trace) out.trace.push(`${st.scene} [${v.type}]`);
       if (v.type === 'ending') { out.ending = v.ending; if (!opts.noEpilogue) eng.epilogue(); break; }
       if (v.type === 'gameover') { out.losses++; if (!eng.undo()) { out.problem = `gameover at ${st.scene} with no undo`; break; } eng.state.cheats.god = true; v = eng.view(); continue; }
-      if (v.type === 'combat') { out.fights++; const res = fight(eng, rnd); if (res === 'lose') out.losses++; v = eng.finishCombat(); continue; }
+      if (v.type === 'combat') {
+        out.fights++;
+        fought[st.scene] = (fought[st.scene] || 0) + 1;
+        if (fought[st.scene] > 40) { out.problem = `soft-lock: the fight at scene ${st.scene} keeps starting over`; break; }
+        const res = fight(eng, rnd);
+        if (res === 'lose') out.losses++;
+        v = eng.finishCombat();
+        if (v.type === 'result' && !st.pending.goto && !st.pendingEnding) { out.problem = `soft-lock: the text after the fight (${res}) at scene ${st.scene} has no goto`; break; }
+        continue;
+      }
       if (v.type === 'result') { v = eng.proceed(); continue; }
       if (v.fight || v.next) { v = eng.proceed(); continue; }
       if (v.deadEnd) { out.problem = `soft-lock: no available choice at scene ${st.scene}`; break; }

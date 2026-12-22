@@ -15,7 +15,7 @@ export class Engine {
     this.listeners = [];
   }
 
-  get ctx() { return { state: this.state, db: this.db, scenario: this.scenario }; }
+  get ctx() { return { state: this.state, db: this.db, scenario: this.scenario, say: (list) => this.paragraphs(list) }; }
   on(fn) { this.listeners.push(fn); }
   emit(type, data) { for (const fn of this.listeners) fn(type, data); }
   getter() { return makeGetter(this.state, this.db, this.scenario); }
@@ -113,7 +113,7 @@ export class Engine {
     if (st.phase === 'combat' && st.combat) return { type: 'combat', combat: st.combat };
     const sc = this.scene();
     const base = {
-      id: sc.id, title: sc.title ? this.interpolate(sc.title) : null, chapter: sc.chapter || null, art: sc.art || null,
+      id: sc.id, title: sc.title ? this.interpolate(sc.title) : null, chapter: sc.chapter || null, chapterOpens: !!sc.chapter && st.visited[sc.id] === 1, art: sc.art || null,
       date: st.date, location: st.location, notes: st.notes || [],
     };
     if (st.phase === 'result' && st.pending) {
@@ -364,6 +364,14 @@ export class Engine {
     }
     if (typeof out === 'string') out = { goto: out };
     notes = notes.concat(applyEffects(out.effects, this.ctx));
+    const paragraphs = this.paragraphs(out.text ? [].concat(out.text) : []);
+    if (paragraphs.length) {
+      st.phase = 'result';
+      st.pending = { roll: null, paragraphs, goto: out.goto || null, combat: null, outcome: null };
+      st.notes = notes;
+      this.emit('result', { fight: result });
+      return this.view();
+    }
     if (out.goto) return this.enter(out.goto, { notes });
     st.notes = notes;
     return this.view();

@@ -65,14 +65,14 @@ export function openSystem(app, tab = 'main') {
       if (!info) continue;
       any = true;
       box.appendChild(h('div', { class: 'li' }, h('div', { class: 'grow' }, h('b', null, s === 'auto' ? '自动存档' : `存档 ${s}`), h('div', { class: 'd' }, saveLine(app, info)), h('div', { class: 'd' }, `${info.title || ''}　${fmtWhen(info.when)}`)),
-        button('读取', async () => { const ok = await app.resume(State.loadSlot(s)); if (ok) { m.close(); toast('已读取'); } }, { class: 'small primary' }),
+        button('读取', async () => { const ok = await app.resume(State.loadSlot(s)); if (ok) m.close(); if (ok === true) toast('已读取'); }, { class: 'small primary' }),
         s !== 'auto' ? button('删除', () => confirmDialog(`删除存档 ${s}？`, () => { State.deleteSlot(s); draw(); }), { class: 'small ghost' }) : null));
     }
     if (!any) box.appendChild(h('p', { class: 'muted' }, '暂无可读取的存档。'));
     box.appendChild(h('div', { class: 'section-title' }, '导入存档码'));
     const ta = h('textarea', { placeholder: '在此粘贴已导出的存档码' });
     box.appendChild(ta);
-    box.appendChild(button('导入并载入游戏', async () => { const st = State.importCode(ta.value); if (!st) { toast('未能识别存档码，请检查是否复制完整。', 'bad'); return; } const ok = await app.resume(st); if (ok) { m.close(); toast('已读取'); } }, { class: 'block' }));
+    box.appendChild(button('导入并载入游戏', async () => { const st = State.importCode(ta.value); if (!st) { toast('未能识别存档码，请检查是否复制完整。', 'bad'); return; } const ok = await app.resume(st); if (ok) m.close(); if (ok === true) toast('已读取'); }, { class: 'block' }));
     return box;
   };
 

@@ -60,7 +60,8 @@ export const RECAP = {
     { if: 'flag.rok_dead', text: '罗克当着你的面装弹要杀你，你趁他还没装完，一刀杀了他。' },
   ],
   a1_02c: [
-    { if: 'flag.god_cook', text: '厨子巴特的女儿菲从你床下爬出来，说她爹欠你一颗头，留在你门口给你看门。' },
+    { if: 'flag.god_cook && !flag.a1_fay_home', text: '厨子巴特的女儿菲从你床下爬出来，说她爹欠你一颗头，留在你门口给你看门。' },
+    { if: 'flag.god_cook && flag.a1_fay_home', text: '厨子巴特的女儿菲从你床下爬出来报恩，你叫她回了家，她每天早上给你送汤，还捎来厨房里的消息。' },
     { if: '!flag.god_cook && flag.fay_kept', text: '厨子巴特的女儿菲躲在床下扎了你一刀，要替她爹报仇，你把她留在了身边。' },
     { if: '!flag.god_cook && flag.fay_sent', text: '厨子巴特的女儿菲躲在床下扎了你一刀，要替她爹报仇，你给了她二十枚金冠去鱼市摆摊。' },
     { if: '!flag.god_cook && flag.fay_jailed', text: '厨子巴特的女儿菲躲在床下扎了你一刀，要替她爹报仇，你把她交给了总管。' },
@@ -110,7 +111,7 @@ export const RECAP = {
   ],
 
   // 第一幕 · 上白墙
-  a1_12: '飞龙在苇渡掀翻你的船，母亲布莉妲把你捞上来，她认得你胸口的红水线，却不肯说你父亲怎么死的。',
+  a1_12: '飞龙在苇渡掀翻你的船，母亲布莉妲把你捞上来，她认得你胸口的红水线，却不肯说你父亲和姐姐怎么死的。',
   a1_13: '阿莱克花钱买了个上尉当，下令一百二十个兵打死桥头的难民，你挡在大车前面，把难民全救了下来。',
   a1_14: '你摸进飞龙心大营烧粮，粮食早被卡拉斯伯爵换成了沙子，你跟小国王里奥内下棋，撞上了摄政。',
   a1_15: [
@@ -130,18 +131,24 @@ export const RECAP = {
     { if: 'flag.toby_smoke && !flag.ere_tea', text: '又救下梦游的托比。' },
     { if: 'flag.ere_tea && !flag.toby_smoke', text: '又捞起落水的埃蕾洛娜。' },
     { if: 'flag.camir_game && !flag.toby_smoke', text: '又跟国王赌石子全输了。' },
+    { if: 'flag.a1_16_won', text: '又赌石子赢了国王，逼他承认拿你当饵。' },
+    { if: 'flag.a1_16_trap && !flag.a1_16_won', text: '莫格半夜爬窗来报信，说国王拿你当饵。' },
     '天亮后摄政独自攻来。',
   ],
-  a1_17: '一队飞龙冲着你的披风来抓你，国王叫你站的圈原来是陷阱，他当面承认，拿你当了饵。',
+  a1_17: [
+    { if: '!flag.a1_16_trap', text: '一队飞龙冲着你的披风来抓你，国王叫你站的圈原来是陷阱，他当面承认，拿你当了饵。' },
+    { if: 'flag.a1_16_trap', text: '你明知道国王拿你当饵，还是站进了那个圈，一队飞龙冲着你的披风来抓你，没有抓走。' },
+  ],
   a1_18: [
     { if: 'flag.ball_back', text: '你把摄政扔来的炮弹推回去，砸断了他的胳膊，国王的卫兵扑上来护你，压断了你三根肋骨。' },
     { if: 'flag.god_ball', text: '你接住了摄政扔来的炮弹，一根肋骨都没有断，他绕开你，照样朝国王走去。' },
-    { if: '!flag.ball_back && !flag.god_ball', text: '你跟摄政交手，断了三根肋骨，咽不动国王的水了，他从你身上跨过去，去找国王。' },
+    { if: 'flag.a1_18_knee', text: '你掀翻了摄政，摔坏了他的左膝，也断了三根肋骨，咽不动国王的水了，他拖着腿去找国王。' },
+    { if: '!flag.ball_back && !flag.god_ball && !flag.a1_18_knee', text: '你跟摄政交手，断了三根肋骨，咽不动国王的水了，他从你身上跨过去，去找国王。' },
   ],
   a1_19: [
-    { if: 'flag.toby_pulled && !flag.verindir_pulled', text: '国王当着全军淹水，六千个兵扔了枪往后跑，你从逃兵脚下拽出了鼓手托比。' },
-    { if: 'flag.verindir_pulled && !flag.toby_pulled', text: '国王当着全军淹水，六千个兵扔了枪往后跑，你从死马下面救出了第八席维林迪尔。' },
-    { if: 'flag.refugees_pushed && !flag.toby_pulled', text: '国王当着全军淹水，六千个兵扔了枪往后跑，你把一船难民推下河，送走了他们。' },
+    { if: 'flag.toby_pulled && !flag.verindir_pulled', text: '国王当着全军淹水，六千个兵往后跑，惊马拖着国王，水线拖着你，你一把抓住托比，救了他。' },
+    { if: 'flag.verindir_pulled && !flag.toby_pulled', text: '国王当着全军淹水，六千个兵往后跑，惊马拖着国王，水线拖着你，你把第八席维林迪尔从死马下拽了出来。' },
+    { if: 'flag.refugees_pushed && !flag.toby_pulled', text: '国王当着全军淹水，六千个兵往后跑，惊马拖着国王，水线拖着你，你抱住木桩，放走了一船难民。' },
     { if: 'flag.toby_pulled && flag.verindir_pulled', text: '国王当着全军淹水，六千个兵往后跑，你叫他们站住，救了托比、维林迪尔和一船难民。' },
   ],
   a1_20: [

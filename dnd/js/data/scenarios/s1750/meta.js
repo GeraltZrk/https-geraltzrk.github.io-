@@ -1,252 +1,106 @@
-// s1750《玫瑰航路》：本剧专属纯数据。
+// s1750《玫瑰航路》：剧本总表（出身、阵营、人物、任务、结局、后日谈、旗标说明）。
 export const META = {
+  rev: 4,
+  rev: 1,
   id: 's1750',
   era: 1750,
   title: '玫瑰航路',
   coin: '金冠',
-  startDate: '1750年8月12日',
+  startDate: '1750年12月1日',
   intro: [
-    '洛伦特公司的商船来到罗祆湾，茶叶、火药和救命的药一起卸上码头。你刚刚救回一条遇险的船，还没来得及算清谁欠谁一个人情，新的护航协议便要求岸上的人交出更多权利。',
-    '从巨港城到烟州海路，你与医者、引水师、船长和工匠同行。贸易让生活彼此相连，也让一支舰队有机会把整片海岸变成自己的命令。'
+    '洛伦特东洲公司每年印一本《风历》，写明哪天哪片海起大风，五十一年没错过一次。水手照着它出海，新娘照着它选日子。没有人问过，风为什么这么听话。',
+    '1750 年 12 月 1 日夜里，长归号的底舱码着十二口归乡棺，运客死异乡的人回家。其中一口在敲。',
+    '除夕夜，你会翻到明年风历的最后一行。那一行写着你的名字。离那一天，还有九十二天。',
   ],
   tracks: [
     {
-      key: 'trade',
-      name: '航路',
-      desc: '各港之间能够稳定通船、修船与补给的程度。',
-      start: 4,
+      key: 'redsilk',
+      name: '婚礼红绸',
+      desc: '三月三日全城办喜事，红绸一条街一条街地挂。挂满南码头那天，就是三月三日。',
+      start: 1,
       min: 0,
       max: 10,
-      labels: [
-        '港道断绝',
-        '勉强通船',
-        '往来不稳',
-        '商船复航',
-        '四方通航'
-      ]
+      labels: ['还没有人挂', '旧仓街', '泵水街', '庙前街', '南码头'],
     },
+    { key: 'price', name: '你的身价', desc: '公司的牌价板上，你这个人值多少钱。只要活的。', start: 0, min: 0, max: 10, labels: ['三枚金冠', '三百金冠', '四千金冠', '四万金冠', '停牌'] },
     {
-      key: 'lives',
-      name: '居民安危',
-      desc: '居民能否得到住所、食物、救治与安全。',
-      start: 6,
+      key: 'porcelain',
+      name: '你身上的白瓷',
+      desc: '你每放开了怕一次，身上就多一片变成白瓷，再也没有知觉。',
+      start: 0,
       min: 0,
       max: 10,
-      labels: [
-        '遍地死伤',
-        '避难无门',
-        '勉强维持',
-        '有所庇护',
-        '安居有望'
-      ]
+      labels: ['一道裂口', '一片肩膀', '半边身子', '只剩脸', '整个人'],
     },
-    {
-      key: 'liberty',
-      name: '港口自主',
-      desc: '居民与船员实际参与决定生活、拒绝强征的能力。',
-      start: 6,
-      min: 0,
-      max: 10,
-      labels: [
-        '全由公司裁定',
-        '地方受制',
-        '彼此制衡',
-        '港民能议事',
-        '自主共治'
-      ]
-    },
-    {
-      key: 'pressure',
-      name: '公司武力',
-      desc: '公司通过舰炮、驻军与征用支配沿岸的程度，越低越好。',
-      start: 2,
-      min: 0,
-      max: 10,
-      labels: [
-        '无力干预',
-        '少量驻军',
-        '控制要港',
-        '军令及岸',
-        '全面接管'
-      ]
-    }
+    { key: 'saved', name: '救回来的人', desc: '你从公司的棺材里拉出来多少人。', start: 0, min: 0, max: 10, labels: ['一个也没有', '一船人', '一条街', '半座城', '全城'] },
+    { key: 'grip', name: '公司的势力', desc: '洛伦特东洲公司在这座城里说话有多管用。', start: 6, min: 0, max: 10, labels: ['只剩招牌', '缩在商站', '管着码头', '管着全港', '说一不二'] },
   ],
   reputations: [
-    {
-      key: 'company',
-      name: '洛伦特公司',
-      desc: '公司军官、雇员与商站对你的看法。',
-      start: 0
-    },
-    {
-      key: 'council',
-      name: '地方议事人',
-      desc: '地方官员、议事代表与旧权势对你的态度。',
-      start: 0
-    },
-    {
-      key: 'dockworkers',
-      name: '港口工人',
-      desc: '搬运工、船匠与沿岸劳动者的信任。',
-      start: 0
-    },
-    {
-      key: 'seafarers',
-      name: '独立船主',
-      desc: '船员与独立航运伙伴的合作意愿。',
-      start: 0
-    },
-    {
-      key: 'temples',
-      name: '庙社医者',
-      desc: '本地庙社、诊所与救助网络的支持。',
-      start: 0
-    },
-    {
-      key: 'foreign',
-      name: '外港商旅',
-      desc: '烟州、鸦老克林与其他外港商旅的信用。',
-      start: 0
-    }
+    { key: 'company', name: '公司', desc: '洛伦特东洲公司的管事、伙计和水兵怎么看你。', start: 0 },
+    { key: 'council', name: '三家执政', desc: '管兵的、管钱的、管庙的，三家人怎么看你。', start: 0 },
+    { key: 'dockworkers', name: '街坊和码头工', desc: '泵水街的街坊和南码头扛包的怎么看你。', start: 0 },
+    { key: 'seafarers', name: '船长们', desc: '全海湾开船的人怎么看你。', start: 0 },
   ],
   origins: [
     {
       id: 'company',
       name: '公司随船人员',
-      region: '洛伦特商船 · 巨港城外海',
+      region: '长归号底舱 · 巨港城外海',
       nationName: '罗祆湾与烟州海路',
-      blurb: '你随公司的船来到东方，受雇提供可靠的护航与服务。第一次看见岸上的人时，他们也在衡量，你带来的是工作还是命令。',
-      tags: [
-        '雇佣',
-        '远航',
-        '责任'
-      ],
+      blurb: '三年里你替公司钉了四百一十二口归乡棺，每一口都以为装的是死人。今晚第十二口的气孔里伸出两根手指，手指上戴着你送给姐姐的顶针。三年前升职宴上，第一块蛋糕是你亲手切给她的，第二天她就“调去总号”了。养大你的雷诺握住你拿锤子的手：接着钉。',
+      tags: ['四百一十二口', '姐姐', '接着钉'],
       startScene: 'p_company_01',
-      start: {
-        gold: 50,
-        rep: {
-          company: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          company_token: 1,
-          healing_potion: 2,
-          bandage: 2
-        }
-      }
+      start: { gold: 50, rep: { company: 2, dockworkers: -1 }, world: {  }, flags: [], items: { company_token: 1, healing_potion: 2, bandage: 2 } },
     },
     {
       id: 'estuary',
       name: '河口居民',
-      region: '巨港城 · 卡鲁尼亚纳河口',
+      region: '外沙洲 · 巨港城',
       nationName: '罗祆湾与烟州海路',
-      blurb: '你熟悉河口的潮水与邻居，知道外来的船能带来收入，也知道本地有些规矩早已让人无处可去。',
-      tags: [
-        '引水',
-        '邻里',
-        '故土'
-      ],
+      blurb: '你在棺材里醒过来，全城正在给你出殡。你拼命敲盖子，抬棺的四个街坊叫哭丧的唱响一点。十三年前你母亲灭了灯塔的灯，四十条船撞碎在礁石上，全城的孩子见了你都吐唾沫。隔壁那口棺材里躺着捡你回来的老船夫，他花钱把自己也钉了进去，就为了陪你数数。',
+      tags: ['灭灯人的种', '活埋', '全城都恨你'],
       startScene: 'p_estuary_01',
-      start: {
-        gold: 25,
-        rep: {
-          dockworkers: 1,
-          council: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          pilot_whistle: 1,
-          healing_potion: 2,
-          bandage: 2
-        }
-      }
+      start: { gold: 25, rep: { dockworkers: -1, seafarers: 1 }, world: {  }, flags: [], items: { pilot_whistle: 1, healing_potion: 2, bandage: 2 } },
     },
     {
       id: 'tea',
       name: '烟州海商船员',
-      region: '长归号 · 罗祆湾',
+      region: '长归号甲板 · 罗祆湾',
       nationName: '罗祆湾与烟州海路',
-      blurb: '你跟随商船往来烟州与罗祆，货舱里装着生计，船员口袋里装着回家的信。危机到来时，两边的人都在等你的答复。',
-      tags: [
-        '茶路',
-        '亲友',
-        '往来'
-      ],
+      blurb: '三年前你听见底舱有人敲，三长两短，是哥哥教你的暗号。船长说是老鼠，叫全船大声唱歌，唱了三天，你信了。哥哥从此“调去总号”，再也没有消息。今晚底舱又敲了，还是三长两短，船长又叫大家唱歌。',
+      tags: ['三长两短', '哥哥', '全船都在装听不见'],
       startScene: 'p_tea_01',
-      start: {
-        gold: 40,
-        rep: {
-          seafarers: 1,
-          foreign: 1
-        },
-        world: {},
-        flags: [],
-        items: {
-          tide_chart: 1,
-          healing_potion: 2,
-          bandage: 2
-        }
-      }
-    }
+      start: { gold: 40, rep: { seafarers: 2 }, world: {  }, flags: [], items: { tide_chart: 1, healing_potion: 2, bandage: 2 } },
+    },
   ],
   factions: [
     {
       id: 'charter',
       name: '稳航派',
-      motto: '许下的服务要有人长期做到。',
-      blurb: '你看重能够持续提供护航、工资与补给的组织，也要求它为自己的命令负责。',
-      tags: [
-        '稳航派'
-      ],
-      start: {
-        rep: {
-          company: 2
-        },
-        world: {
-          trade: 1,
-          pressure: 1
-        },
-        flags: []
-      }
+      motto: '把公司抢过来！那把椅子我来坐，风历我来写！',
+      blurb: '老总办吃葡萄噎死了，公司最大的那把椅子空着，三月一日投票选人。你要去抢。一枚金冠起家，抢特许状，抢股票，抢船，把坐在上面的人一个个拉下来，自己坐上去。从那天起，哪天起风、谁领工钱、谁也不许再死，都由你说了算。',
+      tags: ['夺权', '股票', '坐上那把椅子'],
+      art: 'ev_anb_global_trade',
+      start: { rep: { company: 2 }, world: {  }, flags: [] },
     },
     {
       id: 'shore',
       name: '护岸派',
-      motto: '生活在岸上的人应当有自己的决定。',
-      blurb: '你保护地方互助与居民选择，也不把旧权势的利益当成所有人的利益。',
-      tags: [
-        '护岸派'
-      ],
-      start: {
-        rep: {
-          dockworkers: 2
-        },
-        world: {
-          liberty: 1
-        },
-        flags: []
-      }
+      motto: '三月三日，这座城谁也不许死！巨港城自己做主，再不卖一个人！',
+      blurb: '三月三日十万人办喜事，有人打算让他们那天一个也活不成。你要让一座骂过你的城信你，把街坊从药碗和债主手里抢出来，把枪发给他们，把骑在城头上的老爷拽下来。到了那天，叫公司的兵看看，十万个不怕的人站在一起是什么样子。',
+      tags: ['守城', '翻案', '十万人'],
+      art: 'ev_elephants_and_peasants',
+      start: { rep: { dockworkers: 2 }, world: {  }, flags: [] },
     },
     {
       id: 'sails',
       name: '共帆派',
-      motto: '一条船走不远，就让愿意的人一起走。',
-      blurb: '你依靠跨港往来建立互助，不愿把贸易和拒绝强迫的权利分开。',
-      tags: [
-        '共帆派'
-      ],
-      start: {
-        rep: {
-          seafarers: 2
-        },
-        world: {
-          trade: 1
-        },
-        flags: []
-      }
-    }
+      motto: '把风历烧了！海是没有主人的！',
+      blurb: '公司吹了五十一年的牛：风历出一次错，十倍赔钱。你要跑到海上去，拉起海盗、鹰身女妖和四十个船长，劫它的船，烧它的书，最后叫一场大风刮在它印着“晴”的那一天，刮在它自己头上。然后拿着保单，上门要账。',
+      tags: ['海盗', '劫船', '叫公司赔到破产'],
+      art: 'ev_treasure_fleet_ship',
+      start: { rep: { seafarers: 2 }, world: {  }, flags: [] },
+    },
   ],
   premades: [
     {
@@ -258,30 +112,13 @@ export const META = {
       cls: 'fighter',
       subclass: 'fighter_company',
       background: 'soldier',
-      abil: {
-        str: 16,
-        dex: 12,
-        con: 15,
-        int: 10,
-        wis: 13,
-        cha: 9
-      },
-      profs: [
-        'athletics',
-        'perception',
-        'intimidation',
-        'survival'
-      ],
-      origins: [
-        'company'
-      ],
+      abil: { str: 16, dex: 12, con: 15, int: 10, wis: 13, cha: 9 },
+      profs: ['athletics', 'perception', 'intimidation', 'survival'],
+      origins: ['company'],
       portrait: 'gen_human_knight_m',
-      blurb: '知道一道命令会让谁受伤',
-      bio: '拿过军饷，也送过伤员。你在本国见过军官为了面子迟迟不撤，因此珍惜一份写明职责的公司工作。到了巨港城，你希望先把该办的事办好，别人是否因此把你当成侵略者，会成为你不得不面对的新问题。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
+      blurb: '雷诺教出来的第一把剑',
+      bio: '你是雷诺捡回来的孤儿，剑是他教的，钉棺材也是他教的。他说过你的右脚永远慢半拍，十八年了你还没改过来。三年前姐姐升职去了总号，你每个月给她写一封信，一封也没有回过。',
+      tags: ['孤儿', '剑', '不认输'],
     },
     {
       id: 'lorent_voice',
@@ -291,30 +128,13 @@ export const META = {
       cls: 'bard',
       subclass: 'bard_troubadour',
       background: 'merchant',
-      abil: {
-        str: 8,
-        dex: 15,
-        con: 12,
-        int: 13,
-        wis: 10,
-        cha: 17
-      },
-      profs: [
-        'persuasion',
-        'insight',
-        'performance',
-        'deception'
-      ],
-      origins: [
-        'company'
-      ],
+      abil: { str: 8, dex: 15, con: 12, int: 13, wis: 10, cha: 17 },
+      profs: ['persuasion', 'insight', 'performance', 'deception'],
+      origins: ['company'],
       portrait: 'gen_human_rogue_f',
-      blurb: '替不同语言的人说清代价',
-      bio: '可以在几种常用语之间谈价，也知道翻译不只是词语。你的半精灵家人靠长途交易积累了信任，尚未有足以免除风险的家产。公司需要你让陌生人达成一致，你则想知道这份一致是否给每个人留下拒绝的机会。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
+      blurb: '替死人唱歌，替公司圆谎',
+      bio: '归乡棺上船的时候，家属要听一支歌，你就是唱歌的那个。你会说四种话，能把哭的人劝住，能把骂的人哄走。公司说你嗓子值钱。你一直以为自己在做好事。',
+      tags: ['歌手', '会撒谎', '心软'],
     },
     {
       id: 'river_scout',
@@ -325,30 +145,13 @@ export const META = {
       cls: 'ranger',
       subclass: 'ranger_falah',
       background: 'sailor',
-      abil: {
-        str: 12,
-        dex: 15,
-        con: 14,
-        int: 11,
-        wis: 15,
-        cha: 8
-      },
-      profs: [
-        'survival',
-        'perception',
-        'athletics',
-        'nature'
-      ],
-      origins: [
-        'estuary'
-      ],
+      abil: { str: 12, dex: 15, con: 14, int: 11, wis: 15, cha: 8 },
+      profs: ['survival', 'perception', 'athletics', 'nature'],
+      origins: ['estuary'],
       portrait: 'gen_human_rogue_m',
-      blurb: '看得见水底，也认得岸上的人',
-      bio: '你从小熟悉河口的潮滩，最近才愿意接受远洋商人的引水活。船带来的收入很好，别人为省一笔引水费便把工人送进险水的事也见过。你和阿蒂拉不是同一个人，没有相同的妹妹，只共享河上工作的专业经验。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
+      blurb: '全河口的浅滩都认得，全河口的人都不理他',
+      bio: '老船夫槃陀在芦苇里捡到你的时候，你五岁，手里攥着一颗糖。你闭着眼睛也能把船撑过外沙洲，可是没有一家人肯坐你的船，他们说灭灯人的种，会把船撞上礁石。你的箭法是一个人在芦苇荡里练出来的。',
+      tags: ['引水', '独来独往', '箭'],
     },
     {
       id: 'river_hand',
@@ -359,30 +162,13 @@ export const META = {
       cls: 'monk',
       subclass: 'monk_steward',
       background: 'artisan',
-      abil: {
-        str: 12,
-        dex: 15,
-        con: 14,
-        int: 9,
-        wis: 15,
-        cha: 10
-      },
-      profs: [
-        'acrobatics',
-        'insight',
-        'athletics',
-        'perception'
-      ],
-      origins: [
-        'estuary'
-      ],
+      abil: { str: 12, dex: 15, con: 14, int: 9, wis: 15, cha: 10 },
+      profs: ['acrobatics', 'insight', 'athletics', 'perception'],
+      origins: ['estuary'],
       portrait: 'gen_human_knight_f',
-      blurb: '用手艺和拳头护住自己的街',
-      bio: '你在木工坊长大，以武僧训练锻炼身体和耐心。工匠行会保护过你的学徒资格，也曾用资格拦住没有门路的新人。你愿意保卫地方生活，却知道“以前的规矩”并不总让所有人活得好。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
+      blurb: '挨骂长大，拳头很硬',
+      bio: '你姓跋多，和庙前街那家管钱的跋多没有一点关系。槃陀说，借个有钱人的姓，吃得饱。小时候每天放学都有人堵你，你十岁那年一个人打跑了七个。从那以后，他们改成隔着一条街吐唾沫。',
+      tags: ['拳头', '嘴硬', '记仇'],
     },
     {
       id: 'tea_runner',
@@ -393,30 +179,13 @@ export const META = {
       cls: 'rogue',
       subclass: 'rogue_shadowhand',
       background: 'sailor',
-      abil: {
-        str: 8,
-        dex: 16,
-        con: 13,
-        int: 15,
-        wis: 13,
-        cha: 10
-      },
-      profs: [
-        'sleight',
-        'stealth',
-        'perception',
-        'acrobatics'
-      ],
-      origins: [
-        'tea'
-      ],
+      abil: { str: 8, dex: 16, con: 13, int: 15, wis: 13, cha: 10 },
+      profs: ['sleight', 'stealth', 'perception', 'acrobatics'],
+      origins: ['tea'],
       portrait: 'gen_human_rogue_m',
-      blurb: '能爬上桅顶，也能走进陌生码头',
-      bio: '你的工作是船上跑索、查货和在外港递信。你知道小小一包货可能装着一家的全部积蓄，也知道海关不会因为这份苦心就放行。你还没有决定要不要攒够钱自己做船主。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
+      blurb: '爬桅杆最快，开锁最快，认错最慢',
+      bio: '哥哥阿远把你带上船的时候你五岁，他十二岁。爬桅杆、打绳结、撬船长的酒柜，都是他教的。他还教过你一个暗号：三长两短，是“我在这里”。三年前你听见了那个暗号，没有下去看。',
+      tags: ['开锁', '桅杆', '欠哥哥一次'],
     },
     {
       id: 'tea_reader',
@@ -427,31 +196,14 @@ export const META = {
       cls: 'wizard',
       subclass: 'wizard_council',
       background: 'scholar',
-      abil: {
-        str: 8,
-        dex: 15,
-        con: 13,
-        int: 16,
-        wis: 13,
-        cha: 10
-      },
-      profs: [
-        'arcana',
-        'history',
-        'investigation',
-        'insight'
-      ],
-      origins: [
-        'tea'
-      ],
+      abil: { str: 8, dex: 15, con: 13, int: 16, wis: 13, cha: 10 },
+      profs: ['arcana', 'history', 'investigation', 'insight'],
+      origins: ['tea'],
       portrait: 'gen_human_mage_f',
-      blurb: '用法术验证海上传来的传闻',
-      bio: '你在烟州学过法术，随商船远行是为了见到课堂上没有的世界。书上对灵的描述彼此冲突，你习惯先观察再作判断。你带着研究笔记，却不把同船者当成供你观察的材料。',
-      tags: [
-        '航路',
-        '本作虚构'
-      ]
-    }
+      blurb: '整条船上唯一把风历从头读到尾的人',
+      bio: '哥哥在船上挣的钱，供你在烟州学了两年法术。他升职去了总号以后，你回到船上接着干活。你算过一笔账：五十一年，六百多场风，一场也没报错。教你法术的先生说，天下没有这种事。你当时以为是先生没见识。',
+      tags: ['法术', '较真', '不信巧合'],
+    },
   ],
   companions: {
     celine: {
@@ -462,28 +214,11 @@ export const META = {
       subrace: 'lorentish',
       cls: 'cleric',
       subclass: 'cleric_regent',
-      abil: {
-        str: 9,
-        dex: 12,
-        con: 14,
-        int: 10,
-        wis: 15,
-        cha: 15
-      },
-      profs: [
-        'medicine',
-        'insight',
-        'religion',
-        'persuasion'
-      ],
-      equip: {
-        weapon: 'mace',
-        armor: 'chain_shirt',
-        offhand: 'shield',
-        trinket: 'healers_satchel'
-      },
+      abil: { str: 9, dex: 12, con: 14, int: 10, wis: 15, cha: 15 },
+      profs: ['medicine', 'insight', 'religion', 'persuasion'],
+      equip: { weapon: 'mace', armor: 'chain_shirt', offhand: 'shield', trinket: 'healers_satchel' },
       portrait: 'gen_human_mage_f',
-      blurb: '公司船上的医者，希望药品能够稳定送到需要它的人手里。'
+      blurb: '公司的船医，三十一岁。骂人之前先把你的伤口包好。你千万别谢她，她听不得这两个字。',
     },
     atila: {
       id: 'atila',
@@ -493,28 +228,11 @@ export const META = {
       subrace: 'raheni',
       cls: 'ranger',
       subclass: 'ranger_falah',
-      abil: {
-        str: 12,
-        dex: 15,
-        con: 14,
-        int: 11,
-        wis: 15,
-        cha: 8
-      },
-      profs: [
-        'survival',
-        'perception',
-        'athletics',
-        'nature'
-      ],
-      equip: {
-        weapon: 'spear',
-        armor: 'leather',
-        offhand: 'shield',
-        trinket: 'halfling_luck_knot'
-      },
+      abil: { str: 12, dex: 15, con: 14, int: 11, wis: 15, cha: 8 },
+      profs: ['survival', 'perception', 'athletics', 'nature'],
+      equip: { weapon: 'spear', armor: 'leather', offhand: 'shield', trinket: 'halfling_luck_knot' },
       portrait: 'gen_human_rogue_m',
-      blurb: '熟悉河口的引水师，要让妹妹和同行都能决定自己去哪里。'
+      blurb: '引水师，二十九岁。话少，难过的时候就报水深。爹、娘和妹妹还是奴兵，三张卖身契，四千金冠，他攒了十年，攒到四百。',
     },
     wenlan: {
       id: 'wenlan',
@@ -524,28 +242,11 @@ export const META = {
       subrace: 'yan',
       cls: 'fighter',
       subclass: 'fighter_company',
-      abil: {
-        str: 15,
-        dex: 15,
-        con: 13,
-        int: 11,
-        wis: 13,
-        cha: 8
-      },
-      profs: [
-        'athletics',
-        'perception',
-        'survival',
-        'insight'
-      ],
-      equip: {
-        weapon: 'saber',
-        armor: 'breastplate',
-        offhand: null,
-        trinket: 'pocket_watch'
-      },
+      abil: { str: 15, dex: 15, con: 13, int: 11, wis: 13, cha: 8 },
+      profs: ['athletics', 'perception', 'survival', 'insight'],
+      equip: { weapon: 'saber', armor: 'breastplate', offhand: null, trinket: 'pocket_watch' },
       portrait: 'gen_human_knight_f',
-      blurb: '与船员共同经营长归号的船长，在故乡和远方之间维持可靠的往来。'
+      blurb: '长归号船长，三十四岁，嗓门比风大。船上一安静她就叫人唱歌。她弟弟三年前升了职，她还在找他。',
     },
     dorin: {
       id: 'dorin',
@@ -555,693 +256,2269 @@ export const META = {
       subrace: 'remnant_dwarf',
       cls: 'artificer',
       subclass: 'artificer_inventor',
-      abil: {
-        str: 10,
-        dex: 12,
-        con: 16,
-        int: 16,
-        wis: 13,
-        cha: 8
-      },
-      profs: [
-        'arcana',
-        'investigation',
-        'athletics',
-        'perception'
-      ],
-      equip: {
-        weapon: 'light_crossbow',
-        armor: 'chain_shirt',
-        offhand: null,
-        trinket: 'gnomish_spectacles'
-      },
+      abil: { str: 10, dex: 12, con: 16, int: 16, wis: 13, cha: 8 },
+      profs: ['arcana', 'investigation', 'athletics', 'perception'],
+      equip: { weapon: 'light_crossbow', armor: 'chain_shirt', offhand: null, trinket: 'gnomish_spectacles' },
       portrait: 'dwarven_natural_scientist',
-      blurb: '受雇不同商家的船匠，愿意让使用工具的人也有权拒绝工具被拿来伤人。'
-    }
+      blurb: '九十岁的矮人匠人，设计过一种埋错了能自己爬出来的棺材，得过公司的金奖。他怕死，怕得理直气壮。',
+    },
+    renaud: {
+      id: 'renaud',
+      name: '雷诺·梅罗维克',
+      gender: 'm',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      abil: { str: 16, dex: 14, con: 14, int: 12, wis: 12, cha: 10 },
+      profs: ['athletics', 'intimidation', 'perception', 'insight'],
+      equip: { weapon: 'longsword', armor: 'half_plate', offhand: null, trinket: 'pocket_watch' },
+      portrait: 'gen_human_knight_m',
+      blurb: '公司舰队总管，四十八岁。你的剑是他教的，你的命是他花三枚金冠买的。他说话像下操，只叫你“孩子”。',
+    },
+    maya: {
+      id: 'maya',
+      name: '摩耶',
+      gender: 'f',
+      race: 'human',
+      subrace: 'raheni',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      abil: { str: 10, dex: 17, con: 13, int: 12, wis: 13, cha: 10 },
+      profs: ['acrobatics', 'stealth', 'intimidation', 'perception'],
+      equip: { weapon: 'shortsword', armor: 'leather', offhand: 'shortsword', trinket: 'halfling_luck_knot' },
+      portrait: 'gen_human_rogue_f',
+      blurb: '租给公司的奴兵副将，二十四岁，双刀。再升两级，她就能把自己买下来。她要的是公道价钱，谁可怜她，她砍谁。',
+    },
   },
   quests: {
-    q_main: {
-      title: '玫瑰航路',
-      desc: '在贸易、灵乱与军事接管之间保护实际生活的人。',
-      stages: [
-        '完成出身地的救援。',
-        '与其他船员汇合。',
-        '应对灵乱初起后的变化。',
-        '建立港口和船队之间的合作。',
-        '前往外港寻找独立补给。',
-        '面对武装封港，决定是否改写夺港。',
-        '在新港务下兑现与同伴的承诺。',
-        '阻止最后的炮击与强迁，决定自己的去向。'
-      ],
-      doneText: '你完成了选择的道路，留下真实可用的救助、航路与自由。'
+    q_prologue: {
+      title: '谁在棺材里',
+      desc: '长归号底舱有十二口归乡棺。死人不会敲盖子。',
+      stages: ['在天亮以前把棺材打开，把里面的人放出来。', '第一口已经沉了。活着的人要藏起来，你答应过替沉下去的那个人带一句话。'],
+      doneText: '里面全是活人。沉下去的那个叫桑陀，他娘在泵水街卖粥。',
     },
-    q_fleet: {
-      title: '船还要继续开',
-      desc: '使独立船主能够在危机中继续往来。',
-      stages: [
-        '联络愿意合作的船员。',
-        '建立货源与修船联系。',
-        '形成接应与通行办法。',
-        '让船队拥有可以长期维持的安排。'
-      ],
-      doneText: '独立往来有了可以执行的共同安排。'
+    q_ch1: {
+      title: '风是谁做的',
+      desc: '棺材一沉，满天星星的海上当场起了大风，和风历上印的时辰一分不差。',
+      stages: ['找到桑陀的娘，再弄清公司为什么要活人。', '风是人做的，公司拿活人换风。把逃出来的八个人藏好。', '有人把他们又送上了船。找出是谁卖的，查到风历是在哪里印的。', '进风历院，看明年那本风历的最后一行。'],
+      doneText: '最后一行是三月三日，巨港城。拿去换风的那个人，是你。',
     },
-    q_celine: {
-      title: '病床前的决定',
-      desc: '帮助塞莉娜维护医治病人的责任。',
-      stages: [
-        '认识船医与药物的缺口。',
-        '解决公共救护与公司药品分配。',
-        '保护诊所按伤势救治的能力。',
-        '拒绝把已稳定的病人交给强制征工队。'
-      ],
-      doneText: '诊所继续救人，不以被征走工作作为获得医治的条件。'
+    q_route_c: {
+      title: '把公司抢过来',
+      desc: '总办的椅子空着，三月一日投票。你要坐上去。',
+      stages: ['回商站，从代理的人做起，摸清公司的钱和账。', '你当上了代总办。在二月十一日的董事会以前，拿到扳倒玛丽安的证据。', '从棺材里出来，抢特许状，抢股票，抢人，赶在三月一日以前。', '你坐上了那把椅子。三月三日还没有过去，去高庙地下找玛丽安。'],
+      doneText: '公司归你了。',
     },
-    q_atila: {
-      title: '妹妹的去向',
-      desc: '帮助摩耶脱离役债，由她自己决定生活。',
-      stages: [
-        '听阿蒂拉说明摩耶的处境。',
-        '找出缆场实际怎样控制人。',
-        '为离开安排可靠接应。',
-        '救出摩耶并承认她的独立选择。'
-      ],
-      doneText: '摩耶可以自由选择工作与住处。'
+    q_route_s: {
+      title: '这座城谁也不许死',
+      desc: '三月三日全城办喜事，公司打算那天把城刮平。',
+      stages: ['没有人信你。去把证据找回来，摆到全城人面前。', '喜酒里有药，全城人都喝过。在三月三日以前想出办法来。', '街坊把你抢回来了。翻掉旧案，解开项圈，教全城的人不怕。', '公司的船队到了门口。守住水井，守住水闸，守住城门。'],
+      doneText: '三月三日过去了，这座城谁也没有死。',
     },
-    q_wenlan: {
-      title: '有家可回的航次',
-      desc: '让闻澜的船员与亲友保有自己的往来。',
-      stages: [
-        '与长归号建立合作。',
-        '了解留在烟州的亲友。',
-        '为家人安排补给或接驳。',
-        '让船员与家属自主决定去留。'
-      ],
-      doneText: '长归号仍由愿意合作的船员决定航程。'
+    q_route_w: {
+      title: '把风历烧了',
+      desc: '公司说风历出一次错，十倍赔钱。那就叫它错一次。',
+      stages: ['逃出城，拉起船队，去鬼市找四十个船长。', '躲开雷诺的舰队，把真相告诉全海湾开船的人。', '船队没了，你还在。收保单，收木牌，把雷诺的船抢过来。', '把真风历印出来，叫全海湾的人都看见。'],
+      doneText: '从此没有人照着公司的书出海了。',
     },
-    q_dorin: {
-      title: '工匠的手',
-      desc: '让多林的技术与工人的生活不被强征挟持。',
-      stages: [
-        '在船台一起修理船具。',
-        '看清旧设计被怎样使用。',
-        '保护工人与他们的家属。',
-        '保留由工匠自己维护的生产与生活。'
-      ],
-      doneText: '工人不必拿家属作人质才有资格工作。'
+    q_kin_company: {
+      title: '你钉了多少口',
+      desc: '姐姐伊薇特没有去总号。她被你亲手钉进了棺材。',
+      stages: ['找到姐姐被带去了哪里。', '她在外沙洲的玫瑰院，三百张床里的一张，床头没有名字。去救她。', '她出来了。她要你当着所有人的面回答一句话：你钉了多少口？'],
+      doneText: '四百一十二口。你说出来了。',
     },
-    q_spirits: {
-      title: '给水留下路',
-      desc: '寻找居民与地方灵体可以共同使用的空间。',
-      stages: [
-        '查看最初的通水争端。',
-        '让旧水道重新通行。',
-        '落实可长期维护的河岸安排。'
-      ],
-      doneText: '河道和住处有了各自的空间，维护由愿意承担的人继续。'
-    }
+    q_kin_estuary: {
+      title: '灯是谁灭的',
+      desc: '全城骂了你十三年，说你母亲灭了灯，害死四十条船的人。可是那天沉的船上，一个乘客也没有找到。',
+      stages: ['弄清十三年前那天夜里灯塔上出了什么事。', '你母亲叫须摩提，灭灯以前她把自己钉进了一口棺材。那口棺材还在。找到它。', '棺材找到了，钉子是从里面钉上的。起开它。'],
+      doneText: '那四十条船是来抓人的，船是空的。你把灯又点了起来。',
+    },
+    q_kin_tea: {
+      title: '三长两短',
+      desc: '三年前哥哥在底舱敲了三天，你没有下去看。',
+      stages: ['问清楚哥哥最后在哪口棺材里，说过什么。', '哥哥的同船兄弟阿沛说，他有话刻在棺材盖上。找到那块盖子。', '盖子找到了。把上面的字读完，然后敲回去。'],
+      doneText: '三长两短，你敲回去了。',
+    },
   },
   chapters: [
+    { title: '序章 · 接着钉', scene: 'p_company_01', note: '公司出身的开场。', if: 'origin == \'company\'', effects: ['level 1'] },
+    { title: '序章 · 你的葬礼', scene: 'p_estuary_01', note: '河口出身的开场。', if: 'origin == \'estuary\'', effects: ['level 1'] },
+    { title: '序章 · 老鼠', scene: 'p_tea_01', note: '海商出身的开场。', if: 'origin == \'tea\'', effects: ['level 1'] },
     {
-      title: '公司随船序章',
-      scene: 'p_company_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
-      effects: [
-        'level 1',
-        'gold +100'
-      ]
-    },
-    {
-      title: '河口居民序章',
-      scene: 'p_estuary_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
-      effects: [
-        'level 1',
-        'gold +100'
-      ]
-    },
-    {
-      title: '烟州海商序章',
-      scene: 'p_tea_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
-      effects: [
-        'level 1',
-        'gold +100'
-      ]
-    },
-    {
-      title: '第一幕 · 港口的来客',
+      title: '第一幕 · 宜嫁娶',
       scene: 'a1_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
-      effects: [
-        'level 2',
-        'gold +100'
-      ]
+      note: '离三月三日还有九十天。二级，你刚被三枚金冠买下来。',
+      effects: ['level 2', 'gold +30', 'flag p_daya_promise', 'world porcelain =1', { if: '!item.s1750_three_crowns', then: ['item +s1750_three_crowns'] }],
     },
     {
-      title: '第二幕 · 谁能封住海口',
-      scene: 'a2_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
+      title: '稳航 · 第二幕',
+      scene: 'a2c_01',
+      note: '四级。你走进商站，去抢那把椅子。',
       effects: [
         'level 4',
         'gold +100',
-        {
-          if: '!party.celine && !flag.celine_left',
-          then: [
-            'companion +celine'
-          ]
-        },
-        {
-          if: '!party.atila && !flag.atila_left',
-          then: [
-            'companion +atila'
-          ]
-        },
-        {
-          if: '!party.wenlan && !flag.wenlan_left',
-          then: [
-            'companion +wenlan'
-          ]
-        }
-      ]
+        'unflag rt_s',
+        'unflag rt_w',
+        'flag rt_c',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_burnt',
+        'item +s1750_calendar_key',
+        { if: '!item.s1750_three_crowns', then: ['item +s1750_three_crowns'] },
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
     },
     {
-      title: '第三幕 · 岸上的生活',
-      scene: 'a3_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
+      title: '护岸 · 第二幕',
+      scene: 'a2s_01',
+      note: '四级。全城没有人信你。',
+      effects: [
+        'level 4',
+        'gold +100',
+        'unflag rt_c',
+        'unflag rt_w',
+        'flag rt_s',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_read',
+        'item +s1750_calendar_key',
+        { if: '!item.s1750_three_crowns', then: ['item +s1750_three_crowns'] },
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
+    },
+    {
+      title: '共帆 · 第二幕',
+      scene: 'a2w_01',
+      note: '四级。你跳进水渠，逃到海上。',
+      effects: [
+        'level 4',
+        'gold +100',
+        'unflag rt_c',
+        'unflag rt_s',
+        'flag rt_w',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        { if: '!item.s1750_three_crowns', then: ['item +s1750_three_crowns'] },
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
+    },
+    {
+      title: '稳航 · 第三幕',
+      scene: 'a3c_01',
+      note: '六级。你在一口钉死的棺材里。',
       effects: [
         'level 6',
-        'gold +100',
-        'flag port_taken',
-        'world pressure 7',
-        {
-          if: '!party.celine && !flag.celine_left',
-          then: [
-            'companion +celine'
-          ]
-        },
-        {
-          if: '!party.atila && !flag.atila_left',
-          then: [
-            'companion +atila'
-          ]
-        },
-        {
-          if: '!party.wenlan && !flag.wenlan_left',
-          then: [
-            'companion +wenlan'
-          ]
-        },
-        {
-          if: '!party.dorin && !flag.dorin_left',
-          then: [
-            'companion +dorin'
-          ]
-        }
-      ]
+        'gold +200',
+        'unflag rt_s',
+        'unflag rt_w',
+        'flag rt_c',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_c start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_burnt',
+        'item +s1750_calendar_key',
+        'world porcelain =3',
+        'world redsilk =7',
+        'flag c_fear_known',
+        'flag c_ledger_full',
+        'flag c_proofs18',
+        'flag c_names_read',
+        'flag maya_yours',
+        'item +s1750_renaud_saber',
+      ],
     },
     {
-      title: '终章 · 航路属于谁',
-      scene: 'f_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
+      title: '护岸 · 第三幕',
+      scene: 'a3s_01',
+      note: '六级。囚车拉着你往码头走。',
       effects: [
-        'level 8',
-        'gold +100',
-        'flag port_taken',
-        'world pressure 7',
-        {
-          if: '!party.celine && !flag.celine_left',
-          then: [
-            'companion +celine'
-          ]
-        },
-        {
-          if: '!party.atila && !flag.atila_left',
-          then: [
-            'companion +atila'
-          ]
-        },
-        {
-          if: '!party.wenlan && !flag.wenlan_left',
-          then: [
-            'companion +wenlan'
-          ]
-        },
-        {
-          if: '!party.dorin && !flag.dorin_left',
-          then: [
-            'companion +dorin'
-          ]
-        }
-      ]
+        'level 6',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_w',
+        'flag rt_s',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_s start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_read',
+        'item +s1750_calendar_key',
+        'world porcelain =3',
+        'world redsilk =7',
+        'flag s_wine_known',
+        'flag s_proofs18',
+        'flag s_bonds',
+        'flag s_mother_known',
+        'flag s_suma_spoke',
+        'item +s1750_temple_spear',
+      ],
     },
     {
-      title: '凡人改写 · 自由港',
-      scene: 'rw_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
+      title: '共帆 · 第三幕',
+      scene: 'a3w_01',
+      note: '六级。你跳海了，有一张大嘴正在等你。',
       effects: [
-        'level 5',
-        'gold +100',
-        'flag rw_pilots',
-        'flag rw_powder',
-        'flag rw_channel',
-        {
-          if: '!party.celine && !flag.celine_left',
-          then: [
-            'companion +celine'
-          ]
-        },
-        {
-          if: '!party.atila && !flag.atila_left',
-          then: [
-            'companion +atila'
-          ]
-        },
-        {
-          if: '!party.wenlan && !flag.wenlan_left',
-          then: [
-            'companion +wenlan'
-          ]
-        },
-        {
-          if: '!party.dorin && !flag.dorin_left',
-          then: [
-            'companion +dorin'
-          ]
-        }
-      ]
+        'level 6',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_s',
+        'flag rt_w',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_w start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        'world porcelain =3',
+        'world redsilk =7',
+        'flag w_captain',
+        'flag w_ballot',
+        'flag w_surui_known',
+        'flag w_truth_told',
+        'flag w_thirtyone',
+        'flag w_harpies',
+        'item +ship_saber',
+      ],
     },
     {
-      title: '神的改写 · 开放的海',
-      scene: 'gd_01',
-      note: '章节入口补足这一时期的最低等级与历史状态，神线仍需自行启用神格。',
+      title: '稳航 · 终章',
+      scene: 'f_c_01',
+      note: '十级。三月二日半夜，玛丽安不见了。',
       effects: [
-        'level 3',
+        'level 10',
+        'gold +200',
+        'unflag rt_s',
+        'unflag rt_w',
+        'flag rt_c',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_c start',
+        'quest q_route_c stage 3',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_burnt',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =9',
+        'flag c_fear_known',
+        'flag c_ledger_full',
+        'flag c_proofs18',
+        'flag c_names_read',
+        'flag renaud_dead',
+        'flag maya_yours',
+        'item +s1750_renaud_saber',
+        'flag c_charter',
+        'flag c_shares',
+        'flag c_windcrew',
+        'flag c_vote_won',
+        'flag c_wine_known',
+        'flag kin_saved',
+        'flag elodie_free',
+        'flag wenlan_ally',
+        'flag c_trusted_renaud',
+        'flag c_last_forgive',
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.maya', then: ['companion +maya'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.celine', then: ['companion +celine'] },
+      ],
+    },
+    {
+      title: '护岸 · 终章',
+      scene: 'f_s_01',
+      note: '十级。三月二日，满城的井里都有棺材。',
+      effects: [
+        'level 10',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_w',
+        'flag rt_s',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_s start',
+        'quest q_route_s stage 3',
+        'flag face_chipped',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_read',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =9',
+        'flag s_wine_known',
+        'flag s_proofs18',
+        'flag s_bonds',
+        'flag s_mother_known',
+        'flag s_suma_spoke',
+        'item +s1750_temple_spear',
+        'flag s_truth',
+        'flag s_collars',
+        'flag s_wine',
+        'flag s_drilled',
+        'flag s_statue',
+        'flag s_chest',
+        'flag s_powder',
+        'flag s_mother_coffin',
+        'flag kin_saved',
+        'flag elodie_free',
+        'flag s_face_mended',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.renaud', then: ['companion +renaud'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+      ],
+    },
+    {
+      title: '共帆 · 终章',
+      scene: 'f_w_01',
+      note: '十级。三月二日，去风历院印最后一本书。',
+      effects: [
+        'level 10',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_s',
+        'flag rt_w',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_w start',
+        'quest q_route_w stage 3',
+        'flag celine_tested',
+        'flag w_dorin_told',
+        'flag w_forty_thousand',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =9',
+        'flag w_captain',
+        'flag w_ballot',
+        'flag w_surui_known',
+        'flag w_truth_told',
+        'flag w_thirtyone',
+        'flag w_harpies',
+        'item +ship_saber',
+        'flag w_whale',
+        'flag w_fear_known',
+        'flag w_god_calm',
+        'flag w_policies',
+        'flag w_tokens',
+        'flag w_anchor',
+        'flag w_wall',
+        'flag w_third_sword',
+        'flag w_renaud_line',
+        'flag kin_saved',
+        'flag elodie_free',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+      ],
+    },
+    {
+      title: '稳航 · 凡人改写',
+      scene: 'rw_c_01',
+      note: '十级。把椅子搬上甲板，公司不姓洛伦特了。',
+      effects: [
+        'level 10',
+        'gold +200',
+        'unflag rt_s',
+        'unflag rt_w',
+        'flag rt_c',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_c start',
+        'quest q_route_c stage 3',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_burnt',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =10',
+        'flag c_fear_known',
+        'flag c_ledger_full',
+        'flag c_proofs18',
+        'flag c_names_read',
+        'flag renaud_dead',
+        'flag maya_yours',
+        'item +s1750_renaud_saber',
+        'flag c_charter',
+        'flag c_shares',
+        'flag c_windcrew',
+        'flag c_vote_won',
+        'flag c_wine_known',
+        'flag kin_saved',
+        'flag elodie_free',
+        'flag wenlan_ally',
+        'flag c_trusted_renaud',
+        'flag c_last_forgive',
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.maya', then: ['companion +maya'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.celine', then: ['companion +celine'] },
+      ],
+    },
+    {
+      title: '护岸 · 凡人改写',
+      scene: 'rw_s_01',
+      note: '十级。十万件喜服下面，十万条枪。',
+      effects: [
+        'level 10',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_w',
+        'flag rt_s',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_s start',
+        'quest q_route_s stage 3',
+        'flag face_chipped',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_read',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =10',
+        'flag s_wine_known',
+        'flag s_proofs18',
+        'flag s_bonds',
+        'flag s_mother_known',
+        'flag s_suma_spoke',
+        'item +s1750_temple_spear',
+        'flag s_truth',
+        'flag s_collars',
+        'flag s_wine',
+        'flag s_drilled',
+        'flag s_statue',
+        'flag s_chest',
+        'flag s_powder',
+        'flag s_mother_coffin',
+        'flag kin_saved',
+        'flag elodie_free',
+        'flag s_face_mended',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.renaud', then: ['companion +renaud'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+      ],
+    },
+    {
+      title: '共帆 · 凡人改写',
+      scene: 'rw_w_01',
+      note: '十级。你自己躺进棺材，去公司的旗舰下面。',
+      effects: [
+        'level 10',
+        'gold +200',
+        'unflag rt_c',
+        'unflag rt_s',
+        'flag rt_w',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 done',
+        'flag a1_maya_face',
+        'flag bela_dead',
+        'quest q_route_w start',
+        'quest q_route_w stage 3',
+        'flag celine_tested',
+        'flag w_dorin_told',
+        'flag w_forty_thousand',
+        { if: "origin == 'company'", then: ['quest q_kin_company start', 'quest q_kin_company stage 3'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start', 'quest q_kin_estuary stage 3'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start', 'quest q_kin_tea stage 3'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        'world porcelain =4',
+        'world redsilk =10',
+        'flag w_captain',
+        'flag w_ballot',
+        'flag w_surui_known',
+        'flag w_truth_told',
+        'flag w_thirtyone',
+        'flag w_harpies',
+        'item +ship_saber',
+        'flag w_whale',
+        'flag w_fear_known',
+        'flag w_god_calm',
+        'flag w_policies',
+        'flag w_tokens',
+        'flag w_anchor',
+        'flag w_wall',
+        'flag w_third_sword',
+        'flag w_renaud_line',
+        'flag kin_saved',
+        'flag elodie_free',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+      ],
+    },
+    {
+      title: '稳航 · 神的改写',
+      scene: 'gd_c_01',
+      note: '先在作弊菜单里升神。天下的风归你写。',
+      effects: [
+        'level 4',
         'gold +100',
+        'unflag rt_s',
+        'unflag rt_w',
+        'flag rt_c',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
         'flag gd_from_a1',
-        {
-          if: '!party.celine && !flag.celine_left',
-          then: [
-            'companion +celine'
-          ]
-        },
-        {
-          if: '!party.atila && !flag.atila_left',
-          then: [
-            'companion +atila'
-          ]
-        },
-        {
-          if: '!party.wenlan && !flag.wenlan_left',
-          then: [
-            'companion +wenlan'
-          ]
-        },
         'unflag gd_from_a2',
         'unflag gd_from_a3',
-        'unflag gd_from_f'
-      ]
-    }
+        'unflag gd_from_f',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
+    },
+    {
+      title: '护岸 · 神的改写',
+      scene: 'gd_s_01',
+      note: '先在作弊菜单里升神。1699 年死的人要回家了。',
+      effects: [
+        'level 4',
+        'gold +100',
+        'unflag rt_c',
+        'unflag rt_w',
+        'flag rt_s',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        'flag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
+    },
+    {
+      title: '共帆 · 神的改写',
+      scene: 'gd_w_01',
+      note: '先在作弊菜单里升神。你叫海退下去。',
+      effects: [
+        'level 4',
+        'gold +100',
+        'unflag rt_c',
+        'unflag rt_s',
+        'flag rt_w',
+        'flag p_daya_promise',
+        'flag a1_ticket',
+        'flag daya_told',
+        'world redsilk =5',
+        'world price =4',
+        'world porcelain =2',
+        'world saved =1',
+        'flag a1_fear_book',
+        'flag fear_others',
+        'flag safe_city',
+        'flag seven_saved',
+        'flag a1_got_roll',
+        'quest q_prologue done',
+        'quest q_ch1 start',
+        { if: "origin == 'company'", then: ['quest q_kin_company start'] },
+        { if: "origin == 'estuary'", then: ['quest q_kin_estuary start'] },
+        { if: "origin == 'tea'", then: ['quest q_kin_tea start'] },
+        'flag page_kept',
+        'item +s1750_calendar_key',
+        'flag gd_from_a1',
+        'unflag gd_from_a2',
+        'unflag gd_from_a3',
+        'unflag gd_from_f',
+        { if: '!party.celine', then: ['companion +celine'] },
+        { if: '!party.atila', then: ['companion +atila'] },
+        { if: '!party.wenlan', then: ['companion +wenlan'] },
+        { if: '!party.dorin', then: ['companion +dorin'] },
+      ],
+    },
   ],
   endings: {
-    haven: {
-      title: '港口有灯',
-      subtitle: '在公司统治下保住救助与议事的地方',
+    director: {
+      title: '总办',
+      subtitle: '城门钥匙放在你桌上',
+      art: 'ev_anb_global_trade',
       text: [
-        '公司仍掌握巨港城的海关与驻军，你阻止了总管继续炮击和强迁。旧仓街和诊所继续开门，居民参与救护和分配，病人不必拿自己以后的人生来换一张病床。',
-        '你留下的不只是一批存粮，还有能相互核对、愿意承担责任的人。船工与医者会争论怎样用钱，也知道谁能在命令伤人时一起站出来。',
-        '你把下一批伤药送进院门，听见里面有人正在教新来的孩子辨认药草。'
-      ]
-    },
-    captain: {
-      title: '自在之帆',
-      subtitle: '把独立航路留给愿意合作的人',
-      text: [
-        '巨港城依然受公司管理，你和船主却保住了跨港往来与相互接应的能力。公司的许可影响停泊，却没有夺去所有人选择另一条航路的办法。',
-        '船队由愿意同行的人组成，长归号也保留自己的船员决定。你承担联络、护航和救急，并不因为曾经帮过谁，就有权永久征用他们的生活。',
-        '下一阵顺风到来时，你看着伙伴各自确认目的地，随后向等候的船员发出出航信号。'
-      ],
-      art: 'ev_treasure_fleet_ship'
-    },
-    hearth: {
-      title: '岸上人家',
-      subtitle: '从一条街继续做起',
-      text: [
-        '公司的旗仍在港口升起，宏大的制度没有因你守住一条街就全部改变。这条街上的家庭却真实保住了住处，人们能够在下一次征用来到时找到一起说话的人。',
-        '你继续安排粮食、修理与诊疗，认识新来的人，也送别想去远方的人。你愿意在这里承担长期的生活，也让其他人能够认真安排自己的未来。',
-        '傍晚有人喊你来帮忙搬桌子，邻居准备庆祝一场婚礼，你放下工具走过去。'
-      ]
-    },
-    rose: {
-      title: '玫瑰授剑',
-      subtitle: '用取得的职位兑现自己的责任',
-      text: [
-        '你在公司中获得了职位，也明确记得自己亲手阻止过怎样的命令。巨港城的殖民行政仍在，受保护的居民却不能因为你换了一身衣服就被重新交出去。',
-        '你把可执行的救助、发薪与申诉安排留在职责里，愿意为拒绝强征承担同僚的压力。职位能带来资源，也让每一次签署都更需要知道会落到谁身上。',
-        '新的任命送来时，你先去看码头上的人，再决定这一回应该怎样使用手里的权力。'
-      ],
-      art: 'ev_multi_racial_merc'
-    },
-    freeport: {
-      title: '自由的河口',
-      subtitle: '洛伦特公司的吞并没有发生',
-      text: [
-        '你亲手在旗舰上击败雷诺，迫使舰队解除武装。部缚乌离的河口没有成为洛伦特公司殖民地，港口继续与世界做生意，却不再用军事服从换取通行。',
-        '旧奴主也没能借你的胜利恢复对人的占有。获释工人可以拒绝雇佣、离开旧主，公共仓与自愿工作让这种自由不至于在第一夜饥饿里消失。',
-        '几年之后，港务会仍要处理修船、发薪与巡航的分歧。这些问题由居民和船员自己参与决定，你已经为他们保住了拒绝武装强征的能力。',
-        '几十年后的地图上，这片河口属于自主港邦。后来者会记得你怎样走到雷诺面前，也能从自己的生活里看见那一战为什么值得。'
-      ]
-    },
-    open_sea: {
-      title: '海天之间',
-      subtitle: '罗祆河口不再服从殖民舰炮',
-      divine: true,
-      text: [
-        '{?flag.port_taken:公司已经建立的统治被你解除，居民记得过去的强征，却不再受它决定未来。|公司尚未完成的吞并被你阻止，居民不必先失去自己的港口再等待后来人收复。}你同时解除了舰队武装、释放被奴役者，并给海湾留下长期安全。',
-        '来往的商人仍可以提出自己的价格，岸上的人仍可以拒绝。贸易与信仰没有被强行统一，谁也不能因为不愿服从某个主人就失去住所和生计。',
-        '神迹已经完成，之后是否继续施展神力由你决定。被打开的门不会重新锁上，安全的港湾也不会要求人们每天以新的屈服换取保护。',
-        '许多年后，孩子们从不同的讲述里认识你，也从仍能自由出航的船上理解那段历史。你的胜利没有使他们免去劳动，却让劳动与生活终于属于自己。'
-      ]
-    }
-  },
-  endingScenes: {
-    haven: 'end_haven',
-    captain: 'end_captain',
-    hearth: 'end_hearth',
-    rose: 'end_rose',
-    freeport: 'rw_end',
-    open_sea: 'gd_end'
-  },
-  epilogues: [
-    {
-      if: '!flag.rw_won && !flag.gd_won',
-      title: '1820 · 公司的港口',
-      text: [
-        '1820年，洛伦特公司的殖民行政仍存在，控制税收、贸易和军事安排。你保住的街区、诊所与船队在其中继续维护具体生活，局部成果没有被描述成从未发生的全面解放。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.ending_haven',
-      title: '1772 · 开着的门',
-      text: [
-        '医院与公共仓换过负责人，居民仍能参与用药与救济的安排。你当年阻止的强迁没有在十年后被悄悄补做。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.ending_captain',
-      title: '1772 · 下一次远航',
-      text: [
-        '独立船主仍要应付公司的收费，却能共同寻找替代港口。互助使单独一条船遇险时不必把全部未来抵给最强的商人。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.ending_hearth',
-      title: '1772 · 邻人的名字',
-      text: [
-        '街上有新生的孩子，也有人去世。你参与维护的日常让他们能认真生活，不必每年都从失去住处开始。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.ending_rose',
-      title: '1772 · 该拒绝的命令',
-      text: [
-        '你的职权仍在公司之内，也仍有它的局限。被你明确保护的居民可以援引已有安排，要求下一任官员继续负责。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.celine_task_done && !flag.celine_left',
-      title: '1772 · 医者的职责',
-      text: [
-        '塞莉娜五十四岁时仍在诊所看病，年轻医者负责更多夜间急诊。患者不因不能劳动失去病床，{?flag.celine_shared_medicine:早年两边医者按病情分药的做法也留了下来，|}她把这项原则教给后来的人。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.celine_left',
-      title: '1772 · 另一间诊所',
-      text: [
-        '塞莉娜在水渠边继续行医，没有忘记你把病人交给征工队的那次决定。她建立了自己的救助关系，拒绝并没有使她的人生停在那里。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.maya_free && !flag.maya_returned',
-      title: '1782 · 自由的手艺',
-      text: [
-        '摩耶经营自己选择的打索工作，教新人识别湿麻与受力。她可以拒绝一份不合适的雇约，别人介绍她时先说她会做什么，不再说她原属于谁。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && (!flag.maya_free || flag.maya_returned)',
-      title: '1772 · 尚未结束的营救',
-      text: [
-        '摩耶的役债没有被你的行动解除，地方互助仍在寻找带她离开的机会。已经完成的其他善事不能替这段未完成的救援宣称成功。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.wenlan_task_done && !flag.wenlan_left',
-      title: '1782 · 海上的来信',
-      text: [
-        '闻澜把更多航次交给年轻船员，亲友仍能通过这条航路互通消息。烟河洪水造成的失去没有被倒转，活下来的人却有继续往来的选择。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.wenlan_left',
-      title: '1772 · 她自己的船',
-      text: [
-        '闻澜与船员另选航线，依靠自己的网络接应亲友。她不再为你的决定提供长归号，也没有因为这份拒绝受到故事额外的惩罚。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.dorin_task_done && !flag.dorin_left',
-      title: '1800 · 船台上的学徒',
-      text: [
-        '多林在一百四十岁时仍教人修船，要求学徒不仅会装上绞盘，也知道怎样安全拆开它。工具能由使用者维护，工人不必为了维修再交出家属。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && (flag.god_warehouse_saved || flag.warehouse_saved)',
-      title: '1772 · 旧仓街',
-      text: [
-        '当年被保住的旧仓街仍有婚礼与丧事，有人把仓房改成教室，有人继续存茶。早年的救援留下了整条街可以继续生活的年月。'
-      ]
-    },
-    {
-      if: '!flag.rw_won && !flag.gd_won && flag.fleet_ready',
-      title: '1782 · 同行的船',
-      text: [
-        '独立船主在公司统治下保留共同接应，知道谁能修桅、哪里能买粮。它不能替所有港口解除殖民统治，却能让遇险的人找到真正会来的伙伴。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won',
-      title: '1772 · 没有总督的海关',
-      text: [
-        '公司在这里仍可租仓与交易，却没有取得殖民主权。居民、船员与工人共同决定港务，不能用一支从洛伦特来的舰队结束争论。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won',
-      title: '1782 · 不能拿人抵债',
-      text: [
-        '获释工人的子女已经成年，可以选择自己的职业。摩耶仍能谈起自己怎样离开缆场，旧契约不能越过这段胜利重新占有她与后代。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won',
-      title: '1800 · 共同保养的航道',
-      text: [
-        '引水师、船匠与商人共同支付航道维护，外来的船照常抵达。{?flag.river_work_restored:支汊的水道也算在同一笔维护里，过水的宽度仍留着。|}独立没有被误解成闭港，繁荣也不再必须用军事服从来购买。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won',
-      title: '1820 · 另一张地图',
-      text: [
-        '在这条改写后的历史里，部缚乌离的河口由自主港邦管理。洛伦特公司的殖民行政没有在这里形成，世界其他地方仍有各自的冲突，不能抹掉这里已经获得的胜利。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won && flag.rw_finish_blade',
-      title: '高台上的剑',
-      text: [
-        '后来的守卫保存了雷诺被缴下的佩剑，讲述你怎样亲自接住攻击并将他制住。那一战使船与岸获得了不同的未来。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won && flag.rw_finish_arcane',
-      title: '破开的护幕',
-      text: [
-        '学徒们学习护幕的弱点时，也听到你怎样面对反冲仍将雷诺制住。知识在那一天成为主角亲手改变历史的力量。'
-      ]
-    },
-    {
-      if: 'flag.rw_won && !flag.gd_won && flag.rw_finish_rigging',
-      title: '甲板上的货臂',
-      text: [
-        '新船员走过修复的货臂，会听见你如何抓住受力与回转的时机夺下发令权。那不是旁人替你按下机关的传说。'
-      ]
-    },
-    {
-      if: 'flag.gd_won',
-      title: '1772 · 海岸重新决定',
-      text: [
-        '{?flag.port_taken:公司留下的旧营房被改作公共用途，人们仍记得曾经的占领。|原本可能成为殖民营房的地方始终由居民使用，吞并没有发生。}岸防听从共同议事，再无一名总管能靠换旗取回你的胜利。'
-      ]
-    },
-    {
-      if: 'flag.gd_won',
-      title: '1782 · 自由不必赎买',
-      text: [
-        '当年所有获释者及其子女都能拒绝雇佣，旧债不得把人再次锁进仓场。贸易借款仍可能引发争执，却不能恢复对人的占有。'
-      ]
-    },
-    {
-      if: 'flag.gd_won',
-      title: '1800 · 能够信任的海湾',
-      text: [
-        '港湾长期安全的保护仍在，风雨与灵体不再摧毁沿岸生活。远方烟河曾经受灾的人也在这里找到接应，这份帮助没有冒充外地灾难从未发生。'
-      ]
-    },
-    {
-      if: 'flag.gd_won',
-      title: '1820 · 公司只是公司',
-      text: [
-        '洛伦特公司仍可参与生意，却不能在本剧河口持有殖民主权。下一代以普通谈判决定仓租与货价，听到军舰威胁时，知道那种权力早已被你解除。'
-      ]
-    },
-    {
-      if: 'flag.gd_won',
-      title: '他们怎样记住你',
-      text: [
-        '庙社、海员和家属各用自己的传统讲述那次神迹。有人向你祈祷，有人只记得被打开的门，他们受到的保护并不因回答不同而减少。'
-      ]
-    },
-    {
-      if: '(flag.rw_won || flag.gd_won) && !flag.celine_left && party.celine',
-      title: '医者与自由港',
-      text: [
-        '塞莉娜与本地医者共同安排药源，病床不以强制劳动偿还。她把你结束武装胁迫后的生活讲给新人，也继续做每一次需要耐心的诊疗。'
-      ]
-    },
-    {
-      if: '(flag.rw_won || flag.gd_won) && !flag.atila_left && party.atila',
-      title: '妹妹自己选择',
-      text: [
-        '阿蒂拉继续引水，摩耶按自己的意愿选择工作和居所。兄妹可以互相帮助，也可以各自安排日子，获救不再意味着回到另一个人掌管的生活。'
-      ]
-    },
-    {
-      if: '(flag.rw_won || flag.gd_won) && !flag.wenlan_left && party.wenlan',
-      title: '回家的航路',
-      text: [
-        '闻澜与船员共同安排接应烟州亲友的航次，承认洪灾已经造成的失去。{?flag.passengers_carried:当年同船接走的旅客，有人成了这条航线上最早的熟客。|}自由的河口给他们可靠的停泊，却没有把全世界的灾难写成从未发生。'
-      ]
-    },
-    {
-      if: '(flag.rw_won || flag.gd_won) && !flag.dorin_left && party.dorin',
-      title: '属于工人的工具',
-      text: [
-        '多林把船台技术教给愿意学习的人，工匠有权拒绝把作品用于强迫他人的生活。{?flag.workers_saved:当年从囚车前带出来的工人里，有人留在他的船台学手艺。|}安全的港口给手艺留下了继续发展的时间。'
-      ]
-    },
-    {
-      if: 'flag.gd_won && flag.celine_left',
-      title: '塞莉娜自己的后来',
-      text: [
-        '她在自己的诊所继续工作，后来能够承认你取得的解放，却不会因此假装当年的背叛没有发生。'
-      ]
-    },
-    {
-      if: 'flag.gd_won && flag.atila_left',
-      title: '阿蒂拉自己的后来',
-      text: [
-        '他见到妹妹终于自由，仍记得你曾把她交还债主。你后来解除的束缚属于真实成果，两人之间的信任也仍需要真实的时间。'
-      ]
-    },
-    {
-      if: 'flag.gd_won && flag.wenlan_left',
-      title: '闻澜自己的后来',
-      text: [
-        '她知道海湾已经自由，仍由自己的船员决定是否靠港。神迹没有把她拒绝过的强征改写成从未发生。'
-      ]
-    },
-    {
-      if: 'flag.gd_won && flag.dorin_left',
-      title: '多林自己的后来',
-      text: [
-        '他继续在独立船台教授手艺，认可工人终于不再被挟持。离队后的生活与后来获得的解放能够同时成立。'
-      ]
-    },
-    {
-      if: 'flag.p_company_god_rescue',
-      title: '最初获救的船',
-      text: [
-        '序章中被你救下的船员后来回乡、成家或继续远航，他们的生命没有因为更宏大的神迹出现就从故事里消失。'
-      ]
-    },
-    {
-      if: 'flag.p_estuary_god_rescue',
-      title: '河口的家庭',
-      text: [
-        '最初获救的河口工人与家属继续生活，年长者把那一天讲给后来出生的人听，记得你具体保护过谁。'
-      ]
-    },
-    {
-      if: 'flag.p_tea_god_rescue',
-      title: '长归号的那一天',
-      text: [
-        '长归号最初被保住的船员与货物成为后来航路的起点，船上的人没有在下一幕被假装从未得到援救。'
-      ]
-    },
-    {
-      if: 'flag.god_convoy_saved',
-      title: '完整回港的船队',
-      text: [
-        '当年整支获救船队继续运送粮食和木料，船长各自走过了以后的人生。那次救援的范围清楚，成果也一直清楚。'
-      ]
-    },
-    {
-      if: 'flag.god_captives_saved',
-      title: '走出囚室的人',
-      text: [
-        '那一批被你完整解放的人保有自由，不因新的行政安排被重新写回囚室。有人去了外港，有人留下，都能自己决定。'
-      ]
-    },
-    {
-      if: 'flag.god_hospital_saved',
-      title: '平安的病房',
-      text: [
-        '终章被你护住的诊所与伤者没有遭到随后炮击，医者记得可以安心接诊的那个下午。已经做成的保护没有被悄悄收回。'
-      ]
-    },
-    {
-      if: '(flag.rw_won || flag.gd_won) && is.immortal',
-      title: '1820 · 你仍能回来',
-      text: [
-        '许多最初同行的人已经年老或离世，{?party.dorin:多林仍在向新学徒讲解船具。|船台上换了新的学徒在讲解船具。}你走过熟悉的堤岸，身体没有随这些年月衰老，却能看见自己留下的自由怎样进入后来者的日常。'
-      ]
-    },
-    {
-      if: 'flag.marianne_advance',
-      title: '旧商站的一次帮助',
-      text: [
+        '洛伦特的史书把 1751 年算成大胜，说东洲公司吞并了巨港城和部缚乌离。国王每年派人来收税，来的人先被请进伙房喝一碗粥，再客客气气送上船。税单上那个零，从来没有变过。',
+        '雷诺在这间屋子里划掉过你十八次，每次填上另一个人。你在同一把椅子上也坐了十八年，一个人也没有填过。',
+        '有个总号派来的会计给你算过账，说淹一个人比雇一个风工便宜。你叫多林现做了一口棺材，请会计躺进去，盖上盖子，坐在上面吃完了一个面包。他出来以后改行种菜去了，每年还给你送一筐萝卜。',
         {
-          if: 'flag.marianne_favor_settled',
-          text: '玛丽安记得你后来带工人卸粮、坚持先把工钱付清。你们可以在贸易上合作，也会继续争论公司的权力，那笔保证金没有替任何人买下日后的服从。'
+          if: "origin == 'company'",
+          text: '卸任那天，伊薇特拿锉刀把门口那个刻歪的“四”字修了修，修得更歪了。晚上她烤了一块蛋糕，糖霜上写着“{m:弟弟|f:妹妹}”。从你钉第一口棺材那天起，她就没有这么叫过你。这一晚她叫了三声，三声都是催你多吃点。',
         },
         {
-          if: '!flag.marianne_favor_settled',
-          text: '玛丽安当年代垫的保证金始终没有被拿来追索水手的人身。后来提起那艘伤船，她仍认为让人先离港是对的，你也没有因受过她的帮助便必须接受公司的每一道命令。'
-        }
-      ]
-    }
+          if: "origin == 'estuary'",
+          text: '你外公辛陀守灯守到八十一岁。最后那个冬天他爬不动了，你背他上去，三百级台阶，他趴在你背上一级一级数，数错了好几次。到了塔顶，他伸手把灯拨亮，说：“须摩提，爹给你添油来了。”',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '阿远在长归号上的工钱，你照水手的价算到他沉海那天，一枚也没有少。没有人可以领，你就拿它在南码头盖了间屋子，给第一次出海的孩子住。墙上只写着一条：听见有人敲，就去开门。有天半夜一个孩子敲错了门，整层楼的门一起开了。',
+        },
+        '那把椅子，你走的时候送给了达耶大娘的粥铺。大娘嫌它太高，锯掉了半截腿，正好给小孩坐。',
+      ],
+    },
+    shareholders: {
+      title: '三百股东',
+      subtitle: '公司不姓洛伦特了',
+      art: 'ev_multi_racial_merc',
+      text: [
+        '史书上本来写着：1751 年，洛伦特东洲公司替国王吞并了巨港城和部缚乌离，往后一百年，洛伦特在东洲说一不二。这些事没有发生。1751 年 3 月 3 日，三百个从棺材里爬出来的人把公司拿到了自己手里，从那天起，国王再也没有往东洲派过一个官。',
+        '第一个去世的股东是守锅的老头，八十四岁，死在自己床上，全公司停工一天。他的遗嘱只有一条：不要棺材，躺过了。他们把他裹在一面帆里，葬在看得见海的坡上。九月七日在坟前把那个退货的笑话从头讲了一遍，三百个人笑得直不起腰，笑完了才哭。',
+        {
+          if: "origin == 'company'",
+          text: '商站的门板换过两次，每次你都把“四百一十二”重新刻一遍。最后一次是四十年以后，你握着钉子，手还是抖，伊薇特蹲在旁边扶着你。刻完她看了看，说这次总算没歪。其实歪得厉害，她的眼睛早就花了。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你母亲刮沉的那四十条船，后来打捞上来一条。舱里没有货，只有一排一排锁人的铁环。你把它搬到灯塔下面，谁都可以进去站一站。从前拿石头扔你的那家人排在第一个，出来以后，朝着灯塔磕了三个头。辛陀在塔上看着，把灯芯又剪齐了一点。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '你哥哥阿远到死也没有说你躲在哪里。后来你就在南码头最显眼的地方摆了一把椅子，天天坐在那里，坐了三十年。他要是回来，下了船第一眼就看得见。',
+        },
+        '瓦朗告老以后搬到了巨港城，租了间看得见海的屋子，出门还穿着拖鞋。小孩问他当年带了多少条船来，他说十二条。小孩又问船呢，他指了指港湾：“你刚才滑滑梯的那条就是。”',
+      ],
+    },
+    windwriter: {
+      title: '风随我写',
+      subtitle: '明年的风历，一行一行由你来填',
+      art: 'ev_high_temple_in_distance',
+      divine: true,
+      text: [
+        '史书上本来写着：洛伦特、布西拉尔、葡萄酒港三国的战船压到东洲，占港口，吞并部缚乌离，一百年没有人赶得走。这里一件也没有发生。从 1751 年起，海上再也没有打过一场仗。哪国的战船出港，风就把它送回自家门口。',
+        '第一个替你死的箍桶匠穆兰是 1733 年沉的。他醒来那天跟他儿子一样大，两个人站在一起像兄弟。他们合开了一间铺子，招牌上写着：儿子箍的，贵一枚铜板。老穆兰气了一年，后来自己也让儿子箍洗脚盆。',
+        {
+          if: "origin == 'company'",
+          text: '你钉过的四百一十二个人全醒了。你挨家去帮忙，修门，修船，修鸡窝，伊薇特拿着名单跟在后面，修好一家划掉一家，划了九年。最后一家没有一样东西是坏的，那家的老太太看看你，一脚把凳子腿踹断了，说：“修吧。”',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你外公去世前那个冬天，你母亲把他接到灯塔上住。他问她，灭灯那天夜里，你怕不怕。她说怕，怕得把四十条船都刮沉了。老元帅听完笑了，说：“随我。我也怕，就是没敢说。”',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '你问过阿远，公司逼问他的那三天是怎么过来的。他说忘了。过了七年，他喝多了才说：“我告诉他们你早就淹死了。说完我自己先哭了，他们就信了一半。”他拿筷子敲你的头，“所以你得好好活着，别让我白哭。”',
+        },
+        '有一年，俱茶一个小姑娘给你写信，说想买一场雪，她没有见过。你回信说不卖。第二天早上井台上积了三寸厚的雪，她推开门，把你的回信往雪里一扔，尖叫着冲了出去。',
+      ],
+    },
+    clothesline: {
+      title: '晾衣裳',
+      subtitle: '公司占了城，那一夜没有一任总办敢睡',
+      art: 'ev_harpy_town',
+      text: [
+        '公司在巨港城待了六十一年，换过二十三任总办。旗挂着，税也收着，就是没有一任敢加价。新总办上任，都会收到前任留下的一封信，信上只有一句劝告：三月三日那天，出城。',
+        '三月三日那天拿枪顶着你胸口的小兵，那年十八岁，退伍以后没有回国。他娶了卖油家的闺女，在泵水街生了五个孩子。每年那天夜里他也晾衣裳，晾的是当年那身军装，扣子早就让孩子揪光了。',
+        {
+          if: "origin == 'company'",
+          text: '最后一颗棺材钉拔出来的那天，伊薇特把你用了半辈子的锤子扔进了河里。第二天一早，你看见她卷着裤腿在河里摸，说扔早了，门框松了。你们俩摸到中午，摸上来三把锤子，没有一把是你的。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你母亲的棺材没有下葬。你把它拆了，拿板子给灯塔做了一扇门，因为她在里面关得够久了。钉子起掉以后留下一圈小孔，你没有堵。夜里进港的船，看见塔顶一盏大灯，塔下面还有一圈小的。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '公司搬走以后，你翻到了 1747 年审你哥哥的记录。三天，他一句也没有答，只有最后一问写着回答。问：你{m:弟弟|f:妹妹}长什么样？答：比我好看。你把那一页撕了下来，揣在怀里，一直揣到纸磨穿。',
+        },
+        '1812 年公司降旗，最后一任总办把商站的钥匙交到粥铺，问能不能看一眼衣裳再走。那天不是三月三日。满街的人互相看了看，回家翻箱子，一件一件给他晾了出来。',
+      ],
+    },
+    wedding: {
+      title: '婚礼那天',
+      subtitle: '十万件喜服，十万条枪',
+      art: 'ev_elephants_and_peasants',
+      text: [
+        '史书上本来写着：1751 年 3 月 3 日，洛伦特东洲公司吞并巨港城，部缚乌离跟着亡国，四千奴兵归了国王。这里，那一天输的是公司。部缚乌离没有被任何人吞并，往后一百年，这片海岸上没有升起过一面外国的旗，也没有卖过一个人。',
+        '不识字的奴兵队长维卡，五十岁开始学写字。他会写的第一句话，刻在自己家的门上：维卡住在这里。从前他住过的地方，门都是从外面锁的。',
+        {
+          if: "origin == 'company'",
+          text: '四百一十二颗钉子，你拔了六年。拔完那天，伊薇特坐在仓库门口剥花生，头也没抬，叫了一声：“{m:弟弟|f:妹妹}。”你应了。她又叫了一声，说这一声是利息。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你母亲的碑文，全城吵了一个月。有人要写英雄，有人要写恩人。你最后刻的是她自己留下的那句：别骂孩子。第二年，不知道哪个小孩在下面用炭笔添了两个字：没骂。你一直没有擦。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '每年喜宴你都给哥哥阿远留一个位子，倒满一杯酒。第十二年，有个小孩爬上去把酒喝了，他娘揪着耳朵拎他来赔罪。你看着他一嘴的酒，想起阿远小时候偷酒也是这副样子，笑着笑着，把自己那杯也倒给了空位子。',
+        },
+        '那天成亲的有四万多对。五十年以后还剩八百对，三月三日一起回南码头吃饭。有个老太太把当年的喜服翻了出来，从袖子里摸出一根捅枪管的铁条，愣了半天：“我说呢，怎么硌了我五十年。”',
+      ],
+    },
+    clear_day: {
+      title: '晴天',
+      subtitle: '1699 年的人回来了，衣裳是干的',
+      art: 'ev_high_temple_city',
+      divine: true,
+      text: [
+        '史书上本来写着：1699 年庙前街死了两千人，五十一年以后，公司吞并了巨港城和部缚乌离。这里两件事都没有了。死的人回了家，公司散了，洛伦特在东洲一寸地也没有拿到。后来小孩念书念到 1699 年，那一页写的是：庙前街的人出了一趟远门，回来得有点晚。',
+        '公司的炮长维尔穿着花衬裤在码头上站了一上午，问有没有活干。达耶大娘让他看锅，说粥要熬四十分钟。到了第四十分钟，他一秒不差把锅端了下来。他后来看了三十年锅，一次也没有糊过。',
+        {
+          if: "origin == 'company'",
+          text: '四百一十二块棺材盖拼成的那张长桌，第二十年松了一颗钉子。你拿着锤子蹲在桌子下面，半天没有敲下去。伊薇特把头探进来：“敲吧。钉桌子算什么。”你敲了一下，桌子上面四百一十二个人一起鼓掌。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你母亲回来以后，天天要给你量个子。她沉海那年你五岁，中间十四年她没有看见。她拿炭笔在灯塔的墙上给你补画，一岁一道，画到十九岁，手抖得画不直了。后来你早就不长了，每年生日她还是要拉你过去：“站好。再量量。”',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '阿远在水下面那三年没有长岁数，回来的时候，你们俩差不多一样大了。他不服气，过生日非要排在你前面一天，说：“差一天也是哥。”你敬他酒，叫了一声哥。他端着杯子，很久没有喝下去。',
+        },
+        '桑陀那把伞一直挂在粥铺门后面，他每次出门都忘了带，每次下雨，达耶大娘都骂得半条街听见。有一年大雨，屋里没有骂声。桑陀淋着雨跑回来，看见他娘靠在椅子上，闭着眼睛。他腿都软了。她睁开一只眼：“伞呢？”',
+      ],
+    },
+    black_sail: {
+      title: '黑帆',
+      subtitle: '港口归公司，海归你',
+      art: 'ev_treasure_fleet_ship',
+      text: [
+        '巨港城的屋顶上一直挂着公司的旗，挂了六十年。旗子出了港就不作数。水手之间有个说法：旗管屋顶，帆管海，海比屋顶大得多。',
+        '你的黑帆换过五面。换下来的旧帆，沿海的村子抢着要，拿去包刚出生的孩子，说包过黑帆的孩子不怕水。有个孩子长大真当了船长，绕着世界跑了一圈，晕船，从头吐到尾。',
+        {
+          if: "origin == 'company'",
+          text: '四百一十二颗钉子装在一只铁桶里，给船压舱。有一年船漏水，全船喊着扔东西，闻澜抱起铁桶就往船边跑，伊薇特一把按住了她。她想了一会儿，自己把桶举起来，倒得一颗不剩：“行了，{ta}还清了。”船浮起来半尺。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '公司出高价请你回去守外沙洲的灯塔，你没有答应，塔就一直黑着。到了第三十年，城里的人自己划着船出来找你，一人带了一壶油。你把母亲那截灯芯剪成两段，一段留在桅顶，一段给了他们。从那天起，海上有两盏灯。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '有一年冬天，你敲了一夜，水下面没有人敲回来。天快亮的时候，船底忽然咚咚咚响成一片，好几十个人一起敲，快的快，慢的慢，没有一个敲对。你趴在船板上笑出了眼泪。阿远在下面教徒弟。',
+        },
+        '有一年，公司的一条护卫舰终于追上了你。舰长脱了帽子，说他女儿是听你的故事长大的，想看一眼黑帆。小姑娘仰着头看了很久，说：“没有我想的那么黑。”闻澜气得回船舱提了一桶墨出来。',
+      ],
+    },
+    tenfold: {
+      title: '十倍赔付',
+      subtitle: '海关问来意，你说：索赔',
+      art: 'ev_fat_loot',
+      text: [
+        '史书上本来写着：洛伦特东洲公司吞并巨港城和部缚乌离，在海湾里卖了一百年的风。这里，它在 1751 年 3 月 4 日破了产，一万一千张保单，一张赔十倍，赔光了商站，赔光了总号，最后赔到国王的厨房。往后一百年，东洲没有来过一家带枪的公司。',
+        '从前替公司收保费的那个笑脸收单员，自己开了一家保险行，招牌上写着：出了事，真赔。前三年没有一个人信。第四年沉了一条运西瓜的船，他连夜把钱送到了船主家里，又自己掏钱买了一船西瓜请全城吃。从那天起，他家门口天天排队。',
+        {
+          if: "origin == 'company'",
+          text: '你钉过的四百一十二户人家来领钱，你站在柜台旁边，来一户，你说一声：“是我钉的。”有人把钱砸在你脸上。最后一户是个小男孩，领完钱仰着头问你：“那你还会做别的吗？”你给他做了一条木头船。三十年以后他把船送了回来，说他儿子也想要一条。',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '公司清账的时候，你翻出一张 1737 年的悬赏：外沙洲灭灯人，死活不论，一千金冠。你把它拍在柜台上，说人找到了，在棺材里。公司的规矩是见单付钱，玛丽安看了看那张纸，付了。你拿这一千金冠，给灯塔买了一百年的灯油。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '领阿远那份赔款的时候，要写明你是他什么人。你写了两个字：小的。书吏说单子上没有这一栏，你说那就加一栏。后来全海湾的保单上都印着“小的”这一栏，没有人说得清是什么意思，也没有人敢删。',
+        },
+        '洛伦泰内的海关添了一条规定：凡是东洲来的船，先问带没带账本。三十年问了一千多条船，都说没有。只有一个卖菱角的老太太说有，掏出来的是她孙子的算术作业。海关的人还是全体站了起来。',
+      ],
+    },
+    fair_wind: {
+      title: '都是顺风',
+      subtitle: '两条对开的船，都是顺风',
+      art: 'ev_great_spirit_kharunyana',
+      divine: true,
+      text: [
+        '史书上本来写着：洛伦特、布西拉尔、葡萄酒港瓜分东洲，吞并部缚乌离，拿枪逼人种茶，把人装船卖掉。这里从 1751 年起，这样的船一条也开不动。海上只剩下做买卖的，走亲戚的，和跑出去玩的。',
+        '绣娘悉多替你死的那年，女儿十岁，她正给女儿绣盖头，绣了一半。她回家那天坐下来接着绣，绣到半夜，女儿问她还走不走。她说不走，线还没用完。那块盖头她又绣了二十年，快绣完了就拆掉一朵花。',
+        {
+          if: "origin == 'company'",
+          text: '四百一十二户人家请你吃饭，请了三十一年。有一家的老头每次都给你把饭压得很实，一句话也不跟你说。第三十一年他开口了，问你当年他那口棺材，有颗钉子为什么钉得那么浅。你说，那天手软了。他说：“我就是从那条缝里看见的亮。”',
+        },
+        {
+          if: "origin == 'estuary'",
+          text: '你外公辛陀每天划船到灯塔下面，坐在石头上，不敢敲门。第三年冬天，你母亲推开窗户，扔下来一双棉鞋，说是扔错了。第二天他穿着那双鞋来了，她又扔下来一顶帽子。第三天扔下来的是钥匙。',
+        },
+        {
+          if: "origin == 'tea'",
+          text: '阿远船长把他那七十二种拍子印成了一本书，全海湾的船一条送一本，没有一条船看。他气得要把剩下的烧掉。你翻到最后一页，那一页只印着三长两短，旁边写着意思：小的，我在这里，你在哪。你伸手在桌子上敲了回去。',
+        },
+        '只有放风筝的小孩不满意。风筝一放就直直往天上跑，拽都拽不住。他们联名写了封信，请河神每天下午歇半个时辰。河神不识字，把信吃了。第二天下午，没有风。',
+      ],
+    },
+    nail_drawer: {
+      title: '起钉子的人',
+      subtitle: '门外站着个拿棺材钉的人',
+      art: 'ev_looming_death',
+      text: [
+        { if: 'flag.away_went', text: '三百口，你跟雷诺起了两天两夜，手上全是血泡。每开一口，先听见一声骂，再看见一张脸。睡在最里面的老头自己坐了起来，摸摸你的钳子，问你收多少钱。你说不收。他说那不行，把棺材里垫的一双新袜子给了你。' },
+        { if: 'flag.away_went', text: '三月三日，公司没有人可沉，等的大风没有来，只起了一阵小风，吹翻了几个卖糖糕的摊子。他们当天开炮，还是占了巨港城。史书没有写，公司那天丢了三百零一个人，多了三百零一口空棺材，每口里面都放着一把起出来的钉子。' },
+        { if: 'flag.away_went', text: '回俱茶的船上，没有一个人肯跟雷诺坐一条船。他自己划着一条小船，远远跟在后面。到了俱茶，他在你铺子门口站到天黑，问你缺不缺学徒。你叫他先把门口那堆木屑扫了。' },
+        { if: '!flag.away_went', text: '三百个人在你铺子里吃了三天，吃空了你一年的米。有的留在俱茶，有的上船走了，走的时候每人都来拍拍你的钳子。' },
+        { if: 'flag.away_nailed', text: '从那天起，你的铺子接棺材活了，只起，不钉。那颗歪钉子钉在门框上，挂着一件雷诺的外衣。每年三月六日你关一天门，熬一锅汤，摆两副碗筷，有一副是他的。' },
+        { if: '!flag.away_went && !flag.away_nailed', text: '从那天起，你的铺子接棺材活了，只起，不钉。那颗歪钉子钉在门框上。雷诺每天天不亮就来扫木屑，扫完坐在门槛外面，不敢进屋。第二年三月六日你熬了一锅汤，摆了两副碗筷，叫他进来吃。' },
+        { if: "origin == 'company' && flag.away_went", text: '伊薇特问你替公司钉过多少口。你说四百一十二。她三天没有理你，第四天端来一碗面，往你面前一放：“吃。你起了三百零一口，还差一百一十一。”' },
+        { if: "origin == 'company' && !flag.away_went", text: '伊薇特问你替公司钉过多少口。你说四百一十二。她端来一碗面，往你面前一放：“我起了四十一口，你起了二百五十九口。还差一百一十二，吃饱了接着起。”' },
+        { if: "origin == 'estuary'", text: '{?flag.away_went:回来的路上，槃陀把船停在外沙洲灯塔下面，石头缝里卡着你母亲的棺材。你起开它，|槃陀逃出来的路上，在外沙洲灯塔下面的石头缝里，找到了你母亲的棺材。他起开它，}里面有一张公司的装船单：1737 年，空船四十条，进城，装人。全城骂了她十四年，管她叫灭灯人，她沉掉的是来抓人的船。{?flag.away_went:你|他}把那张单子贴在了巨港城的城门上，才上船走的。' },
+        { if: "origin == 'tea'", text: '阿沛从公司的库房里给你扛回来一块棺材盖，是你哥哥阿远的，里面刻着字。阿沛指着，一个字一个字念，一次也没有结巴：“小的，别回头。哥没说你在哪。”你拿它做了铺子的门。' },
+      ],
+    },
+  },
+  endingScenes: {
+    director: 'end_c',
+    shareholders: 'rw_c_end',
+    windwriter: 'gd_c_end',
+    clothesline: 'end_s',
+    wedding: 'rw_s_end',
+    clear_day: 'gd_s_end',
+    black_sail: 'end_w',
+    tenfold: 'rw_w_end',
+    fair_wind: 'gd_w_end',
+    nail_drawer: 'end_away',
+  },
+  epilogues: [
+    // 总办
+    {
+      if: 'flag.fin_director',
+      title: '工钱',
+      text: [
+        '风工的价钱后来是全东洲涨得最快的。九月七日怕蛇，怕高，怕他丈母娘，三样开三个价，丈母娘最贵。',
+        '1763 年大旱，农民凑了钱，请他去怕一场风，好把云赶过来。他坐在田埂上，听一个老太太讲她小孙子怎么渴死的，他没有怕，哭了。云还是来了，雨下了三天。他没有收钱。',
+      ],
+    },
+    {
+      if: 'flag.fin_director',
+      title: '城门钥匙',
+      text: ['辛陀交给你的城门钥匙，在你桌上放了十八年，一次也没有用过。卸任那天你拿去还给城里，守门的兵看了直笑。元帅把钥匙给你的第二天，就让多林把锁换了。'],
+    },
+    {
+      if: 'flag.fin_director',
+      title: '四百条船',
+      text: ['1751 年出海四百条船，沉了十一条。往年要沉六七十条。那年冬天，南码头的棺材铺关了两家，有个掌柜改卖澡盆，尺寸没有改，生意好得很。'],
+    },
+    {
+      if: 'flag.fin_director',
+      title: '没有人肯升职',
+      text: ['你当总办那些年，最难办的事是升职。名单一贴出来，榜上的人当天夜里就跑光了，蛋糕送过去也没有人敢开门。你只好把告示改成五个字：多发一份钱。第二天全公司都来报名。'],
+    },
+    // 三百股东
+    {
+      if: 'flag.fin_shareholders',
+      title: '股东大会',
+      text: [
+        '1761 年的股东大会上，一个新来的股东站起来说，淹死几个人，其实比修船便宜。坐在第一排的三百个老股东一句话也没有跟他争，抬起他的椅子，连人一起扔进了河里。',
+        '捞上来以后，伊薇特递给他一碗姜汤，问他：“便宜吗？”',
+      ],
+    },
+    {
+      if: 'flag.fin_shareholders',
+      title: '风工行会',
+      text: [
+        '二十年以后，风工是东洲最体面的手艺。入行考试只有一门，九月七日讲一晚上鬼故事，谁也不许笑，考了十年没有一个人及格。',
+        '第十一年来了个姑娘，听到天亮，脸上一点笑也没有。九月七日激动得站了起来。她说：“对不起，我耳朵不好，您讲的什么？”他还是把她收了。',
+      ],
+    },
+    {
+      if: 'flag.fin_shareholders',
+      title: '没有总督府',
+      text: [
+        '1820 年，洛伦特来的旅客拿着本国印的旧地图，在巨港城找总督府，找到的是一间三层楼的粥铺。掌柜是达耶大娘的孙女。',
+        '她说总督府没有，想当总督没当成的倒有一个，姓瓦朗，欠了她奶奶两碗粥，问客人能不能替他还了。',
+      ],
+    },
+    {
+      if: 'flag.fin_shareholders',
+      title: '国王的游船',
+      text: ['鲁本八世一辈子没有再坐过船。御花园湖里的天鹅船被他拆了，澡盆换成了浅的。王后过生日那年，他鼓起勇气坐进一条小艇，侍卫在旁边打了个喷嚏，他光着脚跑回了寝宫。'],
+    },
+    {
+      if: 'flag.fin_shareholders && flag.rwc_vases',
+      title: '瓷都的回礼',
+      text: [
+        '你们把 1699 年抢来的瓷器还回去的第三年，瓷器诸城送来一船碗，碗底烧着名字，三百个股东一人一只。',
+        '箱子最下面还有一摞，写的是没能从海里回来的人。每年三月一日开会，这一摞也盛满粥，摆在第一排。',
+      ],
+    },
+    {
+      if: 'flag.fin_shareholders && flag.c_calendar_ends',
+      title: '空着的一栏',
+      text: [
+        '巨港城的学堂里有一本 1751 年的风历，是最后一版，翻开在三月三日。“人瓶”那一栏印着一个字：无。有个小孩问先生，人瓶是什么。',
+        '先生说，从前有人把活人钉进棺材，沉到海里，等他吓出一场风，好拿去卖。小孩听完想了很久，问：“那他们的娘怎么办？”先生合上书，那天提早放了学。',
+      ],
+    },
+    // 风随我写
+    {
+      if: 'flag.fin_windwriter',
+      title: '纸船',
+      text: [
+        '洛伦特的使者和布西拉尔的女提督，沿着河追那只纸船，追了三年，一路打了十九架。纸船捞上来的时候，国王的加冕早就过完了，那天是什么天气，谁都知道。',
+        '两个人坐在河滩上把纸船拆开，里面一个字也没有。第四年他们成亲，请帖上写着：天气不详，请带雨伞。',
+      ],
+    },
+    {
+      if: 'flag.fin_windwriter && (flag.gdc_kuta || flag.gdc_wedding || flag.gdc_split)',
+      title: '俱茶的井',
+      text: [
+        { if: 'flag.gdc_kuta', text: '你先给俱茶下的那场雨，下了一天一夜。有个老头坐在井边听水涨，听得太高兴，鞋掉了进去。第二天早上，打上来的第一桶水里漂着一只鞋。全村还是抢着喝。' },
+        { if: 'flag.gdc_wedding', text: '你先给了婚礼一个晴天，俱茶的雨晚到了一天。巨港城的新人连夜装了三百船水送过去，船到了，雨也到了，送水的淋得像落汤鸡。俱茶人把水又倒回他们的桶里：“带回去，明年喝喜酒用。”' },
+        { if: 'flag.gdc_split', text: '你把天劈成两半的那天，抬花轿的四个轿夫，左边两个热得脱了衣裳，右边两个淋得直打喷嚏。后来巨港城的花轿都配一把伞，伞只有半边。' },
+      ],
+    },
+    {
+      if: 'flag.fin_windwriter',
+      title: '喷泉里的旗舰',
+      text: [
+        '你放在洛伦特御花园喷泉里的那条旗舰，三代人都没有搬走。小孩在炮管里捉迷藏，有个园丁的儿子躲得太好，自己在里面睡着了，醒来已经是半夜。',
+        '炮口外面站着国王，提着灯笼，问他里面还有没有位子。',
+      ],
+    },
+    {
+      if: 'flag.fin_windwriter',
+      title: '十八个名字',
+      text: ['替你死的十八个人陆续回了家，都说自己只是睡了一觉。厨子让·贝尔是 1738 年沉的，进门先问饭好了没有。他老婆说好了，热了十三年了。', '每年你过生日，他们凑钱送你一块蛋糕，十八个人在上面插蜡烛，数目没有一个是对的。每个人都是照自己走的那一年算的。'],
+    },
+    {
+      if: 'flag.fin_windwriter && is.immortal',
+      title: '五十年后的除夕',
+      text: [
+        '1801 年除夕，陪你坐在总办室里的是艾洛蒂。她是外沙洲学堂的老校长，六十多岁，算术还是不好。她拿过风历上那张空白，说今年她来折鸟，折了三遍都像鸭子。',
+        '你说像鸟。她说你活了这么久，撒谎还是这么难听。你们把鸭子从窗口放了出去，它飞得很稳。',
+      ],
+    },
+    // 晾衣裳
+    {
+      if: 'flag.fin_clothesline',
+      title: '四千副项圈',
+      text: ['公司后来又想给奴兵戴上项圈，提过一次。提这件事的人当天夜里拉开窗帘，窗外多晾了四千件衬衫，领子全剪掉了。他把窗帘拉上，第二天一早就把那份公文塞进了炉子。'],
+    },
+    {
+      if: 'flag.fin_clothesline',
+      title: '旧城门',
+      text: [
+        '南城门是公司拿火药炸开的，后来又自己掏钱修好，配了三把新锁。总办亲自去锁门。锁完一回头，卖油的，剥豆子的老太太，还有十几个小孩，搬着凳子坐成一排看他。',
+        '他把锁又一把一把打开了。从那以后，三把锁挂在门上，谁都没有再锁过。',
+      ],
+    },
+    {
+      if: 'flag.fin_clothesline',
+      title: '第七任总办',
+      text: [
+        '第七任总办写完那句“我数到天亮”，就辞了职。他没有坐船回国，在泵水街租了间屋子。',
+        '第二年三月三日夜里，满街的人看见他也搬了把椅子坐在门口，头顶上晾着一件总办的礼服。大家往旁边挪了挪，给他腾出一块地方。',
+      ],
+    },
+    {
+      if: 'flag.fin_clothesline',
+      title: '六十个人',
+      text: [
+        '从井里捞上来的那六十个人，每年三月二日聚在井边喝酒。老陈说胖子欠他钱，胖子说是老陈欠他，两个人从年轻吵到七十岁。',
+        '胖子死了，老陈去灵堂上把钱放下，说：“算我欠的。”走到门口又回来，加了一枚铜板，算利息。',
+      ],
+    },
+    // 婚礼那天
+    {
+      if: 'flag.fin_wedding',
+      title: '四千下',
+      text: [
+        '项圈熔成的那口钟，敲钟的是当年不识字的队长维卡。每年三月三日敲四千下，一下是一个人。敲到第两千三百一十八下，是他自己从前的编号，他每次都用上全身的力气，震得粥铺的碗跳起来。',
+        '达耶大娘骂了他二十年，二十年里那一下从来没有轻过。',
+      ],
+    },
+    {
+      if: 'flag.fin_wedding',
+      title: '嫁妆',
+      text: [
+        '公司的四十条战船改成了商船，船名是四十个新娘起的。有一条叫“别踩我裙子号”，有一条叫“他答应洗碗号”。洛伦特的港务官给后面这条登记，问了三遍有没有写错。',
+        '1790 年它还在跑，船长是那位新郎的孙子。船上的碗，还是他家的男人洗。',
+      ],
+    },
+    {
+      if: 'flag.fin_wedding',
+      title: '没有吞并',
+      text: [
+        '1820 年，洛伦特出了一套新的世界地图。画到巨港城这一块，画图的人停下来请示国王，这里写什么。国王说，写人家自己的名字。',
+        '印出来是四个字：部缚乌离。从 1751 年到那一天，它一次也没有改过。',
+      ],
+    },
+    {
+      if: 'flag.fin_wedding',
+      title: '排队',
+      text: [
+        '管钱的跋多和管庙的提婆波罗，搬到了达耶大娘隔壁，每天早上端着碗出来排队。有一次跋多往前插了一个，整条街的人一起回头看着他。',
+        '他退了回去，一直退到最后一个。提婆波罗站在他前面，乐得念了一段经。',
+      ],
+    },
+    {
+      if: 'flag.fin_wedding && flag.mar_names',
+      title: '四千个名字',
+      text: [
+        '玛丽安背那四千个名字，背了九年。第九年的三月三日，她站在南码头，从头到尾一口气背了下来，一个也没有错。',
+        '台下的人已经没有在磕瓜子。她每背一个，下面就有一个人站起来，答一声：“到。”',
+      ],
+    },
+    {
+      if: 'flag.fin_wedding && flag.mar_bowls',
+      title: '粥勺',
+      text: ['玛丽安在粥铺盛了二十二年粥。有个客人问她，一天能卖多少碗。她张开嘴，发现自己不知道。她站在那里想了很久，忽然笑了，手里的勺子一歪，给那个人盛得太满，洒了一桌子。'],
+    },
+    {
+      if: 'flag.fin_wedding && flag.mar_contract',
+      title: '没写完的契',
+      text: [
+        '玛丽安给自己写的那张卖身契，挂在巨港城法庭的墙上，“装棺日期”那一格空着。1783 年有个外国商人来打官司，想问法官，买一个还不起债的人要多少钱。',
+        '法官让他先把墙上那张纸念一遍。他念到签名，声音没有了。那是他姑妈。',
+      ],
+    },
+    // 晴天
+    {
+      if: 'flag.fin_clear_day && (flag.gds_knock_word || flag.gds_knock_life || flag.gds_knock_look)',
+      title: '死人敲门',
+      text: [
+        { if: 'flag.gds_knock_word', text: '那一夜，死在庙前街的人挨个去敲跋多和提婆波罗的门，只要一句对不起。最后一个来敲门的是素嬷的弟弟，四岁，不知道对不起是什么，他要糖。' },
+        { if: 'flag.gds_knock_word', text: '跋多把家里的糖罐整个给了他。从那以后，这孩子天天来敲，跋多天天给他买糖，买到自己吃不起糖。' },
+        { if: 'flag.gds_knock_life', text: '跋多和提婆波罗还了命，自己走进了河里。跋多的女儿丽荼每年去一次河边，把她爹那双鞋擦干净，放回原处，没有人劝她，也没有人笑她。' },
+        { if: 'flag.gds_knock_life', text: '第六年，素嬷的娘陪她一起去了。跋多欠的就有这个女人的命。她蹲下来，擦了另外一只。' },
+        { if: 'flag.gds_knock_look', text: '死人敲开跋多的门，看了他一眼就走了，走了以后他夜夜睡不着。后来他索性把门板卸了，省得半夜起来开。第一晚进来一只猫，第二晚进来三只。到了冬天，他身上睡着十一只猫，他总算睡着了。' },
+      ],
+    },
+    {
+      if: 'flag.fin_clear_day',
+      title: '那扇门',
+      text: [
+        '高庙重新盖起来以后，门朝外开，没有锁。锁匠多林去量了三遍，问真的一把也不要？1699 年握着钻头敲碎河神的就是他，他欠这座庙一样东西，欠了五十一年。',
+        '最后他送来一块木头门挡，要了一枚铜板。门挡上刻着三个字：别关门。',
+      ],
+    },
+    {
+      if: 'flag.fin_clear_day',
+      title: '一万套军装',
+      text: [
+        '国王的钦差在报告里写：今日无人阵亡，丢失军装一万套。洛伦特的军需官专程来讨，看见满城的抹布、尿布和风筝全是蓝的，有的还带着铜扣子。',
+        '他张着嘴在街上站了一会儿，最后跟一个小孩要了一只风筝，拿回去交差。',
+      ],
+    },
+    {
+      if: 'flag.fin_clear_day',
+      title: '高庙前街',
+      text: [
+        '素嬷和她娘在高庙前街摆了个衣裳摊。她娘死的时候二十九岁，回来还是二十九岁，素嬷已经快六十了。她娘不许她搬重东西，不许她吃凉的，天黑以前必须回家。',
+        '素嬷逢人就诉苦，说头发都白了还要挨骂，一边诉苦一边笑得合不拢嘴。',
+      ],
+    },
+    {
+      if: 'flag.fin_clear_day && is.immortal',
+      title: '忌日',
+      text: [
+        '五十年以后，有个外地来的学生想写一本书，挨家打听 1699 年那场屠城的忌日是哪一天。没有一家说得上来。',
+        '他问到粥铺，问靠门坐着的你，你想了想，你也忘了。你请他喝了碗粥，让他改写一本菜谱。',
+      ],
+    },
+    // 黑帆
+    {
+      if: 'flag.fin_black_sail',
+      title: '护送',
+      text: [
+        '公司给棺材派护卫舰，派了两年，花的钱够把风历白送给全世界。有个护卫舰长每次出海以前都托人给你捎信，说走哪条线，几点到，请你准时。',
+        '后来你问他为什么，他说他娘住在渔村里，家里也挂着一块黑布。',
+      ],
+    },
+    {
+      if: 'flag.fin_black_sail',
+      title: '黑布',
+      text: ['沿海每个渔村都备着一匹黑布，说是做帆用的。公司下过一道命令，不许卖黑布。第二天布店全改卖深蓝的，掌柜压低声音跟客人说：“夜里看，一样。”'],
+    },
+    {
+      if: 'flag.fin_black_sail',
+      title: '最后一口归乡棺',
+      text: [
+        '1753 年，玛丽安坐船到海上来见你，两条船隔着十步远。她问你，一条船养多少人，一个月花多少。你说了。她算了算，说：“你一直在亏本。”',
+        '你说：“我知道。”她站了很久，回去就把归乡棺停了。最后一口还没有装过人，多林买了去，改成了鸡窝。',
+      ],
+    },
+    {
+      if: 'flag.fin_black_sail',
+      title: '第四十一页',
+      text: [
+        '你印的那一万本真风历，写着三千个人是哪天死的，替谁死的。有个不识字的渔家女人，每年三月三日都抱着书出门，请人给她念第四十一页，那里有她丈夫。',
+        '念完了，她说，再念一遍。1772 年她没有出门，她孙子上了学，坐在床边念给她听。',
+      ],
+    },
+    // 十倍赔付
+    {
+      if: 'flag.fin_tenfold',
+      title: '那面墙',
+      text: [
+        '旧商站拆了，你们拿当年立在门口的二十面酒馆墙，原地砌了一间新酒馆。墙上还是公司自己刷的那句话：“历上写晴而遇风者，十倍赔付。”',
+        '有个喝醉的客人指着它，非要酒馆赔他老婆跑了的钱。掌柜给他倒了一杯，说这杯算赔的。',
+      ],
+    },
+    {
+      if: 'flag.fin_tenfold',
+      title: '写一个名字',
+      text: [
+        '三千户人家来领赔款，领的时候要写下死者的名字。有个老汉不会写字，画了一条鱼。',
+        '书吏问他这是什么，他说他儿子小名叫阿鱼，生下来只有这么一点大。书吏照着那条鱼，工工整整又画了一条，盖上了章。',
+      ],
+    },
+    {
+      if: 'flag.fin_tenfold',
+      title: '没有旗的港口',
+      text: ['1820 年，坎诺的船要进罗祆湾，先在港口外面排队，跟所有人一样。有个洛伦特公爵不肯排，派人来说他是公爵。管港口的姑娘翻了翻册子，抬起头问：“公爵，是运什么的？”'],
+    },
+    {
+      if: 'flag.fin_tenfold',
+      title: '澡盆船',
+      text: ['笑脸收单员划着去打仗的那只澡盆，挂在巨港城祠堂的正梁上，下面写着：三百条船里最小的一条。每年扫尘那天，管祠堂的老太太把它取下来，给孙子洗个澡，再挂回去。'],
+    },
+    {
+      if: 'flag.fin_tenfold && flag.mar_visits',
+      title: '敲门',
+      text: [
+        '玛丽安用十一年敲了三千户人家的门，每一家都说同一句话：“您儿子没有升职，是我淹死的。”泵水街的粥铺，她留到了最后一家，因为不敢来。',
+        '达耶大娘听完，说：“你十一年前就该先来我这里。”她盛了一碗粥，收了玛丽安一枚铜板。',
+      ],
+    },
+    {
+      if: 'flag.fin_tenfold && flag.mar_locked',
+      title: '反装的锁',
+      text: [
+        '金库的门从里面打不开。窗口每天递进去一碗粥，玛丽安每天递出来一张算对了的账。1766 年有一天，账上少了一枚铜板，多林以为她老了，算不动了。',
+        '他查了一夜才查出来，她把自己十五年喝的粥，一碗一碗全算进去了。她还欠粥铺一枚。',
+      ],
+    },
+    {
+      if: 'flag.fin_tenfold && flag.mar_home',
+      title: '小了一寸',
+      text: [
+        '装着玛丽安的归乡棺送到了洛伦泰内，她自己推开盖子走了出来。总号的人捧着花等在码头上，问她升了几级。',
+        '她回头拿手量了量棺材，说：“小了一寸，伸不直腿。三千个人都是这么躺的。”花一直捧在他们手里，没有人递出去。',
+      ],
+    },
+    // 都是顺风
+    {
+      if: 'flag.fin_fair_wind',
+      title: '泥里的战舰',
+      text: ['坐在泥里的战舰，慢慢长满了树，成了一座一座的小岛。海鸟在炮口里做窝，一到春天，每门炮都会叽叽喳喳地叫。布西拉尔来过一个炮兵上尉，听了一下午，回去就退伍了。'],
+    },
+    {
+      if: 'flag.fin_fair_wind && (flag.gdw_eat || flag.gdw_choose || flag.gdw_play)',
+      title: '白脊梁',
+      text: [
+        { if: 'flag.gdw_eat', text: '有个船主让河神吃过一次，吐出来以后老实了三年，第四年偷偷涨了码头的租子。当天黄昏河神游到他窗户下面，把嘴张开，请他再看一眼里面。他把租子减了一半。河神没有闭嘴。他又减了一半。' },
+        { if: 'flag.gdw_choose', text: '管庙的提婆波罗在河对岸种白菜。第三年河神闻着味游了过去，提婆波罗吓得坐在了地里。河神吃了一棵，把肚子里那只响了三年的香火箱吐在田埂上，走了。' },
+        { if: 'flag.gdw_choose', text: '箱子里一个铜板也没有少。提婆波罗没有动那些钱，倒出来分给了船家，箱子留着装菜籽。' },
+        { if: 'flag.gdw_play', text: '河神最爱玩的是你扔他捡。有一次葡萄酒港的商船来做生意，船长一觉睡醒，主桅没有了。他满港口找，找到粥铺门口，河神叼着桅杆，正跟一群小孩一起排队。达耶大娘给桅杆也盛了一碗。' },
+      ],
+    },
+    {
+      if: 'flag.fin_fair_wind',
+      title: '开不出去的船',
+      text: [
+        '布西拉尔的舰队要去打人，解开缆绳，船在原地转圈。换了七个将军，解了十年，一步也没有走出去。',
+        '后来一个伙夫饿急了，把炮推下海，在船尾挂了一张渔网，船当天就出了港。现在布西拉尔的咸鱼很有名。',
+      ],
+    },
+    {
+      if: 'flag.fin_fair_wind',
+      title: '底舱',
+      text: [
+        '长归号的底舱空了，闻澜在里面开了间茶馆，规矩只有一条：不许唱歌。她弟弟苏瑞在这个底舱里敲过三天，全船唱歌，把他盖了过去。',
+        '开张第一天，苏瑞就站在桌子上唱了一首，唱得比她还难听。她拎着茶壶追出去半条街，追上了，抱着他不肯松手。',
+      ],
+    },
+    {
+      if: 'flag.fin_fair_wind && is.immortal',
+      title: '两百年后',
+      text: [
+        '1951 年，课本里有一篇老船长的回忆，里面写到“逆风”。小孩举手问这个词是什么意思，先生也不知道。你正好从窗外走过，还是当年的样子。',
+        '你说，就是风不让你走，你偏要走。小孩眼睛亮了，问哪里还有。你领着他们跑到操场上，吹了一口气。',
+      ],
+    },
+    // 起钉子的人
+    {
+      if: 'flag.fin_nail_drawer',
+      title: '退货',
+      text: [
+        '公司的棺材第一次有人退货，一退就是三百口。{?flag.seven_saved:来帮忙搬棺材的|退货的}人里有个爱讲笑话的，公司拿他被抓的日子给他编号，叫九月七日。',
+        '他站在码头上，对着三百口空棺材鞠了一躬：“掌柜的说开店三十年，没有一个客人回来退货。今天来了三百个。”这一次全场都笑了。',
+      ],
+    },
+    {
+      if: 'flag.fin_nail_drawer',
+      title: '修箱子的',
+      text: [
+        '后来不管哪个港口要往船上装归乡棺，前一天夜里总会来一个修箱子的，话很少，手艺很好。第二天早上棺材还在，人没有了。',
+        '公司悬赏抓他，画像贴了四十年，画得一点也不像。{?flag.away_nailed:是巨港城的街坊口述的，他们都认得你，故意说错的。|是雷诺画的，他认得你，故意的。}',
+      ],
+    },
+    {
+      if: 'flag.fin_nail_drawer',
+      title: '雷诺的箱子',
+      text: [
+        '{?flag.away_nailed:雷诺死后第二年，|雷诺死在 1764 年。}有人从巨港城送来他的一只旧木箱，锁坏了，请你修。箱子里有十八只补好的碗，碗底写着十八个名字，都是这些年替你死的人，还有一张字条：我没脸去，你替我送。',
+        '你送了大半年，送到最后一家，在门口坐了一会儿，才抬手敲门。',
+      ],
+    },
+    {
+      if: 'flag.fin_nail_drawer',
+      title: '达耶大娘的粥铺',
+      text: [
+        {
+          if: '!flag.daya_told && !visited.a2c_01 && !visited.a2s_01 && !visited.a2w_01',
+          text: '桑陀是第十八个替你死的人，他托你给他娘带的话，你送人回城那天晚上才带到：锅底那把钥匙他拿走了，不是贼。达耶大娘把粥勺往锅里一扔：“我什么时候说过他是贼！”她转过身去盛粥，盛了很久，端给你的那碗冒了尖。',
+        },
+        {
+          if: 'flag.daya_told || visited.a2c_01 || visited.a2s_01 || visited.a2w_01',
+          text: '你送人回城那天晚上，三百个人关着门挤在粥铺里喝粥，锅底都刮干净了。达耶大娘提着灯，一张脸一张脸地看过去。她早就知道儿子桑陀已经死了，还是看到了最后一个。看完她把袖子一挽，又往锅里添了米：“还有谁没吃饱？”',
+        },
+      ],
+    },
+    // 宿敌：玛丽安
+    {
+      if: 'flag.fate_kill && (flag.fin_director || flag.fin_shareholders)',
+      title: '玛丽安',
+      text: [
+        '玛丽安没有亲人来领遗物。她留下一只茶壶，一副手套，和一封没有交上去的辞职信，写在二十四岁那年，她刚把自己也算成两枚金冠的时候。',
+        '理由那一栏写着：算不下去了。那封信她在抽屉里放了二十年。',
+      ],
+    },
+    {
+      if: 'flag.fate_spare && (flag.fin_director || flag.fin_shareholders)',
+      title: '玛丽安',
+      text: ['玛丽安给三百个股东算工钱，有一个月，她给守锅的老头多算了一枚铜板。全公司都跑来看热闹，说她总算错了。她把账本转过来给大家看，那一行旁边写着日子：今天他过生日。'],
+    },
+    {
+      if: 'flag.fate_people && flag.fin_director',
+      title: '玛丽安',
+      text: ['玛丽安七十一岁那年，把三千个名字刻完了。她在石墙最右边空出巴掌大的一块，问能不能给她刻一只茶壶。没有人答应她。第二天早上，那里多了一只茶壶，刻得很丑，不是她的手艺。'],
+    },
+    {
+      if: 'flag.fate_people && flag.fin_shareholders',
+      title: '玛丽安',
+      text: [
+        '三百个人，一人问玛丽安一句话，问了四个月。最后一个是守锅的老头，他想了一夜，问的是：“我那口棺材的气孔，你为什么要留？”',
+        '玛丽安说，让人活得久一点，怕得久一点。老头点点头，说他在里面就是这么猜的。她把脸捂住了，那是她四个月里第一次答不下去。',
+      ],
+    },
+    {
+      if: 'flag.fate_free && flag.fin_director',
+      title: '玛丽安',
+      text: ['玛丽安每个月寄来两枚金冠，寄了二十六年。最后一封信不是她的字，写信的是她带的学徒，说主管上个月走了，桌上留着一张单子，写着往后每个月该寄给谁，一直排到两百多年以后。学徒说，他会接着寄。'],
+    },
+    {
+      if: 'flag.fate_free && flag.fin_shareholders',
+      title: '玛丽安',
+      text: [
+        '很多年以后，南边一座小港的鱼市上，有个替人算账的老太太，不收钱，只收面包。公司的一个老股东路过，认出了她。',
+        '她先开的口：“一百零七号。你还活着。”她低下头，替他把鱼钱算了，少算了两条。',
+      ],
+    },
+    {
+      if: 'flag.fin_clothesline',
+      title: '玛丽安',
+      text: ['玛丽安只当了半年总办。她能算出怕值多少钱，算不出不怕值多少。走的那天她提着箱子路过粥铺，又问了一遍多少钱一碗。达耶大娘说，不要钱。这一次她坐下来，把一碗粥喝完了。'],
+    },
+    {
+      if: 'flag.fin_fair_wind',
+      title: '玛丽安',
+      text: ['玛丽安给三千个人补发完二十年的工钱，自己只剩下两枚金冠。她去码头买船票，卖票的说，回洛伦泰内，正好两枚。她拿着票想了一会儿，问，买一张去别处的，能不能找零。'],
+    },
+    // 宿敌：辛陀
+    {
+      if: "origin != 'estuary' && (flag.fin_director || flag.fin_shareholders)",
+      title: '辛陀',
+      text: [
+        '辛陀把勋章全摘了下来，挂在高庙门口的树上，小孩拿去换了糖。他每天早上坐在高庙的台阶上，见人就说：“1699 年这扇门是我开的，死了两千个人。那天没有风。”',
+        '有个卖菜的大婶听过三十多遍了，每次还是放下担子，站住听完。',
+      ],
+    },
+    {
+      if: 'flag.fate_kill && (flag.fin_clothesline || flag.fin_wedding)',
+      title: '辛陀',
+      text: [
+        '辛陀的长枪还立在南城门的门洞里，不知道是谁，在枪杆上晾了一件小姑娘的旧衣裳，蓝的，领口绣着一只船，是他女儿小时候穿的。',
+        '素嬷每年来取下它，洗干净，再晾回去。她爹娘是他害死的，她是他背出来的，两件事她都记着。',
+      ],
+    },
+    {
+      if: 'flag.fate_spare && (flag.fin_clothesline || flag.fin_wedding)',
+      title: '辛陀',
+      text: ['辛陀饭桌上那把空椅子，从前是给女儿留的，谁也不许坐。后来庙前街的孩子来了，谁来谁坐。有一天，一个小丫头坐在上面打翻了汤，淋了他一裤子。他高兴了一整天，见人就指自己的裤子。'],
+    },
+    {
+      if: 'flag.fate_people && (flag.fin_clothesline || flag.fin_wedding)',
+      title: '辛陀',
+      text: [
+        '庙前街的后人罚辛陀讲 1699 年那天的事，他讲了十四年，讲到全城都背得下来。他死的那年冬天，是庙前街的人抬的棺材。',
+        '去坟地的路很长，抬棺材的人替他从头往下讲，讲到坟边，正好讲完。',
+      ],
+    },
+    {
+      if: 'flag.fate_free && (flag.fin_clothesline || flag.fin_wedding)',
+      title: '辛陀',
+      text: ['辛陀没有再进过城。小孩们打赌谁敢划船去灯塔看他，去过的都带回来一条鱼。1762 年冬天，有个孩子空着手回来了，站在码头上不肯说话。那天晚上，全城每一家都端着灯站到了门口。'],
+    },
+    {
+      if: 'flag.fin_black_sail || flag.fin_tenfold',
+      title: '辛陀',
+      text: [
+        '南码头的铜像，刻的是辛陀 1699 年背着孩子逃出台风。三月四日早上，有人在铜像脸上用炭笔写了一行字：那天没有风，是他开的门。',
+        '兵擦掉，第二天又有，擦了十一年。第十一年辛陀自己提着水桶来了，看了半天，把水泼在地上，拿过炭笔，在下面签了名。',
+      ],
+    },
+    // 雷诺
+    {
+      if: 'flag.renaud_dead && (flag.fin_director || flag.fin_shareholders)',
+      title: '雷诺',
+      text: [
+        '雷诺的墓碑上没有刻官职，只刻了一只碗，裂着一道缝。每年三月三日，总有人拿金粉把那道缝描一遍。你一直以为是艾洛蒂，艾洛蒂一直以为是你。',
+        '有一年你们俩在坟前碰上了，一个提着酒，一个提着花，谁也没有带金粉。远处有个人低着头走得飞快，是箍桶匠的儿子。他爹是雷诺填的第一个。',
+      ],
+    },
+    {
+      if: '!flag.renaud_dead && (flag.fin_director || flag.fin_shareholders)',
+      title: '雷诺',
+      text: ['雷诺在粥铺门口摆了个补碗的摊子，手还是抖，补出来的金线都是弯的。艾洛蒂嫌难看，自己学会了，补得又直又漂亮。她补过的碗都在碗橱里，天天用的那几只，还是弯的。'],
+    },
+    {
+      if: 'flag.fin_windwriter && flag.renaud_dead',
+      title: '雷诺',
+      text: [
+        '风历上轮到雷诺醒的那天，艾洛蒂搬了把椅子坐在棺材旁边，等了一夜。盖子没有钉，是他自己推开的。她把成绩单举到他眼前，倒数第三。他看了很久，手也不抖了，问她：“自己考的？”',
+        '她说：“自己考的！”他当宝贝一样折起来，要往怀里揣，她一把抢了回去：“这张要挂墙上。”',
+      ],
+    },
+    {
+      if: 'flag.fin_windwriter && !flag.renaud_dead',
+      title: '雷诺',
+      text: [
+        '雷诺在商站后院给人补碗。有一天你过生日，他煮了一碗面，端到你门口，站着不敢进来。这个养大你的人，十八年里每年往风历上填一个别人的名字。',
+        '你说：“进来，面要坨了。”他坐下来，看着你一口一口吃完，说：“这一年，没有划。”',
+      ],
+    },
+    {
+      if: 'flag.fin_clothesline || flag.fin_wedding',
+      title: '雷诺',
+      text: [
+        '十八家人商量好了，雷诺一家住一年，干活，吃饭，听他们讲死掉的那个人。第一家是达耶大娘。',
+        '他六十六岁那年住完了最后一家，收拾好包袱要走，走到巷口，达耶大娘的门开了：“柴没了。”他把包袱又提了回去。',
+      ],
+    },
+    {
+      if: 'flag.fin_clear_day',
+      title: '雷诺',
+      text: [
+        '桑陀天天换座位，专门害雷诺把名字叫错。第九年有一天，十八个人都老老实实坐在自己位子上，等他叫。',
+        '他从穆兰叫到桑陀，一个没有错，叫完了站在那里，抱着柴，不敢动。桑陀拿筷子敲了敲碗：“对了。添啊。”',
+      ],
+    },
+    {
+      if: 'flag.fate_kill && (flag.fin_black_sail || flag.fin_tenfold)',
+      title: '雷诺',
+      text: [
+        '雷诺死的时候，右手食指还弯着，那是十八年划名字落下的毛病。艾洛蒂后来有了孩子，每天晚上哼他那支《小船睡着了》。',
+        '孩子问她，最后一句为什么要往下走，别人家都是往上唱的。她说，你外公就是这么唱的。',
+      ],
+    },
+    {
+      if: 'flag.fate_spare && (flag.fin_black_sail || flag.fin_tenfold)',
+      title: '雷诺',
+      text: [
+        '雷诺手抖，补出来的碗，金线都是弯的。日子久了，谁家碗上有一道弯线，大家就知道那家有一个替你死的人。',
+        '他后来病得拿不动刷子，自己吃饭的碗摔裂了，放在床头。第二天早上碗已经补好了，金线也是弯的，卖油的寡妇说不是她。',
+      ],
+    },
+    {
+      if: 'flag.fate_people && (flag.fin_black_sail || flag.fin_tenfold)',
+      title: '雷诺',
+      text: [
+        '前几年，十八家人问雷诺的都是那个人怎么死的。到了第七年，他们改了口，问那个人那天吃了什么，有没有笑过。雷诺全记得。',
+        '他说绣娘悉多吃蛋糕的时候，把奶油上的花挑出来，包在手帕里，说要带回去给女儿看样子。',
+      ],
+    },
+    {
+      if: 'flag.fate_free && (flag.fin_black_sail || flag.fin_tenfold)',
+      title: '雷诺',
+      text: [
+        '每年三月三日，十八家人的门口都会多一只补好的碗。有一年卖油的寡妇守了一夜，天快亮的时候，听见外面有人放下碗，哼着一支摇篮曲走远了。',
+        '她手按在门闩上，没有开门。第二年，她在门口也放了一碗，热的，盖着盖子。',
+      ],
+    },
+    // 同伴
+    {
+      if: '!flag.walked_away',
+      title: '塞莉娜',
+      text: [
+        '塞莉娜把晕船药的方子抄了两百份，贴满全城，最后一行写着：这药是我家配的，别再喝了。',
+        { if: '!flag.celine_mute', text: '你后来算过，她一辈子骂过你一万多句，夸过你一句。夸的那句你没有听清，请她再说一遍，她拿扫帚把你打了出去。' },
+        { if: 'flag.celine_mute', text: '她的嗓子没有好。骂你的木板你都留着，摞起来比人高。最下面压着一块夸你的，只有两个字：还行。她说那是写错了，追着你要了三十年。' },
+      ],
+    },
+    {
+      if: 'flag.atila_dead && !flag.walked_away && !flag.fin_fair_wind',
+      title: '阿蒂拉和摩耶',
+      text: [
+        '引水人阿蒂拉死在锚地那一夜，他攒来给妹妹赎身的钱，一直缝在帽子里，摩耶一枚也没有花。她自己也当了引水师，每次把船带到岸，都喊哥哥那一句：“水深，零。到岸了。”',
+        '有一次徒弟抢着替她喊了，嗓门很大，一个字也不差。她把帽子摘下来，扣在了徒弟头上。',
+      ],
+    },
+    {
+      if: '(!flag.atila_dead || flag.fin_fair_wind) && !flag.walked_away',
+      title: '阿蒂拉和摩耶',
+      text: [
+        '引水人阿蒂拉一天说不到十句话，他妹妹摩耶也一样，兄妹俩吃一顿饭，从头到尾可以只有一个字：“盐。”有一年除夕他喝多了，忽然站起来，一口气说了十一个字。',
+        { if: 'flag.atila_sold', text: '“那年卖了你，我一直没睡好。”他看着你说的。你说都过去了，他坐下就睡着了，打呼噜打到初二。' },
+        { if: '!flag.atila_sold', text: '“妹妹回来了，我请大家喝酒。”全场愣了一下，然后把酒馆喝空了。他付完钱，心疼了半年。' },
+      ],
+    },
+    {
+      if: '!flag.gd_won && !flag.walked_away',
+      title: '闻澜',
+      text: [
+        '长归号的老规矩是底舱有敲声就唱歌，闻澜的弟弟苏瑞就是这么没的。她把规矩改了：听见敲声，先停船，再问是谁。',
+        '有一次满船的人举着灯找了半夜，找出来一只老鼠，这次真的是老鼠。闻澜拎着它的尾巴骂了一顿，掰给它半块饼，到了岸才放。',
+      ],
+    },
+    {
+      if: 'flag.gd_won && !flag.fin_fair_wind',
+      title: '闻澜',
+      text: [
+        '苏瑞回来以后，闻澜一直不敢告诉他，他在底舱敲的那三天，是她让全船唱歌盖过去的。苏瑞从水手嘴里听说了，没有跟她吵，第二天当着全船把那首《送客歌》从头唱到尾，唱得比她还难听，唱完看着她：“扯平了没有？”',
+        '她追着他在甲板上打了三圈，打着打着抱住了他。',
+      ],
+    },
+    {
+      if: 'flag.dorin_dead',
+      title: '多林',
+      text: [
+        '北水门那道闸改名叫多林闸，他就死在里面。塞莉娜把三枚银币嵌在闸门上，是他去锁闸以前自己开的工钱。风吹雨打二十年，谁也没有动过。',
+        '有一天少了一枚，全城找了三天，第四天早上它自己回来了，旁边多了一枚铜板，算利息。',
+      ],
+    },
+    {
+      if: '!flag.dorin_dead && !flag.walked_away',
+      title: '多林',
+      text: [
+        '锁匠多林九十岁的时候说自己快死了，工钱要现结。一百岁的时候说，一百一十岁的时候也说。一百二十岁那年他造了最后一把锁，不用钥匙，谁推都开。',
+        '人家问这算什么锁，他说这是他手艺最好的一把，要了三枚银币，当场咬了一口。',
+      ],
+    },
+    {
+      if: 'flag.elodie_free',
+      title: '艾洛蒂',
+      text: [
+        '公司每年给雷诺寄一张假成绩单，说他女儿在学校考第一名，其实艾洛蒂就关在外沙洲的岛上。她出来以后上了真的学校，第一次考算术，倒数第三。',
+        '她把这一张和三张假的第一名并排钉在墙上，谁来做客都得先看这个。',
+        { if: 'flag.fin_black_sail', text: '后来她在你船上管账，闻澜每个月都要背着她重算一遍。' },
+      ],
+    },
+    {
+      if: 'flag.seven_saved && !flag.walked_away',
+      title: '九月七日',
+      text: [
+        '九月七日一直没有改名字，那是公司抓他的日子。那年码头上是你把他救下来的。后来每到这一天，全城的人都跟他打招呼：“今天是你啊。”',
+        '他六十岁那年，街上挂了灯，外地人以为是过节，再后来真成了节。这个节只有一件事，讲一个不好笑的笑话，谁笑谁请客。',
+      ],
+    },
+    {
+      if: '!flag.seven_saved && !flag.walked_away && !flag.fin_clothesline && !flag.fin_wedding',
+      title: '九月七日',
+      text: [
+        '九月七日一直没有改名字，那是公司抓他的日子。有人劝他改一个吉利的，他说不行，三百个人记住他，记的就是这个。',
+        '他六十岁那年的九月七日，三百个人能来的都来了，他把棺材铺掌柜那个笑话又讲了一遍。大家早就背熟了，还是齐声替他把最后一句喊了出来。',
+      ],
+    },
+    {
+      if: 'flag.fin_clothesline',
+      title: '丽荼',
+      text: ['丽荼说过，打雷天再来求一次。卫队长等了四个月，等到一个雷把泵水街的老槐树劈成了两半。他浑身湿透，头发冒着烟，站在她家门口，话还没有出口，她说：“行了行了，快进来。”'],
+    },
+    {
+      if: 'flag.fin_director',
+      title: '丽荼',
+      text: ['丽荼当众撕掉的那张婚书，新郎捡回去裱了起来。他后来跟自己喜欢的人成了亲，每年三月三日提着两只鸭子上门，感谢丽荼不嫁之恩。丽荼的爹跋多一看见鸭子就头疼，那个晴天他花了四千金冠。'],
+    },
+    {
+      if: '(flag.laoge_spared || flag.w_laoge_paid) && !flag.walked_away',
+      title: '老葛的孙子',
+      text: [
+        { if: 'flag.laoge_spared', text: '掌舵的老葛缺钱缺得要命，还是把你那片白瓷放回了你手心，没有去领三百金冠的赏。' },
+        { if: '!flag.laoge_spared', text: '掌舵的老葛卖过你一次，后来替你挡了火船，说这样就不欠了。' },
+        '他孙子长大也当了舵手。每次起锚以前，那孩子都先下到底舱，趴在木板上听一会儿，确定没有人在敲，才上来说：“走。”',
+      ],
+    },
+    {
+      if: 'flag.a1_blade_spared && !flag.walked_away',
+      title: '那个刺客',
+      text: [
+        '你在辛陀家放过的那个年轻刺客，替你抬过两次房梁，后来就靠这个吃饭，在南码头开了间铺子，专给人上梁。',
+        '他又赌过一次，跟全码头的人赌你活得过三月三日，赢了一大笔。他分了你一半，另一半拿去还了旧赌债，从那以后再也没有进过赌场。',
+      ],
+    },
+    {
+      if: 'flag.a1_clerk_saved && !flag.walked_away',
+      title: '两个抄写员',
+      text: ['你在年底舞会上一拳打晕扛走的小抄写员，后来娶了替他升了职的女抄写员，两个人都进过公司的棺材，或者差一点。成亲那天他非要你再打他一拳，说图个吉利。你下不去手，新娘替你打了。'],
+    },
+    {
+      if: 'flag.bela_dead && !flag.walked_away && !flag.fin_fair_wind',
+      title: '贝拉的船',
+      text: [
+        '女船长贝拉带着四十条船去端公司的锚地，沉了三十一条，她也没有回来。每年二月七日，剩下的九条船开到那片海上，停一个时辰。',
+        '水手们在船头站成一排，按她从前的样子叉着腰，朝水里骂一顿公司，骂完再走。',
+      ],
+    },
+    {
+      if: 'flag.crossed && !flag.walked_away',
+      title: '两边都待过的人',
+      text: [
+        '你先帮过一边，后来又去帮了另一边，两边的人都骂过你。过了几年，两边的人在你家喝酒，喝多了，为了你到底算哪边的，打了一架，把你家的门打坏了。',
+        '第二天早上他们一起来修门，带来了七把锤子，没有一个人带钉子。',
+      ],
+    },
+    {
+      if: 'flag.rt_paid && !flag.walked_away',
+      title: '除夕改的主意',
+      text: ['1750 年除夕，你当着三家人的面改了主意，为这个挨了一下狠的，伤口一到阴天还疼。被你扔下的人在粥铺碰见你，先骂一句说话不算数，骂完往旁边挪了挪，给你让出半条板凳。'],
+    },
+    {
+      if: 'is.god && !flag.gd_won && !flag.walked_away',
+      title: '来求你的人',
+      text: [
+        '你是神，码头上的人都知道，来求你的事也差不多，求晴天，求儿子，求隔壁的公鸡别叫。你答应过一件。有个八十多岁的瞎眼老太太，说想看一眼她老头子现在是什么样。',
+        '你让她看了。她看了很久，说：“老成这样。早知道不看了。”两个人手拉着手回去的。',
+      ],
+    },
+    {
+      if: 'is.immortal && !flag.gd_won && !flag.walked_away',
+      title: '抬棺材的人',
+      text: ['五十年过去，认识你的人都老了，你没有。老朋友的葬礼，每一场你都去，每一场都是你钉的盖子。你只钉一颗钉子，还是歪的。抬棺材的年轻人问为什么，你说，歪的好拔，万一他想出来呢。'],
+    },
+    {
+      if: 'world.porcelain >= 3 && !flag.gd_won && !flag.walked_away',
+      title: '白瓷',
+      text: [
+        '你身上的白瓷没有再长，也没有褪。小孩喜欢拿指甲来敲，叮的一声，敲完就跑。',
+        { if: 'flag.lost_ear', text: '你的左耳听不见。跟你要好的人都习惯走在你右边，债主都走左边。' },
+        { if: 'flag.lost_salt', text: '你尝不出咸味。达耶大娘每次还是问你咸不咸，你每次都说正好。旁边的人喝了一口，全去倒水了。' },
+        { if: 'flag.lost_fingers', text: '你右手有三根手指没有知觉，端刚出锅的粥倒是方便，粥铺一忙就喊你。' },
+        { if: 'flag.lost_back', text: '你的后背不知道冷热。冬天小孩拿雪球砸你，等你转过身来，他们早就跑没影了。' },
+        { if: 'flag.lost_scar', text: '你小时候摔出来的那道疤没有了。你有时候还会伸手去摸那个地方，摸到一片光滑，再把手放下。' },
+      ],
+    },
+    {
+      if: 'world.grip >= 5 && !flag.rw_won && !flag.gd_won && !flag.walked_away',
+      title: '公司还在',
+      text: ['洛伦特东洲公司的招牌还挂在好几个港口。它在南边一座岛上又造了一间没有窗的屋子，床已经运到了，人还没有。你知道地方，伊薇特和闻澜已经在解缆绳了。'],
+    },
+    // 出身
+    {
+      if: "origin == 'company' && !flag.walked_away",
+      title: '四百一十二',
+      text: ['你后来有个毛病，睡觉以前要从一数到四百一十二，那是你替公司钉过的棺材。伊薇特住在隔壁，隔着墙听你数。有天夜里，你数到三百九十就睡着了。剩下的二十二个，是她替你数完的。'],
+    },
+    {
+      if: "origin == 'company' && flag.walked_away",
+      title: '四百一十二',
+      text: ['伊薇特在你铺子隔壁开了间缝帆布的铺子，两家中间只隔一层板。你后来只接一种棺材活，起钉子。起满四百一十二口那天，她隔着板敲了敲，说：“够数了。过来吃饭。”'],
+    },
+    {
+      if: "origin == 'estuary' && !flag.walked_away",
+      title: '灭灯人',
+      text: [
+        '巨港城从前骂人最狠的一句是“灭灯人的种”，骂的就是你。后来没有人这么骂了。有个老头跟孙子吵架，一着急说了出来，孙子问什么叫灭灯人。',
+        '老头想了想，说：“是救过你爷爷命的人。”他越想越不对，提起油壶，自己去灯塔添灯油了。',
+      ],
+    },
+    {
+      if: "origin == 'estuary' && flag.walked_away",
+      title: '灭灯人',
+      text: [
+        '没过几天，城门上那张装船单前面围满了人。当年第一个拿石头扔你的老头念完了，回家提了一壶油，划船去了外沙洲。',
+        '你在俱茶开铺子的第二年，过路的船长跟你说，巨港城的灯塔又亮了，不知道是谁点的，好像是全城轮着点。',
+      ],
+    },
+    {
+      if: "origin == 'tea' && !flag.walked_away",
+      title: '三长两短',
+      text: [
+        '码头上的小孩都学会了三长两短，进别人家以前先敲一遍，意思是我在这里。有一年冬天，一个孩子掉进了枯井，喊哑了嗓子，就拿石头敲井壁。',
+        '敲到第三遍，整条街的人都趴在井口上，绳子放下去七八根，他不知道该抓哪一根。',
+      ],
+    },
+    {
+      if: "origin == 'tea' && flag.walked_away",
+      title: '三长两短',
+      text: ['你的铺子拿哥哥阿远的棺盖做了门，谁来都得敲那几个字。阿沛留在铺子里当了伙计，慢慢地，说话不结巴了，只有喊你吃饭的时候还结巴，他说是饿的。'],
+    },
+    // 替你死的人，和粥铺
+    {
+      if: '!flag.gd_won && !flag.walked_away',
+      title: '替你死的十八个人',
+      text: [
+        '穆兰，苏迦多，石阿四，伽罗，婆利，让·贝尔，毗摩，罗喜儿，达兰，胡安，悉多，帕尔，马蒂厄，阿难，苏瑞，兰芝，瞿昙，桑陀。',
+        '你欠他们一人一条命，还不上，就每年去一家过年，劈柴，挑水，陪老人喝酒。十八家轮一遍要十八年。',
+        '轮到绣娘悉多家第二遍的时候，给你开门的是个小姑娘，张嘴就喊：“娘，每年来过年的那个人来了！”',
+      ],
+    },
+    {
+      if: '!flag.gd_won && !flag.walked_away',
+      title: '锅底的钥匙',
+      text: [
+        '桑陀被钉进棺材以前，从锅底拿走了家里的钥匙。达耶大娘没有配新的，从那以后，{?flag.fin_black_sail:她船上灶间的门|粥铺的门}一次也没有锁过。',
+        '每天夜里她留一碗粥，早上碗总是空的。她知道是猫吃的，还是天天多放一勺糖，桑陀爱吃甜的。',
+        { if: 'flag.daya_lied', text: '你当年骗过她，说桑陀在大船上管着二十个人。她后来总拿这句话笑你：“管二十个人！他连自己的鞋都管不住！”笑完了，她把他那双鞋拿出来，又刷了一遍。' },
+      ],
+    },
+    {
+      if: 'flag.gd_won',
+      title: '锅底的钥匙',
+      text: [
+        '桑陀回来以后，达耶大娘高兴了三天，第四天开始嫌他吃得多。他娶亲那天，她从锅底摸出家里的钥匙，挂在了新娘子脖子上，小声叮嘱她：“他要是偷糖，别打头，打手。”',
+        '桑陀在后面喊：“娘，我听见了！”',
+      ],
+    },
   ],
   flagNotes: {
-    p_tea_warned: '救援者与船主作证后抢货者主动退开',
-    p_tea_cargo_lost: '抢货者带走一箱货，救援艇拦住后续登船者',
-    p_estuary_witnessed: '邻居公开作证使摩耶获准离开仓门',
-    p_estuary_escaped: '仓门冲突中先带摩耶脱身，持棍人仍占仓门',
-    marianne_advance: '玛丽安曾代垫保证金，使长归号水手免遭扣押',
-    marianne_favor_settled: '主角替玛丽安完成卸粮并保证工钱，具体回报代垫人情',
-    gd_maya_already_free: '决定性神迹施展之前摩耶已获自由，后文不能将她重新当作人质'
-  }
+    rt_c: '第一幕末选了稳航',
+    rt_s: '第一幕末选了护岸',
+    rt_w: '第一幕末选了共帆',
+    rt_paid: '付过代价改路',
+    crossed: '第二幕末换过边',
+    walked_away: '用船票走了',
+    page_burnt: '清样最后一张烧了',
+    page_read: '清样最后一张当众念了',
+    page_kept: '清样最后一张还揣在怀里',
+    gd_from_a1: '从第一幕走进神线',
+    gd_from_a2: '从第二幕走进神线',
+    gd_from_a3: '从第三幕走进神线',
+    gd_from_f: '从终章走进神线',
+    rw_won: '凡人改写的决定一仗打赢了',
+    rw_c_won: '稳航的凡人改写成了',
+    rw_s_won: '护岸的凡人改写成了',
+    rw_w_won: '共帆的凡人改写成了',
+    gd_won: '神的决定一场成了',
+    gd_c_won: '稳航的神线成了',
+    gd_s_won: '护岸的神线成了',
+    gd_w_won: '共帆的神线成了',
+    fin_director: '走到结局：总办',
+    fin_shareholders: '走到结局：三百股东',
+    fin_windwriter: '走到结局：风随我写',
+    fin_clothesline: '走到结局：晾衣裳',
+    fin_wedding: '走到结局：婚礼那天',
+    fin_clear_day: '走到结局：晴天',
+    fin_black_sail: '走到结局：黑帆',
+    fin_tenfold: '走到结局：十倍赔付',
+    fin_fair_wind: '走到结局：都是顺风',
+    fin_nail_drawer: '走到结局：起钉子的人',
+    away_nailed: '俱茶铺子里把雷诺钉死，他骗走了兵，自己死了',
+    away_crooked: '俱茶铺子里故意钉歪一颗，雷诺从水里逃了出来',
+    away_arm: '俱茶铺子里雷诺替你挡枪，废了右臂',
+    fate_kill: '本路线的宿敌死了',
+    fate_spare: '本路线的宿敌活着留下了',
+    fate_people: '本路线的宿敌交给受害的人发落',
+    fate_free: '本路线的宿敌被放走了',
+    mar_locked: '共帆改写：玛丽安关进反装的锁里',
+    mar_visits: '共帆改写：玛丽安挨家敲门说实话',
+    mar_home: '共帆改写：玛丽安装进归乡棺送回国',
+    mar_names: '护岸改写：玛丽安背四千个人的名字',
+    mar_bowls: '护岸改写：玛丽安给全城盛粥',
+    mar_contract: '护岸改写：玛丽安照奴兵的契给自己写了半张',
+    kin_saved: '玫瑰院的三百人和你的亲人出来了',
+    renaud_dead: '雷诺死了',
+    elodie_free: '艾洛蒂当众认了身份',
+    celine_left: '塞莉娜走了，第三幕回来时清掉',
+    celine_tested: '塞莉娜拿自己试过药',
+    celine_mute: '塞莉娜的嗓子坏了',
+    atila_city: '稳航线阿蒂拉留在城里',
+    atila_in: '翻出他那张三月三日的保单，拉他入了伙，他不会卖你',
+    atila_sold: '他卖了你：护岸给你下药，共帆瞒下了锚地是陷阱',
+    atila_dead: '阿蒂拉死在浮标阵里',
+    maya_yours: '摩耶站在你这边，价钱谈妥了',
+    maya_caught: '你抓住过摩耶',
+    a1_maya_face: '见过摩耶面罩下面的脸',
+    wenlan_hunting: '稳航线闻澜在追杀你',
+    wenlan_ally: '闻澜掀开棺盖以后跟了你',
+    wenlan_told: '你把 1747 年的事告诉了闻澜',
+    wenlan_left: '闻澜走了，第三幕回来时清掉',
+    w_wen_trust: '闻澜在棺材里喊有人在敲，你信了她',
+    dorin_dead: '多林死在水闸里',
+    dorin_saved: '多林撒谎说有第二把钥匙，被你看穿了',
+    laoge_spared: '放过了老葛',
+    laoge_scared: '吓坏了老葛',
+    w_laoge_paid: '老葛替你挡了火船',
+    bela_dead: '贝拉死在锚地',
+    face_chipped: '辛陀那一耳光打掉了你脸上一片白瓷',
+    s_face_mended: '街坊把碎瓷送回来，用金漆拼好了，还留着一道缺口',
+    p_crooked_nail: '你先钉歪过一颗，雷诺看见了。他后来学你',
+    p_daya_promise: '答应替桑陀带话。人人都有',
+    p_knocked_back: '海商序章：三长两短敲回去过',
+    a1_ticket: '收着船票。没有的人在离开时雷诺再给一张',
+    a1_signed: '签过玛丽安的合同',
+    a1_refused_seat: '没坐她那把椅子，她记得',
+    daya_told: '把桑陀的死讯告诉了达耶大娘',
+    daya_lied: '对达耶大娘撒了谎',
+    a1_owes_marianne: '欠玛丽安一个人情，她会来讨',
+    a1_ship_saved: '救下新郎他爹的船',
+    a1_bride_ally: '丽荼一开始就站你这边',
+    a1_marked: '在棺盖上做过记号',
+    safe_company: '八个人交给了公司',
+    safe_city: '八个人交给了城里的养济院',
+    safe_ship: '八个人交给了贝拉的船',
+    seven_saved: '九月七日没被抓回去。没救成的话他在三百人里，后来一样出来',
+    a1_rose_route: '知道岛在哪里，上岛有优势',
+    fear_dark: '最怕黑的地方',
+    fear_alone: '最怕没有人记得你',
+    fear_others: '最怕别人因为你死',
+    fear_become: '最怕变成雷诺那样的人',
+    a1_fear_book: '见过玛丽安那本专记你怕什么的账',
+    a1_suma_saved: '从火里救过素嬷',
+    a1_blade_spared: '拦下辛陀，没让他杀那个欠赌债的年轻刺客。他在火场里回来还你一次',
+    a1_parried: '接住过雷诺一剑',
+    a1_third_lesson: '学过第三剑',
+    a1_lock_lesson: '会开反装的锁',
+    a1_key_clean: '偷钥匙没被旁人看见',
+    a1_met_ifra: '认识伊芙拉',
+    a1_got_roll: '从火里带出了玫瑰院的名册',
+    a1_got_policy: '从火里带出了保单底本',
+    a1_got_ballot: '从火里带出了 1731 年的票匣',
+    p_nailed_yvette: '照雷诺说的把姐姐钉死了。她数着锤数',
+    p_hung_santo: '桑陀那口是你亲手挂上去的',
+    p_awake: '公司序章：灌过醒神药',
+    p_heard_bearers: '河口序章：听出抬棺的是街坊',
+    p_coffin_cracked: '河口序章：棺材磕裂了角',
+    safe_split: '八个人分了三处藏',
+    a1_maya_debt: '你把摩耶从屋檐上拉了回来，她欠你一次',
+    a1_god_raised: '神当众叫醒了死人，全港排队来求',
+    a1_clerk_saved: '把升了职的小抄写员打晕扛走了，他没有上船',
+    a1_more_time: '火里多一刻钟',
+    a1_late: '进火场晚了，只拿得到一样',
+    c_daya_in: '达耶大娘进了公司伙房',
+    c_wrote_marianne: '你在风历上填过玛丽安的名字',
+    c_names_read: '雷诺念过十八个名字',
+    c_families: '十八家人肯帮你',
+    c_ledger_full: '三方名字对全了',
+    c_royal_trust: '钦差以为你是他的人',
+    c_wrote_self: '在风历上填了自己',
+    c_empty_coffin: '发了一口装石头的棺材',
+    c_fear_known: '知道怕才起风',
+    c_windcrew_offer: '先问过谁愿意当风工，谈价便宜',
+    c_elodie_reports: '找到空白成绩单和假校印',
+    c_elodie_known: '知道一一七是雷诺的女儿',
+    c_shares_scattered: '股票撒在街上，收起来便宜',
+    c_trusted_renaud: '信了雷诺，躺进他的棺材',
+    c_last_forgive: '对雷诺最后说的是：我不恨你',
+    c_last_nineteen: '对雷诺最后说的是：第十九次了',
+    c_last_father: '最后叫了雷诺一声爸',
+    c_last_knock: '最后没有说话，敲了棺材板',
+    c_charter: '改写门槛：特许状在你手里',
+    c_shares: '改写门槛：股票收够了',
+    c_windcrew: '改写门槛：风工跟你干',
+    c_royal_beaten: '赢过钦差一仗',
+    c_wine_known: '知道喜酒有药',
+    c_director_witness: '放出来一个作证的董事',
+    c_vote_won: '投票赢了',
+    c_calendar_ends: '风历不印了，风工去救船',
+    c_mar_hand: '笔尖扎穿过玛丽安的右手，两根手指弯不动',
+    c_proofs18: '十八张清样在你手里',
+    c_envoy_purse: '抓住过钦差偷国王的钱',
+    c_sum_clue: '看出玛丽安的账漏了药钱',
+    c_dozen_out: '用药车先带走了一批人',
+    c_renaud_owed: '雷诺被钦差带走，玛丽安花一万二赎回来的',
+    c_shouted: '在海上喊过“等我”，船里的人记得',
+    c_director_ink: '抽鼻烟的董事手上沾了 1699 年账页的墨',
+    c_clerk_out: '砸开会议桌，放跑了里面的小抄写员。没放的话他在 〔我们是来投票的〕 出来',
+    c_lidia_vow: '答应过丽荼，让她当着全城撕婚书',
+    c_owes_crew: '给风工按过一张手印的欠条',
+    c_city_laughs: '城里人练过不怕，先笑后说',
+    c_1699_read: '股东大会上念过高庙那页账',
+    c_she_counted: '她当众数出自己算错',
+    c_city_moved: '四万人上了山',
+    c_gate_shut: '辛陀关了城门',
+    c_rope: '水闸的绳子在你手里',
+    c_term_wages: '条款：风工领工钱',
+    c_term_city: '条款：城里人自己做主',
+    c_term_bonds: '条款：卖身契作废',
+    rwc_three_taken: '三个拿钱的人被钦差铐走',
+    rwc_powder_key: '放走玛丽安时她给的旗舰火药舱钥匙',
+    rwc_bonds: '独立文书第三条：卖身契作废',
+    rwc_vases: '独立文书第三条：还瓷器',
+    rwc_letter: '独立文书第三条：国王写三千封信',
+    c_policy_done: '本场分段用，别处不读',
+    c_box_calm: '本场分段用，别处不读',
+    s_guard_friend: '六十个兵里有两个是你的人',
+    s_dorin_told: '多林招认了 1699 年的钻',
+    s_bones: '藏下一样证物',
+    s_suma_spoke: '素嬷说过那天没有风',
+    s_proofs18: '十八张清样在你手里',
+    s_wine_known: '知道喜酒有药',
+    s_wine_sealed: '酒窖封存了',
+    s_bonds: '偷到了四千张卖身契',
+    s_bonds_half: '只带走一半卖身契，另一半奴兵自己送来',
+    s_stood: '把喜帖一张一张双手还了回去',
+    s_shaky_cups: '看清了赔罪酒上谁把你那杯偷偷泼了',
+    s_pump_saved: '泵水街保住一半',
+    s_pump_burnt: '泵水街烧光了',
+    s_mother_known: '你和辛陀都知道你是须摩提抱出来的孩子',
+    s_truth: '改写门槛：全城知道 1699 年那天没有风',
+    s_collars: '改写门槛：四千副项圈打开了',
+    s_wine: '改写门槛：喜酒倒了',
+    s_chest: '三家的钱箱打开了',
+    s_powder: '拿钱买了火药和铁链',
+    s_statue: '铜像进了河',
+    s_drilled: '全城练过不怕',
+    s_mother_coffin: '须摩提的棺材抬回了城',
+    rws_first_laugh: '先逗笑过第一个人瓶',
+    s_bride_asked: '叫摔风历的新娘去商站问过敢不敢赌',
+    s_got_rattle: '从河床带上来的是那只拨浪鼓',
+    s_rack_broken: '拔歪了庙前街河底那个新钉的铁架',
+    s_sinda_doubts: '辛陀第一次怀疑公司骗了他',
+    s_sinda_trick: '辛陀教过你一手枪法',
+    s_chair_asked: '问过他那把空椅子是谁的',
+    s_renaud_read: '雷诺绑在锚上念过十八个名字',
+    s_maya_date: '知道摩耶升满十二级的第二天要装棺',
+    s_lied_captain: '恭喜过不识字的奴兵队长，骗他说 1753 年是升职的好日子',
+    s_cards_written: '在退回去的喜帖背面写了“1699 年那天没有风”',
+    s_said_nowind: '挨耳光之前说的是：那天没有风',
+    s_said_gate: '挨耳光之前说的是：门是你开的',
+    s_said_daughter: '挨耳光之前说的是他女儿',
+    s_contract_sinda: '辛陀自己念了合同第二行',
+    s_fake_wine: '酒桶里换成了河水，公司以为全城喝过',
+    s_sixty_names: '知道六十个人叫什么，怕什么',
+    s_clerk_gone: '本场分段用，别处不读',
+    s_barge_held: '本场分段用，别处不读',
+    s_sluice_held: '本场分段用，别处不读',
+    s_gate_answered: '本场分段用，别处不读',
+    s_noon_held: '本场分段用，别处不读',
+    rws_tea_boy: '倒茶的小兵知道自己也喝过晕船药，第二天第一个放下枪',
+    rws_early: '玛丽安把上岸提前到日出',
+    rws_wed_celine: '塞莉娜把名字写在你旁边',
+    w_captain: '你是长归号船长',
+    w_wen_captain: '闻澜还是长归号船长',
+    w_sang: '当众叫停过那支歌',
+    w_lost_rudder: '丢了舵，躲火船吃亏',
+    w_ballot: '看过 1731 年的票根',
+    w_smashed: '在鬼市砸了免风木牌',
+    w_swallowed: '在鬼市忍下了',
+    w_shamed: '让四十个船长看见了你身上的白瓷',
+    w_harpies: '伊芙拉入伙',
+    w_books_drowned: '把新风历推进了海里',
+    w_policies_first: '先留下了保单底册',
+    w_saved_ships: '火船那夜救了船',
+    w_saved_people: '火船那夜救了人',
+    w_surui_known: '知道苏瑞替了你',
+    w_truth_told: '说破了闻澜那三天的歌',
+    w_truth_hidden: '替闻澜瞒着那三天的歌',
+    w_nine_held: '有九条船晚到，更容易救',
+    w_thirtyone: '沉了三十一条',
+    w_bela_token: '贝拉的免风牌在你手里',
+    w_whale: '进过鱼肚子',
+    w_brother_met: '在鱼肚子里见到了哥哥',
+    w_surui_word: '苏瑞带给姐姐的话',
+    w_fear_known: '知道怕才起风',
+    w_god_calm: '河神认得你',
+    w_policies: '改写门槛：全海湾的保单收齐了',
+    w_tokens: '改写门槛：船长们烧了免风木牌',
+    w_anchor: '改写门槛：雷诺的船归了你',
+    w_third_sword: '接住了第三剑',
+    w_forty_thousand: '领走了自己的赏金，买了炮',
+    w_renaud_line: '雷诺填了他自己',
+    w_wall: '墙立在商站门口',
+    w_press_burnt: '真风历印出来了，风历院烧了',
+    w_cake_cut: '当众哄住了广场，提前切蛋糕',
+    rww_token_soup: '带进棺材的是达耶大娘的粥',
+    rww_token_feather: '带进棺材的是伊芙拉的羽毛',
+    rww_token_watch: '带进棺材的是闻澜的怀表',
+    w_nine_found: '本场分段用：底舱的九口棺材露了底',
+    w_page_hidden: '1747 年那张想瞒着闻澜，没瞒住',
+    w_hands_free: '手上的绳子松了，砸跳板有优势',
+    w_dorin_told: '多林认了 1699 年的钻是他握的',
+    w_page_1733: '真风历第一页印的是穆兰',
+    w_page_1747: '真风历第一页印的是苏瑞',
+    w_page_1750: '真风历第一页印的是桑陀',
+    rww_fished: '捞起了落水的公司水手',
+    rww_mar_watched: '让玛丽安坐着看完',
+    rww_flagship: '留下了公司的旗舰',
+    rww_fire_daya: '特许状由达耶大娘点火',
+    rww_fire_wenlan: '特许状由闻澜点火',
+    rww_fire_elodie: '特许状由艾洛蒂点火',
+    rww_fire_self: '特许状由你点火',
+    gdc_kuta: '先给俱茶雨',
+    gdc_wedding: '先给婚礼晴',
+    gdc_split: '把天一劈两半，一边雨一边晴',
+    gdc_bought_her: '两枚金冠买下了玛丽安',
+    gdc_renaud_up: '把雷诺叫醒了',
+    gdc_mar_names: '三千个死人排队报名字，玛丽安一个一个记',
+    gdc_last_santo: '风历最后一行写了桑陀',
+    gdc_last_self: '风历最后一行写了你自己',
+    gdc_last_surui: '风历最后一行写了苏瑞',
+    gdc_last_blank: '风历最后一行空着',
+    gds_knock_word: '死人敲门，要一句道歉',
+    gds_knock_life: '死人敲门，要一条命',
+    gds_knock_look: '死人敲门，只看一眼',
+    gds_stay: '回来的人想走再走',
+    gdw_eat: '河神吃了几个',
+    gdw_choose: '河神自己挑了几个',
+    gdw_play: '河神去玩了',
+    gdw_almanac: '艾洛蒂替雷诺写风历，只许写晴',
+    lost_ear: '左耳听不见',
+    lost_salt: '尝不出咸味',
+    lost_fingers: '右手三根手指没有知觉',
+    lost_back: '后背不知冷热',
+    lost_scar: '一道旧疤没有了',
+    p_company_03_x: '本场分段用，别处不读',
+    p_company_05_x: '本场分段用，别处不读',
+    p_estuary_03_x: '本场分段用，别处不读',
+    p_estuary_04_x: '本场分段用，别处不读',
+    a1_01_x: '本场分段用，别处不读',
+    a1_02_x: '本场分段用，别处不读',
+    a1_05_x: '本场分段用，别处不读',
+    a1_06_x: '本场分段用，别处不读',
+    a1_11_x: '本场分段用，别处不读',
+    a1_12_x: '本场分段用，别处不读',
+    a1_13b_x: '本场分段用，别处不读',
+    a1_15_x: '本场分段用，别处不读',
+    a1_16_x: '本场分段用，别处不读',
+    a1_17_x: '本场分段用，别处不读',
+    rw_c_04_x1: '本场分段用，别处不读',
+    rw_c_04_x2: '本场分段用，别处不读',
+    rw_c_05_x: '本场分段用，别处不读',
+    rw_c_06_x: '本场分段用，别处不读',
+    gd_c_04_x: '本场分段用，别处不读',
+    gd_c_05_x: '本场分段用，别处不读',
+    rw_s_04_x1: '本场分段用，别处不读',
+    rw_s_04_x2: '本场分段用，别处不读',
+    rw_s_06_x: '本场分段用，别处不读',
+    gd_s_04_x: '本场分段用，别处不读',
+    w_lost_count: '把“谁教你数数”这段记忆还给了河神',
+    w_lost_day: '把最高兴的那一天还给了河神',
+    w_lost_mulan: '穆兰替你把自己的名字还给了河神',
+    w_policies_half: '保单在酒馆里烧掉了一半',
+    gdw_village: '开棺材的时候，湾口的渔村没了',
+    a3w_02_x1: '本场分段用，别处不读',
+    a3w_02_x2: '本场分段用，别处不读',
+    a3w_05_x: '本场分段用，别处不读',
+    w_page_done: '本场分段用，别处不读',
+    rw_w_03_x1: '本场分段用，别处不读',
+    rw_w_03_x2: '本场分段用，别处不读',
+    rw_w_06_x: '本场分段用，别处不读',
+    a1_19_x: '本场分段用，别处不读',
+    a3w_07_first: '本场分段用，别处不读',
+    a3c_07_back: '本场分段用，别处不读',
+    p_company_03_god: '本场分段用，别处不读',
+    p_company_05_sea: '本场分段用，别处不读',
+    p_company_07_x: '本场分段用，别处不读',
+    p_estuary_04_sea: '本场分段用，别处不读',
+    a1_15_paid: '本场分段用，别处不读',
+    a1_16_knew: '本场分段用，别处不读',
+    a1_16_lied: '本场分段用，别处不读',
+    a2c_07_boxed: '本场分段用，别处不读',
+    a3c_fear_new: '本场分段用，别处不读',
+    a3c_l_back: '本场分段用，别处不读',
+    f_c_02_x1: '本场分段用，别处不读',
+    f_c_02_x2: '本场分段用，别处不读',
+    f_c_02_left: '本场分段用，别处不读',
+    a3c_l_ear: '本场分段用，别处不读',
+    a3c_l_salt: '本场分段用，别处不读',
+    a3c_l_fingers: '本场分段用，别处不读',
+    a3c_l_scar: '本场分段用，别处不读',
+    a3c_knife_down: '本场分段用，别处不读',
+    rwc_now_scar: '本场分段用，别处不读',
+    rwc_now_ear: '本场分段用，别处不读',
+    rwc_now_salt: '本场分段用，别处不读',
+    rwc_now_fingers: '本场分段用，别处不读',
+    rwc_now_back: '本场分段用，别处不读',
+    rwc_no_trick: '本场分段用，别处不读',
+    gd_c_04_ren: '本场分段用，别处不读',
+    a3s_08_back: '本场分段用，别处不读',
+    a3s_08_ear: '本场分段用，别处不读',
+    a3s_08_salt: '本场分段用，别处不读',
+    a3s_09_fed: '本场分段用，别处不读',
+    a3s_07_x: '本场分段用，别处不读',
+    f_s_01_x: '本场分段用，别处不读',
+    f_s_04_mar: '本场分段用，别处不读',
+    rw_s_05_x: '本场分段用，别处不读',
+    gd_s_03_x: '本场分段用，别处不读',
+    rw_w_03_f1: '本场分段用，别处不读',
+    rw_w_03_f2: '本场分段用，别处不读',
+    rw_w_03_f3: '本场分段用，别处不读',
+    rw_w_03_f4: '本场分段用，别处不读',
+    rw_w_03_x3: '本场分段用，别处不读',
+    rw_w_03_split: '本场分段用，别处不读',
+    rw_w_04_said: '本场分段用，别处不读',
+    rw_w_05_x: '本场分段用，别处不读',
+    rw_w_05_iou: '本场分段用，别处不读',
+    gd_w_04_wind: '本场分段用，别处不读',
+    p_company_04_god: '伊薇特自己坐公司的小艇回去认路',
+    p_company_05_god: '那两个人自己上了公司的小艇',
+    p_estuary_02_nut: '在棺材里跟吃花生的兵要过花生',
+    p_estuary_05_fish: '卖鱼的女人替你挡过枪托',
+    p_estuary_05_net: '补网的邻居承认听见过敲声',
+    p_estuary_06_x: '本场分段用，别处不读',
+    p_estuary_06_sold: '听了辛陀的话，认下是母亲教的',
+    p_estuary_06_wife: '卖鱼的女人冲上灯塔台阶替你喊过',
+    a1_03_x: '本场分段用，别处不读',
+    a1_03_x2: '本场分段用，别处不读',
+    a1_left_seven: '医院阁楼上丢下过九月七日',
+    a1_left_girl: '医院阁楼上丢下过一一七',
+    a1_left_granny: '医院阁楼上丢下过老太太',
+    a1_08_x: '本场分段用，别处不读',
+    p_tea_05b_duel: '跟雷诺动过手',
+    a1_15_girl: '见过一月四日那个姑娘小满',
+    rwc_ribbons: '三百条旗布系在手腕上',
+    rwc_boots: '瓦朗的靴子丢在你们船上',
+    rwc_nine: '九条船唱歌送他下船',
+    rw_w_01_cel: '起航前跟塞莉娜说过话',
+    rw_w_01_wen: '起航前跟闻澜说过话',
+    rw_w_01_back: '本场分段用，别处不读',
+    rw_w_02_chip: '潜水兵撬走一片白瓷',
+    rw_w_02_knock: '潜水兵替你割断信号绳',
+    rw_w_05_kin: '出身私事已了结',
+    a1_19_two: '本场分段用：火场里来得及拿两样',
+    p_estuary_03_drop: '本场分段用，别处不读',
+    a1_02_santo: '本场分段用，别处不读',
+    a1_14_x1: '本场分段用，别处不读',
+    a1_14_x2: '本场分段用，别处不读',
+    a1_16_rat: '本场分段用，别处不读',
+    a1_16_told: '本场分段用，别处不读',
+    a3s_08b_x: '本场分段用，别处不读',
+    a2s_09b_x: '本场分段用，别处不读',
+    a3s_06_drum: '拽铜像时，老鼓手替辛陀死在下面',
+    gd_s_01_x: '本场分段用，别处不读',
+    rw_s_04_x3: '本场分段用，别处不读',
+    a2w_05b_x: '本场分段用，别处不读',
+    a2w_06_x: '本场分段用，别处不读',
+    a2w_10_x: '本场分段用，别处不读',
+    a3w_02_slip: '本场分段用，别处不读',
+    a3w_05_hard: '本场分段用，别处不读',
+    a3w_08_x: '本场分段用，别处不读',
+    f_s_04_kin: '本场分段用，别处不读',
+    rw_s_06_kin: '本场分段用，别处不读',
+    gd_s_05_kin: '本场分段用，别处不读',
+    rw_c_06_kin: '本场分段用，别处不读',
+    gd_c_05_kin: '本场分段用，别处不读',
+  },
 };

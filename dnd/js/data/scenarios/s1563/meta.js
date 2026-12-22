@@ -1,1184 +1,1136 @@
-// s1563《裂冠》；独立复核已同步 BIBLE.md。
+// s1563《裂冠》：战役总表。路线、旗标和结局以 ROUTES.md 为准。
 export const META = {
-  "id": "s1563",
-  "era": 1563,
-  "title": "裂冠",
-  "coin": "金冠",
-  "startDate": "1563年秋",
-  "intro": [
-    "血林沿海的塞拉仍在扩建。移民说这里是终于寻回的家，林地居民却记得他们迁走的屋址。",
-    "你的工作把你带到归潮号上，一艘运人也运货的旧船。接下来的冬天，树木将流出红色汁液，王宫将关闭大门。",
-    "王冠裂开以后，每一面旗都会向你许诺新世界。先看看他们让谁站在门外，再决定自己的力量用来守住什么。"
+  rev: 4,
+  id: 's1563',
+  era: 1563,
+  title: '裂冠',
+  coin: '金冠',
+  startDate: '1563年12月',
+  intro: [
+    '在血林，谁说话不算数，谁就长出獠牙，跑进林子里喝血。所以塞拉城的大人物发誓，都借穷人的手按手印。他们背了誓，变怪物的是按手印的人。',
+    '你就是那只手。三年里你按了三十七次，他们背了三十七次，你一次都没有变。没有人知道为什么。今天夜里，这件事藏不住了。',
+    '皇帝今晚就要死了，五个想当皇帝的人都用你的手发过誓。从明天起，你走到谁面前，把他说过的话念一遍，他没做到，先掉下来的是他自己的牙。',
   ],
-  "tracks": [
+  tracks: [
     {
-      "key": "war",
-      "name": "战火",
-      "desc": "越高表示战区冲突越重，局部降温不抹去已经发生的损害。",
-      "start": 3,
-      "min": 0,
-      "max": 10,
-      "labels": [
-        "平息",
-        "零星",
-        "交战",
-        "围城",
-        "焚境"
-      ]
+      key: 'rings',
+      name: '红纹',
+      desc: '你右臂上的红圈。讨一次誓熄一圈，每年头场雪落地也熄一圈。全灭那天，塞拉两万人一起变怪物。',
+      start: 10,
+      min: 0,
+      max: 10,
+      labels: ['一圈不剩', '最后一圈', '还有两圈', '还有三圈', '还有四圈', '还有五圈', '还有六圈', '还有七圈', '还有八圈', '还有九圈', '十圈都在'],
     },
-    {
-      "key": "groves",
-      "name": "林地安宁",
-      "desc": "居民是否能在血林生活，通路与生态是否受到照护。",
-      "start": 5,
-      "min": 0,
-      "max": 10,
-      "labels": [
-        "枯损",
-        "危险",
-        "可行",
-        "受护",
-        "繁生"
-      ]
-    },
-    {
-      "key": "refuge",
-      "name": "避难保障",
-      "desc": "家属、伤员和离岛者能否得到住处、船位与照料。",
-      "start": 5,
-      "min": 0,
-      "max": 10,
-      "labels": [
-        "流离",
-        "缺粮",
-        "勉强",
-        "有序",
-        "安居"
-      ]
-    },
-    {
-      "key": "rights",
-      "name": "平民权利",
-      "desc": "居民能否拒绝任意拘捕，参与影响自身生活的决定。",
-      "start": 3,
-      "min": 0,
-      "max": 10,
-      "labels": [
-        "任意拘捕",
-        "受制",
-        "可申诉",
-        "能议事",
-        "有保障"
-      ]
-    }
+    { key: 'trust', name: '民心', desc: '塞拉的街坊信不信你，敢不敢给你开门。', start: 3, min: 0, max: 10, labels: ['嫌你手脏', '躲着你', '半信半疑', '给你留门', '喊你名字'] },
+    { key: 'groves', name: '林子', desc: '血林还剩多少，奎内赫人还进不进得了河口。', start: 4, min: 0, max: 10, labels: ['烧光了', '砍了一半', '还守得住', '长回来了', '合上了'] },
+    { key: 'war', name: '战火', desc: '塞拉四周打得有多凶。', start: 3, min: 0, max: 10, labels: ['停了', '零星', '天天有', '围城', '遍地是火'] },
   ],
-  "reputations": [
-    {
-      "key": "crown",
-      "name": "王朝",
-      "desc": "卡拉桑杜尔的官署与王朝支持者，强调持续有效的命令。",
-      "start": 0
-    },
-    {
-      "key": "blade",
-      "name": "凯德武人",
-      "desc": "看重武艺、传统和军纪的老兵与护卫。",
-      "start": 0
-    },
-    {
-      "key": "commons",
-      "name": "平民议会",
-      "desc": "反对贵族特权的工人和平民组织。",
-      "start": 0
-    },
-    {
-      "key": "spear",
-      "name": "改革军官",
-      "desc": "看重军队改革与国家荣耀的职业军人。",
-      "start": 0
-    },
-    {
-      "key": "zeal",
-      "name": "达瓦尔教众",
-      "desc": "以信仰统一国家的布道者与追随者。",
-      "start": 0
-    },
-    {
-      "key": "hero",
-      "name": "莉希尔联盟",
-      "desc": "期待结束内战、恢复安定的英雄支持者。",
-      "start": 0
-    }
+  reputations: [
+    { key: 'crown', name: '宫里', desc: '卡拉桑杜尔的人怎么看你。', start: 0 },
+    { key: 'blade', name: '凯德的老兵', desc: '老兵们服不服你，敢不敢把后背交给你。', start: 0 },
+    { key: 'commons', name: '下城', desc: '船工、窑工、洗衣妇肯不肯替你说话。', start: 0 },
+    { key: 'spear', name: '西克雷奥的兵', desc: '拿枪的年轻军官怎么看你。', start: 0 },
+    { key: 'zeal', name: '达瓦尔的信众', desc: '十万信徒把你当圣人，还是当骗子。', start: 0 },
+    { key: 'hero', name: '莉希尔的人', desc: '跟着女英雄的人拿不拿你当自己人。', start: 0 },
+    { key: 'kwineh', name: '奎内赫人', desc: '林子里的老住户让不让你进门。', start: 0 },
   ],
-  "origins": [
+  origins: [
     {
-      "id": "craft",
-      "name": "回迁工坊",
-      "region": "塞拉 · 玻璃坊",
-      "nationName": "埃纳尔",
-      "blurb": "你在建设新家的工程里谋生，也替自己并不认可的人做过器物。军方开始征用工坊时，归潮号为你提供了看清器物最终去向的机会。",
-      "tags": [
-        "工坊",
-        "回迁者",
-        "帝国许诺"
-      ],
-      "startScene": "p_craft_01",
-      "start": {
-        "rep": {
-          "commons": 1,
-          "crown": 1
-        },
-        "world": {},
-        "flags": [
-          "origin_craft"
-        ],
-        "items": {
-          "healing_potion": 1,
-          "bandage": 2
-        },
-        "gold": 55
-      }
+      id: 'craft',
+      name: '回迁工坊',
+      region: '塞拉 · 玻璃坊',
+      nationName: '埃纳尔',
+      blurb: '你是玻璃坊的学徒，红盏底部那道害人的符纹是你十七岁画的。三年前姐姐伊瑟变了怪物，去给官兵开门的是你。今天夜里，她蹲在你的窑口，叫你的小名。',
+      tags: ['姐姐回来了', '玻璃坊', '亏心事'],
+      startScene: 'p_craft_01',
+      start: { rep: { commons: 1, crown: 1 }, world: {  }, flags: ['origin_craft'], items: { healing_potion: 1, bandage: 2 }, gold: 55 },
     },
     {
-      "id": "chain",
-      "name": "锁链与海",
-      "region": "艾利安德 · 种植园港",
-      "nationName": "埃纳尔",
-      "blurb": "你的工作和家属曾被分在不同船次上。一次离岛的机会到来，你要决定怎样打开门，以及带谁一起离开。",
-      "tags": [
-        "离散家属",
-        "水手",
-        "自由"
-      ],
-      "startScene": "p_chain_01",
-      "start": {
-        "rep": {
-          "commons": 1,
-          "zeal": -1
-        },
-        "world": {},
-        "flags": [
-          "origin_chain"
-        ],
-        "items": {
-          "healing_potion": 1,
-          "bandage": 2
-        },
-        "gold": 25
-      }
+      id: 'chain',
+      name: '锁链与海',
+      region: '艾利安德 · 种植园港',
+      nationName: '埃纳尔',
+      blurb: '你是甘蔗园的奴隶，顶着死人的囚牌活着，谁叫出你的真名，你就得上绞架。母亲一年前被卖进城当红手。今天夜里，围栏外面有只怪物在哼她的歌，唱错的是同一个音。',
+      tags: ['假名字', '逃奴', '母亲的歌'],
+      startScene: 'p_chain_01',
+      start: { rep: { commons: 1, zeal: -1 }, world: {  }, flags: ['origin_chain'], items: { healing_potion: 1, bandage: 2 }, gold: 25 },
     },
     {
-      "id": "coast",
-      "name": "血林旧路",
-      "region": "血林 · 塞拉河畔",
-      "nationName": "埃纳尔",
-      "blurb": "你熟悉河岸通路，却知道熟悉不等于可以替居民做主。军队清理道路时触动了血律，你需要先把受伤的人带出来。",
-      "tags": [
-        "本地通路",
-        "文化边界",
-        "血律"
-      ],
-      "startScene": "p_coast_01",
-      "start": {
-        "rep": {
-          "hero": 1,
-          "spear": -1
-        },
-        "world": {},
-        "flags": [
-          "origin_coast"
-        ],
-        "items": {
-          "healing_potion": 1,
-          "antidote": 1
-        },
-        "gold": 45
-      }
-    }
+      id: 'coast',
+      name: '血林旧路',
+      region: '血林 · 塞拉河畔',
+      nationName: '埃纳尔',
+      blurb: '你是血林里的向导，官兵说只借路，你就把他们领到了苇湾。现在村子着火了，你还走在队伍最前面。有个姑娘跪在灰里发誓要喝带路人的血，她就站在你旁边，问你看见那个人没有。',
+      tags: ['带错了路', '向导', '有人要你的血'],
+      startScene: 'p_coast_01',
+      start: { rep: { hero: 1, spear: -1 }, world: {  }, flags: ['origin_coast'], items: { healing_potion: 1, antidote: 1 }, gold: 45 },
+    },
   ],
-  "factions": [
+  factions: [
     {
-      "id": "civic",
-      "name": "共同议事",
-      "motto": "让受影响的人参与决定。",
-      "blurb": "你愿意拆开权力保护自己的规矩，让普通人当面问清代价落在谁身上。",
-      "tags": [
-        "平民",
-        "议事"
-      ],
-      "start": {
-        "rep": {
-          "commons": 1
-        },
-        "world": {
-          "rights": 1
-        },
-        "flags": []
-      }
+      id: 'civic',
+      name: '焚契',
+      motto: '谁说的话，谁自己担。',
+      blurb: '你受够了替大人物变怪物。你要烧掉写着四千个红手名字的册子，也不要再有皇帝。',
+      tags: ['红手', '下城'],
+      start: { rep: { commons: 1 }, world: { trust: 1 }, flags: [] },
     },
     {
-      "id": "discipline",
-      "name": "约束武力",
-      "motto": "拿起武器，先承担守护的责任。",
-      "blurb": "你相信训练和纪律能够保护生活，也认为命令必须接受被保护者的追问。",
-      "tags": [
-        "军纪",
-        "守护"
-      ],
-      "start": {
-        "rep": {
-          "spear": 1
-        },
-        "world": {
-          "war": -1
-        },
-        "flags": []
-      }
+      id: 'discipline',
+      name: '夺冠',
+      motto: '这顶王冠，我自己戴。',
+      blurb: '两万条命捏在五个疯子手里。你要兵，要城，要那把椅子，换你来说了算。',
+      tags: ['带兵', '当皇帝'],
+      start: { rep: { blade: 1 }, world: { war: 1 }, flags: [] },
     },
     {
-      "id": "neighbor",
-      "name": "共同生活",
-      "motto": "给旁人留下安居的位置。",
-      "blurb": "你从不同居民具体的需要出发，先兑现救人、归还与照护，再商量共同的未来。",
-      "tags": [
-        "林地",
-        "家园"
-      ],
-      "start": {
-        "rep": {
-          "hero": 1
-        },
-        "world": {
-          "refuge": 1
-        },
-        "flags": []
-      }
-    }
+      id: 'neighbor',
+      name: '还林',
+      motto: '把人还给我，把地还给他们。',
+      blurb: '城墙外面的怪物从前都有名字。你要把他们叫回来，把烧掉的林子还给林子里的人。',
+      tags: ['怪物', '林子'],
+      start: { rep: { kwineh: 1 }, world: { groves: 1 }, flags: [] },
+    },
   ],
-  "premades": [
+  premades: [
     {
-      "id": "liandiel",
-      "name": "莉安迪尔",
-      "gender": "f",
-      "race": "elf",
-      "subrace": "moon_elf",
-      "cls": "wizard",
-      "subclass": "wizard_council",
-      "background": "scholar",
-      "abil": {
-        "str": 8,
-        "dex": 16,
-        "con": 13,
-        "int": 16,
-        "wis": 12,
-        "cha": 10
-      },
-      "profs": [
-        "arcana",
-        "history",
-        "investigation"
-      ],
-      "portrait": "sun_elf_court_mage_f",
-      "blurb": "会为玻璃刻符纹的回迁者。",
-      "bio": "你从书里认识先祖的大陆，却在工坊看见帝国怎样使用别人的手艺。你给军用器物刻过符纹，知道漂亮的法术也会落到不愿承受它的人身上。归潮号需要会处理伤势与器械的人，你想沿着自己的工作看清结果。",
-      "tags": [],
-      "origins": [
-        "craft"
-      ]
+      id: 'liandiel',
+      name: '莉安迪尔',
+      gender: 'f',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'scholar',
+      abil: { str: 8, dex: 16, con: 13, int: 16, wis: 12, cha: 10 },
+      profs: ['arcana', 'history', 'investigation'],
+      portrait: 'sun_elf_court_mage_f',
+      blurb: '把符纹画得太好的女法师。',
+      bio: '你是玻璃坊里手最稳的人，画符纹从来不打草稿。师父夸你画的那道纹能救全城，你信了，还教给了三个师妹。去年冬天，其中一个师妹的右手红了，第二天就没来上工。你把那道纹翻过来倒过去看了一夜，看懂了，也没敢跟人说。',
+      tags: [],
+      origins: ['craft'],
     },
     {
-      "id": "varian",
-      "name": "瓦里安",
-      "gender": "m",
-      "race": "elf",
-      "subrace": "moon_elf",
-      "cls": "fighter",
-      "subclass": "fighter_company",
-      "background": "soldier",
-      "abil": {
-        "str": 15,
-        "dex": 15,
-        "con": 14,
-        "int": 11,
-        "wis": 12,
-        "cha": 8
-      },
-      "profs": [
-        "athletics",
-        "perception",
-        "insight"
-      ],
-      "portrait": "sun_elf_commandant",
-      "blurb": "离开清林队的工坊护卫。",
-      "bio": "你曾随军清理血林边缘的道路，后来回到塞拉替工坊押货。你知道军队怎样把难以执行的命令推给最前面的人，也知道有些老兵真心想保护居民。每次听见恢复秩序，你都会先看命令落到谁身上。",
-      "tags": [],
-      "origins": [
-        "craft"
-      ]
+      id: 'varian',
+      name: '瓦里安',
+      gender: 'm',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'soldier',
+      abil: { str: 15, dex: 15, con: 14, int: 11, wis: 12, cha: 8 },
+      profs: ['athletics', 'perception', 'insight'],
+      portrait: 'sun_elf_commandant',
+      blurb: '逃出清林队的玻璃坊护卫。',
+      bio: '你在清林队当过两年兵，砍树，烧棚子，把跑出来的人往河里赶。有天夜里你在一只怪物脖子上看见了自己家乡的护身符，你把刀插回鞘里，走了四十里路回塞拉，在玻璃坊找了份看门的活。逃兵要砍头，坊里的人都知道，没有一个人去告。',
+      tags: [],
+      origins: ['craft'],
     },
     {
-      "id": "ura",
-      "name": "乌拉",
-      "gender": "f",
-      "race": "orc",
-      "subrace": "green_orc",
-      "cls": "fighter",
-      "subclass": "fighter_company",
-      "background": "sailor",
-      "abil": {
-        "str": 17,
-        "dex": 12,
-        "con": 15,
-        "int": 8,
-        "wis": 13,
-        "cha": 10
-      },
-      "profs": [
-        "athletics",
-        "perception",
-        "survival"
-      ],
-      "portrait": "green_orc_navigator_f",
-      "blurb": "记得不同庄园船期的水手。",
-      "bio": "你熟悉的海岸由被迫更换的工作串起来，家属的消息也常常随货船失散。你擅长撑船和修缆，不愿别人只看见一双适合战斗的手。一次离岛机会到来时，你想让更多人也能自己决定上不上船。",
-      "tags": [],
-      "origins": [
-        "chain"
-      ]
+      id: 'ura',
+      name: '乌拉',
+      gender: 'f',
+      race: 'orc',
+      subrace: 'green_orc',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'sailor',
+      abil: { str: 17, dex: 12, con: 15, int: 8, wis: 13, cha: 10 },
+      profs: ['athletics', 'perception', 'survival'],
+      portrait: 'green_orc_navigator_f',
+      blurb: '一只手能举起锚的女水手。',
+      bio: '你十二岁被卖上甘蔗船，十四岁学会了掌舵，因为舵手喝醉了，船总得有人开。庄园主拿你跟人打赌，看你能举起多重的锚，你赢过十一次，一个铜板也没分到。第十二次，你把锚举起来，扔在了他脚上。',
+      tags: [],
+      origins: ['chain'],
     },
     {
-      "id": "dag",
-      "name": "达格",
-      "gender": "m",
-      "race": "orc",
-      "subrace": "green_orc",
-      "cls": "rogue",
-      "subclass": "rogue_shadowhand",
-      "background": "urchin",
-      "abil": {
-        "str": 12,
-        "dex": 15,
-        "con": 14,
-        "int": 12,
-        "wis": 14,
-        "cha": 8
-      },
-      "profs": [
-        "stealth",
-        "sleight",
-        "perception"
-      ],
-      "portrait": "green_orc_spymaster",
-      "blurb": "偷过钥匙，也留下过遗憾的人。",
-      "bio": "你从看守的习惯里学会寻找空隙，曾经拿到钥匙，却没有时间打开每一扇门。你记得留在后面的声音，仍愿意再次伸手去找门闩。归潮号让你看见逃离不必只靠一个人独自藏好。",
-      "tags": [],
-      "origins": [
-        "chain"
-      ]
+      id: 'dag',
+      name: '达格',
+      gender: 'm',
+      race: 'orc',
+      subrace: 'green_orc',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      background: 'urchin',
+      abil: { str: 12, dex: 15, con: 14, int: 12, wis: 14, cha: 8 },
+      profs: ['stealth', 'sleight', 'perception'],
+      portrait: 'green_orc_spymaster',
+      blurb: '偷过全庄园的钥匙，只差一把。',
+      bio: '你在甘蔗园偷钥匙偷了六年，马棚的，酒窖的，看守房的，都试过，都不是大门的。有一回你真拿到了大门钥匙，只来得及放出去九个人，第十个是你弟弟，他把你推了出来，自己把门关上了。那把钥匙你还带着。',
+      tags: [],
+      origins: ['chain'],
     },
     {
-      "id": "miv",
-      "name": "米芙",
-      "gender": "f",
-      "race": "ruinborn",
-      "subrace": "ynnic",
-      "cls": "ranger",
-      "subclass": "ranger_falah",
-      "background": "hunter",
-      "abil": {
-        "str": 14,
-        "dex": 16,
-        "con": 13,
-        "int": 10,
-        "wis": 14,
-        "cha": 8
-      },
-      "profs": [
-        "survival",
-        "nature",
-        "animal"
-      ],
-      "portrait": "caamas_navigator_f",
-      "blurb": "在奎内赫聚落学习的洇河向导。",
-      "bio": "你从洇河来到血林，起初误以为同为遗迹精灵就能理解当地的一切。奎内赫居民教你辨认季节、归还取用之物，也教你先问清别人是否愿意帮忙。现在归潮号需要向导，你愿意带它走真正被允许的路。",
-      "tags": [],
-      "origins": [
-        "coast"
-      ]
+      id: 'miv',
+      name: '米芙',
+      gender: 'f',
+      race: 'ruinborn',
+      subrace: 'ynnic',
+      cls: 'ranger',
+      subclass: 'ranger_falah',
+      background: 'hunter',
+      abil: { str: 14, dex: 16, con: 13, int: 10, wis: 14, cha: 8 },
+      profs: ['survival', 'nature', 'animal'],
+      portrait: 'caamas_navigator_f',
+      blurb: '从洇河来的女猎手，嫁妆全换了箭。',
+      bio: '你从洇河一路走到血林，本来是来走亲戚的。亲戚没找到，村子让清林队占了，你在林子旁边住了下来，替奎内赫人看路，箭法是全村最好的。你家里来信催你回去嫁人，你把嫁妆寄来的钱全买了箭头，回信只写了四个字：这里缺人。',
+      tags: [],
+      origins: ['coast'],
     },
     {
-      "id": "rean",
-      "name": "雷昂",
-      "gender": "m",
-      "race": "human",
-      "subrace": "lorentish",
-      "cls": "bard",
-      "subclass": "bard_troubadour",
-      "background": "entertainer",
-      "abil": {
-        "str": 9,
-        "dex": 14,
-        "con": 14,
-        "int": 10,
-        "wis": 12,
-        "cha": 16
-      },
-      "profs": [
-        "performance",
-        "persuasion",
-        "insight"
-      ],
-      "portrait": "gen_human_rogue_m",
-      "blurb": "想弄清歌里省略了谁的旅人。",
-      "bio": "你曾在港口唱移民重返故土的歌，后来认识了被歌声里那些胜利赶走的人。你没有因此放弃音乐，只开始询问每个故事省略的名字。归潮号往返不同海岸，让你有机会听完不止一边的讲述。",
-      "tags": [],
-      "origins": [
-        "coast"
-      ]
-    }
+      id: 'rean',
+      name: '雷昂',
+      gender: 'm',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'bard',
+      subclass: 'bard_troubadour',
+      background: 'entertainer',
+      abil: { str: 9, dex: 14, con: 14, int: 10, wis: 12, cha: 16 },
+      profs: ['performance', 'persuasion', 'insight'],
+      portrait: 'gen_human_rogue_m',
+      blurb: '被三座城赶出来的歌手。',
+      bio: '你在洛伦特唱歌骂过公爵，在瑞维利亚唱歌骂过主教，两回都是半夜从窗户跑的。到了塞拉你发誓再也不惹事，第一天晚上就在酒馆里唱了一首《将军的裤子》。凯德的老兵听完，鼓了掌，然后把你扔进了河里，是奎内赫人把你捞上来的。',
+      tags: [],
+      origins: ['coast'],
+    },
   ],
-  "companions": {
-    "varila": {
-      "id": "varila",
-      "name": "瓦丽拉",
-      "gender": "f",
-      "race": "elf",
-      "subrace": "moon_elf",
-      "cls": "wizard",
-      "subclass": "wizard_council",
-      "background": "artisan",
-      "abil": {
-        "str": 8,
-        "dex": 15,
-        "con": 14,
-        "int": 16,
-        "wis": 12,
-        "cha": 10
-      },
-      "profs": [
-        "arcana",
-        "investigation",
-        "medicine"
-      ],
-      "portrait": "sun_elf_artist_f",
-      "blurb": "希望手艺仍属于工人的玻璃匠。",
-      "bio": "她会认真讲清材料为什么会碎，也会追问国家准备让谁承担碎裂的后果。",
-      "tags": [],
-      "equip": {
-        "weapon": "quarterstaff",
-        "armor": null,
-        "offhand": null,
-        "trinket": null
-      }
+  companions: {
+    varila: {
+      id: 'varila',
+      name: '瓦丽拉',
+      gender: 'f',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'wizard',
+      subclass: 'wizard_council',
+      background: 'artisan',
+      abil: { str: 8, dex: 15, con: 14, int: 16, wis: 12, cha: 10 },
+      profs: ['arcana', 'investigation', 'medicine'],
+      portrait: 'sun_elf_artist_f',
+      blurb: '骂人比吹玻璃还快的玻璃匠。',
+      bio: '红盏都是她吹的。她手比嘴快，嘴比谁都快，你喝过的碗她接着喝，全城只有她不嫌你手脏。她有件事瞒着你，每次你提起变怪物的亲人，她就低头去看炉子。',
+      tags: [],
+      equip: { weapon: 'quarterstaff', armor: null, offhand: null, trinket: null },
     },
-    "gurzan": {
-      "id": "gurzan",
-      "name": "古尔赞",
-      "gender": "m",
-      "race": "orc",
-      "subrace": "green_orc",
-      "cls": "fighter",
-      "subclass": "fighter_company",
-      "background": "sailor",
-      "abil": {
-        "str": 17,
-        "dex": 13,
-        "con": 15,
-        "int": 8,
-        "wis": 12,
-        "cha": 10
-      },
-      "profs": [
-        "athletics",
-        "perception",
-        "survival"
-      ],
-      "portrait": "green_orc_grand_captain",
-      "blurb": "寻找妹妹、保护自由船员的舵手。",
-      "bio": "他需要真正的船位和离开的权利，不愿用获救者的忠诚换取自由。",
-      "tags": [],
-      "equip": {
-        "weapon": "longsword",
-        "armor": "chain_shirt",
-        "offhand": "shield",
-        "trinket": null
-      }
+    gurzan: {
+      id: 'gurzan',
+      name: '哈兹格',
+      gender: 'm',
+      race: 'orc',
+      subrace: 'green_orc',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'sailor',
+      abil: { str: 17, dex: 13, con: 15, int: 8, wis: 12, cha: 10 },
+      profs: ['athletics', 'perception', 'survival'],
+      portrait: 'green_orc_grand_captain',
+      blurb: '找妹妹找了十五年的绿皮舵手。',
+      bio: '归潮号的舵手，嗓门大，爱笑，见人就问有没有看见过一个叫玛茹的绿皮姑娘。他说只骂天气，不骂人。他说一定要把妹妹带回家，说完就不笑了。',
+      tags: [],
+      equip: { weapon: 'longsword', armor: 'chain_shirt', offhand: 'shield', trinket: null },
     },
-    "nikki": {
-      "id": "nikki",
-      "name": "妮姬",
-      "gender": "f",
-      "race": "gnome",
-      "subrace": "creek_gnome",
-      "cls": "rogue",
-      "subclass": "rogue_shadowhand",
-      "background": "sailor",
-      "abil": {
-        "str": 8,
-        "dex": 15,
-        "con": 14,
-        "int": 14,
-        "wis": 10,
-        "cha": 14
-      },
-      "profs": [
-        "sleight",
-        "stealth",
-        "investigation"
-      ],
-      "portrait": "gnome_navigator_f",
-      "blurb": "不肯把家乡只留在地图上的测量员。",
-      "bio": "她熟悉浅滩、港道与栈桥，也在意那些被地图简化掉的房屋和居民。",
-      "tags": [],
-      "equip": {
-        "weapon": "shortbow",
-        "armor": "leather",
-        "offhand": null,
-        "trinket": null
-      }
+    nikki: {
+      id: 'nikki',
+      name: '妮姬',
+      gender: 'f',
+      race: 'gnome',
+      subrace: 'creek_gnome',
+      cls: 'rogue',
+      subclass: 'rogue_shadowhand',
+      background: 'sailor',
+      abil: { str: 8, dex: 15, con: 14, int: 14, wis: 10, cha: 14 },
+      profs: ['sleight', 'stealth', 'investigation'],
+      portrait: 'gnome_navigator_f',
+      blurb: '给什么都估个价的验手员。',
+      bio: '赏金处的河流侏儒，三年来全城的红手都是她验的。她看你第一眼就报了价：手三百，整个人二百六。越害怕她话越多，哪天她不开玩笑了，你就该跑了。',
+      tags: [],
+      equip: { weapon: 'shortbow', armor: 'leather', offhand: null, trinket: null },
     },
-    "talren": {
-      "id": "talren",
-      "name": "塔尔伦",
-      "gender": "m",
-      "race": "ruinborn",
-      "subrace": "ynnic",
-      "cls": "druid",
-      "subclass": "druid_veil",
-      "background": "hunter",
-      "abil": {
-        "str": 9,
-        "dex": 14,
-        "con": 15,
-        "int": 12,
-        "wis": 15,
-        "cha": 10
-      },
-      "profs": [
-        "nature",
-        "survival",
-        "medicine"
-      ],
-      "portrait": "caamas_natural_scientist",
-      "blurb": "在血林定居的洇河来客。",
-      "bio": "他不替奎内赫长老发言，却愿意将自己学会的谨慎教给同行者。",
-      "tags": [],
-      "equip": {
-        "weapon": "quarterstaff",
-        "armor": "leather",
-        "offhand": null,
-        "trinket": null
-      }
-    }
+    talren: {
+      id: 'talren',
+      name: '塔尔伦',
+      gender: 'm',
+      race: 'ruinborn',
+      subrace: 'ynnic',
+      cls: 'druid',
+      subclass: 'druid_veil',
+      background: 'hunter',
+      abil: { str: 9, dex: 14, con: 15, int: 12, wis: 15, cha: 10 },
+      profs: ['nature', 'survival', 'medicine'],
+      portrait: 'caamas_natural_scientist',
+      blurb: '每天夜里把自己锁在树上的守林人。',
+      bio: '他说话慢，说完会补一句我说完了。天一黑他就开始长爪子，所以他把自己锁在树上，钥匙扔到够不着的地方，早上再用树枝勾回来。他怕黑，更怕有人半夜走开。',
+      tags: [],
+      equip: { weapon: 'quarterstaff', armor: 'leather', offhand: null, trinket: null },
+    },
+    kayd: {
+      id: 'kayd',
+      name: '凯德',
+      gender: 'm',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'fighter',
+      subclass: 'fighter_company',
+      background: 'soldier',
+      abil: { str: 18, dex: 13, con: 16, int: 9, wis: 14, cha: 8 },
+      profs: ['athletics', 'perception', 'intimidation'],
+      portrait: 'sun_elf_grand_captain',
+      blurb: '来杀过你三次的老中士。',
+      bio: '塞拉最能打的人，一句话不超过十个字。他来杀过你三次，每次都提前通知。现在他睡在你门口，每天早上拿锉刀锉自己的牙，锉完了才跟人说早。',
+      tags: [],
+      equip: { weapon: 'greatsword', armor: 'chain_mail', offhand: null, trinket: null },
+    },
+    sena: {
+      id: 'sena',
+      name: '瑟那',
+      gender: 'f',
+      race: 'ruinborn',
+      subrace: 'ynnic',
+      cls: 'druid',
+      subclass: 'druid_veil',
+      background: 'hunter',
+      abil: { str: 10, dex: 14, con: 14, int: 11, wis: 17, cha: 10 },
+      profs: ['nature', 'survival', 'insight'],
+      portrait: 'caamas_theologian_f',
+      blurb: '天天和你同桌吃饭，天天在磨刀的女萨满。',
+      bio: '奎内赫人的萨满，苇湾烧掉以后就跟着你。她讨厌人叹气，夸人像骂人，走到哪里都在磨同一把刀。她发过誓，要喝一个带路人的血，刀磨好了，还没有用。',
+      tags: [],
+      equip: { weapon: 'shortbow', armor: 'leather', offhand: null, trinket: null },
+    },
   },
-  "quests": {
-    "q_main": {
-      "title": "裂开的王冠",
-      "desc": "沿着归潮号的航路，亲自面对争位战争怎样作用于居民。",
-      "stages": [
-        "看清塞拉的继承危机",
-        "前往海岛，分清起义与争位",
-        "决定是否主动终结镇压联盟",
-        "保护海岛与血林居民",
-        "进入塞拉，兑现战后承诺"
-      ],
-      "doneText": "你已经亲自走到这场争位的终点，并决定将成果留在哪里。"
+  quests: {
+    q_main_b: {
+      title: '焚契',
+      desc: '宫里有一本册子，写着四千个红手的名字，他们替全城变怪物。把它找出来，烧了。',
+      stages: ['混进宫去，找到名册锁在哪里', '名册到手了，想办法烧掉它，又不让人变怪物', '右手没了，回到下城去，把人一条街一条街找回来', '天要下雪了，去宫里把这笔账了结'],
+      doneText: '从那天起，下城没有人再替别人按过手印。',
     },
-    "q_prepare": {
-      "title": "让准备成为力量",
-      "desc": "保住林地暗路、独立船队与不再受家属胁迫的军官，主动改写战争。",
-      "stages": [
-        "在这次行动中兑现救人和归还，取得林路",
-        "在这次行动中保住船员与可航行的军船",
-        "在这次行动中接走军官家属，争取反战军官",
-        "在这次行动中主动进攻，亲手击败核心对手"
-      ],
-      "doneText": "三股力量在你亲手进行的决战中兑现，长期内战没有继续。"
+    q_main_c: {
+      title: '夺冠',
+      desc: '跟着莉希尔带兵，把塞拉打下来，坐上那把椅子。',
+      stages: ['打下水门堡，把散兵收成一支军队', '守住港湾，别让洛伦特的舰队进来', '从谷底爬回去，把军队和王冠都拿到手', '天要下雪了，进城去'],
+      doneText: '塞拉两万人都看见了王冠在谁头上。',
     },
-    "q_varila": {
-      "title": "让手艺留下",
-      "desc": "帮助瓦丽拉决定工坊是否继续替战争消耗工人。",
-      "stages": [
-        "听她说明工坊的处境",
-        "在这次行动中决定是否带工人转去救护"
-      ],
-      "doneText": "工人和工具留了下来，瓦丽拉能够继续选择自己做什么。"
+    q_main_g: {
+      title: '还林',
+      desc: '三千只怪物跟着你走进了林子。它们从前都有名字，去把名字问出来。',
+      stages: ['给三千只怪物找一个过冬的地方', '弄清楚人是怎么变的，又怎么变得回来', '从兽群里走出来，把等在烂泥里的六百家人的亲人叫回来', '天要下雪了，过桥去，把地的事说清楚'],
+      doneText: '林子里再也没有人不知道自己叫什么。',
     },
-    "q_gurzan": {
-      "title": "家属的方向",
-      "desc": "寻找古尔赞的妹妹，并保护她自己决定去向的资格。",
-      "stages": [
-        "前往艾利安德寻找船次",
-        "在这次行动中面对重新交人的要求"
-      ],
-      "doneText": "家属亲自登船，古尔赞的承诺有了真正的回答。"
+    q_craft: { title: '绿玻璃珠', desc: '姐姐伊瑟把那颗绿珠子塞回你手里，说等她能开口要的那天再还给她。', stages: ['打听变成怪物的人还能不能变回来', '叫回她的名字，砸了那只母模'], doneText: '她坐在雪地里，问的第一句话是：我那颗珠子呢？' },
+    q_chain: {
+      title: '唱错的那个音',
+      desc: '母亲莎玟变成了怪物，还在哼那支收网的歌。你顶着死人的名字，没法当众喊她。',
+      stages: ['活着走进塞拉，别让人叫出你的真名', '当着满城的人把真名喊出来，把歌唱完'],
+      doneText: '她听你把歌唱完，说：那个音，是你听错了二十年。',
     },
-    "q_nikki": {
-      "title": "留一座住得下的房子",
-      "desc": "查找侏儒聚落幸存者，并决定避难处是否再次被军队拆走。",
-      "stages": [
-        "在旧聚落搜寻幸存者",
-        "在这次行动中保留或征用避难石屋"
-      ],
-      "doneText": "幸存者保有住处，保护没有变成新的驱逐。"
+    q_coast: { title: '瑟那的刀', desc: '瑟那发誓要喝带路人的血。带路的是你。她天天坐在你对面磨刀。', stages: ['想好要不要告诉她', '把手伸给她，让她喝那一口'], doneText: '她喝了一大口，全吐在地上：难喝死了。' },
+    q_varila: { title: '带裂纹的碗', desc: '玻璃匠瓦丽拉肯收留你，还肯用你喝过的碗。她吹过一只带裂纹的红盏，这件事她没有跟你说。', stages: ['在瓦丽拉的窑上住下来', '等她自己开口'], doneText: '她认错的时候没有看你，看的是炉子。' },
+    q_gurzan: {
+      title: '三年期满',
+      desc: '舵手哈兹格要找妹妹玛茹。庄园主莫雷尔发过誓，三年期满就放人，那句誓按的是你的手。',
+      stages: ['跟哈兹格一起找玛茹', '把归潮号从上校手里要回来', '先知军里的圣女就是玛茹，想办法见她一面'],
+      doneText: '哈兹格把船钟敲了三下，这次船上有他妹妹。',
     },
-    "q_talren": {
-      "title": "取用之后",
-      "desc": "与塔尔伦照护血林，判断便利的军事方案会把损害留给谁。",
-      "stages": [
-        "学习血律与聚落的边界",
-        "守住冬季避难地",
-        "在这次行动中决定怎样修复林地"
-      ],
-      "doneText": "林地与聚落得到实际照护，承诺没有止于口头。"
-    }
+    q_nikki: {
+      title: '四十个乡亲',
+      desc: '妮姬老家比佩克的四十个人被关在内港的仓库里，宫里说这叫安置。她从来不提，提了就开玩笑。',
+      stages: ['弄清楚妮姬在怕什么', '把内港仓库里的四十个人弄出来'],
+      doneText: '她给四十个人一人报了一个价，加起来说：不卖。',
+    },
+    q_talren: { title: '树上的锁', desc: '守林人塔尔伦每天夜里把自己锁在树上。他怕天黑，怕有人半夜走开。', stages: ['弄清楚他为什么要锁自己', '你答应过不把他一个人留下，做到它'], doneText: '他把锁拆了，说：我说完了。' },
   },
-  "chapters": [
+  chapters: [
+    { title: '序章 · 窑口的姐姐', scene: 'p_craft_01', if: "origin == 'craft'", effects: [] },
+    { title: '序章 · 四十一号', scene: 'p_chain_01', if: "origin == 'chain'", effects: [] },
+    { title: '序章 · 带路的人', scene: 'p_coast_01', if: "origin == 'coast'", effects: [] },
+    { title: '第一幕 · 桌子下面', scene: 'a1_01', effects: ['level 2', 'rest long'] },
     {
-      "title": "序章 · 回迁工坊",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "p_craft_01",
-      "effects": [
-        "level 1",
-        "quest q_main start",
-        "quest q_prepare start"
-      ]
+      title: '第一幕 · 走在前面',
+      scene: 'a1_12',
+      effects: [
+        'level 2',
+        'companion +gurzan',
+        'companion +varila',
+        'companion +nikki',
+        'flag called_morel',
+        'flag know_hides',
+        'world rings =9',
+        'rest long',
+        'quest q_gurzan start',
+        'quest q_varila start',
+        'quest q_nikki start',
+      ],
     },
     {
-      "title": "序章 · 锁链与海",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "p_chain_01",
-      "effects": [
-        "level 1",
-        "quest q_main start",
-        "quest q_prepare start"
-      ]
+      title: '第二幕 · 焚契 · 轮到我们用你',
+      scene: 'a2b_01',
+      effects: [
+        'date 1564年头场雪',
+        'level 4',
+        'flag rt_b',
+        'companion +varila',
+        'companion +gurzan',
+        'companion +nikki',
+        'flag dear_varila',
+        'world rings =7',
+        'rest long',
+        'quest q_main_b start',
+        'quest q_varila start',
+        'quest q_gurzan start',
+        'quest q_nikki start',
+      ],
     },
     {
-      "title": "序章 · 血林旧路",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "p_coast_01",
-      "effects": [
-        "level 1",
-        "quest q_main start",
-        "quest q_prepare start"
-      ]
+      title: '第二幕 · 夺冠 · 踩着冰过河',
+      scene: 'a2c_01',
+      effects: [
+        'level 4',
+        'flag rt_c',
+        'companion +varila',
+        'companion +gurzan',
+        'companion +nikki',
+        'flag dear_gurzan',
+        'flag felian_debt',
+        'world rings =7',
+        'rest long',
+        'quest q_main_c start',
+        'quest q_varila start',
+        'quest q_gurzan start',
+        'quest q_nikki start',
+      ],
     },
     {
-      "title": "第一幕 · 王冠裂开",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "a1_01",
-      "effects": [
-        "level 2",
-        "quest q_main start",
-        "quest q_prepare start"
-      ]
+      title: '第二幕 · 还林 · 数清楚了',
+      scene: 'a2g_01',
+      effects: [
+        'level 4',
+        'flag rt_g',
+        'companion +talren',
+        'companion +gurzan',
+        'flag dear_talren',
+        'world rings =7',
+        'rest long',
+        'quest q_main_g start',
+        'quest q_talren start',
+        'quest q_gurzan start',
+      ],
     },
     {
-      "title": "第二幕 · 海上的自由",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "a2_01",
-      "effects": [
-        "level 4",
-        "quest q_main start",
-        "quest q_prepare start",
-        "companion +varila",
-        "companion +gurzan",
-        "companion +nikki",
-        "companion +talren",
-        "flag met_varila",
-        "flag met_gurzan",
-        "flag met_nikki",
-        "flag met_talren",
-        "quest q_varila start",
-        "quest q_gurzan start",
-        "quest q_nikki start",
-        "quest q_talren start"
-      ]
+      title: '第三幕 · 焚契 · 玻璃右手',
+      scene: 'a3b_01',
+      effects: [
+        'level 6',
+        'flag rt_b',
+        'flag life_paid',
+        'flag lost_hand',
+        'flag know_debt',
+        'flag b_know_price',
+        'flag felian_debt',
+        'world rings =5',
+        'rest long',
+        'quest q_main_b start',
+      ],
     },
     {
-      "title": "第三幕 · 回到血林",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "a3_01",
-      "effects": [
-        "level 6",
-        "quest q_main start",
-        "quest q_prepare start",
-        "companion +varila",
-        "companion +gurzan",
-        "companion +nikki",
-        "companion +talren",
-        "flag met_varila",
-        "flag met_gurzan",
-        "flag met_nikki",
-        "flag met_talren",
-        "quest q_varila start",
-        "quest q_gurzan start",
-        "quest q_nikki start",
-        "quest q_talren start"
-      ]
+      title: '第三幕 · 夺冠 · 戴王冠的怪物',
+      scene: 'a3c_01',
+      effects: ['level 6', 'flag rt_c', 'flag life_paid', 'flag know_debt', 'flag c_saved_men', 'world rings =5', 'rest long', 'quest q_main_c start'],
     },
     {
-      "title": "终章 · 胜者的城",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "f_01",
-      "effects": [
-        "level 8",
-        "quest q_main start",
-        "quest q_prepare start",
-        "companion +varila",
-        "companion +gurzan",
-        "companion +nikki",
-        "companion +talren",
-        "flag met_varila",
-        "flag met_gurzan",
-        "flag met_nikki",
-        "flag met_talren",
-        "quest q_varila start",
-        "quest q_gurzan start",
-        "quest q_nikki start",
-        "quest q_talren start"
-      ]
+      title: '第三幕 · 还林 · 没有话的两夜',
+      scene: 'a3g_01',
+      effects: [
+        'level 6',
+        'flag rt_g',
+        'flag life_paid',
+        'flag fangs',
+        'flag know_debt',
+        'flag sena_told',
+        'world rings =5',
+        'rest long',
+        'quest q_main_g start',
+      ],
     },
     {
-      "title": "凡人改写 · 亲手折断王冠",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "rw_01",
-      "effects": [
-        "level 5",
-        "quest q_main start",
-        "quest q_prepare start",
-        "companion +varila",
-        "companion +gurzan",
-        "companion +nikki",
-        "companion +talren",
-        "flag met_varila",
-        "flag met_gurzan",
-        "flag met_nikki",
-        "flag met_talren",
-        "quest q_varila start",
-        "quest q_gurzan start",
-        "quest q_nikki start",
-        "quest q_talren start",
-        "flag rw_path",
-        "flag rw_fleet",
-        "flag rw_defectors"
-      ]
+      title: '终章 · 焚契 · 他替你烧',
+      scene: 'f_b_01',
+      effects: [
+        'date 1567年11月',
+        'level 8',
+        'flag rt_b',
+        'flag glass_hand',
+        'flag know_elissa',
+        'companion +varila',
+        'companion +nikki',
+        'companion +gurzan',
+        'world rings =1',
+        'quest q_main_b start',
+        'quest q_varila start',
+        'quest q_nikki start',
+        'quest q_gurzan start',
+      ],
     },
     {
-      "title": "神的改写 · 长昼到来",
-      "note": "章节跳转会补齐默认进度，完整因果请从序章开始。",
-      "scene": "gd_01",
-      "effects": [
-        "level 3",
-        "quest q_main start",
-        "quest q_prepare start",
-        "companion +varila",
-        "companion +gurzan",
-        "companion +nikki",
-        "companion +talren",
-        "flag met_varila",
-        "flag met_gurzan",
-        "flag met_nikki",
-        "flag met_talren",
-        "quest q_varila start",
-        "quest q_gurzan start",
-        "quest q_nikki start",
-        "quest q_talren start"
-      ]
-    }
+      title: '终章 · 夺冠 · 就一次，替我按',
+      scene: 'f_c_01',
+      effects: [
+        'date 1567年秋',
+        'level 8',
+        'flag rt_c',
+        'flag c_crown',
+        'flag c_army',
+        'flag glove_off',
+        'flag know_elissa',
+        'companion +kayd',
+        'companion +nikki',
+        'companion +gurzan',
+        'world rings =1',
+        'quest q_main_c start',
+        'flag met_kayd',
+        'quest q_nikki start',
+        'quest q_gurzan start',
+      ],
+    },
+    {
+      title: '终章 · 还林 · 隔着河叫名字',
+      scene: 'f_g_01',
+      effects: [
+        'date 1567年11月',
+        'level 8',
+        'flag rt_g',
+        'flag g_names',
+        'flag g_emperor',
+        'flag lith_ally',
+        'flag know_elissa',
+        'companion +sena',
+        'companion +gurzan',
+        'companion +talren',
+        'world rings =1',
+        'quest q_main_g start',
+        'flag met_sena',
+        'quest q_gurzan start',
+        'quest q_talren start',
+      ],
+    },
+    {
+      title: '凡人改写 · 自己来按',
+      scene: 'rw_b_01',
+      effects: [
+        'level 8',
+        'flag rt_b',
+        'flag glass_hand',
+        'flag b_streets',
+        'flag b_312',
+        'flag b_doors',
+        'flag know_elissa',
+        'world rings =1',
+        'companion +varila',
+        'companion +nikki',
+        'companion +gurzan',
+        'quest q_main_b start',
+        'quest q_varila start',
+        'quest q_nikki start',
+        'quest q_gurzan start',
+      ],
+    },
+    {
+      title: '凡人改写 · 一人替两万',
+      scene: 'rw_c_01',
+      effects: [
+        'level 8',
+        'flag rt_c',
+        'flag c_crown',
+        'flag c_army',
+        'flag c_bram',
+        'flag glove_off',
+        'flag know_elissa',
+        'world rings =1',
+        'companion +kayd',
+        'companion +nikki',
+        'companion +gurzan',
+        'quest q_main_c start',
+        'flag met_kayd',
+        'quest q_nikki start',
+        'quest q_gurzan start',
+      ],
+    },
+    {
+      title: '凡人改写 · 雪停了',
+      scene: 'rw_g_01',
+      effects: [
+        'date 1567年11月',
+        'level 8',
+        'flag rt_g',
+        'flag g_names',
+        'flag g_emperor',
+        'flag g_canoes',
+        'flag lith_ally',
+        'flag know_elissa',
+        'world rings =1',
+        'companion +sena',
+        'companion +gurzan',
+        'companion +talren',
+        'quest q_main_g start',
+        'flag met_sena',
+        'quest q_gurzan start',
+        'quest q_talren start',
+      ],
+    },
+    { title: '神的改写 · 谁说的谁担', scene: 'gd_b_01', effects: ['date 1567年11月', 'level 8', 'flag rt_b', 'flag gd_from_a3', 'flag glass_hand', 'flag know_elissa', 'companion +varila', 'companion +nikki', 'companion +gurzan', 'world rings =1', 'quest q_main_b start', 'quest q_varila start', 'quest q_nikki start', 'quest q_gurzan start'] },
+    { title: '神的改写 · 还进港吗', scene: 'gd_c_01', effects: ['date 1567年秋', 'level 8', 'flag rt_c', 'flag gd_from_a3', 'flag c_crown', 'flag c_army', 'flag glove_off', 'flag know_elissa', 'companion +kayd', 'companion +nikki', 'companion +gurzan', 'flag met_kayd', 'world rings =1', 'quest q_main_c start', 'quest q_nikki start', 'quest q_gurzan start'] },
+    { title: '神的改写 · 回家的树', scene: 'gd_g_01', effects: ['date 1567年11月', 'level 8', 'flag rt_g', 'flag gd_from_a3', 'flag g_names', 'flag g_emperor', 'flag lith_ally', 'flag know_elissa', 'companion +sena', 'companion +gurzan', 'companion +talren', 'flag met_sena', 'world rings =1', 'quest q_main_g start', 'quest q_gurzan start', 'quest q_talren start'] },
   ],
-  "flagNotes": {
-    "craft_varila_aid": "瓦丽拉在工坊出身序章里协助你，尚未正式入队",
-    "chain_gurzan_aid": "古尔赞在逃离庄园时与你合作，尚未正式入队",
-    "coast_sena_aid": "瑟那在血林出身序章里帮助你辨路和照料居民",
-    "a1_talren_guidance": "塔尔伦在清障线提供当面指引，下一场才正式入队",
-    "craft_seedlings": "你帮助奎内赫妇人将幼苗移出车道，她将此事告诉林地向导",
-    "a1_frenzy_known": "在“被焚过的树根”完成：追查脚印，找出真正袭击哨所的东西",
-    "a1_god_healed": "在“船坞里的夜晚”完成：让船坞的伤员重新站起来",
-    "a1_grove_promise": "在“瑟那的条件”完成：承诺先救居民，再处理军队要求",
-    "a1_guard_limit": "在“荣誉的门槛”完成：要求护卫承诺不向无武器的人动手",
-    "a1_island_news": "在“船坞里的夜晚”完成：查问岛上起义和军队的消息",
-    "a1_review": "在“临时掌印者”完成：说明逐人复核比无期限扣押更稳妥",
-    "a1_roots_restored": "在“说到做到的范围”完成：辨认受损根系，帮助完成有限的修复",
-    "a1_terms": "在“不肯同席的人”完成：请各方先回答伤员由谁照料",
-    "a1_testimony": "在“山谷的传言”完成：分开亲历者与转述者，保护车夫作证",
-    "a2_blockade_passed": "在“越过封锁的帆”完成：辨认灯号间隙，带船越过封锁",
-    "a2_bramash_trust": "在“布拉马什的来人”完成：说明归潮号的能力并承诺不扣留家属",
-    "a2_citizenship_questioned": "在“新名字的图样”完成：要求筹备者说明孩子的实际权利",
-    "a2_gnomes_found": "在“侏儒留下的台阶”完成：固定横梁，把地窖中的人带出来",
-    "a2_god_fleet": "在“避风的仓库”完成：把风浪中的民船全带入避风湾",
-    "a2_hull_checked": "在“没有主人的船”完成：检查船壳和桅座，找出可修的部位",
-    "a2_officer_doubt": "在“西克雷奥的营地”完成：分开军用补给与重新奴役的要求",
-    "a2_open_aid": "在“地下印刷房”完成：以亲历的救护事实反对信仰筛选",
-    "a2_release_unconditional": "在“释放者的讲坛”完成：要求释奴命令不附加改信和从军条件",
-    "a2_tide_known": "在“避风的仓库”完成：核对军船进入浅湾的时刻",
-    "a3_faith_peace": "在“信徒失去领路人”完成：让缴械、赔还与继续信仰分别处理",
-    "a3_god_refuge": "在“英雄需要听见的话”完成：将战区的伤员完整送出炮火范围",
-    "a3_harbor_agreed": "在“几年后的门框”完成：向附近聚落说明泊位的用途和边界",
-    "a3_kayd_checked": "在“凯德的旗还在”完成：当着老兵说明撤离需要的真实条件",
-    "a3_military_route": "在“军官改变旗帜”完成：核对行军路线，排除以难民作掩护的计划",
-    "a3_orcs_departed": "在“驶往索鲁因”完成：协调各船速度，让伤员船不被落下",
-    "a3_prison_known": "在“玻璃工的消息网”完成：分开救人线索与家属行程再传递",
-    "a3_release_kept": "在“换过旗的仓门”完成：让获释者当面说明自己的现状",
-    "canon_won": "在“把胜利留在哪里”完成：留下平民能够申诉的议席",
-    "chain_crew": "在“离开的名字”完成：留下做船员，帮助下一批离岸者",
-    "chain_decoy": "在“离岸之前”完成：把藏身处留作引走追兵的空舱",
-    "chain_delayed": "在“私人的许诺”完成：报出已经公开的损坏，拖延指认",
-    "chain_family": "在“离岸之前”完成：把藏身处留给父亲和孩子",
-    "chain_landed": "在“塞拉的门”完成：以船员身份要求完成正常验船",
-    "chain_medicine": "在“铁环下面”完成：从货箱后绕进药库",
-    "chain_refused": "在“私人的许诺”完成：拒绝指认逃亡者，承担额外劳役",
-    "chain_ship": "在“潮水之外”完成：记住运送家属的船名",
-    "coast_berth": "在“不属于你的土地”完成：请长老说明归潮号可以停靠的位置",
-    "coast_diagnosis": "在“借斧的人”完成：检查伤口，分清感染和异样痕迹",
-    "coast_laws": "在“不属于你的土地”完成：请塔尔伦教你辨认血律的警兆",
-    "coast_loan": "在“红汁之前”完成：带着斧鞘去找借用工具的工人",
-    "coast_repaid": "在“取走以后”完成：陪工人补植被毁的河岸",
-    "coast_tracks": "在“树后的声音”完成：沿风向找出绕开聚落的撤离路",
-    "craft_passengers": "在“归潮号的钟”完成：说明伤员遭遇，请船长留下他们",
-    "craft_petition": "在“石阶上的人”完成：替木匠递上原住户的申诉",
-    "craft_window": "在“窗上的旧家”完成：检查窗框的受力，阻止伤人事故",
-    "ending_commons": "在“把胜利留在哪里”完成：留下平民能够申诉的议席",
-    "ending_exile": "在“把胜利留在哪里”完成：带愿意离开的人一起出海",
-    "ending_groves": "在“把胜利留在哪里”完成：将岸地和通路交还林地聚落",
-    "ending_harbor": "在“把胜利留在哪里”完成：把救护与家属航路留在港口",
-    "f_palace_open": "在“王朝最后的门”完成：牵制前庭亲兵，让居民离开交战区",
-    "f_prison_freed": "在“名单里的人”完成：组织家属与救护者逐间接出囚犯",
-    "gd_companions": "在“回来的时候”完成：与同行者坐下，听各自以后的打算",
-    "gd_families": "在“自由的海岸”完成：帮助失散家庭重逢，再由他们决定去留",
-    "gd_free_shores": "在“自由的海岸”完成：让各地居民自行选择安居与返乡",
-    "gd_from_a1": "在“城门前的回声”完成：亲自结束整个战区的强制统治",
-    "gd_from_a2": "在“城门前的回声”完成：亲自结束整个战区的强制统治",
-    "gd_from_a3": "在“城门前的回声”完成：亲自结束整个战区的强制统治",
-    "gd_from_f": "在“城门前的回声”完成：亲自结束整个战区的强制统治",
-    "gd_groves_self": "在“红汁重新流动”完成：请居民自行划定捕鱼与通行的岸段",
-    "gd_guards_public": "在“不再执行的命令”完成：让愿意留守的人接受居民共同监督",
-    "gd_roads_open": "在“红汁重新流动”完成：沿开放的道路探望获救的各处家庭",
-    "gd_soldiers_home": "在“不再执行的命令”完成：让愿意回家的人自行离营",
-    "gd_traveled": "在“回来的时候”完成：把庆祝留给居民，继续沿岸探望朋友",
-    "gd_won": "神亲手完成全境解放，既有成果永久保留",
-    "gurzan_left": "在“家属的方向”完成：接受代理条件，要求家属回岸上等候",
-    "gurzan_task": "在“家属的方向”完成：让家属自行登船，拒绝重新交人",
-    "lost_a1_07": "受挫于“争粮的街口”的战斗",
-    "lost_a1_16": "受挫于“饮血者的冬路”的战斗",
-    "lost_a1_19": "受挫于“街垒边的抓捕”的战斗",
-    "lost_a2_03": "受挫于“庄园后门”的战斗",
-    "lost_a2_07": "受挫于“船舱里的看守”的战斗",
-    "lost_a2_15": "受挫于“退潮的战场”的战斗",
-    "lost_a3_03": "受挫于“护送到海边”的战斗",
-    "lost_a3_07": "受挫于“冬夜的兽群”的战斗",
-    "lost_a3_11": "受挫于“第二次攻城的残船”的战斗",
-    "lost_a3_15": "受挫于“伊里安的院墙”的战斗",
-    "lost_f_02": "受挫于“桥头的长枪”的战斗",
-    "lost_p_chain_05": "受挫于“跳板上的棍子”的战斗",
-    "lost_p_coast_04": "受挫于“岸上的铁”的战斗",
-    "lost_p_craft_05": "受挫于“翻倒的货车”的战斗",
-    "lost_rw_03": "受挫于“打开军用水道”的战斗",
-    "lost_rw_07": "受挫于“另一面旗抵达”的战斗",
-    "met_gurzan": "已结识古尔赞",
-    "met_nikki": "已结识妮姬",
-    "met_talren": "已结识塔尔伦",
-    "met_varila": "已结识瓦丽拉",
-    "nikki_left": "在“拆走哪一面墙”完成：拆走石屋梁木，换取军方护航",
-    "nikki_task": "在“拆走哪一面墙”完成：留下石屋，另找军用修补材料",
-    "officers_seen": "在“两种军队”完成：安排军官保护救护站并接受居民见证",
-    "origin_chain": "出身：锁链与海",
-    "origin_coast": "出身：血林旧路",
-    "origin_craft": "出身：回迁工坊",
-    "p_chain_god": "在“离开的名字”完成：打开岸上所有看得见的镣铐",
-    "p_coast_god": "在“河上无名的人”完成：把断桥稳稳放回两岸之间",
-    "p_craft_god": "在“归潮号的钟”完成：托住倾斜的钟楼和满船伤员",
-    "promised_family": "在“回去的方向”完成：答应协助寻找失散家属",
-    "promised_groves": "在“沿河入城”完成：留在船上，维持与聚落的往来",
-    "rw_blade": "在“凯德亲自拦路”完成：贴近剑锋，借他的重击夺下长剑",
-    "rw_calasandur_defeated": "在“关上指挥室的门”完成：夺下印信，押他到全军面前解除指挥",
-    "rw_committed": "在“由你先动手”完成：先打通河口，再从林道逼近王宫",
-    "rw_craft": "在“凯德亲自拦路”完成：引他踏上旧支架，亲手拆掉承重楔",
-    "rw_defectors": "家属脱离胁迫，反战军官愿意协作",
-    "rw_fleet": "自由船队已准备航行",
-    "rw_god_prepared": "神已亲自补齐林路、船队与自由军官",
-    "rw_inside": "在“被答应的路”完成：撬开旧排水口，亲自带队进入王都",
-    "rw_kayd_defeated": "在“凯德亲自拦路”完成：贴近剑锋，借他的重击夺下长剑",
-    "rw_officers": "在“不再为家属低头”完成：让军官护住平民出口，自己进攻港防",
-    "rw_path": "林地居民已开放可用暗路",
-    "rw_rope": "在“凯德亲自拦路”完成：利用准备好的绳索，困住他的攻势后制服他",
-    "rw_sailed": "在“回到共同的岸”完成：把港口交还居民，继续沿岸帮助重建",
-    "rw_stayed": "在“回到共同的岸”完成：留在港口参与重建，接受同样的监督",
-    "rw_won": "主角亲手击败镇压联盟，内战提前结束",
-    "talren_left": "在“火与新芽”完成：允许军队烧出更宽的防线",
-    "talren_task": "在“火与新芽”完成：修复林地和围栏，保护共同的住处",
-    "varila_left": "在“工坊的选择”完成：让工坊继续军用生产，换取眼前粮食",
-    "varila_task": "在“工坊的选择”完成：带工人和工具转去救护站",
-    "won_a1_07": "赢得“争粮的街口”的战斗",
-    "won_a1_16": "赢得“饮血者的冬路”的战斗",
-    "won_a1_19": "赢得“街垒边的抓捕”的战斗",
-    "won_a2_03": "赢得“庄园后门”的战斗",
-    "won_a2_07": "赢得“船舱里的看守”的战斗",
-    "won_a2_15": "赢得“退潮的战场”的战斗",
-    "won_a3_03": "赢得“护送到海边”的战斗",
-    "won_a3_07": "赢得“冬夜的兽群”的战斗",
-    "won_a3_11": "赢得“第二次攻城的残船”的战斗",
-    "won_a3_15": "赢得“伊里安的院墙”的战斗",
-    "won_f_02": "赢得“桥头的长枪”的战斗",
-    "won_p_chain_05": "赢得“跳板上的棍子”的战斗",
-    "won_p_coast_04": "赢得“岸上的铁”的战斗",
-    "won_p_craft_05": "赢得“翻倒的货车”的战斗",
-    "won_rw_03": "赢得“打开军用水道”的战斗",
-    "won_rw_07": "赢得“另一面旗抵达”的战斗",
-    "a2_god_families": "主角以神力解开军官家属的库房，家庭自由离开且反战承诺已成立"
+  flagNotes: {
+    origin_craft: '出身是回迁工坊',
+    origin_chain: '出身是锁链与海',
+    origin_coast: '出身是血林旧路',
+    rt_b: '第二幕走了焚契',
+    rt_c: '第二幕走了夺冠',
+    rt_g: '第二幕走了还林',
+    rt_paid: '付代价改走别的路',
+    crossed: '换过边',
+    walked_away: '自己不想管了',
+    gd_from_a1: '从第一幕走进神线',
+    gd_from_a2: '从第二幕走进神线',
+    gd_from_a3: '从第三幕走进神线',
+    gd_from_f: '从终章走进神线',
+    rw_won: '凡人改写做成了',
+    rw_b_won: '焚契线的凡人改写做成了',
+    rw_c_won: '夺冠线的凡人改写做成了',
+    rw_g_won: '还林线的凡人改写做成了',
+    gd_won: '神迹做成了',
+    gd_b_won: '焚契线的神迹做成了',
+    gd_c_won: '夺冠线的神迹做成了',
+    gd_g_won: '还林线的神迹做成了',
+    pv_done: '出身的那笔私债了结了',
+    ise_back: '伊瑟变回来了',
+    sawen_back: '莎玟变回来了',
+    sena_paid: '瑟那那句喝血的誓还清了',
+    first_call_pv: '第一个叫的是自己的亲人',
+    first_call_shaniya: '第一个叫的是送饭的莎妮亚',
+    first_call_kid: '第一个叫的是那个孩子的妈妈',
+    snow_true: '答过那个小姑娘：停了，出来吧',
+    snow_wait: '答过那个小姑娘：还在下，我陪你等',
+    coast_mayike: '火里先救了老萨满玛伊珂',
+    coast_hall: '火里先救了祠屋里的人',
+    coast_confessed: '在灰堆上认了是自己带的路',
+    coast_lied: '在灰堆上没有认',
+    emp_name: '你告诉过皇帝你叫什么，他还记得',
+    swore_full: '老老实实说了这条命是你的',
+    swore_once: '多加了一句就这一次，跪下去以后还能站起来一次',
+    told_hall: '当场喊过手烧了',
+    called_morel: '讨过莫雷尔的誓',
+    called_felian: '讨过费利安上校的婚誓',
+    felian_debt: '上校欠你人情',
+    know_carriage: '看过谷底那辆马车',
+    got_door: '手里有半扇带爪痕的车门',
+    got_button: '手里有一颗骨扣子，是从皇帝马车的门把手上抠下来的',
+    varila_hoarse: '瓦丽拉上过绳套，嗓子坏了',
+    craft_plate: '你家的门牌让凯德当众烧了',
+    chain_coins: '母亲藏在牢房里的二十一个铜板在你怀里',
+    kayd_arm: '凯德护着你走出半条街，断了左胳膊',
+    know_hides: '知道城墙上的三百张皮全是红手',
+    shaniya_forest: '莎妮亚去了林子',
+    shaniya_kiln: '莎妮亚锁在冷窑里',
+    shaniya_dead: '莎妮亚死了，她求你动的手',
+    called_dah: '讨过达瓦尔的誓',
+    dah_owes: '达瓦尔当众认过你是女神的手，欠你一次',
+    told_city: '国葬上当着全城喊过，他们里面有一个碰了皇帝',
+    beasts_obey: '怪物听你的，凯德也看见了',
+    dear_varila: '断桥那夜先捞了瓦丽拉',
+    dear_gurzan: '断桥那夜先捞了哈兹格',
+    dear_nikki: '断桥那夜先捞了妮姬',
+    dear_talren: '断桥那夜先捞了塔尔伦',
+    hurt_varila: '断桥那夜让瓦丽拉等到最后，她瘸了一只脚',
+    hurt_gurzan: '断桥那夜让哈兹格等到最后，他断了两根手指',
+    hurt_nikki: '断桥那夜让妮姬等到最后，她聋了左耳',
+    hurt_talren: '断桥那夜让塔尔伦等到最后，他左手腕废了',
+    coast_piper: '吹骨哨叫来了苇湾孩子的爹',
+    away_fangs: '第一场雪那夜，你自己长了獠牙',
+    away_slip: '第一场雪那夜，你又按了一次手印',
+    gurzan_told: '你亲口告诉他，玛茹那句誓按的是你的手印',
+    varila_confessed: '她承认吹裂过一只红盏，没敢上报，害了你要找的人',
+    love_varila: '和瓦丽拉在一起',
+    love_lithiel: '和莉希尔在一起',
+    love_talren: '和塔尔伦在一起',
+    called_sic: '讨过西克雷奥的誓',
+    sic_beasts: '放跑过他三百只披甲怪物，第二幕他手里少三成',
+    lith_came: '她来过你屋里，什么也没买',
+    eliendel_alive: '摄政还活着',
+    eliendel_dead: '摄政死了',
+    know_glove: '他临死多说了一句：凶手戴手套',
+    called_ael: '讨过埃尔萨纳斯，讨过以后他把门全拆了',
+    hagen_friend: '刽子手哈根记得你。每条线他都扛着斧子回来一次',
+    gate_held: '兽潮那夜守住了城墙',
+    gate_opened: '兽潮那夜打开了城门',
+    hides_returned: '兽潮那夜把三百张皮放下了城墙',
+    called_cala: '讨过卡拉桑杜尔的誓',
+    chair_out: '宝座被抬走了',
+    craft_ledger: '试盏簿在你怀里',
+    chain_irons: '把四十副镣铐踢进了海里',
+    coast_sat: '陪塔尔伦坐到天亮',
+    kol_teeth: '你敲掉了老柯尔两颗门牙，城墙上靠这个认出他的皮',
+    chain_named: '锁链出身的真名已经有人知道',
+    heard_five: '记住了五个人的声音',
+    redhead_out: '想放隔壁红头发的小伙子出笼',
+    own_hunters: '两个赏金客归你了',
+    sap_vial: '一瓶会往母树靠的树汁',
+    valley_breath: '谷底有东西把灯还给了你',
+    hide_proof: '一块带红手印的皮',
+    took_whip: '接过了西克雷奥的鞭子，那三百个兵听你的',
+    regent_seal: '摄政印在你手里',
+    hall_heard: '下人们听见了摄政的真话',
+    own_oath_b: '发过誓：我不丢下你们任何一个',
+    talren_forest: '塔尔伦回了林子',
+    b_cooks: '你拿自己换过那四个厨子，抬椅子的就是他们',
+    b_saved_dock: '破门夜藏住了船坞街',
+    b_saved_lamp: '破门夜藏住了点灯巷',
+    b_saved_wash: '破门夜藏住了洗衣街',
+    morel_dead: '莫雷尔死了',
+    morel_jailed: '莫雷尔被罚去窑上背料',
+    b_register: '名册到手',
+    gurzan_angry: '哈兹格自己翻到了你的手印',
+    b_sunk: '三百只红盏沉在河口，洛伦特没拿到替誓法',
+    nikki_confessed: '妮姬坦白了密探的事',
+    know_debt: '知道塞拉这块地是借来的，拦车的是莉希尔',
+    called_lith: '讨过莉希尔的誓',
+    city_against: '全城当你是骗子',
+    b_know_price: '知道烧名册会害两万人变怪物',
+    b_offer_self: '你把自己的手拍到了桌上',
+    lost_hand: '右手没了',
+    gurzan_left: '哈兹格走了',
+    gurzan_dead: '哈兹格死了',
+    glass_hand: '装上了玻璃右手',
+    ael_spared: '放过了埃尔萨纳斯',
+    ael_shut: '把埃尔萨纳斯关进了他自己的窑房',
+    b_streets: '下城的街坊当街喊了你的名字',
+    b_312: '三百一十二个议员按了自己的手印',
+    b_doors: '四千个红手肯跟你去堵大人物的门',
+    b_grain: '皇帝的粮仓整座漂进了下城',
+    b_refused_crown: '当面回绝了那半顶王冠',
+    b_kept_crown: '扣下了那半顶王冠',
+    b_told_name: '告诉过卡拉桑杜尔，他忘掉的那个名字是你。后面他自己把你的名字念出来',
+    b_first_back: '第一个红手变回来了',
+    know_elissa: '知道母树里坐着艾莉莎，你那三十七次是她替你受的',
+    glass_broken: '玻璃右手为救人碎了',
+    varila_dead: '瓦丽拉死在火里',
+    sain_dead: '赛茵死在火里',
+    cala_dead: '卡拉桑杜尔死了',
+    cala_turned: '卡拉桑杜尔变成了怪物',
+    cala_spared: '卡拉桑杜尔自己按了手印，活着',
+    cala_served: '卡拉桑杜尔在你手下接着记名字',
+    b_sain_oath: '赛茵也当面发过一句：你丢下一个，我拿剪子捅死你',
+    b_perjurer_saved: '作伪证的军官改了口，回宫当了你的内应',
+    b_forty: '你答应去接妮姬关在内港仓库的四十个同乡',
+    b_fake_report: '叫妮姬给卡拉桑杜尔写了一份假报告，把广场上的兵骗去了东门',
+    b_god_bread: '空米缸满了，卡拉桑杜尔改拿烧名册来要人',
+    b_sixty_out: '隔壁地窖的六十个红手爬出去了',
+    b_burnt_hand: '剁手以前你自己把手印烧花了，认罪书上的印子是描的',
+    c_fort: '水门堡只降你',
+    c_beasts_used: '用怪物打了仗',
+    c_beasts_freed: '放走了营里的怪物',
+    varila_left: '瓦丽拉走了',
+    maru_free: '玛茹有了自己的去处',
+    maru_broken: '玛茹恨你',
+    c_bram: '跟布拉马什结了盟',
+    own_oath_c: '发过誓：我带你们回家',
+    c_colonel: '上校的舰队归你',
+    c_note: '偷出了借据原件',
+    kayd_told: '事先说动过凯德',
+    gurzan_oath: '哈兹格把一句誓交到了你手里',
+    gurzan_spared: '你到最后也没有讨哈兹格那句誓',
+    c_saved_col: '冰里先凿了上校',
+    c_saved_dear: '冰里先凿了你最怕失去的人',
+    c_saved_men: '冰里先凿了两百个新兵',
+    life_paid: '那句“这条命是你的”清了，你不再欠莉希尔',
+    half_crown: '半顶王冠在你手里',
+    emperor_found: '知道皇帝还活着',
+    c_army: '凯德和全军认了你',
+    c_crown: '两半王冠都在你手里',
+    met_kayd: '凯德入了队',
+    kayd_forgiven: '凯德的牙不再长了',
+    glove_off: '扯过手套',
+    c_wall_open: '人墙自己让开了',
+    c_wall_broken: '你下令冲开了人墙',
+    lie_kept: '莉希尔和艾莉莎之间那句谎，你顺着说了',
+    lie_broken: '莉希尔和艾莉莎之间那句谎，你戳破了',
+    lith_dead: '莉希尔死了',
+    lith_captive: '莉希尔被押去见了艾莉莎',
+    lith_general: '莉希尔替你守城',
+    lith_wed: '莉希尔跟你成了家',
+    c_eleven: '问全了前面十一个抵债人的名字',
+    c_ship_out: '费利安上校的船庆功宴前就挪到了下游，没有冻在冰里',
+    c_no_dead: '河没有冻上，三千人一个没死',
+    c_knelt: '庆功宴上给莉希尔跪过，冰冻得慢',
+    c_stabbed: '断桥上让莉希尔的剑扎穿过胸口，疤一直在',
+    c_counted: '三千人替莉希尔数过三下，她没敢刺',
+    c_pawned: '王冠押给了艾莉莎',
+    c_horn: '小号手留在洞口陪艾莉莎',
+    varila_cellar: '瓦丽拉留在城里守地窖',
+    nikki_inside: '妮姬留在城里当内应',
+    met_sena: '瑟那入了队',
+    sena_told: '你自己向瑟那认过账',
+    g_firstname: '知道喊名字能把人叫醒',
+    g_bet: '他手下先拔了刀，照赌约撤走一队，桥头少一队人',
+    g_camp: '放出了断流营的两百人',
+    sena_truth: '替誓法是她师父卖的',
+    kayd_daughter: '知道蕾雅是凯德的女儿，是他亲手杀的',
+    gurzan_away: '他卖过路，又跑回来报信',
+    own_oath_g: '发过誓：绝不把你一个人留下',
+    fangs: '你长着獠牙',
+    g_back: '从兽群里走回来了',
+    talren_dead: '你转身走开，他没醒',
+    g_names: '当众叫回过三十个人',
+    g_emperor: '皇帝肯跟你走',
+    g_canoes: '三千条独木舟进了港',
+    g_returned: '靠还地打赢了一仗',
+    lith_ally: '莉希尔跟你同路',
+    lith_bound: '莉希尔是绑着去的',
+    g_held_thirty: '三十个变回来的人没有碰那盘生肉，凯德第一次输',
+    kayd_guard: '凯德护着皇帝走完了路',
+    kayd_walks: '凯德放下刀走了',
+    kayd_dead: '凯德死在桥上',
+    g_backs: '老人踩着怪物的背过了河，其中两个是头人',
+    mayike_sent: '玛伊珂被割了辫子，自己走去河口等还地的人',
+    went_west: '先跑去了西边，少救六十个人',
+    key_sent: '让怪物叼着钥匙去了西边',
+    g3_mark: '第一夜在树皮上划道',
+    g3_sheep: '把羊叼回了村口',
+    g3_near: '朝敲树声走过去',
+    leya_told: '你告诉蕾雅的娘，女儿是凯德杀的',
+    told_lith: '你告诉莉希尔，艾莉莎每夜都问雪停了没有',
+    g_door: '你在城门口告诉凯德：她长着牙，那扇门是木头的，她没有劈',
+    ring_done: '莉希尔来按过红纹了',
+    ring_let: '让她按过。最后一圈灭得慢一点，终章多一个选项：问她那天夜里为什么来',
+    ring_refused: '推开了她。她说过一句：你跟艾莉莎一样犟',
+    ring_warmed: '你焐热过她的手，七十年来第一个。终章她拔剑的手会慢半拍',
+    ring_seized: '抢过她的剑。她断过一次的剑，终章更容易断',
+    kol_back: '老柯尔活过来了',
+    god_fire: '两边的火都是你灭的，你没有长牙',
+    kayd_mad: '换俘那天戳了凯德的痛处，桥头他一开场就出全力',
+    fin_glove: '走到结局：摘手套',
+    fin_half: '走到结局：半顶王冠',
+    fin_closed: '走到结局：林子合上了',
+    fin_returntide: '走到结局：归潮号',
+    fin_own_hand: '走到结局：自己来按',
+    fin_one_for_all: '走到结局：一人替两万',
+    fin_snow_stopped: '走到结局：雪停了',
+    fin_who_spoke: '走到结局：谁说的谁担',
+    fin_still_enter: '走到结局：还进港吗',
+    fin_trees_home: '走到结局：回家的树',
   },
-  "endings": {
-    "commons": {
-      "title": "留下议席",
-      "subtitle": "胜者仍须听见门外的人",
-      "art": "ev_diverse_court",
-      "text": [
-        "你把多年争来的发言位置留在塞拉，新的统治者无法把所有居民当作只能等待命令的人。获释者、工匠和避难家庭进入会堂，开始为自己的住处与工作提出要求。莉希尔仍是这座城的胜者，你留下的是一处能够当面要求她回答的地方。",
-        "归潮号继续往返，坐过你身边的人也会离开去生活。你没有把战争之后的危险说成已经消失，城中的等级和扩张欲望仍然存在，但今天被救下的人不必为自己的存在道歉。你在门边留了一张空椅子，等下一位有事要说的居民。"
-      ]
-    },
-    "harbor": {
-      "title": "港口的灯",
-      "subtitle": "家属仍有可以求助的归途",
-      "art": "ev_treasure_fleet_ship",
-      "text": [
-        "你守住了一个可以求助的港口，归潮号和其他民船能够接走家属、运来药物，也让受伤的人有地方安睡。莉希尔的新政府承认这处安排，前往码头的人不必先属于胜利的一方。你把它交给长期住在这里的居民共同维持。",
-        "城墙上升起新的旗，港口的生活却仍由愿意留下的船员和照护者承担。有人修船，有人烧水，有人去更远的岛上接亲人。帝国以后仍可能走向危险，此刻亮着的灯却已替具体的人改变了归途。"
-      ]
-    },
-    "groves": {
-      "title": "还给森林",
-      "subtitle": "将生活交还住在这里的人",
-      "art": "ev_feyforest",
-      "text": [
-        "你回到血林，将战争夺走的一部分岸地和通路归还给生活在那里的人。奎内赫的长老和萨满依照自己的规矩处理聚落事务，归潮号只在获得允许的地方停靠。莉希尔取得塞拉的事实仍然存在，林地却没有因为这场胜利就失去所有声音。",
-        "冬季红汁继续沿树干流淌，居民重新种下幼苗，捕鱼的工具也回到河边。你沿着最早修复的那段根系走了一圈，看见新芽撑开湿土。留下的成果不会让危险永远绝迹，但它让一群人能够在自己的家里决定下一年怎样生活。"
-      ]
-    },
-    "exile": {
-      "title": "带走余火",
-      "subtitle": "让愿意离开的人自己掌舵",
-      "art": "ev_treasure_fleet_ship",
-      "text": [
-        "你带着愿意离开塞拉的人出海，莉希尔的旗在岸上逐渐变小。船上有人是失去家园的居民，有人只是再不愿将生活交给不断更换的胜者。你没有答应大海另一端没有困难，只保证这次航程由登船的人自己决定。",
-        "归潮号载着工具、种子和能够继续工作的双手，驶过你们曾经接走伤员的海面。有人会回到索鲁因找家属，有人希望在别处重新开炉。你保存下来的生活将在不同地方继续，不需要等帝国先为它们取一个共同的名字。"
-      ]
-    },
-    "unbroken": {
-      "title": "王冠之下无人",
-      "subtitle": "你亲手击败镇压联盟，提前结束里安维萨",
-      "art": "ev_dark_forest",
-      "text": [
-        "你亲手击败凯德、当面解除卡拉桑杜尔的统治，并阻止另一支军队接管王都，里安维萨在1566年结束。那场将延续多年、把救国英雄和国家推向种族清洗的战争没有继续发展，艾莉莎的净化计划不会在1615年出现，1630年的灭国围剿也不会到来。",
-        "塞拉仍有军队，也有争论和需要修复的房屋，但军队不再以家属和奴役维持服从，居民能够要求公开回答。本地聚落保有自己的生活，离岛的兽人能够自由选择返航或在别处定居，港口的身份不再由哪一面征服旗帜决定。",
-        "归潮号经过你们最早修补的泊位，船员向岸上的熟人招手。人们记得你曾走过凯德守住的台阶，也记得那之后没有人被迫跪下来迎接另一位不许质疑的统治者。这是你和同行者真正赢到手的未来。"
-      ]
-    },
-    "dawn": {
-      "title": "长昼",
-      "subtitle": "你彻底解放战区，截断清洗帝国的未来",
-      "art": "ev_dark_forest",
-      "text": [
-        "你亲手击败凯德、解除卡拉桑杜尔的强制统治，并把解放带到整个战区。里安维萨被彻底结束，种族奴役和政治人质失去维持国家的权力，莉希尔不再走向以清洗统治大陆的帝国。1615年的净化计划与1630年的灭国围剿都不会发生。",
-        {
-          "if": "flag.gd_from_a1",
-          "text": "你在1564年城门冲突时出手，将继承危机刚引燃的战火彻底扑灭。此前被驱逐的居民回到获准生活的家园，旧伤得到照料，海岛居民从这一年起便能恢复自由往来，不必再经历争位者相继征发的岁月。"
-        },
-        {
-          "if": "flag.gd_from_a2",
-          "text": "你从1566年的海岛来到王宫。已经发生的起义与镇压不会被改称一场梦，获释者仍记得自己争取自由的经历。你保住他们已赢得的成果，也让还被拘禁的人同时获得自由。"
-        },
-        {
-          "if": "flag.gd_from_a3",
-          "text": "你在海岛易手、居民多年辗转之后来到塞拉。失去的家园得到重建，已经离岛的人能够自由决定返航或留下。神迹承认他们走过的苦难，也将他们从其余漫长战事中解救。"
-        },
-        {
-          "if": "flag.gd_from_f",
-          "text": "你在1574年王宫前庭出手，亲眼看见整整十年战争留下的伤者与废屋。那些经历没有被抹去，获救者得到的是完整的重建与安宁，没有新的胜者可以再以复仇为由支配他们。"
-        },
-        "血林的树汁仍在冬天流动，海岛的人仍会选择远行，塞拉仍有争论和新的工作。不同的居民可以对未来说出不同的话，战斗已经结束，神迹不会收回。归潮号驶过海湾时，岸上的孩子把手举高，向那个真正让他们回到家园的人挥手。",
-        "这一次靠岸的人可以慢慢卸下行李，再决定明天住在哪里。"
+  endings: {
+    glove: {
+      title: '摘手套',
+      subtitle: '从那以后，下城没有交出过一只红手',
+      text: [
+        '莉希尔做了塞拉的主人，一做就是几十年。她定的税，下城照交。她想管下城的事，门都没有。有个新来的税官不信，要染匠的女儿替他按个手印，是莉希尔自己提着剑来把他带走的。',
+        '四千个红手的名册贴满了城门洞，后来谁家有事都来添一笔。最长的写了半面墙，是一家人吵架。最短的是洗衣街一个老太太写给她死去的男人的，五个字：饭我都吃了。',
+        { if: "origin == 'craft'", text: '你和姐姐伊瑟的窑烧了几十年白碗。她脖子上一直戴着你八岁那年吹坏的绿珠子，徒弟们进门都要笑一遍。她戴到眼睛花了，有一天对着光看了看，说：“看惯了，也不算丑。”' },
+        { if: "origin == 'chain'", text: '刻着你真名的那座绞架，你和母亲莎玟一起去拆的。横梁她扛回家当了案板，剁了二十年菜，你的名字早就让刀剁没了。她说这样好，省得谁再照着它来抓你。' },
+        { if: "origin == 'coast'", text: '苇湾那十一座烧掉的房子，你带着下城的人修了三个春天。上最后一根梁那天，瑟那坐在梁上喝酒，喝剩半碗递给你：“喝。这碗不是血。”' },
+        '莉希尔每年冬天要睡上一个多月。艾莉莎在她床边放一盆热水，凉了就换。开春她睁开眼，第一件事就是把手伸进去，烫得直叫唤。',
+        '进下城的门，得先摊开手掌。手上有红印的，守门的要多问一句：“自己按的？”莉希尔是一城之主，来了也得答。她说自己按的。守门的孩子踮着脚看完，把路让开：“那进来吃饭。”',
       ],
-      "divine": true
-    }
+    },
+    half: {
+      title: '半顶王冠',
+      subtitle: '她得了城，一辈子没敢出城追你',
+      text: [
+        '河两岸就这么过了几十年。莉希尔在城里下的命令，写到河边为止。她手下总有新来的将军说要过河看看，走到桥头，看见你营门口挂着的那半顶王冠，又说今天太冷，改天吧。',
+        '那半顶王冠你没戴过几天，平常挂在钉子上，谁家孩子都能拿下来玩。规矩只有一条，戴着它说的话得算数。有个小子戴着它答应给全营一人一块糖，攒了四年才攒够。',
+        { if: "origin == 'craft'", text: '姐姐伊瑟看过那半顶王冠，说做得真差。她吹了一颗绿玻璃珠，镶在你磨平的断口上，跟你八岁那年吹坏的那颗一样歪。后来别国的画师来画你，画得最仔细的就是那颗歪珠子。' },
+        { if: "origin == 'chain'", text: '你母亲莎玟教从庄园逃出来的人认字，从你的真名教起，绞刑令上写的那个。有个老头学了一冬天，高兴得写了满满一面墙。写到落款，他才想起来还没有学自己的，又跑回去敲她的门。' },
+        { if: "origin == 'coast'", text: '瑟那每年开春都把你从床上拖起来，去苇湾种树。她当斥候长当到头发全白，最后一次掰开你的手看那道疤，那是她喝你血的时候划的。她说：“长得挺好。别叹气。”' },
+        '艾莉莎把名字借给了莉希尔八十年。每年头场雪，她都站在河边冲着对面的城墙喊：“还剩七十九年！”第二年喊七十八。城墙上总站着一个白头发的人，听她喊完了才下去。',
+        '营里有个新兵想家，问老兵咱们什么时候回去。老兵指了指绳子上晾着的裤子：“裤子都挂在这里了，你还想回哪里去？”',
+      ],
+    },
+    closed_woods: {
+      title: '林子合上了',
+      subtitle: '从那天起，没有一支军队走得进来',
+      text: [
+        '各国的地图上，血林那一块后来都是空白。画师画一圈树，中间写两个字：有人。',
+        '从怪物变回来的人住在林子里，夜里睡觉谁也不肯关灯。有个商人远远看见一大片亮光，回去跟人说，林子里有座城，比塞拉还大。',
+        { if: "origin == 'craft'", text: '有一年，城里来的商人拿出一只祖传的红盏，要卖个好价钱。盏底那道替誓的符纹是你十七岁画的。伊瑟看了你一眼，把盏放在地上，叫你自己踩。你踩碎了，她说：“好了，吃饭。”' },
+        { if: "origin == 'chain'", text: '你顶着四十一号的牌子活了那么久，一直不知道真的四十一号叫什么。问墓碑的那几年，你把他的名字也问到了。你去了他老家，他弟弟开的门，接过那块牌子，进屋给你盛了一碗饭。' },
+        { if: "origin == 'coast'", text: '苇湾那十一座新屋子，每年头场雪你都挨家敲一遍门，问人齐了没有。敲到最后一家，瑟那靠在门框上等你：“就缺你了。进来。”' },
+        '莉希尔坐在树里，抱着两万根红线。塞拉人夜里睡不着，会听见她在耳边问话。她问的是：“艾莉莎今天吃饭了没有？”两万人都学会了怎么答：吃了，吃了两碗。',
+        '艾莉莎那双新鞋穿了三年，穿破了。她去买了一双新的，大两号，摆在树跟前，鞋尖朝外。“莉希尔脚大。”她说，“等她出来穿。”',
+      ],
+    },
+    own_hand: {
+      title: '自己来按',
+      subtitle: '占地的排着队按手印，平民一个也不用按',
+      text: [
+        '埃纳尔的内战在1567年就打完了，后来再也没有打起来。没有人带兵夺过塞拉，也没有联军来灭它，因为没有哪一国跟它有仇。没有皇帝，没有红手，塞拉就这么一年一年过了下来。',
+        '占地的大户每年头场雪去河口排队交租，队伍一年比一年短。最后一户撑到1581年，那天他前后一看，就剩他一个。他说算了，还吧。手印褪掉的时候他哭了：“那明年我上哪里排队去？”',
+        { if: "origin == 'craft'", text: '有个外国商人出一百金冠，要买你十七岁画的那道替誓符纹的图样。姐姐伊瑟请他坐下，当着他的面拿图样点了炉子，烤了两张饼，分给他一张，没有收钱。' },
+        { if: "origin == 'chain'", text: '你顶着四十一号的牌子活了那么久，一直不知道真的四十一号叫什么。你打听了六年才问到。他在海边有个弟弟，开了门，接过那块牌子，进屋给你盛了一碗饭。' },
+        { if: "origin == 'coast'", text: '苇湾的房子盖好了，他们叫你住中间那一间。你不敢睡，半夜起来坐在门口，看见瑟那坐在对面磨刀，也没有睡。“睡你的。”她说，“今天我守。”' },
+        '街灯的油钱最后吵出了结果，谁家门口的灯，谁家添油。可是从城墙上望下去，你家门口那盏总比别家亮。你半夜爬起来守过好几回，到底也没有抓着是谁在偷偷添油。',
+      ],
+    },
+    one_for_all: {
+      title: '一人替两万',
+      subtitle: '从前四千个红手替两万人变，今后皇帝一个人替两万人扛',
+      text: [
+        '艾利安德岛没有丢，莉希尔没有带兵打破塞拉，1630年也没有联军来灭国。两万人的债写在你一个人名下，从1567年那场雪起，塞拉再也没有谁因为别人的话长过牙。',
+        '满朝大臣都会看你的脸色。你开口以前要是先舔一舔牙，那就是还没有想好，他们立刻低头数地砖。你要是没有舔就答应了，门外的人已经开始干活了。',
+        '有一年大旱，要交给奎内赫人的租金差了两成。你坐在殿上等着长牙。雪还没落，殿门口来了一条长队，两万人，一人一个铜板，放下就走。瑟那数到半夜，说多了，扔出来一大把：“叫他们买糖去。”',
+        { if: "origin == 'craft'", text: '宫里有一套金餐具，你一次也没有用过。姐姐伊瑟每年给你送一只碗，一年比一年歪，她说眼睛花了。你全摆在朝会的长桌上，使臣们以为是国宝，喝汤的时候都用两只手捧着。' },
+        { if: "origin == 'chain'", text: '你母亲莎玟住不惯王宫，搬回了河边。天一黑她就站在堤上喊你的真名，一条河都听得见。大臣们一听就收拾东西，他们知道今天的朝会完了，皇帝要回家吃饭了。' },
+        { if: "origin == 'coast'", text: '你每年去苇湾住半个月，没有人跪你，瑟那分给你的活是挑水。有个新来的侍卫想替你挑，瑟那拿扁担把他轰了回去：“让{ta}自己挑。欠的又不是你。”' },
+        { if: '!is.immortal', text: '你老了以后，满朝发愁谁来接这个位子，谁坐上去，谁就得替两万人扛债。第二天早上，殿门口的队排出去一条街。第一个是个十六岁的小姑娘，脸涨得通红：“是我自己要来的，没有人叫我。”' },
+        { if: 'is.immortal', text: '年年都有人来敲殿门，说陛下您歇一年，今年换我扛。来的人你一个也没有答应，一个也没有放走，全留下吃了饭。御厨房为这个扩了三回。' },
+      ],
+    },
+    snow_stopped: {
+      title: '雪停了',
+      subtitle: '帝国到这个冬天为止，春天来了',
+      text: [
+        '埃纳尔帝国自己把地还了，自己散了。莉希尔没有夺过城，联军也没有来灭过国，因为没有国了。奎内赫人的林子再也没有丢过一亩，塞拉的精灵留下来做客人，年年交房租。',
+        '河口的木牌上还有一条规矩，借了东西要写自己的名字。大家都写得很认真，借一把盐也写。有个孩子借走了人家一只猫，写了名字，到今天也没有还。是猫不肯回去。',
+        { if: "origin == 'craft'", text: '姐姐伊瑟的学堂里有个八岁的学生，偷着吹绿珠子，吹坏了一颗，吓得藏在袖子里。伊瑟搜出来，对着光看了很久，没有罚他，找了根绳子，给他戴上了。她自己脖子上也有一颗，是你八岁那年吹坏的。' },
+        { if: "origin == 'chain'", text: '收网的歌到底谁唱错了一个音，你和母亲莎玟争了一辈子。送她走的那天，河上来了两百多条船，一起唱那支歌，全照她的唱法。你站在堤上，也照她的唱法唱了一遍。' },
+        { if: "origin == 'coast'", text: '你在苇湾种的那几行地歪得出了名，瑟那却不许别人翻直。她说留着吧，孩子们在林子里迷了路，走到这几行歪的跟前，就知道到家了。' },
+        '有一年头场雪的夜里，有人敲门。你披着衣服去开，门口站着一个不认识的孩子，满身是雪，说走错了路。你还没开口，艾莉莎已经醒了，隔着墙喊：“还在下呢！站着干什么，快进来！”',
+      ],
+    },
+    who_spoke: {
+      title: '谁说的谁担',
+      subtitle: '一夜之间，海两岸的王都长了牙',
+      divine: true,
+      text: [
+        '从那天起，天下的人只能自己答应自己的事。埃纳尔的内战停了，莉希尔没有带兵夺过塞拉，邻国也没有来灭过它。灭国得先结盟，结盟得国王自己按手印，没有一个敢按。',
+        '来求你的人还是很多。求雨的你管，求发财的你不管。有个男人求你替他去跟老婆认错，你一把拎起他，送到他家门口，替他敲了敲门，转身就走。',
+        { if: "origin == 'craft'", text: '姐姐伊瑟有事出门，叫你看一天窑。你嫌添柴麻烦，叫火自己烧，那一窑碗全烧歪了。她回来看了一圈，没有骂你，在窑口立了块牌子：神烧坏的，贵两个铜板。' },
+        { if: "origin == 'chain'", text: '当年跟你一起逃出庄园的人，每年来你家吃一顿饭。喝多了总有人叫顺了嘴，喊你四十一，你母亲莎玟就拿勺子敲他的头：“叫名字！”桌上空着一个位子，是给真的四十一号留的，他死在了庄园里。' },
+        { if: "origin == 'coast'", text: '苇湾的人请你去吃饭，走到半路你迷了路。瑟那找到你的时候，你站在三岔口上发愁，路是新修的，神也不认识。她笑得蹲在地上，笑够了才说：“走吧。这次我带。”' },
+        '有天夜里，你答应莎妮亚第二天一早替她挑水，结果睡过了头。你醒来的时候，嘴里多了一颗尖牙。莎妮亚抱着胳膊站在门口，两只空桶已经摆在你床前了。',
+      ],
+    },
+    still_enter: {
+      title: '还进港吗',
+      subtitle: '地还了，城也没丢',
+      divine: true,
+      text: [
+        '艾利安德岛当年就拿回来了，1574年没有人攻破塞拉，1630年也没有人来灭它。为这块地要打的那些仗，一场也没有打。塞拉不占谁的地，它在天上。',
+        '天上过日子，麻烦也有。倒水以前要先往下喊一声，鸡下了蛋得赶紧接住。洛伦特有个农夫一年里让鸡蛋砸了两回，写信来告状，信的末尾问，能不能改扔熟的。',
+        { if: "origin == 'craft'", text: '姐姐伊瑟说有一块玻璃吹歪了，你找了好几年，最后发现就装在你自己床头。歪得正好，每天早上太阳从那里拐个弯，先照到你脸上。伊瑟说：“不然你起得来？”' },
+        { if: "origin == 'chain'", text: '莫雷尔庄园那座绞架留在了地上，横梁上刻着你的真名，后来打鱼的拿它晾网。你母亲莎玟每天从城墙上往下看一眼，说晾得挺好，就是名字刻小了。' },
+        { if: "origin == 'coast'", text: '瑟那扔上天的那只鞋掉在你院子里，你坐着篮子下去还给她。她接过去，又朝天上扔了一次，说还没有骂完。那只鞋上上下下，来回了好些年，苇湾的孩子拿它猜明天的风向。' },
+        '城里有老人过世，要吊下去，埋在他从前选好的地方。那一天你让城停住，一步也不走。下面种地的人看见影子不动了，就都放下锄头，把帽子摘下来。',
+        '天上出生的孩子第一次下地，吓得直哭：“地怎么不晃？”艾莉莎蹲下来牵住他的手：“我刚出来的时候也吓了一跳。多站一会儿就好了。”',
+      ],
+    },
+    trees_home: {
+      title: '回家的树',
+      subtitle: '林子一夜走回城里，没有碎一只碗',
+      divine: true,
+      text: [
+        '血林从那天起没有丢过一棵树。埃纳尔帝国没有了，也就没有人来夺它的都城，没有人来灭它的国。1630年，塞拉出的最大一件事，是松鼠把面包铺搬空了。',
+        '奎内赫人和塞拉人住在一条街上，头几年天天吵，吵树根拱了谁家的灶，果子掉下来归谁。你去劝过一回。两边一看是你，先合起伙来把你轰了出去，再接着吵。',
+        { if: "origin == 'craft'", text: '你八岁那年吹坏的那颗绿珠子，姐姐伊瑟没有挂到树上去，一直戴在自己脖子上。你问她为什么，她说：“树上那些是我吹坏的。这颗是你吹坏的，别混了。”' },
+        { if: "origin == 'chain'", text: '跟你一起逃出庄园的人，每年回去一趟，在围栏长成的那排树下面吃顿饭。有一年来了个从前的看守，站得远远的，不敢过来。你母亲莎玟看了他一会儿，盛了一碗，叫他蹲着吃。' },
+        { if: "origin == 'coast'", text: '现在从塞拉去苇湾，是孩子们抢着给你带路。走在最前面的小丫头九岁，走错了两回。你看出来了，没有说，跟着她多绕了一个时辰。' },
+        '每年头场雪落下来，全城的树会一起响一声。外地来的客人吓得往桌子下面钻。住在这里的人推开窗，朝外面喊：“听见了！吃饭！”',
+      ],
+    },
+    returntide: {
+      title: '归潮号',
+      subtitle: '有人问雪停了没有，你答了',
+      text: [
+        '你一辈子没有再回塞拉。有船从那边来，你就去码头上打听。先听说仗打完了，又听说满城的人一个也没有变怪物，最后听说有个光脚的姑娘挨家敲门，问哪里有热水。你买了一包糖，把卸货的人全请了。',
+        { if: "origin == 'craft'", text: '姐姐伊瑟戴了一辈子的那颗绿玻璃珠，你挂在铺子门口。1575年春天，有个瘦女人站在那里看了它很久，走进来，伸手替你理正了衣领。“丑死了。”她说，“挂这么高，生怕我看不见？”' },
+        { if: "origin == 'craft'", text: '是艾莉莎一声一声把伊瑟从怪物叫回了人。艾莉莎告诉她，有个人天天夜里跟我念叨你，在瑞维利亚，替人写信的。' },
+        { if: "origin == 'chain'", text: '铺子的招牌是一块旧囚牌，正面四十一号，翻过来刻的是你的真名。1575年春天，码头上有人唱收网的歌，中间有个音不对。你从柜台后面冲出去，跑丢了一只鞋。' },
+        { if: "origin == 'chain'", text: '唱歌的是你母亲莎玟，是艾莉莎一声一声把她从怪物叫回了人。艾莉莎告诉她，有个人天天夜里跟我说，自己的娘唱歌跑调。莎玟见了你，先拧了你的耳朵。' },
+        { if: "origin == 'coast'", text: '天快黑的时候你吹骨哨，三长一短，从前苇湾的人听见这个就回家。在瑞维利亚，跑来的是满街的狗。你每天多煮一锅鱼杂。' },
+        { if: "origin == 'coast'", text: '1575年冬天，跟着狗进来的还有瑟那。烧苇湾那夜带路的是你，她发过誓要喝你的血。她等你给一个老水手写完了信，才把刀拍在桌上，划了一刀，喝了一口，呸了出来：“难喝死了。清了。有吃的没有？”' },
+        '耳朵边没有人问话了，头几个月你还是跟从前一样，打了烊就把今天吃的什么说一遍，说完了才睡。',
+        '后来有条船捎来一个小包，里面是一块新皂角，还有一张纸条，字写得歪歪扭扭：“我会写字了。今天吃的糖饼。你呢？艾莉莎。”',
+        '你替别人写过四千封信。这一封，你写了一整夜。',
+      ],
+    },
   },
-  "endingScenes": {
-    "commons": "end_commons",
-    "harbor": "end_harbor",
-    "groves": "end_groves",
-    "exile": "end_exile",
-    "unbroken": "rw_end",
-    "dawn": "gd_end"
+  endingScenes: {
+    glove: 'end_b',
+    half: 'end_c',
+    closed_woods: 'end_g',
+    returntide: 'end_away_02',
+    own_hand: 'rw_b_end',
+    one_for_all: 'rw_c_end',
+    snow_stopped: 'rw_g_end',
+    who_spoke: 'gd_b_end',
+    still_enter: 'gd_c_end',
+    trees_home: 'gd_g_end',
   },
-  "epilogues": [
+  // 排列：先是本结局独有的卡片，再是对手、同伴、出身、换边、救过和辜负过的人，最后是通用的。
+  // 结局那场戏里已经写过的事不在卡片里重写，跟那场戏对不上的卡片用条件关掉。
+  epilogues: [
+    // ---------- 摘手套 ----------
+    { if: 'flag.fin_glove', title: '钉子', text: ['莉希尔剪下来的那只白手套，她戴了八十年，后来挂在城门洞的钉子上，风吹雨打，第三年就烂没了。有人提议换一只新的挂上，满城没有一个人肯出手套。钉子还在，守门的拿它挂灯笼。'] },
+    { if: 'flag.fin_glove', title: '1630年', text: ['1630年，邻国联军打下了塞拉。带兵的将军到下城来，要找个人替全城在降书上按手印，先掏出五百金冠，又把刀拔了出来。', '门口蹲着的老头老太太把手揣进袖子里，你看我，我看你。有人说：“谁要降，叫谁自己来按。”将军等到天黑，带着一张空白的降书回去了。'] },
+    { if: 'flag.fin_glove && flag.love_lithiel', title: '借个暖和', text: ['莉希尔在城里有一座王宫，一年里有半年睡在下城你的屋里。守门的照样叫她摊手，街坊照样叫她排队打水。她排在你后面，手插在你的口袋里，说是借个暖和。'] },
+    // ---------- 半顶王冠 ----------
+    { if: 'flag.fin_half', title: '最后一条船', text: ['1630年，邻国联军打下了塞拉。城里的人往河这边跑，你营里的人把船全放了过去，一趟一趟，接了三天三夜。', '最后一条船上坐着一个白头发的女人，两只手红得洗不掉。艾莉莎快八十岁了，拄着拐棍在岸上等她。船还没靠稳，那个女人先开了口：“名字还你。我叫莉希尔。”'] },
+    { if: 'flag.fin_half', title: '烤鱼皮', text: ['每年头场雪，城里都会送过河一个纸包，里面是剥好的烤鱼皮。送信的兵说，莉希尔每顿都留，留完了就问旁边的人：“今天是不是该送过去了？”', { if: 'flag.love_lithiel', text: '有一年，纸包上写了字，一笔一笔，写得很慢，是你的名字。她把自己叫什么都忘了，不知道这个是怎么想起来的。' }] },
+    // ---------- 林子合上了 ----------
+    { if: 'flag.fin_closed', title: '最后一个', text: ['六百一十二个人里，最后变回来的那个在你门口坐了三年，后来就住在你隔壁。每天早上你开门喊他一声，他答一声哎。你问他嫌不嫌烦，他说再喊几遍吧，怕又忘了。你喊了二十年。'] },
+    { if: 'flag.fin_closed', title: '一根手指', text: ['莉希尔在树里松了一根手指，就把四支军队全吓跑了。那四位将军后来都写了回忆录，没有一本提到这根手指。四本书都说，那天是因为雾大。'] },
+    { if: 'flag.fin_closed', title: '1630年', text: ['1630年，邻国联军打下了塞拉，追着逃难的人一直追到血林跟前。林子让开一条路，把逃难的人放了进去，又在追兵的鼻子前面合上了。', '艾莉莎站在路口数人头，一边数一边喊：“热水在左边！先洗手！”'] },
+    { if: 'flag.fin_closed && flag.love_lithiel', title: '半条鱼', text: ['每年头场雪，你烤一条鱼，剥了皮，用叶子包好，从树缝里塞给莉希尔。第二天早上叶子退出来，里面的鱼骨头摆得整整齐齐，鱼皮原样留着，那是给你的。'] },
+    // ---------- 归潮号 ----------
+    { if: 'flag.fin_returntide', title: '三个字', text: ['有个老兵来写家信，说了三个字就哭得说不下去：“我挺好。”第二年他又来，还是三个字：“能吃饭。”第三年他坐了半天，说：“想回家。”你把笔放下，锁了铺子，陪他去码头买了一张船票。'] },
     {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_commons",
-      "title": "1576年，会堂门内",
-      "text": [
-        "留在会堂的席位仍有人使用。搬运工能带着欠薪来申诉，获释者能够当面反驳将自己继续视为财产的人。你的名字没有替所有人发言，大家记住的是门曾经被你打开。"
-      ]
+      if: 'flag.fin_returntide',
+      title: '塞拉来的船',
+      text: [
+        '1574年以后，塞拉那边的人打听到了你的铺子，船每年都给你捎东西。',
+        '妮姬捎来的是一张账单，列着你跑了以后她替你圆的谎，一条两个铜板。最后一行写着：不用一次还清，慢慢还，还完我就没有理由写信了。',
+        { if: '!flag.shaniya_dead', text: '从前天天给你送饭的莎妮亚捎来一坛咸菜，坛子口封了七层布。字条是别人代写的，末尾按着她自己的手印：吃完，坛子送回来。' },
+        { if: 'flag.shaniya_dead', text: '莎妮亚死了以后，她丈夫一直留着她的锅。他捎来一坛咸菜，说是照她的方子腌的，咸了，她活着的时候也总是这么咸。' },
+        { if: '!flag.varila_dead && !flag.love_varila', text: '玻璃匠瓦丽拉捎来一只碗，路上裂了一道缝。字条上写着：没坏，裂得早的都是好玻璃。敢扔你试试。' },
+      ],
     },
+    // ---------- 自己来按 ----------
+    { if: 'flag.rw_b_won', title: '椅子', text: ['皇帝坐过的那把椅子扔在城门口，谁走累了谁坐。外国来的客人都想坐一回，得排队。排在前面的总是那个卖面的，他每天晌午要在上面睡一觉，呼噜声满街都听得见。'] },
+    { if: 'flag.rw_b_won', title: '海对面的律师', text: ['“谁说的话，谁自己算。”这句话传到了海对面，洛伦特的律师恨透了它。他们在法庭上说得正起劲，陪审的农民就站起来问：“这话是你自己的，还是人家给了钱叫你说的？”'] },
+    { if: 'flag.rw_b_won', title: '1630年', text: ['1630年，邻国的船队来了塞拉，是来买碗的。塞拉的碗底都刻着吹碗那个人自己的名字。有个国王把汤喝到底，看见名字旁边还刻着三个字：别剩饭。他端着碗又要了一勺，把碗底盖上了。'] },
+    { if: 'flag.rw_b_won', title: '九年工钱', text: ['西克雷奥将军欠了自己的厨子九年工钱，还了地，没有钱还他，只好去厨子开的饭馆里烧火抵账。有客人嫌汤淡，他从灶台后面跳出来，替厨子跟人吵得脖子都粗了。'] },
+    { if: 'flag.rw_b_won && !flag.shaniya_dead', title: '一口没剩', text: ['老皇帝阿尔达里安最后那个冬天下不了床，莎妮亚把粥端到他枕头旁边。他喝得很慢，喝完把碗翻过来给她看，一口也没有剩。莎妮亚想找个由头骂他两句，想了半天，没有找着。'] },
+    { if: 'flag.rw_b_won && flag.shaniya_dead', title: '一口没剩', text: ['老皇帝阿尔达里安最后那个冬天下不了床，莎妮亚的丈夫把粥端到他枕头旁边。他喝完把碗翻过来，一口也没有剩，又指了指锅台上永远给莎妮亚盛满的那只碗：“凉了。给她换碗热的。”'] },
+    // ---------- 一人替两万 ----------
+    { if: 'flag.rw_c_won', title: '皇帝的手', text: ['你按过借据的那只手一直是红的，说过的话没有做到，它就疼。有一年你答应带厨子的孙子去看船，忙忘了，疼得半夜爬起来，抱着那个还没睡醒的孩子去了码头。'] },
+    { if: 'flag.rw_c_won', title: '炮口里的花', text: ['德·塞尔上将的旗舰改成渡船以后，一百二十个炮口都种了花，两岸的孩子一人管一个。有个小姑娘浇着水问上将，这条船从前是干什么的。他想了半天，说：“从前啊，开饭特别准时。”'] },
+    { if: 'flag.rw_c_won', title: '四十筐鱼', text: ['艾利安德岛每年头场雪给你送四十筐鱼。你留一筐，剩下的摆在宫门口，谁拿都行。岛上的渔夫知道了，气得自己划船来问你怎么不吃。第二年他送来八十筐，站在旁边看着你吃。'] },
+    { if: 'flag.rw_c_won', title: '1630年', text: ['1630年，邻国本来约好了一起出兵打塞拉。盟约挨个国王传了一圈，传回来的时候上面一个手印也没有。纸上倒是多了好几块油渍，看样子是传到谁那里，谁就先拿它垫了碗。'] },
+    { if: 'flag.rw_c_won', title: '萝卜', text: ['老皇帝阿尔达里安死在萝卜地里，手里还攥着一把叶子。凯德把他背回屋里，又回来把那一垄萝卜拔完，洗干净，一筐一筐送到宫门口。那天你端着一碗萝卜汤上朝，从头到尾没有人敢奏事。'] },
+    // ---------- 雪停了 ----------
+    { if: 'flag.rw_g_won', title: '摆渡的人', text: ['退了位的皇帝阿尔达里安在河口摆了十来年渡，过河的人叫什么，他都记得。最后那年他谁也不认得了，只剩一句话还会问：“你叫什么？”你每天坐他的船过一趟河，答他一遍。他每次都像第一次听见一样高兴。'] },
+    { if: 'flag.rw_g_won', title: '1574年的烤鱼', text: ['1574年头场雪，八十年前那张借据到了期。地早就还了，没有谁来讨。瑟那拿它引火，烤了一条鱼。莉希尔嫌火大，艾莉莎嫌没放盐，三个人一边嫌一边吃，给你留了个鱼头。'] },
+    { if: 'flag.rw_g_won', title: '洛伦特的船', text: ['1580年，来了一条洛伦特的船。船长站在船头喊，这块地的主人是哪一位。码头上卸货的，卖鱼的，抱孩子的，几百个人一起答：“我。”船长回去交差，报告上只写了一行：主人太多，没有谈成。'] },
+    { if: 'flag.rw_g_won', title: '三亩地', text: ['{?flag.morel_dead:庄园主莫雷尔的管家|庄园主莫雷尔}后来到底租到了三亩地，地主是庄园里从前的七号奴隶。他年年交租都指着天发誓，说今年收成不好，年年当场掉一颗牙。七号搬着板凳来看，一年也没有缺过。'] },
+    { if: 'flag.rw_g_won', title: '同名的孩子', text: ['河口的学堂里有九个孩子跟你同名。先生点一次名，站起来一排，捣了乱谁也不认。后来先生改叫胖的，瘦的，缺牙的。缺牙的那个长大以后当了头人，全河口的人还是这么叫他。'] },
+    // ---------- 谁说的谁担 ----------
+    { if: 'flag.gd_b_won', title: '不许许愿的庙', text: ['有人给你修了一座庙，门口挂着牌子：不许许愿，只许答应事情。香火出奇地旺。进门的时候一个个理直气壮，出门的时候都低着头小跑，赶着回去挑水，还钱，给老娘写信。'] },
+    { if: 'flag.gd_b_won', title: '不肯动手的王', text: ['有三个国王宁可长着牙，也不肯自己动手做答应过的事。没有人去打他们。有天夜里，王宫的门从里面开了，开门的是厨子和喂马的。他们把国王的铺盖卷好，放在门外，还给他留了两张饼。'] },
+    { if: 'flag.gd_b_won', title: '十二个铜板', text: ['老柯尔从城墙上下来以后，天天追着一个欠他十二个铜板的人讨债，追到那个人当了爷爷。有一天人家真的把钱还了。老柯尔把钱揣进怀里，坐在门口发愁，不知道明天该干什么。'] },
+    { if: 'flag.gd_b_won', title: '歪桥', text: ['洛伦特国王亲手修的那座桥一直是歪的，一直没有塌。他每年春天都来补一回，见人就问稳不稳。他死了以后没有埋进王陵，埋在桥头。过桥的人走到当中，都要朝那边喊一声：“稳！”'] },
+    { if: 'flag.gd_b_won', title: '两只袖子', text: ['凯德跟女儿蕾雅学做针线，给她做的第一件衣裳，两只袖子不一样长。蕾雅成亲那天穿的就是这一件。有人想替她改，凯德把手按在了刀柄上，才想起来刀早就不带了。'] },
+    // ---------- 还进港吗 ----------
+    { if: 'flag.gd_c_won', title: '多出来的一枚', text: ['索恩科斯特公爵的看门人花了四年，把你倒在院子里的三十五万枚金冠数完，多出来一枚。他骑着驴追着天上的城跑了三天，非要退给你。你请他上来吃饭，他坐下第一件事，是数桌上的筷子。'] },
+    { if: 'flag.gd_c_won', title: '飞走的床单', text: ['艾莉莎晾在城墙外面的床单，一刮大风就飞走一条，捡到的人都会洗干净送回来。有一条晚了两年才从洛伦特送到，捎信的说，家里拿它包过三个刚生下来的孩子，舍不得还。角上绣了两个字：谢谢。'] },
+    { if: 'flag.gd_c_won', title: '第十一道菜', text: ['德·塞尔上将打了十二年胜仗，每顿饭都要上十二道菜。你把城拿到天上那天，他吃到最后一道，天忽然黑了，一抬头是你的城。后来他每年上来吃一顿，吃到第十一道就停下，先抬头看看，再接着吃。'] },
+    { if: 'flag.gd_c_won', title: '1630年', text: ['1630年，塞拉从邻国京城的上空路过。国王正在阅兵，准备去打一场仗。影子盖下来，广场上的兵全抬起了头。你趴在城墙上问了一句：“吃饭没有？”那场仗后来没有打成，篮子倒是放坏了六只。'] },
+    // ---------- 回家的树 ----------
+    { if: 'flag.gd_g_won', title: '松针面包', text: ['面包师的烟囱里长出来一棵松树，他绕着树重新砌了炉子。从那以后他的面包有一股松针味，卖得更贵了。松鼠每天早上蹲在窗台上等第一炉，他骂归骂，每次都掰一块给它。'] },
+    { if: 'flag.gd_g_won', title: '忘了亮的树', text: ['点灯巷的灯杆全长成了树，天一黑，树梢自己会亮。点灯的老头没有活干了，还是每天傍晚扛着梯子去转一圈。总有一棵忘了亮，他就爬上去拍两下。他死的那天晚上，整条巷子的树都没有亮。'] },
+    { if: 'flag.gd_g_won', title: '七把斧子', text: ['血林的树谁也砍不动了，斧柄一碰树皮就发芽。有个樵夫不信，一口气试了七把斧子。现在那里站着七棵小树，他天天去浇水，逢人就说是他种的。'] },
+    { if: 'flag.gd_g_won', title: '木盆和皂角', text: ['艾莉莎坐了七十三年的那棵母树空了，树洞里放着她的木盆，还有一块皂角。谁家孩子弄脏了手，就领去洗，泥巴，墨水，果子汁，都洗得掉。她蹲在旁边看着，谁洗得马虎，她就按住了重洗。'] },
+    { if: 'flag.gd_g_won', title: '名字被子', text: ['蕾雅把她爹凯德那件绣满名字的斗篷拆了，改成一床被子。凯德头几夜不敢盖，坐在床边看着它。后来蕾雅半夜推门去看，他裹得严严实实，只露着两只脚，在打呼噜。'] },
+
+    // ---------- 莉希尔 ----------
+    { if: 'flag.lith_general && !flag.gd_b_won', title: '莉希尔', text: ['莉希尔教新兵用剑，第一句还是从前那句，拿剑的手不能抖。后来她添了一句：“抖了也不要紧。别叫别人替你拿。”'] },
+    { if: 'flag.lith_captive', title: '莉希尔', text: ['有贵客来洗衣裳，莉希尔就躲到湿床单后面去。艾莉莎每次都把她拽出来：“这是我家的伙计，从前当过大将军，手艺很差。”莉希尔红着脸给人鞠躬，手里还拧着人家的袜子。'] },
+    { if: 'flag.lith_wed', title: '裂了的桌子', text: ['你跟莉希尔成亲那天，司仪叫两个人自己按手印。她太紧张，一掌下去，桌子冻裂了。那张桌子你们一直用着，吃饭的时候汤碗得往中间挪一挪，不然要滑到她怀里去。'] },
+    { if: 'flag.lith_dead', title: '一箱围裙', text: ['艾莉莎收拾莉希尔的屋子，床下面拖出来一口箱子，里面全是新围裙，一年做一条，按她十六岁的身量做的，一条也没有送出去。她一条一条试过去，试到天黑，条条都合身。'] },
+    { if: 'flag.fin_closed', title: '一箱围裙', text: ['艾莉莎去收拾莉希尔的屋子，床下面拖出来一口箱子，里面全是新围裙，一年做一条，按她十六岁的身量做的，一条也没有送出去。艾莉莎天天换着穿，每换一条，都到树跟前转一圈给她看。'] },
+    { if: 'flag.rw_b_won || flag.rw_g_won || flag.gd_g_won', title: '莉希尔', text: ['莉希尔夜里一醒，就要去敲艾莉莎那边的墙，问她睡了没有。艾莉莎说睡了。莉希尔说，睡了你还答话。两个人隔着墙能说到天亮，隔壁的人家搬走了三户。'] },
+
+    // ---------- 卡拉桑杜尔 ----------
+    { if: '(flag.cala_spared || flag.cala_served) && (flag.fin_glove || flag.fin_half || flag.rw_g_won)', title: '记名字的人', text: ['从前的皇帝卡拉桑杜尔坐在一张小板凳上，把四千个红手的名字重新抄了一遍，这次旁边写的是每个人后来怎么样了。抄到你那一行，他停下来，亲自走去问你。问了三次，你三次都说挺好，他才肯写。'] },
+    { if: 'flag.cala_turned && (flag.fin_glove || flag.fin_half)', title: '四千', text: ['每年冬天有一夜，城墙外面有只怪物在数数，数到三千九百九十九就停住，重新来过。守城的人都知道那是卡拉桑杜尔。第六年，有个守夜的孩子趴在城垛上，替他把最后一个数喊了出来。他愣了一会儿，人站着走进了城门。'] },
+    { if: 'flag.cala_dead && flag.fin_glove', title: '找人的桌子', text: ['卡拉桑杜尔死后，那些陪他背过名册的卫兵在下城摆了一张桌子，一人记着两百个红手的名字和住处，谁来找失散的家里人都不收钱。有个老太太问了一圈，找的是卡拉桑杜尔。她是他的奶娘。'] },
+    { if: 'flag.cala_dead && (flag.fin_half || flag.rw_c_won)', title: '最后一页', text: ['卡拉桑杜尔死后，有人翻他那本记着四千个红手的册子，发现最后一页写着他自己的名字，旁边空着，没有写欠了什么。艾莉莎学会写字以后，替他填了三个字：没吃饭。'] },
+
+    // ---------- 凯德 ----------
+    { if: '!flag.gd_won && !flag.kayd_dead && !flag.fin_returntide', title: '不上闩的门', text: ['凯德的女儿蕾雅变成怪物那年，在门外叫了他一夜。后来凯德家的门再也不上闩了。有人半夜走错路推门进去，灶上总温着一碗饭。他说：“吃。”吃完了，他说：“走好。”'] },
+    { if: '(flag.kayd_forgiven || flag.kayd_guard) && !flag.gd_won && !flag.fin_returntide', title: '学笑', text: ['凯德把锉牙的锉刀扔进了河里。妮姬收了他两个铜板，教他怎么笑，学了半年，据说还是很吓人。孩子们倒不怕他，排着队叫他再笑一个。'] },
+    { if: 'flag.kayd_dead && !flag.gd_won', title: '斗篷', text: ['凯德死后，那件绣满名字的斗篷挂在河口的屋子里。叫得回来的人一个一个来，把自己的名字拆走。拆到最后只剩两个字，蕾雅。来拆的是她娘，她把线绕在手指上，带回家了。'] },
+
+    // ---------- 同伴 ----------
+    { if: 'flag.love_varila && (!flag.varila_dead || flag.gd_won)', title: '瓦丽拉', text: ['瓦丽拉吹坏的瓶子都留在你们屋里，摆了满满一墙。你说占地方，她说裂得早的都是好玻璃。你们也老为这个吵，吵完了她去开窑，第二天墙上又多一只。'] },
+    { if: '!flag.love_varila && (!flag.varila_dead || flag.gd_won) && !flag.varila_left && !flag.fin_returntide', title: '瓦丽拉的窑', text: ['玻璃匠瓦丽拉的窑上，工头改成工人自己选。她落选过一次，高兴得请全窑喝酒，逢人就说：“听见没有？他们敢不选我！”第二年又选上了，她黑着脸干了一年。'] },
+    { if: 'flag.varila_dead && !flag.gd_won', title: '第一炉', text: ['玻璃匠瓦丽拉死后，那座窑冷了三年。第四年，她带过的窑工把火重新点上，开窑拿出来的第一只瓶子裂了一道缝。没有人舍得扔，摆在窑口，说她要是在，准说这只最好。'] },
+    { if: 'flag.varila_left && !(flag.fin_half && flag.c_beasts_freed) && !flag.fin_returntide', title: '瓦丽拉', text: ['玻璃匠瓦丽拉后来在别的城开了一座窑，窑口写着：不接宫里的活。有人问她右手那道烫疤怎么来的，她说交错了朋友。架子上有一只碗谁也不许碰，那是你从前喝过的。'] },
+    { if: 'flag.gurzan_dead && !flag.gd_won && !flag.fin_returntide', title: '大靴子', text: ['哈兹格那双大靴子摆在你门口，谁来了都要绕一下。有个孩子把脚伸进去试，一只靴子装得下他两条腿。过了些年他又来试，正好。你叫他穿走，他走到街口回过头，冲着天骂了一句。你没有教过他。'] },
+    { if: 'flag.gurzan_left && !flag.gurzan_dead && !flag.gd_won && !flag.fin_returntide && !flag.rw_c_won && !flag.rw_b_won', title: '一坛酒', text: ['哈兹格走的那年，把酒倒在了你脚下。有一年冬天你开门，台阶上放着一坛酒，没有字条，坛子口的木塞上全是大牙印。你倒了两碗，一碗摆在对面。喝到半夜，对面那碗是他自己进来端走的。'] },
+    { if: 'flag.maru_broken && !flag.maru_free && (!flag.gurzan_dead || flag.gd_won) && !flag.gurzan_left && !flag.fin_returntide', title: '一双鞋', text: ['哈兹格的妹妹玛茹好些年不肯跟他说话。有一年冬天，她托人捎来一双鞋，尺码正好。哈兹格把鞋抱在怀里，在码头上坐了半天，冲着海喊了一嗓子：“正好！”'] },
+    { if: 'flag.maru_free && (!flag.gurzan_dead || flag.gd_won) && !flag.fin_returntide', title: '玛茹', text: ['哈兹格的妹妹玛茹后来还是到处讲道，讲的全是真事，来听的人比从前还多。哈兹格每次都坐最后一排，哭得比谁都响，有一回让她当场赶了出去。他站在门外接着听，接着哭。'] },
+    { if: '!flag.maru_free && !flag.maru_broken && (!flag.gurzan_dead || flag.gd_won) && !flag.gurzan_left && !flag.fin_returntide && !flag.rw_b_won && !flag.rw_c_won && !flag.gd_c_won', title: '大副', text: ['有一天，哈兹格找了多年的妹妹玛茹自己走到码头上来，问他船上缺不缺人。她当了大副。从那以后，船上没有人敢剩饭，也没有人敢对着天骂，哈兹格除外。'] },
+    { if: '!flag.fin_returntide', title: '妮姬', text: ['妮姬回过一趟老家比佩克，走的时候说不回来了。三个月以后你开门，她坐在台阶上嗑瓜子，说那边的人太老实，连价都不会还。这些年她给你估过几十回价，纸条你全留着，一回比一回贵。'] },
+    { if: '!flag.talren_dead && !flag.love_talren && (!flag.gd_from_a1 || flag.gd_g_won) && !flag.fin_returntide', title: '塔尔伦', text: ['守林人塔尔伦把从前锁自己的那把铁锁{?flag.rw_g_won:从河里捞上来，|}送给村里拴羊。第二天羊就跑了，锁还在。他找了两天，把羊扛了回来，路上跟它说了一肚子的话。村里人说，那只羊后来见了他就躲。'] },
+    { if: '!flag.talren_dead && flag.love_talren && !flag.fin_returntide', title: '塔尔伦', text: ['守林人塔尔伦每天天黑以前回家，推开门，说的总是同一句：“我回来了。我说完了。”有一天他说完了没有坐下，在门口站了一会儿，又添了一句：“今天想你了。这次真说完了。”'] },
+    { if: 'flag.talren_dead && !flag.gd_g_won && !flag.fin_returntide', title: '敲树的声音', text: ['守林人塔尔伦死了以后，附近村子的孩子进林子以前都要先敲三下树。大人问为什么，他们说，里面有个叔叔话少，你敲门，他就不让你迷路。'] },
+    { if: 'flag.met_sena && origin != \'coast\' && !flag.gd_c_won && !flag.fin_returntide', title: '瑟那', text: ['血林的萨满瑟那到老都走在你前面三步，说后面的人踩断一根树枝她都听得见。有一年她走着走着，停了下来。你跟了上去，她说：“不是等你。我歇歇。”从那以后，你们两个并排走。'] },
+    { if: 'flag.rt_b && (!flag.sain_dead || flag.gd_won) && !flag.fin_returntide', title: '短一寸', text: ['裁缝赛茵的铺子生意很好，就是有个毛病，不管谁来做衣裳，她都把袖子做短一寸。客人不乐意，她拿剪刀敲敲柜台：“手得露在外面，叫人看得见。”'] },
+    { if: 'flag.sain_dead && !flag.gd_won', title: '赊账', text: ['裁缝赛茵死了以后，她铺子墙上还写着谁家欠她几个铜板。一笔一笔，都有人来划掉了，钱就压在她的剪刀下面。最后数了数，比欠的多出一大半。'] },
+    { if: '!flag.shaniya_dead && !flag.fin_returntide || flag.gd_won', title: '莎妮亚', text: ['莎妮亚老了，端不动锅了，就坐在灶边拿勺子指挥。有一回她给你盛饭，盛得冒了尖，自己那碗只有一半。你把两碗倒在一起，重新分了。她骂了你一整顿饭，一口也没有剩。'] },
+    { if: 'flag.shaniya_dead && !flag.gd_won && !flag.fin_returntide', title: '长柄勺', text: ['莎妮亚那把长柄勺，她丈夫给了你。勺把上的布条还是她自己缠的，你一直没有换。你给人盛饭总是盛得冒尖，人家说吃不了。你说：“吃完再说。”说完才想起来，这是她的话。'] },
+    { if: 'flag.fin_half || flag.rw_c_won', title: '小号手', text: ['从前掉进冰河的那个小号手，号吹得越来越好，全营起床不听鸡叫，听他的。只有头场雪那天早上他不吹，叫大家多睡一会儿。那天他自己起得最早，挨家去看有没有人长牙。'] },
+    { if: '!flag.fin_returntide', title: '艾莉莎长个子了', text: ['艾莉莎终于开始长个子了。她在你家门框上划道道，每年头场雪划一道，你拿着尺子站在旁边，她年年踮脚。二十岁那年她够着了门框顶上的钉子，把钉子拔下来，送给了你。'] },
+
+    // ---------- 出身 ----------
+    { if: "origin == 'craft' && !flag.fin_returntide", title: '斜底碗', text: ['你学吹玻璃吹成的第一只碗，底是斜的，盛汤得拿手扶着。姐姐伊瑟嫌丢人，说早扔了。有一年家里客人多，碗不够，她从柜子最里面摸出一只，底是斜的，擦得锃亮。'] },
+    { if: "origin == 'chain' && !flag.fin_returntide", title: '起名字', text: ['从庄园逃出来的人，生了孩子都抱来请你起名字。你每次都憋得一头汗，几天也想不出一个。他们说不急，从前管事的给我们编号，一上午编一百个。你慢慢想。'] },
+    { if: "origin == 'coast' && !flag.fin_returntide", title: '骨哨', text: ['老萨满玛伊珂给你的那只骨哨，你一直带在身上。天快黑的时候吹三长一短，苇湾的孩子就从四面八方往家跑。跑在最后，嘴里骂骂咧咧，每次都来的，是瑟那。'] },
+
+    // ---------- 换过边 ----------
+    { if: 'flag.crossed && flag.rt_b && (flag.fin_half || flag.fin_closed || flag.rw_c_won || flag.rw_g_won || flag.gd_c_won || flag.gd_g_won)', title: '钉子上的衣裳', text: ['你撇下红手们离开下城以后，洗衣街有两年没有人提你的名字。第三年，有人捎来一件衣裳，是你走的那天忘在钉子上的，破了的地方全补好了，兜里塞着一把炒豆子。'] },
+    { if: 'flag.crossed && flag.rt_c && !(flag.fin_half || flag.rw_c_won || flag.gd_c_won) && !flag.fin_returntide', title: '还缺人吗', text: ['你丢下军队走的那天，有人在背后骂你。后来每年都有个把老兵找到你门口，站着不说话，先把你院里的柴劈了。劈完了他问：“你这里还缺人吗？”你说缺。你从来没有说过不缺。'] },
+    { if: 'flag.crossed && flag.rt_g && !(flag.fin_closed || flag.rw_g_won || flag.gd_g_won) && !flag.fin_returntide', title: '划掉的名字', text: ['你从血林走的那天，有人把你的名字从守林人的木牌上划掉了。过了两年你回去看，名字又刻上了，刻得比谁的都深。大家都说不知道是谁干的，瑟那说得最响。'] },
+    { if: 'flag.crossed && !flag.fin_returntide', title: '你走过的两条路', text: ['两边的人提起你，都说你是自己人。他们讲的故事对不上，在酒馆里打过两架，第三回干脆把你也拉了去评理。你说两边讲的都是真的，结果两边一起不信。'] },
+
+    // ---------- 救过的，辜负过的 ----------
     {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_harbor",
-      "title": "1576年，靠泊之处",
-      "text": [
-        "民用港继续接纳愿意离开战区的人。船员把空余舱位用于伤员和家属，港口管理者若想改变用途，必须面对那些长期照料这里的居民。"
-      ]
+      if: '(flag.b_saved_dock || flag.b_saved_lamp || flag.b_saved_wash) && !flag.fin_returntide',
+      title: '破门那夜',
+      text: [
+        '官兵挨家破门抓红手那夜，你藏住过一条街的人。',
+        { if: 'flag.b_saved_dock', text: '船坞街每有新船下水，船头都空着一个位子。他们说那是你的，你晕船也得上去坐一回。' },
+        { if: 'flag.b_saved_lamp', text: '点灯巷的灯按人家挂，一家一盏，巷子口多挂了一盏。那盏是你的，从来没有灭过。' },
+        { if: 'flag.b_saved_wash', text: '洗衣街的人总把你的衣裳也收去洗。你有一件衬衣丢了三年，后来在街口一个小子身上看见了，长短正合适，你就没有作声。' },
+      ],
     },
+    { if: 'flag.b_sixty_out && !flag.fin_returntide', title: '六十只碗', text: ['从隔壁地窖爬出去的那六十个红手，每年凑在一起吃一顿饭，谁走了，就在他的位子上摆只空碗。最后那年来了两个老头，摆了六十只碗，喝多了，端着酒挨个碰了一遍。'] },
+    { if: 'flag.b_cooks && !flag.fin_returntide', title: '四个厨子', text: ['你拿自己从刀下换出来的那四个厨子，合伙开了一家饭馆。店里没有椅子，全是长板凳。他们说给宫里抬了半辈子椅子，抬够了。你去吃饭从来不收钱，你把钱塞在板凳缝里。'] },
+    { if: 'flag.b_perjurer_saved && !flag.fin_returntide', title: '看门的军官', text: ['作过伪证，后来又当众改了口的那个军官，在法庭门口当了看门人。每个进去作证的，他都要拦一下：“想好了再进。我那次就没有想好。”有的人站了一会儿，真的回家了。'] },
+    { if: 'flag.c_saved_men && !flag.fin_returntide', title: '两百顿席', text: ['你从冰里先凿出来的那两百个新兵，后来娶媳妇的，抱儿子的，家家都要请你坐上席。妮姬替你算过，一家一顿也不能少，吃到头发白才吃得完。你一家也没有落下。'] },
+    { if: 'flag.c_wall_broken && !flag.fin_returntide', title: '第六十家', text: ['你下令冲开人墙那天，死了六十个塞拉人。你每年挨家去一趟，有五十九家后来让你进了门。剩下那家的老太太每年都朝你脚下吐一口，吐完转身进屋，院门开着。你就进去把她的柴劈了。'] },
+    { if: 'flag.c_wall_open && !flag.fin_returntide', title: '擀面杖', text: ['领着人墙堵过城门的那个老太太，后来谁家吵架都来请她。她拎着擀面杖去，往两边当中一站，也不说话。大多数人就不吵了。还要吵的，她把擀面杖递过去：“先把面擀了。”'] },
+    { if: 'flag.c_eleven && !flag.fin_returntide', title: '没送完的信', text: ['莉希尔推去抵债的第十一个人是个送信的，进树以前问过她，能不能先把信送完。那封信你替他送了。街早就改了名，你找了好几年，才找到收信人的女儿。', '信上只有一行：柴在后院，下雨记得收。那天是晴天。她看完信，走到后院，把柴一根一根抱进了屋。'] },
+    { if: 'flag.g_backs && !flag.fin_returntide', title: '背上的脚印', text: ['船在河心漏水那次，两百只怪物拿背搭桥，让两个奎内赫头人踩着过了河。它们变回人以后，每年都去头人家里喝酒。有个老头喝多了就撩衣裳，给人看背上的脚印。头人死不承认，说自己的脚没有那么大。'] },
+    { if: 'flag.went_west && !flag.gd_won && !flag.fin_returntide', title: '六十棵树', text: ['那年你先跑去了西边，少救了六十个人。后来你种树，一人一棵，挂上他们的名字。有一棵怎么也种不活，你补了四回。第五回你蹲在那里跟它说了半天对不起，它活了。'] },
+    { if: 'flag.hides_returned && !flag.gd_won && !flag.fin_returntide', title: '三百座坟', text: ['兽潮那夜你从城墙上放下来的三百张皮，后来一张一座坟，都埋了。看坟的是个老太太，她儿子在第四排。她天天扫，三百座全扫。问她累不累，她说旁边这些，也是谁家的儿子。'] },
+    { if: 'flag.mayike_sent && !flag.fin_returntide', title: '辫子', text: ['老萨满玛伊珂那条辫子让人割了，后来又长长了。孩子们抢着给她编，一人编一截，粗的粗，细的细。她走到哪里都把辫子甩到前面来，专门给人看。'] },
+    { if: 'flag.morel_jailed && !flag.fin_returntide && !flag.rw_g_won', title: '背料的莫雷尔', text: ['庄园主莫雷尔罚去窑上背了好些年砂子。期满那天，窑上照规矩给他结工钱，他数了三遍，问是不是给多了。那是他这辈子第一次拿到自己挣的钱。他坐在窑口哭了一场，被人嫌挡路，轰走了。'] },
+
+    // ---------- 旧相识 ----------
+    { if: 'flag.maru_broken && flag.called_dah && !flag.fin_returntide', title: '哑先知', text: ['先知达瓦尔后来再也没有说过一句神谕。临终那天，他从前的圣女玛茹来看他。他张了半天嘴，说的是：“对不起，全是我编的。”玛茹给他掖了掖被子：“我早就知道了。睡吧。”'] },
+    { if: 'flag.called_dah && !flag.maru_broken && !flag.fin_returntide', title: '达瓦尔', text: ['先知达瓦尔改行教人认字。他教的第一课，是把自己昨天说过的话写下来，再念一遍。他的学生吵起架来都特别慢，一句话要想半天，有的想着想着就回家吃饭去了。'] },
+    { if: 'flag.called_sic && (flag.fin_glove || flag.fin_half || flag.fin_closed)', title: '西克雷奥', text: ['西克雷奥将军还在带兵，现在他的兵全是活人。他算明白了一件事，欠饷比发饷贵，所以他的军饷发得比谁都准。发饷那天他躲在帐子里不出来，听着外面数钱的声音，心疼得直捶床。'] },
     {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_groves",
-      "title": "1576年，河岸新苗",
-      "text": [
-        "新栽的树遮住了一部分旧车辙。奎内赫长老仍按自己的需要安排岸段，归潮号停靠以前会先问过居民，孩子们开始把重新安全的水边当作日常。"
-      ]
+      if: 'flag.ael_spared && !flag.fin_returntide',
+      title: '埃尔萨纳斯',
+      text: [
+        '玻璃坊主埃尔萨纳斯在窑上烧火，见人就讲道理，讲到一半会自己停下来，低头添柴。议会请过他三次，他一次也没有进那扇门。',
+        { if: "origin == 'craft'", text: '他从前是你师父，送你进宫当红手那夜，骗你说宫里顿顿有肉。后来每逢发工钱，你家门口都挂着一块肉。你追出去过一回，他跑得比你快。' },
+      ],
     },
-    {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won && flag.ending_exile",
-      "title": "1576年，不同的家",
-      "text": [
-        "登上归潮号的人在不同地方重新生活，有人开工坊，有人捕鱼，也有人终于与失散家属住到一起。离开塞拉没有消除每一场苦难，却保住了他们自己选择下一处家园的机会。"
-      ]
-    },
-    {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won",
-      "title": "1615年，被泄露的计划",
-      "text": [
-        "莉希尔后来以艾莉莎之名统治，种族等级和扩张理想发展成针对诺鲁因的净化计划。埃兰迪尔·毒箭将计划泄露，巨魔湾协约与遗迹精灵盟友开始联合对抗埃纳尔。你当年保住的人和地方并非毫无意义，却未曾解除整个帝国走向清洗的权力。"
-      ]
-    },
-    {
-      "if": "flag.canon_won && !flag.rw_won && !flag.gd_won",
-      "title": "1630年，帝国之后",
-      "text": [
-        "埃纳尔在联军与洛伦特进攻中覆灭，艾莉莎乘飞城逃走，血林成为洛伦特的新殖民地。还记得归潮号的人继续寻找亲人和住处，也记得在更早的战争里，曾有人将具体的生命看得比旗帜更重。"
-      ]
-    },
-    {
-      "if": "flag.rw_won",
-      "title": "1576年，停止被征用的船",
-      "text": [
-        "十年前被你亲手打开的塞拉河口仍允许民船自由航行。军官的家属不再被扣作忠诚担保，归潮号和其他船一样凭自愿雇佣招人，起义者与林地居民能够决定自己的航路。"
-      ]
-    },
-    {
-      "if": "flag.rw_won",
-      "title": "1596年，可以撤换的统领",
-      "text": [
-        "塞拉的一任警备统领因滥用权力被公开撤换，没有人需要再发动一次争位战争。他的部下记得凯德怎样败在你手中，也知道那场胜利确立的是军队接受监督，而非永久拥戴另一个英雄。"
-      ]
-    },
-    {
-      "if": "flag.rw_won",
-      "title": "1615年，没有净化计划",
-      "text": [
-        "这一年的诺鲁因没有发现埃纳尔准备清洗大陆的秘密计划。莉希尔没有通过多年全面内战取得无限权力，各族居民的身份也没有被剥夺，邻国与本地聚落争论的是边界与贸易，不是如何阻止一场灭绝。"
-      ]
-    },
-    {
-      "if": "flag.rw_won",
-      "title": "1630年，仍能回家的岸",
-      "text": [
-        "塞拉没有遭到那场摧毁帝国的联军围剿，血林居民也没有随战争被整体转交给洛伦特。人们将1566年称作裂冠之年，记住你当面击败镇压者之后留下的自由，以及没有再被战争夺走的家。"
-      ]
-    },
-    {
-      "if": "flag.gd_won",
-      "title": "十年后，开放的门",
-      "text": [
-        "孩子们已不知道王宫曾用怎样的方式让城里人害怕。公开的管理者仍要回答居民的追问，凯德与卡拉桑杜尔的败北没有被改写成另一位统治者获得任意处置所有人的资格。"
-      ]
-    },
-    {
-      "if": "flag.gd_won",
-      "title": "海岛上的自由居民",
-      "text": [
-        "恩德拉利安德的人能够选择留下或远行，旧财产名册永远失去把他们交回庄园的力量。神迹解开的自由没有附上改信、服役或终身效忠的条件，家属可以完整地商量自己想过的生活。"
-      ]
-    },
-    {
-      "if": "flag.gd_won",
-      "title": "血林的下一个冬天",
-      "text": [
-        "红汁重新沿健康的树干流动，居民的生活区与道路不再遭到饮血者袭击。哭泣之母的信徒继续照护取用之物，神的胜利保住了他们自行生活和理解承诺的能力，没有将土地交给新的军队。"
-      ]
-    },
-    {
-      "if": "flag.gd_won",
-      "title": "1630年，未曾到来的围剿",
-      "text": [
-        "没有净化帝国，也没有以消灭它为目标的灭国战争。塞拉、海岛和血林仍有不同的共同体和不同的意见，人们知道神真正结束了那场大祸，历史没有绕开胜利再把同一种灾难送回来。"
-      ]
-    },
-    {
-      "if": "(flag.rw_won || flag.gd_won) && is.immortal",
-      "title": "比一生更长的重逢",
-      "text": [
-        "你后来再访河湾，早年的孩子已经把归潮号的故事讲给自己的孩子。你的容貌仍然年轻，记忆里的人却各自走过完整的一生。因为那场胜利，他们的后代谈论的是怎样生活，而不是怎样从同一场战争中逃走。"
-      ]
-    },
-    {
-      "if": "flag.varila_task && !flag.varila_left",
-      "title": "瓦丽拉的以后",
-      "text": [
-        "瓦丽拉重新开起工坊，学徒能按自己的意愿留下或离开。她寄来一枚新灯罩，说这次没有任何人催她把玻璃做成武器。"
-      ]
-    },
-    {
-      "if": "flag.varila_left",
-      "title": "瓦丽拉自己的选择",
-      "text": [
-        "你们没有重新同行。瓦丽拉仍按离队时的决定照护自己想保护的人，后来取得的胜利没有替你抹去那一次分歧。"
-      ]
-    },
-    {
-      "if": "flag.gurzan_task && !flag.gurzan_left",
-      "title": "古尔赞的以后",
-      "text": [
-        "古尔赞和妹妹在约定的港口相见，彼此都有了自己的工作。他仍会驾驶归潮号，却终于可以在靠岸以后安心离船。"
-      ]
-    },
-    {
-      "if": "flag.gurzan_left",
-      "title": "古尔赞自己的选择",
-      "text": [
-        "你们没有重新同行。古尔赞仍按离队时的决定照护自己想保护的人，后来取得的胜利没有替你抹去那一次分歧。"
-      ]
-    },
-    {
-      "if": "flag.nikki_task && !flag.nikki_left",
-      "title": "妮姬的以后",
-      "text": [
-        "妮姬继续修订航图，也把幸存者修好的房屋画在空白处。她说水深不能记错，住在岸上的人同样不能被省略。"
-      ]
-    },
-    {
-      "if": "flag.nikki_left",
-      "title": "妮姬自己的选择",
-      "text": [
-        "你们没有重新同行。妮姬仍按离队时的决定照护自己想保护的人，后来取得的胜利没有替你抹去那一次分歧。"
-      ]
-    },
-    {
-      "if": "flag.talren_task && !flag.talren_left",
-      "title": "塔尔伦的以后",
-      "text": [
-        "塔尔伦留在与居民共同修复的河湾，带新来的旅人逐一问过通路的主人。他学到的谨慎仍在帮助后来的人。"
-      ]
-    },
-    {
-      "if": "flag.talren_left",
-      "title": "塔尔伦自己的选择",
-      "text": [
-        "你们没有重新同行。塔尔伦仍按离队时的决定照护自己想保护的人，后来取得的胜利没有替你抹去那一次分歧。"
-      ]
-    },
-    {
-      "if": "flag.a2_god_families",
-      "title": "没有抵押的家属",
-      "text": [
-        "那些从库房里自由走出的家属后来分散到不同港口生活。军官仍须为自己的行动负责，却没有人可以再用他们的亲人抵押忠诚。归潮号再访时，孩子已经能够自己从岸边走上甲板。"
-      ]
-    }
-  ]
+    { if: 'flag.eliendel_alive', title: '摄政', text: ['从前的摄政埃利恩德尔活得比吓唬过他的人都久。他写了一本回忆录，每一句都是真的，没有人买。他自己买了四十本，挨个送人，送你那本里夹着一张字条：第十二页你要是不同意，我可以改。'] },
+    { if: 'flag.hagen_friend && !flag.fin_returntide', title: '哈根', text: ['刽子手哈根改行劈柴，招牌上写着：什么都砍，不砍人。他劈的柴一样长，生意好得要排队。你家的柴堆从来不用你操心，天亮一看，又满了。'] },
+    { if: 'flag.felian_debt && !flag.fin_returntide', title: '上校夫妇', text: ['费利安上校的夫人把丈夫当年的婚誓绣成一块桌布，天天铺着吃饭。来了客人，上校得先把桌布从头念一遍，才准动筷子。他有一回没有结巴，全桌的人都站起来鼓掌。'] },
+    { if: 'flag.c_bram && !flag.fin_returntide', title: '布拉马什', text: ['兽人首领布拉马什的船一条接一条往老家索鲁因开。领头那条的船头印着一个红手掌，是你按的。海盗看见这个掌印就绕着走，后来海盗也往自己船上印，印的全是左手，兽人一看就笑。'] },
+    { if: 'flag.kol_back && !flag.gd_b_won && !flag.fin_returntide', title: '老柯尔', text: ['老柯尔逢人就说自己上过城墙，挂了好几天，风景不错。谁不信，他就张开嘴，叫人看你给他敲掉的那两颗门牙。听完故事得给一个铜板，不听也得给。'] },
+    { if: 'world.groves >= 7 && !flag.fin_returntide', title: '狐狸', text: ['狐狸回到了河口。早上开门倒水的人，得先看看台阶上有没有睡着一只。有一家让狐狸占了鸡窝，鸡没有少，还多了两只，也不知道是从谁家叼来的。'] },
+    { if: 'world.groves <= 2 && !flag.gd_g_won && !flag.fin_returntide', title: '种树的人', text: ['河口的树快砍光了。第二年开春，来领树苗的人排了三条街，一人一棵，挂上自己的名字。有个老头领了两棵，说他种的这棵他看不见长大了，另一棵是给来看的人歇凉的。'] },
+    { if: 'world.trust >= 7 && !flag.fin_returntide', title: '街坊', text: ['你上街买不成东西，没有人肯收钱。你趁人不注意，把铜板压在秤盘下面。第二天早上开门，铜板全在你家窗台上，排成一排，旁边还多了两棵白菜。'] },
+    { if: 'world.trust <= 2 && !flag.fin_returntide', title: '一只新碗', text: ['街上有的人还是把你用过的碗单独放。第二年，那只碗换成了新的。第三年，它跟别的碗摞在了一起，你去吃饭，谁也想不起来哪一只是你的了。'] },
+    { if: 'is.immortal && !flag.fin_returntide', title: '很多年以后', text: ['认得你的人都老了，后来都不在了。有个小姑娘每年冬天来敲你的门，问你雪停了没有。她长得跟艾莉莎一点也不像，这句话是听她太奶奶教的。她太奶奶还叫她带一句：今天吃了什么？'] },
+  ],
 };

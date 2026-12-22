@@ -87,3 +87,24 @@ ROUND 2 launched: s1022 wuyoe8q9u wf_669ac8c3-74b base 7b5f5e0 | s1447 ww59nh1q0
 ROUND 1 s1750 on dev; ROUND 2 s1750 launched base f431bee
 ROUND 1 s1751 on dev; ROUND 2 s1751 launched base d00861b. Engine: codex chips + nested tokens + raw-code check (e.g. HEAD 674510a)
 [14:44] s1424 gate 33ed558 on dev; ROUND 2 s1424 launched base 25be05f. The user asked again for the phone link (about to take off): URL sent as an end-of-turn message, site checked: 200, version 1fd437be08ff.
+[15:07] engine: fights lost and fought again on the spot get easier (lostTo), top bar on phones; matrix.mjs (every origin x ending: all reached on dev) and hard.mjs (fights lost most often) written; both on dev.
+[15:10] wf_payoff.js rewritten (26 agents: 7 owners, 8 readers K-R, 7 editors, 4 checkers; faults 9 change of sides, 10 choice and win count, max 14 cards). Before launch: bash next3.sh <id> <run id of round 2> (voices2.md, 8 games, base). Ending page: 8 cards then a button.
+[15:15] ROUND 2 s1563 done, on dev 301fd0d. ROUND 3 (wf_payoff.js) s1563 launched w7qdnrhjk wf_1711656a-4bb base 6d9a961 (args with open: messengers, arrival in route c, mother human again).
+[15:16] ROUND 2 s1127 done, dev f7d68f6
+[15:16] ROUND 3 s1127 launched wi0niqaj1 wf_c4daea70-215 base a583064 (args with open: centaur boots, 梅瑟隆, 瓦拉丹, 阿福, 瑟兰, a3k_01c brother, broom sword).
+[15:17] ROUND 2 s1687 done, dev 0358148
+[15:17] ROUND 3 s1687 launched base bbb9e6a
+[15:18] ROUND 2 s1820 done, dev 84eba2d
+[15:18] ROUND 3 s1820 launched base fc703ab
+[15:19] ROUND 2 s1551 done, dev 203ff95
+[15:20] ROUND 3 s1551 launched w2qfga343 wf_44a9ef6f-eb3 base 0f74fc6 (M with --jump=2)
+[15:24] ROUND 3 s1751 wck9e67k5 wf_0cfe1c8c-c70 base 5cb286b; s1750 wsz0hprco wf_002ea0c8-34d base 5ee48ee
+[15:25] ROUND 2 s1751 done, dev b00190c
+[15:25] ROUND 2 s1750 done, dev b00190c
+[15:26] ROUND 2 s1022 done, dev f4fc07b
+[15:26] ROUND 2 s1447 done, dev f4fc07b
+[15:26] ROUND 3 s1022 wpf04wsnq wf_6b102459-b73 base 74504dc; s1447 wz0oj1994 wf_fa983165-7bf base a8685a2
+[15:27] ROUND 2 s1082 done, dev 81d80c4
+[15:27] ROUND 3 s1082 launched base 993e1c9
+[15:31] ROUND 2 s1444 done, dev 959fa8f
+[15:32] ROUND 3 s1444 launched base 6934764

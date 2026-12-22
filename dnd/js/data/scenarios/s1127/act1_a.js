@@ -101,7 +101,7 @@ export const SCENES = {
       {
         text: '把骨头塞进老葵的毡帽，扣回他头上，摊开手让他们搜', goto: 'a1_02',
         result: [
-          '他们扒了你的外衣，抖了你的袜子，什么也没有。带头的火了，回手一个耳光扇在老葵脸上，毡帽在他头上转了半圈。',
+          '他们扒了你的外衣，连里子都翻了出来，什么也没有。带头的火了，回手一个耳光扇在老葵脸上，毡帽在他头上转了半圈。',
           '帽子歪了，没有掉。骨头硌得他龇牙咧嘴。',
           { speaker: '带头的兵', text: '老东西，你笑什么？' },
           { speaker: '老葵', text: '军爷，我牙疼。' },
@@ -871,7 +871,7 @@ export const SCENES = {
                 id: 'pot', name: '把滚汤锅踢过去', desc: '一锅面汤，正开着。',
                 check: { skill: 'athletics', alt: ['acrobatics'], dc: 11 },
                 success: { text: '汤锅滚过去，三个巡兵单腿跳成一排。石奶奶心疼得直拍大腿。', dmgAll: '1d8', type: 'fire' },
-                fail: { text: '你一脚踹在锅上，锅纹丝没动，脚趾头肿了。', selfDmg: '1d4' },
+                fail: { text: '你一脚踹在锅上，锅纹丝没动，疼得你自己单腿跳了起来。', selfDmg: '1d4' },
               },
             ],
             beats: [{ when: 'foes 1', text: [{ speaker: '巡兵', text: '五百两我不要了！都给你们！' }, { speaker: '朱林', text: '晚了。你们把我画成蒜头，这笔还没算。' }], applyFoes: { cond: 'frightened', turns: 2 } }],
@@ -909,7 +909,7 @@ export const SCENES = {
               id: 'pot', name: '把滚汤锅踢过去', desc: '一锅面汤，正开着。',
               check: { skill: 'athletics', alt: ['acrobatics'], dc: 11 },
               success: { text: '汤锅滚过去，三个巡兵单腿跳成一排。石奶奶心疼得直拍大腿。', dmgAll: '1d8', type: 'fire' },
-              fail: { text: '你一脚踹在锅上，锅纹丝没动，脚趾头肿了。', selfDmg: '1d4' },
+              fail: { text: '你一脚踹在锅上，锅纹丝没动，疼得你自己单腿跳了起来。', selfDmg: '1d4' },
             },
           ],
           beats: [{ when: 'foes 1', text: [{ speaker: '你', text: '往血衣上补刀的十二个！奥瑞克死了，只剩十一个！' }, { speaker: '朱林', text: '十一个？够我磨三天刀了。成交！' }], applyParty: { cond: 'emboldened', turns: 2 } }],
@@ -1220,7 +1220,7 @@ export const SCENES = {
     text: [
       '楼梯上整整齐齐摆着九双鞋。',
       '前面九个送饭的，一人一双。鞋还在，人没有下来过。',
-      '塔里关的是废太子埃利扎尔，先帝贾赫的大儿子。他打了一场大败仗，父亲给他扣上一张铁面具，焊死，锁进塔里，一锁四十多年。',
+      '塔里关的是废太子埃利扎尔，先帝贾赫的大儿子，下面还有弟弟贾埃雷尔，和一个养在西边的小妹妹杰西丝。他打了一场大败仗，父亲给他扣上一张铁面具，焊死，锁进塔里，一锁四十多年。',
       '梅瑟隆丢了掌刑的官帽，就把你送到这里来给疯子送饭。他说前面那几个，都挺好。',
       { if: 'party.zhulin', speaker: '朱林', text: '我赌这第十双鞋不是你的。我赌五文。' },
       { if: 'party.vani', speaker: '瓦妮', text: '没有血腥味。血在，人在，我就能验。什么都没有，我反倒心里发毛。' },
@@ -1283,7 +1283,7 @@ export const SCENES = {
         },
       },
       {
-        text: '脱了鞋，蹲下来问他：面具下面疼不疼？', if: "!(class in ['cleric','druid'])",
+        text: '{?race == \'centaur\':趴低身子|脱了鞋，蹲下来}问他：面具下面疼不疼？', if: "!(class in ['cleric','druid'])",
         check: { skill: 'medicine', alt: ['insight'], dc: 12, adv: 'is.small' }, effects: ['flag eliz_fed'],
         ok: {
           text: [
@@ -1306,9 +1306,9 @@ export const SCENES = {
         },
       },
       {
-        text: '脱了鞋坐下来，给他清面具下面的伤口', tag: '医者', if: "class in ['cleric','druid']", goto: 'a1_07b', effects: ['flag eliz_fed'],
+        text: '{?race == \'centaur\':趴低身子|脱了鞋坐下来}，给他清面具下面的伤口', tag: '医者', if: "class in ['cleric','druid']", goto: 'a1_07b', effects: ['flag eliz_fed'],
         result: [
-          '你什么也没问，脱了鞋，洗了手，坐在他够得着的地方。链子在你头顶上晃了半天，慢慢垂了下来。',
+          '你什么也没问，{?race == \'centaur\':放轻了蹄子|脱了鞋}，洗了手，坐在他够得着的地方。链子在你头顶上晃了半天，慢慢垂了下来。',
           '面具四周的肉早长到了铁上，你一点一点把脓洗干净，念着止疼的祷词。他像个孩子一样把头低下来，让你够得着后脑勺。',
           { speaker: '埃利扎尔', text: '不疼了。四十多年，不疼了。你别走。' },
           '楼梯上，有人拖着脚走了上来。他一把抓紧了你的手，怎么也不肯松。',

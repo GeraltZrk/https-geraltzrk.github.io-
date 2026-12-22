@@ -4,6 +4,7 @@ import { evaluate } from './expr.js';
 import { applyEffects } from './effects.js';
 import { makeGetter, partySheets, serialise, migrate, divineTitle } from './state.js';
 import * as Combat from './combat.js';
+import { fourLegs } from './body.js';
 
 const HISTORY_MAX = 25;
 const READ_SCENES = 12;   // for so many scenes the save remembers which paragraphs the player has read
@@ -45,7 +46,7 @@ export class Engine {
   }
 
   // ---- text -------------------------------------------------------------
-  interpolate(text) {
+  interpolate(text, who = {}) {
     const st = this.state;
     const pc = st.pc;
     const race = this.db.races[pc.race];
@@ -63,6 +64,7 @@ export class Engine {
       .replace(/\{nation\}/g, own(origin ? (origin.nationName || origin.name) : ''));
     // conditions from the inside out: they may hold a name, a pronoun or another condition
     for (let was = ''; s !== was && s.includes('{?');) { was = s; s = s.replace(/\{\?([^:{}]+):([^|{}]*)(?:\|([^{}]*))?\}/g, (m, cond, a, b) => (this.test(cond.trim()) ? a : (b || ''))); }
+    if (pc.race === 'centaur') s = fourLegs(s, who);
     return s;
   }
 
@@ -73,7 +75,8 @@ export class Engine {
       if (!p) continue;
       if (p.if !== undefined && !this.test(p.if)) continue;
       const texts = Array.isArray(p.text) ? p.text : [p.text];
-      for (const t of texts) out.push({ text: this.interpolate(t), speaker: p.speaker ? this.interpolate(p.speaker) : null, cls: p.cls || null });
+      const hero = p.speaker === '{pc}' || p.speaker === '你';
+      for (const t of texts) out.push({ text: this.interpolate(t, { hero }), speaker: p.speaker ? this.interpolate(p.speaker) : null, cls: p.cls || null });
     }
     return out;
   }
@@ -136,7 +139,7 @@ export class Engine {
     if (ch.cost && ch.cost.gold && st.gold < ch.cost.gold && !cheats.freeShop) disabled = `需要 ${ch.cost.gold} ${this.scenario.coin || '金币'}`;
     if (ch.cost && ch.cost.item && !(st.inv[ch.cost.item] > 0)) disabled = `需要 ${(this.db.items[ch.cost.item] || {}).name || ch.cost.item}`;
     if (cheats.unlockAll) disabled = null;
-    const out = { i, key, text: this.interpolate(ch.text), tag: ch.tag || null, disabled, seen: !!st.picked[key], hiddenByIf: ch.if !== undefined && !this.test(ch.if) };
+    const out = { i, key, text: this.interpolate(ch.text, { option: true }), tag: ch.tag || null, disabled, seen: !!st.picked[key], hiddenByIf: ch.if !== undefined && !this.test(ch.if) };
     if (ch.check) out.check = this.previewCheck(ch.check);
     if (ch.cost && ch.cost.gold) out.costText = `${ch.cost.gold} ${this.scenario.coin || '金币'}`;
     if (ch.combat) out.combat = true;

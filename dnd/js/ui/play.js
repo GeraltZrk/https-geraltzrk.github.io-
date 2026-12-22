@@ -230,6 +230,9 @@ function scrollToEvent(app) {
   else window.scrollTo({ top: 0 });
 }
 
+/** The after-story opens with this many cards, the others wait behind a button. */
+export const FIRST_CARDS = 8;
+
 function endingView(app, view) {
   const eng = app.engine;
   const st = eng.state;
@@ -241,11 +244,17 @@ function endingView(app, view) {
   for (const n of paragraphNodes(view.paragraphs)) body.appendChild(n);
   for (const n of paragraphNodes(ep.paragraphs)) body.appendChild(n);
   box.appendChild(body);
-  for (const s of ep.slides) {
+  const card = (s) => {
     const sl = h('div', { class: 'parch event-body slide' });
     if (s.title) sl.appendChild(h('h3', null, s.title));
     for (const n of paragraphNodes(s.paragraphs)) sl.appendChild(n);
-    box.appendChild(sl);
+    return sl;
+  };
+  const shown = ep.slides.length > FIRST_CARDS + 2 ? FIRST_CARDS : ep.slides.length;   // never fold away just one or two
+  for (const s of ep.slides.slice(0, shown)) box.appendChild(card(s));
+  if (shown < ep.slides.length) {
+    const more = button(`再看 ${ep.slides.length - shown} 张：别人后来怎么样了`, () => more.replaceWith(...ep.slides.slice(shown).map(card)), { class: 'block more-cards' });
+    box.appendChild(more);
   }
   const mins = Math.max(1, Math.round((Date.now() - (st.stats.startedAt || Date.now())) / 60000));
   box.appendChild(h('div', { class: 'stats-grid' },

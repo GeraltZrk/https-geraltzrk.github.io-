@@ -417,6 +417,38 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   }
 }
 
+// --- a fight lost and fought again on the spot gets easier, so that nobody is stuck before the last boss
+{
+  const enc = { title: '那条腿', enemies: [{ id: Object.keys(db.enemies)[0], hpMult: 50 }], rounds: 1, roundsOutcome: 'lose', win: { goto: 'z1' }, lose: { goto: 'z1' } };
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '打', combat: enc }] } } };
+  const st = newGame(db, scenario, { originId: 'lorent', character: wz }); st.cheats.god = true;
+  const e = new Engine(db, sc, st); e.enter('z1'); const hp = [];
+  for (let n = 0; n < 6; n++) {
+    e.choose(0); const c = e.state.combat; hp.push(Object.values(c.units).find((u) => u.side === 'enemy').maxHp);
+    assert.equal(c.log.some((l) => l.text.includes('上一场的伤')), n > 0, 'the log says so from the second time on');
+    for (let i = 0; i < 40 && !c.over; i++) { Combat.endTurn(e.ctx); Combat.runUntilPlayer(e.ctx, false); }
+    assert.equal(c.over, 'lose'); e.finishCombat(); if (e.state.phase === 'result') e.proceed();
+  }
+  const base = hp[0]; assert.ok(typeof db.enemies[Object.keys(db.enemies)[0]].hp !== 'number' || (Math.abs(hp[1] / base - 0.8) < 0.03 && Math.abs(hp[3] / base - 0.4) < 0.03 && hp[5] === hp[3]), `the foe keeps his wounds, but never below 40%: ${hp}`);
+  assert.ok(hp[3] < hp[0], `${hp}`);
+}
+
+// --- a task that begins in the middle is announced as new, one he never had does not fail aloud
+{
+  const sc = { ...scenario, quests: { q9: { title: '找井', stages: ['一', '二', '三'] }, q8: { title: '别的', stages: ['一'] } }, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '走', effects: ['quest q9 stage 2', 'quest q9 stage 3', 'quest q8 fail'], goto: 'z1' }] } } };
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz })); e.enter('z1'); e.choose(0);
+  const said = JSON.stringify([e.view(), e.state.view, e.state.lastNotes].map((x) => x || 0));
+  assert.ok(said.includes('新任务：找井') && said.includes('任务更新：找井') && !said.includes('别的'), said.slice(0, 600));
+}
+
+// --- a hero with four legs wears no boots, everybody else keeps his own
+{
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['他低头看你的靴子，又看看自己的靴子。', '有人拽了拽你的裤脚。你翻身上马。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的靴子也是。”', { speaker: '{pc}', text: '脱了你的鞋。' }], choices: [{ text: '把纸塞进靴子', goto: 'z1' }] } } };
+  const read = (race) => { const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: { ...wz, race, subrace: null } })); const v = e.enter('z1'); return [...v.paragraphs.map((p) => p.text), v.choices[0].text]; };
+  assert.deepEqual(read('centaur'), ['他低头看你的蹄铁，又看看自己的靴子。', '有人拽了拽你的尾巴。你撒开四蹄。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的蹄铁也是。”', '脱了你的鞋。', '把纸塞进鞍袋里']);
+  assert.deepEqual(read('human'), ['他低头看你的靴子，又看看自己的靴子。', '有人拽了拽你的裤脚。你翻身上马。', '你把那块肉吐在他靴子上。', '你说：“你的靴子真干净。”他说：“你的靴子也是。”', '脱了你的鞋。', '把纸塞进靴子']);
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

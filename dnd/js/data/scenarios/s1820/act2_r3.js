@@ -1779,7 +1779,7 @@ export const SCENES = {
       {
         text: '判她有罪：“罚你活着，把宫门亲手打开一次。”',
         if: '!flag.a2t_10_judged',
-        effects: ['flag a2t_10_judged', 'approval bura +2'],
+        effects: ['flag a2t_10_judged', 'flag bura_sentence', 'approval bura +2'],
         result: [
           { speaker: '布拉', text: '晚了十年。门里面没有人了。' },
           { speaker: '你', text: '这扇门关过三千人，往后还会有人想拿它关人。到那天，你去开。没开以前，不许死。' },

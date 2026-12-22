@@ -170,8 +170,8 @@ export function applyEffects(list, ctx) {
         const name = def ? def.title : id;
         if (args[1] === 'start') { if (!q.stage) { q.stage = 1; notes.push({ kind: 'quest', text: `新任务：${name}` }); } }
         else if (args[1] === 'done') { if (!q.done) { q.done = true; q.stage = Math.max(q.stage, 1); notes.push({ kind: 'quest', text: `任务完成：${name}` }); } }
-        else if (args[1] === 'fail') { if (!q.failed && !q.done) { q.failed = true; notes.push({ kind: 'bad', text: `任务失败：${name}` }); } }
-        else if (args[1] === 'stage') { const n = parseInt(args[2], 10) || 1; if (n > q.stage) { q.stage = n; notes.push({ kind: 'quest', text: `任务更新：${name}` }); } }
+        else if (args[1] === 'fail') { if (!q.failed && !q.done) { q.failed = true; if (q.stage) notes.push({ kind: 'bad', text: `任务失败：${name}` }); } }   // nobody hears of a task he never had
+        else if (args[1] === 'stage') { const n = parseInt(args[2], 10) || 1; if (n > q.stage) { notes.push({ kind: 'quest', text: `${q.stage ? '任务更新' : '新任务'}：${name}` }); q.stage = n; } }
         break;
       }
       case 'date': state.date = rest; break;

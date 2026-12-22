@@ -537,4 +537,4 @@ check('no screen is broader than the phone', !wide.length, wide.join(', '));
 await browser.close();
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log(failed ? `${failed} checks failed` : 'all checks passed');
-process.exitCode = failed ? 1 : 0;
+process.exit(failed ? 1 : 0);   // open connections would keep the process alive for half a minute

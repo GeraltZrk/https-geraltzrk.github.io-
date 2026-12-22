@@ -226,8 +226,7 @@ export const META = {
       origins: ['convert'],
     },
   ],
-  // 没有半人马：故事里要穿靴子、钻车底、爬泔水洞
-  races: ['human', 'elf', 'half_elf', 'dwarf', 'halfling', 'gnome', 'half_orc', 'orc', 'goblin', 'hobgoblin', 'kobold', 'gnoll', 'harpy', 'ogre', 'harimari', 'lizardfolk', 'ruinborn', 'mechanim'],
+  races: ['human', 'elf', 'half_elf', 'dwarf', 'halfling', 'gnome', 'half_orc', 'orc', 'goblin', 'hobgoblin', 'kobold', 'gnoll', 'centaur', 'harpy', 'ogre', 'harimari', 'lizardfolk', 'ruinborn', 'mechanim'],
   companions: {
     layena: {
       id: 'layena',
@@ -1199,9 +1198,9 @@ export const META = {
       '名册一直在你手里。晚上睡不着的时候，你翻开来随便念一个名字，外面不知道哪家院子里就有人不耐烦地喊一声：“到！睡了！”',
     ], art: 'ev_undead_army', divine: true },
     one_missing: { title: '少了一根', subtitle: '你把骨头卖了，从此每个新使者都要先问你开不开口', text: [
-      '那六封保你命的信，有两封让收信的人弄丢了，一封让老鼠啃了。你没有告诉任何人。三任使者都为这六封信睡不好觉，其实有好几年，外面总共只剩三封。',
+      '那六封保你命的信早就烧光了，你后来一封都没有再写。三任使者都为第七封信睡不好觉，派人找遍了全国。其实从来就没有第七封。',
       '贾德帝国的税吏来过一次。他看见你家院门上钉着使者亲笔写的条子，“此户不必打扰”，把迈进来的脚又缩了回去。他后来跟人说，那院子里只有一个晒太阳的闲人，和一只很凶的羊。',
-      { if: "origin == 'book'", text: '你拿出半车金子，把父亲达里安抄的那本经书印了一万本，一个字都没有改。抄经院派人来问，这是谁准的。你把六个信封往桌上一放，来的人低头翻了两页，说印得真清楚。' },
+      { if: "origin == 'book'", text: '你拿出半车金子，把父亲达里安抄的那本经书印了一万本，一个字都没有改。抄经院派人来问，这是谁准的。你往椅背上一靠，问他想不想听听先知是怎么死的。来的人低头翻了两页，说印得真清楚。' },
       { if: "origin == 'clerk'", text: '苏尼塔跟你住在一起。她每天早上端一碗粥上山，放在塞利姆坟前，回来的时候碗是空的。你知道是羊喝的，她也知道是羊喝的。你们谁都没有说破过。' },
       { if: "origin == 'convert'", text: '黛瓦拿她多要来的那一车金子，给村里每个拔过牙的人都镶了一口金牙。后来征兵的又来了，两百口人站成一排冲他笑，晃得他睁不开眼睛。' },
       '塞利姆的忌日你从不见客。有一年第五任使者亲自来了，在门外等到太阳下山，等你在坟前掷完骰子才敢敲门。他问你手气怎么样。你说，又输了。',
@@ -1581,7 +1580,7 @@ export const META = {
       if: 'flag.fin_one_missing',
       title: '三车金子',
       text: [
-        '那三车金子，一车花在了自己家，一车送给了前面五个被灭口的圣骨看守的家里。还有一车埋在院子里，你后来忘了埋在哪棵树下面。圣羊刨出来过一块，含在嘴里走了三个村子，谁都没有抢着。',
+        '那三车金子，一车盖了学堂。{?flag.away_gold:剩下两车给了来杀你的那个刺客。他拿去开了一家赌坊，掷来掷去输给了自己的客人，又回来找你借钱。|一车送给了前面六个被灭口的圣骨看守的家里。还有一车埋在院子里，你后来忘了埋在哪棵树下面。圣羊刨出来过一块，含在嘴里走了三个村子，谁都没有抢着。}',
       ],
     },
     {
@@ -1600,27 +1599,28 @@ export const META = {
     },
     {
       if: 'flag.fin_one_missing',
-      title: '院门口的狗洞',
+      title: '走门',
       text: [
-        '当年没有动手、替你研了墨的那个刺客，后来辞了差事，在你家隔壁种菜。每次有新来的刺客翻墙，他就隔着篱笆喊：“走门！墙上有刺！”喊完回头问你，今天那几个信封晒了没有。',
+        '来杀你的那个刺客后来辞了差事，在你家隔壁种菜。每次有新来的刺客翻墙，他就隔着篱笆喊：“走门！墙上有刺！”喊完回头问你，今晚掷不掷骰子。',
       ],
     },
+    // 以下各张不属于哪一条路线，排在路线卡片后面。每局连路线卡片一共不超过 14 张：改条件以前先跑 card_count
     {
-      if: "origin == 'book'",
+      if: "origin == 'book' && !flag.bully_paid",
       title: '一个铜子喊一遍',
       text: [
         '校尉泽隆达尔当年罚你每天喊十遍“我爹是渎神贼”。你站着喊的那片操场，后来盖了一家经书铺子。你进去买书，掌柜认出了你，不肯收钱。你在柜台上放下十个铜子，朝门外喊了十遍你父亲的名字。街上的人都停下来看，你喊得很高兴。',
       ],
     },
     {
-      if: "origin == 'clerk'",
+      if: "origin == 'clerk' && !flag.bully_paid",
       title: '认手的徒弟',
       text: [
         '你把认掌印的本事教给了一个徒弟。出师那天他蒙着眼睛摸了一百个人的手，全认对了。摸到你的，他说这个人脖子上戴过铁圈。你问他怎么摸出来的，他说：“没摸出来。师父一紧张就去挠脖子，我听见了。”',
       ],
     },
     {
-      if: "origin == 'convert'",
+      if: "origin == 'convert' && !flag.bully_paid",
       title: '喊饿',
       text: [
         '太阳在肚子里喊疼，祖母黛瓦教的那支歌，全天下的人都是这么唱的。只有你们自己家吃饭的时候唱“喊饿”。这是黛瓦准许的，她说，外面不许错，在家里可以错。',
@@ -1638,42 +1638,44 @@ export const META = {
       ],
     },
     {
-      title: '阿莉亚斯拉和苹果',
+      title: '拉津的名字',
       text: [
-        { if: 'flag.fin_one_missing', text: '真先知的女儿阿莉亚斯拉来敲过你的门。她问，她爹少的那根手指，你卖给谁了，卖了多少。你说，贾希德，三车金子。她坐在你家门槛上笑了一阵，又哭了一阵，说：“他活着的时候，连买弓弦都嫌贵。”' },
-        { if: '!flag.fin_one_missing && flag.ari_dead && !(flag.rw_won || flag.gd_won)', text: '阿莉亚斯拉坟前每年都会多出一个苹果，上面扎着一支箭，正中间，扎得很准。你问遍了附近的孩子，没有一个承认。你也没有再问，她要是活着，肯定会嫌箭头钝。' },
-        { if: '!flag.fin_one_missing && (!flag.ari_dead || (flag.rw_won || flag.gd_won))', text: '阿莉亚斯拉老了以后，记性不好，常常把学射箭的孩子叫错名字，张口就是阿瓦琳。阿瓦琳是她死得早的姐姐。她爹活着的时候总把她也叫成阿瓦琳，她气了半辈子，结果自己老了也一样。她每叫错一次，就赔那个孩子一个苹果，有的孩子一天能吃三个。' },
+        { if: 'flag.lajin_dead && !flag.gd_d_won', text: '拉津一辈子写得最好的字，就是自己的名字。你走了半个月，去教他娘认那两个字。她学得很快，第二天就写在了家里的面缸上，写完退后两步看了看，问你：“他写得有没有我好？”你说，没有。' },
+        { if: '!flag.lajin_dead || flag.gd_d_won', text: '小兵拉津把自己的名字写遍了一整条街，墙上，门上，水缸上都有。街坊拿石灰刷了三次，后来嫌麻烦，管那条街叫拉津街。他老了以后有个孩子问他，你怎么跟这条街同名？' },
+        { if: 'flag.d_vanguard', text: '攻城那年，你把四千前锋从浇满油的院子里领了出来。他们的孙子打架，输了就喊：“我爷爷是{pc}带出来的！”对面那个也喊：“我爷爷也是！”喊完两个人都不好意思再打。' },
+        { if: 'flag.vanguard_saved && !flag.d_vanguard', text: '山剌山口那条沟，你把填沟的人从箭雨里救了回来。后来每年四月，都有一群老头扛着空土袋来你家喝酒，喝完再扛回去。走在最后的是头上顶锅的厨子巴卢，锅里装着你家的剩菜。' },
       ],
     },
     {
-      if: 'flag.fin_high_noon || flag.fin_till_dawn || flag.fin_who_ate_whom || flag.fin_never_woke || flag.fin_one_missing',
-      title: '贾希德',
+      if: '(!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && (flag.named_kamala || flag.named_jahid || flag.named_prophet || flag.named_claw || flag.named_none) || (flag.groom_drawing || (flag.groom_dead && !flag.gd_d_won))) && (!flag.fin_never_woke || !flag.gd_night || flag.crossed)',
+      title: '王宫那一夜',
       text: [
-        { if: 'flag.fin_high_noon', text: '贾希德老得走不动了，就坐在家门口，跟每个过路的人讲他哪里疼，膝盖，腰，两颗牙。有人劝他去看大夫。他说不看，这些都是他等了一百多年才等到的。' },
-        { if: 'flag.fin_till_dawn', text: '贾希德送给你的那匹马活了很多年。它不怕火，不怕鼓，只怕弄疼小孩。孩子一靠近，它就自己跪下来，等他们爬稳了才肯站起来。' },
-        { if: 'flag.fin_who_ate_whom && flag.kalesh_bound', text: '埃兰多长出第一根白头发那天，贾希德敲着锅跑遍了全村。过了半个月他自己也长了一根，不许任何人拔，睡觉都拿布包着头。那年他一百三十岁，第一次有人喊他老头，他请那个人喝了三天酒。' },
-        { if: 'flag.fin_who_ate_whom && !flag.kalesh_bound', text: '每年涨水，浅滩那三千零一根刻着名字的木桩都要冲走几根，两岸的人谁捞着了谁送回来。刻着贾希德的那根最矮，从来没有丢过。过河的孩子胆小，都先抱住它。' },
-        { if: 'flag.fin_never_woke', text: '贾希德一百多年下过的军令装了四箱。你让人把里面杀过的人名抄出来，给每一家送了信。箱子最下面压着一张小孩画的画，一顶帐篷，门朝东，门口站着四个人。这一张你让人送去了明见山，他家的帐篷当年就搭在那里。' },
-        { if: 'flag.fin_one_missing', text: '贾希德来给塞利姆的坟添过土，掷了一把骰子，输了就走了。先知死的那年，他没有来，来的是个小兵，送来一件九岁孩子穿的皮甲。小兵说，统帅交代的，这个不算在账上。你把它盖在了坟头。' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_kamala', text: '王后吉拉临死前问是谁让你端的酒，你说了迦摩罗。她当时就在殿上，听得清清楚楚。很多年以后你才当面跟她赔不是，她气你拖了这么久，三天没有理你，第四天端来一碗药，当着你的面自己先喝了一口：“看清楚。现在喝。”' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_jahid && (flag.rw_won || flag.gd_won)', text: '王后吉拉临死前问是谁让你端的酒，你说了贾希德。后来全天下都知道是阇耶僧下的毒。你去跟贾希德认错，他想了想，说：“我背的账那么多，就这一条不是我的，你还给我划了？”' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_jahid && !(flag.rw_won || flag.gd_won)', text: '王后吉拉临死前问是谁让你端的酒，你说了贾希德。罗阇的戏台上，端毒酒的一直是个蒙面的军团统帅。演他的人下了台要赶紧洗脸，慢一步就要挨菜叶子。' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_prophet', text: '王后吉拉临死前问是谁让你端的酒，你说了先知。这句话传得很远，传到一个乡下老太太那里。她听完放下针线说：“先知都怕她？那她一定很厉害。”她给刚出生的孙女起名叫吉拉。' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_claw', text: '王后吉拉临死前问是谁让你端的酒，你说了血爪家，你说对了。每年她的忌日，毗罗阇都往你家门口放一只干净的银杯子，放下就走。你家的柜子早就摆不下了。' },
+        { if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && flag.named_none', text: '王后吉拉临死前问是谁让你端的酒，你没有说出名字。她娘家的人每年来问你一次，你每年都把那一夜从头讲一遍。后来来的是她的侄孙女，问完不走，要听你讲王后是怎么骂人的。' },
+        { if: 'flag.groom_dead && !flag.gd_d_won', text: '哑巴马夫阿班死在王宫屋顶上。你给他立的碑上没有字，刻着六双靴子，那是他埋过的六个人，他自己不识字。后来常有哑巴孩子去那里坐着，拿手指在地上画，画得飞快，一群人笑成一团。' },
+        { if: 'flag.groom_drawing && (!flag.groom_dead || flag.gd_d_won)', text: '哑巴马夫阿班画了一本书，全是图，没有一个字，人人看得懂。最后一页画着六双空靴子，旁边还有第七双，靴子里站着你，正在啃一个饼。' },
       ],
     },
     {
-      if: 'flag.fin_all_peoples || flag.fin_place_names || flag.fin_never_woke',
-      title: '阇耶僧的水',
+      if: '!flag.fin_never_woke && (flag.a1_18_blame || flag.dike_cut || flag.widow_light || (flag.whistle && !flag.gd_d_won) || flag.crossed || flag.teacher_light || (flag.theladi_word || flag.camels_sixty) || flag.carpenter_alive)',
+      title: '找上门来的人',
       text: [
-        { if: 'flag.fin_all_peoples', text: '毒死王后的阇耶僧关在雄流城，一日三餐有人送，他一口都不敢吃。饿到第四天，毗罗阇坐到牢门口，把叔父的饭先吃了一口，再推回去。叔侄俩隔着铁栏杆，这样吃了九年的饭。' },
-        { if: 'flag.fin_place_names', text: '审阇耶僧那天，毗罗阇端上来两杯水，让他先挑。他挑了一个时辰，渴得直舔嘴唇，一杯都没敢碰，把怎么毒死王后的全招了。招完，毗罗阇把两杯都喝了。都是清水。' },
-        { if: 'flag.fin_never_woke', text: '阇耶僧毒死过王后，又从背后放箭射过国王，帝国没有一座城敢留他过夜。他带着自己的水壶、自己的碗走了三年，最后死在一个渡口。摆渡的说，这人很怪，掉进河里都不肯张嘴喝水。' },
-      ],
-    },
-    {
-      if: 'flag.asked_pain',
-      title: '她问起过你',
-      text: [
-        { if: 'flag.fin_closed_eyes', text: '你问过卡蕾什塔拉尔疼不疼。她走了很多年以后，你摔断了腿，夜里疼得睡不着。窗户自己开了，一阵热风裹住你那条腿，一直吹到天亮。第二天满床都是沙子，迦摩罗骂了你一顿。' },
-        { if: 'flag.kalesh_bound', text: '你问过卡蕾什塔拉尔疼不疼。这件事她从来不提。可是你每次咳嗽，灶上就会多出一碗姜汤，咸的，她一直分不清糖和盐。你每次都喝完了。' },
-        { if: '(flag.rw_won || flag.gd_won) && !flag.kalesh_bound', text: '你问过卡蕾什塔拉尔疼不疼。有一年起了大沙暴，绕着你家的房子转了一圈，一粒沙都没有进屋。风停了，门口的沙地上写着三个字：还疼吗。这次是她问你。' },
-        { if: '!(flag.rw_won || flag.gd_won) && !flag.fin_closed_eyes', text: '你问过卡蕾什塔拉尔疼不疼。很多年以后，有个骆驼商在沙漠里迷了路，一个女人的声音给他指了方向，条件是替她捎句话给你：“不疼了。别老惦记，烦人。”' },
+        { if: 'flag.a1_18_blame', text: '毗罗阇那两个小堂侄长大以后，提着刀找上你家。当年你当着他们的娘认下了他们哥哥的命。{?flag.a1_18_cut_rope:你没有躲，两把刀举了半天，没有落下来。|毗罗阇把他们拦在门口，说你是替他认的，要砍砍他。}最后他们把刀放下，在你家门环上系了一截红绳，跟哥哥刀柄上的那根一样。' },
+        { if: '!flag.a1_18_blame && flag.dike_cut', text: '你掘开大堤救火那天，淹了三个村的麦子。你说过要赔，一年一年赔了九年。第十年村里派人把麦子退了回来，还多添了一袋新磨的面，说够了，再赔就是看不起他们。' },
+        { if: '!flag.a1_18_blame && !flag.dike_cut && flag.widow_light', text: '儿子让军团的马踩死的那个寡妇，后来养大了七个没有爹娘的孩子，有精灵，有虎人，有豺狼人，全叫阿豆。她站在门口喊一声“阿豆吃饭”，七个一起跑回来，差点把门框挤掉。' },
+        { if: '!flag.a1_18_blame && !flag.dike_cut && !flag.widow_light && flag.whistle && !flag.gd_d_won', text: '山剌山口的守关老将临死摘下哨子，塞给了你。那只哨子后来挂在你家门上，来了客人就吹一声。有一天来了个讨水的老兵，听见哨声，水碗掉在了地上，人站得笔直。他在山口守过三天。你留他住了一个冬天。' },
+        { if: 'flag.crossed && flag.rt_paid', text: '你换过两次边，两边都有人骂你叛徒，两边也都有人夜里往你家门口放菜，放下就跑，菜上的泥都没洗。有一天晚上两拨人撞上了，吵了几句，蹲在你家门口把菜一起择了。' },
+        { if: 'flag.crossed && !flag.rt_paid', text: '罗耶瓦沙帕尔破城的那一夜，你能讲两遍，一遍站在城墙上面，一遍站在城墙下面。茶馆里总有人拍桌子问你，到底算哪边的。你说：“先上菜。上完菜我算你这边的。”' },
+        { if: '!flag.crossed && flag.teacher_light && (!flag.fin_till_dawn && !flag.fin_who_ate_whom && !flag.fin_unmasked)', text: '帕西拉加那位不信先知的老塾师，每天早上来营门口骂半个时辰，骂了很多年。有一天他没有来，全营的人都不自在。' },
+        { if: '!flag.crossed && flag.teacher_light && (flag.fin_till_dawn || flag.fin_who_ate_whom || flag.fin_unmasked)', text: '帕西拉加那位不信先知的老塾师，每天早上来营门口骂半个时辰。你投了罗阇，他也过了河，在你家门口接着骂，骂了很多年。有一天他没有来，满街的人都不自在。' },
+        { if: '!flag.crossed && flag.teacher_light', text: '你提着药找上门去，他躺在床上，哑着嗓子说：“今天你替我骂。”你站在他床前骂足了半个时辰。' },
+        { if: '!flag.crossed && !flag.teacher_light && (flag.theladi_word || flag.camels_sixty) && flag.camels_sixty', text: '骆驼商瑟拉迪逢人就说，拿六十头骆驼买你闭嘴，是她这辈子做过最亏的买卖。说的时候她一直在笑。每年你过生日，她还是会牵一头来，说是当年少算的。' },
+        { if: '!flag.crossed && !flag.teacher_light && (flag.theladi_word || flag.camels_sixty) && !flag.camels_sixty', text: '你答应过替骆驼商瑟拉迪家说一句好话，她记了一辈子。她每年寄一张账单来，利息按骆驼算，已经算到第四百头了。账单最下面总要写一句，有空来吃饭。' },
+        { if: '!flag.crossed && !flag.teacher_light && !(flag.theladi_word || flag.camels_sixty) && flag.carpenter_alive', text: '填沟的时候走在你左边的那个木匠，到老都欠着三十个金币，先是欠东家，后来欠你。他打了一张桌子来抵利息，四条腿不一样长。你把他的欠条叠起来垫在桌脚下面，正好。' },
       ],
     },
     {
@@ -1685,14 +1687,7 @@ export const META = {
       ],
     },
     {
-      title: '迦摩罗的药碗',
-      text: [
-        { if: 'flag.kamala_left && !party.kamala && !(flag.rw_won || flag.gd_won)', text: '在破庙里替你挡过搜兵的女医迦摩罗，很多年都没有消息。后来有个药商从南边带来一只碗，碗底刻着字，写清楚碗里是什么药。那是她的字。你买下那只碗，又跟药商问清楚了路。' },
-        { if: '!(flag.kamala_left && !party.kamala && !(flag.rw_won || flag.gd_won))', text: '迦摩罗药铺里的碗，碗底都刻着字，写清楚里面是什么药，因为有人死在一杯没写清楚的酒上。有个病人嫌字太小，看不见。她说：“看不见就是眼睛也有病。坐下，一起治。”' },
-      ],
-    },
-    {
-      if: 'flag.gd_d_won || flag.sahrek_dead || !flag.heir_sahrek',
+      if: '!(flag.fin_all_peoples || flag.fin_who_ate_whom || flag.fin_never_woke) && (flag.gd_d_won || flag.sahrek_dead || !flag.heir_sahrek)',
       title: '沙雷克的学堂',
       text: [
         { if: 'flag.gd_d_won', text: '塞利姆去了沙雷克的学堂，坐在第一排，一句话不说，看着捂死过自己的人讲完一整堂课。下课以后，沙雷克把两只爪子伸了过去。塞利姆拿起戒尺，打了三下，然后跟他借了一本识字的书。' },
@@ -1703,104 +1698,15 @@ export const META = {
       ],
     },
     {
-      title: '毗罗阇的圣物',
+      if: '(flag.fin_high_noon || flag.fin_till_dawn || flag.fin_who_ate_whom || flag.fin_one_missing) || (flag.fin_never_woke && !(is.immortal || is.god))',
+      title: '贾希德',
       text: [
-        '毗罗阇那根被狗啃过的羊骨头有一年不见了。他带着全家翻了三天，屋顶都揭了。最后在圣羊的草料里找着了，上面又多了两排牙印。他捧着看了半天，一脸严肃：“更灵了。”',
-        { if: 'flag.a1_18_blame', text: '他那两个小堂侄长大以后，提着刀找上你家。当年你当着他们的娘认下了他们哥哥的命。{?flag.a1_18_cut_rope:你没有躲，两把刀举了半天，没有落下来。|毗罗阇把他们拦在门口，说你是替他认的，要砍砍他。}最后他们把刀放下，在你家门环上系了一截红绳，跟哥哥刀柄上的那根一样。' },
-      ],
-    },
-    {
-      title: '拉津的名字',
-      text: [
-        { if: 'flag.lajin_dead && !flag.gd_d_won', text: '拉津一辈子写得最好的字，就是自己的名字。你走了半个月，去教他娘认那两个字。她学得很快，第二天就写在了家里的面缸上，写完退后两步看了看，问你：“他写得有没有我好？”你说，没有。' },
-        { if: '!flag.lajin_dead || flag.gd_d_won', text: '小兵拉津把自己的名字写遍了一整条街，墙上，门上，水缸上都有。街坊拿石灰刷了三次，后来嫌麻烦，管那条街叫拉津街。他老了以后有个孩子问他，你怎么跟这条街同名？' },
-      ],
-    },
-    {
-      if: 'flag.groom_drawing || (flag.groom_dead && !flag.gd_d_won)',
-      title: '哑巴马夫阿班',
-      text: [
-        { if: 'flag.groom_dead && !flag.gd_d_won', text: '哑巴马夫阿班死在王宫屋顶上。你给他立的碑上没有字，刻着六双靴子，那是他埋过的六个人，他自己不识字。后来常有哑巴孩子去那里坐着，拿手指在地上画，画得飞快，一群人笑成一团。' },
-        { if: 'flag.groom_drawing && (!flag.groom_dead || flag.gd_d_won)', text: '哑巴马夫阿班画了一本书，全是图，没有一个字，人人看得懂。最后一页画着六双空靴子，旁边还有第七双，靴子里站着你，正在啃一个饼。' },
-      ],
-    },
-    {
-      if: '!flag.queen_saved && !flag.gd_h_won && !flag.gd_d_won && (flag.named_kamala || flag.named_jahid || flag.named_prophet || flag.named_claw || flag.named_none)',
-      title: '你端的那杯酒',
-      text: [
-        { if: 'flag.named_kamala', text: '王后吉拉临死前问是谁让你端的酒，你说了迦摩罗。她当时就在殿上，听得清清楚楚。很多年以后你才当面跟她赔不是，她气你拖了这么久，三天没有理你，第四天端来一碗药，当着你的面自己先喝了一口：“看清楚。现在喝。”' },
-        { if: 'flag.named_jahid && (flag.rw_won || flag.gd_won)', text: '王后吉拉临死前问是谁让你端的酒，你说了贾希德。后来全天下都知道是阇耶僧下的毒。你去跟贾希德认错，他想了想，说：“我背的账那么多，就这一条不是我的，你还给我划了？”' },
-        { if: 'flag.named_jahid && !(flag.rw_won || flag.gd_won)', text: '王后吉拉临死前问是谁让你端的酒，你说了贾希德。罗阇的戏台上，端毒酒的一直是个蒙面的军团统帅。演他的人下了台要赶紧洗脸，慢一步就要挨菜叶子。' },
-        { if: 'flag.named_prophet', text: '王后吉拉临死前问是谁让你端的酒，你说了先知。这句话传得很远，传到一个乡下老太太那里。她听完放下针线说：“先知都怕她？那她一定很厉害。”她给刚出生的孙女起名叫吉拉。' },
-        { if: 'flag.named_claw', text: '王后吉拉临死前问是谁让你端的酒，你说了血爪家，你说对了。每年她的忌日，毗罗阇都往你家门口放一只干净的银杯子，放下就走。你家的柜子早就摆不下了。' },
-        { if: 'flag.named_none', text: '王后吉拉临死前问是谁让你端的酒，你没有说出名字。她娘家的人每年来问你一次，你每年都把那一夜从头讲一遍。后来来的是她的侄孙女，问完不走，要听你讲王后是怎么骂人的。' },
-      ],
-    },
-    {
-      if: 'flag.vanguard_saved || flag.d_vanguard',
-      title: '你带回来的兵',
-      text: [
-        { if: 'flag.d_vanguard', text: '攻城那年，你把四千前锋从浇满油的院子里领了出来。他们的孙子打架，输了就喊：“我爷爷是{pc}带出来的！”对面那个也喊：“我爷爷也是！”喊完两个人都不好意思再打。' },
-        { if: '!flag.d_vanguard', text: '山剌山口那条沟，你把填沟的人从箭雨里救了回来。后来每年四月，都有一群老头扛着空土袋来你家喝酒，喝完再扛回去。走在最后的是头上顶锅的厨子巴卢，锅里装着你家的剩菜。' },
-      ],
-    },
-    {
-      if: 'flag.carpenter_alive',
-      title: '三十个金币',
-      text: [
-        '填沟的时候走在你左边的那个木匠，到老都欠着三十个金币，先是欠东家，后来欠你。他打了一张桌子来抵利息，四条腿不一样长。你把他的欠条叠起来垫在桌脚下面，正好。',
-      ],
-    },
-    {
-      if: 'flag.widow_light',
-      title: '阿豆',
-      text: [
-        '儿子让军团的马踩死的那个寡妇，后来养大了七个没有爹娘的孩子，有精灵，有虎人，有豺狼人，全叫阿豆。她站在门口喊一声“阿豆吃饭”，七个一起跑回来，差点把门框挤掉。',
-      ],
-    },
-    {
-      if: 'flag.teacher_light',
-      title: '半个时辰',
-      text: [
-        { if: '!flag.fin_till_dawn && !flag.fin_who_ate_whom && !flag.fin_unmasked', text: '帕西拉加那位不信先知的老塾师，每天早上来营门口骂半个时辰，骂了很多年。有一天他没有来，全营的人都不自在。' },
-        { if: 'flag.fin_till_dawn || flag.fin_who_ate_whom || flag.fin_unmasked', text: '帕西拉加那位不信先知的老塾师，每天早上来营门口骂半个时辰。你投了罗阇，他也过了河，在你家门口接着骂，骂了很多年。有一天他没有来，满街的人都不自在。' },
-        '你提着药找上门去，他躺在床上，哑着嗓子说：“今天你替我骂。”你站在他床前骂足了半个时辰。',
-      ],
-    },
-    {
-      if: 'flag.dike_cut',
-      title: '赔麦子',
-      text: [
-        '你掘开大堤救火那天，淹了三个村的麦子。你说过要赔，一年一年赔了九年。第十年村里派人把麦子退了回来，还多添了一袋新磨的面，说够了，再赔就是看不起他们。',
-      ],
-    },
-    {
-      if: 'flag.whistle && !flag.gd_d_won',
-      title: '守关老将的哨子',
-      text: [
-        '山剌山口的守关老将临死摘下哨子，塞给了你。那只哨子后来挂在你家门上，来了客人就吹一声。有一天来了个讨水的老兵，听见哨声，水碗掉在了地上，人站得笔直。他在山口守过三天。你留他住了一个冬天。',
-      ],
-    },
-    {
-      if: 'flag.theladi_word || flag.camels_sixty',
-      title: '六十头骆驼',
-      text: [
-        { if: 'flag.camels_sixty', text: '骆驼商瑟拉迪逢人就说，拿六十头骆驼买你闭嘴，是她这辈子做过最亏的买卖。说的时候她一直在笑。每年你过生日，她还是会牵一头来，说是当年少算的。' },
-        { if: '!flag.camels_sixty', text: '你答应过替骆驼商瑟拉迪家说一句好话，她记了一辈子。她每年寄一张账单来，利息按骆驼算，已经算到第四百头了。账单最下面总要写一句，有空来吃饭。' },
-      ],
-    },
-    {
-      if: 'flag.rt_paid && flag.crossed',
-      title: '换过门庭的人',
-      text: [
-        '你换过两次边，两边都有人骂你叛徒，两边也都有人夜里往你家门口放菜，放下就跑，菜上的泥都没洗。有一天晚上两拨人撞上了，吵了几句，蹲在你家门口把菜一起择了。',
-      ],
-    },
-    {
-      if: 'flag.crossed',
-      title: '两边都待过',
-      text: [
-        '罗耶瓦沙帕尔破城的那一夜，你能讲两遍，一遍站在城墙上面，一遍站在城墙下面。茶馆里总有人拍桌子问你，到底算哪边的。你说：“先上菜。上完菜我算你这边的。”',
+        { if: 'flag.fin_high_noon', text: '贾希德老得走不动了，就坐在家门口，跟每个过路的人讲他哪里疼，膝盖，腰，两颗牙。有人劝他去看大夫。他说不看，这些都是他等了一百多年才等到的。' },
+        { if: 'flag.fin_till_dawn', text: '贾希德送给你的那匹马活了很多年。它不怕火，不怕鼓，只怕弄疼小孩。孩子一靠近，它就自己跪下来，等他们爬稳了才肯站起来。' },
+        { if: 'flag.fin_who_ate_whom && flag.kalesh_bound', text: '埃兰多长出第一根白头发那天，贾希德敲着锅跑遍了全村。过了半个月他自己也长了一根，不许任何人拔，睡觉都拿布包着头。那年他一百三十岁，第一次有人喊他老头，他请那个人喝了三天酒。' },
+        { if: 'flag.fin_who_ate_whom && !flag.kalesh_bound', text: '每年涨水，浅滩那三千零一根刻着名字的木桩都要冲走几根，两岸的人谁捞着了谁送回来。刻着贾希德的那根最矮，从来没有丢过。过河的孩子胆小，都先抱住它。' },
+        { if: 'flag.fin_never_woke', text: '贾希德一百多年下过的军令装了四箱。你让人把里面杀过的人名抄出来，给每一家送了信。箱子最下面压着一张小孩画的画，一顶帐篷，门朝东，门口站着四个人。这一张你让人送去了明见山，他家的帐篷当年就搭在那里。' },
+        { if: 'flag.fin_one_missing', text: '贾希德来给塞利姆的坟添过土，掷了一把骰子，输了就走了。先知死的那年，他没有来，来的是个小兵，送来一件九岁孩子穿的皮甲。小兵说，统帅交代的，这个不算在账上。你把它盖在了坟头。' },
       ],
     },
     {
@@ -1818,10 +1724,52 @@ export const META = {
       ],
     },
     {
+      if: 'flag.asked_pain && !flag.fin_never_woke && !(is.immortal || is.god)',
+      title: '她问起过你',
+      text: [
+        { if: 'flag.fin_closed_eyes', text: '你问过卡蕾什塔拉尔疼不疼。她走了很多年以后，你摔断了腿，夜里疼得睡不着。窗户自己开了，一阵热风裹住你那条腿，一直吹到天亮。第二天满床都是沙子，迦摩罗骂了你一顿。' },
+        { if: 'flag.kalesh_bound', text: '你问过卡蕾什塔拉尔疼不疼。这件事她从来不提。可是你每次咳嗽，灶上就会多出一碗姜汤，咸的，她一直分不清糖和盐。你每次都喝完了。' },
+        { if: '(flag.rw_won || flag.gd_won) && !flag.kalesh_bound', text: '你问过卡蕾什塔拉尔疼不疼。有一年起了大沙暴，绕着你家的房子转了一圈，一粒沙都没有进屋。风停了，门口的沙地上写着三个字：还疼吗。这次是她问你。' },
+        { if: '!(flag.rw_won || flag.gd_won) && !flag.fin_closed_eyes', text: '你问过卡蕾什塔拉尔疼不疼。很多年以后，有个骆驼商在沙漠里迷了路，一个女人的声音给他指了方向，条件是替她捎句话给你：“不疼了。别老惦记，烦人。”' },
+      ],
+    },
+    {
+      if: '!flag.asked_pain && !flag.fin_never_woke && !(is.immortal || is.god)',
+      title: '迦摩罗的药碗',
+      text: [
+        { if: 'flag.kamala_left && !party.kamala && !(flag.rw_won || flag.gd_won)', text: '在破庙里替你挡过搜兵的女医迦摩罗，很多年都没有消息。后来有个药商从南边带来一只碗，碗底刻着字，写清楚碗里是什么药。那是她的字。你买下那只碗，又跟药商问清楚了路。' },
+        { if: '!(flag.kamala_left && !party.kamala && !(flag.rw_won || flag.gd_won))', text: '迦摩罗药铺里的碗，碗底都刻着字，写清楚里面是什么药，因为有人死在一杯没写清楚的酒上。有个病人嫌字太小，看不见。她说：“看不见就是眼睛也有病。坐下，一起治。”' },
+      ],
+    },
+    {
+      if: 'flag.fin_closed_eyes || flag.fin_till_dawn || flag.fin_fall_in',
+      title: '毗罗阇的圣物',
+      text: [
+        '毗罗阇那根被狗啃过的羊骨头有一年不见了。他带着全家翻了三天，屋顶都揭了。最后在圣羊的草料里找着了，上面又多了两排牙印。他捧着看了半天，一脸严肃：“更灵了。”',
+      ],
+    },
+    {
+      if: 'flag.fin_all_peoples || flag.fin_place_names',
+      title: '阇耶僧的水',
+      text: [
+        { if: 'flag.fin_all_peoples', text: '毒死王后的阇耶僧关在雄流城，一日三餐有人送，他一口都不敢吃。饿到第四天，毗罗阇坐到牢门口，把叔父的饭先吃了一口，再推回去。叔侄俩隔着铁栏杆，这样吃了九年的饭。' },
+        { if: 'flag.fin_place_names', text: '审阇耶僧那天，毗罗阇端上来两杯水，让他先挑。他挑了一个时辰，渴得直舔嘴唇，一杯都没敢碰，把怎么毒死王后的全招了。招完，毗罗阇把两杯都喝了。都是清水。' },
+      ],
+    },
+    {
+      if: 'flag.fin_closed_eyes || flag.fin_unmasked || flag.fin_one_missing',
+      title: '阿莉亚斯拉和苹果',
+      text: [
+        { if: 'flag.fin_one_missing', text: '真先知的女儿阿莉亚斯拉来敲过你的门。她问，她爹少的那根手指，你卖给谁了，卖了多少。你说，贾希德，三车金子。她坐在你家门槛上笑了一阵，又哭了一阵，说：“他活着的时候，连买弓弦都嫌贵。”' },
+        { if: '!flag.fin_one_missing && flag.ari_dead && !(flag.rw_won || flag.gd_won)', text: '阿莉亚斯拉坟前每年都会多出一个苹果，上面扎着一支箭，正中间，扎得很准。你问遍了附近的孩子，没有一个承认。你也没有再问，她要是活着，肯定会嫌箭头钝。' },
+        { if: '!flag.fin_one_missing && (!flag.ari_dead || (flag.rw_won || flag.gd_won))', text: '阿莉亚斯拉老了以后，记性不好，常常把学射箭的孩子叫错名字，张口就是阿瓦琳。阿瓦琳是她死得早的姐姐。她爹活着的时候总把她也叫成阿瓦琳，她气了半辈子，结果自己老了也一样。她每叫错一次，就赔那个孩子一个苹果，有的孩子一天能吃三个。' },
+      ],
+    },
+    {
       title: '圣羊塞利姆',
       text: [
         '圣羊塞利姆活得比哪只羊都长，老死的，办的是国葬。',
-        { if: 'flag.fin_one_missing', text: '管丧事的官本来不肯，说羊不能国葬。他看见你伸手去摸那六个信封，当场就批了。' },
+        { if: 'flag.fin_one_missing', text: '管丧事的官本来不肯，说羊不能国葬。他听说你又要开口说话，当场就批了。' },
         { if: 'flag.fin_closed_eyes || flag.fin_all_peoples || flag.fin_high_noon', text: '哭得最响的是豺狼人，三万人一起哭，城外的狼都跟着叫。' },
         { if: 'flag.fin_till_dawn && flag.f_h_04_sheep', text: '哭得最响的是最后那一批过河的人。那天夜里船不够，他们是手拉着手，跟在它后面蹚过来的。' },
         { if: 'flag.fin_who_ate_whom || flag.fin_unmasked || (flag.fin_till_dawn && !flag.f_h_04_sheep)', text: '哭得最响的是扛锄头的农民。他们凑钱给它打了一副金蹄子，下葬以前才发现是铜的，首饰匠跑了三十里路才没有挨打。' },

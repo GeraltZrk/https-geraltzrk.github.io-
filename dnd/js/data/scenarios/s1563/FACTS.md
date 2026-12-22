@@ -36,6 +36,7 @@
 - `chain_rope_cut`：你砍断缆绳，叫剩下的人跳海游过来。p_chain_05
 - `chain_hostage`：你把莫雷尔拖上船当过人质。p_chain_05
 - `chain_tailan_swap`：你替泰兰按了他那一次。他当夜还是变了。p_chain_07
+- `chain_tailan_girls`：你骗卡拉桑杜尔说床下没有人。泰兰先把两个女儿送出城，才自己去按手印。他当夜还是变了。p_chain_07
 - `chain_tailan_sold`：你指了床下，泰兰让人拖走了。p_chain_07
 - `chain_coins`：母亲攒的二十一个铜板在你手里。p_chain_07b
 - `cala_knows_sawen`：卡拉桑杜尔知道莎玟是你母亲。p_chain_07b

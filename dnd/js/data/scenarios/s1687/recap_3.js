@@ -51,6 +51,9 @@ export const RECAP = {
   // 第三幕
   a3h_01: [
     '女伯爵茜比拉搜到你躲的鱼桶，却放过了你。',
+    { if: 'flag.from_k && flag.h_staff_given', text: '你把元帅杖交给一个丢了儿子的老汉，挨了他一下。' },
+    { if: 'flag.from_k && !flag.h_staff_given', text: '你劈了元帅杖烧汤，当兵人的家里人才肯让你坐下。' },
+    { if: 'flag.from_l', text: '你把名册一页一页撕给死人的家里人，官司从此打不成了。' },
     { if: 'flag.a3h_01_fay', text: '厨子的女儿菲进王宫厨房当内应，' },
     { if: '!flag.a3h_01_fay', text: '玛歌的儿子丹答应替你开宫门，' },
     '你动身去向国王投降，换你母亲。',
@@ -98,16 +101,26 @@ export const RECAP = {
     { if: '!visited.f_h_02', text: '你叫雨停在半空，要把艾伦河搬走。' },
   ],
   f_h_02: [
-    '天亮军官又叫人捡枪，',
+    '国王没了本事，自己走进人堆，靠叫名字叫回了三个营，',
     { if: 'flag.h_dan_soup', text: '玛歌端着汤走到儿子丹的刺刀前面，丹扔了枪，' },
-    '卫队长鲁丹让了路，你念出家里人捎来的口信，',
+    '可是没有人再跟他走。你念出家里人捎来的口信，',
     { if: 'visited.f_h_03', text: '两万多人都回家了。' },
     { if: '!visited.f_h_03 && visited.rw_h_01', text: '你又把大家喊住了。' },
     { if: '!visited.f_h_03 && !visited.rw_h_01 && visited.end_away', text: '你一个人先走了。' },
     { if: '!visited.f_h_03 && !visited.rw_h_01 && !visited.end_away', text: '你转身去搬艾伦河。' },
   ],
-  f_h_03: '国王跪在空营里求你拉他，你叫他先签字：五国归五国，征兵得上门问。他在名册上划掉你，写上了自己。',
-  end_h: '卡米尔还是当了皇帝，五个小国却留住了自己的名字，他要征兵得挨家敲门，没有一个人是绑走的。',
+  f_h_03: [
+    '国王答应五国归五国，在买人的名册上划掉你，写上了自己。丹求你别拉他，玛歌叫你拉。',
+    { if: 'flag.camir_hand', text: '你拉了，丹转身走了。' },
+    { if: 'flag.camir_heard11', text: '你念完淹死的孩子的名字，叫他一个人喝完。' },
+    { if: 'flag.ere_hand', text: '你叫埃蕾洛娜去拉，自己没有伸手。' },
+    { if: 'flag.camir_left', text: '你没有拉，走了。' },
+  ],
+  end_h: [
+    '卡米尔还是当了皇帝，要征兵得挨家敲门，没有一个人是绑走的。',
+    { if: 'flag.camir_hand', text: '丹再也没有拉过你的手。' },
+    { if: 'flag.camir_left', text: '埃米尔的小儿子没有人肯拉，淹死在苇渡。' },
+  ],
 
   // 神的分支：提起艾伦河
   gd_h_01: [
@@ -117,15 +130,10 @@ export const RECAP = {
   gd_h_02: '第七席里安朝河开炮，国王的兵全呛了水，你母亲喊两岸的人拉手，几万人都活了。国王又下令全军前进。',
   gd_h_03: [
     '国王带兵来吞五国，你把艾伦河绕着五国放成一圈，谁都打不进来，',
-    { if: 'flag.gd_barry_out', text: '小兵巴里跟国王留在了圈外。' },
-    { if: '!flag.gd_barry_out', text: '小兵巴里回到了他爹身边。' },
+    { if: 'flag.gd_barry_out', text: '玛歌的小儿子丹跟国王留在了圈外。' },
+    { if: '!flag.gd_barry_out', text: '玛歌的小儿子丹回到了他娘身边。' },
   ],
-  gd_h_04: [
-    '{?flag.aleck_convicted || flag.aleck_dead:阿莱克的表弟|阿莱克}劫住新娘，逼你开河放三百骑兵进来，',
-    { if: 'flag.gd_bridge', text: '你架了一座桥，带刀的人谁都过不来。' },
-    { if: 'flag.gd_closed', text: '你没有开，新郎新娘从此隔着河。' },
-    { if: 'flag.gd_ferry', text: '你母亲掀翻了船，往后河上只有她一条渡船。' },
-  ],
+  gd_h_04: '国王的卫队长鲁丹藏在鱼桶里，拿刀逼着玛歌，要你开河放三百骑兵进来。你一个都没有放，玛歌也救下来了。',
   gd_h_04b: [
     { if: "origin == 'wand' && !flag.ochi_dead", text: '卖掉你的奥琪嬷嬷' },
     { if: "origin == 'wand' && flag.ochi_dead", text: '付钱买你的王宫总管' },
@@ -139,7 +147,10 @@ export const RECAP = {
     { if: 'visited.a2h_12 && !flag.tryan_saved', text: '特里安和小国王里奥内。' },
     { if: '!(visited.a2h_12 && !flag.tryan_saved) && (visited.a2h_13 || visited.a3h_01 || visited.f_h_01)', text: '小国王里奥内。' },
     { if: '!(visited.a2h_12 && !flag.tryan_saved) && !(visited.a2h_13 || visited.a3h_01 || visited.f_h_01)', text: '一个落水的小女孩。' },
-    '船绕了一圈，又自己漂回了家门口。',
+    '河改了道，王都的井干了，国王提着空桶来求水。',
+    { if: 'flag.gd_closed', text: '你没有开口子，王都从此没有人住了。' },
+    { if: 'flag.gd_bridge', text: '你开了个口子，叫五国的人自己站岗去守。' },
+    { if: 'flag.gd_ferry', text: '你开了个口子，你母亲撑着旧船去守。' },
   ],
   gd_h_end: '艾伦河从此圈住五国，二十年里想当皇帝的人一个都没打进来，东坎诺一直是五个国家。',
 
@@ -154,16 +165,17 @@ export const RECAP = {
   rw_h_04: '你们把八席的椅子扔出了窗，里安放水要淹死水牢里七个人，全让你们救了出来，床下搜出几百卷买人的金冠。',
   rw_h_05: [
     '国王的八百卫兵没人肯替他淹，只站出来一个孩子，他把人全赶走，跟你打了一场，认了输。',
-    { if: 'flag.camir_dead', text: '你杀了他。' },
+    { if: 'flag.camir_dead && !flag.rw_camir_gate', text: '你杀了他。' },
     { if: '!flag.camir_dead && flag.camir_alone', text: '你放他一个人走了。' },
-    { if: '!flag.camir_dead && !flag.camir_alone', text: '你放他回了老家。' },
+    { if: '(!flag.camir_dead || flag.rw_camir_gate) && !flag.camir_alone', text: '你放他回了老家。' },
   ],
   rw_h_06: '斯拉克公爵半夜偷推界碑，因为坡上埋着他卖掉的族人。坟里也有蕾茵女王卖掉的孩子，两国没有打起来。',
   rw_h_06b: [
-    '玛歌抬来水床，谁想当国王先躺上去淹一场，没人敢。大家喊你当，',
-    { if: 'flag.rw_city_free', text: '你没有当，王都交给玛歌当市长。' },
-    { if: '!flag.rw_city_free && flag.rw_city_gone', text: '你砸了王冠，把王都拆了。' },
-    { if: '!flag.rw_city_free && !flag.rw_city_gone', text: '最后五国轮流管王都。' },
+    '五家的兵为了抢王都打了起来，守门的小卫兵皮普中了枪，大家都叫你戴上王冠。',
+    { if: 'flag.rw_one_day', text: '你戴了半天，喊停了他们，天黑摘了下来，把城给了住在里面的人。' },
+    { if: 'flag.rw_boy_dead', text: '你没有戴，一个一个把人拉开，皮普没有等到。' },
+    { if: 'flag.rw_city_gone', text: '你把王冠塞进大炮，轰塌了城门，王都也拆了。' },
+    { if: 'flag.rw_camir_gate', text: '你叫卡米尔去喊，他一个一个叫名字，叫停了他们，自己中枪死了。' },
   ],
   rw_h_end: '东坎诺没有并成一个国家，也没有出过皇帝，五国各管各的，每年还有人到桥上拉手站一夜。',
 };

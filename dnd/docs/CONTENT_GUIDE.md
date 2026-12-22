@@ -59,7 +59,7 @@ export default {
   recap: { 场景id: '你念了那句口令，四百三十二个兵淹死了。' },   // 前情提要，每场一句大白话，见第 2 节末尾
   endings: { id: { title, subtitle, art?, text: [] } },
   endingScenes: { endingId: sceneId },                     // 每个结局对应的终幕场景
-  epilogues: [ { if?, title, art?, text: [] } ],           // 结局后的“后日谈”卡片，按条件逐条显示
+  epilogues: [ { if?, title, art?, text: [] } ],           // 结局后的“后日谈”卡片，按条件和这里的先后显示。先出 8 张，其余折在按钮后面：要紧的写在前面，一局最多 14 张
 };
 ```
 
@@ -175,6 +175,8 @@ DC 参考：简单 8–10，一般 12–13，难 15–16，很难 18–19，离�
 | `visited.场景id` | 去过某场景 |
 | `is.标签` | 角色标签（职业/种族/背景定义的 tags，如 `is.caster` `is.elf` `is.noble`） |
 
+半人马（`race == 'centaur'`）没有靴子和裤子，也不骑马。引擎会在显示的时候自动换掉主角身上的这些词（你的靴子换成蹄铁，靴筒换成鞍袋，裤脚换成尾巴，翻身上马换成撒开四蹄，规则在 `js/core/body.js`），正文照常按两条腿的人写就行。只有身体真的影响情节的地方才需要另写一句，比如钻车底、被人扛起来、叫别人骑到他背上。想看效果可以跑 `node tools/transcript.mjs <剧本id> --race=centaur`。
+
 ## 5. 效果
 
 ```
@@ -212,6 +214,8 @@ combat: {
   reward: ['gold +30', 'item +healing_potion'],
 }
 ```
+
+输了以后留在原地重打（`lose` 的 `goto` 又回到同一场）时，对手会带着上一场的伤：每输一次少两成血，最多少六成，战报里有一句说明。不用自己写。
 
 ### 战斗余波
 

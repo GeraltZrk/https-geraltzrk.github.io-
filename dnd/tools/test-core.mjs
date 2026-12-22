@@ -433,6 +433,14 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   assert.ok(hp[3] < hp[0], `${hp}`);
 }
 
+// --- a task that begins in the middle is announced as new, one he never had does not fail aloud
+{
+  const sc = { ...scenario, quests: { q9: { title: '找井', stages: ['一', '二', '三'] }, q8: { title: '别的', stages: ['一'] } }, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '走', effects: ['quest q9 stage 2', 'quest q9 stage 3', 'quest q8 fail'], goto: 'z1' }] } } };
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz })); e.enter('z1'); e.choose(0);
+  const said = JSON.stringify([e.view(), e.state.view, e.state.lastNotes].map((x) => x || 0));
+  assert.ok(said.includes('新任务：找井') && said.includes('任务更新：找井') && !said.includes('别的'), said.slice(0, 600));
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

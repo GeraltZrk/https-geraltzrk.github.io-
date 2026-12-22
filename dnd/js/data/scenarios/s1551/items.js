@@ -1,31 +1,69 @@
-// s1551《同日之下》：本剧专属纯数据。
+// s1551《同日之下》
 export const ITEMS = {
-  s1551_register: {
-    id: 's1551_register',
-    name: '沿路救护名册',
-    desc: '记录伤者身份与家属去向的名册，只用于找人和救护，不证明任何人必须归信。',
+  s1551_finger: { id: 's1551_finger', name: '一截指骨', desc: '从圣骨车里那具尸骨的右手上掰下来的食指，没有肉，磨得发亮。每天正午，它都会发烫。', value: 0, quest: true },
+  s1551_sheep_finger: { id: 's1551_sheep_finger', name: '羊骨假指骨', desc: '塞利姆没刻完的一截羊骨，你把它磨成了手指头的样子。上面有一圈狗牙印。', value: 0, quest: true },
+  s1551_collar_note: {
+    id: 's1551_collar_note',
+    name: '衣领里的字条',
+    desc: '王后缝在你衣领里的一张小纸条，叫你当众问先知一句话：一四四六年，是谁吃了谁。',
     value: 0,
-    quest: true
+    quest: true,
   },
-  s1551_oath: {
-    id: 's1551_oath',
-    name: '共同守卫的肩带',
-    desc: '几种颜色缝在一起的肩带，证明护路队曾共同承担保护居民的责任。',
+  s1551_autopsy: { id: 's1551_autopsy', name: '真的验尸稿', desc: '迦摩罗写的，没有交上去的那一份。上面写着王后死于蛇药，这种药只有血爪家会配。', value: 0, quest: true },
+  s1551_soil_bag: { id: 's1551_soil_bag', name: '空土袋', desc: '填沟用的麻袋，已经倒空了。袋口的绳结是老营长埃兰多打的，要用牙才解得开。', value: 0, quest: true },
+  s1551_contract: {
+    id: 's1551_contract',
+    name: '虎爪印的契约',
+    desc: '一四四五年写的旧契约，黄金四百斤，雇噬日者佐迦去办一件事。落款按着一只虎爪印。',
     value: 0,
-    quest: true
+    quest: true,
   },
-  s1551_signal: {
-    id: 's1551_signal',
-    name: '船队应召旗',
-    desc: '船主约定的求援旗，用来接伤和运粮，不准拿载人船当作偷袭诱饵。',
+  s1551_kill_order: { id: 's1551_kill_order', name: '杀人的军令', desc: '圣骨车两名车夫，塞利姆，还有你，即刻处死。下面盖着统帅的军印。', value: 0, quest: true },
+  s1551_claw_cup: { id: 's1551_claw_cup', name: '阇耶僧的酒杯', desc: '一只银酒杯，杯沿内侧抹着一层发苦的药。阇耶僧去哪里喝酒，都只用这一只。', value: 0, quest: true },
+  s1551_named_arrow: {
+    id: 's1551_named_arrow',
+    name: '刻着你名字的箭',
+    desc: '阿莉亚斯拉留了十一年的一支箭，箭杆上刻着你的名字，刻痕被她的手摸得发黑。',
     value: 0,
-    quest: true
+    quest: true,
   },
-  s1551_contact: {
-    id: 's1551_contact',
-    name: '血爪换防信号',
-    desc: '达耶什交付的换防办法，让共同守卫有机会在右翼撤离前进入阵地。',
+  s1551_dice: {
+    id: 's1551_dice',
+    name: '塞利姆的骰子',
+    desc: '两颗羊骨头骰子，塞利姆自己刻的。他自己掷，从来没赢过。',
     value: 0,
-    quest: true
-  }
+    slot: 'trinket',
+    passives: { saveAdv: ['dex'] },
+  },
+  s1551_horn: {
+    id: 's1551_horn',
+    name: '贾希德的号',
+    desc: '你从统帅腰上夺下来的铜号，号嘴上有他的牙印。你一吹，全军都会回头。',
+    value: 0,
+    slot: 'trinket',
+    passives: { skill: { persuasion: 1 } },
+  },
+  s1551_ariathra_bow: {
+    id: 's1551_ariathra_bow',
+    name: '听声弓',
+    desc: '阿莉亚斯拉的长弓，弓弦上缠着旧布，放箭没有声音。',
+    value: 600,
+    weapon: { dmg: '1d8', type: 'piercing', props: ['ranged', 'two_handed'], bonus: 2 },
+  },
+  s1551_wax_helm: {
+    id: 's1551_wax_helm',
+    name: '塞蜡的皮盔',
+    desc: '给战象塞耳朵剩下的蜡，全灌进了这顶皮盔里。戴上它，敌人喊什么你都听不清，也就不怕了。',
+    value: 120,
+    slot: 'trinket',
+    passives: { condImmune: ['frightened'], ac: 1 },
+  },
+  s1551_no_belly: {
+    id: 's1551_no_belly',
+    name: '白麻衣',
+    desc: '埃兰多送的旧麻衣，叠了一百年，上面一点血都没有沾过。领子里缝着一层细铁环。',
+    value: 300,
+    armor: { base: 14, dexCap: 2, type: 'medium' },
+    passives: { saveBonus: 1 },
+  },
 };

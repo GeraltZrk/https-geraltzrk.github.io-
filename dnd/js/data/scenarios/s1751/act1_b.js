@@ -19,7 +19,7 @@ export const SCENES = {
       { if: '!flag.t_seal', speaker: '陆承礼', text: '一盏灯压一段河，灭了一盏，就是这样。九个人，换四百万人。你算给我听。' },
       { if: '!flag.t_seal', speaker: '你', text: '她有名字。她叫阿照。' },
       { if: '!flag.t_seal', speaker: '陆承礼', text: '是。那四百万人，也都有名字。' },
-      { if: '!flag.t_seal && flag.p_said_azhao', speaker: '陆承礼', text: '你逃走那天晚上，跟我说你是阿照。我派人去飞腾查过，那里没有她。多谢你提醒。' },
+      { if: '!flag.t_seal && flag.p_said_azhao', speaker: '陆承礼', text: '你逃走那天晚上，跟我说你是阿照。我一听就知道你撒谎。她那时候就坐在第四座里。' },
       { if: '!flag.t_seal && flag.azhao_wall', text: '他还客客气气问了你一句，人葬在庙墙下面，那里的土湿不湿。你差一点扑上去。' },
       { if: '!flag.t_seal && flag.azhao_river', text: '他还客客气气问了你一句，人送进河里那天，水冷不冷。你差一点扑上去。' },
       { if: '!flag.t_seal && flag.azhao_vow', text: '他还客客气气问了你一句，人还放在石座旁边，要不要送一床厚被子去。你差一点扑上去。' },
@@ -79,7 +79,7 @@ export const SCENES = {
         effects: ['flag t_seal', 'flag asked_signer'],
         result: [
           { speaker: '你', text: '准许拿活人点灯的，是一份叫灯律的公文。最后一页有人签字。第一个签字的是谁？' },
-          '他的朱笔停在半空，一滴红墨掉在纸上，慢慢化开。沈砚在你耳边吸了一口凉气，说他跟了义父十三年，从来没见过他滴墨。',
+          '他的朱笔停在半空，一滴红墨掉在纸上，慢慢化开。沈砚在你耳边吸了一口凉气，说他跟了义父十二年，从来没见过他滴墨。',
           '陆承礼把那张纸翻过去，盖住了。',
           { speaker: '陆承礼', text: '查去。查到了告诉我。' }
         ],
@@ -163,7 +163,7 @@ export const SCENES = {
     art: 'ev_artifice_gear',
     loc: '罗邑高庙',
     date: '1751年2月3日',
-    first: ['companion +belan', 'quest q_belan start', 'codex s1751_korashi'],
+    first: ['codex s1751_korashi'],
     text: [
       { if: '!flag.t_raid', text: '罗邑的庙空了五十年。你刚进门，地上的洞里有人问你：“今天初几了？”' },
       { if: '!flag.t_raid', speaker: '你', text: '初三。你是谁？' },
@@ -481,7 +481,7 @@ export const SCENES = {
       {
         text: '把绳子扔给贝兰：你自己下来，跟他说',
         if: 'flag.t_raid',
-        effects: ['approval belan +1'],
+        effects: ['companion +belan', 'approval belan +1'],
         result: [
           { speaker: '你', text: '五十年了，你下来过没有？' },
           '他摇头，抱着绳子往后缩。你没有催他，举着灯等他。过了很久，绳子动了。',
@@ -504,7 +504,7 @@ export const SCENES = {
     art: 'load_12',
     loc: '天楼河口',
     date: '1751年2月20日',
-    first: ['level 4', 'world wards =3', 'world tide +1', 'quest q_temples stage 3'],
+    first: ['level 4', 'companion +belan', 'quest q_belan start', 'world wards =3', 'world tide +1', 'quest q_temples stage 3'],
     text: [
       '“你来啦？”箍桶的在石缝里说。可是你还没有走到庙门口。',
       '他就是罗邑洞里跟你说话的那个人，锁在天楼高庙的地下点灯，说话声顺着地下河传了出来。你们从罗邑赶了十七天的路，就是来接他的。今天二月二十，他闺女出嫁，你怀里揣着一件给他喝喜酒穿的新褂子。',
@@ -824,7 +824,7 @@ export const SCENES = {
           { speaker: '你', text: '你让{?origin == \'wuhyun\':他|她}醒一刻钟。过后我开门，不拦你。' },
           '那东西想了想，把刀放下了。左眼眨了一下，{?origin == \'wuhyun\':他|她}回来了。',
           '{?origin == \'wuhyun\':他|她}攥住你的手，抢着说，怕说不完。',
-          { speaker: '{?origin == \'keeper\':许妈妈}{?origin == \'hunter\':你娘}{?origin == \'wuhyun\':老葛}', text: '它在我身子里，我也听得见它！天楼大庙地下，第九把椅子是空的！你师父把他自己的名字刻上去了，他想去换你！' },
+          { speaker: '{?origin == \'keeper\':许妈妈}{?origin == \'hunter\':你娘}{?origin == \'wuhyun\':老葛}', text: '它在我身子里，我也听得见它！天楼大庙是第九座庙，它地下那把椅子是空的！你师父把他自己的名字刻上去了，他想去换你！' },
           '说完这句，{?origin == \'wuhyun\':他|她}就不说正事了。{?origin == \'wuhyun\':他|她}问你冷不冷，鞋合不合脚，晚上谁给你留灯。你一句一句地答，答到第三遍，那只左眼不动了。',
           '它自己开门，走上了街。你答应过的，你没有拦。',
           { speaker: '地窖里的人', text: '放心，天冷，我会给{?origin == \'wuhyun\':他|她}加衣裳。' },
@@ -885,7 +885,7 @@ export const SCENES = {
       { speaker: '常顺', text: '我不干了！二百两我不要了！你拿去退给他们！救我！' },
       '沈砚骑在墙头上，急得声音都劈了。',
       { speaker: '沈砚', text: '别松手！和约我背过，发给我们的本子上没有第九条！原件锁在圣岛档房里，只有这张纸能证明有这一条！' },
-      '四个庙丁抬起了椅子，领头的揪住任命书的另一头，使劲往回夺。你左手攥着纸，右手扳着最后那副铁扣。两只手只够保一样。'
+      '四个庙丁抬起了椅子，领头的揪住任命书的另一头，使劲往回夺。你左手攥着纸，右手扳着最后那副铁扣。纸和人，你得松开一样。'
     ],
     choices: [
       {
@@ -1067,7 +1067,7 @@ export const SCENES = {
     art: 'ev_female_spy',
     loc: '圣岛档房',
     date: '1751年3月10日夜',
-    first: ['codex s1751_shengdao_pact', 'codex s1751_shengdao', 'codex s1751_faceless_men', 'quest q_conspiracy stage 3'],
+    first: ['codex s1751_shengdao_pact', 'codex s1751_shengdao', 'quest q_conspiracy stage 3'],
     text: [
       { if: '!flag.t_signed', text: '韩肃的皮手套啪的一声拍在和约上，盖住了最下面的签名。' },
       { if: '!flag.t_signed', text: '你们三个半夜翻窗进了圣岛的档房，来找第九条。和约的原件就摊在桌上，发给百姓的本子上没有的那一条，这里有。' },
@@ -1080,8 +1080,13 @@ export const SCENES = {
       { if: '!flag.t_signed', speaker: '你', text: '手拿开。' },
       { if: '!flag.t_signed', speaker: '韩肃', text: '不拿。' },
       { if: '!flag.t_signed', speaker: '你', text: '你知道是谁签的？' },
-      { if: '!flag.t_signed', speaker: '韩肃', text: '知道。我不告诉你。你看了，今晚就要去找那个人拼命，你打不过。' },
+      { if: '!flag.t_signed', speaker: '韩肃', text: '知道。你看了，今晚就要去找那个人拼命。你打不过。' },
+      { if: '!flag.t_signed', text: '他说完，一把夺过沈砚手里的蜡烛，凑到自己的手掌旁边。压着签名的那个纸角卷了起来，开始冒烟。' },
+      { if: '!flag.t_signed', cls: 'blow', text: '他要把那个名字烧掉。' },
+      { if: '!flag.t_signed', speaker: '沈砚', text: '住手！原件就这一张！烧了，谁还信有第九条！' },
+      { if: '!flag.t_signed', text: '火苗一下子蹿高了，照得窗户通亮。院子对面有一排灯笼，本来在走，这时候停住了。' },
 
+      { if: 'flag.t_signed && !flag.t_judged', text: '沈砚重新点上蜡烛。纸角烧焦了一块，最后一行字还在。' },
       { if: 'flag.t_signed && !flag.t_judged', cls: 'letter', text: '龙令签字人：诺里科·龙裔。' },
       { if: 'flag.t_signed && !flag.t_judged', text: '诺里科，龙令的元帅。三个月前，是她花两门旧炮买下你，叫你去查谁在灭灯。' },
       { if: 'flag.t_signed && !flag.t_judged', text: '签名下面压着今年的名单。你掀开一角看了一眼，九个人，三月二十一日，和谈宴散席以后交给庙里。' },
@@ -1097,21 +1102,21 @@ export const SCENES = {
       { if: 'flag.t_signed && !flag.t_judged', text: '韩肃不看他，只看你。他低下头，把后脖子露了出来。刀就在你手里。' },
       { if: 'flag.t_signed && !flag.t_judged', speaker: '韩肃', text: '该怎么办，你说。' },
 
-      { if: 'flag.t_judged', text: '走廊里响起了脚步声，很多人，步子一样齐。沈砚一口吹灭了蜡烛。' },
+      { if: 'flag.t_judged', text: '走廊里响起了脚步声，很多人，步子一样齐。刚才那团火，院子里的人看见了。沈砚一口吹灭了蜡烛。' },
       { if: 'flag.t_judged', speaker: '沈砚', text: '无面者！我义父养的守夜人！' },
       { if: 'flag.t_judged', text: '无面者的脸光溜溜一片，没有眼睛，也没有鼻子，夜里靠手摸人。摸到谁脸上有鼻子，当场就割下来。' },
       { if: 'flag.t_judged', text: '韩肃站了起来，把那张杀你的手令折好，塞回自己怀里。{?flag.t_cut:他右边的袖子全红了，他看也没有看一眼。}' },
       { if: 'flag.t_judged', speaker: '韩肃', text: '纸得放在我身上。她当我还在找机会，就不会派别人来。' },
-      { if: 'flag.t_judged', text: '第一只手已经摸上了门框。窗户开着，你只来得及带走一样东西。' }
+      { if: 'flag.t_judged', text: '第一只手已经摸上了门框。窗户开着。今晚空着手走，往后再也进不来了。' }
     ],
     choices: [
       {
-        text: '一根一根掰开他的手指头',
+        text: '徒手捏灭火苗，掰开他按着签名的手',
         if: '!flag.t_signed',
         check: { skill: 'athletics', dc: 13 },
         ok: {
           text: [
-            '你抓住他的小指头往上掰。他不还手，也不松，两个人一声不响地较劲，桌子腿吱吱地响。',
+            '你一把捏灭了火苗，烫得手心起了泡。他另一只手又盖了上来。你抓住小指头往上掰，他不还手，也不松，桌子腿吱吱地响。',
             '掰到第三根，你的指甲劈了，血滴在他的手套上。他看见血，手一下子松了。'
           ],
           effects: ['flag t_signed'],
@@ -1119,8 +1124,8 @@ export const SCENES = {
         },
         fail: {
           text: [
-            '你使足了劲一掰。他拿肩膀一顶，把你撞在书架上，四十五年的老账劈头盖脸砸下来，你额头上磕开一道口子。',
-            '韩肃慌了，伸手来扶你。他的手一抬，签名就露了出来。'
+            '你扑上去抢蜡烛。他拿肩膀一顶，把你撞在书架上，四十五年的老账劈头盖脸砸下来，把火压灭了，也把你额头磕开一道口子。',
+            '韩肃慌了，扔下蜡烛来扶你。他的手一抬，签名就露了出来。'
           ],
           effects: ['flag t_signed', 'hp -2'],
           goto: 'a1_17'
@@ -1131,12 +1136,12 @@ export const SCENES = {
         if: '!flag.t_signed',
         effects: ['flag t_signed'],
         result: [
-          '你松开手，往后退了一步。韩肃一撒谎，鬼都看得出来。',
+          '你没有去抢蜡烛，往后退了一步。韩肃一撒谎，鬼都看得出来。',
           { speaker: '韩肃', text: '……一个管仓库的。' },
           { speaker: '沈砚', text: '管仓库的，能签两国的和约？' },
           { speaker: '韩肃', text: '是个大仓库。' },
           '他自己也听不下去了，脸憋得通红，脖子上的筋都鼓了起来。你就那么看着他，一句话也不说。',
-          '蜡烛烧短了一截。他把手拿开了。'
+          '火苗舔到了他的手套。他一口把火吹灭，手拿开了。那个名字只差一点就烧着了。'
         ],
         goto: 'a1_17'
       },
@@ -1145,16 +1150,16 @@ export const SCENES = {
         if: '!flag.t_signed && flag.hansu_saved',
         effects: ['flag t_signed', 'approval hansu +1'],
         result: [
-          '你没有掰，把自己的手盖在了他的手背上。',
+          '你没有抢蜡烛，把自己的手盖在了他按着签名的手背上。火离你的袖子只有一寸。',
           { speaker: '你', text: '你中毒那天夜里，抓着我不放的就是这只手。我守了你一夜。今天我就要你还这一次。' },
-          '皮手套在你手心里抖得厉害。过了很久，他慢慢把手抬了起来，把脸转到了一边。'
+          '皮手套在你手心里抖得厉害。他拿嘴把火吹灭了，慢慢把手抬了起来，把脸转到了一边。'
         ],
         goto: 'a1_17'
       },
       {
         text: '抡起刀，照着他的脖子砍下去',
         if: 'flag.t_signed && !flag.t_judged',
-        effects: ['flag t_judged', 'flag t_cut', 'approval hansu -1'],
+        effects: ['flag t_judged', 'flag t_cut', 'codex s1751_faceless_men', 'approval hansu -1'],
         result: [
           '你一刀砍了下去。他没有躲，连眼睛都没有闭。',
           '刀到他脖子跟前，你的手偏了。刀砍进他右边肩膀，卡在骨头上，血溅了一桌子，正溅在诺里科的名字上。',
@@ -1167,7 +1172,7 @@ export const SCENES = {
       {
         text: '不杀他：哪天当着她的面，你把这张纸念出来',
         if: 'flag.t_signed && !flag.t_judged',
-        effects: ['flag t_judged', 'approval hansu +1'],
+        effects: ['flag t_judged', 'flag hansu_sworn', 'codex s1751_faceless_men', 'approval hansu +1'],
         result: [
           { speaker: '你', text: '我不杀你。这张纸你收好。哪天诺里科也在场，你当着她的面，一个字一个字念出来。' },
           '韩肃当了二十几年兵，没有顶撞过元帅一次。他脸上的血色一下子没了。',
@@ -1181,7 +1186,7 @@ export const SCENES = {
       {
         text: '一拳打在他脸上：你为什么现在才说',
         if: 'flag.t_signed && !flag.t_judged',
-        effects: ['flag t_judged', 'approval hansu +1'],
+        effects: ['flag t_judged', 'codex s1751_faceless_men', 'approval hansu +1'],
         result: [
           '你一拳把他打翻在账本堆里。他爬起来，又在原地跪好。你又是一拳。',
           { speaker: '你', text: '三个月！你天天夜里给我守门，怀里揣着这个！你为什么现在才说！' },
@@ -1567,9 +1572,9 @@ export const SCENES = {
       { if: 'var.a1_rest == 0', text: '白苇骑在你身上，把你的两只手捆死在床头。' },
       { if: 'var.a1_rest == 0', speaker: '白苇', text: '别挣。明天晚上那顿饭，去了就是死。我绑你三天，等他们散了席再放。' },
       { if: 'var.a1_rest == 0', text: '她说的是和谈宴。陆承礼送来了请帖，请你去圣岛议事厅。灯里烧的是活人，要当着两国使节的面捅破这件事，只有这一次机会。' },
-      { if: 'var.a1_rest == 0 && flag.mask_kept', speaker: '白苇', text: '还有，你师父不对劲。你早就知道，是不是？' },
+      { if: 'var.a1_rest == 0 && flag.mask_kept', speaker: '白苇', text: '还有，你师父不对劲。破庙那天夜里我在外面拨门闩，你说是灯翻了。你早就知道，是不是？' },
       { if: 'var.a1_rest == 0', text: '请帖就插在她腰带上。你趁她低头打结，拿牙把它叼了过来。背面画着席上的座次，十把椅子，每一把都写好了名字，是陆承礼的亲笔。' },
-      { if: 'var.a1_rest == 0', text: '第一把是你的，扶手上画着两副铁扣。上个月在天楼高庙的后院，锁常顺的就是这种椅子。' },
+      { if: 'var.a1_rest == 0', text: '第一把是你的，扶手上画着两副铁扣。二十天前在天楼高庙的后院，锁常顺的就是这种椅子。' },
       { if: 'var.a1_rest == 0', cls: 'blow', text: '他不是请客，是抓人。' },
       { if: 'var.a1_rest == 0', speaker: '你', text: '你早看见了？' },
       { if: 'var.a1_rest == 0', speaker: '白苇', text: '不然我绑你干什么！' },
@@ -1596,15 +1601,21 @@ export const SCENES = {
       { if: 'var.a1_rest == 1', speaker: '白苇', text: '松手。椅子锁上了我，他们就当人齐了。你从后门杀进去，正好。' },
       { if: 'var.a1_rest == 1', speaker: '你', text: '锁上了你，你怎么出来？' },
       { if: 'var.a1_rest == 1', speaker: '白苇', text: '没想好。' },
-      { if: 'var.a1_rest == 1', text: '庙丁等得不耐烦，绕过影壁走了进来。他要是看见两个你，当场就会动刀。你只来得及做一件事。' },
+      { if: 'var.a1_rest == 1', text: '庙丁等得不耐烦，绕过影壁走了进来。他要是看见两个你，当场就会动刀。' },
 
-      { if: 'var.a1_rest >= 2', text: '轿子空着抬走了。庙丁说，天黑以前再来接一次。' },
-      { if: 'var.a1_rest >= 2 && !flag.r1_hansu', text: '你把韩肃那只手套揣进了怀里。白苇看着你揣。' },
-      { if: 'var.a1_rest >= 2 && !flag.r1_shenyan', text: '你把沈砚那只鞋揣进了怀里。白苇看着你揣。' },
-      { if: 'var.a1_rest >= 2', speaker: '白苇', text: '明知道是抓人，你还去？' },
-      { if: 'var.a1_rest >= 2 && !flag.r1_hansu', speaker: '你', text: '韩肃已经坐在那里了。昨天夜里，我没有去拉他。' },
-      { if: 'var.a1_rest >= 2 && !flag.r1_shenyan', speaker: '你', text: '沈砚已经坐在那里了。昨天夜里，我没有去拉他。' },
-      { if: 'var.a1_rest >= 2 && flag.r1_hansu && flag.r1_shenyan', speaker: '你', text: '别的椅子上的人不知道。他们还当自己是去吃席的。' }
+      { if: 'var.a1_rest == 2', text: '轿子空着抬走了。庙丁说，天黑以前再来接一次。' },
+      { if: 'var.a1_rest == 2 && !flag.r1_hansu', text: '你把韩肃那只手套揣进了怀里。白苇看着你揣。' },
+      { if: 'var.a1_rest == 2 && !flag.r1_shenyan', text: '你把沈砚那只鞋揣进了怀里。白苇看着你揣。' },
+      { if: 'var.a1_rest == 2', speaker: '白苇', text: '明知道是抓人，你还去？' },
+      { if: 'var.a1_rest == 2 && !flag.r1_hansu', speaker: '你', text: '韩肃已经坐在那里了。昨天夜里，我没有去拉他。' },
+      { if: 'var.a1_rest == 2 && !flag.r1_shenyan', speaker: '你', text: '沈砚已经坐在那里了。昨天夜里，我没有去拉他。' },
+      { if: 'var.a1_rest == 2 && flag.r1_hansu && flag.r1_shenyan', speaker: '你', text: '别的椅子上的人不知道。他们还当自己是去吃席的。' },
+
+      { if: 'var.a1_rest >= 3', text: '离天黑还有大半天。' },
+      { if: 'var.a1_rest >= 3 && flag.t_told_now', text: '沈砚抱着那件冬衣坐在门槛上，一直没有抬头。' },
+      { if: 'var.a1_rest >= 3 && flag.love_baiwei', text: '白苇坐在窗台上磨刀，磨得飞快，不看你。她不再劝你别去了。' },
+      { if: 'var.a1_rest >= 3 && flag.love_hansu', text: '韩肃背对着你站在楼梯口，脖子还是红的。' },
+      { if: 'var.a1_rest >= 3', text: '请帖还在桌上摊着，第一把椅子写着你的名字。' }
     ],
     shop: {
       name: '客栈楼下的蒙脸贩子',
@@ -1739,7 +1750,7 @@ export const SCENES = {
       {
         text: '低头亲白苇',
         if: 'var.a1_rest >= 2 && flag.r1_baiwei && !flag.love_baiwei',
-        effects: ['flag love_baiwei', 'approval baiwei +2'],
+        effects: ['flag love_baiwei', 'var a1_rest +1', 'approval baiwei +2'],
         result: [
           '你低头亲了她。',
           { if: 'flag.baiwei_truth', text: '她的手跟你的一样冷，两个人谁也没有焐热谁。她一直没有松开。' },
@@ -1754,7 +1765,7 @@ export const SCENES = {
       {
         text: '隔着手套握住韩肃的手',
         if: 'var.a1_rest >= 2 && flag.r1_hansu && flag.hansu_saved && !flag.love_hansu',
-        effects: ['flag love_hansu', 'approval hansu +2'],
+        effects: ['flag love_hansu', 'var a1_rest +1', 'approval hansu +2'],
         result: [
           '你隔着手套，握住了韩肃的左手。',
           { speaker: '你', text: '手套不摘？' },
@@ -1768,7 +1779,7 @@ export const SCENES = {
       {
         text: '告诉沈砚：下一批第二个是你，你义父填的',
         if: 'var.a1_rest >= 2 && flag.r1_shenyan && !flag.shenyan_told',
-        effects: ['flag shenyan_told'],
+        effects: ['flag shenyan_told', 'flag t_told_now', 'var a1_rest +1'],
         result: [
           { speaker: '你', text: '守灯人名册的下一批，第二个是你。你义父亲手填的。' },
           '他抱着那件冬衣，站了很久。衣服也是义父亲手缝的。',
@@ -1953,6 +1964,45 @@ export const SCENES = {
         }
       },
       {
+        text: '叫韩肃当着她的面，念那张杀你的手令',
+        if: 'flag.t_seated && flag.hansu_sworn',
+        effects: ['flag banquet_order', 'approval hansu +1'],
+        result: [
+          '你没有看诺里科，你回头看韩肃。',
+          { speaker: '你', text: '档房里你答应过我。她就在这里，念吧。' },
+          { if: 'flag.r1_hansu', text: '韩肃从你背后走了出来，从怀里掏出那张折得起毛的纸。' },
+          { if: '!flag.r1_hansu', text: '韩肃两只手锁在第九把椅子上。他低下头，拿牙从怀里叼出那张折得起毛的纸，吐在膝盖上。庙丁的刀压上了他的脖子，他没有停。' },
+          { speaker: '韩肃', text: '查到名册的人，杀。诺里科。' },
+          '满厅一点声音也没有。门边站着诺里科的十二个亲卫，十二双眼睛都看着她。',
+          { speaker: '诺里科', text: '韩肃。念完了，你知道是什么下场？' },
+          { speaker: '韩肃', text: '知道。我答应了{ta}。' },
+          '诺里科的筷子停在半空，好一会儿才放下。有个亲卫把拔出一半的刀推回鞘里，往后退了一步。那张纸，韩肃又收回了怀里。',
+          '你把桌子掀了。汤碗、鱼骨头、烛台飞了一地，三方的刀一起出鞘。',
+          { if: '!flag.banquet_lu_cuffed', text: '陆承礼端着他那碗汤，坐在一地碎瓷片中间，一滴也没有洒。' },
+          { if: 'flag.banquet_lu_cuffed', text: '陆承礼还扣在椅子上，小宦官端着碗喂他喝汤，也是一滴没有洒。' },
+          { speaker: '陆承礼', text: '关门。少一个，拿使节补。' }
+        ],
+        goto: 'a1_21'
+      },
+      {
+        text: '脱下靴子，把她的签名拍在隐泉使节面前',
+        if: 'flag.t_seated && flag.art9_half',
+        effects: ['flag banquet_sign', 'rep dragon -1'],
+        result: [
+          '你脱下靴子，抠出那一角纸，拍在隐泉使节的汤碗旁边。那是你从圣岛档房里撕下来的，诺里科·龙裔，五个字，盖着官印。',
+          { speaker: '你', text: '和约第九条，每年送九个活人进灯里烧！这是她签的！' },
+          '隐泉使节拿起来看了看，脸白了。',
+          { speaker: '隐泉使节', text: '元帅，你们跟我们谈了半年。没有人提过第九条。' },
+          { speaker: '诺里科', text: '你们的船年年从这条河上过，也没有问过灯是拿什么点的。' },
+          '她伸手来抢那一角纸，你抢先塞回了靴子里。隐泉使节站起来，把椅子往门口挪了三尺，再也没有碰桌上的菜。',
+          '你把桌子掀了。汤碗、鱼骨头、烛台飞了一地，三方的刀一起出鞘。',
+          { if: '!flag.banquet_lu_cuffed', text: '陆承礼端着他那碗汤，坐在一地碎瓷片中间，一滴也没有洒。' },
+          { if: 'flag.banquet_lu_cuffed', text: '陆承礼还扣在椅子上，小宦官端着碗喂他喝汤，也是一滴没有洒。' },
+          { speaker: '陆承礼', text: '关门。少一个，拿使节补。' }
+        ],
+        goto: 'a1_21'
+      },
+      {
         text: '把那盘鱼吃完：好，我去，放客人们回家',
         if: 'flag.t_seated',
         effects: ['approval hansu +1', 'rep commons +1'],
@@ -2002,8 +2052,10 @@ export const SCENES = {
       { if: 'flag.t_fell && flag.a1_old_man_dead', text: '老头躺在墙边，脸上盖着他那块包鱼的手帕。' },
       { if: 'flag.t_fell && !flag.changshun_saved', text: '信差常顺抡起椅子砸铁闸，椅子碎了，铁闸连个印子也没有。他一边砸一边喊：“二百两！就给这个！”' },
       { if: 'flag.t_fell', text: '头顶上，大梁嘎吱一声往下沉。石老六拿肩膀顶住了大梁，希纳加伸开两条胳膊撑住了墙，谁也腾不出手来砸闸。' },
-      { if: 'flag.t_fell && is.god', text: '这道铁闸，你一根手指就掀得开。可是你两只手正托着房顶，腾得出来的只有一只脚。' },
+      { if: 'flag.t_fell && flag.t_held', text: '这道铁闸，你一根手指就掀得开。可是房顶有一大半压在你两只手上，你一松手，石老六和希纳加撑不住。你腾得出来的只有一只脚。' },
+      { if: 'flag.t_fell && is.god && !flag.t_held', text: '这道铁闸，你一根手指就掀得开。可是大梁的一头就架在闸顶上，你硬掀，房顶先砸下来。' },
       { if: 'flag.t_fell && flag.kasira_dignity', speaker: '希纳加', text: '那天他们叫我学狗叫，您喊了停。从那天起，我就在等您喊下一个字。您慢慢想，我还撑得住。' },
+      { if: 'flag.t_fell && visited.a1_02 && !flag.kasira_dignity && !flag.kasira_laughed', speaker: '希纳加', text: '那天我咬手指头，您坐在旁边看。今天您别光看，我撑不了多久。' },
       { if: 'flag.t_fell && flag.kasira_laughed', speaker: '希纳加', text: '要不要顺便学一声狗叫？您上次说，不够像。' },
       { if: 'flag.t_fell && flag.kasira_laughed', text: '他问得很客气。这一次没有人笑。' },
       { if: 'flag.t_fell && flag.order_gone', text: '他背上还背着一个包袱，就是河滩上你骂他滚的时候，他拎走的那个。他侧过身子，让包袱滑到了你脚边。' },
@@ -2146,14 +2198,15 @@ export const SCENES = {
         text: '伸手托住整座议事厅',
         tag: '神',
         if: '!flag.t_fell && is.god',
-        effects: ['flag t_fell', 'flag guests_freed'],
+        effects: ['flag t_fell', 'flag t_held'],
         result: [
           '你伸出手，托住了整座议事厅。',
           '房梁、桌子、刀，还有一盘鱼，都停在了半空里。统领的刀也停住了，离老头的脖子还有一根头发。老头侧过身子，从刀刃下面钻了出来，顺手把那盘鱼也端在了手里。',
-          '你叫他们自己走出去。三方的使节在你手掌下面排好了队，从窟窿里往上爬，谁也不敢挤。{?flag.banquet_lu_cuffed:陆承礼坐在椅子上，让人抬着过，|陆承礼一边走一边}数人头，这辈子第一次数错了。',
+          '你叫他们自己走出去。三方的使节在你手掌下面排好了队，从窟窿里往上爬，谁也不敢挤。{?flag.banquet_lu_cuffed:陆承礼还扣在椅子上，没有人抬他，|陆承礼站在下面不走，}他仰着脸数人头，这辈子第一次数错了。',
           '诺里科仰头看了看停在她鼻子前面的那根梁。',
           { speaker: '诺里科', text: '你早说。省我两门炮。' },
-          '剩下几个客人不敢从你手下面过，还缩在墙角里。统领扔了刀，抱着第一副脚镣，跪着爬到你跟前。',
+          '使节刚爬完，头顶又塌下来一根大梁，把口子堵死了。老头和别的客人还在下面，一个也没来得及上去。',
+          '统领扔了刀，抱着第一副脚镣，跪着爬到你跟前。',
           { speaker: '庙丁统领', text: '求求您。锁不上您，明天陆公公就拿我儿子补。我儿子才十六。' }
         ],
         goto: 'a1_21'
@@ -2164,6 +2217,7 @@ export const SCENES = {
         effects: ['flag guests_freed'],
         result: [
           '你把脚伸进第一副脚镣，自己按下了锁舌。咔嗒一声，不大不小，正好。铁里掺了专压法术的黑石头，你的腿一下子软了。',
+          { if: 'flag.t_held', text: '你托着房顶的两只手也软了。石老六闷哼一声，把你那一半也扛了过去。' },
           '铁闸哗啦啦升了上去，风吹了进来。外面是一条旧庙道，通到城外。',
           '客人们一个一个从你面前跑过去。有人给你磕头，有人不敢看你的脚。',
           { if: '!flag.a1_old_man_dead', text: '老头站在闸下面，把人一个一个往外推，自己最后一个走。他把那包鱼塞进你手里。' },
@@ -2179,6 +2233,7 @@ export const SCENES = {
         effects: ['flag guests_freed', 'rep spirits +1', 'hp -2'],
         result: [
           '你把脚伸进第一副脚镣，自己按下了锁舌。咔嗒一声，不大不小，正好。铁里掺了专压法术的黑石头，你的腿一下子软了。',
+          { if: 'flag.t_held', text: '你托着房顶的两只手也软了。石老六闷哼一声，把你那一半也扛了过去。' },
           '铁闸升了上去，外面就是暗河。对面拴着两条旧船，可是中间三丈宽的水，急得能把人冲走。',
           '你拖着铁链走下去。河水没到胸口，铁链绷得笔直，冲不走你。你把两条胳膊张开。',
           { speaker: '你', text: '拽着我过！一个一个来！' },
@@ -2194,6 +2249,7 @@ export const SCENES = {
         effects: ['flag guests_freed', 'rep dragon +1'],
         result: [
           '你把脚伸进第一副脚镣，自己按下了锁舌。咔嗒一声，不大不小，正好。铁里掺了专压法术的黑石头，你的腿一下子软了。',
+          { if: 'flag.t_held', text: '你托着房顶的两只手也软了。石老六闷哼一声，把你那一半也扛了过去。' },
           '铁闸升了上去。外面站着二十个庙丁，拿着绳子，正等着接人装船。',
           '你一伸手，抓过第二副脚镣，锁在了统领的手腕上。',
           { speaker: '你', text: '房顶要塌了。我出不去，你也出不去。叫他们让开。' },
@@ -2214,6 +2270,7 @@ export const SCENES = {
           '客人们一起拍手叫好。扣不上。他低头看了看牌子，又看了看自己的脚。',
           { speaker: '陆承礼', text: '尺寸不对。这是你的，我亲自量的。' },
           '大梁又往下沉了一截，再没有工夫了。你把他的脚扔开，把自己的脚伸了进去。咔嗒一声，正好。',
+          { if: 'flag.t_held', text: '脚镣里掺了压法术的黑石头，你托着房顶的两只手一下子软了。石老六闷哼一声，把你那一半也扛了过去。' },
           '铁闸升到一半卡住了，客人们趴在地上往外爬，爬出去{?flag.a1_addresses:三|五}个。外面的庙丁赶到，把剩下的堵了回来，有人隔着人堆喊你的名字。',
           '大梁裂了。人人都在往外跑，只有你跑不了，你的脚锁在墙上，是你自己锁的。'
         ],

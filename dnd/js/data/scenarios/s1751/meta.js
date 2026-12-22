@@ -1095,6 +1095,8 @@ export const META = {
     shenyan_left: '沈砚交出名册，去了那一边',
     shenyan_sent: '让沈砚走了，他一个人去盯陆承礼',
     shenyan_stays: '沈砚留在队里',
+    k_dyer_lost: '钻机碾过小满家，她男人没有跑出来',
+    shenyan_white: '陆承礼刻沈砚名字那天，你没有拦',
     shenyan_told: '告诉过沈砚：名册下一页有他的名字，是他义父填的',
     shenyan_turned: '沈砚没有卖你，抱着名册逃了回来',
     azhao_alive: '阿照活着走回来，只有《万门开》',

@@ -5,7 +5,7 @@ R=/home/user/https-geraltzrk.github.io-; W=$S/wtx; id=$1; [ -n "$id" ] || exit 2
 exec 9>$S/ship.lock; flock 9
 src=$W/dnd/js/data/scenarios/$id; dst=$R/dnd/js/data/scenarios/$id
 [ -f $src/index.js ] || { echo "no campaign $id"; exit 2; }
-grep -q "^  rev: 4," $src/meta.js || sed -i '0,/^export const META = {/s//export const META = {\n  rev: 4,/' $src/meta.js
+python3 -I $S/stamp_rev.py $src/meta.js 4 || echo "WARNING: rev stamp failed"
 grep -q "rev: 4," $src/meta.js || echo "WARNING: rev stamp missing in meta.js"
 rm -rf "$dst" && cp -a "$src" "$dst" || exit 1
 mkdir -p $R/dnd/docs/design/$id && cp -a $W/dnd/docs/design/$id/. $R/dnd/docs/design/$id/ 2>/dev/null

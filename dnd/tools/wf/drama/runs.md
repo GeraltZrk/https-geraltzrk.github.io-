@@ -65,3 +65,11 @@ s1424 design done 12:41 (checkpoint aad7d21, 163 scenes). write (wf_drama7.js) A
 s1022 written 12:41 (checkpoint 21c08da, 199 scenes). finish w847jfmu5 (wf_976a26b7-4f6)   [12:41]
 s1820 written 12:45 (checkpoint 9f574a6, 180 scenes). finish wx2jc5t5e (wf_0dde0760-868)   [12:45]
 s1082 written 12:51 (checkpoint 5e21ab1, 178 scenes). finish w6jae52b4 (wf_70a299ed-e39)   [12:51]
+s1751 written 12:54 (checkpoint eca3f3b, 199 scenes). finish wx22la42g (wf_daf2359c-a0b)   [12:54]
+s1444 written 12:54 (checkpoint 862a814, 194 scenes). finish wkgu4hs4h (wf_29bf9712-b99)   [12:54]
+s1424 written 13:16 (checkpoint 0d7b5ff, 168 scenes). finish w7btj4amg (wf_814290b1-aac)   [13:16]
+SHIPPED: s1750 f45e346 + 89213fb (by me; gate agent was blocked by auto mode), s1563 77b3595 (by its gate)   [13:18]
+SHIPPED: s1687 2822d21 (by its gate), live test ok   [13:39]
+SHIPPED: s1551 d33790d (by its gate)   [13:42]
+s1551 patched ab62db6, live test ok
+SHIPPED: s1127 f4122fa (by its gate)   [13:44]

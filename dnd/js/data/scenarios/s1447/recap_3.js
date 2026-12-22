@@ -1,1 +1,227 @@
-export const RECAP = {};
+// 前情提要：雪耻这条路的第二幕、第三幕、凡人改写和神的改写。写法见 docs/CONTENT_GUIDE.md 第 2 节末尾。
+export const RECAP = {
+  // 第二幕 · 雪耻
+  a2v_01: '你投了大元帅莫古翁，猪令元帅基托坎放战猪撞你，你没有死，当初捆你上船的三百个护院归了你带。',
+  a2v_02: '舞镝门掌门尚真跪下投降，你没让基托坎的兵烧他的山门，他告诉你，高首座念信的时候瞒下了最后一行。',
+  a2v_03: [
+    '你带兵攻千蹴门，柳蘅拿矛拦着你，她十一岁的小师弟阿秧困在着火的钟楼里，',
+    { if: 'flag.v_ayang_dead', text: '你先劈开山门救那五百个百姓，阿秧死了。' },
+    { if: 'flag.yin_v_ladder', text: '你盖印叫蒋大脚爬梯子救他，他活了，蒋大脚摔死了。' },
+    { if: '!flag.v_ayang_dead && !flag.yin_v_ladder', text: '最后活着救了出来。' },
+  ],
+  a2v_04: [
+    '你到江流堡下讨债，高首座哭着把你带的护院哄了过去，叫地里的树根把他们往泥里拖，',
+    { if: 'flag.v_band', text: '你抢回来不少人。' },
+    { if: '!flag.v_band', text: '活着爬回来的没有几个。' },
+  ],
+  a2v_05: '八派又推了个卖豆腐的何小乙当盟主，捆来向你求和，他留在了你营里，你刻了颗免死的萝卜印，往堡里劝降。',
+  a2v_06: '御犛门掌门陆真信了你的萝卜印，带三千人空着手出堡投降，在你营里吃了顿饱饭，基托坎在旁边数人头。',
+  a2v_07: '基托坎嫌三千个降人吃粮，半夜骗到江边，连陆真一起全杀了，莫古翁说你的印不算军令，军法判不了他。',
+  a2v_08: [
+    { if: 'flag.x_a2v08_in', text: '你抱着陆真的尸首闯进军议，莫古翁护住你，说破他信上要的是高首座，高首座不敢去比武，才捆了你去顶死。' },
+    { if: '!flag.x_a2v08_in', text: '你抱着陆真的尸首闯进三个元帅的军议，基托坎拔刀要杀你，你叫他们三个跪下。' },
+  ],
+  a2v_09: [
+    { if: 'flag.v_heard', text: '你夜闯菜园打倒了高首座，他认了输，柳蘅也听见了，' },
+    { if: 'flag.v_heard && !is.god', text: '他趁你停手把你打进江里，' },
+    { if: 'flag.v_heard', text: '你这才知道他从没下静思堂守过那三十天。' },
+  ],
+  a2v_10: [
+    '基托坎当众揭穿，广室城头的白旗是罗怙挂的，',
+    { if: 'flag.raghu_dead', text: '你把摩尼迦的刀拧向罗怙，她砍死了他，六百个室利人保住了命。' },
+    { if: 'flag.raghu_covered', text: '你撒谎说他是被逼着认的，替他挨了一刀，三百个室利人走了。' },
+    { if: 'flag.raghu_told', text: '他当众认了，说是拿一座城换四千个老弱的命，摩尼迦没有杀他。' },
+  ],
+  a2v_11: [
+    { if: 'visited.a2v_11b', text: '江流堡破了，你第一个上墙，打倒了堵缺口的朱掌门，' },
+    { if: 'visited.a2v_11b && flag.zhu_dead && !flag.crossed', text: '一斧杀了她，' },
+    { if: 'visited.a2v_11b && flag.zhu_stone && !flag.crossed', text: '踩着她的背上了马，' },
+    { if: 'visited.a2v_11b && flag.zhu_free && !flag.crossed', text: '放她走了，' },
+    { if: 'visited.a2v_11b', text: '抢在基托坎前面守住了老弱营。' },
+  ],
+  a2v_11b: [
+    '你堵着高首座的嘴不让他投降，莫古翁非要听他认输，放他喊了出来，军法就保他不死，',
+    { if: 'flag.gao_fingers', text: '你剁他两根手指，被打断了左手。' },
+    { if: '!flag.gao_fingers', text: '莫古翁自己去守静思堂三十天。' },
+  ],
+  a2v_12: '庆功宴上，基托坎说要去杀老弱营的人，逼得你对他拔了刀，狮令元帅巴鲁吉照军法判你公开处死。',
+  a2v_13: [
+    '莫古翁不肯改军法救你，你的名字从军册上划掉，从此算个死人，',
+    { if: 'visited.a3v_01', text: '戴着黑面具给俘虏钉镣。' },
+    { if: 'visited.a3g_01', text: '你砸了黑面具，跳江逃走，去找四十座山门。' },
+    { if: 'visited.a3p_01', text: '你戴着黑面具，走进了四万民夫的工棚。' },
+    { if: 'visited.end_away && !visited.a3v_01 && !visited.a3g_01 && !visited.a3p_01', text: '你扔下黑面具，回家去了。' },
+  ],
+
+  // 第三幕 · 雪耻
+  a3v_01: '你在铁匠棚给俘虏钉镣，救下一个要拿去喂猪的织布老太太，看见了基托坎的命令，月底要杀光老弱营里干不动活的人。',
+  a3v_02: '你教两千个戴镣的俘虏掰脱大拇指褪下镣铐，他们早就认出你是盟主，没有一个人去领赏告发。',
+  a3v_03: [
+    '静思堂下面有个吸人力气的口子，老盟主沈立雪堵了三百多年，高首座不肯去替，故意输给莫古翁，骗他来坐到死',
+    { if: 'flag.v_coal30', text: '，你答应天天去替他坐半个时辰' },
+    '。',
+  ],
+  a3v_04: [
+    { if: 'visited.a3v_05', text: '军法管不着死人，你就闯进军议，当着另外两个元帅杀了基托坎，替陆真报了仇，猪令九千人归了你。' },
+  ],
+  a3v_05: [
+    '基托坎的亲兵队长要烧死织布老太太，逼你发誓不追究杀陆真他们的四百个兵，',
+    { if: 'flag.v_oath', text: '你发了誓，换回了她。' },
+    { if: 'flag.yin_v_pig', text: '你盖印叫传令的人站出来，老队正多格救出她，自己磕死了。' },
+    { if: '!flag.v_oath && !flag.yin_v_pig', text: '你没有发誓，老太太也救了出来。' },
+  ],
+  a3v_05b: [
+    '六千个兽人奴隶坐在江滩上不肯再替人打仗，狼令元帅来抢他们，',
+    { if: 'flag.v_orcs', text: '你当众熔了酋长布罗瓦格的奴隶牌。' },
+    { if: '!flag.v_orcs', text: '你没有答应摘掉他们的奴隶牌。' },
+  ],
+  a3v_06: [
+    '柳蘅半夜来杀新的猪令元帅，掀开头盔才认出是你，看见她师父靳掌门留下的烟杆，',
+    { if: 'flag.v_witness', text: '她答应当着三万人作证，告发高首座。' },
+    { if: '!flag.v_witness', text: '她恨你先谈条件，不肯作证，只留下来替你守夜。' },
+  ],
+  a3v_07: [
+    '高首座扣下{?flag.v_xiaoyi:何小乙|阿伽}，叫你别管莫古翁，等他坐死，',
+    { if: 'flag.v_gao_fooled', text: '你当面答应了他，拿到了他亲笔写的字据，' },
+    '柳蘅从他菜地里挖出了师父的尸骨。',
+  ],
+  a3v_08: [
+    '高首座骗两万大地精说莫古翁死了，他们为了抢大元帅的位子砍了起来，',
+    { if: '!flag.x_a3v08_stop', text: '你叫他们全都跪下。' },
+    { if: 'flag.x_a3v08_stop && visited.rw_v_01', text: '你拦住了，说三天后要把首座和大元帅都赢下来。' },
+    { if: 'flag.x_a3v08_stop && !visited.rw_v_01', text: '你拦住了，说三天后要当着三万人审他。' },
+  ],
+  a3v_09: [
+    '当年送你去死的掌门，戟林、舞镝门、傲山三家让你押上同一条船还了账，',
+    { if: 'var.yin >= 1', text: '棺材匠宋长生也念了照你的印办事死掉的人。' },
+    { if: 'var.yin == 0', text: '棺材匠宋长生的账本上，没有一个人是照你的印死的。' },
+  ],
+
+  // 终章 · 雪耻
+  f_v_01: [
+    '你当着三万人公审高首座，他认了自己怕死、念漏了信，还埋了来问的人，',
+    { if: 'flag.gd_from_f', text: '你叫他们全都跪下。' },
+    { if: '!flag.gd_from_f', text: '又拿树根封死静思堂，要拖到莫古翁坐死。' },
+  ],
+  f_v_02: [
+    { if: 'visited.f_v_03', text: '你看出高首座只怕背后那扇静思堂的门，就把他往门上打，打赢了他，' },
+    { if: 'visited.f_v_03 && flag.gao_bowl', text: '叫他喝下自己下药的粥，送上没有桨的船。' },
+    { if: 'visited.f_v_03 && flag.gao_coffin', text: '叫他躺进棺材，他自己吓死了。' },
+    { if: 'visited.f_v_03 && flag.gao_down', text: '押他下去坐他躲了三十一年的位子。' },
+  ],
+  f_v_03: [
+    { if: "origin == 'sect'", text: '静思堂的梁断了，冯椿替你扛住，说当年只有挑他最恨的你，才能留你一条命，' },
+    { if: "origin == 'sect' && flag.feud_spare", text: '你把他救出来，罚他挑二十年炭。' },
+    { if: "origin == 'sect' && flag.feud_end", text: '你叫他一个人扛着，等你上来。' },
+    { if: "origin == 'sect' && flag.feud_truth", text: '你当众说他有罪也有恩，大家进来帮他扛。' },
+    { if: "origin == 'sir' && !flag.raghu_dead", text: '静思堂的梁断了，罗怙替你扛住，他挂的白旗害你挨了五年骂，' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_spare", text: '你把他拉出来，床单送给他做衣裳。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_end", text: '你烧了床单，叫他扛完就走，别再回来。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_truth", text: '你叫他当众认错，室利人都进来帮他扛。' },
+    { if: "origin == 'sir' && flag.raghu_dead", text: '静思堂的梁断了，摩尼迦替你扛住，说她后悔杀了挂白旗的罗怙，' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_spare", text: '你叫她把床单盖到他坟上。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_end", text: '你烧了床单，不许人再提白旗贼。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_truth", text: '你替他当众说清了挂旗的事。' },
+    { if: "origin == 'deserter'", text: '静思堂的梁断了，贝南替你扛住，说当年是他给追兵指错了路，才吊死四个人，' },
+    { if: "origin == 'deserter' && flag.feud_spare", text: '你把他拽出来，把自己的腰牌也给了他。' },
+    { if: "origin == 'deserter' && flag.feud_end", text: '你跟他一起扛到最后，他把十块腰牌全给了你，走了。' },
+    { if: "origin == 'deserter' && flag.feud_truth", text: '你当众报了十个人的名字，活着的五个都来帮他扛。' },
+  ],
+  f_v_04: [
+    { if: 'visited.end_heilang', text: '莫古翁快冻死了，还非要坐满三十天，' },
+    { if: 'visited.end_heilang && flag.x_fv04_sun', text: '你把太阳往西拨了半天，把他背了出来，他当了首座。' },
+    { if: 'visited.end_heilang && !flag.x_fv04_sun', text: '你骗他说满了，把他背了出来，其实还差半天，他认下这个谎，当了首座。' },
+  ],
+  end_heilang: '莫古翁当了首座，拆石堤填死了口子，你回斧柯山过日子，他每年来给你倒茶，问你说不说他差了半天的事。',
+
+  // 凡人改写 · 雪耻
+  rw_v_01: '四个掌门求你别说出静思堂的口子，还叫弓手瞄着柳蘅逼你，她没有死，你手下一千二百人去抓高首座，全陷在了菜园里。',
+  rw_v_02: [
+    { if: 'visited.rw_v_03', text: '你把高首座从菜园打到三万人面前，他喊了认输，还招了是他怕死才拿你顶死，' },
+    { if: 'visited.rw_v_03 && flag.gao_bowl', text: '你叫他喝下药粥，送上没有桨的船。' },
+    { if: 'visited.rw_v_03 && flag.gao_coffin', text: '你关他在棺材里躺一夜。' },
+    { if: 'visited.rw_v_03 && flag.gao_down', text: '你叫人押他下去坐。' },
+  ],
+  rw_v_03: '你说首座该是你，沈立雪走出静思堂，当着三万人替你作证，说你守满了，莫古翁认了，要再跟你打一场定大元帅。',
+  rw_v_04: [
+    { if: 'visited.rw_v_05', text: '你跟莫古翁在他1419年输掉的擂台上硬打三下，' },
+    { if: 'visited.rw_v_05 && flag.x_rwv04_heard', text: '他假装认输，打聋了你一只耳朵，' },
+    { if: 'visited.rw_v_05', text: '你当着三万人把他打倒了，大元帅归了你。' },
+  ],
+  rw_v_05: [
+    '八派和大地精都给你跪下了，只有狼令元帅不服，带一万人坐船要走，',
+    { if: 'flag.x_rwv05_shot', text: '你盖印放箭，射死了四百一十二个。' },
+    { if: 'flag.x_rwv05_let', text: '你放了他，他烧了两个村子，死了三百一十个室利人。' },
+    { if: 'flag.x_rwv05_boat', text: '你跳上他的船头，劝回来好几千人。' },
+    { if: '!flag.x_rwv05_shot && !flag.x_rwv05_let && !flag.x_rwv05_boat', text: '你说了声回来，船自己划了回来。' },
+  ],
+  rw_v_05b: [
+    { if: "origin == 'sect'", text: '石堤垮了，冯椿拿身子拽住一船人，喊出当年挑你做活口是为了救你，' },
+    { if: "origin == 'sect' && flag.feud_spare", text: '你把他救上来，让他回柴门挑炭。' },
+    { if: "origin == 'sect' && flag.feud_end", text: '六十个人都上了岸，他淹死了。' },
+    { if: "origin == 'sect' && flag.feud_truth", text: '你喊破他的罪和恩，戟林的人把他拉了上来。' },
+    { if: "origin == 'sir' && !flag.raghu_dead", text: '石堤垮了，罗怙拽住一船人，喊出他当年拿床单系在你背上，也是为了藏他自己，' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_spare", text: '你救了他，把床单也给了他。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_end", text: '你救了他，烧了床单，叫他走了。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_truth", text: '他当众认了错，一船人都给你赔了罪。' },
+    { if: "origin == 'sir' && flag.raghu_dead", text: '石堤垮了，摩尼迦拽住一船人，喊出罗怙临死托她说对不起你，' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_spare", text: '你救了她，把床单给罗怙盖了坟。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_end", text: '你救了她，烧了床单，不许人再提白旗贼。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_truth", text: '你替罗怙喊出实情，一船人跳下水救了她。' },
+    { if: "origin == 'deserter'", text: '石堤垮了，贝南拽住一船人，喊出当年是他给追兵指错了路，才吊死四个人，' },
+    { if: "origin == 'deserter' && flag.feud_spare", text: '你救了他，把自己的腰牌也给了他。' },
+    { if: "origin == 'deserter' && flag.feud_end", text: '你救了他，跟他打了一架，赢的人背走十块腰牌。' },
+    { if: "origin == 'deserter' && flag.feud_truth", text: '你照十个名字喊号拉绳，把他和一船人拉上了岸。' },
+  ],
+  rw_v_06: [
+    { if: 'visited.rw_v_end', text: '你去还广室城，总督不认你，拿四千个老弱挡箭，城里人把他捆了，开了城门，六百个室利人回了家。' },
+  ],
+  rw_v_end: '首座和大元帅都是你，你拆了石堤，填死了口子，熔了镣铐，还了广室城，莫古翁跟你回柴门，天天给你劈柴。',
+
+  // 神的改写 · 雪耻
+  gd_v_01: [
+    { if: 'visited.gd_v_02', text: '你说了声跪下，八派和大地精几万人全跪下了，你叫他们一个个报出自己逼谁跪过，说完才能站起来。' },
+    { if: '!visited.gd_v_02', text: '你叫几万人跪下，没有一个人听，全在笑你，你只好照凡人的办法接着干。' },
+  ],
+  gd_v_02: '高首座当众招了，他怕死，不去堵静思堂吸人力气的口子，埋了十一个来问的人，又捆了你去顶死，他从此哑了。',
+  gd_v_03: [
+    { if: 'visited.gd_v_04', text: '莫古翁跪碎了膝盖也要自己站起来，你让他重上擂台，劈完了1419年让高首座搅掉的第一千斧。' },
+  ],
+  gd_v_04: [
+    '你把猪令兵的刀交给死人的家里人，有个老太太认出仇人是自己儿子，下不去手，',
+    { if: 'flag.gd_v_cuts', text: '你叫每家只砍下令的人一刀。' },
+    { if: 'flag.gd_v_farm', text: '你罚九千个兵一人认一家，养老送终。' },
+    { if: 'flag.gd_v_feast', text: '你罚下令的人给死人端一辈子饭。' },
+    { if: 'flag.gd_v_back', text: '你叫那些兵一人赔出十年的命。' },
+  ],
+  gd_v_05: [
+    '你说从此谁也不给谁跪，几万人的膝盖都弯不下去了，有个女人想跪在儿子坟前赔不是，',
+    { if: 'flag.x_gdv05_once', text: '你只为她破了一次例。' },
+    { if: 'flag.x_gdv05_hard', text: '你没有答应她。' },
+    { if: '!flag.x_gdv05_once && !flag.x_gdv05_hard', text: '你叫狼令元帅替她跪了。' },
+  ],
+  gd_v_06: [
+    '高首座下去坐了一天，才知道轮着坐死不了人，傲山的老剑客硬要连坐七天，快冻死了，',
+    { if: 'flag.gd_v_stamp', text: '你踩平口子救了他。' },
+    { if: 'flag.x_gdv06_froze', text: '你没有立刻踩平口子救他，他冻死了。' },
+    { if: 'flag.x_gdv06_half', text: '你下去陪他坐满，他活了下来。' },
+  ],
+  gd_v_06b: [
+    { if: "origin == 'sect'", text: '冯椿叫你放下神力，握着烧着的火把判他该死还是该活，' },
+    { if: "origin == 'sect' && flag.feud_spare", text: '你说该活，叫他往后给柴门挑炭。' },
+    { if: "origin == 'sect' && flag.feud_end", text: '你说该死，劈完一千斧，亲手杀了他。' },
+    { if: "origin == 'sect' && flag.feud_truth", text: '你当众说他卖了柴门，也救了你的命。' },
+    { if: "origin == 'sir'", text: '骂过你白旗贼的室利人叫你放下神力，拿石头砸回来，你一块也没有扔，' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_spare", text: '床单给罗怙做了衣裳。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_end", text: '烧了床单，叫罗怙走了。' },
+    { if: "origin == 'sir' && !flag.raghu_dead && flag.feud_truth", text: '叫罗怙当面跟他们认了错。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_spare", text: '拿床单盖了罗怙的坟。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_end", text: '烧了床单，不许人再提白旗贼。' },
+    { if: "origin == 'sir' && flag.raghu_dead && flag.feud_truth", text: '替死去的罗怙说清了挂旗的事。' },
+    { if: "origin == 'deserter'", text: '贝南叫你放下神力说实话，你告诉他，吊死的四个弟兄听得见他说话，' },
+    { if: "origin == 'deserter' && flag.feud_spare", text: '你把十块腰牌全交给他保管。' },
+    { if: "origin == 'deserter' && flag.feud_end", text: '你跟他打了一架，他赢走了十块腰牌。' },
+    { if: "origin == 'deserter' && flag.feud_truth", text: '你照腰牌点名，他替死掉的四个应了到。' },
+  ],
+  gd_v_end: '大地精把抢来的城一座座还了，东洲再没有人给人下跪，莫古翁还完城，回柴门给你劈柴，你管饭。',
+};

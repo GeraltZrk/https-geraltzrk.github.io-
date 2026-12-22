@@ -698,7 +698,7 @@ export const SCENES = {
       {
         text: '去找乌什卡：她拿着锤子，不知道要干什么', if: '!flag.ushka_left && party.ushka && var.night < 2', once: true, effects: ['approval ushka +1', 'var night +1'],
         result: [
-          '她就蹲在尸车底下。她两只手举着磨骨头的锤子，对着她父亲的太阳穴，比了又比。',
+          '她就蹲在尸车下面，两只手举着磨骨头的锤子，对着她父亲的太阳穴，比了又比。',
           { speaker: '乌什卡', text: '明天他真烧起来，会喊的。我听不了他喊。我现在给他一下，他就不疼了。' },
           '你攥住了锤柄。她的力气比你大，锤子还是往下走了一寸。你看见大酋长闭着眼，眼角是湿的。他醒着，他一动也没有动。',
           { speaker: '你', text: '明天他坐起来作完证，我背他走。烧不着他。' },
@@ -1042,6 +1042,7 @@ export const SCENES = {
       { if: 'flag.a1_x_19', speaker: '大酋长', text: '我说了啊！我都说清楚了啊！他们是聋子吗？' },
       { if: 'flag.a1_x_19', text: '你耳朵里轰的一声。一万个人一起在求神王烧死你，里面还有个孩子的声音，求得比谁都认真。' },
       { if: "flag.a1_x_19 && origin == 'sons'", text: '你家少主罗吉尔站在人堆里，手里攥着银月旗。杀大酋长那天他全看见了，却当众说没看清。现在大酋长替他说了，他低下了头。' },
+      { if: "flag.a1_x_19 && origin == 'sons' && flag.p_x_heard", text: '他背后有个老兵把帽子摘了，举过头顶。埋尸坑那晚，他就跪着听大酋长说过一遍。他冲旁边的人喊：“我早听见了！是真的！”' },
       { if: 'flag.a1_x_19 && flag.golem_seen && party.belgrak', text: '贝尔格拉克爬上车辕，挥着帽子喊：“山顶的石像还跪着！他本来就没死！我亲眼看见的！”一块石头打飞了他的帽子。' },
       { if: 'flag.a1_x_19 && flag.a1_x_mother', text: '给过你鸡蛋的那位母亲也在人堆里。她没有喊，她往旁边让了一步，又把旁边的人也拽开了一步。' },
       { if: 'flag.a1_x_19 && flag.horn_told', text: '独眼的老霍恩带着二十个边区兵冲过来，背对着你，拿盾牌堵死了左边那条巷子。“我说了，你喊一声我就来！”他没有回头，“你还没喊，我先来了！”' },
@@ -1560,12 +1561,12 @@ export const SCENES = {
       { speaker: '古尔赞', text: '还我父亲！我数三下，再不松手，连你一起拽下去！' },
       { if: 'party.ushka', text: '乌什卡已经荡到了北岸。她一只手抓着绳头，一只手朝你伸过来。' },
       { if: 'party.ushka', speaker: '乌什卡', text: '抓绳子！过来！他是你杀的，你跟我一起送他回家！' },
-      '山路上，洛朗提着科琳的罐子，已经跑出去三十步。看山门的贝尔格拉克急得在石阶上直跳：“上山！他要坐上去了！快追啊！”',
+      '山路上，洛朗提着科琳的罐子，已经跑出去三十步。{?flag.a1_x_cut:他的右手还在往下滴血，那是你刚才打伤的。|}看山门的贝尔格拉克急得在石阶上直跳：“上山！他要坐上去了！快追啊！”',
       { speaker: '洛朗', text: '椅子还空着。你不追，我就去坐了。' },
       '你刚往山路上迈了一步，腿就迈不动了。妮克西两只手死死抱着你的腿，鞋底在桥面上拖。',
       { speaker: '妮克西', text: '不许去！山上全是石头，石头种不了地！' },
       { cls: 'blow', text: '你左手拽着车，只空着一只右手。' },
-      { if: 'is.god', text: '你低头看了桥一眼，它就不敢再往下塌。可是三边的人不会一起等你。你救得了桥，你还是得选跟谁走。' },
+      { if: 'is.god', text: '你叫桥先别塌，它就硬撑着没有塌。可是三边的人都要走，你只能跟着一边走。你一走，它就不撑了。' },
       { speaker: '你', text: '大酋长，你再喊一遍！喊到他们信为止！' },
       { speaker: '大酋长', text: '我说过替你作证，今晚我作了，没有用。{m:小子|f:丫头}，往后得你自己喊。' },
       '认识他以来，这是他第一次没有骂你。他咳出一口血，拍着车板吼：“别看我！看路！桥一断，另外两边你都过不去了！”',
@@ -1658,7 +1659,7 @@ export const SCENES = {
       {
         text: '谁也不跟。推着车，自己走（故事到此结束）', effects: ['flag walked_away'],
         result: [
-          '你把阿坦拽了上来，推到一边。然后你把右手揣进了怀里。古尔赞数完了三，南岸的火把举得老高，洛朗站在石阶上回过了头。三边都在喊你，你一个也没有答应。',
+          '你把阿坦拽了上来，推到一边。然后你把右手揣进了怀里。古尔赞数完了三，南岸的火把举得老高，洛朗站在石阶上，回头看着你。三边都在喊你，你一个也没有答应。',
           '你把车推下桥头，推过举着火把的人，推过举着斧子的人。有个兵堵在路中间，跟你脸对着脸。你没有停，他自己让开了。',
           '“你就这么走了？”大酋长在车上问。你说：“我累了。”他想了想：“也行。那你推稳一点。”',
         ], goto: 'end_cart',
@@ -1666,30 +1667,185 @@ export const SCENES = {
     ],
   },
   end_cart: {
-    id: 'end_cart', title: '推车的人', chapter: '结局', loc: '城外的路', date: '1444年',
+    id: 'end_cart', title: '岔路口', chapter: '结局', art: 'load_17', loc: '城外的路', date: '1444年',
+    enter: ['flag fin_cart'],
+    text: [
+      // 第一、二幕走的：洛朗抱着罐子追来
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', text: '洛朗的马横在岔路口，堵死了你的车。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', text: '你推了三天车，才走到这里。他就在你后面追了三天，眼睛里全是血丝，怀里抱着科琳的罐子。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01 && visited.a2t_13', text: '全营都当你躺在坟里。只有他不信，他是踩着你在雪里的脚印找来的。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '洛朗', text: '她骂了我三天三夜。她说要见你一面，见完了，就肯替我叫醒死人。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', text: '科琳是他从背后捅死的，她的魂让他装进了这只罐子。她一开口，天下所有的死人都会爬起来听她的。洛朗要拿这些死人，三个时辰杀光兽人。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', text: '他把盖子拧开了一条缝。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '罐子里的科琳', text: '{pc}！你推着车要去哪？' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '你', text: '我不干了。我累了。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '罐子里的科琳', text: '谁不累！我都死了，还得天天听他说话！' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '洛朗', text: '人你见到了。现在，叫他们起来吧。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', cls: 'blow', speaker: '罐子里的科琳', text: '我骗你的。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '罐子里的科琳', text: '{pc}，砸了它！罐子一碎，我就走了，他再也叫不醒一个死人！快砸！' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', text: '洛朗的剑已经顶在了你胸口上。他没有喊，也没有生气。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', speaker: '洛朗', text: '你不是累了吗？走吧。我不拦你。' },
+      { if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01 && flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone', speaker: '大酋长', text: '你要是就这么走了，我下车！我宁可自己爬！' },
+      // 第三幕走的：乌什卡拿着锤子追来
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', text: '一把磨骨头的锤子砸在车轮前面，木屑溅了你一脸。' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', text: '乌什卡站在岔路口，头发全跑散了，靴子也跑丢了一只。她是大酋长的女儿，她一路追你追到了这里。' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', speaker: '乌什卡', text: '回去！那么多人还在等你！你推起车就走？' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', speaker: '你', text: '我不干了。我累了。' },
+      { if: '(visited.a3h_01 || visited.a3t_01 || visited.a3c_01) && flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone && !visited.a3h_09', speaker: '大酋长', text: '她真生气了。{m:小子|f:丫头}，跑快点！' },
+      { if: '(visited.a3h_01 || visited.a3t_01 || visited.a3c_01) && flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone && visited.a3h_09', text: '她背上还背着大酋长。她把他往你车上一扔，扔得他嗷了一声：“我说了我自己走！”' },
+      { if: '(visited.a3h_01 || visited.a3t_01 || visited.a3c_01) && (!flag.korgus_here || flag.korgus_burned || flag.korgus_gone)', text: '车是空的。她看了一眼空车，又看了你一眼，眼睛红了。' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', text: '她把锤子从泥里拔出来，对准了你的膝盖。' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', cls: 'blow', speaker: '乌什卡', text: '我敲断你的腿，背你回去。' },
+      { if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', text: '她说得出，做得到。她磨过几百副骨头，知道敲哪里断得最干净。' },
+    ],
+    choices: [
+      // 洛朗
+      {
+        text: '迎着剑尖往前走，抢下罐子，砸在车轮上', if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01',
+        check: { skill: 'athletics', dc: 13, adv: 'flag.laurens_lesson', mods: [{ if: 'is.big', n: 2, why: '你挨得起这一剑' }] },
+        ok: {
+          text: [
+            '你往前走了一步。剑尖扎进了你的肩膀，洛朗没想到你不躲，愣了一下。{?flag.laurens_lesson:最后那半步，你等他先动，才落了下去。这是他教你的。|就这一下，够了。}',
+            '罐子撞在车轮上，碎了。',
+            '没有光，也没有响声。只起了一阵风，把洛朗的头发吹得乱七八糟，像有人在他脑袋上狠狠拍了一巴掌。',
+            { speaker: '科琳', text: '……可算清静了。{pc}，谢了啊。推稳点。' },
+            '洛朗跪在地上捡瓦片，一片一片往一起拼。你推着车从他旁边走了过去。走出去很远，你回过头，他还在拼。',
+          ],
+          effects: ['damage 1d8', 'flag a1_x_jar_free'], goto: 'end_cart_b',
+        },
+        fail: {
+          text: [
+            '你的手指头已经碰到了罐子。剑柄砸在你手腕上，又一下捣在你肚子上，你趴在路边，把三天的饭全吐了出来。',
+            '他把盖子拧了回去，一圈，两圈。罐子里的声音越来越小。',
+            { speaker: '罐子里的科琳', text: '没事！你走你的！我接着骂他！' },
+            '洛朗翻身上了马，很有礼貌地冲你点了点头，朝着打仗的方向去了。你追了半里地，没有追上。',
+          ],
+          effects: ['damage 2d6', 'flag a1_x_jar_left'], goto: 'end_cart_b',
+        },
+      },
+      {
+        text: '抱住罐子，拿后背对着他的剑：这次她的后背，我守着', tag: '科琳的队伍', if: "!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01 && origin == 'corintar'",
+        effects: ['damage 1d8', 'flag a1_x_jar_free'],
+        result: [
+          '十一日那天，洛朗在你耳边喊：“去吧，她身后有我！”你就走开了六步。这一次，你一步也没有走。',
+          { speaker: '你', text: '捅吧。你不是最会从背后捅吗？' },
+          '剑尖扎进来一寸，停住了。你听见剑在响，是他的手在抖。他捅科琳的时候，手一点也没有抖。',
+          '剑掉在了地上。你揭开盖子，把罐子朝下，磕了磕，像磕一只空碗。一阵风从你怀里钻了出去，绕到你背后，停了一下。',
+          { speaker: '科琳', text: '你的后背我也看过了。没人。走吧。' },
+        ], goto: 'end_cart_b',
+      },
+      {
+        text: '问洛朗：她三个时辰没有起来，你想过没有，是她自己不肯？', if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01',
+        check: { skill: 'persuasion', dc: 14 },
+        ok: {
+          text: [
+            '洛朗算过三个时辰，算过十二个弟兄，算过一条命换多少条命。他没有算过这个。他低头去看罐子，嘴唇动了好几次。',
+            { speaker: '洛朗', text: '……是吗？' },
+            { speaker: '罐子里的科琳', text: '是。我一回头，看见捅我的是你，我就不想起来了。' },
+            '他的手指头一根一根松开了。罐子从他怀里滑下去，掉在石头上，碎了。',
+            '一阵风从你们两个中间刮了过去。洛朗站在路当中，两只手还保持着抱罐子的样子，一直站到天黑。',
+          ],
+          effects: ['flag a1_x_jar_free'], goto: 'end_cart_b',
+        },
+        fail: {
+          text: [
+            { speaker: '洛朗', text: '想过。我每天夜里都想。所以我没敢问她。' },
+            '他抢在科琳开口以前，把盖子拧死了。罐子在他怀里咚咚地撞，他抱得更紧，像抱着一个哭闹的孩子。',
+            '他上了马，朝着打仗的方向去了。你站在路口，还听得见罐子在撞。',
+          ],
+          effects: ['flag a1_x_jar_left'], goto: 'end_cart_b',
+        },
+      },
+      {
+        text: '扶正车把，往另一条路上推。她的事，我也不管了', if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01', effects: ['flag a1_x_jar_left'],
+        result: [
+          { speaker: '罐子里的科琳', text: '{pc}！你回来！{pc}！' },
+          '你低着头推。她喊了你十一声，你一声一声都听见了，一声也没有答。到第十二声，她不喊了。',
+          { speaker: '罐子里的科琳', text: '……那你把鞋带系上。松了。' },
+          '你低头一看，真的松了。你蹲下来系鞋带，系了很久。等你站起来，洛朗的马已经走远了。',
+        ], goto: 'end_cart_b',
+      },
+      {
+        text: '对罐子说：科琳，自己走出来', tag: '神', if: '!visited.a3h_01 && !visited.a3t_01 && !visited.a3c_01 && is.god', effects: ['flag a1_x_jar_free'],
+        result: [
+          '盖子自己转了起来，一圈，两圈，掉在了地上。洛朗拿两只手去捂，捂不住，他的手指头从风里穿了过去。',
+          '雪地上多了一个脚印，又多了一个。一步一步，走到洛朗跟前，停住了。啪的一声，他脸上多了一个通红的巴掌印。',
+          { speaker: '科琳', text: '这一下，替我那条腿打的。' },
+          '脚印绕过你的车，朝南边走了，越走越快，后来跑了起来。洛朗捂着脸站在那里，好像终于有人回答了他一句话。',
+        ], goto: 'end_cart_b',
+      },
+      // 乌什卡
+      {
+        text: '站着不躲：你敲吧。敲断了，我爬着走', if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', effects: ['damage 1d6'],
+        result: [
+          '锤子带着风下来了。你闭上了眼睛。',
+          '咔嚓一声，断的是车轮。飞出来的木茬扎进了你的小腿。乌什卡跪在车轮旁边，拿拳头捶地。',
+          { speaker: '乌什卡', text: '你倒是躲啊！你躲了，我就有理由追你了！' },
+          '你们两个修了一夜的车轮，谁也没有说话。天亮的时候，她把你磨破的手套要走，坐在路边给你缝好了，扔在你脸上：“滚吧。推稳点。”',
+        ], goto: 'end_cart_b',
+      },
+      {
+        text: '抢她的锤子', if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01', check: { skill: 'athletics', dc: 14 },
+        ok: {
+          text: [
+            '你抓住锤柄往怀里一带。她没有松手，整个人撞在你身上，拿头顶着你的胸口，跟你较劲，较着较着，不动了。',
+            { speaker: '乌什卡', text: '……拿走。省得我真敲下去。' },
+            '那把锤子她从来不离手，没有它，她不会走路。你把它塞回了她手里。她拿袖子擦了一把脸，走到车后面，替你把车推上了坡。',
+          ],
+          goto: 'end_cart_b',
+        },
+        fail: {
+          text: [
+            '你抢晚了。锤子落在你膝盖上，你疼得在地上打滚。乌什卡把锤子一扔，脸比你还白：“你怎么不躲！我吓唬你的！”',
+            '她把你抱上了车，自己抬起了车把。她站在岔路口，左边看看，右边看看。左边能回去，右边是你要走的路。',
+            { speaker: '乌什卡', text: '……往哪边？' },
+            '你指了右边。她骂了你一路，推了你十里地，等你站得起来了，才把车把还给你。',
+          ],
+          effects: ['damage 2d6'], goto: 'end_cart_b',
+        },
+      },
+      {
+        text: '告诉她：我每往前走一步，就有人替我死。我不想再数了', if: 'visited.a3h_01 || visited.a3t_01 || visited.a3c_01',
+        result: [
+          { speaker: '你', text: '布罗克，老布兰多克，还有好些人。他们的名字我全背得出来。再往前走，就该背你的了。' },
+          '乌什卡的锤子举在半空，举了很久。',
+          { speaker: '乌什卡', text: '那你让我背你的？' },
+          '你答不上来。她把锤子放了下来，走过来拿额头撞了一下你的额头，撞得你眼冒金星：“走吧。推慢点。等我忙完了，好追得上你。”',
+        ], goto: 'end_cart_b',
+      },
+      {
+        text: '问她：那你跟不跟我走？', if: '(visited.a3h_01 || visited.a3t_01 || visited.a3c_01) && flag.ushka_love', effects: ['companion +ushka'],
+        result: [
+          '乌什卡张着嘴，锤子掉了下来，砸在她自己那只没穿靴子的脚上。',
+          { speaker: '乌什卡', text: '你现在才问！我跑了一夜，你现在才问！' },
+          '她单脚跳了三圈，疼得直骂，骂完爬上了车：“推啊。我脚断了，走不了路。这是你害的，你得推我一辈子。”',
+        ], goto: 'end_cart_b',
+      },
+    ],
+  },
+  end_cart_b: {
+    id: 'end_cart_b', title: '推车的人', chapter: '结局', art: 'load_17', loc: '城外的路', date: '1444年',
     enter: ['flag fin_cart'],
     ending: 'cart_goes_on',
     text: [
-      '你把车推到城外的岔路口，松了手。车没有停，因为路是下坡。',
-      { if: 'flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone && party.ushka', text: '乌什卡追上去，一只手按住车沿，回头看了你一眼。车上的大酋长骂骂咧咧：“{m:小子|f:丫头}，那一架算你欠我的！下次我站着打！”' },
-      { if: 'flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone && !party.ushka', text: '你追上去，一只手按住车沿。车上的大酋长骂骂咧咧：“{m:小子|f:丫头}，那一架算你欠我的！下次我站着打！”乌什卡从路那头走过来，一把将车抢了过去：“他归我骂。”走出去十几步，她又折回来，把你磨破的手套要走，坐在路边给你缝好了。' },
-      { if: '!flag.korgus_here || flag.korgus_burned || flag.korgus_gone', text: '车是空的。它自己滚出去很远，撞在一棵树上，停了。你走过去，把它扶正，又推了起来。车上没有人骂你推得慢了，你推得很慢。' },
-      '你以为没有人会来送你。你一抬头，看见路边站着人，站了一路。',
+      '过了岔路口就是下坡，车自己跑了起来，你追着它跑。',
+      { if: 'flag.a1_x_jar_free', text: '那年冬天，两边的兵都等着死人爬起来打仗。死人一个也没有动。科琳走了，再也没有人叫得醒他们。这件事是你干的，谁也不知道。' },
+      { if: 'flag.a1_x_jar_left', text: '科琳的罐子还在洛朗手里。听说他夜里把罐子放在枕头旁边，她从天黑骂到天亮，一个死人也不肯替他叫。你每次系鞋带，都会停一下。' },
+      { if: 'flag.korgus_here && !flag.korgus_burned && !flag.korgus_gone', text: '车上的大酋长骂骂咧咧：“你推得像狗爬！{m:小子|f:丫头}，那一架算你欠我的！下次我站着打！”' },
+      { if: '!flag.korgus_here || flag.korgus_burned || flag.korgus_gone', text: '车是空的。它自己滚出去很远，撞在一棵树上，停了。你走过去把它扶正，又推了起来。车上没有人骂你推得慢了，你推得很慢。' },
+      '你以为没有人会来送你。你一抬头，路边站着人。',
       // 第一幕就走的
-      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && flag.horn_told', text: '第一个是老霍恩。他把儿子从坑里背了出来，埋在自家院子里，左脚的鞋带是他重新系的。他给你敬了个军礼，脚上还是没有靴子。' },
-      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && flag.daras_alive', text: '裁缝达拉斯塞给你一个包袱，里面是一件新外衣：“别回头就行，后背那条线我没缝直。”你穿上走出去十步，后背裂了。他追上来，举着针跑了半里地。' },
-      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && flag.ottog_alive', text: '奥托格要回威克斯了，还扛着他那架梯子。他闺女会叫爹了。他说，闺女的名字刚改过，叫科琳，叫一声她就笑。' },
-      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c', text: '走到河边你才发现，后面跟着三百个俘虏。你没说过要带他们，看守也没敢拦。马布格数了三遍，一个不少。阿坦走在最后，抱着死人簿，一个名字一个名字地念晨祷。' },
+      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && flag.horn_told', text: '是独眼的老霍恩。他把儿子从坑里背了出来，埋在自家院子里，左脚的鞋带是他重新系的。他给你敬了个军礼，脚上还是没有靴子。' },
+      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && !flag.horn_told && flag.daras_alive', text: '是裁缝达拉斯。他塞给你一件新外衣：“别回头就行，后背那条线我没缝直。”你穿上走出去十步，后背裂了。他追上来，举着针跑了半里地。' },
+      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c && !flag.horn_told && !flag.daras_alive && flag.ottog_alive', text: '是抱梯子的奥托格。他要回威克斯了，他闺女会叫爹了。他说，闺女的名字刚改过，叫科琳，叫一声她就笑。' },
+      { if: '!flag.rt_h && !flag.rt_t && !flag.rt_c', text: '走到河边你才发现，后面跟着三百个兽人俘虏。你没说过要带他们，看守也没敢拦。阿坦走在最后，抱着死人簿，一个名字一个名字地念晨祷。' },
       // 承嗣
-      { if: 'flag.rt_h', text: '兽人从路两边站了起来。断桥那夜以后，你带着他们过了河，给他们找到了能过冬的地方。有个半大的兽人孩子把自己的干粮全塞给了你，塞完就跑，跑出去老远又停下来，看着那块干粮咽口水。' },
-      { if: 'flag.rt_h && flag.h_swap', text: '石桥上换回来的那六十个俘虏也来了，一个不少。他们不会说人类的谢谢，就一个一个走过来，拿额头撞一下你的额头。撞到第二十个，你眼前全是金星，还得接着站好。' },
-      { if: 'flag.rt_h && !flag.gurzan_dead', text: '古尔赞个子最高，一眼就看得见。他腰上还别着你杀他父亲的那件凶器：“我替你留着。你哪天想要回去，自己来拿。打得过我就行。”' },
+      { if: 'flag.rt_h && !flag.gurzan_dead', text: '是古尔赞。他个子最高，一眼就看得见，腰上还别着你杀他父亲的那件凶器：“我替你留着。你哪天想要回去，自己来拿。打得过我就行。”' },
+      { if: 'flag.rt_h', text: '有个半大的兽人孩子把自己的干粮全塞给了你，塞完就跑，跑出去老远又停下来，看着那块干粮咽口水。' },
       // 试炼
-      { if: 'flag.rt_t', text: '试炼山的厨子波利端着一碗粥，在路边等了你一天，粥上结了冰，他还在说趁热喝。他在山上煮了一辈子的粥，看着人上山，再去给他们收尸。活着自己走下来的，你是第一个。' },
-      { if: 'flag.rt_t && flag.t_jar && !flag.jars_smashed', text: '科琳的罐子你托给了蓝牙。那么大的一个大团长，抱着罐子站在路边，不敢喘大气。罐子里骂了一声：“走快点！别磨蹭！”你们两个一起站直了。' },
-      { if: 'flag.rt_t && !flag.t_jar && !flag.jars_smashed && !flag.laurens_dead', text: '科琳的罐子还在洛朗手里。听说他夜里睡不着，把罐子放在枕头旁边，她从天黑骂到天亮，他一句也不还嘴。' },
+      { if: 'flag.rt_t', text: '是试炼山的厨子波利。他端着一碗粥等了你一天，粥上结了冰，他还在说趁热喝。他在山上煮了一辈子的粥，看着人上山，再去给他们收尸。活着自己走下来的，你是第一个。' },
       // 无冕
-      { if: 'flag.rt_c', text: '地下通道里那几千个人搬到了河边，头顶上有天，脚下有地。他们一句口号也没喊，一家给你一样吃的，你的口袋装不下了，就往车上堆，堆得你推不动。' },
+      { if: 'flag.rt_c', text: '是地下通道里的那几千个人。他们一句口号也没喊，一家给你一样吃的，你的口袋装不下了，就往车上堆，堆得你推不动。' },
       { if: 'flag.rt_c && !flag.tan_dead', text: '阿坦站在最后面。他每天早上还是念四十一句晨祷，念完了，自己答自己一句：“听见了，去吃饭吧。”今天他把这句说给了你听。' },
       // 出身
       { if: "origin == 'corintar'", text: '你怀里还有科琳那截断了的盾带。你把它系在路边的树上，从树下往前走了六步。十一日那天你也走了六步，她就倒在你背后。这一次你回过头，盾带好好地飘在那里。' },

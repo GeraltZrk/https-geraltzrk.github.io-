@@ -76,6 +76,8 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
   const eng = new Engine(db, sc, state);
   const out = { origin: origin.id, faction: faction ? faction.id : null, cls: ch.cls, race: ch.race, seed, steps: 0, ending: null, problem: null, visited: null, fights: 0, losses: 0, trace: [] };
   const fought = {};
+  const tell = opts.tell || (() => {});   // tools/transcript.mjs writes down what the player sees
+  tell('start', { state, ch, origin, faction });
   try {
     let v = eng.start();
     for (let step = 0; step < STEP_LIMIT; step++) {
@@ -83,7 +85,8 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       const st = eng.state;
       autoLevel(st, db, rnd);
       if (opts.trace) out.trace.push(`${st.scene} [${v.type}]`);
-      if (v.type === 'ending') { out.ending = v.ending; if (!opts.noEpilogue) eng.epilogue(); break; }
+      if (v.type !== 'combat') tell('view', v, st);
+      if (v.type === 'ending') { out.ending = v.ending; if (!opts.noEpilogue) tell('epilogue', eng.epilogue()); break; }
       if (v.type === 'gameover') { out.losses++; if (!eng.undo()) { out.problem = `gameover at ${st.scene} with no undo`; break; } eng.state.cheats.god = true; v = eng.view(); continue; }
       if (v.type === 'combat') {
         out.fights++;
@@ -91,6 +94,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
         if (fought[st.scene] > 40) { out.problem = `soft-lock: the fight at scene ${st.scene} keeps starting over`; break; }
         const res = fight(eng, rnd);
         if (res === 'lose') out.losses++;
+        tell('fight', { enc: st.combat.enc, log: st.combat.log, result: res, round: st.combat.round });
         v = eng.finishCombat();
         if (v.type === 'result' && !st.pending.goto && !st.pendingEnding) { out.problem = `soft-lock: the text after the fight (${res}) at scene ${st.scene} has no goto`; break; }
         continue;
@@ -106,6 +110,7 @@ export function playOnce(db, sc, origin, faction, seed, opts = {}) {
       const pool = fresh.length && rnd() < 0.85 ? fresh : open;
       // opts.pick(open, state, sceneDef, rnd) may steer the walk (tools/reach.mjs); it must draw randomness only from rnd
       const pick = (opts.pick && opts.pick(open, st, sc.scenes[st.scene], rnd)) || pool[Math.floor(rnd() * pool.length)];
+      tell('pick', pick, st);
       if (opts.trace) out.trace.push(`    > ${pick.tag ? '[' + pick.tag + '] ' : ''}${pick.text}`);
       v = eng.choose(pick.i);
     }

@@ -55,6 +55,7 @@
   "a1_21",
   "a1_22",
   "end_owed",
+  "end_owed_b",
   "a2k_01",
   "a2k_02",
   "a2k_03",
@@ -247,7 +248,8 @@
    "a1_20",
    "a1_21",
    "a1_22",
-   "end_owed"
+   "end_owed",
+   "end_owed_b"
   ],
   "act2_r1.js": [
    "a2k_01",

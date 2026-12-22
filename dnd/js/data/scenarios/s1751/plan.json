@@ -82,6 +82,7 @@
   "f_k_04",
   "end_k",
   "end_k_b",
+  "end_k_c",
   "rw_k_01",
   "rw_k_01b",
   "rw_k_02",
@@ -293,7 +294,8 @@
    "f_k_03",
    "f_k_04",
    "end_k",
-   "end_k_b"
+   "end_k_b",
+   "end_k_c"
   ],
   "rewrite_r1.js": [
    "rw_k_01",
@@ -764,6 +766,10 @@
   "t_wk4",
   "t_wk5a",
   "t_wk5b",
+  "t_wk5c",
+  "t_k37",
+  "k_dyer_lost",
+  "shenyan_white",
   "t_sent_back",
   "t_r25",
   "t_r27",

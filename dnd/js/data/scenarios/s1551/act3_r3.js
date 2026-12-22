@@ -10,10 +10,11 @@ export const SCENES = {
       { if: '!flag.a3d_01_turned', text: '你身后的脚步声，走三步，停一步，再走三步。' },
       { if: '!flag.a3d_01_turned && !flag.crossed && !flag.gd_night && !is.god', text: '陪你来的五十个弟兄昨夜全倒在这三百步里。后面不该还有人。' },
       { if: '!flag.a3d_01_turned && !flag.crossed && (flag.gd_night || is.god)', text: '昨夜城上的箭全扎在你脚边，陪你来的五十个弟兄一个没少，正坐在沟沿上拍土。他们先看见了，张着嘴，忘了合上。' },
-      { if: '!flag.a3d_01_turned && flag.crossed', text: '昨夜老营长埃兰多把你藏进填沟队，天亮前督战队把你搜了出来。统帅贾希德判你不带刀，背一袋土，走在第一排，退一步就砍。你一个人走到了内城的沟边。' },
+      { if: '!flag.a3d_01_turned && flag.crossed', text: '昨夜老营长埃兰多把你藏进填沟队，天亮前督战队把你搜了出来。统帅贾希德判你不带刀，背一袋土，走在第一排，退一步就砍。他说：“你跟嘴里那根骨头一起埋进沟里，谁也别想再挖出来。”为什么，他没有说。你一个人走到了内城的沟边。' },
       { if: '!flag.a3d_01_turned', text: '你回过头。' },
       { if: '!flag.a3d_01_turned', text: '一万个人，一人背着一袋土。', cls: 'blow' },
-      { if: '!flag.a3d_01_turned', text: '他们的枪全插在营门口的地上。走在最前面的是埃兰多。{?flag.crossed:贾希德派他督战，要他拿刀跟着你|昨夜他举着督战的刀跟在你背后，一路喊往前走，别回头}。现在刀没了，他肩上也扛着一袋。' },
+      { if: '!flag.a3d_01_turned && flag.crossed', text: '他们的枪全插在营门口的地上。走在最前面的是埃兰多。贾希德派他督战，要他拿刀跟着你。现在刀没了，他肩上也扛着一袋。' },
+      { if: '!flag.a3d_01_turned && !flag.crossed', text: '他们的枪全插在营门口的地上。埃兰多就站在你旁边，举着督战的刀，跟着你走了一夜。他看了一眼那些人，把刀往地上一插，从第一个人肩上接过一袋土，排进了队里。' },
       { if: '!flag.a3d_01_turned', speaker: '埃兰多', text: '让让，孩子，挡路了。' },
       { if: '!flag.a3d_01_turned', speaker: '你', text: '军令是叫我一个人填。' },
       { if: '!flag.a3d_01_turned', speaker: '埃兰多', text: '军令说退一步就砍，没说不许跟。' },
@@ -21,8 +22,13 @@ export const SCENES = {
       { if: '!flag.a3d_01_turned && !flag.crossed', speaker: '拉津', text: '我到每个营就说一句。我说，{ta}一个人替你们填沟去了。' },
       { if: '!flag.a3d_01_turned && flag.crossed', text: '人是小兵拉津叫来的，就是那个只会写自己名字的豺狼人。他抱着贾希德换下来的旧号，一夜跑了二十个营，嗓子已经哑了。' },
       { if: '!flag.a3d_01_turned && flag.crossed', speaker: '拉津', text: '我就讲渡口那天。统帅说光照着谁就砍谁，光照了{ta}十年，{ta}还活着。我说，这样的人叫人拿去填沟，你们睡得着？' },
+      { if: '!flag.a3d_01_turned && flag.crossed && flag.rt_h', speaker: '背土的枪兵', text: '去年你带着人守山剌，我哥死在你墙下面。我不是替你来的，我是跟着埃兰多来的。' },
+      { if: '!flag.a3d_01_turned && flag.crossed && flag.rt_h && !flag.a3d_01_kam', text: '女医迦摩罗天亮前从内城的水门溜了出来，背着药箱，挨个给人扎伤口，挨个骂。' },
       { if: '!flag.a3d_01_turned && flag.a3d_01_kam', text: '女医迦摩罗也从外城跑来了。城破那夜看守跑光，她自己砸开了囚车的锁，现在背着药箱，挨个给人扎伤口，挨个骂。' },
       { if: '!flag.a3d_01_turned && flag.a3d_01_layena', text: '鹰身女妖莱耶娜从天上落下来，爪子里也拎着一袋土。“教士沙雷克死了，他那一袋我替他背，”她说，“不收钱。”' },
+      { if: '!flag.a3d_01_turned && flag.a3d_01_sahrek', text: '队伍最后面站着教士沙雷克，背着一袋土，离你远远的，不敢过来。塞利姆是他捂死的，这件事你早就知道了。' },
+      { if: '!flag.a3d_01_turned && flag.a3d_01_sahrek', speaker: '沙雷克', text: '我倒完这袋就走。' },
+      { if: '!flag.a3d_01_turned && flag.a3d_01_sahrek', speaker: '你', text: '别走。你欠塞利姆的，走了谁还？' },
       { if: '!flag.a3d_01_turned && flag.crossed && flag.rt_l && !flag.gd_night', text: '迦摩罗昨夜给你的喉咙缝了十七针。你说一个字，漏半个字的气。' },
       { if: '!flag.a3d_01_turned && flag.carpenter_alive && !flag.gd_night && !is.god', text: '死人堆里伸出一只手，抓住了你的脚脖子。欠东家三十个金币的木匠抬起头来。' },
       { if: '!flag.a3d_01_turned && flag.carpenter_alive && !flag.gd_night && !is.god', speaker: '木匠', text: '谁踩我手？……哦，是你。那没事。' },
@@ -51,7 +57,7 @@ export const SCENES = {
       { if: 'flag.kamala_jailed', then: ['flag a3d_01_kam', 'unflag kamala_jailed'] },
       { if: 'party.viraj', then: ['companion -viraj', 'flag viraj_foe'] },
       { if: '!party.kamala', then: ['companion +kamala'] },
-      { if: '!party.sahrek && !flag.sahrek_dead', then: ['companion +sahrek', 'unflag sahrek_gone'] },
+      { if: '!party.sahrek && !flag.sahrek_dead', then: ['flag a3d_01_sahrek', 'companion +sahrek', 'unflag sahrek_gone'] },
       { if: 'flag.sahrek_dead && !party.layena', then: ['flag a3d_01_layena', 'companion +layena', 'unflag layena_gone'] },
       { if: 'is.god', then: ['flag gd_night'] },
       'world host +2',
@@ -143,10 +149,11 @@ export const SCENES = {
         if: 'flag.a3d_01_turned',
         effects: ['rep raj +1', 'rep commons +1'],
         result: [
-          '你走到内城门前，抬手敲了三下。门里面连脚步声都没有。',
-          { speaker: '守将', text: '你们的刀呢？' },
+          '你走到内城门前，抬手敲了三下。{?flag.crossed && flag.rt_h:出来开门的是国王的卫队长。他弟弟阿周昨天就死在这扇门后面。|门里面连脚步声都没有。}',
+          { speaker: '{?flag.crossed && flag.rt_h:卫队长|守将}', text: '你们的刀呢？' },
           { speaker: '你', text: '插在后面了。开门，今天谁都不用死。' },
-          '门开了一条缝，守将探出半个脑袋，数了数一万双空手。他把剑解下来，靠在了墙上。内城破了，一个人没死。贾希德远远看着，拨马走了。',
+          { if: '!(flag.crossed && flag.rt_h)', text: '门开了一条缝，守将探出半个脑袋，数了数一万双空手。他把剑解下来，靠在了墙上。内城破了，一个人没死。贾希德远远看着，拨马走了。' },
+          { if: 'flag.crossed && flag.rt_h', text: '他看着你，又数了数你背后一万双空手。昨夜没有锁到你手上的那半副镣铐还在他手里，他扔在你脚边，让开了门。今天早上内城没有死人。贾希德远远看着，拨马走了。' },
           '没有人欢呼。三千个老兵站在原地，你看我，我看你。',
           '埃兰多低头看着自己的两条腿。',
           { speaker: '埃兰多', text: '孩子，它们怎么不听我的？' }
@@ -181,14 +188,18 @@ export const SCENES = {
       { if: 'flag.a3d_02_told', speaker: '你', text: '她问家在哪里。他背了一句爷爷的话，凤凰旗插过的地方，都是家。' },
       { if: 'flag.a3d_02_told', text: '所以你们一百年停不下来。每打下一座城，愿望就做完一截。全做完那天，巨灵走，你们三千人一起倒下。', cls: 'reveal' },
       { if: 'flag.a3d_02_told', speaker: '你', text: '贾希德怕的就是这个。每次快打赢了，他就把军情卖给对岸。他前后卖掉了五千个弟兄，好让你们接着活。' },
-      { if: 'flag.a3d_02_told && flag.crossed && flag.rt_h', text: '你在对岸亲眼见过那些递过来的条子，是他的字。' },
+      { if: 'flag.a3d_02_told && visited.a1_19 && flag.a1_19_vow', text: '你从靴筒里抽出一张带血的字条，放在他手心里。“今晚第三次换岗，东墙，骑兵从天上来。”夜袭山剌的第二天早上你发过誓，要找出写它的人。' },
+      { if: 'flag.a3d_02_told && visited.a1_19 && !flag.a1_19_vow', text: '夜袭山剌的第二天早上，你们从死人身上翻出过一张字条：“今晚第三次换岗，东墙，骑兵从天上来。”你一个字都没有忘，背给他听。' },
+      { if: 'flag.a3d_02_told && visited.a1_19', speaker: '埃兰多', text: '那天吊过墙去的三十个人，也是他卖的？' },
+      { if: 'flag.a3d_02_told && visited.a1_19', speaker: '你', text: '也是他。' },
+      { if: 'flag.a3d_02_told && flag.crossed && flag.rt_h', text: '在对岸你见过那些递过来的条子。今天早上判你去填沟的那张军令，也是同一个人的字。' },
       { if: 'flag.a3d_02_told && flag.crossed && flag.rt_l', text: '进城那天他当着你的面认过，连着三夜往城里射信、叫守军死守的，就是他。' },
+      { if: 'flag.a3d_02_told && flag.crossed', text: '他为什么要把你跟指骨一起埋进沟里，现在说得通了。骨头没有人找得到，巨灵就走不了，三千老兵就能一直活着。' },
       { if: 'flag.a3d_02_told', text: '埃兰多不动了。再开口的时候，他的声音小得像怕吵醒谁。' },
       { if: 'flag.a3d_02_told', speaker: '埃兰多', text: '五千个孩子，换我们三千个老东西？' },
-      { if: 'flag.a3d_02_told', text: '他抓起刀，一刀捅进了自己胸口。你喊都没有来得及喊。' },
-      { if: 'flag.a3d_02_told', text: '他把刀拔出来，凑到灯下面，翻过来给你看。刀是干的。' },
+      { if: 'flag.a3d_02_told', text: '他从怀里摸出一面小铜镜，凑到灯下面，照自己左边那半条眉毛。{?flag.elando_mirror:山口开打的前一夜，你陪他照过一次。|}一百年了，缺的那半条没有长出来。' },
       { if: 'flag.a3d_02_told', speaker: '埃兰多', text: '你看看。五千条命，他就换回来这个。' },
-      { if: 'flag.a3d_02_told && flag.elando_mirror', text: '他从怀里摸出那面小镜子。两年前山口开打的前一夜，你陪他照过，左边那半条眉毛，一百年没有长出来。他照了一眼，把镜子扣在了铺上。' },
+      { if: 'flag.a3d_02_told', text: '他把镜子扣在了铺上。' },
       { if: 'flag.a3d_02_told', text: '帐篷外面安静得很，喝酒的声音不知道什么时候停了。' },
       { if: 'flag.a3d_02_told', speaker: '埃兰多', text: '外面那三千个，有一半是我亲手招来的。他们要是知道了，今晚就有人去砍贾希德，也有人去跳河。你说，告不告诉他们？' }
     ],
@@ -200,7 +211,7 @@ export const SCENES = {
         effects: ['flag a3d_02_told'],
         result: [
           { speaker: '你', text: '你死了。一四四六年，明见山下，正午。你们三千人，死在同一天。' },
-          { speaker: '埃兰多', text: '胡说！那天先知打赢了佐迦，我亲眼……' },
+          { speaker: '埃兰多', text: '{?flag.elando_heart:我知道我没有心跳。可是一四四六年？|胡说！}那天先知打赢了佐迦，我亲眼……' },
           '他停住了。抓着你领子的手慢慢松开。',
           { speaker: '埃兰多', text: '我没看见。有匹马压在我身上，我听见自己骨头断了。后来我站起来了，马没有。' },
           '刀从他手里掉下来，扎在地上，晃了很久。'
@@ -217,7 +228,7 @@ export const SCENES = {
           { speaker: '埃兰多', text: '你疯了！松手！松手！' },
           { if: '!is.god', text: '他先扔了刀，扯下袖子来堵你的伤口，堵着堵着，不动了。他看看你的血，又看看自己的虎口。白天扛土袋，麻绳在那里勒开了一道大口子。里面是干的。' },
           { if: 'is.god', text: '他扔了刀，掰开你的手找伤口，一道印子都没有找着。他又看看自己的虎口。白天扛土袋，麻绳在那里勒开了一道大口子。里面是干的。' },
-          { if: '!is.god', speaker: '埃兰多', text: '我的呢？孩子，我的血呢？' },
+          { if: '!is.god', speaker: '埃兰多', text: '{?flag.elando_heart:没有心跳，我认了。可我的血呢？|我的呢？}孩子，我的血呢？' },
           { if: 'is.god', speaker: '埃兰多', text: '你是神，刀割不动你。可我这一道割开了啊。孩子，我的血呢？' },
           { speaker: '你', text: '一四四六年就流完了。你们三千人，全死在明见山下。' },
           '他坐在那里想了很久。他说他想起来了，那天有匹马压在他身上，他听见自己骨头断了，后来他站起来了，马没有。'
@@ -230,7 +241,7 @@ export const SCENES = {
         if: '!flag.a3d_02_told && origin == \'book\'',
         effects: ['flag a3d_02_told'],
         result: [
-          '封皮里缝着你爹达里安抄下的最后一句话。你递过去，埃兰多凑着灯，一个字一个字地念。',
+          '封皮里缝着一张你自己描下来的纸，上面是你爹达里安抄的最后一句话。你递过去，埃兰多凑着灯，一个字一个字地念。',
           { speaker: '埃兰多', text: '他没有从肚子里出来。谁没有出来？' },
           { speaker: '你', text: '贾达尔。佐迦把他吞了，他就死在里面。你们三千人跟着他，死在同一天。我爹把这件事抄了下来，贾希德就砍了他的头。' },
           '埃兰多的嘴张了几次。',
@@ -291,7 +302,7 @@ export const SCENES = {
         effects: ['flag vets_know', 'approval kamala +1'],
         result: [
           '埃兰多整了整衣领，走出帐篷。三千人早就站在外面了，谁也没有出声。他张了三次嘴。',
-          { speaker: '埃兰多', text: '弟兄们，我们死了。一四四六年死的。我也是今晚才知道。' },
+          { speaker: '埃兰多', text: '弟兄们，我们死了。一四四六年死的。{?flag.elando_heart:我去年就知道自己没有心跳，没敢告诉你们|我也是今晚才知道}。' },
           '很久以后，有个声音从后排传过来：“那我欠你的那顿酒，还算不算？”',
           { speaker: '埃兰多', text: '算！死了也得还！' },
           '三千个人哄地笑了，笑声里有人在干嚎，一滴眼泪都没有，死人流不出来。',
@@ -361,7 +372,7 @@ export const SCENES = {
       { if: '!flag.a3d_03_top && flag.bully_paid && flag.crossed && flag.rt_h', text: '去年在山剌，你当着三百个守军叫他还过账，他弯着腰哭的样子，他这辈子都忘不了。' },
       { if: '!flag.a3d_03_top', speaker: '{?origin == \'book\':泽隆达尔}{?origin == \'clerk\' && !flag.nara_dead:那罗延}{?origin == \'clerk\' && flag.nara_dead:那罗延的侄子}{?origin == \'convert\':卡尔宗}', text: '你吹！你吹什么我都不动！我动一下，我是你养的！' },
       { if: '!flag.a3d_03_top', text: '他喊得全场都听见了，腿抖得像筛子。刀刃下面已经压出了一道红印。' },
-      { if: '!flag.a3d_03_top', text: '塔下站着五万人，正午早就过了，今天还没有开饭。你和贾希德各有一半人马。这一声五万人全听了，军团归你。有一个不听，他就砍一个，砍到没有人敢不听，军团还是他的。' },
+      { if: '!flag.a3d_03_top', text: '塔下站着五万人，正午早就过了，今天还没有开饭。昨天三千把刀一转身，军团裂成了两半，一半跟你，一半跟他。他不想让自己人杀自己人，就定了这个赌法：这一声五万人全听了，军团归你。有一个不听，他就砍一个，砍到没有人敢不听，军团还是他的。' },
       { if: '!flag.a3d_03_top && visited.a2d_01', text: '他教过你：第一声他们听，是吓着了。可是今天这第一声，他要叫你看着人头落地。' },
       { if: '!flag.a3d_03_top && flag.d_vanguard', text: '你从油院子里救出来的四千前锋站在最前面，你吹什么他们都肯听。后面还有四万六。' },
       { if: '!flag.a3d_03_top && flag.crossed && flag.rt_h', text: '人群里有人喊：“你前几天还在对岸！”你说对，所以我知道对岸也吃不饱。有几个人笑了。' },
@@ -410,7 +421,7 @@ export const SCENES = {
       {
         text: '吹集合号：现在就选边，站到我这边来',
         if: '!flag.a3d_03_top',
-        effects: ['flag a3d_03_top', 'rep legion +1', { if: '!is.god', then: ['hp -8'] }],
+        effects: ['flag a3d_03_top', 'rep legion +1', { if: '!is.god', then: ['hp -8', 'flag a3d_03_arm'] }],
         result: [
           '三万人跑到了塔下。两万人没有动。有一对兄弟拽着彼此的袖子，走到路中间，撒了手。',
           { speaker: '贾希德', text: '两万个。先从这一个砍起。' },
@@ -533,10 +544,12 @@ export const SCENES = {
       {
         text: '接过刀，照他自己的规矩砍下去',
         if: 'flag.a3d_03_top',
-        effects: ['rep legion +1', 'rep faithful -1'],
+        effects: ['flag a3d_03_cut', 'rep legion +1', 'rep faithful -1'],
         result: [
-          '你两只手举起了刀。塔下五万人一起吸了口气。',
-          '亲兵队长已经冲到你背后，一刀朝你后心捅过来。你来不及回头。',
+          '贾希德在你前面跪了下来。{?flag.a3d_03_arm:你伤了一只胳膊，拿另一只手举起了刀|你两只手举起了刀}。塔下五万人一起吸了口气。',
+          '刀砍进贾希德的脖子，卡在骨头上。你把刀拔出来，刀上没有血。他拿手把歪掉的脑袋扶正，又把后颈朝你伸了过来。',
+          { speaker: '贾希德', text: '没砍断。再来一刀。' },
+          '塔下的人离得远，只看见他的头没有掉。亲兵队长已经冲到你背后，一刀朝你后心捅过来。你来不及回头。',
           { text: '有人撞进来，替你挨了这一刀。', cls: 'blow' },
           '是{?origin == \'book\':泽隆达尔}{?origin == \'clerk\' && !flag.nara_dead:那罗延}{?origin == \'clerk\' && flag.nara_dead:那罗延的侄子}{?origin == \'convert\':卡尔宗}。他肩膀上开了一道大口子，手里还攥着一只空碗，自己都傻了。',
           { speaker: '{?origin == \'book\':泽隆达尔}{?origin == \'clerk\' && !flag.nara_dead:那罗延}{?origin == \'clerk\' && flag.nara_dead:那罗延的侄子}{?origin == \'convert\':卡尔宗}', text: '谁救你了！我的肩章落在塔上了！我回来拿的！' }
@@ -563,9 +576,9 @@ export const SCENES = {
             effects: ['flag tower_won'],
             text: [
               { speaker: '贾希德', text: '都住手。{ta}照规矩办的，你们坏了规矩。' },
-              '亲兵全停住了。你的刀还在手里，刀刃贴着贾希德的后颈。他等着，连眼睛都没有闭。',
-              '你把刀往旁边一偏，削下了他后领上那块统帅的金牌。',
-              { speaker: '你', text: '砍完了。这个归我。你，下去吃饭。' },
+              '亲兵全停住了。贾希德还跪在你前面，后颈上敞着一道干干的口子。他在等第二刀，连眼睛都没有闭。',
+              '你没有砍。你拿刀尖挑下了他后领上那块统帅的金牌。',
+              { speaker: '你', text: '砍过了。这个归我。你，下去吃饭。' },
               '五万人看着那块金牌叮叮当当滚下楼梯，过了一会儿，敲碗的声音才响起来，越敲越响。贾希德下了塔，端了一碗粥，又走了回来。',
               { speaker: '贾希德', text: '今天你抢东西，赢了。下次我跟你抢人。' },
               '他把粥放在台阶上，走了。粥已经结了一层皮，他一口都没有动过。',
@@ -580,7 +593,7 @@ export const SCENES = {
               '你让两个亲兵压在地上，刀尖顶着你的喉咙。',
               { speaker: '贾希德', text: '都住手。{ta}照规矩办的，你们坏了规矩。' },
               '他自己把后领上那块统帅的金牌扯下来，塞进了你手里。',
-              { speaker: '贾希德', text: '第一声号，我没有听。该砍。先欠着。' },
+              { speaker: '贾希德', text: '第一声号，我没有听。该砍，你也砍了。这个归你。' },
               '五万人全看见了。敲碗的声音响了起来，越敲越响。贾希德下了塔，端了一碗粥，又走了回来。',
               { speaker: '贾希德', text: '今天你抢东西，赢了。下次我跟你抢人。' },
               '他把粥放在台阶上，走了。粥已经结了一层皮，他一口都没有动过。',
@@ -622,7 +635,7 @@ export const SCENES = {
       '拉津趴在死亡名册上写自己的名字。写完最后一笔，行刑官就砍。',
       '贾希德抢了你三个人，每个时辰砍一个，等你自己来换。规矩是他定的：死的人要自己在名册上签字，他怕别人把名字记错。',
       '前两个弟兄不识字，按个手印就没了。两张草席盖着，放在木桩旁边，席子下面露出来的脚还穿着你发的新靴子。',
-      '拉津识字。全军的小兵里就他一个识字，两个字，他写了半个时辰。',
+      '拉津识字。今天绑来的三个人里，就他一个会写自己的名字。两个字，他写了半个时辰。',
       { speaker: '行刑官', text: '写快点！' },
       { speaker: '拉津', text: '大人，这个字难写，它有三点水。' },
       { speaker: '行刑官', text: '你半个时辰以前就在写三点水！' },
@@ -630,7 +643,7 @@ export const SCENES = {
       { if: 'flag.groom_drawing && !flag.groom_dead', text: '哑巴马夫阿班赶着粪车把你送进了亲兵营。他就是当年给塞利姆收尸的那个人，舌头让贾希德割了。他拿马粪给你抹了一脸，朝刑场抬了抬下巴。' },
       { if: '!(flag.groom_drawing && !flag.groom_dead)', text: '你混在送炭的人里进了亲兵营，一直走到草料垛后面。再往前，就是八十步空地，一棵草都没有。' },
       { if: 'flag.lajin_school', text: '当年是你送他去沙雷克的学堂念的书。他学会写的第一个字，就是现在要他命的这个字。' },
-      { if: 'flag.vanguard_saved', text: '炭车后面还跟着十几个人，全是你从山剌山口吹回来的填沟老弟兄。他们把扁担攥得死紧，等你点头。' },
+      { if: 'flag.vanguard_saved', text: '炭车后面还跟着十几个人，全是你从山剌山口的箭下面救回来的填沟老弟兄。他们把扁担攥得死紧，等你点头。' },
       '贾希德坐在雪地里的一把椅子上，没有披斗篷。满场的人都在哈白气，只有他嘴边什么都没有。他不看拉津，他在看营门，他在等你。',
       { if: '(flag.gd_night || is.god) && !flag.crossed', text: '行刑官举刀的手抖个不停。城沟边那一夜他也在，他亲眼看见满天的箭全绕着你扎在土里。' },
       { if: '(flag.gd_night || is.god) && flag.crossed', text: '行刑官举刀的手抖个不停。满营都在传，没有一支箭扎得进你的皮，他也听说了。' },
@@ -686,7 +699,8 @@ export const SCENES = {
               '贾希德站在木桩旁边，手里捏着开锁的钥匙。他晚了一步。',
               { speaker: '贾希德', text: '我本来是要放他的。他平时写字，没有这么快。' },
               '他叫人松开你。没有一个人敢看你的脸。你把那一页名册撕了下来，拉，津，两个字，一笔都不少。',
-              '河对岸忽然有人扯着嗓子骂了起来。骂声顺着水飘过来，满营都听得清清楚楚：',
+              '死人营在河边给他挖了坑。你照着那一页，把两个字描到木牌上，描了半个时辰。五百个人排着队从木牌前面走过去，每人念一遍。',
+              '过了半个月，河对岸忽然有人扯着嗓子骂了起来。骂声顺着水飘过来，满营都听得清清楚楚：',
               { speaker: '对岸的声音', text: '北岸的听着！你们的圣骨看守，是个贼！' }
             ],
             goto: 'a3d_05'
@@ -853,6 +867,8 @@ export const SCENES = {
       { if: '!flag.a3d_05_said', speaker: '你', text: '狗最真。' },
       { if: '!flag.a3d_05_said', text: '有个枪兵营的百夫长推开埃兰多，走到你面前。他手心里托着一小块发黄的碎骨头，上面还穿着线。' },
       { if: '!flag.a3d_05_said', speaker: '百夫长', text: '这是那天狗啃下来的渣。我弟弟捡了一块，缝在胸口，说有圣骨保佑，箭射不着他。打山剌山口，他第一个冲上去的。' },
+      { if: '!flag.a3d_05_said && flag.crossed && flag.rt_h', speaker: '百夫长', text: '那天在墙上发号令的，是你吧？' },
+      { if: '!flag.a3d_05_said && flag.crossed && flag.rt_h', speaker: '你', text: '是我。' },
       { if: '!flag.a3d_05_said', text: '他弟弟没有回来。他把骨头举到你眼前，另一只手拔出了刀。偷圣骨，军法是砍头。' },
       { if: '!flag.a3d_05_said', speaker: '百夫长', text: '你告诉我，他胸口缝的是什么？', cls: 'blow' },
       { if: '!flag.a3d_05_said && flag.crossed && flag.rt_l && !flag.gd_night', text: '你喉咙上的疤还没长牢，喊出来是破的。可是河面上没有风，一个字都丢不了。' },
@@ -961,7 +977,7 @@ export const SCENES = {
               { speaker: '毗罗阇', text: '拿着。磨得不错。先知知道自己长了羊蹄吗？' },
               '你当着两岸把它举过头顶：“真的是我偷的！这根是我磨的！还有谁要问？”没有人问，北岸有人学起了狗叫，叫成一片。',
               '你蹚水回来，把刀还给那个百夫长，又把整根羊骨头放在他手里。他拿自己那块碎渣对了对断口，正好对上。',
-              { speaker: '百夫长', text: '头先留着。我弟弟跟的人，打架还行。' }
+              { speaker: '百夫长', text: '头先留着。{?flag.crossed && flag.rt_h:我弟弟死在你墙下面，输得不冤|我弟弟跟的人，打架还行}。' }
             ],
             goto: 'a3d_05'
           },
@@ -980,7 +996,7 @@ export const SCENES = {
               { speaker: '毗罗阇', text: '回去换条干裤子再说！' },
               '你从水里站起来，浑身滴着水：“是我偷的！我打不过他，可是我偷得着！”北岸愣了一下，笑得比赢了还响。输了还敢认账的统帅，他们第一次见。',
               '百夫长下到水里来接你。你以为他来砍头，他把你一把拽上了岸。',
-              { speaker: '百夫长', text: '站直了。我弟弟跟的人，不许趴在水里。' }
+              { speaker: '百夫长', text: '站直了。{?flag.crossed && flag.rt_h:我弟弟都没能打倒你，你|我弟弟跟的人，}不许趴在水里。' }
             ],
             goto: 'a3d_05'
           }
@@ -1083,7 +1099,9 @@ export const SCENES = {
       { speaker: '卡蕾什塔拉尔', text: '你数数，我捅了二十八个，死了几个？' },
       { speaker: '你', text: '一个都没有。' },
       { speaker: '卡蕾什塔拉尔', text: '贾希德也一样。九岁那天他也死了，肚子豁开的。你捅他一百刀，他也会站起来，还要夸你有长进。' },
-      { if: 'flag.jahid_stabbed', text: '你想起你捅进他身上的那一刀。他低头看看，自己拔出来还给你，刀上干干净净。' },
+      { speaker: '卡蕾什塔拉尔', text: '他是求我的那个人，我得让他长到能带兵。长到三十岁，我就停了手。' },
+      { if: 'flag.a3d_03_cut', text: '你想起号塔上那一刀。砍进去了，他扶正脑袋，叫你再来一刀。' },
+      { if: 'flag.jahid_stabbed && !flag.a3d_03_cut', text: '你想起你捅进他身上的那一刀。他低头看看，自己拔出来还给你，刀上干干净净。' },
       { text: '贾希德捅不死。得他自己愿意倒下，他才会倒。', cls: 'reveal' },
       { speaker: '卡蕾什塔拉尔', text: '他不倒，你的仗打不完，我也走不了。他谁都不心疼，就心疼这三千个。所以我天天夜里来捅，捅到他受不了，自己来求我。' },
       { speaker: '埃兰多', text: '天天？' },
@@ -1114,8 +1132,8 @@ export const SCENES = {
         text: '攥紧骨头，照王后的字条问她：一四四六年，是谁吃了谁？',
         effects: ['world radiance -1'],
         result: [
-          { if: '!(flag.crossed && flag.rt_h)', text: '罗阇王后当年亲手把这句话缝进了你的衣领。她查出来了，先知最怕有人这么问。你一个字一个字念了出来。' },
-          { if: 'flag.crossed && flag.rt_h', text: '罗阇王后当年亲手把这句话缝进了你的衣领。去年秋天在城头上，那件外衣不在你身上，你只好自己瞎编了一句，输了。现在衣服拿回来了，你一个字一个字念了出来。' },
+          { if: '!(flag.crossed && flag.rt_h)', text: '罗阇王后当年亲手把这句话缝进了你的衣领。{?flag.crossed:入冬补衣服，你拆开领子才看见。|}她查出来了，先知最怕有人这么问。你一个字一个字念了出来。' },
+          { if: 'flag.crossed && flag.rt_h', text: '罗阇王后当年亲手把这句话缝进了你的衣领。去年秋天在城头上，那件外衣不在你身上，你只好自己瞎编了一句，输了。上个月，有人把那件外衣扔在你的帐篷顶上，衣褶里夹着一根羽毛。你拆开了领子，现在一个字一个字念了出来。' },
           '刀从她手里掉了。她的牙咬得咯吱响，每个字都是挤出来的。',
           { speaker: '卡蕾什塔拉尔', text: '佐迦吃了贾达尔。真先知早就死了。我钻进佐迦的喉咙，把它憋死，然后换上了贾达尔的脸。', cls: 'reveal' },
           '二十七个老兵全听见了。屁股上挨刀的那个慢慢坐下去，坐到一半想起了窟窿，又站了起来。“先知……让狗给吃了？”',
@@ -1239,7 +1257,7 @@ export const SCENES = {
             { speaker: '贾希德', text: '对。桥要从中间砍。从头上砍，要砍两刀。' },
             '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
             '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-            { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+            { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
             { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
             { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
             { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1257,7 +1275,7 @@ export const SCENES = {
             '他看了。漂过去的头盔里有一顶是亲兵队里最小的那个兵的，他叫得出名字。他把刀放了下来。',
             '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
             '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-            { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+            { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
             { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
             { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
             { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1311,7 +1329,7 @@ export const SCENES = {
               '落水的那些，死人营举着竹竿一个个往上捞。有个亲兵抱着竹竿不撒手，哭着问：“我们跟了他十五年，他真的卖了我们？”',
               '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
               '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-              { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+              { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
               { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
               { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
               { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1326,7 +1344,7 @@ export const SCENES = {
               '你趴在泥里往回看。八千人退回来了一大半，他们是趁贾希德忙着打你的时候跑的。',
               '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
               '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-              { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+              { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
               { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
               { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
               { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1349,7 +1367,7 @@ export const SCENES = {
             { speaker: '贾希德', text: '这个我没教过你。' },
             '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
             '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-            { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+            { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
             { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
             { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
             { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1363,7 +1381,7 @@ export const SCENES = {
             '桥着了。你把手从冰里拔出来，撕掉了一层皮，拿两只血手把挤在桥尾的人一个一个往北岸推，推到桥断为止。',
             '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
             '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-            { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+            { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
             { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
             { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
             { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1385,7 +1403,7 @@ export const SCENES = {
           { speaker: '你', text: '跟你学的。你不是也下来了吗？' },
           '火船上的油漂了一河，水面都在烧。贾希德从那片火里走上了北岸，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
           '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-          { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+          { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
           { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
           { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
           { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1405,7 +1423,7 @@ export const SCENES = {
           '贾希德一个人还站着。他从桥上跳进最后那条火船，好像这样这一仗就还能打下去。你把他连船一起推上了北岸。',
           '贾希德从烧着的船上走了下来，浑身是火。他没有扑，也没有喊，就那么走着，走到火自己灭了，衣服也烧没了。',
           '他肚子上敞着一道口子，从左肋一直开到右胯。里面是干的，没有血。',
-          { speaker: '亲兵队长', text: '统帅……您这是什么时候伤的？' },
+          { speaker: '亲兵队长', text: '统帅……{?flag.a3d_03_cut:号塔上那一刀砍进去了，我还当是我看花了眼。|}您这是什么时候伤的？' },
           { speaker: '贾希德', text: '一四四六年。那年我九岁。' },
           { text: '八千亲兵护了他半辈子，今天才知道，护的是个死人。', cls: 'reveal' },
           { if: 'flag.a3d_05_warned', text: '亲兵队长走到你面前，把马鞭递过来，转过去，露出后背：“上个月我抽了你一鞭子，还我。”你把马鞭折断了。' },
@@ -1440,13 +1458,14 @@ export const SCENES = {
       { if: '!flag.a3d_08_gate', text: '一个死人的两天，一个活人的一辈子。', cls: 'blow' },
       { if: 'flag.a3d_08_gate && var.eve_n == 1', text: '亲兵又抡起了锹，开始挖最后那条土埂。离天亮还剩一个时辰，你只来得及再做一件事。' },
       { if: 'flag.a3d_08_gate && var.eve_n == 1', text: '埃兰多说，死了一百多年，没有人给他们办过一场丧事，今晚自己补上。货郎赶着酒车过来，张口要的是喜酒的价钱。老兵问他凭什么，他说：“你们又不哭，我看着像办喜事。”' },
+      { if: 'flag.a3d_08_gate && var.eve_n == 1', text: '埃兰多塞给你一件旧麻衣，叠了一百年，一滴血都没有沾过。他说，后天穿在里面。' },
       { if: 'flag.a3d_08_gate && var.eve_n == 1 && origin == \'convert\' && !flag.granny_home', text: '你祖母黛瓦坐在坑沿上，一边剥蒜，一边替这些死人唱送葬的歌。' },
       { if: 'flag.a3d_08_gate && var.eve_n == 1 && origin == \'clerk\'', text: '你姐姐苏尼塔塞给你一只手套，右手的，手心磨得发亮。塞利姆活着的时候跟她定过亲，这是他赶车戴的。“你替他拿着缰绳，”她说，“拿稳一点。”' },
-      { if: 'flag.a3d_08_gate && var.eve_n == 1 && origin == \'book\'', text: '有个老兵在坑边叫住你，说二十年前他在刑场站过岗，看着你爹达里安跪下去的。他多挖了一个浅坑，里面放了一支笔。“你爹的丧事也没有人办过。今晚顺带一起办了。”' },
+      { if: 'flag.a3d_08_gate && var.eve_n == 1 && origin == \'book\'', text: '有个老兵在坑边叫住你，说三十一年前他在刑场站过岗，看着你爹达里安跪下去的。他多挖了一个浅坑，里面放了一支笔。“你爹的丧事也没有人办过。今晚顺带一起办了。”' },
       { if: 'flag.a3d_08_gate && var.eve_n >= 2', text: '天快亮了。老兵把坑沿一个一个拍平，酒底子倒进坑里。沟那边，两千把锹同时停了。' },
       { if: 'flag.a3d_08_gate && var.eve_n >= 2', speaker: '埃兰多', text: '封上了。' }
     ],
-    first: ['rest long', 'var eve_n =0', 'item +s1551_no_belly', 'quest q_kamala stage 3'],
+    first: ['rest long', 'var eve_n =0', 'quest q_kamala stage 3'],
     shop: {
       name: '货郎的酒车',
       blurb: '办丧事的酒，按喜酒的价钱卖。',
@@ -1470,7 +1489,7 @@ export const SCENES = {
       {
         text: '让鼓手走，跪着的弟兄由你来保',
         if: '!flag.a3d_08_gate',
-        effects: ['flag a3d_08_gate', 'flag a3d_08_sent', 'var eve_n =1', 'approval kamala +1'],
+        effects: ['flag a3d_08_gate', 'flag a3d_08_sent', 'var eve_n =1', 'item +s1551_no_belly', 'approval kamala +1'],
         result: [
           '你弯下腰，把自己的脖子伸到了那把刀旁边。',
           { speaker: '你', text: '人是我放的，今晚这一个算他。替他瞒着的也是我。要砍先砍我。' },
@@ -1487,7 +1506,7 @@ export const SCENES = {
       {
         text: '喊鼓手回来，放当爹的过去：活人先走',
         if: '!flag.a3d_08_gate',
-        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'world host +1'],
+        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'item +s1551_no_belly', 'world host +1'],
         result: [
           '你喊了他三声。鼓手在黑地里站了很久，自己踩着土埂走了回来。亲兵把刀收了。',
           '当爹的弟兄走到沟边，又转回来，给大家鞠了一躬。没有人骂他，有人把自己的酒囊扔了过去。他过了沟，头也没敢回。',
@@ -1515,7 +1534,7 @@ export const SCENES = {
             '当爹的弟兄踩着土埂跑了过去。鼓手在对面等着他，一下跳到他背上，举着鼓槌冲你挥。',
             { speaker: '鼓手', text: '大人！后天你赢吧！我不恨你了！' }
           ],
-          effects: ['flag a3d_08_gate', 'flag a3d_08_sent', 'var eve_n =1', 'rep legion +1'],
+          effects: ['flag a3d_08_gate', 'flag a3d_08_sent', 'var eve_n =1', 'item +s1551_no_belly', 'rep legion +1'],
           goto: 'a3d_08'
         },
         fail: {
@@ -1526,18 +1545,18 @@ export const SCENES = {
             { speaker: '鼓手', text: '原来我不算啊。' },
             '他踩着土埂走了回来，把鼓槌扔进了河里，谁也不看。你把那个当爹的推过了沟，再回头去找他，找到天快亮，才在他自己的坟坑里找着。你在坑边坐了很久，他才肯伸出手，让你把捞回来的鼓槌塞给他。'
           ],
-          effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'approval kamala -1'],
+          effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'item +s1551_no_belly', 'approval kamala -1'],
           goto: 'a3d_08'
         }
       },
       {
         text: '一个都不挑：给死人营每人写张路条，打完仗走',
         if: '!flag.a3d_08_gate',
-        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'flag passes_given', 'var eve_n =1', 'world host +1'],
+        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'flag passes_given', 'var eve_n =1', 'item +s1551_no_belly', 'world host +1'],
         result: [
           '你把刀从那个弟兄的脖子上推开了。',
           { speaker: '你', text: '鼓手会回来的，用不着你们砍人。回去告诉统帅，他这一课我不学。要走，打完仗我们一起走。' },
-          '你蹲在沟边写了一夜的路条，手都写僵了。四百多个弟兄排着队领，领完折起来塞进靴子里。睡着的兵，就是让人当死人抬走、半路自己坐起来的那一个，领了两张。',
+          '你蹲在沟边写了一夜的路条，手都写僵了。四百多个弟兄排着队领，领完折起来塞进靴子里。有个兵让人当死人抬走，半路自己坐了起来，全营都管他叫睡着的兵。他领了两张。',
           { speaker: '睡着的兵', text: '一张垫鞋，一张留着做梦用。' },
           '当爹的弟兄领了一张，又把帽子戴上了。他说，那我就再多活两天，活着走过去。',
           '鼓手听见了，自己踩着土埂走了回来，排在最后一个。他没有打完仗的那天了，他自己也知道。你还是给他写了一张。',
@@ -1551,7 +1570,7 @@ export const SCENES = {
         text: '往沟上铺一条路：今晚谁想走，都走',
         tag: '神',
         if: '!flag.a3d_08_gate && is.god',
-        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'world host +2'],
+        effects: ['flag a3d_08_gate', 'flag a3d_08_drummer', 'var eve_n =1', 'item +s1551_no_belly', 'world host +2'],
         result: [
           '你往沟沿上踩了一脚。土自己从沟底升起来，铺成一条大路，宽得能并排走八匹马。两千个亲兵提着锹，眼睁睁看着它从脚边铺过去。',
           { speaker: '你', text: '天亮以前都通。谁想走，不用问我，也不用问他。' },
@@ -1667,31 +1686,33 @@ export const SCENES = {
     text: [
       { if: '!flag.a3d_09_ari', text: '阿莉亚斯拉把贾希德的刀插在你脚前，一支箭跟着顶住了你的牙。' },
       { if: '!flag.a3d_09_ari', speaker: '阿莉亚斯拉', text: '他的刀给你。我爹的手指给我。' },
-      { if: '!flag.a3d_09_ari', text: '她是先知贾达尔的女儿，外城精灵的头领。去年秋天圣骨车烧光了，她爹在这世上就剩一根食指，在你嘴里。' },
+      { if: '!flag.a3d_09_ari', text: '她是先知贾达尔的女儿，外城精灵的头领。去年秋天她爹的尸骨烧光了，这世上就剩一根食指，在你嘴里。' },
       { if: '!flag.a3d_09_ari && flag.told_ari', speaker: '阿莉亚斯拉', text: '你告诉过我，我爹一四四六年就死了。我谢过你了，掐着你脖子谢的。' },
-      { if: '!flag.a3d_09_ari && flag.crossed && flag.rt_h', speaker: '阿莉亚斯拉', text: '你把我爹的头骨摆在城头上，我朝你崩了一箭。他们烧完了，我才信。{?flag.ring_thrown:你扔给我的那枚戒指，里圈的字是我七岁刻的。|我去灰里扒了一夜，扒到了他的戒指，烧得都变了形。}' },
+      { if: '!flag.a3d_09_ari && flag.crossed && flag.rt_h', speaker: '阿莉亚斯拉', text: '你把我爹的头骨摆在城头上，{?flag.wall_ari:叫我自己去问。他答错了，我埋的是猫，我撒谎说了个对字|我朝你崩了一箭}。{?flag.wall_ari:我一说对，他们就把骨头烧了。|他们烧完了，我才信。}{?flag.ring_thrown:你扔给我的那枚戒指，里圈的字是我七岁刻的。|我去灰里扒了一夜，扒到了他的戒指，烧得都变了形。}' },
       { if: '!flag.a3d_09_ari && !flag.told_ari && !flag.crossed', speaker: '阿莉亚斯拉', text: '你们谁都不告诉我。我自己去灰里扒的，扒到了我爹的戒指，烧得都变了形。' },
       { if: '!flag.a3d_09_ari && !(flag.crossed && flag.rt_l)', speaker: '阿莉亚斯拉', text: '他还留给我一封信，叫我等他死了再拆。我拆了。上面写的是，豺狼人，一个不留。' },
       { if: '!flag.a3d_09_ari && !(flag.crossed && flag.rt_l)', text: '军团里一多半是豺狼人。这封信要是念出去，今晚就会有人拿刀砍自己的同帐弟兄。' },
       { if: '!flag.a3d_09_ari && !(flag.crossed && flag.rt_l)', speaker: '阿莉亚斯拉', text: '我当场烧了，谁都没告诉。我爹不是好人。可他是我爹，手指头你得还我。' },
       { if: '!flag.a3d_09_ari && flag.crossed && flag.rt_l', speaker: '阿莉亚斯拉', text: '那封信我念过一回，死了四千人。我不念第二回了。我就要他的骨头。' },
+      { if: '!flag.a3d_09_ari', speaker: '阿莉亚斯拉', text: '那个假的我也去杀过。箭从她身上穿过去，带出来一把沙子。' },
       { if: '!flag.a3d_09_ari', text: '你说不出话，箭头磕着你的门牙，咯咯地响。你明天还用得着这根骨头。没有它，那只冒充先知的巨灵一翻脸，谁都拦不住。' },
       { if: '!flag.a3d_09_ari', text: '对岸亮着五万堆火。赫曼特森国王按兵不动，他在等你们自己先打完，再过河来收拾剩下的。' },
       { if: '!flag.a3d_09_ari', speaker: '阿莉亚斯拉', text: '张嘴。我数到三。一。' },
       { if: '!flag.a3d_09_ari', text: '她的手很稳。弓已经拉满了。', cls: 'blow' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', text: '箭拿开了。阿莉亚斯拉骂到嗓子都哑了，骂完才想起来，她是替贾希德带话来的。' },
-      { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '阿莉亚斯拉', text: '贾希德说，明天正午，河心沙洲，你跟他两个人打。谁站着，军团归谁。他已经喊给两岸听了。' },
+      { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '阿莉亚斯拉', text: '贾希德说，明天正午，河心沙洲，你跟他两个人打。谁站着，统帅大印归谁。没有这颗印，你下令停战，他的亲兵不认，对岸也不认。他已经喊给两岸听了。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '阿莉亚斯拉', text: '还有一句。他左肩是旧伤，叫你别打左肩。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', text: '她说到这里，一脚踢翻了你的凳子。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '阿莉亚斯拉', text: '他是我侄子！我看着他长大的！哪有打架以前告诉别人自己哪里有伤的？' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', text: '她还没骂完，一个人从帐帘下面爬了进来。他脖子上套着绞索，绳子的另一头拖在帐外。阿莉亚斯拉的箭一下子转过去，对准了他的眼睛。' },
-      { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', text: '是贾希德的行刑官。{?visited.a3d_04:去年冬天在刑场上逼拉津写名字，写完就要砍他的，就是这个人。|军团里砍头的活都归他。}他跪在你面前，牙齿抖得咯咯响。' },
+      { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', text: '是贾希德的行刑官。{?flag.lajin_dead:去年冬天在刑场上砍了拉津的，就是这个人。}{?visited.a3d_04 && !flag.lajin_dead:去年冬天在刑场上逼拉津写名字，写完就要砍他的，就是这个人。}{?!visited.a3d_04:军团里砍头的活都归他。}他跪在你面前，牙齿抖得咯咯响。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && flag.kill_order', speaker: '行刑官', text: '十一年前杀塞利姆的那张军令在您手里。统帅叫您现在交出来。外面两个亲兵牵着绳子，数到一百，我拿不出去，他们就勒死我。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && flag.kill_order', text: '他说完，把头磕在了地上。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && flag.kill_order', speaker: '行刑官', text: '大人，我求您，千万别给我。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && !flag.kill_order', text: '他怀里抱着一只公文匣。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && !flag.kill_order', speaker: '行刑官', text: '十一年前杀塞利姆的那张军令就在这只匣子里。统帅叫我今晚烧了它。他怕我来找您，叫两个亲兵牵着绳子，我骗他们说进来借火。数到一百我不出去，他们就勒死我。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && !flag.kill_order', speaker: '行刑官', text: '大人，您说一句话。我烧，还是不烧？' },
+      { if: 'flag.a3d_09_ari && !flag.a3d_09_exec && flag.lajin_dead', speaker: '行刑官', text: '拉津是我砍的。大人要是想让他们拉这根绳子，我不怨。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '你', text: '你不要命了？' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '行刑官', text: '我砍了十一年的头，没有一个下令的人敢当面把军令念出来。我弟弟就是让一张军令派去填沟的，死在沟里。我到今天都不知道，那张纸上写他犯了什么。' },
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '行刑官', text: '统帅亲口说的，军团可以给您，这张纸不行。' },
@@ -1700,6 +1721,8 @@ export const SCENES = {
       { if: 'flag.a3d_09_ari && !flag.a3d_09_exec', speaker: '帐外的亲兵', text: '七十！七十一！' },
       { if: 'flag.a3d_09_exec && (class == \'fighter\' || class == \'monk\')', text: '贾希德的刀还插在地上。你掂了掂。他把刀重新磨过了，磨的是你惯用的那一边。' },
       { if: 'flag.a3d_09_exec && !(class == \'fighter\' || class == \'monk\')', text: '帐篷里又只剩下你和阿莉亚斯拉，还有地上插着的那把刀。' },
+      { if: 'flag.a3d_09_exec && !flag.a3d_09_face', text: '帘子外面的沙地上有一双靴印，脚尖朝里。阿莉亚斯拉蹲下去，拿手指头量了量。' },
+      { if: 'flag.a3d_09_exec && !flag.a3d_09_face', speaker: '阿莉亚斯拉', text: '是贾希德。他刚才就站在这里，全听见了。他没敢进来。' },
       { if: 'flag.a3d_09_exec', speaker: '阿莉亚斯拉', text: '他想输，你赢他就是了。可是明天两岸站着十万人，都绷着弦。谁手一抖放了箭，你们俩谁输谁赢都没有用，十万人当场就得杀成一团。' },
       { if: 'flag.a3d_09_exec && visited.a2d_10b', speaker: '阿莉亚斯拉', text: '他还说，你营里今晚太安静，一听就是在商量事情。他叫你找个人大声讲笑话。' },
       { if: 'flag.a3d_09_exec && flag.truce_call && flag.vets_know && flag.kill_order', speaker: '阿莉亚斯拉', text: '你要是有办法拦住这十万人，就得今晚动手。你说，明天打，还是不打？' },
@@ -1728,6 +1751,7 @@ export const SCENES = {
           '你咬住箭头，从牙缝里往外挤字。',
           { speaker: '你', text: '射啊。射碎了，你爹就再少一块。' },
           { text: '箭擦着你的耳朵，钉进了帐篷柱子。', cls: 'blow' },
+          { if: 'visited.a1_08b', text: '箭杆上刻着你的名字。十一年前她刻好了给你看，说你敢跑就拿它射你。笔画已经让她摸平了。' },
           '她把弓往地上一扔，在你对面盘腿坐下，不走了。',
           { speaker: '阿莉亚斯拉', text: '我就在这里盯着你。明天你敢把它咽下去，我就剖开你。' },
           { speaker: '你', text: '行。先说正事，他的刀为什么给我？' }
@@ -1737,15 +1761,14 @@ export const SCENES = {
       {
         text: '展开军令，大声念给行刑官和帐外的亲兵听',
         if: 'flag.a3d_09_ari && !flag.a3d_09_exec && flag.kill_order',
-        effects: ['flag a3d_09_exec', 'rep legion +1'],
+        effects: ['flag a3d_09_exec', 'flag a3d_09_face', 'rep legion +1'],
         result: [
           '你把那张发黄的纸凑到灯下，念得帐外也听得见。',
           { speaker: '你', text: '圣骨车两名车夫，塞利姆，{pc}，渎神，即刻处死。下令的人，贾希德。' },
-          '外面数到八十六，停住了。你走到帘子跟前，一把抓住了那根绳子。',
-          { speaker: '你', text: '勒死他的令是谁下的？叫他自己过来，当着这个人的面念一遍！他念完了，你们再拉！' },
-          '外面静了一会儿。绳子松了，软软地掉在地上。',
-          { speaker: '帐外的亲兵', text: '他……他念不出来的。' },
-          { speaker: '你', text: '那这个人就不用死。' },
+          '外面数到八十六，停住了。你走过去，一把掀开了帘子。',
+          { text: '牵着绳子的人是贾希德。', cls: 'blow' },
+          { speaker: '你', text: '军团你都肯给我，一张纸你怕什么？'},
+          '他张了两次嘴，没有答上来。绳子从他手里掉在地上。他转过身，一个人往河边走了，两个亲兵低着头跟在后面。',
           '行刑官把绞索从脖子上摘下来，看了看，忽然抱住离他最近的一条腿，放声大哭。那是阿莉亚斯拉的腿。她举着弓，两只手不知道该往哪里放。'
         ],
         goto: 'a3d_09'
@@ -1906,6 +1929,7 @@ export const SCENES = {
     text: [
       '贾希德没有拔刀，先把统帅大印扔在了你脚前的水里。',
       { speaker: '贾希德', text: '捡起来。今天谁都不用死。' },
+      '没有这颗印，谁下令停战都不算数，他的亲兵不认，对岸也不认。',
       '沙洲只有三十步宽，水刚没过脚脖子。北岸五万人，南岸五万人，全伸着脖子看着你们俩。谁手一抖放了箭，十万人就在水里杀成一团。',
       { speaker: '贾希德', text: '你坐我的位子，我给你牵马。仗接着打，打得小一点。埃兰多他们就能一直活着。' },
       { speaker: '你', text: '一年得死多少人？' },
@@ -1922,7 +1946,7 @@ export const SCENES = {
       { if: 'flag.owned_theft', text: '北岸第一排站着枪兵营的那个百夫长。他弟弟胸口缝过的那块羊骨头，他缝在了自己胸口，朝你拍了拍。' },
       { if: 'flag.crossed && flag.rt_h', text: '南岸还有人喊你的名字，喊到一半，想不起来该帮哪一边，又咽了回去。' },
       { if: 'flag.kalesh_ally', text: '先知站在北岸的车顶上，抬手按住了风。河面平得像一块铁，一粒沙子都没有飞。' },
-      { if: 'flag.a3d_09_own_blade', text: '你昨晚退了他的刀，他今天就没有带盾。' }
+      { if: 'flag.a3d_09_own_blade', text: '贾希德今天没有带盾。昨晚你把刀退还给他，他大概觉得这样才公平。' }
     ],
     first: ['level 10', 'quest q_main stage 4', 'quest q_duty stage 4'],
     choices: [
@@ -2015,11 +2039,10 @@ export const SCENES = {
               { if: 'flag.duel_viraj', then: ['companion +viraj', 'unflag duel_viraj'] }
             ],
             text: [
-              '你的刀从他肚子里穿了过去，刀尖从后背露了出来。两岸十万人一起喊了一声。',
-              '他低头看了一眼，自己往后退了一步，把刀从身上退了出来。刀是干净的。',
+              '你一刀捅穿了他的肚子。两岸十万人一起喊了一声，喊到一半停了。他没有倒。',
               { if: 'flag.jahid_stabbed', speaker: '贾希德', text: '这次拧了。比上次好。' },
               { if: '!flag.jahid_stabbed', speaker: '贾希德', text: '这一刀不错。没有白教。' },
-              '他捏着刀尖，把刀柄递还到你手里。然后他又站直了。'
+              '他往后退了一步，让刀从身上滑出来，把刀柄递还到你手里，又站直了。'
             ],
             goto: 'f_d_02'
           },
@@ -2129,11 +2152,10 @@ export const SCENES = {
               { if: 'flag.duel_viraj', then: ['companion +viraj', 'unflag duel_viraj'] }
             ],
             text: [
-              '你的刀从他肚子里穿了过去，刀尖从后背露了出来。两岸十万人一起喊了一声。',
-              '他低头看了一眼，自己往后退了一步，把刀从身上退了出来。刀是干净的。',
+              '你一刀捅穿了他的肚子。两岸十万人一起喊了一声，喊到一半停了。他没有倒。',
               { if: 'flag.jahid_stabbed', speaker: '贾希德', text: '这次拧了。比上次好。' },
               { if: '!flag.jahid_stabbed', speaker: '贾希德', text: '这一刀不错。没有白教。' },
-              '他捏着刀尖，把刀柄递还到你手里。然后他又站直了。'
+              '他往后退了一步，让刀从身上滑出来，把刀柄递还到你手里，又站直了。'
             ],
             goto: 'f_d_02'
           },
@@ -2165,7 +2187,7 @@ export const SCENES = {
         ],
         result: [
           '贾希德的手停在刀柄上。塞利姆死后，他每年都往外寄双份抚恤，一年都没有断过。',
-          { speaker: '贾希德', text: '寄给他娘，年年退回来。{?origin == \'clerk\':寄给你姐姐苏尼塔，她收了，一个铜板都没有动。|}' },
+          { speaker: '贾希德', text: '{?origin == \'clerk\':头八年寄给他娘，全退了回来。后来改寄给你姐姐苏尼塔，她收了，一个铜板都没有动|寄给他娘，年年退回来}。' },
           { speaker: '你', text: '几年了？' },
           { speaker: '贾希德', text: '十一年。没有一个人肯花。' },
           { speaker: '你', text: '你就没想过，他们要的是你说一句话？' },
@@ -2249,11 +2271,10 @@ export const SCENES = {
               { if: 'flag.duel_viraj', then: ['companion +viraj', 'unflag duel_viraj'] }
             ],
             text: [
-              '你的刀从他肚子里穿了过去，刀尖从后背露了出来。两岸十万人一起喊了一声。',
-              '他低头看了一眼，自己往后退了一步，把刀从身上退了出来。刀是干净的。',
+              '你一刀捅穿了他的肚子。两岸十万人一起喊了一声，喊到一半停了。他没有倒。',
               { if: 'flag.jahid_stabbed', speaker: '贾希德', text: '这次拧了。比上次好。' },
               { if: '!flag.jahid_stabbed', speaker: '贾希德', text: '这一刀不错。没有白教。' },
-              '他捏着刀尖，把刀柄递还到你手里。然后他又站直了。'
+              '他往后退了一步，让刀从身上滑出来，把刀柄递还到你手里，又站直了。'
             ],
             goto: 'f_d_02'
           },
@@ -2368,11 +2389,10 @@ export const SCENES = {
               { if: 'flag.duel_viraj', then: ['companion +viraj', 'unflag duel_viraj'] }
             ],
             text: [
-              '你的刀从他肚子里穿了过去，刀尖从后背露了出来。两岸十万人一起喊了一声。',
-              '他低头看了一眼，自己往后退了一步，把刀从身上退了出来。刀是干净的。',
+              '你一刀捅穿了他的肚子。两岸十万人一起喊了一声，喊到一半停了。他没有倒。',
               { if: 'flag.jahid_stabbed', speaker: '贾希德', text: '这次拧了。比上次好。' },
               { if: '!flag.jahid_stabbed', speaker: '贾希德', text: '这一刀不错。没有白教。' },
-              '他捏着刀尖，把刀柄递还到你手里。然后他又站直了。'
+              '他往后退了一步，让刀从身上滑出来，把刀柄递还到你手里，又站直了。'
             ],
             goto: 'f_d_02'
           },
@@ -2417,11 +2437,11 @@ export const SCENES = {
     loc: '河心沙洲',
     date: '1562年3月，正午刚过',
     text: [
-      { if: '!flag.f_d_02_kneel && !flag.f_lost', text: '你第三次把刀从他身上拔出来，他站在齐腰的水里，问你：“还有吗？”' },
+      { if: '!flag.f_d_02_kneel && !flag.f_lost', text: '他挨了你三刀，站在齐腰的水里，问你：“还有吗？”' },
       { if: '!flag.f_d_02_kneel && flag.f_lost', text: '你趴在水里喘气。贾希德蹲在旁边，等着你。“起来，”他说，“还没有完。”' },
-      { if: '!flag.f_d_02_kneel && !flag.f_lost && !is.god', text: '你的胳膊抬不起来了。他身上开着三个窟窿，说话的气都没有乱。' },
-      { if: '!flag.f_d_02_kneel && !flag.f_lost && is.god', text: '你能再捅他一万刀，他也能再站起来一万次。他身上开着三个窟窿，说话的气都没有乱。' },
-      { if: '!flag.f_d_02_kneel && flag.f_lost', text: '你爬起来，捅了他一刀。他站着没有躲，刀进去，出来，干干净净。你又捅了一刀。你的胳膊抬不起来了，他说话的气都没有乱。' },
+      { if: '!flag.f_d_02_kneel && !flag.f_lost && !is.god', text: '你的胳膊抬不起来了，他说话的气都没有乱。' },
+      { if: '!flag.f_d_02_kneel && !flag.f_lost && is.god', text: '你能再砍他一万刀，他也能再站起来一万次。' },
+      { if: '!flag.f_d_02_kneel && flag.f_lost', text: '你爬起来，又砍了他两刀，他站着没有躲。你的胳膊抬不起来了，他说话的气都没有乱。' },
       { if: '!flag.f_d_02_kneel', text: '南岸有人开始往后退，喊他是鬼。北岸也静了。十万人都看明白了，这个人是打不死的。' },
       { if: '!flag.f_d_02_kneel && !is.god', speaker: '贾希德', text: '天黑以前我还站着，两边就得接着打。你会累，我不会。' },
       { if: '!flag.f_d_02_kneel && is.god', speaker: '贾希德', text: '天黑以前我还站着，两边就得接着打。你不会累，我也不会。他们会。' },
@@ -2432,7 +2452,7 @@ export const SCENES = {
       { if: '!flag.f_d_02_kneel && flag.a2d_10b_asked', speaker: '贾希德', text: '我也没有。我想了一百年。' },
       { if: '!flag.f_d_02_kneel && party.kamala', text: '迦摩罗在北岸喊了起来：“他肚子上那个口子在往外流东西！不是血！是水！”' },
       { if: '!flag.f_d_02_kneel', text: '你看了一眼。他脸上是干的，那道口子周围湿了一大片，正一滴一滴地往河里掉。死人流不出眼泪，一百年的眼泪全从那里出来了，他自己没有发现。' },
-      { if: '!flag.f_d_02_kneel', text: '先知早就说过，刀没有用，得他自己愿意倒下。你看着手里的刀。刀法是他教的，他当然不怕。' },
+      { if: '!flag.f_d_02_kneel', text: '先知早就说过，刀没有用，得他自己愿意倒下。你看着手里的刀。使刀摔跤全是他教你的，他当然不怕。' },
       { if: '!flag.f_d_02_kneel', text: '你得拿别的东西来打他。', cls: 'blow' },
       { if: 'flag.f_d_02_kneel', text: '亲兵队长蹚着水冲上沙洲，刀尖顶住了你的胸口。他背后，贾希德剩下的两千亲兵全下了水。' },
       { if: 'flag.f_d_02_kneel', speaker: '亲兵队长', text: '统帅，您起来！这张纸不许念！' },
@@ -2608,14 +2628,14 @@ export const SCENES = {
       { if: 'flag.f_d_03_read && origin == \'book\'', speaker: '你', text: '我爹临死前，说了什么？' },
       { if: 'flag.f_d_03_read && origin == \'book\'', text: '他想都没有想，他一个字都没有忘过。' },
       { if: 'flag.f_d_03_read && origin == \'book\'', speaker: '贾希德', text: '他问，我{m:儿子|f:女儿}吃饭了没有。' },
-      { if: 'flag.f_d_03_read && origin == \'book\'', text: '你张着嘴，发不出声音。二十年了，你背着这个人过了二十年，你以为他最后说的会是经书。' },
+      { if: 'flag.f_d_03_read && origin == \'book\'', text: '你张着嘴，发不出声音。三十一年了，你一直以为他最后说的会是经书。' },
       { if: 'flag.f_d_03_read && origin == \'book\'', speaker: '贾希德', text: '还有。他没有抄错。先知是没有从肚子里出来。我杀他，是因为他抄对了。' },
       { if: 'flag.f_d_03_read && origin == \'book\' && flag.bully_paid', text: '北岸有人扯着嗓子跟着喊：“达里安没有抄错！”是泽隆达尔，这次没有人逼他。' },
       { if: 'flag.f_d_03_read && origin == \'clerk\'', text: '{?flag.kill_order:行刑官抱着他的公文匣蹚了过来，里面|匣子里}还有一张，砸手的令。砸的是书记官苏尼塔的右手，那是你姐姐。贾希德也念了。' },
       { if: 'flag.f_d_03_read && origin == \'clerk\'', text: '苏尼塔从人群里走出来，蹚着水，走到他面前。她伸出左手，接过那张军令，又从你的耳朵后面拿走了笔。' },
       { if: 'flag.f_d_03_read && origin == \'clerk\'', text: '她拿左手在下面批了两个字：已阅。' },
       { if: 'flag.f_d_03_read && origin == \'clerk\'', speaker: '苏尼塔', text: '字比右手写的还好看些。请您过目。' },
-      { if: 'flag.f_d_03_read && origin == \'clerk\'', text: '她又解下一只布袋，放在他跟前。塞利姆的双份抚恤，十一年，一个铜板都没有动过，连他当初扎口的绳子都没有解。' },
+      { if: 'flag.f_d_03_read && origin == \'clerk\'', text: '她又解下一只布袋，放在他跟前。头八年塞利姆的双份抚恤寄给他娘，老太太不肯要，全退了。后三年改寄给苏尼塔，她一个铜板都没有动，连扎口的绳子都没有解。' },
       { if: 'flag.f_d_03_read && origin == \'clerk\'', speaker: '你', text: '数目不会错。我替她核过。' },
       { if: 'flag.f_d_03_read && origin == \'convert\'', text: '{?flag.kill_order:行刑官抱着他的公文匣蹚了过来，里面|匣子里}还有一张，关押令，关的是你祖母黛瓦，罪名是唱歌。贾希德也念了。' },
       { if: 'flag.f_d_03_read && origin == \'convert\'', text: '黛瓦{?flag.granny_home:从南岸|}蹚着水过来，一把拽住他的袖子，把他拉得坐了下去。' },
@@ -2624,7 +2644,7 @@ export const SCENES = {
       { if: 'flag.f_d_03_read && origin == \'convert\'', text: '他一个字都没有唱错。那天他就在旁边。' },
       { if: 'flag.f_d_03_read && origin == \'convert\'', speaker: '黛瓦', text: '嗓子不行。词倒是对的。' },
       { if: 'flag.f_d_03_read', text: '贾希德跪在水里，把两只手放在膝盖上。十万人都在看着你。' },
-      { if: 'flag.f_d_03_read', speaker: '贾希德', text: '你是统帅了。我怎么办，你说。' }
+      { if: 'flag.f_d_03_read', speaker: '贾希德', text: '军团是你的了。我怎么办，你说。' }
     ],
     choices: [
       {
@@ -2638,7 +2658,7 @@ export const SCENES = {
         ],
         result: [
           { speaker: '你', text: '到。' },
-          '你的嗓子是哑的，可是两岸都听见了。十一年前，军册上写你死了，这是你第一次当着全军答到。',
+          '你的嗓子是哑的，可是两岸都听见了。十一年前点名，你也是这样答的。那天三万人回过头来看你，没有一个人跟着喊。',
           '北岸有人跟着喊了一声到。然后是死人营五百人，然后是五万人，一片一片地滚过来。',
           '南岸有个虎人小兵也喊了一声，喊完才想起自己是哪边的，赶紧捂住了嘴。'
         ],
@@ -3039,7 +3059,7 @@ export const SCENES = {
         effects: ['var eve_n +1'],
         result: [
           { if: '!flag.lajin_dead', text: '拉津当了先生。他自己没学几年字，现在拿着根树枝，站在三千个一百多岁的学生前面，嗓子都是抖的。' },
-          { if: 'flag.lajin_dead', text: '睡着的兵当了先生。黑板上挂着从死亡名册上撕下来的那一页，拉津，两个字，一笔都不少。第一课就教这两个字。' },
+          { if: 'flag.lajin_dead', text: '收尸那年自己坐起来的那个睡着的兵当了先生。黑板上挂着从死亡名册上撕下来的那一页，拉津，两个字，一笔都不少。第一课就教这两个字。' },
           '先生问，信写给谁。有人说写给孙子，有人说写给孙子的孙子，有人想了很久，说写给那匹压死他的马。',
           { speaker: '老兵', text: '先生，“对不起”三个字，怎么写才能好看一点？' },
           { speaker: '先生', text: '你对不起谁？' },
@@ -3239,7 +3259,7 @@ export const SCENES = {
       { if: 'flag.heir_none', text: '先知的椅子倒扣在台子旁边，一直空着。从前军团砍谁，都说是先知的意思。今天只能是你的意思。' },
       { if: 'flag.f_d_04_tenbreaths', text: '后排有个老兵小声说，罗阇国王当十口气统帅的时候下过一道令，一个人都不许杀，那道令没有人废过。' },
       { if: '!flag.lajin_dead', text: '管名册的拉津把笔提在半空，就是不往下写。“大人，他这个名字难写，”他说，“我得写半个时辰。”' },
-      { if: 'flag.lajin_dead', text: '名册摊开着，上一页是拉津自己写的名字，写完他就让贾希德的人砍了头。管名册的兵攥着笔，不肯翻页。' },
+      { if: 'flag.lajin_dead', text: '你从怀里掏出一张叠软了的纸，放在名册上。上面两个字是拉津自己写的，写完他就让人砍了头。管名册的兵看了一眼，把笔放下了。' },
       { text: '你念到最后一行。最后一行是他的名字。' },
       { text: '塞利姆。', cls: 'blow' },
       { text: '全天下叫塞利姆的人多得很，连你那只羊都叫塞利姆。可是你的嗓子堵住了，再也念不出一个字。决战那天，贾希德也是停在这三个字上。' },

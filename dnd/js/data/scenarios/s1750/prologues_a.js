@@ -44,6 +44,7 @@ export const SCENES = {
         text: '抡起锤子砸向雷诺',
         check: { skill: 'athletics', dc: 13, mods: [{ if: 'is.martial', n: 1, why: '你的力气是他一天天练出来的' }] },
         ok: {
+          effects: ['flag p_hit_lorent'],
           text: [
             '锤子砸在他左肩上，砸得他往旁边歪了一步。十几年里你第一次打中他。',
             '他没有还手，也没有喊人。他伸出右手，从你手里抽走锤子，绕过你，蹲下去，把最后一颗钉子一下一下敲进了木头。',
@@ -61,7 +62,7 @@ export const SCENES = {
             '最后一颗钉子是他握着你的手敲下去的。他拎着你走到舱梯口，背后那口棺材忽然叫住了你。',
             { speaker: '伊薇特', text: '{m:弟弟|f:妹妹}？刚才是你在钉吗？' },
           ],
-          effects: ['damage 1d4'],
+          effects: ['damage 1d4', 'flag p_hurt_yvette'],
           goto: 'p_company_02',
         },
       },
@@ -79,6 +80,7 @@ export const SCENES = {
       },
       {
         text: '冲着舱口喊：棺材里有活人！',
+        effects: ['flag p_shouted'],
         result: [
           '甲板上的水手正在唱《送客歌》。歌声停了一拍，然后唱得更响了，有人还跺起了脚，要把你的声音盖过去。',
           '雷诺重新捂住你的嘴，这次用了力气。',
@@ -95,7 +97,6 @@ export const SCENES = {
     title: '挤一口棺材',
     loc: '底舱',
     date: '1750年12月1日夜',
-    first: ['companion +celine'],
     text: [
       '盖子一掀开，姐姐先扇了你一耳光。',
       { speaker: '伊薇特', text: '三年！你一封信也没给我写过！' },
@@ -119,7 +120,7 @@ export const SCENES = {
     choices: [
       {
         text: '一口一口替姐姐把药喝下去（你会整夜合不上眼）',
-        effects: ['flag p_awake'],
+        effects: ['companion +celine', 'flag p_awake'],
         result: [
           '你含住竹管，一口接一口，全咽了。心一下子顶到了嗓子眼，连木板里虫子在爬你都听得见。船猛地晃了一下，外面的灯差点翻了。',
           { speaker: '塞莉娜', text: '这个病人喝得真快。' },
@@ -134,6 +135,7 @@ export const SCENES = {
       },
       {
         text: '攥住竹管往下拽，连人一起拽',
+        effects: ['companion +celine'],
         result: [
           '她一头撞在棺盖上，灯摔灭了。你坐起来，一手捂住她的嘴，一手抓着她的手，按在姐姐的脉上。',
           '她在黑暗里又踢又咬。踢到一半，不动了。她是大夫，手一搭上去就摸得出来。',
@@ -158,10 +160,11 @@ export const SCENES = {
             '她抬头看着那一排棺材，手开始抖。',
             { speaker: '塞莉娜', text: '我今晚灌了十二口。' },
           ],
-          effects: ['approval celine +1'],
+          effects: ['companion +celine', 'approval celine +1'],
           goto: 'p_company_03',
         },
         fail: {
+          effects: ['companion +celine'],
           text: [
             '她尖叫了一声。',
             { speaker: '甲板上的兵', text: '下面怎么了？' },
@@ -196,7 +199,7 @@ export const SCENES = {
       { if: '!flag.p_company_03_x', text: '最外面那口离铁钩最近，还没来得及撬。里面的人听见钩子响，在木板上敲了两下，客客气气地问：师傅，轮到我了？' },
       { if: '!flag.p_company_03_x', text: '挂上去，他就没命了。不挂，八支枪马上下来，这一舱的人一个也活不成。' },
       { if: 'flag.p_company_03_x && !flag.p_hung_santo && !flag.p_company_03_god', text: '甲板上等不及了。戴面罩的副将亲自带着枪下来，挑了最外面那口，挂上就走。你们全缩在茶箱后面，捂着嘴，眼看那口棺材升了上去。里面的人还在说：劳驾，轻点。' },
-      { if: 'flag.p_company_03_x', text: '伊薇特不算，八个人出来了。第十口里的人睡药灌多了，怎么拍脸也不醒。你去撬第十一口，盖子刚松，里面的男人就从下面死死拽住了它。' },
+      { if: 'flag.p_company_03_x', text: '伊薇特不算，八个人出来了。第十口里的人药灌多了，昏死过去，怎么拍脸也不醒。你去撬第十一口，盖子刚松，里面的男人就从下面死死拽住了它。' },
       { if: 'flag.p_company_03_x', speaker: '第十一个人', text: '合上！求你合上！' },
       { if: 'flag.p_company_03_x', speaker: '你', text: '他们要把你活着扔进海里！' },
       { if: 'flag.p_company_03_x', speaker: '第十一个人', text: '我知道！你放跑我，他们明天就去我家，抓我儿子来补！他今年十六了！' },
@@ -275,6 +278,7 @@ export const SCENES = {
             },
           ],
           win: {
+            effects: ['flag p_guard_bound'],
             goto: 'p_company_03',
             text: [
               '他抱着肚子坐在地上，刺刀扔到了一边。',
@@ -311,6 +315,7 @@ export const SCENES = {
       },
       {
         text: '合上盖子，问清第十一个人家住哪里',
+        effects: ['flag p_eleven_asked'],
         if: 'flag.p_company_03_x',
         result: [
           { speaker: '第十一个人', text: '南码头，编竹席的那家。你跟我儿子说，天黑以后别一个人上街。' },
@@ -325,7 +330,7 @@ export const SCENES = {
       {
         text: '硬把第十一个人拖出来，挨他一拳',
         if: 'flag.p_company_03_x',
-        effects: ['damage 1'],
+        effects: ['damage 1', 'flag p_eleven_dragged'],
         result: [
           '他一拳打在你嘴上，打完自己先哭了，坐在地上抱着那只鞋不撒手。',
           { speaker: '第十一个人', text: '你救我一个，害了我儿子！南码头编竹席的就我们一家，他们闭着眼都找得到门！' },
@@ -401,6 +406,7 @@ export const SCENES = {
       },
       {
         text: '对他说：保她，不保我',
+        effects: ['flag p_save_her'],
         result: [
           '他愣了很久。锤子从他手里滑下去，他都没有去接。',
           { speaker: '雷诺', text: '三年前，她也是这么跟我说的。保{ta}，不保我。' },
@@ -415,6 +421,7 @@ export const SCENES = {
         text: '哼起《小船睡着了》，他哄你们两个睡觉的那支曲子',
         check: { skill: 'performance', dc: 12, mods: [{ if: 'is.performer', n: 2, why: '你知道哪一句最能让人掉泪' }] },
         ok: {
+          effects: ['flag p_yvette_300'],
           text: [
             '你哼到第二句，他的手松开了。他站在那里，像个走错了门的人。茶箱后面，那个蒙着脸的年轻女人猛地站了起来，又被老太太一把按了下去。雷诺背对着她，没有看见。',
             '姐姐趁这一会儿抱住了你，嘴贴着你的耳朵。',
@@ -456,6 +463,7 @@ export const SCENES = {
       },
       {
         text: '一口唾沫啐在他脸上：她叫你爸！',
+        effects: ['flag p_spat_lorent'],
         result: [
           '唾沫顺着他的脸往下淌，他没有擦。他的右手抖得提不住东西，锤子掉下来，正砸在他自己的脚背上。他连哼都没有哼。',
           '他一瘸一拐地，还是把姐姐拖走了。',
@@ -505,7 +513,7 @@ export const SCENES = {
         ok: {
           text: [
             '你抱住绳子，两只脚蹬着船舷。副将砍断了另一头，整口棺材的分量全吊在你一双手上。一口气，两口气，三口气。',
-            '绳子在你掌心勒开一道口子。没有血，翻出来的地方白得像碗边。',
+            '{?is.god:绳子在你掌心磨来磨去，只磨出一道白印，不疼。|绳子在你掌心勒开一道口子。没有血，翻出来的地方白得像碗边。}',
             { speaker: '桑陀', text: '拉不动就算了。我娘的粥顶饱，我沉得很。' },
             '你没有松手。是绳子断了。',
           ],
@@ -521,13 +529,13 @@ export const SCENES = {
         },
       },
       {
-        text: '把胳膊塞进绞盘的齿轮里（会受伤）',
+        text: '把胳膊塞进绞盘的齿轮里{?is.god:|（会受伤）}',
         if: '!flag.p_company_05_x',
         once: true,
         effects: ['flag p_company_05_x', 'damage 1d6'],
         result: [
           '齿轮咬住你的胳膊，咔的一声，卡死了。棺材停在半空。甲板上的水手全捂住了眼睛，等着听你叫。',
-          '你没有叫。胳膊上裂开一道长口子，白的，一滴血也没有。副将举着灯凑近看了看，往后退了一步。',
+          '你没有叫。{?is.god:齿轮崩掉了两颗牙，你胳膊上只有一道白印。|胳膊上裂开一道长口子，白的，一滴血也没有。}副将举着灯凑近看了看，往后退了一步。',
           { speaker: '戴面罩的副将', text: '你的血呢？' },
           { speaker: '桑陀', text: '外面那位，谢了啊！停这一下，够我想想我娘了。' },
           '副将咬了咬牙，回手一刀砍断了吊绳。',
@@ -537,7 +545,7 @@ export const SCENES = {
         text: '夺过副将的风历扔进海里：没到时辰，不许放！',
         if: '!flag.p_company_05_x',
         once: true,
-        effects: ['flag p_company_05_x'],
+        effects: ['flag p_company_05_x', 'flag p_threw_calendar'],
         result: [
           '书在半空翻着页，掉进了水里。水手们全愣住了，他们见过人掉下去，没见过有人敢扔风历。',
           { speaker: '戴面罩的副将', text: '书没了，时辰还在。我背得出来。' },
@@ -549,7 +557,7 @@ export const SCENES = {
         text: '对着棺材喊：我去告诉你娘！',
         if: '!flag.p_company_05_x',
         once: true,
-        effects: ['flag p_company_05_x'],
+        effects: ['flag p_company_05_x', 'flag p_santo_told'],
         result: [
           '里面静了一下，然后他笑了，笑得棺材都在晃。',
           { speaker: '桑陀', text: '那行。跟她说，粥少放点盐。' },
@@ -559,7 +567,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '拍翅膀飞出去，在半空里抱住棺材（会受伤）',
+        text: '拍翅膀飞出去，在半空里抱住棺材{?is.god:|（会受伤）}',
         tag: '有翅膀',
         if: 'is.flyer && !flag.p_company_05_x',
         once: true,
@@ -569,7 +577,7 @@ export const SCENES = {
           { speaker: '桑陀', text: '哎？怎么往上走了？' },
           { speaker: '你', text: '你娘的粥……到底放了多少米！' },
           { speaker: '戴面罩的副将', text: '开枪！' },
-          '枪声连成一片。一颗子弹打穿你的翅膀，窟窿四周没有血，白得像碗边。翅膀使不上力了，棺材从你脚爪里一点一点滑了出去。',
+          '枪声连成一片。{?is.god:子弹打在你翅膀上，叮叮当当全弹回了海里。你抓着的那块木板却断了，棺材从你脚爪下面掉了出去。|一颗子弹打穿你的翅膀，窟窿四周没有血，白得像碗边。翅膀使不上力了，棺材从你脚爪里一点一点滑了出去。}',
           { speaker: '桑陀', text: '行了行了，你飞得够高了。' },
         ],
       },
@@ -593,9 +601,10 @@ export const SCENES = {
       },
       {
         text: '用背顶住裂口，让八个人从你胳膊下面钻出去',
+        effects: ['flag p_held_crack'],
         if: 'flag.p_company_05_x',
         result: [
-          '断木头夹住你的背，咔的一响，像踩碎了一只碗。你没有动。塞莉娜在里面推，八个人一个接一个从你胳膊下面钻了出去，跑进沙洲后面的芦苇。',
+          '断木头夹住你的背，咔的一响，{?is.god:断的是木头。|像踩碎了一只碗。}你没有动。塞莉娜在里面推，八个人一个接一个从你胳膊下面钻了出去，跑进沙洲后面的芦苇。',
           { speaker: '一直在笑的男人', text: '借过。这门真窄，我还是要投诉。' },
           '叫不醒的那个人，还有第十一个人，没有出来。水漫过底舱的时候，他手里还攥着儿子的那只鞋。',
           '小艇划走了，你听见姐姐喊了你一声。你倒在泥里，刚抬起头，一支枪顶住了你的后脑勺。',
@@ -608,16 +617,18 @@ export const SCENES = {
         if: 'flag.p_company_05_x',
         check: { skill: 'athletics', dc: 14, mods: [{ if: "bg == 'sailor'", n: 2, why: '你会在大浪里换气' }] },
         ok: {
+          effects: ['flag p_chased_boat'],
           text: [
             '你扒住了小艇的船帮。伊薇特扑过来，你以为她要拉你，她一根一根掰开了你的手指。',
-            { speaker: '伊薇特', text: '船上有四把刀。先活着，活着才来得了！' },
+            { speaker: '伊薇特', text: '{?is.god:你把船弄沉了，谁给你带路去岛上？放手！|船上有四把刀。先活着，活着才来得了！}' },
             '浪把你打回沙洲。塞莉娜用自己的背顶住了裂口，八个人跑进了芦苇，叫不醒的那个和第十一个人没有出来。',
-            '你趴在泥里吐水，一支枪顶住了你的后脑勺。',
+            '{?is.god:你刚在沙洲上站稳|你趴在泥里吐水}，一支枪顶住了你的后脑勺。',
             { speaker: '举枪的兵', text: '就是{ta}，放走了疫病病人！' },
           ],
           goto: 'p_company_06',
         },
         fail: {
+          effects: ['flag p_chased_boat'],
           text: [
             '一桨抡在你头上，你听见自己脑袋响了一声，清脆得像敲碗。小艇走远了，伊薇特在上面拼命咬那个水手的手。',
             '等你爬上沙洲，塞莉娜正从裂口里往外拖人。她用自己的背顶着木头，放走了八个，叫不醒的那个和第十一个人没有出来。',
@@ -652,8 +663,9 @@ export const SCENES = {
       '“死了两个病人，我要一颗人头交差。”军法官打了个哈欠，“你们俩，自己挑。”',
       '你和塞莉娜背靠背绑在公司旗舰的桅杆上。军法官抖了抖手里一张折好的纸。',
       { speaker: '军法官', text: '赦免书，只写得下一个名字。谁先咬出对方，这张纸归谁。' },
+      { if: 'is.god', text: '枪打不穿你，绳子也捆不住你。你跟他们走，是因为伊薇特还在他们船上。' },
       { if: 'flag.p_company_05_god', text: '那两个人其实没有死，昨夜自己上了公司的小艇。公司要一条人命立威，就把他们记成了死的。' },
-      '天刚亮，水兵、扛包的、厨子全围了过来。他们都以为你放跑了一船瘟疫，没有一个人知道棺材里装的是活人。有人已经开了赌局。',
+      '天刚亮，水兵、扛包的、厨子全围了过来。他们都以为你放跑了一船瘟疫，谁也不知道棺材里装的是活人。有人已经开了赌局。',
       { speaker: '看热闹的水兵', text: '我押五枚铜板，钉棺材的先咬医生！' },
       { speaker: '厨子', text: '我押医生先哭！' },
       '塞莉娜的脸肿了半边，是昨夜救人的时候让枪托砸的。她拿后脑勺撞了你一下。',
@@ -668,7 +680,7 @@ export const SCENES = {
     choices: [
       {
         text: '抢在她前面喊：是我，我一个人干的！',
-        effects: ['approval celine +1'],
+        effects: ['approval celine +1', 'flag p_took_blame'],
         result: [
           '塞莉娜一脚跺在你脚背上。',
           { speaker: '塞莉娜', text: '闭嘴！药是我灌的！要吊吊我！' },
@@ -683,7 +695,7 @@ export const SCENES = {
       },
       {
         text: '指着塞莉娜：药是她灌的！',
-        effects: ['approval celine -2', 'rep seafarers -1'],
+        effects: ['approval celine -2', 'rep seafarers -1', 'flag p_blamed_celine'],
         result: [
           '她扭过头看了你很久，点了点头。',
           { speaker: '塞莉娜', text: '{ta}没说错。是我灌的。' },
@@ -698,7 +710,7 @@ export const SCENES = {
       },
       {
         text: '转身告诉满船人：棺材里装的是活人，我听见他说话！',
-        effects: ['rep dockworkers +1'],
+        effects: ['rep dockworkers +1', 'flag p_told_ship'],
         result: [
           '满船哄笑。有人学着敲木板，有人捏着嗓子喊救命。',
           { speaker: '看热闹的水兵', text: '装活人图什么？活人还得管饭！' },
@@ -725,7 +737,7 @@ export const SCENES = {
             '他抓着你的手按上手印。旁边是批准死刑的签字，那一笔你从小看到大。',
             { text: '雷诺·梅罗维克。', cls: 'blow' },
           ],
-          effects: ['rep dockworkers +1'],
+          effects: ['rep dockworkers +1', 'flag p_wore_wig'],
           goto: 'p_company_07',
         },
         fail: {
@@ -744,6 +756,7 @@ export const SCENES = {
       },
       {
         text: '谁也不看，只问雷诺一句：我姐姐呢？',
+        effects: ['flag p_asked_sister'],
         result: [
           '他总算抬起头，看了你一眼。',
           { speaker: '雷诺', text: '调去总号了。' },
@@ -758,7 +771,7 @@ export const SCENES = {
         text: '大声念出那张赦免书：咸鱼，豆子，黑面包！',
         tag: '识破',
         if: 'is.scholar || is.noble',
-        effects: ['rep dockworkers +1', 'rep company -1'],
+        effects: ['rep dockworkers +1', 'rep company -1', 'flag p_exposed_menu'],
         result: [
           '满船人先是一愣，接着笑翻了。厨子挤到最前面。',
           { speaker: '厨子', text: '那是我的菜单！我找了一早上！' },
@@ -796,7 +809,7 @@ export const SCENES = {
     first: ['level 2', 'companion -celine'],
     text: [
       { if: '!flag.p_company_07_x', text: '你在绞架上吊了一刻钟，还在骂人。' },
-      { if: '!flag.p_company_07_x', text: '骂完军法官骂雷诺，骂完雷诺骂绳子。脖子勒得火烧一样疼，气早就喘不上来了，你就是不死。' },
+      { if: '!flag.p_company_07_x', text: '骂完军法官骂雷诺，骂完雷诺骂绳子。{?is.god:绳子勒得紧紧的，你一点也不疼，嗓门还越来越大。|脖子勒得火烧一样疼，气早就喘不上来了，你就是不死。}' },
       { if: '!flag.p_company_07_x', speaker: '行刑官', text: '大人，{ta}不死啊。我师傅只教过怎么吊，没教过吊不死怎么办。' },
       { if: '!flag.p_company_07_x', speaker: '军法官', text: '再等等！' },
       { if: '!flag.p_company_07_x', text: '下面的陆战兵等不及了，已经在分你的东西。一个系上了你的腰带，正对着水桶照。一个坐在甲板上，咬着牙把脚往你的靴子里塞。' },
@@ -805,15 +818,17 @@ export const SCENES = {
       { if: '!flag.p_company_07_x', text: '雷诺站在人群后面看怀表。表盖打开，合上，又打开。' },
       { if: '!flag.p_company_07_x', speaker: '军法官', text: '去，搬一桶火药来！垫在{ta}脚下，我看{ta}死不死！' },
       { if: '!flag.p_company_07_x', text: '两个兵真的去搬了。火药桶在甲板上滚，咕隆咕隆，越滚越近。' },
-      { if: 'flag.p_company_07_x && is.god', text: '绳子自己解开了，规规矩矩盘成一圈。你落在甲板上，连膝盖也没有弯。只是手肘上不知什么时候磕出了一道裂口。' },
+      { if: 'flag.p_company_07_x && is.god', text: '绳子自己解开了，规规矩矩盘成一圈。你落在甲板上，连膝盖也没有弯。一个兵不信，端起刺刀就往你手肘上扎。叮的一声，刀尖断了，你的手肘上只有一道白印。' },
       { if: 'flag.p_company_07_x && !is.god', text: '绳子断了。你摔在甲板上，手肘磕出一道裂口。' },
-      { if: 'flag.p_company_07_x', text: '白的。一滴血也没有。', cls: 'blow' },
-      { if: 'flag.p_company_07_x', text: '你拿手指摸了摸，又凉又硬，跟摸一只碗的断口一模一样。难怪你昨夜流的血，干了以后是一层白渣，一抠就掉。你不是命大，你身上这一块根本不是肉。' },
+      { if: 'flag.p_company_07_x && !is.god', text: '白的。一滴血也没有。', cls: 'blow' },
+      { if: 'flag.p_company_07_x && is.god', text: '你的皮下面是白瓷。', cls: 'blow' },
+      { if: 'flag.p_company_07_x && is.god', text: '你拿手指摸了摸，又凉又硬，跟摸一只碗一模一样，可是这只碗敲不碎。你身上这一块根本不是肉。' },
+      { if: 'flag.p_company_07_x && !is.god', text: '你拿手指摸了摸，又凉又硬，跟摸一只碗的断口一模一样。难怪你昨夜流的血，干了以后是一层白渣，一抠就掉。你不是命大，你身上这一块根本不是肉。' },
       { if: 'flag.p_company_07_x', text: '全场的人往后退了三步。滚火药桶的转身就往回滚。系你腰带的那个兵解下腰带，叠好，放在你脚边，还给你鞠了个躬。' },
       { if: 'flag.p_company_07_x', text: '雷诺合上怀表，穿过人群，把三枚金冠放进行刑官手里。' },
       { if: 'flag.p_company_07_x', speaker: '雷诺', text: '我买的是绳子，人是搭头。' },
       { if: 'flag.p_company_07_x', text: '行刑官的手一哆嗦，三枚金冠滚了一地，他一枚也不敢捡。签字吊死你的是雷诺，花钱买下你的也是雷诺。' },
-      { if: 'flag.p_company_07_x', text: '他在你面前蹲下，拿自己的手帕缠住你手肘上的裂口，声音压得只有你听得见。' },
+      { if: 'flag.p_company_07_x', text: '他在你面前蹲下，拿自己的手帕{?is.god:盖住你手肘上的白印|缠住你手肘上的裂口}，声音压得只有你听得见。' },
       { if: 'flag.p_company_07_x', speaker: '雷诺', text: '伊薇特在下面的舱里。想见她，就别再死了。' },
     ],
     choices: [
@@ -821,7 +836,7 @@ export const SCENES = {
         text: '低头告诉下面那个人：那双挤脚',
         if: '!flag.p_company_07_x',
         once: true,
-        effects: ['flag p_company_07_x'],
+        effects: ['flag p_company_07_x', 'flag p_tight_boots'],
         result: [
           { speaker: '塞靴子的兵', text: '还真是，左脚这只特别……' },
           '他一边点头一边抬起头，看见说话的是谁。你吊在半空，冲他眨了眨眼。',
@@ -839,7 +854,7 @@ export const SCENES = {
             '全船第一次有人替你叫好，叫完赶紧捂住嘴。军法官坐在地上，鼻血流了一胸口，指着你说不出话来。',
             '你荡回来的时候，头顶的绳子嘎吱响了一声。',
           ],
-          effects: ['flag p_company_07_x'],
+          effects: ['flag p_company_07_x', 'flag p_kicked_judge'],
         },
         fail: {
           text: [
@@ -854,7 +869,7 @@ export const SCENES = {
         text: '盯着雷诺，数给他听：你教我钉的，四百一十二口！',
         if: '!flag.p_company_07_x',
         once: true,
-        effects: ['flag p_company_07_x'],
+        effects: ['flag p_company_07_x', 'flag p_counted_aloud'],
         result: [
           { speaker: '你', text: '第一口，城东卖灯油的。第二口，扛包的。第三口，你说是个水手，得了热病。你抬头！你看着我！' },
           '他没有抬头。怀表的盖子合了三次都没有合上，他的右手食指抖得对不准那个扣。',
@@ -862,10 +877,10 @@ export const SCENES = {
         ],
       },
       {
-        text: '叫行刑官换一根粗的（会受伤）',
+        text: '叫行刑官换一根粗的{?is.god:|（会受伤）}',
         if: '!flag.p_company_07_x',
         once: true,
-        effects: ['flag p_company_07_x', 'damage 1d6', 'rep dockworkers +1'],
+        effects: ['flag p_company_07_x', 'damage 1d6', 'rep dockworkers +1', 'flag p_thick_rope'],
         result: [
           { speaker: '行刑官', text: '啊？哦。对，对，粗的。' },
           '他真的去换了，还问你原来那根勒不勒。第二根是拴锚的，粗得像胳膊，他打结的时候手一直抖，你教他绕了两圈。',
@@ -875,7 +890,7 @@ export const SCENES = {
       {
         text: '弯下腰，把自己的价钱一枚一枚捡起来',
         if: 'flag.p_company_07_x',
-        effects: ['item +s1750_three_crowns'],
+        effects: ['item +s1750_three_crowns', 'flag p_crowns_kept'],
         result: [
           '三枚金冠，买不了一头牛。你把它们在衣服上擦干净，揣进了怀里。',
           { speaker: '雷诺', text: '你捡它干什么？' },
@@ -888,11 +903,11 @@ export const SCENES = {
       {
         text: '捡起钱，拍在他胸口：她要是不在，我要你的命！',
         if: 'flag.p_company_07_x',
-        effects: ['item +s1750_three_crowns'],
+        effects: ['item +s1750_three_crowns', 'flag p_crowns_threat'],
         result: [
           '金冠硌得你手心生疼。他没有躲，也没有挡，等你拍完了，把钱塞回你手里，把你的手指一根一根合上。',
           { speaker: '雷诺', text: '拿着。身上得有点钱，饿了买粥喝。' },
-          '昨夜他把姐姐拖走，今早他签字吊你，现在他怕你饿着。你恨不得咬他一口，又恨自己鼻子发酸。',
+          '{?flag.p_company_04_god:昨夜他跪着看姐姐走远|昨夜他把姐姐拖走}，今早他签字吊你，现在他怕你饿着。你恨不得咬他一口，又恨自己鼻子发酸。',
           '他在前面带路。你攥着那三枚金冠，跟着他往旗舰的船舱走。',
           { speaker: '雷诺', text: '商站主管玛丽安要亲自验货。她说什么你都别答应，尤其是她笑着说的时候。' },
         ],
@@ -901,7 +916,7 @@ export const SCENES = {
       {
         text: '捡起钱，举给全船人看：才三枚？你们也太不值钱了！',
         if: 'flag.p_company_07_x',
-        effects: ['item +s1750_three_crowns', 'rep dockworkers +1', 'rep company -1'],
+        effects: ['item +s1750_three_crowns', 'rep dockworkers +1', 'rep company -1', 'flag p_crowns_shown'],
         result: [
           { speaker: '你', text: '我就值三枚！你们呢？你们升职那天，公司给你们开多少？' },
           '有人笑，笑了一声就没有了。扛包的互相看看，谁也不肯先开口。那个弟弟去年升了职的，直直盯着雷诺。',
@@ -925,7 +940,7 @@ export const SCENES = {
       '四面都是木板，鼻尖顶着盖子。你被人抬着走，一颠一颠。唢呐吹得很响，有人在哭，有人边哭边骂。',
       { speaker: '哭丧的人', text: '灭灯人的种，死了干净！' },
       '骂的是你。十三年前，你母亲灭了外沙洲灯塔的灯，四十条船撞碎在礁石上，她当夜就不见了。从那天起，巨港城的小孩见了你就吐唾沫，大人在旁边夸他们吐得准。',
-      '昨晚粥铺门口有个生人请你喝了一碗热酒，说天冷，暖暖身子。喝完，你就到了这里。',
+      '昨晚粥铺门口有个生人请你喝了一碗热酒，说天冷，暖暖身子。{?is.god:酒里有药，可是药不倒你。你趴在桌上装睡，想看看他们要干什么，装着装着真睡着了。|喝完，你就到了这里。}',
       '你往胸口摸了摸，母亲留下的那截灯绳还贴身挂着，没有人发现。',
       '队伍停了。开口念悼词的是老元帅辛陀，全城最受敬爱的人。他年轻时从台风里背出过一个孩子，铜像就立在南码头。你小时候挨了打，他给过你糖。',
       { speaker: '辛陀', text: '{ta}是这座城的娃。' },
@@ -944,7 +959,7 @@ export const SCENES = {
         text: '拿拳头砸盖子，喊：我没死！',
         effects: ['damage 1'],
         result: [
-          '你砸得指节全破了，嗓子喊劈了。哭丧的立刻扯开喉咙盖住你，吹唢呐的干脆蹲下来，喇叭口贴着棺材吹。',
+          '你{?is.god:砸得木板咚咚响|砸得指节全破了}，嗓子喊劈了。哭丧的立刻扯开喉咙盖住你，吹唢呐的干脆蹲下来，喇叭口贴着棺材吹。',
           '你喊一声，他吹一声。你喊救命，他吹得更高。他吹得气都喘不上来了，你听得见他一边吹，一边在哭。',
           '棺材又被抬了起来，走了很久。然后唢呐远了，人声远了。你下面传来一阵一阵的水响。他们没有送你去坟地，他们把你抬上了船。',
         ],
@@ -953,7 +968,7 @@ export const SCENES = {
       {
         text: '吹引水哨：有人在这里',
         result: [
-          '哨子从衣襟里掏出来，费了你半条胳膊的皮。三声，又尖又长，从木头缝里钻了出去。引水人听见这三声，不管在哪里都得过来，这是河上的规矩。',
+          '哨子从衣襟里掏出来，费了你好大的劲。三声，又尖又长，从木头缝里钻了出去。引水人听见这三声，不管在哪里都得过来，这是河上的规矩。',
           '抬棺的脚步停住了。',
           { speaker: '抬棺的人', text: '河上的哨子……' },
           { speaker: '辛陀', text: '风吹的。走吧，别误了潮水。' },
@@ -986,7 +1001,7 @@ export const SCENES = {
         },
       },
       {
-        text: '把手指从盖缝里伸出去，抓住抬棺人的手（会受伤）',
+        text: '把手指从盖缝里伸出去，抓住抬棺人的手{?is.god:|（会受伤）}',
         effects: ['damage 1d4', 'flag p_coffin_cracked'],
         result: [
           { speaker: '抬棺的人', text: '{ta}抓我！死人抓我！' },
@@ -1011,14 +1026,14 @@ export const SCENES = {
       { speaker: '你', text: '你疯了！' },
       { speaker: '槃陀', text: '我带了把斧头，想进来劈开盖子救你。他们说死人不许带斧头，收走了。' },
       '隔着一层木板，你听见他吸了吸鼻子。',
-      { speaker: '槃陀', text: '你娘把你交给我那天说，看好{ta}。我看了十三年，昨天就去买了一趟米。' },
+      { speaker: '槃陀', text: '你娘走以前托过我，看好{ta}。我看了十三年，昨天就去买了一趟米。' },
       '全城给你出殡，唱得那么响，只有一个人花钱买了口棺材，来陪你躺着。你的眼泪一下子涌了出来。',
       '你还没哭出声，一根竹管从气孔伸进来，灌了你一嘴的药，苦得你直哆嗦。',
       { speaker: '气孔外的女人', text: '喝吧，喝了不难受。到了地方就放你们出来。' },
-      '药一下去，你一点睡意也没有了，心跳得像有人拿锤子在砸。你刚要喊，头顶的木板往下一沉。一个陆战兵一屁股坐在你的棺材盖上，剥起了花生。',
+      '{?is.god:药对你没有用，你只是一点睡意也没有了。|药一下去，你一点睡意也没有了，心跳得像有人拿锤子在砸。}你刚要喊，头顶的木板往下一沉。一个陆战兵一屁股坐在你的棺材盖上，剥起了花生。',
       { speaker: '吃花生的兵', text: '里面的，别动啊。再响一声，我就把气孔塞上。上一趟有一口，就是这么安静下来的。' },
       '怪事就在这时候来了。你越慌，船颠得越凶，花生壳哗哗地往下掉。你咬住牙，稳住气，船就平了。你又慌起来，船又颠了。',
-      '药劲一阵一阵往上涌，你快要忍不住叫出来了。叫出来，他就堵死你的气孔。不叫，你就得在这口棺材里躺到死。',
+      '{?is.god:你一喊，当兵的就全下来了。枪打不穿你，可是槃陀就躺在你旁边，他一枪也挨不起。|药劲一阵一阵往上涌，你快要忍不住叫出来了。叫出来，他就堵死你的气孔。不叫，你就得在这口棺材里躺到死。}',
       { speaker: '槃陀', text: '别数钉子，数我。跟着我数，一，二，三。' },
     ],
     choices: [
@@ -1048,12 +1063,12 @@ export const SCENES = {
         },
       },
       {
-        text: '不忍了，放开了喘，踢，拿头撞（会受伤）',
+        text: '不忍了，放开了喘，踢，拿头撞{?is.god:|（会受伤）}',
         effects: ['damage 1d4'],
         result: [
           '你扯着嗓子喊，两只脚一起蹬。整条船像被人猛推了一把，横着滑了出去，满舱的棺材撞成一堆。',
           '兵把刚吃的花生全吐在自己靴子上，手脚并用爬上舱梯，去甲板上接着吐了。',
-          '你一头撞在盖子上，木板裂了，额头上也裂了一道。你摸了一把，不湿，没有血，摸着像碗的断口。',
+          '你一头撞在盖子上，木板裂了，{?is.god:你的额头一点也不疼，只留下一道白印。|额头上也裂了一道。你摸了一把，不湿，没有血，摸着像碗的断口。}',
           { speaker: '槃陀', text: '他走了。你刚才那一下，把我的假牙都撞飞了。吹哨子。' },
           '你吹了三声引水哨。有人跑过来，撬你的盖子，撬得又急又狠。缝里先伸进来的，是一把刀。',
         ],
@@ -1108,7 +1123,6 @@ export const SCENES = {
     title: '第十二趟',
     loc: '底舱',
     date: '1750年12月1日夜',
-    first: ['companion +atila'],
     text: [
       { if: '!flag.p_estuary_03_x', text: '掀开盖子的人一只手拿着刀，另一只手攥着刚领到的工钱。' },
       { if: '!flag.p_estuary_03_x', text: '是引水师阿蒂拉。大船进巨港城的河口，都要靠他在前面认水路。你从小在芦苇荡里吹哨子，满城的人里，只有他每次都回你三声。' },
@@ -1139,7 +1153,7 @@ export const SCENES = {
         text: '一拳打在他脸上，再把撬棍塞进他手里：开！',
         if: '!flag.p_estuary_03_x',
         once: true,
-        effects: ['flag p_estuary_03_x', 'approval atila +1'],
+        effects: ['companion +atila', 'flag p_estuary_03_x', 'approval atila +1', 'flag p_hit_atila'],
         result: [
           '你这一拳没有留力气。他撞在棺材上，嘴角破了，血滴在那袋工钱上。',
           { speaker: '阿蒂拉', text: '该打。' },
@@ -1151,7 +1165,7 @@ export const SCENES = {
         text: '问他：前面十一趟，你听见敲声没有？',
         if: '!flag.p_estuary_03_x',
         once: true,
-        effects: ['flag p_estuary_03_x'],
+        effects: ['flag p_estuary_03_x', 'companion +atila', 'flag p_asked_atila'],
         result: [
           '旁边一口棺材里，有人正有气无力地敲着木板，一下，一下。他的脸跟着那个声音，一下一下地抽。',
           { speaker: '阿蒂拉', text: '听见了。每趟都收了钱。' },
@@ -1172,7 +1186,7 @@ export const SCENES = {
             { speaker: '你', text: '那是我的棺材钱！撬！' },
             '他爹是共和国的奴兵，他攒了好几年，就为了买他爹出来。他咬着牙瞪了你一眼，一撬棍砸开了槃陀的盖子。',
           ],
-          effects: ['flag p_estuary_03_x', 'flag p_estuary_03_drop'],
+          effects: ['flag p_estuary_03_x', 'flag p_estuary_03_drop', 'companion +atila'],
         },
         fail: {
           text: [
@@ -1181,7 +1195,7 @@ export const SCENES = {
             { speaker: '阿蒂拉', text: '……四寻。三寻。两寻。' },
             '他一紧张就报水深，水越报越浅。报完了，他一撬棍砸开了槃陀的盖子。',
           ],
-          effects: ['flag p_estuary_03_x'],
+          effects: ['flag p_estuary_03_x', 'companion +atila'],
         },
       },
       {
@@ -1432,7 +1446,7 @@ export const SCENES = {
         text: '告诉他：是我，灭灯人家的，你给我留过蛋糕！',
         if: '!flag.p_estuary_04_x',
         once: true,
-        effects: ['flag p_estuary_04_x'],
+        effects: ['flag p_estuary_04_x', 'flag p_santo_cake'],
         result: [
           '里面静了一下，然后他笑出了声，棺材在半空直晃。',
           { speaker: '桑陀', text: '是你啊！好吃不？' },
@@ -1442,13 +1456,13 @@ export const SCENES = {
         ],
       },
       {
-        text: '拿胳膊去卡绞盘（会受伤）',
+        text: '拿胳膊去卡绞盘{?is.god:|（会受伤）}',
         if: '!flag.p_estuary_04_x',
         once: true,
         effects: ['flag p_estuary_04_x', 'damage 1d6'],
         result: [
           '齿轮咬住你的胳膊，咔的一声，卡死了。棺材停在半空。水手们捂住眼睛，等着听你叫。',
-          '你没有叫。胳膊上裂开一道长口子，白的，一滴血也没有。副将举着灯凑近看了看，往后退了一步。',
+          '你没有叫。{?is.god:齿轮崩掉了两颗牙，你胳膊上只有一道白印。|胳膊上裂开一道长口子，白的，一滴血也没有。}副将举着灯凑近看了看，往后退了一步。',
           { speaker: '戴面罩的副将', text: '你的血呢？' },
           { speaker: '桑陀', text: '外面那位，谢了啊！停这一下，够我想想我娘了。' },
           '副将咬了咬牙，回手一刀砍断了吊绳。',
@@ -1488,16 +1502,18 @@ export const SCENES = {
         if: 'flag.p_estuary_04_x',
         check: { skill: 'athletics', dc: 13 },
         ok: {
+          effects: ['flag p_chased_panto'],
           text: [
             '你把老太太交给一直在笑的男人，掉头就跑。你追到离他十步远的地方，芦苇一分，他看见了你。',
             '他冲你拼命摇头，两只手往外赶，像赶一只跟着他上船的小狗。然后他转过身，数得更响了。',
             { speaker: '槃陀', text: '六十一！六十二！' },
-            '阿蒂拉从后面扑倒你，一只手死死捂住你的嘴。你咬他，他不松。火把围成了一圈，狗叫得很凶。',
+            '{?is.god:阿蒂拉从后面抱住你，说你一露面，他们先杀的是老头。你站在芦苇里，一步也不敢往前走。|阿蒂拉从后面扑倒你，一只手死死捂住你的嘴。你咬他，他不松。}火把围成了一圈，狗叫得很凶。',
             '过江要数六十四桨。天亮了，芦苇那边，槃陀数到六十三，停了。',
           ],
           goto: 'p_estuary_05',
         },
         fail: {
+          effects: ['flag p_chased_panto'],
           text: [
             '跑出去没几步，你一脚踩空，陷进了没到腰的烂泥。你越挣，陷得越深，只能听着他越数越远。',
             { speaker: '你', text: '槃……' },
@@ -1512,7 +1528,7 @@ export const SCENES = {
         text: '叫芦苇合拢，再叫追兵的刀一碰槃陀就断',
         tag: '神',
         if: 'is.god && flag.p_estuary_04_x',
-        effects: ['world saved +1'],
+        effects: ['world saved +1', 'flag p_panto_went'],
         result: [
           '芦苇在你们身后合拢，长到了三个人高。六支火把同时灭了，追兵在里面转圈，转到天亮也没有转出来。八个人坐在干地上，老太太打起了呼噜。',
           '你去接槃陀。小艇上的另一队兵已经按住了他，第一把刀碰到他的脖子就断了，第二把也断了。兵吓得要放人，他自己不肯走。',

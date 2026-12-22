@@ -455,7 +455,7 @@ export const SCENES = {
     ],
   },
   a1_04: {
-    id: 'a1_04', title: '夜里灭口', art: 'load_9',
+    id: 'a1_04', title: '夜里灭口', art: 'load_18',
     loc: '巨港城 · 停灵殿', date: '1129年12月21日夜',
     text: [
       '奥瑞克的刀已经压破了你脖子上的皮。',
@@ -677,7 +677,7 @@ export const SCENES = {
     ],
   },
   a1_04b: {
-    id: 'a1_04b', title: '第一个捅的是谁', art: 'load_9',
+    id: 'a1_04b', title: '第一个捅的是谁', art: 'load_18',
     loc: '巨港城 · 停灵殿', date: '1129年12月21日夜',
     text: [
       '奥瑞克卡在他给你送的那口棺材里，出不来了。',
@@ -729,7 +729,7 @@ export const SCENES = {
     ],
   },
   a1_04c: {
-    id: 'a1_04c', title: '他喝多了，摔的', art: 'load_9',
+    id: 'a1_04c', title: '他喝多了，摔的', art: 'load_18',
     loc: '巨港城 · 停灵殿', date: '1129年12月21日夜',
     text: [
       { if: 'var.orik == 1', text: '奥瑞克的腿还在蹬，皇帝进来了。' },

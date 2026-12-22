@@ -1,4 +1,4 @@
-{"format":1,"version":"cb93760818a6","date":"2026-12-22","total":29928519,"files":[
+{"format":1,"version":"6f578a111fb6","date":"2026-12-22","total":29928522,"files":[
 {"p":"assets/art/ck3_barry.webp","s":43036,"h":"ef730bf2e0527bf9eba99b125085909c09e3a314f8df010a798d55612ab9f8e7"},
 {"p":"assets/art/ck3_damesteeth.webp","s":65932,"h":"c41a2e553505b7985b36318d18a09123d5a62499a790af65d7dbeead6a3f06f5"},
 {"p":"assets/art/ck3_landing.webp","s":82520,"h":"8ae99814127ee0409cbcbae4c6c69161f058c360c665f493d5d57b7f96e9375d"},
@@ -1121,7 +1121,7 @@
 {"p":"js/data/scenarios/s1082/prologues.js","s":100106,"h":"ac05ae130d39d0374f09566dc1a6b54f5c65c6a24e289cbaba474792abeb3235"},
 {"p":"js/data/scenarios/s1082/rewrite_god.js","s":94896,"h":"c127ea8643d97667e75a3f4105b3a4ef81ab6c6961b7748229db4326ab643bd6"},
 {"p":"js/data/scenarios/s1082/rewrite_mortal.js","s":150819,"h":"da5ed4955a0b19134948f38d41416b6e5e359074ff03bfc9defc9719dd4074ba"},
-{"p":"js/data/scenarios/s1127/act1_a.js","s":169498,"h":"7b4f8296c88bbdd778f1aed103592b3fd559c301f5a993d329f6cae0be52666e"},
+{"p":"js/data/scenarios/s1127/act1_a.js","s":169501,"h":"6d1fd0eef64a26726093405d0e3ef8db99fbee36e71198bc08aafe74bed6e92e"},
 {"p":"js/data/scenarios/s1127/act1_b.js","s":189416,"h":"fc9849f7952844709b8fa29451549db36a74ebbeb4d45e7d10f08fdf0a879774"},
 {"p":"js/data/scenarios/s1127/act2_r1.js","s":290999,"h":"cb7ab12372c508ab519ce101ca94442a323cfc4d6f9cd8626e1e077cb0c89c44"},
 {"p":"js/data/scenarios/s1127/act2_r2.js","s":160056,"h":"fb357c33306dade5e12bb05d964471677929fc101a83962ae44e8fec770e89a7"},

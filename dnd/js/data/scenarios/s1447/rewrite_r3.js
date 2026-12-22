@@ -13,7 +13,7 @@ export const SCENES = {
       '你刚当着两军放了话：第三十天，你要按他们自己的规矩，把首座和大元帅一起赢下来。他们听说以后，连鞋都没穿好就跑来了。',
       { speaker: '你', text: '闭什么嘴？' },
       { speaker: '尚真', text: '静思堂下面的口子。别说沈立雪还活着，别说首座该下去替她坐，别说我们早就知道。山下的人要是明白爹娘是怎么坐死的，明天就扛着锄头来拆山门。' },
-      { if: '!flag.yin_g_wall', text: '帐篷角落里还站着第五个，傲山的权掌门，六十岁，胳膊抱在胸前，膝盖一点没弯。' },
+      { if: '!flag.yin_g_wall', text: '帐篷角落里还站着第五个，傲山的权掌门，六十四岁，胳膊抱在胸前，膝盖一点没弯。' },
       { if: '!(flag.crossed && flag.rt_g) && !flag.yin_g_wall', speaker: '权掌门', text: '慢着。什么口子？我傲山脚下去年坐死了二百多个，你们跟老夫说，那是懒病。' },
       { if: '!(flag.crossed && flag.rt_g) && !flag.yin_g_wall', text: '他是真不知道。四个人瞒了他三十年，这时候一个也不敢回头看他。老头的手慢慢摸到了剑柄上。' },
       { if: '!(flag.crossed && flag.rt_g) && !flag.yin_g_wall', speaker: '权掌门', text: '老夫去坟上骂过他们！骂他们懒！你们就站在旁边听着！' },
@@ -24,7 +24,8 @@ export const SCENES = {
       { if: '!flag.zhu_dead', speaker: '朱掌门', text: '我爹就是扛锄头的。你说吧，我不拦你。' },
       { if: '!flag.zhu_dead', speaker: '尚真', text: '你疯了？来的路上怎么讲好的？' },
       { if: 'flag.zhu_dead', text: '跪在最旁边的是戟林的长老。朱掌门死了，他替她来，一直在擦汗。' },
-      { if: "origin == 'sect'", text: '戟林的人一看清你手里那把柴门的斧子，先慌了，不等你问就喊：“柴门那把火，我只是递了个火把！我没点！”你叫他站到帐门口，对着外面三万人再喊一遍。他喊了，嗓子都劈了。' },
+      { if: "origin == 'sect' && flag.zhu_dead", text: '戟林的长老一看清你手里那把柴门的斧子，先慌了，不等你问就喊：“柴门那把火，我只是递了个火把！我没点！”你叫他站到帐门口，对着外面三万人再喊一遍。他喊了，嗓子都劈了。' },
+      { if: "origin == 'sect' && !flag.zhu_dead", text: '她看见你手里那把柴门的斧子，没有躲：“柴门的火是我叫点的。”你叫她站到帐门口，对着外面三万人再说一遍。她说了，一个字也没有少。' },
       { if: 'is.performer', text: '你说这段词写得不错，明天找个说书的，从头到尾照着念。尚真的脸绿了。' },
       '尚真不笑了。他从怀里掏出一只铜哨子，叼在嘴边，朝外面抬了抬下巴。对面就是柳蘅的帐篷，篷顶上趴着三个弓手，箭已经搭好了。',
       { speaker: '尚真', text: '{?flag.v_heard:高首座在菜园里亲口跟你说过“我输了”，听见的外人只有她一个。|她师父问过那封信，当夜就埋进了菜地。能指着高首座说这件事的，只有她一个。}她死了，你就没有证人，首座你也当不成。我数到三。' },
@@ -78,12 +79,13 @@ export const SCENES = {
         text: '不等他数三，冲出去，拿自己挡住柳蘅的帐篷',
         effects: ['hp -8', 'approval liuheng +2'],
         result: [
-          '哨子响了。你张开胳膊挡在帐门前面，一支箭扎进肩膀，把你钉得往后退了一步。另外两支从你耳朵旁边飞了过去。',
+          '哨子响了。你张开胳膊挡在帐门前面，一支箭{?is.god:射在你肩膀上，箭头碎了|扎进肩膀，把你钉得往后退了一步}。另外两支从你耳朵旁边飞了过去。',
           '当，当，两声。',
           '你回过头。柳蘅站在帐门口，举着一口铁锅，锅底插着两支箭。',
           { speaker: '柳蘅', text: '篷顶响了半个时辰，我又不聋。你挡什么？' },
-          { if: 'flag.liu_heart', text: '她看见你肩膀上的血，铁锅掉在了地上。她替你拔箭的时候手一直在抖，嘴里骂了你一路，骂到后来哭了：“下次你再替我挡，我先捅你。”' },
-          { if: '!flag.liu_heart', text: '她看见你肩膀上的血，骂不下去了，蹲下来替你拔箭。拔完，她拎着那口锅走进大帐，扣在了尚真头上：“锅二十个钱，箭还你。”' },
+          { if: 'is.god', text: '她在你肩膀上摸了半天，只摸到一个破洞，抬手就给了你一拳。她拎着那口锅走进大帐，扣在了尚真头上：“锅二十个钱，箭还你。”' },
+          { if: '!is.god && flag.liu_heart', text: '她看见你肩膀上的血，铁锅掉在了地上。她替你拔箭的时候手一直在抖，嘴里骂了你一路，骂到后来哭了：“下次你再替我挡，我先捅你。”' },
+          { if: '!is.god && !flag.liu_heart', text: '她看见你肩膀上的血，骂不下去了，蹲下来替你拔箭。拔完，她拎着那口锅走进大帐，扣在了尚真头上：“锅二十个钱，箭还你。”' },
           '两天以后的夜里，猪令的传令兵撞进帐来，头盔都跑丢了：“元帅！两个营想替你立功，进菜园抓高首座去了！进去一千二百个，一个都没有出来！”',
         ],
         goto: 'rw_v_02',
@@ -214,7 +216,7 @@ export const SCENES = {
         combat: {
           title: '请首座认输',
           intro: [
-            '这头猪就是你第一天进营骑的那头，三年了，除了你它谁也不认。它闻见树根，毛全竖起来了，你还没踢，它自己冲了进去。',
+            '这头猪就是你第一天进营骑的那头，四年了，除了你它谁也不认。它闻见树根，毛全竖起来了，你还没踢，它自己冲了进去。',
             '篱笆飞了，黄瓜架飞了，高首座的水壶也飞了。你俯下身子，一把揪住他的后领，拖着就走。',
             { speaker: '高首座', text: '踩着苗了！踩着苗了！' },
             '树根在后面追。拖到石阶第三百级，四条根同时缠上了猪的脖子。它没有松口，死死咬着高首座的裤脚。它倒下去的时候，把他也拽倒了。',
@@ -325,7 +327,7 @@ export const SCENES = {
         if: 'flag.x_rwv02_out',
         effects: ['flag gao_bowl'],
         result: [
-          '粥是他自己熬的，药也是他自己晒的，跟四年前捆你那天早上，粥里下的是同一种。他接过碗，先吹了吹，这是老习惯。',
+          '粥是他自己熬的，药也是他自己晒的，{?is.god:四年前他端给你的那碗粥，也是这么熬的|跟四年前捆你那天早上，粥里下的是同一种}。他接过碗，先吹了吹，这是老习惯。',
           { speaker: '高首座', text: '孩子，能不能少喝两口？' },
           '你没有答话。三万人看着他一口一口喝完，还拿手指把碗刮干净了。他眼皮往下掉，最后一句是：“手套，把手套给我。”',
           '四个兵把他抬上一条小船，船上没有桨。等他睡醒，四面都是海，一根草也没有，没有东西再听他的。',
@@ -357,7 +359,7 @@ export const SCENES = {
           '“不去！”他抱住第一级石阶，两条腿一起缠了上去，“杀了我也不去！”',
           { speaker: '你', text: '你怕死，还是怕下去？' },
           { speaker: '高首座', text: '一样的！那是一样的！' },
-          '人堆里走出来四个江流寺的护院，从小喝他的粥长大。{?flag.crossed:他们的师兄弟问过一句泉水的事，就再也没有从菜园里出来。|前年春天，也是他笑着叫他们的师兄弟回家喝粥，在墙根的芦苇里全拖进了泥。}四个人掰开他的手指头，一根一根掰，把他抬到了静思堂门口，捆在挑炭的扁担上等着。',
+          '人堆里走出来四个江流寺的护院，从小喝他的粥长大。{?flag.crossed || flag.v_band_all:他们的师兄弟问过一句泉水的事，就再也没有从菜园里出来。|前年春天，也是他笑着叫他们的师兄弟回家喝粥，在墙根的芦苇里全拖进了泥。}四个人掰开他的手指头，一根一根掰，把他抬到了静思堂门口，捆在挑炭的扁担上等着。',
           '他忽然不哭了，竖起耳朵听里面。里面有人在喊。',
           { speaker: '沈立雪', text: '送炭的，炭晚了！还有，你师兄自己站起来了，拦不住！' },
         ],
@@ -370,6 +372,7 @@ export const SCENES = {
     id: 'rw_v_03',
     title: '送炭的',
     date: '1452年6月10日上午',
+    loc: '侠岛 · 静思堂前的石坪',
     first: ['world days30 =0'],
     text: [
       { if: '!flag.x_rwv03_sat', text: '莫古翁扶着墙走出静思堂，头发白了一半：“三十天，满了。首座是我。”' },
@@ -415,9 +418,9 @@ export const SCENES = {
         text: '跳下六十级台阶，一屁股坐上石蒲团，坐给三万人看',
         if: '!flag.x_rwv03_sat',
         once: true,
-        effects: ['hp -8', 'flag x_rwv03_sat'],
+        effects: [{ if: '!is.god', then: ['hp -8'] }, 'flag x_rwv03_sat'],
         result: [
-          '你一步三级跳了下去，一屁股坐实了。冷气从石头里钻上来，像有人把手伸进你肚子里往外掏。两条腿自己要站起来，你拿两只手死死按住了它们。',
+          '你一步三级跳了下去，一屁股坐实了。{?is.god:石头冷得直冒白烟，烫着了似的往下缩了一寸。你翘起腿，坐稳了。|冷气从石头里钻上来，像有人把手伸进你肚子里往外掏。两条腿自己要站起来，你拿两只手死死按住了它们。}',
           '头顶上，一片甲片响了一声。接着又是一声。',
           '倒下的兵一个一个站了起来，先是前排，再是后排，从石坪这头一直站到那头，站得稳稳的，谁也没有晃一下。尚真低头看看旁边那个弟子，弟子正摸着自己的腿。',
           { speaker: '那个弟子', text: '掌门，不凉了。下面有人坐着呢。' },
@@ -427,12 +430,12 @@ export const SCENES = {
         text: '拽住莫古翁：师兄，你先坐，坐完换我。叫他们把两个都看清楚',
         if: '!flag.x_rwv03_sat',
         once: true,
-        effects: ['hp -5', 'rep command +1', 'flag x_rwv03_sat'],
+        effects: [{ if: '!is.god', then: ['hp -5'] }, 'rep command +1', 'flag x_rwv03_sat'],
         result: [
           '三令的兵都不敢喘气。他刚从那块石头上下来，走路还要扶墙。',
           { speaker: '莫古翁', text: '行。叫他们看清楚，大地精坐得住。' },
           '他自己扶着墙走了下去。前排的兵站起来了，一个也没有晃。三万大地精齐声喊了一个“好”，八派的人把头低了下去。',
-          '轮到你。他起身的时候，前排膝盖一软，还没有倒下去，你已经坐实了。冷气往骨头里钻，你咬着牙，一下也没有动。外面还是站得整整齐齐。',
+          '轮到你。他起身的时候，前排膝盖一软，还没有倒下去，你已经坐实了。{?is.god:你打了个哈欠|冷气往骨头里钻，你咬着牙}，一下也没有动。外面还是站得整整齐齐。',
           { speaker: '莫古翁', text: '你坐得比我稳。' },
           { speaker: '你', text: '你先歇三十天再跟我比。' },
         ],
@@ -441,7 +444,7 @@ export const SCENES = {
         text: '揪住尚真的领子，把他按上去：你先坐一个，让大家看看没坐过的是什么样',
         if: '!flag.x_rwv03_sat',
         once: true,
-        effects: ['hp -5', 'rep commons +1', 'flag x_rwv03_sat'],
+        effects: [{ if: '!is.god', then: ['hp -5'] }, 'rep commons +1', 'flag x_rwv03_sat'],
         result: [
           '尚真喊着“我不是这个意思”，让你一路拖下六十级台阶，按在了石蒲团上。外面倒下的兵站了起来。',
           '尚真嗷的一声蹦起来，外面的兵又倒了。你把他按回去，兵站起来。他又蹦，兵又倒。三万人就这么看着前两排站起来，倒下去，站起来，倒下去，不知道是谁先笑的。',
@@ -530,13 +533,13 @@ export const SCENES = {
     id: 'rw_v_04',
     title: '还你三下',
     loc: '侠岛 · 1419年的石头擂台',
-    first: ['level 10', 'rest long', 'world order -3', 'companion -raghu', 'companion -yaze', 'companion -kazu', 'companion -liuheng', 'companion -jivaka'],
+    first: ['level 10', 'rest long', 'companion -raghu', 'companion -yaze', 'companion -kazu', 'companion -liuheng', 'companion -jivaka'],
     text: [
       { if: '!flag.x_rwv04_half', text: '莫古翁扔了斧子，捡起一根柴火棍，{?flag.x_stick_none:跟当年没有打你的那根一样粗|}{?flag.x_stick_broke:跟当年让你弄断的那根一样粗|}{?!flag.x_stick_none && !flag.x_stick_broke:跟当年把你打趴的那根一样粗|}：“老规矩，三下。站得住，大元帅归你。”' },
       { if: '!flag.x_rwv04_half', text: '擂台是石头砌的，1419年他就在这上面输给了一条头巾。沈立雪在静思堂里喊，累了一夜，吃了饭再打。你吃了两碗，他吃了四碗。' },
-      { if: '!flag.x_rwv04_half', speaker: '莫古翁', text: '先说好。你输了，军法一个字不改，那三千人还是白死。你赢了，随你改。' },
-      { if: '!flag.x_rwv04_half && flag.v_3000', text: '那三千人是跟着陆真出堡投降的，手里攥着你的萝卜印，一夜让基托坎杀光了。军法上写着：没有军令接收，不算降人，杀了不算杀降。' },
-      { if: '!flag.x_rwv04_half && !flag.v_3000', text: '说的是信了你的萝卜印出来投降的人，一夜让基托坎杀光了。军法上写着：没有军令接收，不算降人，杀了不算杀降。' },
+      { if: '!flag.x_rwv04_half', speaker: '莫古翁', text: '先说好。你输了，军法一个字不改，陆真和跟她出来的人还是白死。你赢了，随你改。' },
+      { if: '!flag.x_rwv04_half && flag.v_3000', text: '那是三千个人，跟着陆真出堡投降的，手里攥着你的萝卜印，一夜让基托坎杀光了。军法上写着：没有军令接收，不算降人，杀了不算杀降。' },
+      { if: '!flag.x_rwv04_half && !flag.v_3000', text: '他们信了你的萝卜印，出来投降，一夜让基托坎杀光了。军法上写着：没有军令接收，不算降人，杀了不算杀降。' },
       { if: '!flag.x_rwv04_half', text: '你还没上台，有人先上去了。狼令元帅把披风一甩：“他坐了三十天，走路都要扶墙。大元帅该我当！”' },
       { if: '!flag.x_rwv04_half', text: '柴火棍响了一声。', cls: 'blow' },
       { if: '!flag.x_rwv04_half', text: '狼令元帅躺在台下，眼睛睁着，动不了。莫古翁把棍子往地上一杵，三尺厚的石头擂台从中间裂开，裂成了两半。三万人里有人叫出了声。' },
@@ -545,7 +548,7 @@ export const SCENES = {
       { if: "!flag.x_rwv04_half && origin == 'sect'", text: '他站的那个架势你从小看到大。师父常洛打你也是这三下，一下教你躲，一下教你别分心，一下教你别怕疼。你闭着眼都说得出下一棍从哪里来，照样疼。' },
       { if: "!flag.x_rwv04_half && origin == 'sir'", text: '你看着他握棍子的那双手。这双手替你绑过草鞋，也是这双手，下令打的广室城。你今天一点力也不打算留。' },
       { if: "!flag.x_rwv04_half && origin == 'deserter'", text: '台下的老兵开始喊。他们没有喊你的名字，喊的是你当年的军号，一声比一声齐。军册上划掉的那个号，他们都还记得。' },
-      { if: '!flag.x_rwv04_half && is.god', text: '你先对他说好，这三下一分神力也不用。他点点头：“用了我也打。”' },
+      { if: '!flag.x_rwv04_half && is.god', text: '你把神力卸下来，搁在台边，叫沈立雪替你看着。打完这三下以前，你会疼，也会流血。他点点头：“捡起来用，我也打。”' },
 
       { if: 'flag.x_rwv04_half', text: '两下打完，你和他都还站着，中间那道裂缝又宽了一寸。你满嘴是血，他的眉毛劈开了，血糊住一只眼。' },
       { if: 'flag.x_rwv04_half', text: '台下静得听得见血滴在石头上。莫古翁看看自己手里的棍子，晃了一下，忽然单膝跪了下去。' },
@@ -682,7 +685,7 @@ export const SCENES = {
               { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
               '他拿袖子盖住了眼睛。三万人站在台下，等着看谁是大元帅。你转过身，对着他们张开了嘴。',
             ],
-            effects: ['flag rw_won', 'flag rw_v_won'], goto: 'rw_v_05',
+            effects: ['flag rw_won', 'flag rw_v_won', 'world order -3'], goto: 'rw_v_05',
           },
           lose: {
             text: [
@@ -693,7 +696,7 @@ export const SCENES = {
               { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
               '他拿袖子盖住了眼睛。你脸上多了一道一辈子去不掉的疤。你转过身，三万人都在等你开口。',
             ],
-            effects: ['flag rw_won', 'flag rw_v_won', 'flag v_scar'], goto: 'rw_v_05',
+            effects: ['flag rw_won', 'flag rw_v_won', 'world order -3', 'flag v_scar'], goto: 'rw_v_05',
           },
         },
       },
@@ -728,7 +731,7 @@ export const SCENES = {
               { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
               '他拿袖子盖住了眼睛。你把手里的棍子折成两截，扔到台下，转过身。三万人都在等你开口。',
             ],
-            effects: ['flag rw_won', 'flag rw_v_won'], goto: 'rw_v_05',
+            effects: ['flag rw_won', 'flag rw_v_won', 'world order -3'], goto: 'rw_v_05',
           },
           lose: {
             text: [
@@ -739,7 +742,7 @@ export const SCENES = {
               { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
               '他拿袖子盖住了眼睛。你脸上多了一道去不掉的疤，血顺着下巴往下滴。你转过身，三万人都在等你开口。',
             ],
-            effects: ['flag rw_won', 'flag rw_v_won', 'flag v_scar'], goto: 'rw_v_05',
+            effects: ['flag rw_won', 'flag rw_v_won', 'world order -3', 'flag v_scar'], goto: 'rw_v_05',
           },
         },
       },
@@ -780,7 +783,7 @@ export const SCENES = {
                 { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
                 '他拿袖子盖住了眼睛。你转过身，三万人都不笑了，都在等你开口。',
               ],
-              effects: ['flag rw_won', 'flag rw_v_won'], goto: 'rw_v_05',
+              effects: ['flag rw_won', 'flag rw_v_won', 'world order -3'], goto: 'rw_v_05',
             },
             lose: {
               text: [
@@ -791,7 +794,7 @@ export const SCENES = {
                 { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
                 '你脸上多了一道去不掉的疤，血顺着下巴往下滴。你转过身，三万人都在等你开口。',
               ],
-              effects: ['flag rw_won', 'flag rw_v_won', 'flag v_scar'], goto: 'rw_v_05',
+              effects: ['flag rw_won', 'flag rw_v_won', 'world order -3', 'flag v_scar'], goto: 'rw_v_05',
             },
           },
         },
@@ -824,7 +827,7 @@ export const SCENES = {
                 { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
                 '他拿袖子盖住了眼睛。你转过身，三万人都在等你开口。',
               ],
-              effects: ['flag rw_won', 'flag rw_v_won'], goto: 'rw_v_05',
+              effects: ['flag rw_won', 'flag rw_v_won', 'world order -3'], goto: 'rw_v_05',
             },
             lose: {
               text: [
@@ -835,7 +838,7 @@ export const SCENES = {
                 { speaker: '你', text: '就是这样。只是那年该赢的是你。' },
                 '你脸上多了一道去不掉的疤，血顺着下巴往下滴。你转过身，三万人都在等你开口。',
               ],
-              effects: ['flag rw_won', 'flag rw_v_won', 'flag v_scar'], goto: 'rw_v_05',
+              effects: ['flag rw_won', 'flag rw_v_won', 'world order -3', 'flag v_scar'], goto: 'rw_v_05',
             },
           },
         },
@@ -853,10 +856,6 @@ export const SCENES = {
       'companion +liuheng',
       { if: 'met.jivaka && !flag.jiva_left', then: ['companion +jivaka'] },
       'world league +4',
-      'item +luobo_dry',
-      { if: "origin == 'sect'", then: ['item +burnt_torch'] },
-      { if: "origin == 'sir'", then: ['item +white_sheet'] },
-      { if: "origin == 'deserter'", then: ['item +nine_tallies'] },
     ],
     text: [
       { speaker: '你', text: '按你们的规矩，首座是我。按你们的军法，大元帅也是我。还有别的规矩吗？' },
@@ -891,7 +890,7 @@ export const SCENES = {
     choices: [
       {
         text: '盖印：放箭，一个也不许上船',
-        effects: ['rep command +1', 'rep sir +1', 'flag x_rwv05_shot'],
+        effects: ['rep command +1', 'rep sir +1', 'flag x_rwv05_shot', 'item +luobo_dry'],
         result: [
           '狮令的弓手在石堤上排成了三排。狼令的兵背对着你们，正扶着伤兵上船。第一排箭落下去，有人还回头骂了一句，以为是自己人闹着玩。',
           '放到第七轮，狼令元帅把刀扔进了江里，举起两只手。渡口上躺着四百一十二个。昨天晚上，他们还跟你的兵在同一口锅里打饭。',
@@ -904,7 +903,7 @@ export const SCENES = {
       },
       {
         text: '把那张纸撕了：放他走，自己人一个也不杀',
-        effects: ['rep command +2', 'rep sir -1', 'flag x_rwv05_let'],
+        effects: ['rep command +2', 'rep sir -1', 'flag x_rwv05_let', 'item +luobo_dry'],
         result: [
           { speaker: '巴鲁吉', text: '大元帅，这不合条文。' },
           { speaker: '你', text: '那就改条文。' },
@@ -919,7 +918,7 @@ export const SCENES = {
       },
       {
         text: '印不盖，人我自己去拦：跳到他的船头上',
-        effects: ['flag x_rwv05_boat'],
+        effects: ['flag x_rwv05_boat', 'item +luobo_dry'],
         check: { skill: 'persuasion', dc: 15, alt: ['intimidation', 'performance'], adv: "origin == 'deserter'", mods: [{ if: 'rep.command >= 3', n: 2, why: '狼令的兵也服你' }] },
         ok: {
           text: [
@@ -928,7 +927,7 @@ export const SCENES = {
             { speaker: '你', text: '谁想去守广室城，接着划！谁想回家，现在下船！路费我出，谁也不算逃兵！' },
             { if: "origin == 'deserter'", speaker: '你', text: '我自己就当过逃兵！我知道你们怕什么！抓逃兵那一条，我今天就划掉！' },
             '半天没有人动。有个老兵把头盔摘下来，放在船板上，跳进了齐腰深的水里，往岸上走。接着是第二个。天黑以前，下来了八千个。',
-            '狼令元帅看看身后空了的船，刀在你脖子上割出一道口子，没有再往下压：“你抢我的兵。”他带着剩下的两千人划走了。',
+            '狼令元帅看看身后空了的船，刀在你脖子上{?is.god:崩掉一个口子|割出一道口子}，没有再往下压：“你抢我的兵。”他带着剩下的两千人划走了。',
             '二十天以后，渡口来了一匹马，是狼令元帅的马，鞍上绑着他的帽子。广室城的总督连他也没让进门，帽子里塞着一句回话：“什么狼令，什么新元帅，我只认莫古翁。”',
           ],
           effects: ['hp -4', 'rep command +2'],
@@ -948,7 +947,7 @@ export const SCENES = {
       },
       {
         text: '冲着渡口说一声：回来', if: 'is.god', tag: '神',
-        effects: ['rep command +2'],
+        effects: ['rep command +2', 'item +luobo_dry'],
         result: [
           '狼令元帅站在船头，正回头冲你啐唾沫。一万人有船，有刀，有五百头座狼，他不信一句话能把他叫回去。',
           { speaker: '你', text: '回来。' },
@@ -974,7 +973,7 @@ export const SCENES = {
       '船上还压着最后一块盖石。静思堂下面那个吸人力气的口子已经填到了顶，就差这一块封死。',
       '岸上扔出去三根缆绳，断了两根。有个人扑通跳进水里，抓住第三根，在自己腰上缠了三圈，两只脚蹬住了堤上最后一根木桩。船停住了，离缺口不到三丈。水漫到了他胸口。',
 
-      { if: "origin == 'sect'", text: '是冯椿，你的大师兄。四年前他卖了柴门，领着戟林的人烧了四十间屋。破城以后他投了大营，一直在挑粪。' },
+      { if: "origin == 'sect'", text: '是冯椿，你的大师兄。四年前他卖了柴门，领着戟林的人烧了四十间屋。{?flag.gong_fei && !is.god:破城那天他一斧背砸掉了你的功夫，好叫你进不了静思堂。后来他|破城以后他投了大营，}一直在挑粪。' },
       { if: "origin == 'sect'", text: '船上的人看清楚了是谁拽着他们，全不喊了。他们是戟林的弟子，烧柴门那天早上，跟着他进门的就是这些人。{?flag.zhu_dead:戟林的长老|朱掌门}坐在船头，脸色铁青。' },
       { if: "origin == 'sect'", speaker: '你', text: '绳子给我！换我来！' },
       { if: "origin == 'sect'", speaker: '冯椿', text: '一松手就没了！叫他们顺着绳子爬过来！六十个人，一刻钟！' },
@@ -1081,7 +1080,7 @@ export const SCENES = {
       {
         text: '冲着船上喊：拽着你们的人卖了柴门，也救了我的命！谁去拉他',
         if: "origin == 'sect'",
-        effects: ['flag feud_truth', 'quest q_home_sect done'],
+        effects: ['item +burnt_torch', 'flag feud_truth', 'quest q_home_sect done'],
         result: [
           { if: '!flag.zhu_dead', text: '朱掌门已经爬到了一半，再有几步就能上岸。她停住了，掉过头，顺着缆绳又爬了回去，一把揪住冯椿的头发，把他的脸从水里提了出来。' },
           { if: '!flag.zhu_dead', speaker: '朱掌门', text: '火是我叫点的，人是我杀的！你充什么好汉！往左边挪，给我让个地方！' },
@@ -1152,7 +1151,7 @@ export const SCENES = {
       {
         text: '吼他：别跟我说，跟船上那六十个人说',
         if: "origin == 'sir' && !flag.raghu_dead",
-        effects: ['flag feud_truth', 'quest q_home_sir done', 'approval raghu +1'],
+        effects: ['item +white_sheet', 'flag feud_truth', 'quest q_home_sir done', 'approval raghu +1'],
         result: [
           '罗怙吐出一口水，把头扭了过去。',
           { speaker: '罗怙', text: '旗是我挂的！{pc}一个字也不知道！我看着你们骂了{ta}五年，我一个字也没说！你们骂错人了！' },
@@ -1167,7 +1166,7 @@ export const SCENES = {
       {
         text: '把罗怙那句话替他喊完，喊给船上六十个人听',
         if: "origin == 'sir' && flag.raghu_dead",
-        effects: ['flag feud_truth', 'quest q_home_sir done'],
+        effects: ['item +white_sheet', 'flag feud_truth', 'quest q_home_sir done'],
         result: [
           { speaker: '你', text: '旗是罗怙挂的，他换了四千个老弱的命！他怕你们查到他，叫我替他背了五年骂名！两样都是他干的，你们一样也不许忘！' },
           '船上有个断了腿的老头，抱着桅杆站了起来：“我就是那四千个里的！我骂过他，也骂过你！”他拿拐往水里一指，“都给我下去拉人！”',
@@ -1266,7 +1265,7 @@ export const SCENES = {
       { if: '!flag.x_rwv06_flag', text: '莫古翁走回来，肩膀上钉着一支箭，脸色很难看：“他是我提拔的。”' },
       { if: '!flag.x_rwv06_flag', text: '城墙上忽然冒出来一排一排的白头发。总督把城里四千个老弱全赶了上来，挡在弓手前面。他揪住一个老太太的领子，把她半个身子推到了垛口外面。' },
       { if: '!flag.x_rwv06_flag', speaker: '总督', text: '退到三里外！不退，我推一个下去！再不退，再推一个！我这里有四千个！' },
-      { if: '!flag.x_rwv06_flag', text: '五年前罗怙在这城头挂白旗，拿一座城换下来的，就是这四千个人。你身后六百个室利人，有一半在墙上看见了自己的爹娘。摩尼迦的刀拔出来，又插了回去，手抖得插了三次。' },
+      { if: '!flag.x_rwv06_flag', text: '五年前罗怙在这城头挂白旗，拿一座城换下来的，就是这四千个人。你身后{?flag.raghu_covered:三百|六百}个室利人，有一半在墙上看见了自己的爹娘。摩尼迦的刀拔出来，又插了回去，手抖得插了三次。' },
       { if: '!flag.x_rwv06_flag', text: '老太太七十岁了，鞋掉了一只，在半空里晃着光脚，低头看见了你们。' },
       { if: '!flag.x_rwv06_flag', speaker: '城墙上的老太太', text: '是回来还城的不是？是就别退！我这把老骨头摔下去，正好给你们垫脚！' },
       { if: "!flag.x_rwv06_flag && origin == 'sir'", text: '你认得这个声音。她家就在你家隔壁，从前你们两家的床单晾在同一根绳子上。' },
@@ -1274,13 +1273,13 @@ export const SCENES = {
       { if: "!flag.x_rwv06_flag && (is.noble || bg == 'artisan' || bg == 'scribe')", text: '他要文书，你当场把条文新的那一页写给他看，签了名，盖上那颗干瘪的萝卜印，绑在箭上射了上去。他看了半天，喊：“字写得不错！这个印怎么一股咸菜味？”' },
 
       { if: 'flag.x_rwv06_flag', text: '城头升起来一面白旗。' },
-      { if: 'flag.x_rwv06_flag', text: '六百个室利人的脸全白了。上次这座城挂白旗，城丢了，全城骂了五年。有人蹲在地上，捂住了眼睛。' },
+      { if: 'flag.x_rwv06_flag', text: '{?flag.raghu_covered:三百|六百}个室利人的脸全白了。上次这座城挂白旗，城丢了，全城骂了五年。有人蹲在地上，捂住了眼睛。' },
       { if: 'flag.x_rwv06_flag', speaker: '摩尼迦', text: '等一下。旗杆下面绑着个人。' },
       { if: 'flag.x_rwv06_flag', text: '绑着的是总督，嘴里塞着老太太的另一只鞋。', cls: 'blow' },
       { if: 'flag.x_rwv06_flag && flag.v_orcs', text: '动手的是修城墙的兽人苦力。血歌部的酋长布罗瓦格带着三十个人，半个月前就混进城搬砖了。他从垛口后面站起来，冲你挥了挥手里的砖头。老太太正坐在总督肚子上喘气，说刚才那一下是她先咬的。' },
       { if: 'flag.x_rwv06_flag && !flag.v_orcs', text: '动手的就是那四千个老弱。擀面杖，火钳，锅盖，拿到什么用什么。弓手有的下不去手，有的本来就不想帮他。老太太正坐在总督肚子上喘气，说刚才那一口是她先咬的。' },
       { if: 'flag.x_rwv06_flag', text: '城门开了。老太太冲下面喊：“看清楚！这次是他降！我们没降！”' },
-      { if: 'flag.x_rwv06_flag', text: '六百个室利人哭着往城门里跑，跑到一半又都停住了，抬头看着那面白旗。五年了，他们一看见它就喘不上气。得有人上去，把它换下来。' },
+      { if: 'flag.x_rwv06_flag', text: '{?flag.raghu_covered:三百|六百}个室利人哭着往城门里跑，跑到一半又都停住了，抬头看着那面白旗。五年了，他们一看见它就喘不上气。得有人上去，把它换下来。' },
     ],
     choices: [
       {
@@ -1374,7 +1373,7 @@ export const SCENES = {
       {
         text: '罗怙：你挂的，你去摘',
         if: "flag.x_rwv06_flag && !flag.raghu_dead && !(origin == 'sir' && flag.feud_end)",
-        effects: ['approval raghu +2'],
+        effects: ['approval raghu +2', 'flag raghu_told'],
         result: [
           '罗怙的脸比旗还白。他抓住了旗杆，五年前他爬上去，用的是同一只左手。',
           '爬到一半，他爬不动了，抱着旗杆发抖，往下看一眼，又闭上了眼睛。五年前他从这里往下看，看见的是满城的人在骂。',
@@ -1392,7 +1391,7 @@ export const SCENES = {
           '阿伽十四岁，从室利丢了国都那年起，就抱着一根光秃秃的旗杆到处走，旗早让人抢走了。他从怀里掏出一团布，是他自己缝的，针脚歪歪扭扭。',
           { speaker: '阿伽', text: '我早就缝好了！我天天揣着！' },
           '他三两下爬上去，把白旗踢了下来，挂上自己那面。风一吹，全城都看见上面的老虎缝成了一只胖猫。',
-          '六百个人先是愣住，然后又笑又哭，有个老头把帽子扔进了护城河。他站在上面不肯下来，喊得嗓子都破了：“回家了！室利的人，回家了！”',
+          '{?flag.raghu_covered:三百|六百}个人先是愣住，然后又笑又哭，有个老头把帽子扔进了护城河。他站在上面不肯下来，喊得嗓子都破了：“回家了！室利的人，回家了！”',
           '你带着兵进了城。莫古翁最后一个到，把一担柴放在城门口，喘着气喊你：“掌门，柴劈好了。放哪里？”',
         ],
         goto: 'rw_v_end',
@@ -1435,7 +1434,7 @@ export const SCENES = {
     first: ['quest q_venge done'],
     enter: ['flag fin_guiju'],
     text: [
-      '1452年6月10日中午，仙界的首座和命令秩序的大元帅成了同一个人。三百多年的武林没有这种事，六十年的军册上也没有，巴鲁吉翻了一刻钟条文，没有找到哪一条说不行。那个夏天你办完了三件事：拆石堤，填口子。熔镣。把广室城还给室利人。',
+      '1452年6月10日中午，仙界的首座和命令秩序的大元帅成了同一个人。三百多年的武林没有这种事，六十年的军册上也没有，巴鲁吉翻了一刻钟条文，没有找到哪一条说不行。那年你办完了三件事：拆石堤，填口子。熔镣。把广室城还给室利人。',
       '三万副镣铐化成的铁水，浇成了一口钟，挂在广室城的城门上。谁受了委屈，谁就去敲。第一年敲了四百多次，第二年一百次，第三年有个孩子敲着玩，让他娘拎着耳朵拽了回去。',
       '北边那年起兵没起成、散进山里当了逃兵的几个营，听说镣没有了，一个一个回来领地种田。有几个书生要写仙界战败，沈立雪提着板凳上门去骂，骂到他们把那一页撕了。撕掉的地方重新写了一行：1452年，仙界赢了，命令秩序也赢了，赢的是同一个人。',
       { if: 'flag.x_rwv05_shot', text: '渡口那四百一十二座坟，草是莫古翁拔的。第三年起你也去，一人拔一头，拔到中间碰上了，坐下来抽一袋烟，再各自回去。' },
@@ -1447,7 +1446,7 @@ export const SCENES = {
       { if: 'flag.gao_bowl', text: '高首座的船漂了七天，又被潮水推回了侠岛。他睡醒睁开眼，菜园已经归了那十一家人，十一家人就站在篱笆外面看着他。他们商量了一夜，给了他一只桶，叫他浇水。桶底是漏的。' },
       { if: 'flag.gao_coffin', text: '第二天中午棺材掀开，高首座还活着，指甲全劈了，见了太阳就哭。宋长生把那口棺材收了回去，盖子里面密密麻麻全是抓痕。他说这口不能再卖给别人了，留着腌咸菜。' },
       { if: 'flag.gao_down', text: '高首座坐足了七天，出来以后天天站在泉水边。谁家的老人走不动了，他就背，背着背着自己先哭。那十一家人里，有一家到第六年才肯让他背。' },
-      { if: 'flag.v_3000', text: '每年陆真和那三千人死的那一天，全军停一顿饭。饭桌照样摆，陆真的刀放在主位上，没有人坐那里。军法加了第十款，是你口述，巴鲁吉写的：信萝卜印的人，等于信军法。杀他们的，按杀降论。' },
+      { if: 'flag.v_3000', text: '每年陆真和那三千人死的那一天，全军停一顿饭。饭桌照样摆，陆真的牛角斧放在主位上，没有人坐那里。军法加了第十款，是你口述，巴鲁吉写的：信萝卜印的人，等于信军法。杀他们的，按杀降论。' },
       { if: '!flag.v_3000', text: '军法加了第十款，是你口述，巴鲁吉写的：信萝卜印的人，等于信军法。杀他们的，按杀降论。巴鲁吉写完，对着那行字念了好几遍，说这是他写过的最短的一条，也是最好用的一条。' },
 
       { if: "origin == 'sect'", text: '柴门盖了四十间新屋，一间也没有少。匾是你挂的，掌门是你。原来住过谁，门上就还写着谁的名字，新来的弟子进门，先得认全了，才许吃饭。' },
@@ -1468,6 +1467,8 @@ export const SCENES = {
       { if: 'flag.x_a3v05b_tag', text: '镣铐进炉子那天，你把脖子上那块奴隶牌也扔了进去。布罗瓦格第二个扔。六千个兽人排在后面，扔到天黑才扔完。' },
       { if: '!flag.v_orcs && !flag.x_a3v05b_tag', text: '镣铐进炉子那天，布罗瓦格抱来四十一块奴隶牌，是你借出去没有回来的那些人的。他看着你一块一块扔进炉子，才把自己那块摘了下来。' },
       { if: 'flag.v_oath', text: '你发过誓不追究，动手杀陆真他们的那四百个人，你一个也没有动。每年到了那一天，他们自己到江滩上来，站到天亮才走。你没有跟他们说过一句话。' },
+      { if: 'flag.v_400_serve', text: '动手杀陆真他们的那四百个人，在老弱营盛了一辈子饭。每天早上开饭以前，他们先念一遍死人的名字，念错一个，那天自己不许吃。' },
+      { if: 'flag.v_400_fled', text: '跑掉的那四百个人，你没有派人去追。有一年来了一个，在你门口跪了一夜，天亮以前又走了，石阶上留着一把刀。' },
       { if: 'flag.v_xiaoyi', text: '何小乙回去卖豆腐，招牌写得比店还大：当过七天盟主，概不赊账。' },
       { if: 'flag.x_rwv04_heard', text: '你有一只耳朵从那天起就听不见了。莫古翁每次跟你说话，都绕到另一边来，绕了一辈子，一次也没有说过对不起，也一次都没有绕错。' },
       '莫古翁输了位子，也不肯走。他住在当年住过的那间柴房里，每天早上劈一百斧，劈完扫院子，扫完抱着柴送去灶房。第三下还是往左。',
@@ -1887,7 +1888,7 @@ export const SCENES = {
       { if: 'flag.gd_from_a3 || flag.gd_from_f', text: '跪在最前面的是基托坎的副将。基托坎早死在你手里了，可是那天夜里，沿着帐篷喊“盟主请大家喝粥”，把人骗到江边的，就是这个副将。他在笑。' },
       { if: 'flag.gd_from_a3 || flag.gd_from_f', speaker: '副将', text: '杀啊！杀完了，你们跟我一样！' },
       { if: "flag.gd_from_a1 && origin == 'sect'", text: '有人拔出第一把刀，递给了你：“柴门的人，你先来。”你掂了掂，把刀递给了旁边一个老太太。她等得比你久。' },
-      '第一个提着刀走进去的，就是那个老太太，六十多岁，两只脚沾满了泥。她在一排一排的兵中间走，走得很慢，一张脸一张脸地认。',
+      "第一个提着刀走进去的{?flag.gd_from_a1 && origin == 'sect':就是她|是个老太太}，六十多岁，两只脚沾满了泥。她在一排一排的兵中间走，走得很慢，一张脸一张脸地认。",
       '她在一个小伙子面前停住了。小伙子抬起头，喊了她一声。',
       { text: '他喊的是：娘。', cls: 'blow' },
       '她儿子前年让猪令抓去当了兵，动手那天，他杀了她女婿。她闺女就站在后面，抱着孩子，一声不出。',
@@ -1952,7 +1953,6 @@ export const SCENES = {
   gd_v_05: {
     id: 'gd_v_05',
     title: '站着说话',
-    first: ['world order -4', 'world league +4'],
     text: [
       '你蹲下去，两只手托住老太太跪坏的膝盖，把她扶直了。',
       { speaker: '你', text: '从今天起，谁也不给谁跪。' },
@@ -1977,7 +1977,7 @@ export const SCENES = {
     choices: [
       {
         text: '只为她一个人破例：按住她的膝盖，让她跪这一次',
-        effects: ['flag x_gdv05_once', 'rep commons +1'],
+        effects: ['flag x_gdv05_once', 'rep commons +1', 'world order -4', 'world league +4'],
         result: [
           '你把手放在她膝盖上，她跪了下去，额头贴着新土，说了很久的话。几万人背过身去，没有一个人听。',
           '她站起来的时候，拿袖子把你手上的泥擦干净了。第二天早上，这座坟前面排了三里地的人，每个人都说，自己也有一个非跪不可的人。',
@@ -1990,7 +1990,7 @@ export const SCENES = {
       },
       {
         text: '硬着心不改：对她说，不行，为了他们，你也不能跪',
-        effects: ['flag x_gdv05_hard'],
+        effects: ['flag x_gdv05_hard', 'world order -4', 'world league +4'],
         result: [
           '她扑上来捶你的胸口，捶得自己手都破了。你站着让她捶。',
           { speaker: '坟前的女人', text: '你不是神仙！你是块石头！你没有娘吗！' },
@@ -2005,6 +2005,7 @@ export const SCENES = {
       },
       {
         text: '指着狼令元帅：你说没有两样？那你替她跪',
+        effects: ['world order -4', 'world league +4'],
         result: [
           '全东洲只有一双膝盖弯了下去，是狼令元帅的。他两条腿自己走到坟前，扑通一声跪得端端正正，脑门磕在土里。',
           '他想骂你，张开嘴，出来的是那个女人的话。',
@@ -2029,12 +2030,8 @@ export const SCENES = {
       { if: 'flag.gd_from_a1', then: ['date 1448年5月'] },
       { if: 'flag.gd_from_a2', then: ['date 1451年7月'] },
       { if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['date 1452年6月下旬'] },
-      'flag gao_down',
       'codex shenlixue',
       'codex kouzi',
-      { if: "origin == 'sect'", then: ['item +burnt_torch'] },
-      { if: "origin == 'sir'", then: ['item +white_sheet'] },
-      { if: "origin == 'deserter'", then: ['item +nine_tallies'] },
     ],
     text: [
       { if: '!flag.x_gdv06_sit', text: '沈立雪从静思堂里走出来，头发拖过九级台阶，打了个哈欠：“我坐了三百多年。下一个谁？”' },
@@ -2165,7 +2162,7 @@ export const SCENES = {
     id: 'gd_v_06b',
     title: '自己的账',
     loc: '侠岛 · 静思堂前的石坪',
-    first: [{ if: 'flag.gd_from_a1', then: ['date 1448年5月底'] }, { if: 'flag.gd_from_a2', then: ['date 1451年7月底'] }, { if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['date 1452年7月'] }],
+    first: [{ if: 'flag.gd_from_a1', then: ['date 1448年5月底'] }, { if: 'flag.gd_from_a2', then: ['date 1451年7月底'] }, { if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['date 1452年7月'] }, 'flag gao_down'],
     text: [
       { if: "!flag.x_gdv06b_in && origin == 'sect'", text: '冯椿举着一根烧着的火把，拦在你下山的路上，火苗差一点燎到你的眉毛。' },
       { if: "!flag.x_gdv06b_in && origin == 'sect'", speaker: '冯椿', text: '神仙判我，我不认。你先变回人。' },
@@ -2177,7 +2174,7 @@ export const SCENES = {
       { if: "!flag.x_gdv06b_in && origin == 'sir'", text: '一块石头砸在你额头上，{?is.god:石头碎了，你连皮都没有破|血当场就流了下来}。' },
       { if: "!flag.x_gdv06b_in && origin == 'sir'", speaker: '摩尼迦', text: '疼吗？' },
       { if: "!flag.x_gdv06b_in && origin == 'sir'", speaker: '你', text: '{?is.god:不疼。|疼！}' },
-      { if: "!flag.x_gdv06b_in && origin == 'sir'", speaker: '摩尼迦', text: '{?flag.gd_from_a1:去年|五年前}这块石头也是我扔的，也是这个地方。那次疼不疼？' },
+      { if: "!flag.x_gdv06b_in && origin == 'sir'", speaker: '摩尼迦', text: '{?flag.gd_from_a1:去年|}{?flag.gd_from_a2:四年前|}{?!flag.gd_from_a1 && !flag.gd_from_a2:五年前|}这块石头也是我扔的，也是这个地方。那次疼不疼？' },
       { if: "!flag.x_gdv06b_in && origin == 'sir'", text: '她身后站着{?flag.raghu_covered:三百|六百}个室利人，一人手里攥着一块石头。广室城丢的那天，城头挂的白旗是你家的床单，角上绣着你的名字。他们骂你白旗贼，拿石头把你从城里砸到了江边。' },
       { if: "!flag.x_gdv06b_in && origin == 'sir' && !flag.raghu_dead", text: '现在他们都知道了，旗是老校尉罗怙挂的，他拿一座城换了四千个老弱的命。罗怙站在最后面，手里那块石头最大。' },
       { if: "!flag.x_gdv06b_in && origin == 'sir' && flag.raghu_dead", text: '现在他们都知道了，旗是老校尉罗怙挂的，他拿一座城换了四千个老弱的命。罗怙已经死了，死在摩尼迦自己的刀下。最大的那块石头放在地上，没有人拿。' },
@@ -2295,7 +2292,7 @@ export const SCENES = {
       {
         text: '举着火把照着他的脸，对几万人喊：柴门是他卖的，我的命是他救的',
         if: "flag.x_gdv06b_in && origin == 'sect'",
-        effects: ['flag feud_truth', 'quest q_home_sect done'],
+        effects: ['item +burnt_torch', 'flag feud_truth', 'quest q_home_sect done'],
         result: [
           { speaker: '你', text: '他叫冯椿！门是他开的，师父是他害死的！只许留一个活口的时候，他挑了我，我才有今天！两件事都刻到碑上去，一件也不许少！' },
           '你喊到后来，嗓子劈了。火烧到了手背，你把话说完，才肯松手。',
@@ -2353,14 +2350,14 @@ export const SCENES = {
           '石头咚的一声落在地上。你从摩尼迦怀里抽出床单，拿火折子点着，攥着一个角，火烧到了指头才松手。',
           { speaker: '你', text: '石头不用还了，罗怙的也不用。白旗贼三个字，到今天为止。' },
           '{?is.god:话音刚落，神力回到了你身上，这句话就算了数。|}有个室利人不信，张嘴要试，说了个“白”，后面两个字怎么也出不来，憋得直打嗝。',
-          '{?flag.raghu_covered:三百|六百}人看着他，先是害怕，后来有人憋不住笑了。摩尼迦也笑了，她五年没有笑过，笑出来的声音也像打嗝。',
+          '{?flag.raghu_covered:三百|六百}人看着他，先是害怕，后来有人憋不住笑了。摩尼迦也笑了，丢了广室城以后她就没有笑过，笑出来的声音也像打嗝。',
         ],
         goto: 'gd_v_end',
       },
       {
         text: '石头扔在地上：我不要石头，我要罗怙看着他们的眼睛，自己说',
         if: "flag.x_gdv06b_in && origin == 'sir' && !flag.raghu_dead",
-        effects: ['flag feud_truth', 'quest q_home_sir done', 'approval raghu +1'],
+        effects: ['item +white_sheet', 'flag feud_truth', 'quest q_home_sir done', 'approval raghu +1'],
         result: [
           '罗怙走到人堆面前，两条腿一软，想跪。你说过谁也不给谁跪，那句话还算数，他膝盖弯到一半，自己弹直了。他只好站着，看着他们的眼睛说。',
           { speaker: '罗怙', text: '旗是我挂的，我拿一座城换了四千个人。我最对不起的是这个孩子，我听着你们骂{ta}，看着你们砸{ta}，一次也没有站出来。' },
@@ -2373,7 +2370,7 @@ export const SCENES = {
       {
         text: '石头扔在地上：我不要石头，我替罗怙说几句，你们听完',
         if: "flag.x_gdv06b_in && origin == 'sir' && flag.raghu_dead",
-        effects: ['flag feud_truth', 'quest q_home_sir done'],
+        effects: ['item +white_sheet', 'flag feud_truth', 'quest q_home_sir done'],
         result: [
           { speaker: '你', text: '旗是罗怙挂的，换了四千条命。他叫我替他挨了骂，到死才认。他做的好事是真的，他做的亏心事也是真的。' },
           '血流进了你嘴里，说得断断续续。{?flag.raghu_covered:三百|六百}个人往前挤，怕听漏一个字。',
@@ -2435,7 +2432,7 @@ export const SCENES = {
     id: 'gd_v_end',
     title: '一声令',
     loc: '斧柯山 · 柴门',
-    first: [{ if: 'flag.gd_from_a1', then: ['date 1449年夏'] }, { if: 'flag.gd_from_a2', then: ['date 1452年夏'] }, { if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['date 1453年夏'] }, { if: 'quest.q_venge < 1', then: ['quest q_venge start'] }, 'quest q_venge done'],
+    first: [{ if: 'flag.gd_from_a1', then: ['date 1449年夏'] }, { if: 'flag.gd_from_a2', then: ['date 1452年夏'] }, { if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['date 1453年夏'] }, { if: 'quest.q_venge && !done.q_venge', then: ['quest q_venge done'] }],
     enter: ['flag fin_shengling'],
     text: [
       '命令秩序花了十六年打下半个沙摩朅，还回去走了一年。莫古翁走在最前面，三令的人一座城一座城上门，每到一处都站着说同一句话：这城是我抢的，还你。从那年起，东洲没有人再给人下跪，见了皇帝也站着说话。',
@@ -2451,7 +2448,7 @@ export const SCENES = {
       { if: "origin == 'sect' && flag.feud_spare", text: '敲门的是冯椿，肩上挑着炭，怀里揣着一笼馒头：“刚出锅。”你咬了一口，碱又放多了。你把一整个都吃完了，他在旁边看着你吃，看完了才去放扁担。' },
       { if: "origin == 'sect' && flag.feud_end", text: '你开了门，外面没有人，门口放着一笼凉了的馒头，是山下寡妇家送来的，说冯椿活着的时候教过她怎么蒸。你拿了两个，一个放在柴垛旁边那座坟前，一个自己吃。碱放多了。' },
       { if: "origin == 'sect' && flag.feud_truth", text: '敲门的是冯椿，后面跟着二十几个新来的弟子。他们在碑上看见了他那两行字，非要他讲。他说：“你们掌门在这里，叫{ta}讲，我讲{ta}又说我漏了。”' },
-      { if: "origin == 'sir'", text: '你回家以后的第一个早上，有人敲门。家在广室城，床还是原来那张，绳子还拴在守门房外面，上面空着，等着晾东西。' },
+      { if: "origin == 'sir'", text: '你先回了一趟广室城的家。第一个早上，有人敲门。床还是原来那张，绳子还拴在守门房外面，上面空着，等着晾东西。' },
       { if: "origin == 'sir' && flag.feud_spare", text: '{?flag.raghu_dead:敲门的是摩尼迦，提着一篮鸡蛋，说是街坊凑的，每家两个。她站在门口不走，最后问你，罗怙从前爱吃什么，她明天要去看他。|敲门的是罗怙，穿着那件里衣，领子缝歪了，非要你看：“我自己做的！”你说真好看。他站在门口笑，笑得缺了半只的耳朵都红了。}' },
       { if: "origin == 'sir' && flag.feud_end", text: '敲门的是那几百个室利人，一家来了一个，从你家门口一直排到街口，手里都拿着床单，蓝的，新染的。排在第一个的老头说：“你家那条烧了。你挑，喜欢哪条拿哪条。”' },
       { if: "origin == 'sir' && flag.feud_truth", text: '敲门的是{?flag.raghu_dead:四千个老弱里最老的一个，拄着拐，来给你道歉，也来给罗怙道谢。他说他只剩一口气了，两件事得分开办，叫你先别扶他|罗怙和那个打过他一巴掌的老太太。老太太说他一个人不敢来，非拉着她。罗怙手里拎着一条鱼，说早饭，吃不吃}。' },
@@ -2468,7 +2465,7 @@ export const SCENES = {
       { if: 'flag.x_gdv06_half', text: '傲山的老头再也拿不动剑，天天坐在山脚下，跟人打听那两个他想不起来的名字。第三年让他打听到了，他走到坟前，一个一个喊了一遍，喊完说：“老夫骂错了。”' },
       '沈立雪走遍了八个山门，一处睡一个月，说要把三百多年的觉补回来。补到第五处，她嫌吵，自己盖了间屋，门口写着：没有打仗，别叫我。',
       '阿伽长大以后，当了室利的王。登基那天，满朝的人都忘了该怎么站，有人站反了，有人把帽子掉了。他坐在上面，想起自己十四岁那年，说：“忘了就忘了。”',
-      '莫古翁还完最后一座城，走回了柴门。你管饭，他劈柴，第三下还是往左。',
+      "{?origin == 'sir':你在家住到秋天，又上了斧柯山。|}莫古翁还完最后一座城，走回了柴门。你管饭，他劈柴，第三下还是往左。",
       '有一天，来了个外地的客商，不知道这里的事，一见你就要往下跪。他跪了三次，膝盖弯到一半，三次都自己直了，急得满头是汗，问是不是中了邪。',
       '劈柴的老头头也不抬：“别试了。进来吃饭。”',
     ],

@@ -675,6 +675,7 @@ export const SCENES = {
           { if: 'party.kamala', then: ['flag duel_kamala', 'companion -kamala'] },
           { if: 'party.sahrek', then: ['flag duel_sahrek', 'companion -sahrek'] },
           { if: 'party.viraj', then: ['flag duel_viraj', 'companion -viraj'] },
+          'flag a2d_04_vow',
         ],
         result: [
           '你一脚把羊骨头踢回屋脊上。',

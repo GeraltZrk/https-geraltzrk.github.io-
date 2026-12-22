@@ -348,7 +348,7 @@ export const SCENES = {
         goto: 'a2h_03',
       },
       {
-        text: '对碎剑者的酋长说：你我打一场，赢了听我的', if: 'var.h_step == 0', effects: ['flag h_swap', 'var h_step +1'],
+        text: '对碎剑者的酋长说：你我打一场，赢了听我的', if: 'var.h_step == 0', effects: ['flag h_swap', 'flag h_x_bridge_duel', 'var h_step +1'],
         result: ['他把手里那个人类放了下来，像放下一只鸡。两岸的人往后退，给你们让出整个桥面。他活动了一下手腕，骨头咔咔响。'],
         combat: {
           title: '桥中间', label: '跟他打',
@@ -881,7 +881,7 @@ export const SCENES = {
         },
       },
       {
-        text: '蹲下敲敲冰，对马队说：回去', tag: '神', if: 'var.h_step == 0 && is.god', effects: ['var h_step +1'],
+        text: '蹲下敲敲冰，对马队说：回去', tag: '神', if: 'var.h_step == 0 && is.god', effects: ['flag h_x_knock', 'var h_step +1'],
         result: [
           '你拿指节敲了两下冰，像敲门。冰面在最前一排马蹄前裂开了，一寸一寸往回裂，追着两千匹马跑。它们掉头就跑，谁也拉不住。',
           '莫古妮娅的头盔跑掉了，鞭子跑掉了，最后连马也跑掉了，她抓着别人的马尾巴上了南岸。裂缝在她脚后跟后面一寸停了下来。',
@@ -1429,7 +1429,7 @@ export const SCENES = {
     text: [
       { if: 'var.h_step == 0', text: '城墙上扔下来两顶头盔，头盔里还有东西，是你早上派去叫阵的那两个人。' },
       { if: 'var.h_step == 0', speaker: '莫古妮娅', text: '仆役们，回你们的洞里去！门是给人走的！' },
-      { if: 'var.h_step == 0', text: '她在冰河上丢了八百个骑兵，断了两根肋骨，裹着毯子站在墙头，还是那副嗓门。你已经下令硬攻过一次，梯子倒了，死了两百个，尸首还挂在墙上。' },
+      { if: 'var.h_step == 0', text: '她在冰河上{?flag.h_x_knock:跑丢了头盔和鞭子|丢了八百个骑兵，断了两根肋骨}，裹着毯子站在墙头，还是那副嗓门。你已经下令硬攻过一次，梯子倒了，死了两百个，尸首还挂在墙上。' },
       { if: 'var.h_step == 0', text: '雪没到了膝盖。八千个人站在城外，今天夜里没有屋顶，明天早上你数的就是冻硬的孩子。有个女人把孩子举起来给墙上的人看，墙上射下来一支箭。' },
       { if: 'var.h_step == 0', speaker: '古尔赞', text: '再冲一次。我第一个。' },
       { if: 'var.h_step == 0', speaker: '贝尔格拉克', text: '你第一个，他们第一个收你的尸。门是我们矮人造的，拿头撞不开！' },

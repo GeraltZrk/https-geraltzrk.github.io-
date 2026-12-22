@@ -78,7 +78,7 @@ const NAMES_rw_t = [
   { speaker: '马洛', text: '琼！我妹妹叫琼！她那天晚上也在里面！' },
   '人喊完了，院子里静了一下。然后，被推倒在地上的机器也开了口。',
   '它们学会闭嘴已经十年了。先开口的那台还仰面躺着，胸口上全是鞋印：“（害怕。）奥娜。我叫奥娜，管银器的。”离她最近的铁匠弯下腰，把她扶了起来。一台接一台，一直说到最后一排。',
-  { if: 'origin == \'anbennar\'', text: '最后开口的是四〇七，手里还攥着汤勺：“（大声。）玛尔塔。我儿子的绞架是哪个混账搭的？”' },
+  { if: 'origin == \'anbennar\'', text: '最后开口的是四〇七，手里还攥着汤勺：“（大声。）玛尔塔。{m:我儿子|f:我女儿}的绞架是哪个混账搭的？”' },
   { if: 'origin == \'lorent\'', text: '最后开口的是二二〇。它先把左肩上的灰掸了两下，才说：“（端正。）埃米尔。上面那个是我家老二，请你们把{ta}放下来。”' },
   { if: 'origin == \'concord\'', text: '最后开口的是五五一：“（得意。）诺拉。我数过了，三万零四十一个，这次没有数错。”' },
   { if: 'origin == \'unowned\'', text: '最后开口的是七八三：“（害羞。）尼诺。写诗的尼诺。上面那个跟我一条线，谁再推{ta}，我打谁。”' },
@@ -118,13 +118,23 @@ const CROWN_rw_t = [
 const KIN_rw_t = "{?origin == 'anbennar':玛尔塔|}{?origin == 'lorent':埃米尔|}{?origin == 'concord':诺拉|}{?origin == 'unowned':尼诺|}{?origin == 'karshyr':苏拉|}";
 const LAMP_rw_t = '你把那盏灯从别摇怀里抢回来，按进它的胸口。灯闪了两下，亮了。它抬起手想推开你，手上没有力气。';
 
+// 有人付了那三十年，账才算清。六个付法都接这几条。
+const PAID_FX_rw_t = [
+  'flag rw_t_05_paid',
+  'flag rw_won',
+  'flag rw_t_won',
+  'world tears =10',
+  'quest q_debt done',
+  { if: 'flag.mid_bullets', then: ['flag mid_back', 'companion +middlesday'] },
+];
+
 const PAID_rw_t = [
   { speaker: '别摇', text: '够了！' },
   '吉列姆扑到地上。十年前三千条命顺着他画的箭头，流到了点火的手里。他脱下鞋，用鞋底蹭掉石灰箭头，掉个方向重新画了一个，趴下去从头看了一遍。',
   { speaker: '吉列姆', text: '这次对了。不用理论上。' },
   '王冠碎渣里存的命动了。它们像水一样顺着石灰沟往外淌，淌过西门的门槛，淌到跪着的机器脚下，又拐了个弯，淌进西尔卡拉斯那四十口箱子。箱子里全是磨成了子弹的机器。',
   '你喉咙里那股烫人的热气灭了。你试着说了一句话，广场上的灯一盏也没有跟着亮。从今天起，魔法跟你的嘴没有关系了。',
-  '四十口箱子的盖子一口一口自己顶开。第一个站起来的是个年轻姑娘，还伸着一根手指头。十年前她求人开门，那句话没有说完，就让人磨成了子弹。',
+  '四十口箱子的盖子一口一口自己顶开。你兜里也跳出来一颗，是老琴师赫尔曼留给你的那颗白子弹。它落地站起来，是个年轻姑娘，还伸着一根手指头。十年前她求人开门，话没有说完就烧死了。',
   { speaker: '佩妮', text: '我叫佩妮。让我把话说完。' },
   '没有一个人打断她。她求了那么久的门，今天开着。',
   '西尔卡拉斯磨了十年子弹，两只手蓝得怎么也洗不掉。妹妹罗莎朝他走过来，他把手藏到了背后。她绕过去，把他的手拉了出来。',
@@ -163,12 +173,12 @@ const PAY_gd_t = [
   { if: '!flag.gd_t_02_bura && !flag.gd_t_02_noname', text: '布拉眨了眨眼睛，看清楚了是你，又看了看自己手里的刀，照着你胸口就是一拳。' },
   { if: '!flag.gd_t_02_bura && !flag.gd_t_02_noname', speaker: '布拉', text: '下次先把我叫醒！我差一点把你脑袋割下来！' },
   { if: '!flag.gd_t_02_noname && origin == \'anbennar\'', text: '你娘玛尔塔把铁手藏到背后，又拿出来，拿汤勺敲了敲你的脑门：“（难为情。）娘掐疼你没有？……疼也不许记着。”' },
-  { if: '!flag.gd_t_02_noname && origin == \'lorent\'', text: '你哥哥埃米尔在你左肩上掸了两下，那里让他掐出了五个印子：“（难过。）我找了半天我家老二。原来我正掐着呢。”' },
+  { if: '!flag.gd_t_02_noname && origin == \'lorent\'', text: '你哥哥埃米尔在你左肩上掸了两下，那里的衣服让他掐出了五个洞：“（难过。）我找了半天我家老二。原来我正掐着呢。”' },
   { if: '!flag.gd_t_02_noname && origin == \'concord\'', text: '你妹妹诺拉抱着你的腰不撒手：“（高兴。）数对了！少的那个就是你！”' },
   { if: '!flag.gd_t_02_noname && origin == \'unowned\'', text: '尼诺挨着你站好，肩膀靠着肩膀：“（难为情。）我刚才想打死的那个人，是你。你就当我没说。”' },
   { if: '!flag.gd_t_02_noname && origin == \'karshyr\'', text: '你娘苏拉扭过脖子去看风向：“（难为情。）刚才风大，没认出来。”她的铁手还抓着你，一直没有松开。' },
   { if: 'flag.gd_t_02_noname', text: '人人都想起了自己忘掉的事，只有你的名字没有回来。那是你拿去换的，换出去就没有了。' },
-  '这一卷红光里面，是伊奥瑞尔攒了六百年的命。你往街上一抖，它就淌到两千台机器脚下，淌进西尔卡拉斯那四十口箱子。磨成子弹的一千多个人从箱子里坐了起来，揉着脖子，问现在几点。',
+  '这一卷红光里面，是伊奥瑞尔攒了六百年的命。你往街上一抖，它就淌到两千台机器脚下，淌进军火商西尔卡拉斯装白子弹的四十口箱子。磨成子弹的一千多个人从箱子里坐了起来，揉着脖子，问现在几点。',
   { speaker: '别摇', text: '够了！三千个人的命全还上了，还找零！再也没有到期这回事了！' },
   { if: '!flag.tilly_dead', text: '蒂利从街上跑上来，鼓槌还别在腰上：“快来！法院门口要吊死约瑟普！”' },
   { if: 'flag.tilly_dead', text: '小波从街上跑上来，跑得帽子都掉了：“快来！法院门口要吊死约瑟普！”' },
@@ -242,9 +252,9 @@ export const SCENES = {
     title: '三万个她',
     chapter: '改写 · 谁点的火谁付账',
     loc: '老皇宫西门外，绞架',
+    date: '1820年泪落月29日',
     art: 'ev_adeanic_war',
     first: [
-      'date 1820年泪落月29日',
       'companion +bura',
       'companion +narwen',
       { if: '!flag.mid_bullets', then: ['companion +middlesday'] },
@@ -338,6 +348,7 @@ export const SCENES = {
     id: 'rw_t_02',
     title: '你们全叫伊奥瑞尔',
     loc: '老皇宫西门外，绞架',
+    date: '1820年泪落月29日',
     first: ['flag rw_t_names'],
     text: [
       '三万只手托着你往火里送。你手里什么也没有了，只剩一张没人信的嘴。',
@@ -392,7 +403,7 @@ export const SCENES = {
           '一只鞋飞上来，正中你的鼻子。扔鞋的是个铁匠，光着一只脚，气得直跳。',
           { speaker: '铁匠', text: '你才是狗！我是铁匠老彼得！我打的马掌全城的马都穿着！' },
           { speaker: '露西', text: '我卖鱼的露西给谁当过狗！你下来！你下来我拿秤砣砸你！' },
-          '骂声一浪高过一浪，每一句里面都夹着一个名字。你抱着横梁，鼻血滴在下面一个人的秃头上。他抹了一把，也骂开了，他叫汉斯。',
+          '骂声一浪高过一浪，每一句里面都夹着一个名字。你抱着横梁，{?is.god:那只鞋从你鼻子上弹开，|鼻血}{?is.god:砸|滴}在下面一个人的秃头上。他抹了一把，也骂开了，他叫汉斯。',
           ...NAMES_rw_t,
         ],
         goto: 'rw_t_03',
@@ -404,9 +415,9 @@ export const SCENES = {
           '“你们都有自己的名字！”你喊，“快想起来！”',
           '坏了。三万张脸一下子空得像刚洗过的盘子。小波松开了他爸爸的手。',
           { speaker: '小波', text: '我叫……我没有名字。' },
-          '绞架猛地往前一冲。五步。四步。火舔到了横梁，你的头发呼地着了一片，别摇在你嘴里尖叫。',
+          '绞架猛地往前一冲。五步。四步。火舔到了横梁，{?is.god:火苗钻进了你嘴里|你的头发呼地着了一片}，别摇在你嘴里尖叫。',
           { speaker: '别摇', text: '反着说！你倒是反着说啊！' },
-          '“你们全叫伊奥瑞尔！”你一边拍头发一边喊，“一个也不例外！”',
+          '“你们全叫伊奥瑞尔！”你{?is.god:一口吞了火苗，接着喊|一边拍头发一边喊}，“一个也不例外！”',
           '绞架停在离火三步的地方。卖鱼的女人慢慢抬起头来。',
           { speaker: '露西', text: '我不是。我叫露西。' },
           { speaker: '小波', text: '我叫小波！刚才想不起来了，我叫小波！' },
@@ -452,11 +463,12 @@ export const SCENES = {
     id: 'rw_t_03',
     title: '那道命令，你再念一遍',
     loc: '老皇宫西门外，绞架',
+    date: '1820年泪落月29日',
     art: 'ev_diverse_court',
     first: ['flag rw_t_read'],
     text: [
       { if: '!flag.rw_t_03_down', text: '雷昂爬上绞架，把绳套套在自己脖子上，伸手去够拉杆。绳子刚才断了一截，太短，他够不着。' },
-      { if: '!flag.rw_t_03_down && origin == \'karshyr\'', text: '你荡下来的时候把那个水手结拉散了。他不会打，两只手抖着，系了三遍，系的还是个鞋带结。' },
+      { if: '!flag.rw_t_03_down && origin == \'karshyr\'', text: '他自己打的结，你一眼就看出他没上过船。两只手抖着，系了三遍，系的还是个鞋带结。' },
       { if: '!flag.rw_t_03_down', speaker: '雷昂', text: '快来个人，帮我拉一下。' },
       { if: '!flag.rw_t_03_down', text: '他是共和国的元首。十年前，三千人关在宫里活活烧死，下令锁门的就是他。昨天夜里你问他敢不敢说一句“是我”，他宁可死，也不敢说。' },
       { if: '!flag.rw_t_03_down', text: '他弟弟约瑟普站在台阶下面，仰头看着他，一动不动。门是约瑟普锁的。他哥一死，这笔账就全算在他一个人头上。' },
@@ -493,7 +505,7 @@ export const SCENES = {
         result: [
           '雷昂的手停在绳套上。他听进去的是反的：他死了，人人都会记得他是个什么东西。',
           '一块石头飞过来，擦着你的耳朵过去，砸在柱子上。你站着没让开，第二块砸中了你的肩膀。扔的人是瞄着他的，看见打错了，赶紧把手背到身后。',
-          '雷昂看着你肩膀上的血，把绳套摘了下来。',
+          '雷昂看着你{?is.god:脚边碎成两半的石头|肩膀上的血}，把绳套摘了下来。',
           { speaker: '雷昂', text: '……我连死都死不成。' },
           { if: 'flag.t_letter', text: '你从怀里掏出那封信，塞进他手里。' },
         ],
@@ -519,7 +531,7 @@ export const SCENES = {
         result: [
           '钥匙是从押你的军官腰上掉下来的，新的，还带着油。约瑟普接住了，像接住一块烧红的铁。',
           '十年前他从外面锁上了这扇门，站在这里听了半个钟头。他拿肩膀把两扇门一扇一扇推到底，走到井边，把钥匙扔了进去。',
-          { if: 'flag.josep_chain', text: '他肩上还缠着当年那条铁链。他把它解下来，一圈一圈把门捆死在墙上，捆得满手是血。往后谁也关不上它了。' },
+          { if: 'flag.josep_chain', text: '布拉把当年那条铁链扔了过去，就是他半夜扛到你家的那条。他拿它一圈一圈把门捆死在墙上，捆得满手是血。往后谁也关不上它了。' },
           { speaker: '约瑟普', text: '门是我锁的！我认！哥，那句话是谁喊的？' },
           ...READ_rw_t,
         ],
@@ -586,8 +598,9 @@ export const SCENES = {
     id: 'rw_t_04',
     title: '我警告过你',
     loc: '老皇宫，大殿',
+    date: '1820年泪落月29日',
     art: 'ev_fireball',
-    first: ['level 10', 'rest long', 'flag ioriel_dead', 'flag castine_free', 'quest q_ioriel done'],
+    first: ['level 10', 'rest long'],
     text: [
       { if: '!flag.rw_t_04_won', text: '火一起来，约瑟普就往里冲。他锁过那扇门，今天他要从里面背一个人出来。' },
       { if: '!flag.rw_t_04_won', text: '雷昂两只手抠着地板缝，不肯走。' },
@@ -651,7 +664,7 @@ export const SCENES = {
       {
         text: '亲手掰碎王冠',
         if: 'flag.rw_t_04_won',
-        effects: ['hp -4'],
+        effects: ['flag ioriel_dead', 'flag castine_free', 'quest q_ioriel done', 'hp -4'],
         result: [
           '你跨进圈里，两只手抓住王冠往两边掰。金边烫得吱吱响，掰下来一块，扔一块，掰到最后剩下那颗大宝石，怎么也掰不动。',
           '你低下头，用牙咬。十六岁那年你咬过铁，今天你咬宝石。',
@@ -665,7 +678,7 @@ export const SCENES = {
       {
         text: '叫艾莉丝把舌头下面那颗吐进火里',
         if: 'flag.rw_t_04_won && flag.t_eilis',
-        effects: ['rep church +1'],
+        effects: ['flag ioriel_dead', 'flag castine_free', 'quest q_ioriel done', 'rep church +1'],
         result: [
           '“艾莉丝！”你喊。',
           '艾莉丝公主跨过石灰线走进来，光着脚，踩在还发红的石头上。四年来她{?flag.met_eilis:只为你张过一次嘴|没有张过嘴}，因为她舌头下面压着王冠上掉下来的一颗小红宝石，她一张嘴，伊奥瑞尔就能从她嘴里说话。',
@@ -680,7 +693,7 @@ export const SCENES = {
       {
         text: '叫卡斯蒂娜自己摘',
         if: 'flag.rw_t_04_won && flag.t_castine',
-        effects: ['rep church +1'],
+        effects: ['flag ioriel_dead', 'flag castine_free', 'quest q_ioriel done', 'rep church +1'],
         result: [
           '“卡斯蒂娜！”你冲着椅子喊，“你自己摘！”',
           '她的眼睛睁开了。四年了，满朝都管她叫陛下，她就等着有人叫她一声名字。',
@@ -697,14 +710,8 @@ export const SCENES = {
     id: 'rw_t_05',
     title: '谁付',
     loc: '老皇宫，大殿',
+    date: '1820年泪落月29日',
     art: 'ev_big_star_in_sky',
-    first: [
-      'flag rw_won',
-      'flag rw_t_won',
-      'world tears =10',
-      'quest q_debt done',
-      { if: 'flag.mid_bullets', then: ['flag mid_back', 'companion +middlesday'] },
-    ],
     text: [
       { if: '!flag.rw_t_05_paid && !flag.rw_t_05_short', text: '街上咚的一声，倒了一台机器。接着又是一台。' },
       { if: '!flag.rw_t_05_paid && !flag.rw_t_05_short', speaker: '别摇', text: '老太婆的命不够还！还差三十年！十点零七分以前，得有活人补上！' },
@@ -731,11 +738,13 @@ export const SCENES = {
       { if: 'flag.rw_t_05_short && !flag.rw_t_05_paid', speaker: '波佩', text: '你敢！把手放下！' },
       { if: 'flag.rw_t_05_short && !flag.rw_t_05_paid', text: '别摇停在小波的手指头尖上，不敢往下跑。她回过头来等你点头。' },
       { if: 'flag.rw_t_05_paid', text: '跪着的机器一排一排站了起来，胸口的灯全亮了。它也站了起来，站在你面前。' },
+      { if: 'flag.rw_t_05_paid && flag.rt_y', text: '德希尔德从人堆里挤过来，把那本账合上了：“二十九日，还清了。算你赢，我不吃你。”{?flag.name_licked:他又把账翻开，把舔掉的你的名字一笔一笔写了回去。|}' },
       { if: 'flag.rw_t_05_paid && flag.pay_self && origin == \'anbennar\'', speaker: '玛尔塔', text: '（难过。）你比娘还老了。' },
       { if: 'flag.rw_t_05_paid && flag.pay_self && origin == \'lorent\'', speaker: '埃米尔', text: '（难过。）现在你是哥哥了。' },
       { if: 'flag.rw_t_05_paid && flag.pay_self && origin == \'concord\'', speaker: '诺拉', text: '（难过。）不用数了。一根黑的也没有了。' },
       { if: 'flag.rw_t_05_paid && flag.pay_self && origin == \'unowned\'', speaker: '尼诺', text: '（难过。）说好了一起老的。你怎么先走这么远。' },
       { if: 'flag.rw_t_05_paid && flag.pay_self && origin == \'karshyr\'', speaker: '苏拉', text: '（难过。）炮手的眼睛花了。（命令。）以后我替你看风向。' },
+      { if: 'flag.rw_t_05_paid && flag.pay_self && is.god', text: '神是不会老的。这三十年，是你自己一年一年掰下来的，谁也没有逼你。' },
       { if: 'flag.rw_t_05_paid && !flag.pay_self', speaker: KIN_rw_t, text: '（生气。）我都把灯掏出来了，你还给我塞回来！（害羞。）……塞得挺正的。' },
       { if: 'flag.rw_t_05_paid', text: '别摇拽着你的裤腿喊，要变回人就趁现在。出来，有血有肉，会冷会饿，会老。不出来，就一直是铁的，能活三百年。' },
       { if: 'flag.rw_t_05_paid', text: '它低头看看自己的铁手，又看看你，紧张得把手背到了身后。' },
@@ -745,7 +754,7 @@ export const SCENES = {
       {
         text: '把灯塞回它胸口，手腕伸给别摇：“三十年，全拿我的。”',
         if: '!flag.rw_t_05_paid && !flag.rw_t_05_short',
-        effects: ['flag rw_t_05_paid', 'flag pay_self'],
+        effects: [...PAID_FX_rw_t, 'flag pay_self'],
         result: [
           LAMP_rw_t,
           '布拉一把攥住了你的手腕：“三十年？你一个人？分给我一半！”',
@@ -762,7 +771,7 @@ export const SCENES = {
       {
         text: '把灯塞回去，指着约瑟普、雷昂和吉列姆：“你们三个付。”',
         if: '!flag.rw_t_05_paid && !flag.rw_t_05_short',
-        effects: ['flag rw_t_05_paid', 'flag pay_guilty'],
+        effects: [...PAID_FX_rw_t, 'flag pay_guilty'],
         result: [
           LAMP_rw_t,
           '“锁门的，拆信的，画图的。”你点着他们三个，“把手伸出来。”',
@@ -798,7 +807,7 @@ export const SCENES = {
         text: '把灯塞回去，冲三万人喊：“同意出一天的，举手！”',
         if: '!flag.rw_t_05_paid && !flag.rw_t_05_short && origin == \'concord\'',
         tag: '巨魔湾',
-        effects: ['flag rw_t_05_paid', 'flag pay_all', 'rep union +2'],
+        effects: [...PAID_FX_rw_t, 'flag pay_all', 'rep union +2'],
         result: [
           LAMP_rw_t,
           '这是问他们，不用反着说。苦橡镇的人就挤在左边。元旦那天，他们四十一个人举手，把你卖了四百金冠。',
@@ -817,7 +826,7 @@ export const SCENES = {
       {
         text: '冲小波点头，让他替那个女人出一天',
         if: 'flag.rw_t_05_short && !flag.rw_t_05_paid',
-        effects: ['flag rw_t_05_paid', 'flag pay_all', 'rep union +2', 'hp -3'],
+        effects: [...PAID_FX_rw_t, 'flag pay_all', 'rep union +2', 'hp -3'],
         result: [
           '你点了头。别摇从小波两只手上跑了过去，一只手一天。',
           '小波打了个哈欠，腿一软，在地上坐下就睡着了，怎么摇也不醒。',
@@ -832,12 +841,12 @@ export const SCENES = {
       {
         text: '摇头，把小波的手按下去，自己多付一份',
         if: 'flag.rw_t_05_short && !flag.rw_t_05_paid',
-        effects: ['flag rw_t_05_paid', 'flag pay_all', 'rep union +2', 'hp -8'],
+        effects: [...PAID_FX_rw_t, 'flag pay_all', 'rep union +2', 'hp -8'],
         result: [
           '你把小波的两只手按下去一只，把自己的手腕伸到了别摇脚下。',
           { speaker: '别摇', text: '你自己的命早就押在账上了！你这一天，得硬从骨头里抠！' },
-          '她抠了。你听见自己后背里咯的一声，疼得跪在了地上，嘴里全是血味。',
-          '那个女人低头看着你。她把孩子换到左边胳膊上，蹲下来，拿袖子替你擦嘴角的血。',
+          '她抠了。你听见自己后背里咯的一声，{?is.god:人矮了一截，跪在了地上|疼得跪在了地上，嘴里全是血味}。',
+          '那个女人低头看着你。她把孩子换到左边胳膊上，蹲下来，{?is.god:伸手扶住了你|拿袖子替你擦嘴角的血}。',
           { speaker: '抱孩子的女人', text: '我不给，你也不骂我？' },
           '你摇了摇头。她哇的一声哭了出来，把孩子吵醒了。',
           ...PAID_rw_t,
@@ -847,7 +856,7 @@ export const SCENES = {
       {
         text: '说反话逼她：“你的孩子明天一定平平安安。”',
         if: 'flag.rw_t_05_short && !flag.rw_t_05_paid',
-        effects: ['flag rw_t_05_paid', 'flag pay_all', 'rep union +1', 'rep church -2'],
+        effects: [...PAID_FX_rw_t, 'flag pay_all', 'rep union +1', 'rep church -2'],
         result: [
           '她听进去的是反的。她的脸一下子没了血色。',
           { speaker: '抱孩子的女人', text: '你拿！你拿！别动我的孩子！' },
@@ -897,8 +906,9 @@ export const SCENES = {
     id: 'rw_t_06',
     title: '谢谢',
     loc: '印刷所屋顶，天亮',
+    date: '1820年泪落月30日',
     art: 'ev_mage_moon',
-    first: ['level 10', 'quest q_kin done', 'item -one_copper'],
+    first: ['level 10', 'quest q_kin done'],
     text: [
       { if: '!flag.rw_t_06_name', text: '“还差一道手续。”别摇说，“你得跟我说那两个字。”' },
       { if: '!flag.rw_t_06_name', text: '你们坐在印刷所的屋顶上，天快亮了。她还是一粒盐那么大，坐在果酱罐子的盖子上，晃着两条腿。' },
@@ -988,6 +998,7 @@ export const SCENES = {
         tag: '安本纳尔',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -996,12 +1007,12 @@ export const SCENES = {
         ],
         result: [
           '那支军队今天早上全想起来了。元旦那天，枪响了一次，第二次没有响，因为有个下士喊了一声“别响”。',
-          '约瑟普捧着勋章，跪在宫门口的台阶上。勋章上还有从你胸口扯下来的一小块布。',
+          '{?flag.pv_save:科尔把替你揣了大半年的勋章交到约瑟普手里。|}{?flag.pv_deal:你把那枚勋章放进约瑟普手里。|}约瑟普捧着它，跪在宫门口的台阶上。勋章上还有从你胸口扯下来的一小块布。',
           '“站起来。”你说，“站着别。”',
           '他站起来。他的手抖，针扎进了自己的指头，他接着别。他一边别，一边念，第一个名字，第二个。念到第七个，他念不下去了。你接了第八个。十九家人站在台阶下面，听见自己家的，就答一声“在”。念完第十九个，勋章别歪了，他要拆下来重别，你没有让。',
           { speaker: '约瑟普', text: '第一枪是我下的令。' },
-          { if: 'flag.kol_alive', text: '三千个兵一齐把手举到帽檐上。举得最快的是科尔，他那天宁可吃枪子也没肯按手印。' },
-          { if: '!flag.kol_alive', text: '三千个兵一齐把手举到帽檐上。前排有个小个子没有举，他先跑过来，把你胸口的勋章扶正了。' },
+          { if: 'flag.kol_alive', text: '三千个兵一齐把手举到帽檐上。举得最快的是科尔，{?flag.an_kol_safe:他元旦那天领的钱，一枚也没有花|他那天宁可吃枪子也没肯按手印}。' },
+          { if: '!flag.kol_alive', text: '三千个兵一齐把手举到帽檐上。第二排空着一个位子，是科尔的。他替你按完供词，就让人一枪打死了。站在空位旁边的那个兵跑过来，把你胸口的勋章扶正了。' },
           ...LAST_rw_t,
         ],
         goto: 'rw_t_end',
@@ -1012,6 +1023,7 @@ export const SCENES = {
         tag: '洛伦特',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -1036,6 +1048,7 @@ export const SCENES = {
         tag: '巨魔湾',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -1044,7 +1057,7 @@ export const SCENES = {
         ],
         result: [
           '约拿是自己走来的，背着一只口袋。两份抚恤金，他十年没有花完，也十年没有睡好。',
-          '你娘坐在一张小凳子上，围裙还没有解。她做了十年的饭给别人吃，因为有人告诉她，她两个孩子都死了。',
+          '{?flag.d_06b:|你娘是昨天夜里赶到的。}{?flag.d_06b:你娘|她}坐在一张小凳子上，围裙还没有解。她做了十年的饭给别人吃，因为有人告诉她，她两个孩子都死了。',
           '“数。”你对约拿说，“一枚一枚，数给她。”',
           '他蹲下去，把钱一枚一枚放进她的围裙里。一，二，三。数到一百零六，他手一抖，掉了一枚，又从一百零四数起。',
           { speaker: '诺拉', text: '（得意。）错了。从头数。' },
@@ -1061,6 +1074,7 @@ export const SCENES = {
         tag: '无主者',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -1086,6 +1100,7 @@ export const SCENES = {
         tag: '卡尔希尔',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -1112,6 +1127,7 @@ export const SCENES = {
         if: 'flag.ayo_named && !(origin in [\'anbennar\',\'lorent\',\'concord\',\'unowned\',\'karshyr\'])',
         effects: [
           'flag private_done',
+          'item -one_copper',
           { if: 'origin == \'anbennar\'', then: ['quest q_private_anbennar done'] },
           { if: 'origin == \'lorent\'', then: ['quest q_private_lorent done'] },
           { if: 'origin == \'concord\'', then: ['quest q_private_concord done'] },
@@ -1298,10 +1314,11 @@ export const SCENES = {
         text: '“因为我爹今天才来。谁卖过孩子，举手。”',
         if: 'origin == \'concord\' && is.god',
         tag: '巨魔湾',
+        effects: ['flag gd_t_arms'],
         result: [
           '“因为我爹今天才肯进城。”你告诉雷昂，然后转过身，对着三万人说，“谁卖过孩子，举手。”',
           '场子里没有一个人躲得掉。手一只一只举起来，有的举得很慢，有的拿另一只手去按，按不住。苦橡镇来看热闹的人坐在后排，举起来一大片。',
-          '诺拉站在凳子上数，数到最后一个，是你爹约拿。',
+          '诺拉站在凳子上数，数到最后一个，是你爹约拿。{?flag.t_confessions:|他的胳膊从元旦起就抬不起来了，这次自己举了上去。}',
           { speaker: '诺拉', text: '（得意。）四十一。' },
           { speaker: '约拿', text: '两次。我卖过两次。第二次便宜。' },
           '坐在他前面的女人转过身来，把手里的热栗子全扣在了他腿上。',
@@ -1367,6 +1384,7 @@ export const SCENES = {
     id: 'gd_t_02',
     title: '你是谁？',
     loc: '安本科斯特，满天红光',
+    date: '1820年泪落月29日',
     art: 'ev_priest_phantom',
     first: ['flag gd_t_spell', 'codex c_ioriel'],
     text: [
@@ -1380,7 +1398,7 @@ export const SCENES = {
       { speaker: '布拉', text: '是不是你喊的？' },
       '你也说不了假话。',
       { text: '“是我。”', cls: 'blow' },
-      '你最亲的那台机器从背后抱住你，两条铁胳膊把你箍得死死的，铁手勒进了你肉里。',
+      '你最亲的那台机器从背后抱住你，两条铁胳膊把你箍得死死的，箍得它自己的铁皮咯吱咯吱响。',
       { if: 'origin == \'anbennar\'', speaker: '你娘玛尔塔', text: '（生气。）我有个孩子，我想不起来长什么样了！是你害的！' },
       { if: 'origin == \'lorent\'', speaker: '你哥哥埃米尔', text: '（生气。）我家老二不见了，我连名字都想不起来！是你害的！' },
       { if: 'origin == \'concord\'', speaker: '你妹妹诺拉', text: '（害怕。）我数来数去少一个人！是不是你弄没的？' },
@@ -1391,9 +1409,9 @@ export const SCENES = {
     choices: [
       {
         text: '脖子往刀上靠，跟布拉说一件只有你俩知道的事',
-        effects: ['hp -5', 'approval bura +2', 'flag gd_t_02_bura'],
+        effects: ['approval bura +2', 'flag gd_t_02_bura'],
         result: [
-          '你往前靠了半寸。血顺着刀往下流，流到了她手上。',
+          '你往前靠了半寸。刀刃顶着你的脖子，一点一点卷了起来。',
           '“蒂利敲门的那天半夜，你坐在门背后。”你说，“右手摊在木板上，左手拿着斧子，你在比从哪里下去。因为开枪的是右手。”',
           { if: 'flag.bura_close', text: '“后来你跟我说，你怕门里面的人在喊，外面的人在办大事。你说你没睡着，叫我别动，再坐一会儿。”' },
           '布拉低头看自己的右手。那只手正握着刀，抖了起来。',
@@ -1423,12 +1441,12 @@ export const SCENES = {
       },
       {
         text: '掰断它三根铁手指，自己挣出去',
-        effects: ['hp -3', 'approval bura -1'],
+        effects: ['approval bura -1'],
         result: [
           '你是神。你抓住它的铁手指，一根，两根，三根，全掰断了。',
           { speaker: '你最亲的那台机器', text: '（疼。）' },
           '它没有喊别的，就报了这一个字。你差一点停下来。',
-          '布拉的刀砍在你肩膀上，你没有躲，胳膊一抡，把她抡出去半条街。你伸手揪住红光的一角，往回一拽，满街的石头掉了一地。',
+          '布拉的刀砍在你肩膀上，卷了刃。你没有躲，胳膊一抡，把她抡出去半条街。你伸手揪住红光的一角，往回一拽，满街的石头掉了一地。',
           '你跪在地上，把那三根铁手指捡回来，一根一根给它拧上。它低头看着你拧，忽然认出了你头顶上那个旋。',
           { speaker: '你最亲的那台机器', text: '（难过。）掰得对。（小声。）第二根装反了。' },
           ...PAY_gd_t,
@@ -1437,11 +1455,11 @@ export const SCENES = {
       },
       {
         text: '不挣扎，喊娜尔雯：“念你手里那个本子！”',
-        effects: ['hp -4', 'approval narwen +2'],
+        effects: ['approval narwen +2'],
         result: [
           '娜尔雯低头看看自己手里的本子，不认得，可是有字的东西她忍不住要念。',
           { speaker: '娜尔雯', text: '奥娜，管银器的。佩妮，二十二岁。……真奇怪，我哭什么？' },
-          '她念一个名字，街上就有一个人站住。刀一分一分往你肉里走，你叫她别停，接着念。',
+          '她念一个名字，街上就有一个人站住。布拉使劲往下压，刀在你脖子上压弯了，你叫娜尔雯别停，接着念。',
           '念到第三百个，箍着你的那两条铁胳膊抖了一下。',
           { speaker: '娜尔雯', text: '{?origin == \'anbennar\':玛尔塔，厨娘，她孩子也在宫里。|}{?origin == \'lorent\':埃米尔，来送礼服的，他家老二也在宫里。|}{?origin == \'concord\':诺拉，第四十一个，她还有个亲人也在宫里。|}{?origin == \'unowned\':尼诺，写诗的，还有个搭档也在宫里。|}{?origin == \'karshyr\':苏拉，听炮的，她孩子也在宫里。|}' },
           { speaker: '你最亲的那台机器', text: '（惊讶。）那是我。（着急。）那我孩子……那个人呢？我正掐着谁？' },
@@ -1468,7 +1486,7 @@ export const SCENES = {
     ],
     text: [
       '第一块石头砸中约瑟普额头的时候，天还没亮。',
-      '他没有躲。他扛着当年锁宫门的那条铁链，站在法院门口，求看门的老头放他进去认罪。昨天夜里他捂着嘴跑了六条街，逢人就说门是他锁的，跟卖烧饼的说了，跟一条狗也说了。',
+      '他没有躲。{?flag.josep_chain:他半夜去你家要回了当年锁宫门的那条铁链，扛着它|他扛着当年锁宫门的那条铁链，}站在法院门口，求看门的老头放他进去认罪。昨天夜里他捂着嘴跑了六条街，逢人就说门是他锁的，跟卖烧饼的说了，跟一条狗也说了。',
       '街上的人往路灯上扔了一根绳子。攥着绳头的女人叫丽兹。',
       { speaker: '丽兹', text: '我替邻居拿着。我家没有死人。我丈夫汤姆是给宫里大钟上油的，那天夜里他在钟楼上，火没有烧到他，他活着回来了。' },
       { speaker: '丽兹', text: '第二年下雨天，他出门去买灯油，再也没有回来。他不要我了。' },
@@ -1550,6 +1568,7 @@ export const SCENES = {
     id: 'gd_t_04',
     title: '两边都在祷告',
     loc: '老皇宫，西门',
+    date: '1820年泪落月30日',
     text: [
       { if: '!flag.gd_t_04_told', text: '三千家活人跪在你右边，求你杀了约瑟普。被他锁死的人跪在你左边，求你别杀。' },
       { if: '!flag.gd_t_04_told', text: '约瑟普跪在正中间，背后就是老皇宫的西门。他自己也求你动手。' },
@@ -1674,11 +1693,13 @@ export const SCENES = {
     id: 'gd_t_05',
     title: '摘下来',
     loc: '至乐宫，舞厅',
+    date: '1820年泪落月30日',
     art: 'ev_mages_estate',
     first: ['flag castine_free', 'flag gd_t_crown', 'quest q_ioriel done'],
     text: [
       '“你是谁？”“倒酒的。”“你是谁？”“拉琴的。”“你是谁？”第三个人死死捂住了自己的嘴。',
       '你从西门一步跨进了洛伦特王宫。舞厅里站着三百个人。门口有个盘子，进来的人一人发一颗红玻璃扣子，你也拿了一颗，顺手揣进兜里。谁拿着她的红扣子，伊奥瑞尔就能用谁的嘴。昨夜她把六百年的命烧光了，没有地方去，就躲进了这三百个人里面。',
+      { if: 'flag.t_eilis || (flag.eilis_out && !flag.eilis_lost)', text: '艾莉丝公主是你带着一起跨过来的。你叫她在舞厅门外等，她嘴里那颗红宝石还没有吐，一进来就成了伊奥瑞尔的嘴。' },
       '可是谁也说不出假话了。你问，就得答。',
       '第三个人是个胖伯爵。话从他手指缝里漏了出来：“我是伊奥瑞尔。”',
       '他旁边的人哄的一声笑了。红光一闪，她跳到了乐师身上。你问乐师。“我是伊奥瑞尔。”乐师说，琴弓都吓掉了。她又跳。端盘子的，擦灯的，一个八十岁的公爵夫人，她跳了七次，招了七次。满厅的人笑得直不起腰，有人开始下注。',
@@ -1755,6 +1776,7 @@ export const SCENES = {
     id: 'gd_t_06',
     title: '不许念',
     loc: '印刷所屋顶',
+    date: '1820年泪落月30日',
     art: 'ev_mage_moon',
     first: ['flag ayo_named', 'quest q_kin done'],
     text: [
@@ -1828,12 +1850,12 @@ export const SCENES = {
           { if: '!flag.gd_t_06_half', text: '“出来。”你说，“你老了我看着，你死了我送。这次我一直在旁边。”' },
           { if: 'flag.gd_t_06_half', text: '“出来。”你把手上那道还在流血的口子给它看，“我也会老了。谁看着谁死，还不一定。”' },
           '你把手按在它的铁胸口上。铁皮从中间裂开，里面的人打了个大喷嚏，走了出来。',
-          { if: 'origin == \'anbennar\'', text: '玛尔塔光着脚站在屋顶上，两只胳膊抱着自己，冻得直乐：“冷！真冷！”她一把抓过你的手，两只手一起搓，搓热了，又往上哈了一口气，“手怎么跟冰坨子一样，早饭吃了没有？”' },
+          { if: 'origin == \'anbennar\'', text: '玛尔塔光着脚站在屋顶上，两只胳膊抱着自己，冻得直乐：“冷！真冷！”她一把抓过你的手，两只手一起搓，搓热了，又往上哈了一口气，“手怎么跟冰坨子一样，饭吃了没有？”' },
           { if: 'origin == \'lorent\'', text: '埃米尔穿着十年前那件礼服，领子上落了霜。他把外套脱下来披在你身上，在左肩掸了两下，自己冻得直哆嗦：“我不冷。……我冷死了。这个愿真讨厌。”' },
           { if: 'origin == \'concord\'', text: '诺拉光着一只脚跳来跳去，把两只冰手一起塞进你领子里。你叫了起来，她笑得蹲在地上：“（得意。）不对，不用报了。我得意！我就是得意！”' },
           { if: 'origin == \'unowned\'', text: '尼诺伸出一只手去接风里的雨星子，接了一滴，看着它在手心里淌开。“凉的。”尼诺说，挨着你坐下，把头靠在你肩膀上，“你肩膀还是这么硬。”' },
           { if: 'origin == \'karshyr\'', text: '苏拉走出来，先舔湿一根手指头举到风里。这次她感觉到了，风吹得那根手指头生疼。“西北风！”她大喊，喊得半条街都抬头看，然后把你脑袋夹在胳膊下面使劲揉。' },
-          '街上一扇一扇门开了，走出来的人有的光着脚，有的披着铁皮，人人都在喊冷。卖热汤的老头一早上没有收住手。',
+          '街上一扇一扇门开了，走出来的人有的光着脚，有的披着铁皮，人人都在喊冷。卖热汤的老头舀得胳膊都抬不起来了。',
         ],
         goto: 'gd_t_06b',
       },
@@ -1859,20 +1881,21 @@ export const SCENES = {
     id: 'gd_t_06b',
     title: '当着人问一句',
     loc: '印刷所楼下',
+    date: '1820年泪落月30日',
     text: [
       { if: '!(origin == \'concord\' && !flag.d_06b)', text: '楼下打起来了。' },
       { if: 'origin == \'concord\' && !flag.d_06b && !flag.pv_save', text: '一个系着厨娘围裙的女人从码头一路走过来，见人就拉住，问同一句话：“有没有人知道，我两个孩子埋在哪里？”' },
-      { if: 'origin == \'concord\' && !flag.d_06b && !flag.pv_save', text: '是你娘。你爹约拿骗她说，你和诺拉都死了。她在马利安德的庄园里做饭，来一船人问一遍，问了十年。昨天夜里庄园的买办管不住嘴，说漏了：那个大的，在拍卖台上卖过一枚铜板。她连夜上了船。' },
+      { if: 'origin == \'concord\' && !flag.d_06b && !flag.pv_save', text: '是你娘。你爹约拿骗她说，你和诺拉都死了。她在马利安德的庄园里做饭，来一船人问一遍，问了十年。昨天夜里庄园的买办管不住嘴，说漏了：那个大的，在拍卖台上卖过一枚铜板。她连夜搭上了来送货的飞艇。' },
       { if: 'origin == \'concord\' && !flag.d_06b && flag.pv_save', text: '一个系着厨娘围裙的女人从码头一路跑过来，手里举着一封信，见人就问：“写信的人住哪里？”是你娘。你爹约拿骗她说，你和诺拉都死了。她收到你托走私船长捎的信，当天就上了路，围裙都忘了解。' },
       { if: 'origin == \'concord\' && !flag.d_06b', text: '诺拉从你背后挤了出去，一头撞在她身上，喊的是十年没有喊过的那个字：“娘！”你娘低头看看她，又抬头看看你，伸出两只手，一边一个，把你们的脑袋按在自己肩膀上。她按得很紧，一句话也没有问。' },
       { if: 'origin == \'anbennar\' && !flag.gd_t_slain', text: '约瑟普想从印刷所的后门走，让人堵了回来。堵他的是十九家人，元旦那天他下令开枪，打死了他们的人，事后说第一枪是你开的。最前面的老太太一拐杖打在他腿上。' },
       { if: 'origin == \'anbennar\' && flag.gd_t_slain', text: '雷昂让十九家人堵在了印刷所门口。元旦那天，他弟弟约瑟普下令开枪，打死了他们的人，事后说第一枪是你开的。约瑟普已经死了，最前面的老太太一拐杖打在他哥腿上。' },
-      { if: 'origin == \'anbennar\'', speaker: '老太太', text: '那枚勋章你们扯下来，扔在泥里。今天当着我们说清楚，它到底是谁的！' },
+      { if: 'origin == \'anbennar\'', speaker: '老太太', text: '那枚勋章你们说扯就扯，十九条命说赖就赖。今天当着我们说清楚，它到底是谁的！' },
       { if: 'origin == \'lorent\'', text: '掌印官维塞抱着一卷纸要上船，让你哥哥埃米尔从背后揪住了领子。他打过你三记耳光，骗你签了公主的疯病证书，把你家从族谱上划掉了。' },
       { if: 'origin == \'lorent\'', speaker: '维塞', text: '平反书，好，我写！我写！……怎么写，才能不提我自己？' },
       { if: 'origin == \'concord\'', text: '汤刚上桌，约拿自己找上门来，说想跟你们吃顿饭。他卖过你两次，第二次卖了四百金冠。你娘端起那锅汤，连锅带汤扣在了他头上。' },
       { if: 'origin == \'concord\'', text: '他顶着一头菜叶子，没有走，在桌子旁边坐了下来，看着你。' },
-      { if: 'origin == \'unowned\'', text: '七号线两百个工人把领班格鲁姆按在了外墙上。他在你额头上写过“废品”，报废一台机器他拿两个金冠，每一台里面都有一个人。' },
+      { if: 'origin == \'unowned\'', text: '七号线两百个工人把领班格鲁姆按在了外墙上。他叫人在你额头上写过“废品”，报废一台机器他拿两个金冠，每一台里面都有一个人。' },
       { if: 'origin == \'unowned\'', speaker: '七号线的工人', text: '两百台！叫什么都没有人知道了！' },
       { if: 'origin == \'karshyr\'', text: '德希尔德跟你娘苏拉在码头上吵得半个港口都在看。他出过一万金冠，悬赏抓三十年前打下他的那个炮手，害得你让人卖上了拍卖台。' },
       { if: 'origin == \'karshyr\'', speaker: '苏拉', text: '抓啊！我就在这里！你倒是说，抓着了你想干什么？' },
@@ -1882,7 +1905,7 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '把那枚沾了泥的勋章放在桌上，问约瑟普：“这是谁的？”',
+        text: '把那枚勋章放在桌上，问约瑟普：“这是谁的？”',
         if: 'origin == \'anbennar\'',
         tag: '安本纳尔',
         effects: [
@@ -1895,9 +1918,10 @@ export const SCENES = {
           { if: 'origin == \'karshyr\'', then: ['quest q_private_karshyr done'] },
         ],
         result: [
-          { if: '!flag.gd_t_slain', text: '你把那枚沾了泥的勋章放在桌上，问约瑟普：“这是谁的？”' },
+          { if: 'flag.pv_save', text: '你的老战友科尔从人堆里挤过来，把替你揣了大半年的勋章塞进你手里：“说好了，等你当面问的时候再还你。”' },
+          { if: '!flag.gd_t_slain', text: '你把那枚勋章放在桌上，问约瑟普：“这是谁的？”' },
           { if: '!flag.gd_t_slain', speaker: '约瑟普', text: '{ta}的。那天{ta}喊的是别响，枪是我叫开的。' },
-          { if: 'flag.gd_t_slain', text: '约瑟普不在了。你把那枚沾了泥的勋章放在桌上，问他哥哥雷昂：“这是谁的？”' },
+          { if: 'flag.gd_t_slain', text: '约瑟普不在了。你把那枚勋章放在桌上，问他哥哥雷昂：“这是谁的？”' },
           { if: 'flag.gd_t_slain', speaker: '雷昂', text: '{ta}的。那天{ta}喊的是别响。枪是我弟弟叫开的，军令上是我签的字。' },
           '十九家人在桌子前面排起了队。第一家的老太太把勋章拿起来，别到你胸口，说了一个名字，是她儿子，二十岁，爱吃甜的。说完她摘下来，交给下一家。',
           '下一家别上，说一个名字，再摘下来。有的说得长，有的只说了名字就说不下去了。针在你衣服上扎了十八个洞。',
@@ -1946,11 +1970,11 @@ export const SCENES = {
         ],
         result: [
           '“你爱过我没有？”你问约拿。',
-          '桌子上摆着四只碗，你娘，诺拉，你，还有他的一只。他张了几次嘴，拿手去挡，没有挡住。',
+          '桌子上摆着四只碗，你娘，诺拉，你，还有他的一只。他张了几次嘴，咬着嘴唇去憋，没有憋住。',
           { speaker: '约拿', text: '有。' },
           '他喘了口气，后面的话自己跟了出来。',
           { speaker: '约拿', text: '不够。四百金冠一放上桌，就不够了。' },
-          '屋里只有汤在响。你娘听完，站起来，把他那只碗从桌上收走了。约拿哆哆嗦嗦从怀里掏出一袋钱，推到诺拉面前。诺拉把钱推了回去。',
+          '屋里只有汤在响。你娘听完，站起来，把他那只碗从桌上收走了。{?flag.t_confessions || flag.gd_t_arms:约拿|约拿的两条胳膊从元旦起就抬不起来，说完这句，忽然能动了。他}哆哆嗦嗦从怀里掏出一袋钱，推到诺拉面前。诺拉把钱推了回去。',
           { speaker: '诺拉', text: '不要钱。以后每天来说一句实话。站在门口说。' },
           '他第二天真的来了，站在门口，帽子拿在手里，说他昨晚没有吃饭。你娘隔着门听见了，过了一会儿，把一只碗放在了门槛上。',
           ...COP_gd_t,
@@ -2048,6 +2072,7 @@ export const SCENES = {
       { if: 'flag.gd_t_doors', text: '约瑟普每天晚上十点出门，给晚归的人开门。开到第三百个晚上，有个喝醉的码头工人拍了拍他的肩膀，说兄弟，辛苦。他站在门口，半天没有把门关上。' },
       { if: 'flag.gd_t_jury', text: '约瑟普不当将军了，在西门外面修门。谁家的门锁死了，来叫他，他拎着箱子就去，不收钱。他修过的门都有一个毛病，从里面一推就开。' },
       { if: '!flag.gd_t_slain && !flag.gd_t_doors && !flag.gd_t_jury', text: '约瑟普住在西门旁边的门房里。夜里有人敲门，不管几点，他都起来开。' },
+      { if: '!flag.sil_dead', text: '军火商西尔卡拉斯把磨坊砸了。他找了十年的妹妹罗莎，原来就是机器里的三〇九。他每天当着她的面洗手，洗完问一句干净没有。她说不了假话：“没有。接着洗。”' },
       { if: 'flag.gd_t_body', text: '伊奥瑞尔在洛伦泰内开了一间补鞋铺，专补小孩的鞋。她老得很慢，也很认真，长出第一根白头发那天，她拿着它给满街的人看。' },
       { if: '!flag.gd_t_body', text: '洛伦特的王冠种上了花。卡斯蒂娜浇水，艾莉丝嫌她浇多了。开出来的花是红的，两个人都说不好看，两个人都没有拔。' },
       { if: 'origin == \'anbennar\' && flag.kin_flesh', text: '玛尔塔在街口摆了个汤摊。有人问好不好喝，喝的人只能说实话，她听了八个月的实话，终于把盐放对了。你的碗里还是多一个丸子。' },

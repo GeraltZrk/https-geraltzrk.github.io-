@@ -10,7 +10,7 @@ a1_01: {
     { if: '!flag.t_sixth', text: [
       '有人从桌布缝里拽住你的右手，按进一碗温热的红汁里，桌上的人开始发誓。',
       '你是红手，替大人物按誓的人。他们说话，你按手印。他们说话不算数，变成怪物的是你。',
-      '你趴在塞拉王宫的长桌下面，地毯是潮的，一股皂角味。别的红手按两三次就变了，你三年按了三十七次，一次也没变，所以今晚宫里点名要你。',
+      '你趴在塞拉王宫的长桌下面，地毯是潮的，一股皂角味。别的红手按两三次就变了，你三年按了三十七次，一次也没变，所以今晚趴在这里的是你。',
       '桌上坐着五个想当皇帝的人。皇帝信不过他们，逼他们一人发一句誓。桌上只听得见他们说什么，你趴在下面，看得见他们干什么。',
     ] },
     { if: "!flag.t_sixth && origin == 'craft'", text: '碗底那道纹，能把老爷的誓转到按手印的人身上。那是你十七岁那年自己画的。' },
@@ -36,7 +36,7 @@ a1_01: {
     { if: 'flag.t_sixth', text: '没有一个人肯先张嘴。桌子下面，五双脚一起往后缩了缩。' },
     { if: 'flag.t_sixth', speaker: '五个人', text: '天亮以前，谁也不碰皇帝。' },
     { if: 'flag.t_sixth', text: '这一句太要紧，隔壁还有十二个备用的红手跟你一起按。你听见墙那边十二只碗响。' },
-    { if: 'flag.t_sixth', text: '只有押你进宫的老中士凯德不肯借别人的手。他咬破自己的手掌，按在桌上：“我替皇帝守着，守到他闭眼。”' },
+    { if: 'flag.t_sixth', text: '只有老中士凯德不肯借别人的手。他咬破自己的手掌，按在桌上：“我替皇帝守着，守到他闭眼。”' },
     { if: 'flag.t_sixth', text: '桌布又掀开了。你往后一缩，以为又是刀。探进来的是一张戴着王冠的脸，塞拉的皇帝蹲在地上，跟你一般高。' },
     { if: 'flag.t_sixth', speaker: '皇帝', text: '孩子，你叫什么？' },
     { if: 'flag.t_sixth', text: '你替人按了三年手印，发誓的人里面，第一次有人问你叫什么。' },
@@ -122,7 +122,7 @@ a1_02: {
     { if: '!flag.t_night', speaker: '巴恩', text: '鞋，别弄脏了。' },
     { if: '!flag.t_night', text: '这是他说的最后一句人话。' },
     { if: "!flag.t_night && origin == 'chain'", speaker: '泰兰', text: '天亮了没有？我怕黑。' },
-    { if: "!flag.t_night && origin == 'chain'", text: '床下那个泰兰也在他们中间。你还没来得及答他，他就不会说话了。' },
+    { if: "!flag.t_night && origin == 'chain'", text: '床下那个泰兰也在他们中间。{?flag.chain_tailan_sold:是你伸手把他指出去的。|}{?flag.chain_tailan_swap:你跟他说过，这一次你替他按。你没有变，他变了。|}你还没来得及答他，他就不会说话了。' },
     { if: '!flag.t_night', text: '十二个人一起撞起了栏杆。红头发的小伙子拿头撞锁，撞得满脸是血，锁只剩一颗钉子连着。' },
     { if: 'flag.t_night', text: [
       '后半夜，隔壁不撞了，十二个人全变了。你把手贴在湿石头上，等着轮到自己。这时候，那个小姑娘又开口了。三年来她的声音每天夜里都来，带着一股皂角味，你从来没有见过她的人。',
@@ -157,7 +157,7 @@ a1_02: {
         '你把最后一颗钉子踹飞了。红头发的小伙子冲出来，獠牙蹭着你的脸过去，停了一下，绕开你，跑进了黑里。',
         '走廊尽头有人惨叫，是看守。',
         '接着是玻璃碎的声音。他跳出去了，十二个人里，只有他没有被装上车。',
-      ], effects: ['flag redhead_out', 'flag t_night'] },
+      ], effects: ['flag redhead_out', 'flag redhead_free', 'flag t_night'] },
       fail: { text: [
         '锁没开，栏杆弯了一根。小伙子的爪子从缝里伸出来，一把抓住你的手。',
         '你闭上眼等他咬。他没有咬，他只是抓着，抓了一整夜，跟你刚才接住那半块饼的时候一样紧。',
@@ -198,13 +198,14 @@ a1_02: {
         '头顶上，丧钟响了。报信的人一路跑一路喊：“皇帝死了！皇帝一家都让刺客杀了！”',
       ], effects: ['flag swore_once', 'rep hero +1'], goto: 'a1_03' },
       fail: { text: [
-        '剑柄冷得像冰窖，粘掉你手心一层皮。她替你吹了吹，比谁都温柔。',
+        { if: 'is.god', text: '剑柄冷得像冰窖。她替你把手心吹热，比谁都温柔。' },
+        { if: '!is.god', text: '剑柄冷得像冰窖，粘掉你手心一层皮。她替你吹了吹，比谁都温柔。' },
         { speaker: '莉希尔', text: '等你拔得动了再抢。先把话说完。' },
         '你说完了：“这条命是你的。”',
         '头顶上，丧钟响了。报信的人一路跑一路喊：“皇帝死了！皇帝一家都让刺客杀了！”',
       ], effects: ['damage 1d4', 'flag swore_full'], goto: 'a1_03' },
     },
-    { text: '先问她：隔壁那十二条命，谁来还？', if: 'flag.t_night', effects: ['flag swore_full', 'rep hero +1'], goto: 'a1_03', result: [
+    { text: '先问她：隔壁那十二条命，谁来还？', if: 'flag.t_night', effects: ['flag lith_stones', 'flag swore_full', 'rep hero +1'], goto: 'a1_03', result: [
       '她回头看着那排空笼子，看了很久。',
       { speaker: '莉希尔', text: '你把名字告诉我。我去给他们刻碑。' },
       '你报了十二个名字，补鞋匠巴恩是第一个。她跟着念，一个也没念错。她后来真的去刻了。',
@@ -285,7 +286,7 @@ a1_03: {
       { speaker: '小姑娘', text: '他穿得少。他冷不冷？' },
       '全城最能打的人站在那里，答不上来。莉希尔把小姑娘抱起来，说要给她讲个故事，抱了出去。她怀里抱着你塞给她的那只鞋，出门前还在问：“还有一只呢？”',
     ] },
-    { text: '照他们教的说：我的手没变，五位都没碰皇帝，我没见过她爸爸', if: '!flag.t_shoe', effects: ['rep crown +1', 'rep commons -1', 'flag t_shoe'], once: true, result: [
+    { text: '照他们教的说：我的手没变，五位都没碰皇帝，我没见过她爸爸', if: '!flag.t_shoe', effects: ['flag denied_barn', 'rep crown +1', 'rep commons -1', 'flag t_shoe'], once: true, result: [
       { speaker: '小姑娘', text: '那我再去别处找找。谢谢你。' },
       '卡拉桑杜尔满意地松开了你的手腕。你趁她转身，把鞋塞进了她的篮子。',
       '她走到门口才翻出来，套上，正好。她举着脚回过头，挨个看屋里的人。',
@@ -320,13 +321,13 @@ a1_04: {
   text: [
     { if: '!flag.t_knife', text: [
       '你一出宫门就被人按在了肉案上，莫雷尔叫屠夫挑一把快刀。',
-      '莫雷尔是艾利安德岛上的庄园主，靠贩奴隶发的财。两个赏金客替他压着你，案上的猪血浸透了你半边脸。',
+      '{?origin == \'chain\':你从他的庄园逃出来才三天，又落回了他手里。|莫雷尔是艾利安德岛上的庄园主，靠贩奴隶发的财。}两个赏金客替他压着你，案上的猪血浸透了你半边脸。',
     ] },
     { if: '!flag.t_knife', speaker: '莫雷尔', text: '看准了剁！洛伦特人出三百金冠，只收右手。少一根指头，扣五十！' },
     { if: '!flag.t_knife', speaker: '屠夫', text: '那剩下的呢？' },
     { if: '!flag.t_knife', speaker: '莫雷尔', text: '剩下的喂狗。' },
-    { if: "!flag.t_knife && origin == 'chain' && !flag.chain_named", speaker: '莫雷尔', text: '哟，四十一号！连脖子一起剁，囚牌算搭头！' },
-    { if: "!flag.t_knife && origin == 'chain' && flag.chain_named", speaker: '莫雷尔', text: '{pc}！满街的人听好了，它叫{pc}，是我家跑掉的四十一号！' },
+    { if: "!flag.t_knife && origin == 'chain' && !flag.chain_notice", speaker: '莫雷尔', text: '哟，四十一号！连脖子一起剁，囚牌算搭头！' },
+    { if: "!flag.t_knife && origin == 'chain' && flag.chain_notice", speaker: '莫雷尔', text: '{pc}！满街的人听好了，它叫{pc}，是我家跑掉的四十一号！' },
     { if: "!flag.t_knife && origin == 'craft'", speaker: '屠夫', text: '这不是玻璃坊那孩子吗？上个月还来我这里赊过排骨。' },
     { if: "!flag.t_knife && origin == 'coast'", text: '柱子上贴着一张告示，画的是你的脸，下面三个字：带路的。' },
     { if: '!flag.t_knife', text: '莎妮亚追了出来，手里还攥着你喝空的那只碗。' },
@@ -334,7 +335,9 @@ a1_04: {
     { if: '!flag.t_knife', text: [
       '半条街的人在看，没有一个人动。墙上贴着收手的价钱，抬起头就是城墙，挂着的怪物皮一张挨一张，右手全糊着焦油。',
     ] },
-    { if: "!flag.t_knife && origin != 'craft'", text: '你认得莫雷尔的声音。三年前他发过一句誓，按的是你的手：三年期满，我放玛茹走。三年，上个月就满了。' },
+    { if: '!flag.t_knife && is.god', text: '压着你的两个人，你一抬手就能掀到河对岸去。你没有动。你想先听听，莫雷尔还欠着谁。' },
+    { if: "!flag.t_knife && origin != 'craft' && origin == 'chain'", text: '你给他当了三年红手，他发过的誓，你句句都记得。三年前他按着你的手说过：三年期满，我放玛茹走。三年，上个月就满了。' },
+    { if: "!flag.t_knife && origin != 'craft' && !(origin == 'chain')", text: '你认得莫雷尔的声音。三年前他发过一句誓，按的是你的手：三年期满，我放玛茹走。三年，上个月就满了。' },
     { if: "!flag.t_knife && origin == 'craft'", text: '你认得这张脸。昨天天亮以前，你扒着玻璃坊的墙缝，看见他借你和老柯尔的手发誓不烧冬粮。当天他就烧了，老柯尔变成了怪物。' },
     { if: "!flag.t_knife && origin == 'craft'", text: '师父的试盏簿上还记着他三年前的一句，按的也是你的手：三年期满，我放玛茹走。三年，上个月就满了。' },
 
@@ -392,7 +395,7 @@ a1_04: {
         ] }],
         win: { effects: ['flag t_knife'], goto: 'a1_04', text: [
           '两个赏金客一个抱着头，一个抱着猪，谁也不肯再上了。',
-          '莫雷尔骂了一声废物，自己抄起剁骨刀，两只手举过头顶，把你逼到了墙角。',
+          '莫雷尔骂了一声废物，自己抄起剁骨刀，两只手举过头顶，朝你冲了过来。',
         ] },
         lose: { effects: ['flag t_knife'], goto: 'a1_04', text: [
           '一把盐撒进你眼睛里。等你看得见东西，脸又贴回了那块肉案。',
@@ -419,13 +422,14 @@ a1_04: {
     { text: '朝他脸上啐一口：你敢砍，我就敢天天夜里去找你', if: '!flag.t_knife', effects: ['damage 1d4', 'flag t_knife'], once: true, result: [
       '他抹掉脸上的唾沫，手抖了。贩了二十年奴隶的人，最怕死人夜里来敲门。',
       { speaker: '莫雷尔', text: '闭上眼砍！闭上眼，它就不认得你了！' },
-      '屠夫真的闭上了眼，第一刀砍在你手边的木头上，削掉你一片皮。莎妮亚尖叫着跑去街角喊卫兵。',
+      { if: 'is.god', text: '屠夫真的闭上了眼，第一刀砍在你手边的木头上，第二刀砍在你手腕上，刀刃卷了。莎妮亚尖叫着跑去街角喊卫兵。' },
+      { if: '!is.god', text: '屠夫真的闭上了眼，第一刀砍在你手边的木头上，削掉你一片皮。莎妮亚尖叫着跑去街角喊卫兵。' },
     ] },
     { text: '把手摊在案上：砍', if: '!flag.t_knife && is.god', tag: '神', effects: ['flag t_knife'], once: true, result: [
       '刀落下去，卷了刃。屠夫道了个歉，换了一把，又卷了。',
       '第三把断成两截，断头飞出去，插在了莫雷尔的帽子上。',
       { speaker: '屠夫', text: '老爷，这块肉我不接了。' },
-      '莎妮亚看傻了，想起来该喊卫兵，又想想，不知道该让卫兵抓谁。她还是去了。莫雷尔不信邪，自己抄起了劈骨头的大斧。',
+      '莎妮亚看傻了，想起来该喊卫兵，又想想，不知道该让卫兵抓谁。她还是去了。莫雷尔不信邪，自己抄起了最后一把刀。',
     ] },
     {
       text: '当着全街念出他三年前的誓：三年期满，我放玛茹走！',
@@ -459,6 +463,7 @@ a1_04: {
       text: '把你手里所有的人契，当街烧了',
       if: 'flag.t_claim',
       effects: [
+        'flag burnt_deeds',
         'flag called_morel',
         { if: 'world.rings > 2', then: ['world rings -1'] },
         'companion +gurzan',
@@ -502,6 +507,7 @@ a1_04: {
       text: '说清楚，{?origin == \'coast\':苇湾|林子旁边的苇湾村}是谁下令烧的',
       if: 'flag.t_claim',
       effects: [
+        'flag know_five_burned',
         'flag called_morel',
         { if: 'world.rings > 2', then: ['world rings -1'] },
         'companion +gurzan',
@@ -528,7 +534,7 @@ a1_05: {
   art: 'ev_forge',
   text: [
     { if: '!flag.t_bowl', text: '工人用火钳夹着你的碗推过来，隔着三步，生怕碰到你的手。' },
-    { if: "!flag.t_bowl && origin != 'craft'", text: '哈兹格就是玛茹的哥哥，跑船的。天一黑，他把你藏在砂子车里，推到了下城玻璃坊的后门，自己赶回码头看船去了。他说来开门的瓦丽拉是全下城嘴最臭、门最好敲的人。' },
+    { if: "!flag.t_bowl && origin != 'craft'", text: '{?origin == \'chain\':玛茹就是哈兹格在船上不肯说名字的那个妹妹。|哈兹格就是玛茹的哥哥，跑船的。}天一黑，他把你藏在砂子车里，推到了下城玻璃坊的后门，自己赶回码头看船去了。他说来开门的瓦丽拉是全下城嘴最臭、门最好敲的人。' },
     { if: "!flag.t_bowl && origin == 'craft'", text: '哈兹格就是玛茹的哥哥，跑船的。天一黑，他把你藏在砂子车里推回了玻璃坊，自己赶回码头看船去了。你敲了瓦丽拉的窗，她膝盖上还裹着布。' },
     { if: '!flag.t_bowl && flag.varila_hoarse', text: '她脖子上那圈紫印还没有退。绳套勒坏了她的嗓子，往后说话都是哑的，像砂纸磨铁。她骂人照样不歇。' },
     { if: "!flag.t_bowl && origin == 'craft'", speaker: '瓦丽拉', text: '欠你一条命。先还一顿饭。' },
@@ -536,7 +542,8 @@ a1_05: {
     { if: '!flag.t_bowl', text: '三十个工人围着一大盆甜菜炖肉，汤是通红的。没有一个人肯挨着你坐。' },
     { if: "!flag.t_bowl && origin == 'chain'", text: '你当奴隶的时候，也有自己单独的碗，磕了一个口，好认。' },
     { if: '!flag.t_bowl', speaker: '年轻窑工', text: '吃完把那只碗砸了。沾过红手的，谁还敢用？' },
-    { if: '!flag.t_bowl', text: '瓦丽拉站了起来。她是坊里最好的玻璃匠，头发烧焦了一撮，十个指头全是烫疤。她端起你的碗，就着你喝过的地方，喝了一大口。' },
+    { if: "!flag.t_bowl && origin == 'craft'", text: '瓦丽拉站了起来，头发又烧焦了一撮，十个指头全是烫疤。她端起你的碗，就着你喝过的地方，喝了一大口。' },
+    { if: "!flag.t_bowl && !(origin == 'craft')", text: '瓦丽拉站了起来。她是坊里最好的玻璃匠，头发烧焦了一撮，十个指头全是烫疤。她端起你的碗，就着你喝过的地方，喝了一大口。' },
     { if: '!flag.t_bowl', speaker: '瓦丽拉', text: '咸了。' },
     { if: '!flag.t_bowl', text: '她还没放下碗，隔壁的门板就碎了。八个赏金客带着锯子和盐袋，一家一家地搜你，下一家就是这里。' },
     { if: '!flag.t_bowl', speaker: '年轻窑工', text: '交出去吧！三百金冠，够我们三十个人吃一冬天！' },
@@ -549,7 +556,8 @@ a1_05: {
     { if: 'flag.t_bowl', text: '赏金客一个一个退走了，只剩最后一个扒着门框不肯走。瓦丽拉从炉子里挑起一团烧白的玻璃，把吹管一直伸到他鼻子下面。' },
     { if: 'flag.t_bowl', speaker: '瓦丽拉', text: '谁要手？我给他镀一只。' },
     { if: 'flag.t_bowl', text: '巷子空了。红盏到底没有按成。埃尔萨纳斯把眼泪擦干净，换了一副嗓子。' },
-    { if: "flag.t_bowl && origin == 'craft' && !flag.t_list", text: '你把昨夜的事告诉了瓦丽拉：他外套口袋里有张名单，下个月要卖三个人，她排在最上面。她听完，把吹管在炉沿上磕了三下。' },
+    { if: "flag.t_bowl && origin == 'craft' && !flag.t_list && flag.craft_list_sent", text: '你托兵送的那张名单，瓦丽拉已经收到了：师父下个月要卖三个人，她排在最上面。她把纸塞进炉子烧了，拿吹管在炉沿上磕了三下。' },
+    { if: "flag.t_bowl && origin == 'craft' && !flag.t_list && !flag.craft_list_sent", text: '你把昨夜的事告诉了瓦丽拉：他外套口袋里有张名单，下个月要卖三个人，她排在最上面。{?flag.craft_master_ate:那张纸，你昨天让他当着满街的人吃下去了。|}她听完，把吹管在炉沿上磕了三下。' },
     { if: 'flag.t_bowl', speaker: '埃尔萨纳斯', text: '瓦丽拉，你明天不用来了。' },
     { if: "flag.t_bowl && origin == 'craft'", speaker: '瓦丽拉', text: '下个月卖我，今天撵我？你倒是挑一样啊！补窗户的老头我带走。你再敢碰看门那孩子，我拿玻璃把你的嘴封上！' },
     { if: 'flag.t_bowl', speaker: '瓦丽拉', text: '十四年，你还欠我两个月工钱。那我今天就走，这根吹管抵了。' },
@@ -558,7 +566,7 @@ a1_05: {
     { if: 'flag.t_bowl', text: '点街灯的老头从窗外经过，冲你抬了抬帽子。' },
     { if: 'flag.t_bowl', speaker: '点灯的老头', text: '最后一盏给你留着，半夜回来别摔着。' },
   ],
-  first: ['companion +varila', 'quest q_varila start'],
+
   shop: {
     name: '瓦丽拉的药箱',
     blurb: '窑工天天烫手，药都是她自己配的。箱盖上写着：不赊账，烫哭了的除外。',
@@ -567,7 +575,7 @@ a1_05: {
     if: 'flag.t_bowl',
   },
   choices: [
-    { text: '把右手插进大家那盆炖肉里，捞一块吃：要脏，一起脏', if: '!flag.t_bowl', effects: ['world trust +1', 'approval varila +1', 'flag t_bowl'], once: true, result: [
+    { text: '把右手插进大家那盆炖肉里，捞一块吃：要脏，一起脏', if: '!flag.t_bowl', effects: ['companion +varila', 'quest q_varila start', 'world trust +1', 'approval varila +1', 'flag t_bowl'], once: true, result: [
       '满屋子只听见你嚼。甜菜汤顺着手腕往下滴，跟红手一个颜色。',
       '最老的窑工盯着你看了一会儿，哼了一声，把自己的手也插了进去。然后是他旁边的，再旁边的。最后一个，是刚才喊着要把你交出去的年轻人。',
       '门闩断了。八个赏金客冲进来，举灯一照，满屋子的右手全是红的，全在往下滴汤。',
@@ -582,29 +590,29 @@ a1_05: {
         { speaker: '你', text: '莫雷尔下午掉了一嘴牙，你听说了吧？你昨夜发的那句，要不要我也念给你听？' },
         '他摸了摸自己的门牙，掏出二十金冠，一个子也没敢再少，心疼得直咧嘴，转过身隔着门喊了一声：“议会重地，谁敢搜！”',
         '砸门声停了。有人在外面小声问：议会是个什么东西？',
-      ], effects: ['gold +20', 'flag t_bowl'] },
+      ], effects: ['companion +varila', 'quest q_varila start', 'gold +20', 'flag t_bowl'] },
       fail: { text: [
         '他一边哭，一边抓住你的手往盏里按，力气比谁都大。',
         '瓦丽拉一脚踢翻了红盏。门也在这时候开了，你后背上挨了一刀背。',
         { speaker: '瓦丽拉', text: '跟他讲价？你昨晚按的就是他的誓，还没吃够亏？' },
-      ], effects: ['damage 1d4', 'approval varila -1', 'flag t_bowl'] },
+      ], effects: ['companion +varila', 'quest q_varila start', 'damage 1d4', 'approval varila -1', 'flag t_bowl'] },
       once: true,
     },
-    { text: '踢翻红盏，捧起洒在地上的红汁往门口泼', if: '!flag.t_bowl', effects: ['approval varila +1', 'flag sap_vial', 'flag t_bowl'], once: true, result: [
+    { text: '踢翻红盏，捧起洒在地上的红汁往门口泼', if: '!flag.t_bowl', effects: ['companion +varila', 'quest q_varila start', 'approval varila +1', 'flag sap_vial', 'flag t_bowl'], once: true, result: [
       '门板倒下来的时候，一捧红汁正好迎上去。打头的赏金客尖叫起来，拿袖子拼命擦手。',
       { speaker: '赏金客', text: '沾上了！我也红了！拿盐来！快拿盐来！' },
       '他们砍了那么多红手，最怕的就是自己也变成一只。八个人退得比进来还快，盐撒了一门槛。',
       '剩下的红汁你收进一只小瓶。它在瓶子里自己打转，转来转去，总往西边靠。西边是血林，红汁就是从那里的树上放下来的。',
     ] },
-    { text: '翻过盏底：这道符纹是我画的，然后当众砸了它', if: "!flag.t_bowl && origin == 'craft'", tag: '工坊', effects: [{ if: 'flag.craft_ledger', then: ['world trust +2'], else: ['world trust +1'] }, 'flag t_bowl'], once: true, result: [
+    { text: '翻过盏底：这道符纹是我画的，然后当众砸了它', if: "!flag.t_bowl && origin == 'craft'", tag: '工坊', effects: ['companion +varila', 'quest q_varila start', { if: 'flag.craft_ledger', then: ['world trust +2'], else: ['world trust +1'] }, 'flag t_bowl'], once: true, result: [
       '三百金冠碎在地上，红汁溅了他一裤腿。你师父扭头去看后门，那里已经站了两个窑工。',
       { if: 'flag.craft_ledger', text: '你从怀里掏出那本从师父手里抢来的试盏簿，一个一个往下念名字。念到第六个，有人放下了勺子。他们上个月都按过一次“试漏”，原来是在替人发誓。' },
       { if: '!flag.craft_ledger', speaker: '你', text: '你们试漏按的那一下，都是替老爷发誓。纹是我画的，我认。' },
       { speaker: '老窑工', text: '师父，我闺女也去试过漏。' },
       '三十把火钳全举了起来。先对着师父，再对着刚被撞开的门。八个赏金客站在门口，不知道该不该进。',
     ] },
-    { text: '站到凳子上，念出他下个月要卖的三个人', if: "!flag.t_bowl && origin == 'craft'", tag: '工坊', effects: ['world trust +1', 'approval varila +1', 'flag t_list', 'flag t_bowl'], once: true, result: [
-      '昨夜在宫门口，你在他给你披的外套里摸到过一张纸。上面的字你一个也没有忘。',
+    { text: '站到凳子上，念出他下个月要卖的三个人', if: "!flag.t_bowl && origin == 'craft'", tag: '工坊', effects: ['companion +varila', 'quest q_varila start', 'world trust +1', 'approval varila +1', 'flag t_list', 'flag t_bowl'], once: true, result: [
+      '昨夜在宫门口，你在他给你披的外套里摸到过一张纸。上面的字你一个也没有忘。{?flag.craft_list_sent:瓦丽拉从围裙里掏出那张纸，举给大家看。押送你的兵真的把它送到了。|}',
       { speaker: '你', text: '玻璃匠瓦丽拉。补窗户的老头。看门的小学徒，今年十一岁。这是师父下个月要卖的人。' },
       '补窗户的老头正喝汤，勺子掉进了盆里。埃尔萨纳斯张着嘴，这一次没有哭出来。',
       { speaker: '老窑工', text: '那孩子在后院锁门呢。……谁也别告诉他。他管师父叫爹。' },
@@ -643,7 +651,7 @@ a1_06: {
       '费利安上校一看见你的右手，就叫人把归潮号凿沉。',
       '归潮号是哈兹格的船。三个水手划着小艇，抡起斧子就砍船帮，已经砍穿了三个窟窿。舱盖上挂着大铁锁，锁下面关着四十个人，在里面喊救命。',
     ] },
-    { if: "!flag.t_vow && origin == 'chain'", text: '这四十个人，就是跟你一起从庄园逃出来的。昨天他们拿红颜料涂了右手，想把你藏在中间。颜料没洗干净，上校就把他们当红手又抓了回来。他们隔着木板喊你，喊的是四十一号。' },
+    { if: "!flag.t_vow && origin == 'chain'", text: '这四十个人，就是跟你一起从庄园逃出来的。昨天他们拿红颜料涂了右手，想把你藏在中间。颜料没洗干净，上校就把他们当红手又抓了回来。他们隔着木板喊你，{?flag.chain_named:喊的是{pc}|喊的是四十一号}。' },
     { if: '!flag.t_vow', speaker: '哈兹格', text: '你疯了！里面有人！里面有人！' },
     { if: "!flag.t_vow && origin != 'craft'", text: '四个兵抱着他的腿，才没让他扑上去。你认得这个上校。两年前他办婚礼，你趴在桌子下面，他抖着手按住你的手背发誓：我不碰别的女人。' },
     { if: "!flag.t_vow && origin == 'craft'", text: '四个兵抱着他的腿，才没让他扑上去。你认得这个上校。两年前他带着新娘来玻璃坊取盏，隔着一堵墙发了誓。那天试漏的是你。昨天你才在师父的簿子上看见他说了什么：我不碰别的女人。' },
@@ -682,7 +690,8 @@ a1_06: {
       once: true,
       result: [
         '他的门牙当场松了。他两只手去捂嘴，钥匙掉进了海里。',
-        '你跟着钥匙跳了下去。海水冰得你脑仁疼，你在烂泥里摸到一条鱼，一只靴子，最后才摸到钥匙。等你冒出头，这两口子还在吵。',
+        { if: 'is.god', text: '你跟着钥匙跳了下去。海水冷不着你，可是水底黑得什么也看不见。你在烂泥里摸到一条鱼，一只靴子，最后才摸到钥匙。等你冒出头，这两口子还在吵。' },
+        { if: '!is.god', text: '你跟着钥匙跳了下去。海水冰得你脑仁疼，你在烂泥里摸到一条鱼，一只靴子，最后才摸到钥匙。等你冒出头，这两口子还在吵。' },
         { speaker: '费利安上校', text: '就、就扶了一位太太下马车！' },
         { speaker: '夫人', text: '几次？' },
         { speaker: '费利安上校', text: '扶了三次！' },
@@ -694,7 +703,7 @@ a1_06: {
     {
       text: '替他撒谎：没有，太太，他一次也没背过。说着朝他伸手',
       if: '!flag.t_vow',
-      effects: ['flag felian_debt', 'flag t_vow'],
+      effects: ['flag felian_lied', 'flag felian_debt', 'flag t_vow'],
       once: true,
       result: [
         { speaker: '你', text: '真背了誓，他早就掉牙了。您看，一颗不少。' },
@@ -712,7 +721,7 @@ a1_06: {
       ok: {
         text: [
           '你跳上小艇，把三个水手连人带斧子掀进海里，钻进了最大的那个窟窿。里面黑得什么也看不见，水里全是手。',
-          '你抓住一只往外推，再抓一只。推到第四十只，她不肯走，是个七十岁的老太太，怀里抱着一堆别人的鞋。',
+          '你抓住一只往外推，再抓一只。推到第四十只，她不肯走。{?origin == \'chain\':是养鹅的老太太，一边胳膊夹着鹅，一边胳膊抱着一堆别人的鞋。|是个七十岁的老太太，怀里抱着一堆别人的鞋。}',
           { speaker: '老太太', text: '鞋先走！大冬天的，出去光着脚怎么活？' },
           '你浮上来的时候，上校还举着那把没用上的钥匙。夫人还在等你回话。',
           { speaker: '夫人', text: '人都救完了，你该答我了。' },
@@ -726,7 +735,7 @@ a1_06: {
           '你一头扎进窟窿，钻到一半，肚子卡住了。断木头茬子扎进你的腰，你进不去也出不来。',
           '里面有人摸到了你的手。然后是第二个人，第三个人。四十个人一起使劲往里一拽，你带着一整块船板摔了进去。',
           '窟窿大了三倍。他们一个接一个从你身边游了出去，还有人顺手在你头上拍了一下，算是道谢。',
-          '你捂着流血的腰爬上码头，夫人已经从丈夫手里把钥匙拿走了。{?origin == \'chain\':四十个人里有人冲你喊：“四十一号，你该少吃点！”|四十个人里有人冲你喊：“兄弟，你该少吃点！”}',
+          '你捂着流血的腰爬上码头，夫人已经从丈夫手里把钥匙拿走了。四十个人里有人冲你喊：“你该少吃点！”',
         ],
         effects: ['damage 1d8', 'flag t_vow'],
       },
@@ -764,7 +773,7 @@ a1_06: {
       text: '走到船尾，一只手把整条船从海里提起来，倒一倒水',
       if: '!flag.t_vow && is.god',
       tag: '神',
-      effects: ['flag felian_debt', 'rep commons +2', 'flag t_vow'],
+      effects: ['flag ship_lifted', 'flag felian_debt', 'rep commons +2', 'flag t_vow'],
       once: true,
       result: [
         { speaker: '费利安上校', text: '这船二、二十万斤！你当你是谁！' },
@@ -776,29 +785,29 @@ a1_06: {
       ],
     },
 
-    { text: '夫人，写四十张船员证。这里没有红手，只有水手', if: 'flag.t_vow', effects: ['rep commons +1', 'rep crown -1'], goto: 'a1_07', result: [
+    { text: '夫人，写四十张船员证。这里没有红手，只有水手', if: 'flag.t_vow', effects: ['flag forty_papers', 'rep commons +1', 'rep crown -1'], goto: 'a1_07', result: [
       '夫人抢过军官的名册，趴在箱子上当场就写，字比她丈夫好看得多，还给每个人都编了一门手艺。',
-      '七十岁的老太太捧着自己那张，请人念给她听：爬桅杆的。',
+      '{?origin == \'chain\':养鹅的老太太把鹅往你怀里一塞，捧着自己那张|七十岁的老太太捧着自己那张}，请人念给她听：爬桅杆的。',
       { speaker: '军官', text: '她？爬桅杆？爬一个我看看！' },
       '老太太把鞋一脱，抱住桅杆就往上爬。全码头的人仰着脖子，看着她爬过了一半。',
       { speaker: '军官', text: '行了行了！你下来！' },
       '囚车空着走了，走之前军官把你和上校的名字都记在了本子上。走出半条街他才发现，赶车的也没了。车夫已经钻进归潮号的帆布下面，抱着哈兹格的胳膊不撒手。',
     ] },
-    { text: '叫上校把军舰的炮口转过来，对准囚车', if: 'flag.t_vow', effects: ['rep crown +1', 'world war +1'], goto: 'a1_07', result: [
+    { text: '叫上校把军舰的炮口转过来，对准囚车', if: 'flag.t_vow', effects: ['flag forty_cannon', 'rep crown +1', 'world war +1'], goto: 'a1_07', result: [
       { speaker: '费利安上校', text: '那、那是宫里的车！' },
       { speaker: '夫人', text: '你刚才不是挺会凿船的吗？转。' },
       '军舰上的大炮吱吱呀呀转了半圈，黑洞洞的炮口停在军官鼻子前面。他把名册合上，说今天看不清楚，改天再数。',
       '骑兵掉头就跑，把囚车都扔下了。车夫从车轮后面爬出来，给炮口磕了一个头，又给你磕了一个。',
       { speaker: '费利安上校', text: '我、我从来没拿炮指过宫里的人。……再有这种事，你叫我。十一条船，三条漏水，你挑个好天气。' },
     ] },
-    { text: '砍断旁边木头船的绳子，叫四十个人抱着原木漂过河', if: 'flag.t_vow', effects: ['world groves +1', 'rep kwineh +1'], goto: 'a1_07', result: [
+    { text: '砍断旁边木头船的绳子，叫四十个人抱着原木漂过河', if: 'flag.t_vow', effects: ['flag forty_river', 'world groves +1', 'rep kwineh +1'], goto: 'a1_07', result: [
       '那船木头是从血林砍来的，明天要卖给宫里。你一斧子下去，原木轰隆隆滚进河里，四十个人扑通扑通跟着跳，一人抱住一根。',
       '军官叫人放箭。木头自己在水里翻了个身，把箭全挡在了背面。骑兵们你看我我看你，谁也不肯再射。',
       '对岸有几个奎内赫人站在水里，接住一根木头，先摸摸树皮，再把上面的人拎下来。',
       '后半夜，哈兹格划着小船，又把四十个人一个一个接了回来。第一趟船上就坐着那个车夫，他不会水，是抱着老太太的腿过去的。',
       '上校丢了一船木头，肩章让军官当场摘了。夫人替他别了回去，说：“戴歪了。站直。”',
     ] },
-    { text: '交她丈夫：军官说了拿管事的抵，那就抵', if: 'flag.t_vow', effects: ['rep commons +1', 'rep blade -1'], goto: 'a1_07', result: [
+    { text: '交她丈夫：军官说了拿管事的抵，那就抵', if: 'flag.t_vow', effects: ['flag forty_husband', 'rep commons +1', 'rep blade -1'], goto: 'a1_07', result: [
       '夫人点点头，亲手把丈夫推上囚车，自己也坐了进去，把车门一关。',
       { speaker: '夫人', text: '走吧，进宫。正好我要跟摄政聊聊，上个月是哪位军官，半夜从我家隔壁的窗户爬出来。' },
       '军官的脸一下子绿了。囚车走出半条街，掉了个头，又回来了。上校坐在里面，缩成一团，跟太太一人半只苹果。',
@@ -853,11 +862,12 @@ a1_07: {
       '怀里的半片门没有碎。你把自己的手按在那五道爪痕上，一道对一个指头，正好是人手的宽度。抓门的时候，皇帝的手还是人手。',
     ] },
     { text: '从车窗伸手出去，抠冻在门把手上的一颗骨扣子', if: '!flag.t_fall', effects: ['flag got_button', 'damage 1d4', 'flag t_fall'], once: true, result: [
-      '铁把手冻得粘人，扣子下来了，你的一块皮也下来了。',
+      { if: 'is.god', text: '铁把手冻得粘人，你连冰带扣子一把抠了下来。' },
+      { if: '!is.god', text: '铁把手冻得粘人，扣子下来了，你的一块皮也下来了。' },
       '你低头看了一眼手心，再抬头，车没了。你挂在绳子上，在崖壁上撞来撞去，车夫在崖顶一边哭一边拽，好不容易把你荡回了石台。',
       '扣子是白骨头磨的，线头还在，是硬扯下来的。那天夜里，有人从外面死死抓着这个把手，不让里面的皇帝开门。',
       '你见过这种扣子。前天夜里你趴在桌子下面，西克雷奥将军拿你当脚凳，他的靴筒上就缝着一排。',
-      '是他。你把扣子攥进手心，攥得生疼。后天国葬，他要按着你的手发话。',
+      '是他。你把扣子紧紧攥进手心。后天国葬，他要按着你的手发话。',
     ] },
     {
       text: '坐着不动，跟凯德换：我说一句真话，你也说一句',
@@ -877,7 +887,7 @@ a1_07: {
         { speaker: '凯德', text: '轮到我。皇帝变了。他在里面喊我开门。我没开。' },
         '他说完，大吼一声，把车往上顶起半尺，你趁这一下跳了出来。他松了肩，车轮从他靴子前面滚了下去。',
         '你两手空空，可是你知道了：皇帝不是让刺客杀的，他在自己的车里变成了怪物，凯德就站在门外听着。',
-      ], effects: ['rep blade +1', 'flag t_fall'] },
+      ], effects: ['flag kayd_told_turned', 'flag kayd_knows_girl', 'rep blade +1', 'flag t_fall'] },
       fail: { text: [
         '车头往下一沉。凯德扑过来，一个人拿肩膀扛住了整辆车，脖子上的筋全鼓了起来。',
         { speaker: '你', text: '你先说！' },
@@ -912,7 +922,7 @@ a1_07: {
       '你认得这种扣子。前天夜里西克雷奥将军拿你当脚凳，他的靴筒上缝着一排。它是要告诉你，那天夜里谁在车外面。',
       '你爬回凯德那一层，车正好从你头顶翻下去。',
     ] },
-    { text: '扑过去抓住凯德的手腕，把他往回拽', if: 'flag.t_fall', effects: ['rep blade +2', 'damage 1d4', 'flag t_kayd_owe'], goto: 'a1_08', result: [
+    { text: '扑过去抓住凯德的手腕，把他往回拽', if: 'flag.t_fall', effects: ['flag kayd_pulled_up', 'rep blade +2', 'damage 1d4', 'flag t_kayd_owe'], goto: 'a1_08', result: [
       '你趴在冰上，脚勾住撬棍，两只手拽住他一条胳膊。下面那只爪子也在拽，力气比你大得多。你一寸一寸往崖外滑。',
       { speaker: '凯德', text: '松手。你也得下去。' },
       { speaker: '你', text: '闭嘴！使劲！' },
@@ -930,7 +940,7 @@ a1_07: {
       '你爬回崖顶，车夫指着远处的城墙，手直哆嗦。',
       { speaker: '车夫', text: '又挂上一张新皮。昨天夜里有人听见那只怪物在哭，用人的嗓子哭！' },
     ] },
-    { text: '捡起撬棍，不拉他：先说，皇帝是不是你害的？', if: 'flag.t_fall', effects: ['rep blade -1'], goto: 'a1_08', result: [
+    { text: '捡起撬棍，不拉他：先说，皇帝是不是你害的？', if: 'flag.t_fall', effects: ['flag kayd_not_open', 'rep blade -1'], goto: 'a1_08', result: [
       '石头上又松开了一根手指。他仰着脸看你，一点也不急。',
       { speaker: '凯德', text: '他喊我开门，喊了一夜。我没开。算我的。' },
       { speaker: '你', text: '谁把他关在里面的？' },
@@ -956,9 +966,9 @@ a1_08: {
     { if: '!flag.t_wall', text: '她背后贴着官府的告示：墙上挂的都是林子里的野兽，打死一只赏三十金冠。造谣说是人的，割舌头。' },
     { if: '!flag.t_wall', speaker: '妮姬', text: '夜里不许上墙。规矩不是我定的，我就是个称肉的。你这只手要不要先称一下？不收钱。' },
     { if: '!flag.t_wall && is.elf', speaker: '妮姬', text: '精灵的手加五个金冠，指头长。这也不是我定的。' },
-    { if: '!flag.t_wall && gold >= 1', text: '面包师推着车从墙根过，看见你就喊。你一天没吃东西，掏出一枚金冠跟他买一个。他把车卖了也找不开，又给你记上了。' },
-    { if: '!flag.t_wall && gold < 1', text: '面包师推着车从墙根过，看见你就喊。你一天没吃东西，又赊了一个。' },
-    { if: '!flag.t_wall', speaker: '面包师', text: '三个铜板了，我记着呢！' },
+    { if: '!flag.t_wall && gold >= 1', text: '面包师推着车从墙根过，看见你就喊。你一天没吃东西，掏出一枚金冠跟他买一个。他把车卖了也找不开，{?origin == \'craft\':又给你记上了|只好先赊给你三个铜板的}。' },
+    { if: '!flag.t_wall && gold < 1', text: '面包师推着车从墙根过，看见你就喊。你一天没吃东西，{?origin == \'craft\':又赊了一个|跟他赊了一个，三个铜板}。' },
+    { if: '!flag.t_wall', speaker: '面包师', text: '三个铜板，我记着呢！' },
     { if: '!flag.t_wall', text: '扫地的老头靠在墙边打盹，怀里抱着妮姬的酒壶。' },
     { if: 'flag.t_wall', text: [
       '最旁边那张皮还没有干透，风一吹，滴下来一滴，落在你脸上，是温的。',
@@ -969,8 +979,9 @@ a1_08: {
     { if: "flag.t_wall && origin == 'craft'", text: '是老柯尔，跟你一个窑干活的烧窑工。前天你看着他长出獠牙，官差把他拖上车，说拉去烧了。' },
     { if: "flag.t_wall && origin == 'chain'", text: '是老柯尔，庄园里关在你隔壁笼子的那个老头。几天前你看着他长出獠牙，官差把他拖上车，说拉去烧了。' },
     { if: "flag.t_wall && origin == 'coast'", text: '是柯尔，跟你带了三年路的老搭档。几天前你看着他长出獠牙，官差把他拖上车，说拉去烧了。' },
+    { if: 'flag.t_wall && flag.coast_kol_lives', text: '进宫那天你问过凯德，柯尔是不是真的烧了。他不肯说。原来那时候他还活着，你晚来了两天。' },
     { if: 'flag.t_wall', text: '告示是假的。这三百张皮，全是从前的红手。最新的这一张是老柯尔，昨天夜里还有人听见他在哭。', cls: 'reveal' },
-    { if: "flag.t_wall && origin == 'craft'", text: '隔壁那张皮的脖子上挂着窑工的号牌。三年前，他就睡你下铺。' },
+    { if: "flag.t_wall && origin == 'craft'", text: '隔壁那张皮的脖子上挂着窑工的号牌。三年前，他就在你旁边那口窑干活。' },
     { if: "flag.t_wall && origin == 'chain'", text: '隔壁那张皮的脚踝上有一圈铁环印，是莫雷尔庄园的尺寸，你脚上也有一圈。' },
     { if: "flag.t_wall && origin == 'coast'", text: '隔壁那只右手的指缝里夹着几粒草籽。只有苇湾才长这种草。' },
     { if: 'flag.t_wall', speaker: '妮姬', text: '我验了三年手，收上来的每一只都是红的。我往上报过两次。第二次，上面问我家里几口人。' },
@@ -978,9 +989,9 @@ a1_08: {
     { if: 'flag.t_wall', text: '最旁边那只红手少半截小指。老兵把灯凑上去，照了又照，矛从他手里滑了下去。' },
     { if: 'flag.t_wall', speaker: '巡墙的老兵', text: '这是我弟弟。这张是我亲手挂上去的。他们告诉我，是头野猪。' },
   ],
-  first: ['date 1564年1月2日', 'codex silblaidd', 'companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall'],
+  first: ['date 1564年1月2日', 'codex silblaidd'],
   choices: [
-    { text: '给妮姬三十金冠，买她放下梯子', if: '!flag.t_wall', cost: { gold: 30 }, effects: ['flag t_wall'], once: true, result: [
+    { text: '给妮姬三十金冠，买她放下梯子', if: '!flag.t_wall', cost: { gold: 30 }, effects: ['companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall', 'flag t_wall'], once: true, result: [
       '她挑出一枚咬了咬，又咬了咬第二枚，把梯子放了下来。',
       { speaker: '妮姬', text: '三十买你上去，一分也不找。下来的时候跟我说说你看见什么。' },
       '你爬到一半，发现她跟在后面，嘴里还叼着个苹果。',
@@ -994,12 +1005,12 @@ a1_08: {
         '你踩着皮和皮之间的木桩往上爬，指头抠进石头缝里，一点声响也没有。',
         '你翻过垛口，妮姬已经坐在上面了，苹果啃得只剩一个核。',
         { speaker: '妮姬', text: '我从里面走的楼梯。你们这些人，怎么就没有一个肯问问有没有楼梯？' },
-      ], effects: ['flag t_wall'] },
+      ], effects: ['companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall', 'flag t_wall'] },
       fail: { text: [
         '你爬到两人高，抓住的那块石头松了。你整个人栽进了妮姬的苹果筐里。',
         '她笑得从箱子上滚了下来，捂着肚子把梯子推给你。',
         { speaker: '妮姬', text: '上去上去，一筐苹果，算你十二个铜板。三年了，第一次有人让我笑成这样。' },
-      ], effects: ['damage 1d4', 'flag t_wall'] },
+      ], effects: ['companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall', 'damage 1d4', 'flag t_wall'] },
       once: true,
     },
     {
@@ -1011,19 +1022,19 @@ a1_08: {
         { speaker: '妮姬', text: '没有。我怕看见认识的。' },
         '她把梯子放下来，跟在你后面往上爬，一只手一直拽着你的衣角。',
         { if: 'flag.own_hunters', text: '你那两个赏金客在墙根吵起了架，把过路的老兵全引了过去。' },
-      ], effects: ['flag t_wall'] },
+      ], effects: ['companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall', 'flag t_wall'] },
       fail: { text: [
         { speaker: '妮姬', text: '嘴碎钱，十金冠。' },
         '她伸手来收钱，手是抖的，一枚金币掉在地上滚出去老远，她也没有去捡。',
         { speaker: '妮姬', text: '梯子在那里。我跟你上去。你走前面，我不敢走前面。' },
-      ], effects: ['gold -10', 'flag t_wall'] },
+      ], effects: ['companion +nikki', 'quest q_nikki start', 'flag know_hides', 'codex hide_wall', 'gold -10', 'flag t_wall'] },
       once: true,
     },
     { text: '把刀递给老兵：三百只手，天亮以前全刮出来', if: 'flag.t_wall', effects: ['damage 1d4', 'world trust +1', 'flag t_scraped'], goto: 'a1_09', result: [
       '他接过刀，先刮他弟弟的，刮得很轻，怕弄疼了。妮姬骂你们疯了，骂完搬来第三把刀，从另一头往中间刮。',
       '刮到一半，老兵去把换岗的两个弟兄也叫了上来。他们拿灯一只一只照过去，一个照着照着，坐在了地上。',
-      '天亮，上工的人走到墙下，抬起头，三百只红手一只也没盖着。官府中午又糊上了焦油。老兵没有回营房，他说国葬那天他要站到前排去。',
-      '最后一只刚刮完，瓦丽拉在墙下喊你。',
+      '天亮以前，全刮完了。等上工的人走到墙下，一抬头，就会看见三百只红手，一只也没盖着。老兵不回营房了，他说国葬那天他要站到前排去。',
+      '天还黑着，瓦丽拉在墙下喊你。',
       { speaker: '瓦丽拉', text: '快回来！莎妮亚来了！她站在门口，端着一碗汤，不肯走，也不肯让我看她的脸！' },
     ] },
     { text: '剪下一块带红手印的皮揣进怀里：这是官府的把柄', if: 'flag.t_wall', effects: ['rep crown -1', 'flag hide_proof'], goto: 'a1_09', result: [
@@ -1034,7 +1045,7 @@ a1_08: {
       { speaker: '瓦丽拉', text: '快回来！莎妮亚来了！她站在门口，端着一碗汤，不肯走，也不肯让我看她的脸！' },
     ] },
     { text: '把老柯尔的皮取下来，背出城埋了', if: 'flag.t_wall', effects: ['rep kwineh +1', 'flag t_kol_buried'], goto: 'a1_09', result: [
-      '他比活着的时候轻多了。你给他堆了个土包，把欠他的铜板压在上面。',
+      '他比活着的时候轻多了。你给他堆了个土包，{?origin == \'craft\':把欠他的七个铜板|把一个铜板}压在上面。',
       '老兵背着他弟弟跟在你后面，在旁边又堆了一个。两个土包挨在一起。',
       '妮姬跟了一路，到坟前才开口。她说墙上空了两块，明天有人问起来，她就说是风。',
       '你们往回走，瓦丽拉迎着你们跑过来，鞋都跑掉了一只。',
@@ -1128,7 +1139,8 @@ a1_09: {
         { speaker: '瓦丽拉', text: '还剩{?world.rings >= 9:九|八}圈。下次想讨誓以前，先想好，你舍得让谁变。' },
       ], effects: ['flag shaniya_forest'], goto: 'a1_10' },
       fail: { text: [
-        '灯笼照到了她的脸。巡夜的拔出刀，你扑上去，替她挨了一下。',
+        { if: 'is.god', text: '灯笼照到了她的脸。巡夜的拔出刀，你扑上去，替她挨了一下，刀在你背上折成了两截。' },
+        { if: '!is.god', text: '灯笼照到了她的脸。巡夜的拔出刀，你扑上去，替她挨了一下。' },
         '她吼了一声，全城的狗都不叫了。巡夜的扔了灯笼就跑。她蹲下来，拿围裙按住你的伤口，按了一会，转身跑进了林子。',
         '围裙留给你了。天亮的时候，瓦丽拉拿它给你包扎，用炭笔在你胳膊上画了一道。',
         { speaker: '瓦丽拉', text: '还剩{?world.rings >= 9:九|八}圈。下次想讨誓以前，先想好，你舍得让谁变。' },
@@ -1141,11 +1153,14 @@ a1_09: {
       '瓦丽拉用炭笔在你胳膊上狠狠画了一道。',
       { speaker: '瓦丽拉', text: '还剩{?world.rings >= 9:九|八}圈。下次想讨誓以前，先想好，你舍得让谁变。' },
     ] },
-    { text: '背她回家，告诉她丈夫：是我害的', if: 'flag.t_soup', effects: ['flag shaniya_forest', 'world trust +1', 'damage 1d6'], goto: 'a1_10', result: [
-      '她丈夫听你说完，抡起板凳砸在你背上。板凳断了，他又换了一张。',
+    { text: '背她回家，告诉她丈夫：是我害的', if: 'flag.t_soup', effects: ['flag told_shaniya_man', 'flag shaniya_forest', 'world trust +1', 'damage 1d6'], goto: 'a1_10', result: [
+      { if: 'is.god', text: '她丈夫听你说完，抡起板凳砸在你背上。板凳断了，他又换了一张，又断了。你站着让他砸。' },
+      { if: '!is.god', text: '她丈夫听你说完，抡起板凳砸在你背上。板凳断了，他又换了一张。' },
       '砸完，他抱着她哭，哭着哭着去箱子里找了件干净衣裳给她披上。天亮前，他自己赶车把她送出了城，车上带着她的枕头。',
-      '街坊全站在门口，看着你一瘸一拐地走过去。有人递了你一碗水。',
-      '瓦丽拉给你后背上药，用炭笔在你胳膊上画了一道。',
+      { if: 'is.god', text: '街坊全站在门口，看着你一个人走过去。有人递了你一碗水。' },
+      { if: '!is.god', text: '街坊全站在门口，看着你一瘸一拐地走过去。有人递了你一碗水。' },
+      { if: 'is.god', text: '瓦丽拉把你头发里的木头碴子一根一根摘出来，用炭笔在你胳膊上画了一道。' },
+      { if: '!is.god', text: '瓦丽拉给你后背上药，用炭笔在你胳膊上画了一道。' },
       { speaker: '瓦丽拉', text: '还剩{?world.rings >= 9:九|八}圈。下次想讨誓以前，先想好，你舍得让谁变。' },
     ] },
     { text: '照她求的做：趁她还认得你，你动手送她走', if: 'flag.t_soup', effects: ['flag shaniya_dead'], goto: 'a1_10', result: [
@@ -1167,7 +1182,7 @@ a1_10: {
     '哈兹格绑在高台的柱子上，从头到脚浇透了灯油。这个绿皮舵手找了妹妹十五年，今天在布道会上看见她穿着白袍子站在先知旁边，冲上台就抱。碰了圣女的人要当场烧死，这是达瓦尔定的规矩。',
     { speaker: '达瓦尔', text: '女神说，圣女没有哥哥！你点了火，你还是圣女。你不点，就跟他一起烧！' },
     '台下跪着一万个信徒，一起喊：点！你的右手烫得钻心。',
-    '三天前，达瓦尔按着你的手对皇帝发过誓，不说一句假神谕。他一撒谎，你就疼。今天他在台上说了十二句，你手心里起了十二个水泡。',
+    '三天前，达瓦尔按着你的手对皇帝发过誓，不说一句假神谕。他一撒谎，你就疼。今天他在台上说了十二句，{?is.god:你手心里就疼了十二下|你手心里起了十二个水泡}。',
     { if: 'is.god', text: '他往台下扫了一眼，看见了你，涂着金粉的脚趾头一下子缩了起来。他天天替神说话，今天有一位真的站在下面听。' },
     { if: "class in ['cleric','paladin'] || bg == 'acolyte'", text: '他念的经文接错了三处，一万个人里只有你听得出来。' },
     { if: 'is.greenskin', text: '两个信徒转过身来盯着你。一个绿皮绑在台上，台下还站着一个。' },
@@ -1186,7 +1201,7 @@ a1_10: {
   ],
   first: ['codex dahvar_faith', 'quest q_gurzan stage 3', 'codex dahvar', 'codex maru'],
   choices: [
-    { text: '念出他的原话：我不说一句假神谕（红纹少一圈，又会有一个人变）', effects: ['flag called_dah', { if: 'world.rings > 2', then: ['world rings -1'] }], goto: 'a1_11', result: [
+    { text: '念出他的原话：我不说一句假神谕（红纹少一圈，又会有一个人变）', effects: ['flag dah_unmasked', 'flag called_dah', { if: 'world.rings > 2', then: ['world rings -1'] }], goto: 'a1_11', result: [
       { speaker: '你', text: '我不说一句假神谕！达瓦尔，这是你发的誓！' },
       '火把已经离了玛茹的手。达瓦尔张嘴要喊，先掉出来一颗牙，在台上滚了两圈。',
       '圣女没有哥哥，是他编的。人要是照这句话烧死了，他的牙就再也停不下来。他扑过去，光着两只手，从半空里捞住了火把，抱在怀里拿袍子往死里捂。',
@@ -1221,7 +1236,7 @@ a1_10: {
         { speaker: '玛茹', text: '有一句是真的，就够了。我不走。……哥，你走吧。' },
         '她叫了他一声哥。哈兹格让你拖着走出人群，满脸又是油又是鼻涕，一路都在跟人说：“你听见没有？她叫我了。”',
         '凯德站在路口等你，手里拎着一件干净衣服：“换上。天亮，国葬。”',
-      ], goto: 'a1_11' },
+      ], effects: ['flag maru_called_ge'], goto: 'a1_11' },
       fail: {
         text: [
           '一万个人一起回过头来。玛茹吓得一哆嗦，把火把又攥住了，达瓦尔的手指头却指向了你。',
@@ -1241,7 +1256,7 @@ a1_10: {
             { speaker: '玛茹', text: '够了！那是我哥！' },
             '两个信徒张着嘴，不知道该听先知的，还是该听圣女的。',
           ] }],
-          win: { effects: ['rep zeal -2'], goto: 'a1_11', text: [
+          win: { effects: ['flag maru_guarded', 'rep zeal -2'], goto: 'a1_11', text: [
             '一个信徒坐在地上哭，另一个掉进了河里，火把灭了。哈兹格连着半截柱子从台上滚下来，拽着你就跑。',
             '他跑出去很远还在回头。玛茹一个人站在台上，张着两只胳膊，挡在一万个信徒前面。',
             '凯德站在路口等你，手里拎着一件干净衣服：“换上。天亮，国葬。”',
@@ -1265,20 +1280,20 @@ a1_10: {
         '她捂住嘴，又哭又笑，然后伸手把木板悄悄盖了回去。她一个人也没有喊。',
         '三个奎内赫人钻进芦苇，最后一个回过头，用生硬的精灵话喊：“记住你了！”',
         '你拖着哈兹格走出人群。凯德站在路口等你，手里拎着一件干净衣服：“换上。天亮，国葬。”',
-      ], effects: ['rep kwineh +1'], goto: 'a1_11' },
+      ], effects: ['flag maru_saw_alive', 'flag kwineh_freed', 'rep kwineh +1'], goto: 'a1_11' },
       fail: { text: [
         '你开了锁，三个人跑了，你没跑掉。贴身祭司拧着你的胳膊，把你推到台上。达瓦尔看见你的红手，脸色变了，抢过玛茹手里的火把扔进水桶，拽着你就进了帐篷，让所有人都出去。',
         { speaker: '达瓦尔', text: '你也听见过？她后来还跟你说了什么？我等了二十年，她再也没理过我。' },
         '他声音小得像蚊子，抓着你的手哭了。你说，先放了哈兹格，以后再告诉你。他当场就放了人。',
         '你出来的时候，玛茹正拿自己的白袍子给哈兹格擦脸上的油。她看见你，一把将袍子拽了回去，转身就走。',
         '你拖着哈兹格走出人群。凯德站在路口等你，手里拎着一件干净衣服：“换上。天亮，国葬。”',
-      ], effects: ['flag dah_owes', 'rep kwineh +1'], goto: 'a1_11' },
+      ], effects: ['flag dah_owes', 'flag kwineh_freed', 'rep kwineh +1'], goto: 'a1_11' },
     },
     {
       text: '在台下对玛茹说：松手吧，烧不着他',
       if: 'is.god',
       tag: '神',
-      effects: ['flag dah_owes', 'rep zeal +3', 'world trust +1'],
+      effects: ['flag dah_owes', 'flag gurzan_fireproof', 'rep zeal +3', 'world trust +1'],
       goto: 'a1_11',
       result: [
         '隔着一万个人，她听见了，像你就站在她耳朵旁边。火把落了下去。',
@@ -1325,7 +1340,7 @@ a1_11: {
     { if: 'flag.t_word && flag.told_hall', text: '他凑到你耳边，声音很和气：“上次你在大殿上说手烧过了，今天它怎么不烧了？”' },
     { if: 'flag.t_word && flag.got_door', text: '你掏出从马车上掰下来的那半片车门，把爪痕举给前排的人看。前排的人都去看凯德。' },
     { if: 'flag.t_word && flag.got_door', speaker: '凯德', text: '是皇帝的车门。别的我不告诉你。' },
-    { if: "flag.t_word && origin == 'chain'", text: '人群里有个庄园的老奴隶，他认得你，嘴唇动了动，没有喊出你的真名。' },
+    { if: "flag.t_word && origin == 'chain'", text: '人群里有个庄园的老奴隶，他认得你，{?flag.chain_notice:小声喊了你的真名。他旁边的人听见了，也跟着小声喊了一遍|嘴唇动了动，没有喊出你的真名}。' },
     { if: 'flag.t_word && is.god', text: '你右手上的红纹在太阳下面动了一下。离你最近的一圈人慢慢跪了下去，自己也说不清为什么。' },
     { if: 'flag.t_word', text: '两万人都在看你。卡拉桑杜尔的手搂在你肩膀上，越搂越紧：“厨房今晚给你做了断头饭，西克雷奥催我好几遍了。活的证手我有用，死的没用。笑一笑，孩子。笑得好，饭就只是饭。”' },
   ],
@@ -1334,13 +1349,13 @@ a1_11: {
     {
       text: '当众抓住她：别人都说“没有碰”，你也照着说一遍！',
       if: '!flag.t_word',
-      effects: ['flag t_word', 'flag t_pressed', 'rep hero -1', 'damage 1d4'],
+      effects: ['flag accused_lith', 'flag t_word', 'flag t_pressed', 'rep hero -1', 'damage 1d4'],
       once: true,
       result: [
         '帽子还没有落地，全场就静了。',
         '莉希尔没有生气。她解下佩剑，把剑柄塞进你手里，当着两万人跪了下来，低下头，露出后脖颈。',
         { speaker: '莉希尔', text: '孩子，你信不过我，就砍。我不躲。' },
-        '第一块石头打在你的眉骨上。全城的孩子都会背她的故事，两万人红着眼往台上涌，喊的全是你。',
+        '第一块石头打在你的眉骨上{?is.god:，碎成了两半|}。全城的孩子都会背她的故事，两万人红着眼往台上涌，喊的全是你。',
         { text: '她站起来，拿自己的背替你挡石头。', cls: 'blow' },
         '她越挡，大家哭得越响，骂你骂得越狠。人堆里只有凯德没有扔。他弯腰捡起一块石头，看了看，揣进了怀里。',
         '石头停了你才想起来，那一句“我没有碰皇帝”，她到底也没有说。',
@@ -1349,7 +1364,7 @@ a1_11: {
     {
       text: '冲着全城大喊：她说的是真话！',
       if: '!flag.t_word',
-      effects: ['flag t_word', 'rep hero +1', 'rep crown +1'],
+      effects: ['flag vouched_lith', 'flag t_word', 'rep hero +1', 'rep crown +1'],
       once: true,
       result: [
         '两万人把莉希尔抬了起来，也把你抬了起来。你坐在一个铁匠的肩膀上，手里被人塞满了糖饼和纸花。',
@@ -1363,13 +1378,13 @@ a1_11: {
     {
       text: '反手扣住她的手套，小声问：你为什么换了词？',
       if: '!flag.t_word',
-      effects: ['flag t_word', 'damage 1d4'],
+      effects: ['flag asked_lith', 'flag t_word', 'damage 1d4'],
       once: true,
       result: [
         '寒气顺着手套窜上来，把你的手指跟她的冻在了一起。外面看着，你们两个像在亲亲热热地拉手。',
         { speaker: '莉希尔', text: '你耳朵真好。你要是喊出来，那个军需官今晚就得杀你。我不想你死。' },
         { speaker: '你', text: '那就是你干的？' },
-        '她看着你，眼圈红了。她没有说是，也没有说不是。然后她笑着朝全场挥手，把手抽了回去，连着你指头上的一层皮。',
+        '她看着你，眼圈红了。她没有说是，也没有说不是。然后她笑着朝全场挥手，把手抽了回去{?is.god:，冰碴子落了你一手|，连着你指头上的一层皮}。',
         '她没有骗你。你扭头一看，卡拉桑杜尔正站在台边，跟一个拎斧子的人说话，说着说着，朝你和气地点了点头。',
       ],
     },
@@ -1409,7 +1424,7 @@ a1_11: {
         '他隔着大门夸你扫得干净，顺手把锁落在了外面。',
       ], effects: ['gold +20'], goto: 'a1_12' },
     },
-    { text: '一脚踹翻皇帝的棺材：里面装的是石头，你们自己看！', if: 'flag.t_word', effects: ['rep crown -1', 'rep blade +1'], goto: 'a1_12', result: [
+    { text: '一脚踹翻皇帝的棺材：里面装的是石头，你们自己看！', if: 'flag.t_word', effects: ['flag kicked_coffin', 'rep crown -1', 'rep blade +1'], goto: 'a1_12', result: [
       '棺材盖翻下来，石头滚了一地，有一块滚到西克雷奥将军脚边，他一脚踢开了。',
       '全场鸦雀无声。你以为你赢了。卡拉桑杜尔红着眼睛走上来。',
       { speaker: '卡拉桑杜尔', text: '陛下的遗体惨得没法看，是我让人换的。我本来想一个人背着这件事。' },

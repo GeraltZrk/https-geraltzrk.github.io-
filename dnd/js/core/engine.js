@@ -6,6 +6,22 @@ import { makeGetter, partySheets, serialise, migrate, divineTitle } from './stat
 import * as Combat from './combat.js';
 
 const HISTORY_MAX = 25;
+const READ_SCENES = 12;   // for so many scenes the save remembers which paragraphs the player has read
+
+/** A short fingerprint of a paragraph, for the list of what has been read. */
+function mark(p) {
+  let n = 2166136261;
+  for (const c of `${p.speaker || ''}|${p.text}`) n = Math.imul(n ^ c.codePointAt(0), 16777619);
+  return (n >>> 0).toString(36);
+}
+
+/** Does a text speak of a codex entry? Half of the title in one piece is enough: 受慑者卡斯坦五十三世 is meant by 卡斯坦五十三世. */
+const speaksOf = (text, title) => {
+  const t = title.replace(/（.*?）/g, '');
+  const need = Math.min(t.length, Math.max(2, Math.ceil(t.length / 2)));
+  for (let i = 0; i + need <= t.length; i++) if (text.includes(t.slice(i, i + need))) return true;
+  return false;
+};
 
 export class Engine {
   constructor(db, scenario, state) {
@@ -35,16 +51,19 @@ export class Engine {
     const race = this.db.races[pc.race];
     const cls = this.db.classes[pc.cls];
     const origin = (this.scenario.origins || []).find((o) => o.id === st.origin);
-    return String(text)
-      .replace(/\{\?([^:{}]+):([^|{}]*)(?:\|([^{}]*))?\}/g, (m, cond, a, b) => (this.test(cond.trim()) ? a : (b || '')))
+    const own = (s) => () => String(s).replace(/[{}|]/g, '');   // names are typed in by the player
+    let s = String(text)
       .replace(/\{m:([^|{}]*)\|f:([^{}]*)\}/g, (m, a, b) => (pc.gender === 'f' ? b : a))
-      .replace(/\{pc\}/g, pc.name)
-      .replace(/\{god\}/g, divineTitle(st))
+      .replace(/\{pc\}/g, own(pc.name))
+      .replace(/\{god\}/g, own(divineTitle(st)))
       .replace(/\{ta\}/g, pc.gender === 'f' ? '她' : '他')
-      .replace(/\{race\}/g, race ? race.name : pc.race)
-      .replace(/\{cls\}/g, cls ? cls.name : pc.cls)
-      .replace(/\{origin\}/g, origin ? origin.name : '')
-      .replace(/\{nation\}/g, origin ? (origin.nationName || origin.name) : '');
+      .replace(/\{race\}/g, own(race ? race.name : pc.race))
+      .replace(/\{cls\}/g, own(cls ? cls.name : pc.cls))
+      .replace(/\{origin\}/g, own(origin ? origin.name : ''))
+      .replace(/\{nation\}/g, own(origin ? (origin.nationName || origin.name) : ''));
+    // conditions from the inside out: they may hold a name, a pronoun or another condition
+    for (let was = ''; s !== was && s.includes('{?');) { was = s; s = s.replace(/\{\?([^:{}]+):([^|{}]*)(?:\|([^{}]*))?\}/g, (m, cond, a, b) => (this.test(cond.trim()) ? a : (b || ''))); }
+    return s;
   }
 
   paragraphs(list) {
@@ -66,7 +85,7 @@ export class Engine {
     const sc = this.scene(id);
     st.scene = id;
     st.phase = 'scene';
-    st.pending = null;
+    st.pending = opts.answer || null;   // an option may lead back into its own scene: its answer opens the page
     const firstVisit = !st.visited[id];
     st.visited[id] = (st.visited[id] || 0) + 1;
     st.stats.scenes += 1;
@@ -126,7 +145,17 @@ export class Engine {
     return out;
   }
 
+  /** What stands on the page now. It announces only the codex entries it speaks of, the others are filed without a word. */
   view() {
+    const v = this.page();
+    if (v.notes && v.notes.some((n) => n.kind === 'codex' && n.title)) {
+      const said = [...(v.paragraphs || []), ...(v.earlier || []), ...((v.answer && v.answer.paragraphs) || [])].map((p) => `${p.speaker || ''} ${p.text}`).concat(v.title || '', (v.choices || []).map((c) => c.text)).join(' ');
+      v.notes = v.notes.filter((n) => n.kind !== 'codex' || !n.title || speaksOf(said, n.title));
+    }
+    return v;
+  }
+
+  page() {
     const st = this.state;
     if (st.phase === 'combat' && st.combat) return { type: 'combat', combat: st.combat };
     const sc = this.scene();
@@ -142,12 +171,32 @@ export class Engine {
     }
     const choices = [];
     (sc.choices || []).forEach((ch, i) => { const c = this.choiceState(sc, ch, i); if (c) choices.push(c); });
-    const v = Object.assign(base, { type: 'scene', paragraphs: this.paragraphs(sc.text), choices });
+    // Whoever stays in a scene or comes back to it soon reads only what is new. The rest is folded away in `earlier`.
+    const known = new Set((st.read || {})[sc.id] || []);
+    const all = this.paragraphs(sc.text);
+    const earlier = all.filter((p) => known.has(mark(p)));
+    const paragraphs = all.filter((p) => !known.has(mark(p)));
+    if (earlier.length && !paragraphs.length && !st.pending) paragraphs.push(earlier.pop());   // nothing new at all: the last line says where we are
+    const v = Object.assign(base, { type: 'scene', paragraphs, choices });
+    if (earlier.length) v.earlier = earlier;
+    if (st.pending) v.answer = { roll: st.pending.roll || null, paragraphs: st.pending.paragraphs || [], outcome: st.pending.outcome || null };
     if (sc.shop && (sc.shop.if === undefined || this.test(sc.shop.if))) v.shop = this.shopView(sc.shop);
     if (sc.combat) v.fight = { label: sc.combat.label || '战斗！' };
     else if (!choices.length && sc.next) v.next = true;
     else if (!choices.length) v.deadEnd = true;
     return v;
+  }
+
+  /** The player acts on the page he has in front of him, so he has read its paragraphs. */
+  markRead(sc) {
+    const st = this.state;
+    const read = st.read || (st.read = {});
+    const marks = new Set(read[sc.id] || []);
+    for (const p of this.paragraphs(sc.text)) marks.add(mark(p));
+    delete read[sc.id];
+    read[sc.id] = [...marks];   // the latest scene comes last
+    const ids = Object.keys(read);
+    for (const id of ids.slice(0, Math.max(0, ids.length - READ_SCENES))) delete read[id];
   }
 
   // ---- shops ------------------------------------------------------------
@@ -288,6 +337,8 @@ export class Engine {
     const cs = this.choiceState(sc, ch, i);
     if (!cs || cs.disabled) return this.view();
     this.snapshot();
+    this.markRead(sc);
+    st.pending = null;
     st.picked[cs.key] = (st.picked[cs.key] || 0) + 1;
     st.log.push({ t: 'choice', text: cs.text, scene: sc.id, date: st.date });
     if (st.log.length > 300) st.log.shift();
@@ -312,8 +363,18 @@ export class Engine {
     const outText = ch.check ? branch.text : ch.result;
     const paragraphs = this.paragraphs(outText ? (Array.isArray(outText) ? outText : [outText]) : []);
     if (roll || paragraphs.length) {
+      const answer = { roll, paragraphs, goto, combat, outcome: roll ? (roll.success ? 'ok' : 'fail') : null };
+      if (!combat && !st.pendingEnding && (!goto || goto === sc.id)) {   // we stay here: the answer and the options that are left share one page
+        answer.goto = null;
+        if (goto) return this.enter(goto, { notes, answer });
+        st.phase = 'scene';
+        st.pending = answer;
+        st.notes = notes;
+        this.emit('result', { stay: true });
+        return this.view();
+      }
       st.phase = 'result';
-      st.pending = { roll, paragraphs, goto, combat, outcome: roll ? (roll.success ? 'ok' : 'fail') : null };
+      st.pending = answer;
       st.notes = notes;
       this.emit('result', {});
       return this.view();
@@ -331,8 +392,9 @@ export class Engine {
     }
     if (st.phase === 'scene') {
       const sc = this.scene();
-      if (sc.combat) { this.snapshot(); return this.beginCombat(sc.combat); }
-      if (sc.next) { this.snapshot(); return this.enter(sc.next); }
+      if (sc.combat || sc.next) { this.snapshot(); this.markRead(sc); st.pending = null; }
+      if (sc.combat) return this.beginCombat(sc.combat);
+      if (sc.next) return this.enter(sc.next);
     }
     return this.view();
   }

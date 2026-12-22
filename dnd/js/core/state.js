@@ -322,6 +322,7 @@ export function migrate(state) {
   state.history = state.history || [];
   state.picked = state.picked || {};
   state.visited = state.visited || {};
+  state.read = state.read || {};
   state.stats = Object.assign({ rolls: 0, nat20: 0, nat1: 0, kills: 0, fights: 0, checksPassed: 0, checksFailed: 0, startedAt: 0, scenes: 0 }, state.stats || {});
   state.v = SAVE_VERSION;
   return state;

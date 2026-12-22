@@ -183,7 +183,7 @@ const FIRST_IN = [
   { if: 'flag.d_city', text: '一个小女孩拽着她爹的手往里拖：“快走呀，是发面包的那个！”她爹说里面有火。她说：“那{ta}怎么在里面呀？”' },
   { if: 'flag.d_freed_cell', text: '后面响起一首下流的工会歌。你从牢里放出来的那帮工人，胳膊挽着胳膊唱着进来了，一个音也没唱准。' },
   { if: 'flag.line7_owe', text: '七号线来了一家老小。歇工那天，你替他们家的机器垫过一枚铜板的租金。当爹的把一枚铜板塞进你手里：“不欠了。走，里面还有我丈母娘。”' },
-  { if: 'flag.d_vote', text: '苦橡镇来了一船人，是举着手进来的。几个月前他们举手放你们过了渡口，今天一路举到火跟前，胳膊酸了也没放下。' },
+  { if: 'flag.d_vote', text: '苦橡镇来了一船人，是举着手进来的。{?flag.d_07hostage:几个月前你把他们镇长拎上船挡枪，镇长今天走在第一个，说这次用不着你拎。|几个月前他们举手放你们过了渡口，今天一路举到火跟前，胳膊酸了也没放下。}' },
   { if: 'flag.kol_alive', text: '你的老战友科尔把枪插进门外的土里，空着两只手走进来：“这次没人下口令。我自己来的。”' },
   { if: 'flag.co_ugo_free', text: '乌戈领着三百个崖下兽人走了进来，把地面踩得直响。码头上那把锁是你给他砸的。“你没喊我。”他说，“我耳朵好。”' },
   { if: '!flag.w_fire && !flag.d_city && !flag.d_freed_cell && !flag.line7_owe && !flag.d_vote && !flag.kol_alive && !flag.co_ugo_free', text: '进来的是波佩，围裙都没摘。“面包房今天没开门。”他说，“闲着也是闲着。”' },
@@ -243,6 +243,12 @@ const SIL_NAMES_BIT = [
   SIL_END,
 ];
 
+// 四种说法都一样：西尔卡拉斯认出了妹妹，丢了枪。
+const SIL_KNOWS = ['flag sil_told', 'flag sil_broken', 'quest q_silcalas done'];
+
+// 愿喊出口才算数：眼泪停了，锁开了，账清了。
+const WISHED = ['world tears =10', 'world chains -3', 'quest q_debt done', 'quest q_kin done'];
+
 // 三种愿都接这一段：帽子掉了，子弹化了，人回来了。
 const WE_ARE_BACK = [
   `两千顶帽子一齐掉在地上。${KIN_T}从第三圈里走出来，站到你左边。十年前你喊的时候，${KIN_P}站的也是这里。`,
@@ -299,7 +305,7 @@ const PRIVATE_DONE = [
 // 神线：掰下来的那一小块
 const WISH_PIECE = [
   { if: 'flag.gd_from_a3 || flag.gd_from_f', text: '你朝他身后的皇宫吹了一口气。火灭了，两千顶帽子一齐掉在地上，机器们揉着眼睛走了出来。' },
-  '你把十年前那个愿从嗓子里拿了出来。它只有一颗核桃大，捏在手里直跳。',
+  '你把十年前那个愿从嗓子里拿了出来。它只有一颗核桃大，捏在手里直跳，扎得你手心生疼。刀枪和火都伤不了你，能叫你疼的只有愿。',
   '你掰下来一小块，递出去。手里剩下的那个，还是核桃那么大。',
 ];
 const ROSA_SIXTEEN = [
@@ -338,7 +344,7 @@ const KING_SLIP = [
 
 const LOCK_BREAD = [
   '洛伦特的一位大臣当场就把愿用掉了，治打鼾。西尔卡拉斯也领到了一个，捏在蓝手里看着罗莎，没有舍得许。',
-  '天黑以后，面包也到了海那边。隔着三千里，你听见一个孩子咬了一口，说：“我要这把锁开。”',
+  '{?flag.gd_from_f:快到半夜了|天黑以后}，面包也到了海那边。隔着三千里，你听见一个孩子咬了一口，说：“我要这把锁开。”',
 ];
 const NOON = [
   '老太太把面包掰开，对着里面那点亮光，这次一口气说完了。',
@@ -363,10 +369,10 @@ export const SCENES = {
     first: ['quest q_silcalas stage 2'],
     text: [
       '西门开了，火烤得第一排的人往后退了三步，门口只剩下你。',
-      '门里是老皇宫的大殿，西尔卡拉斯点的火。两千台机器戴着他缝了黑晶的帽子，一圈一圈站在火沟中间，帽子不许它们动。',
+      '门里是老皇宫的大殿，西尔卡拉斯点的火。{?flag.d_out100:一千九百|两千}台机器戴着他缝了黑晶的帽子，一圈一圈站在火沟中间，帽子不许它们动。',
       { if: '!flag.d_kin_kept', text: `${KIN_T}站在第三圈，也戴着帽子，一动不动。` },
       { if: 'flag.d_kin_kept', text: `${KIN_T}站在第三圈，没有戴帽子，正踮着脚，替旁边的人摘。` },
-      '钟楼上是九点半。十点零七分，火烧到中间，十年前你许的那个愿也到期。没有人付账，里面两千个人全得死，你也得死。',
+      '钟楼上是九点半。十点零七分，火烧到中间，十年前你许的那个愿也到期。没有人付账，里面{?flag.d_out100:一千九百|两千}个人全得死，你也得死。',
       '门外站着六万人。你转过身，朝他们喊。',
       { speaker: '你', text: '这笔账我一个人扛不起！站到火里来，跟我一起喊，账就分到每个人头上，魔法也分到每个人头上！人越多越轻！' },
       '人堆里挤出来一个男人，怀里抱着个小姑娘。他一直挤到你鼻子跟前。',
@@ -388,9 +394,9 @@ export const SCENES = {
         text: '自己第一个走进去，不回头',
         effects: ['damage 1d8'],
         result: [
-          '你一步迈进了火里。头发在你耳边噼噼啪啪地烧了起来。',
+          '你一步迈进了火里。{?is.god:火舌缠上来，烧不着你，只把你的外套下摆烧卷了。|头发在你耳边噼噼啪啪地烧了起来。}',
           '你没有回头，你在心里数。一，二，三。后面没有动静。',
-          '四，五，六。靴底粘在石板上，拔起来的时候少了一层皮。你走到那台机器跟前，拿手把它裤脚上的火拍灭了。',
+          '四，五，六。靴底粘在石板上，一步一扯。你走到那台机器跟前，拿手把它裤脚上的火拍灭了。',
           '七，八。你想，行吧，那就我一个。',
           { text: '九。背后响起了第二个人的脚步。', cls: 'blow' },
           ...FIRST_IN,
@@ -455,12 +461,13 @@ export const SCENES = {
     id: 'rw_d_02',
     title: '每颗子弹都有名字',
     loc: '老皇宫，大殿',
+    date: '1820年泪落月29日',
     art: 'ev_goblin_gunner',
     first: ['flag rw_d_guns'],
     text: [
       // 第一步：挨了一轮枪
       { if: '!flag.rw_02a', text: [
-        '第一轮齐射，什么也没有挡住。前排倒下去三十几个人，后面的墙上全是窟窿。',
+        '第一轮齐射，{?is.god:打在你身上的全弹开了，可是你只有一个人宽。|什么也没有挡住。}前排倒下去三十几个人，后面的墙上全是窟窿。',
         '开枪的是西尔卡拉斯的五千个亲兵，堵死了大殿的门，一人二十发白弹。这种子弹连龙都打得穿，是把机器里的人磨成粉压出来的。',
         '三天前西尔卡拉斯破了产，发不出工钱，这些兵散了伙。今天傍晚他们又回来了，一个不少，一分钱也没有要。',
       ] },
@@ -516,8 +523,8 @@ export const SCENES = {
         effects: ['flag rw_02a', 'damage 2d6'],
         result: [
           '你一步跨到倒下去的人前面，张开了两只胳膊。第二排的枪响了。',
-          '一颗白弹打穿你的肩膀，一颗擦着你的脖子过去。你晃了晃，没有倒，后面一个人也没有伤着。',
-          '打进你肩膀的那颗在肉里嘟囔了一句：“对不住，我不是冲你来的。”',
+          '{?is.god:白弹打在你胸口上，一颗一颗弹回来，掉在你脚边。后面一个人也没有伤着。|一颗白弹打穿你的肩膀，一颗擦着你的脖子过去。你晃了晃，没有倒，后面一个人也没有伤着。}',
+          '{?is.god:滚到你鞋尖上的那颗|打进你肩膀的那颗在肉里}嘟囔了一句：“对不住，我不是冲你来的。”',
           { speaker: '你', text: '没事。你叫什么？' },
           '它说它叫奥蕾，洗衣房的。你把这个名字朝着五千支枪喊了出去。',
         ],
@@ -611,6 +618,7 @@ export const SCENES = {
     id: 'rw_d_03',
     title: '这一次门开着',
     loc: '老皇宫，西门',
+    date: '1820年泪落月29日',
     first: ['flag rw_d_gate'],
     text: [
       // 第一步：喇叭一响，六万人往外挤
@@ -696,7 +704,7 @@ export const SCENES = {
         ok: {
           text: [
             '你把小女孩捞起来，搂在怀里，迎着六万人站住了。',
-            '人从你两边撞过去，撞得你骨头直响。你没有退。撞着撞着，撞过来的人慢了，因为全场只有你一个人没有跑。',
+            '人从你两边撞过去，{?is.god:一个一个弹回去坐在地上。|撞得你骨头直响。}你没有退。撞着撞着，撞过来的人慢了，因为全场只有你一个人没有跑。',
             { speaker: '小女孩', text: '你不怕吗？' },
             { speaker: '你', text: '怕。你抱紧点。' },
             '她抱紧了。从你面前跑过去的一个男人停下来，转过身，跟你并排站住了。',
@@ -746,8 +754,8 @@ export const SCENES = {
         result: [
           '你扑过去，把整条胳膊塞了进去。',
           { if: '!is.god', text: '咔的一声，你的骨头断了。你疼得跪了下去，胳膊还在缝里。' },
-          { if: 'is.god', text: '铁碰到你的胳膊，认出你是谁，吓得直往后缩。你疼得直咧嘴，对它说：“别软。你一软，他就关上了。夹着。”' },
-          '缝没有合上。外面的兵喊着号子又推了一把，你咬破了嘴唇，没有往外抽。',
+          { if: 'is.god', text: '铁碰到你的胳膊，认出你是谁，吓得直往后缩。你对它说：“别软。你一软，他就关上了。夹着。”' },
+          '缝没有合上。外面的兵喊着号子又推了一把，{?is.god:你的胳膊纹丝没动，倒是铁边弯了。|你咬破了嘴唇，没有往外抽。}',
           '布拉从地上爬起来，拿剩下的那只手按住你的后背，把你往缝里顶。',
           { speaker: '布拉', text: '撑着！我欠你一条胳膊！从我那十一个月的饷里扣！' },
         ],
@@ -838,7 +846,7 @@ export const SCENES = {
         result: [
           { speaker: '你', text: '开吧。你打死我，我就卡在这里。这扇门你还是关不上。' },
           '他闭上眼睛，扣了扳机。',
-          '子弹擦着你的脑袋过去，削掉了你半只耳朵。血灌进了你的脖子。你没有动，睁着眼睛看他。',
+          '{?is.god:子弹打在你脑门上，瘪成一块铅饼，掉在了地上。|子弹擦着你的脑袋过去，削掉了你半只耳朵。血灌进了你的脖子。}你没有动，睁着眼睛看他。',
           '有一只手越过你的肩膀，按在了{?flag.rw_01nodoor:大车|门}上。是面包师波佩的手，全是面粉。然后是第二只，第三只，第一百只。你被人挤在中间，脚都离了地。',
           { speaker: '波佩', text: '一，二，推！' },
           { if: '!flag.rw_01nodoor', text: '两扇铁门轰的一声撞回墙上，门轴断成两截，推门的兵飞出去一地。' },
@@ -955,11 +963,11 @@ export const SCENES = {
     id: 'rw_d_04',
     title: '罗莎',
     loc: '老皇宫，大殿',
-    first: ['flag sil_told', 'flag sil_broken', 'quest q_silcalas done'],
+    date: '1820年泪落月29日',
     text: [
       '六万个人一齐闭上了嘴。枪口顶着玻璃罐，罐子裂开了一道缝，别摇在里面拿脚踹。',
       '钟楼上的指针跳了一格，十点零六分。',
-      '愿望都得从她手里过。她死了，今天谁喊什么都不灵，火里的两千个，门里的六万个，还有你，一起烧光。',
+      '愿望都得从她手里过。她死了，今天谁喊什么都不灵，火里的{?flag.d_out100:一千九百|两千}个，门里的六万个，还有你，一起烧光。',
       { speaker: '西尔卡拉斯', text: '谁也不许出声。我等了十年，就等这一分钟。我只喊一个名字，罗莎。' },
       '罗莎是他妹妹，十六岁那年死在这座大殿里。他要拿这里所有人的命，换她一个。为了找她，他还磨掉了一千多台机器，每磨一台，先问一句：你叫什么。',
       { speaker: '别摇', text: '别管我！你们喊呀！喊呀！' },
@@ -976,6 +984,7 @@ export const SCENES = {
     choices: [
       {
         text: '把罗莎领到最前面，把袖子从她手里抽出来',
+        effects: SIL_KNOWS,
         result: [
           '你把她领到第一排，一根手指一根手指，把袖子从她手里抽了出来。',
           { speaker: '你', text: '去吧。他要是敢磨你，这里有六万个人。' },
@@ -989,6 +998,7 @@ export const SCENES = {
       },
       {
         text: '告诉他：罗莎就是三〇九。你问过她叫什么，她没敢答应你',
+        effects: SIL_KNOWS,
         result: [
           { if: 'flag.rosa_promise', text: '你话还没有说完，罗莎先狠狠踩了你一脚。踩完，她把你的袖子攥得更紧了。' },
           { speaker: '西尔卡拉斯', text: '骗子。三〇九我问过。我每一台都问过，全记在本子上。' },
@@ -1017,7 +1027,7 @@ export const SCENES = {
             { text: '枪掉在了石板上。', cls: 'blow' },
             ...SIL_NAMES,
           ],
-          effects: ['rep charter +1'],
+          effects: ['rep charter +1', ...SIL_KNOWS],
           goto: 'rw_d_05',
         },
         fail: {
@@ -1030,13 +1040,14 @@ export const SCENES = {
             '他跪了下去，朝罐子伸出手。比特坐在地上往后一缩，把罐子搂得死紧：“（生气。）不给！”',
             ...SIL_NAMES_BIT,
           ],
-          effects: ['damage 1d8'],
+          effects: ['damage 1d8', ...SIL_KNOWS],
           goto: 'rw_d_05',
         },
       },
       {
         text: '抓住他的枪管：我那天晚上就跟你说过她还活着，你没信',
         if: 'flag.d_sil_warned',
+        effects: SIL_KNOWS,
         result: [
           '你攥住枪管，从玻璃上掰开，按在了自己胸口上。',
           { speaker: '你', text: '那天夜里我就跟你说过，她还活着。你没信。' },
@@ -1055,8 +1066,9 @@ export const SCENES = {
     id: 'rw_d_05',
     title: '十点零七分',
     loc: '老皇宫，大殿',
+    date: '1820年泪落月29日',
     art: 'ev_big_star_in_sky',
-    first: ['flag rw_won', 'flag rw_d_won', 'world tears =10', 'world chains -3', 'quest q_debt done'],
+    first: ['flag rw_won', 'flag rw_d_won'],
     text: [
       '你张开嘴，六万个人跟着你吸了一口气。',
       { if: '!flag.jar_dimmed', speaker: '别摇', text: '等等！' },
@@ -1069,19 +1081,20 @@ export const SCENES = {
       '有人哭着喊：“松手吧！松了手，账就不压你了！”大家是手拉着手站的。松开一个，他那份就压到旁边的人身上。',
       { speaker: '波佩', text: '谁敢松！谁松手，我拿擀面杖敲断谁的手！' },
       '没有一个人松手。亲兵头目拿枪撑着地，另一只手还捧着他妹妹。西尔卡拉斯左边扛着罗莎，右边扛着比特。比特不肯让他扶，咬着牙，给他扶了一根手指头。',
-      '钟响了第三下。你的鼻血滴在地上，火已经烧到了鞋底。',
+      '钟响了第三下。{?is.god:你的膝盖也弯了。刀枪伤不了你，这笔账压得疼你。|你的鼻血滴在地上，}火已经烧到了鞋底。',
       { speaker: '娜尔雯', text: '灯！你们快看灯！' },
       '满城的魔晶灯一盏接一盏亮了，亮到港口，亮到海那边。你一出声，旁边的灯就亮，这个毛病烦了你一年。今天全天下的灯都亮了，每一盏都在替你们传话。',
       '洛伦特有个厨娘，听见厨房的灯里有人在哭。巨魔湾的甘蔗地里，卡尔希尔的渔船上，人人都抬起了头。厨娘把锅放下，凑到灯跟前。',
       { speaker: '灯里的厨娘', text: '喂？你们那边，要不要人搭把手？' },
       { speaker: '别摇', text: '要！要要要！全都算上！快喊！' },
-      { if: 'flag.blue_drunk', text: '这一年你喝过三瓶蓝药止疼，一瓶就是一个人：马夫阿尔多，叠餐巾的贝丝，吹长号的奥斯温。他们三个在你嗓子里一起清了清喉咙，奥斯温先给了个音。' },
+      { if: 'flag.blue_drunk && !flag.d_blue_truth', text: '年初你喝过一瓶蓝药止疼，一瓶就是一个人，那瓶是吹长号的奥斯温。他在你嗓子里清了清喉咙，先给了个音。' },
+      { if: 'flag.blue_drunk && flag.d_blue_truth', text: '这一年你喝过三瓶蓝药止疼，一瓶就是一个人：马夫阿尔多，叠餐巾的贝丝，吹长号的奥斯温。他们三个在你嗓子里一起清了清喉咙，奥斯温先给了个音。' },
     ],
     choices: [
       {
         text: '喊：让我们都活着，账大家一起付！',
         tag: '许愿',
-        effects: ['flag rw_wish1'],
+        effects: ['flag rw_wish1', ...WISHED],
         result: [
           { speaker: '你', text: '让我们都活着，账大家一起付！' },
           { text: '全天下的人，一齐喊了出来。', cls: 'blow' },
@@ -1095,7 +1108,7 @@ export const SCENES = {
       {
         text: '喊：让我们都活着，从此谁也别想收走！',
         tag: '许愿',
-        effects: ['flag rw_wish2'],
+        effects: ['flag rw_wish2', ...WISHED],
         result: [
           { speaker: '你', text: '让我们都活着，从此谁也别想收走！' },
           { text: '全天下的人，一齐喊了出来。', cls: 'blow' },
@@ -1109,7 +1122,7 @@ export const SCENES = {
       {
         text: '喊：让我们都活着，先分给最穷的人！',
         tag: '许愿',
-        effects: ['flag rw_wish3'],
+        effects: ['flag rw_wish3', ...WISHED],
         result: [
           { speaker: '你', text: '让我们都活着，先分给最穷的人！' },
           { text: '全天下的人，一齐喊了出来。', cls: 'blow' },
@@ -1127,7 +1140,11 @@ export const SCENES = {
     loc: '安本科斯特，共和国议会',
     date: '1820年泪落月30日',
     art: 'ev_diverse_court',
-    first: ['flag rw_d_free', 'flag kin_awake', 'level 10', 'quest q_kin done', 'item -one_copper'],
+    first: ['flag rw_d_free', 'flag kin_awake', 'level 10'],
+    enter: [
+      { if: 'flag.rw_06b', then: ['loc 旧斗兽场，拍卖台'] },
+      { if: 'flag.rw_06c && origin == \'karshyr\'', then: ['loc 安本科斯特，港口'] },
+    ],
     text: [
       // 第一步：一把锤子，一台机器
       { if: '!flag.rw_06b', text: [
@@ -1137,7 +1154,7 @@ export const SCENES = {
         '要不要废掉这条法，议员一边五十票，就差议长一票。他要拆开一台，亲眼看看。比特自己爬上了桌子。',
       ] },
       { if: '!flag.rw_06b', speaker: '比特', text: '（害怕。）你说看完了会装回去的！（着急。）快点！我漏了！' },
-      { if: '!flag.rw_06b', text: '芯核上砸出来一道缝，光正从缝里往外漏。芭芭拉在磨坊里也挨过这么一锤，漏完就没有了。议长不知道。他是个修钟表的，一辈子拆过的东西，全都装回去了。' },
+      { if: '!flag.rw_06b', text: '芯核上砸出来一道缝，光正从缝里往外漏。芭芭拉在磨坊里也挨过这么一锤，漏完就没有了，{?flag.d_barbara:是你吹了口气才把她叫回来的。|是昨天夜里那一声喊才把她叫回来的，今天没有第二声了。}议长不知道。他是个修钟表的，一辈子拆过的东西，全都装回去了。' },
       { if: '!flag.rw_06b', speaker: '你', text: '装回去！她是人！' },
       { if: '!flag.rw_06b', speaker: '议长', text: '钟也会走，也会响。钟里面有人吗？' },
       { if: '!flag.rw_06b', speaker: '比特', text: '（害怕。）我会说话！我叫比特！' },
@@ -1161,7 +1178,7 @@ export const SCENES = {
       { if: 'flag.rw_06c && origin == \'anbennar\' && !flag.josep_dead', text: '约瑟普站在台阶下面，手心里举着一朵火。元旦那天他下令朝要面包的人开枪，死了十九个，回头说第一枪是你开的。十九家人今天来了十八家，坐在台阶上，手心里都亮着。' },
       { if: 'flag.rw_06c && origin == \'anbennar\' && flag.josep_dead', text: '约瑟普死了，来的是他哥哥雷昂，手心里举着一朵火。元旦那天约瑟普下令开枪，死了十九个，赖在你头上，公报是雷昂签的字。十九家人来了十八家，坐在台阶上，手心里都亮着。' },
       { if: 'flag.rw_06c && origin == \'lorent\'', text: '洛伦特的掌印官维塞坐在台阶上，拿官印砸核桃。就是他骗你给艾莉丝公主的疯病证书当证人，又把你家从族谱上划掉，卖上了拍卖台。他膝盖上摊着纸，上面写着三个字：平反书。' },
-      { if: 'flag.rw_06c && origin == \'concord\'', text: '乌戈来了，他现在是苦橡镇的镇长，扛着一块黑板。他后面跟着你爹约拿。十年前约拿把你和诺拉卖进皇宫，领了两份抚恤金，回头骗你说，是你扔下妹妹跳了船。' },
+      { if: 'flag.rw_06c && origin == \'concord\'', text: '崖下兽人乌戈扛着一块黑板来了，苦橡镇刚选他当镇长。他后面跟着你爹约拿。十年前约拿把你和诺拉卖进皇宫，领了两份抚恤金，回头骗你说，是你扔下妹妹跳了船。' },
       { if: 'flag.rw_06c && origin == \'unowned\'', text: '领班格鲁姆蹲在台阶上，对着自己的手心吹气。全天下人人有火，就他的点不着。他拿粉笔在你脑门上写过“废品”，十年里填了两百张报废单，一张两个金冠。' },
       { if: 'flag.rw_06c && origin == \'karshyr\'', text: '你们没有直接散，全去了港口。殖民官贡萨洛的船正要出港，桅杆上还挂着那面旗：此海归布西拉尔。就是他把你的肩膀烙了字，卖上拍卖台的。码头上一排一百门炮，炮口朝着他。' },
     ],
@@ -1169,7 +1186,7 @@ export const SCENES = {
       {
         text: '推开窗户，朝外面的机器喊：报名字！',
         if: '!flag.rw_06b',
-        effects: ['flag rw_06b', 'rep union +1', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b', 'rep union +1'],
         result: [
           { speaker: '你', text: '报名字！一个一个报！报给他听！' },
           '窗外静了一下，然后一台接一台报了起来。皮普，擦鞋的。汉斯，打铁的。玛歌，梳头的。议长的手停住了。',
@@ -1184,7 +1201,7 @@ export const SCENES = {
       {
         text: '躺到桌子上，挨着比特的空身子：先拆我',
         if: '!flag.rw_06b && !is.god',
-        effects: ['flag rw_06b', 'rep republic +1', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b', 'rep republic +1'],
         result: [
           '你爬上桌子，在比特的空身子旁边躺平了，解开了衣服扣子。桌子很凉。',
           { speaker: '你', text: '先拆我。看看我里面有没有人。' },
@@ -1200,7 +1217,7 @@ export const SCENES = {
       {
         text: '揪住元首雷昂的领子：你说，她是谁！',
         if: '!flag.rw_06b',
-        effects: ['flag rw_06b', 'rep republic +1', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b', 'rep republic +1'],
         result: [
           '雷昂坐在元首的椅子上，从头到尾没有出过一声。十年前他提前三天就知道皇帝要烧人，也没有出过一声。你把他从椅子上揪了起来。',
           { speaker: '你', text: '你又要坐着看？' },
@@ -1217,7 +1234,7 @@ export const SCENES = {
         text: '喊一声：现在表决！同意她是人的，举手！',
         if: "!flag.rw_06b && origin == 'concord'",
         tag: '巨魔湾',
-        effects: ['flag rw_06b', 'rep union +1', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b', 'rep union +1'],
         result: [
           '年初苦橡镇就是这么举着手把你卖掉的。你知道一屋子人举手的时候，都在偷看旁边的人。',
           { speaker: '你', text: '现在表决！闭上眼睛举！谁也别看谁！' },
@@ -1233,7 +1250,7 @@ export const SCENES = {
         text: '扯开衣领，给他看肩膀上烙的“贼”字',
         if: "!flag.rw_06b && origin == 'karshyr'",
         tag: '卡尔希尔',
-        effects: ['flag rw_06b', 'rep south +2', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b', 'rep south +2'],
         result: [
           { speaker: '你', text: '认识这个字吗？我在自己家门口的海里打鱼，烙的。' },
           { speaker: '议长', text: '那是殖民官的事，跟今天的案子没有关系。' },
@@ -1248,7 +1265,7 @@ export const SCENES = {
         text: '不问议长。你问那把锤子：里面有人吗？',
         if: '!flag.rw_06b && is.god',
         tag: '神',
-        effects: ['flag rw_06b', 'loc 旧斗兽场，拍卖台'],
+        effects: ['flag rw_06b'],
         result: [
           { speaker: '你', text: '锤子，你里面有人吗？' },
           { speaker: '锤子', text: '没有。我就是把锤子。她里面有，正吓得直哭，我都听见了。刚才那一下，对不起。' },
@@ -1262,7 +1279,7 @@ export const SCENES = {
       {
         text: '把铜板扔给那一千多颗芯核：你们来买',
         if: 'flag.rw_06b && !flag.rw_06c',
-        effects: ['flag rw_06c', 'rep union +1', { if: 'origin == \'karshyr\'', then: ['loc 安本科斯特，港口'] }],
+        effects: ['flag rw_06c', 'item -one_copper', 'rep union +1'],
         result: [
           '铜板落在芯核堆里，叮叮当当弹了好几下。一千多个人叽叽咕咕商量了一阵，有一颗亮了起来，是奥蕾，从前在宫里洗衣服的老太太。',
           { speaker: '奥蕾', text: '我们买。（陈述。）四十二号，你家的房子还在不在？有几间？' },
@@ -1276,7 +1293,7 @@ export const SCENES = {
       {
         text: '把铜板扔上台：我买。我要他把家门打开',
         if: 'flag.rw_06b && !flag.rw_06c',
-        effects: ['flag rw_06c', 'flag sil_owned', { if: 'origin == \'karshyr\'', then: ['loc 安本科斯特，港口'] }],
+        effects: ['flag rw_06c', 'item -one_copper', 'flag sil_owned'],
         result: [
           '铜板在台板上转了三圈，躺平了。',
           { speaker: '佩尔', text: '成交。四十二号归四十一号。' },
@@ -1290,7 +1307,7 @@ export const SCENES = {
       {
         text: '把铜板给罗莎，让她去举牌',
         if: 'flag.rw_06b && !flag.rw_06c',
-        effects: ['flag rw_06c', { if: 'origin == \'karshyr\'', then: ['loc 安本科斯特，港口'] }],
+        effects: ['flag rw_06c', 'item -one_copper'],
         result: [
           '你把铜板放进罗莎的铁手里。她站起来，把牌子举得比自己还高。',
           { speaker: '罗莎', text: '一枚铜板！四十二号是我哥，我买了！' },
@@ -1418,6 +1435,7 @@ export const SCENES = {
     id: 'rw_d_end',
     title: '我们',
     loc: '铸炉街',
+    date: '1824年泪落月29日',
     enter: ['flag fin_rw_d'],
     text: [
       '1820 年泪落月二十九日以后，魔法没有枯竭。它分到了每一个人手里，一人一小朵，谁也收不走。共和国当月就烧了《机械人财物法》，巨魔湾的奴隶自己打开了锁。六十年后那场机械人大起义从来没有发生，因为这一年冬天，它们已经是人了。',
@@ -1442,7 +1460,7 @@ export const SCENES = {
       { if: 'origin == \'concord\'', text: '诺拉跟你一起吃早饭，桌上摆三副碗筷，你娘来了就是四副。数盘子的时候，她有时候数到四，停一停，又说：“五。他要是来的话。”' },
       { if: 'origin == \'unowned\'', text: '尼诺跟你一起吃早饭，吃完一起去上工。你困得打瞌睡的时候，铆钉还是会多打上一颗。你说你看见了，尼诺说没有的事。' },
       { if: 'origin == \'karshyr\'', text: '苏拉跟你一起吃早饭，坐在炮台上吃，脚悬在海面上。海还是你们的，图上现在也这么写了。她指给你看哪片云能下雨，十次对九次。' },
-      { if: 'flag.love_bura', text: '布拉跟你说话，声音比从前软了一点。她说是着了凉。着了一年了，只在你一个人面前这样。' },
+      { if: 'flag.love_bura', text: '布拉跟你说话，声音比从前软了一点。她说是着了凉。着了四年了，只在你一个人面前这样。' },
       { if: 'flag.love_narwen', text: '娜尔雯把本子上空着的那一页递给你，日期早写好了，叫你写结尾。你写了四个字：没有结尾。她看了一会儿，在下面写：同意。' },
       '你说话的时候，旁边的灯再也不亮了。你有点不习惯，对着灯喊了好几天的早上好。布拉说挺好，晚上总算能睡了。',
       '那年冬天满天都是流星。娜尔雯坐在屋顶上数，数到半夜，把本子合上了：“不数了。上次这么多，也是你喊的。”',
@@ -1456,6 +1474,10 @@ export const SCENES = {
     chapter: '神 · 一人一个愿',
     loc: '西尔卡拉斯的大门口',
     date: '1820年泪落月29日',
+    enter: [
+      { if: 'flag.gd_from_a3', then: ['date 1820年泪落月28日', 'loc 老皇宫，西门外'] },
+      { if: 'flag.gd_from_f', then: ['loc 老皇宫，西门外'] },
+    ],
     art: 'ev_goblin_gunner',
     first: [
       'flag truth2',
@@ -1477,7 +1499,7 @@ export const SCENES = {
       { if: '!flag.gd_01b', text: '“白弹连龙都打得穿。”西尔卡拉斯对他的五千个兵说，“他要是神，就当我请他看个响。开火。”' },
       { if: '!flag.gd_01b && is.god && flag.gd_from_a1', text: '军火商西尔卡拉斯拿机器里的人磨粉，压成子弹卖。他带着货跑了几个月，你一座磨坊一座磨坊地拆，拆到今天，这是最后一座。' },
       { if: '!flag.gd_01b && is.god && flag.gd_from_a2', text: '你带着甘蔗地里的人一路拆他的磨坊，拆到今天，这是最后一座。他把能调来的枪全调来了。' },
-      { if: '!flag.gd_01b && is.god && (flag.gd_from_a3 || flag.gd_from_f)', text: '他的磨坊已经被你拆光了，今天夜里他守在皇宫废墟门口，两千台机器就站在他身后的火里。你让火先等一等，火就等着了。' },
+      { if: '!flag.gd_01b && is.god && (flag.gd_from_a3 || flag.gd_from_f)', text: '他的磨坊已经被你拆光了，今天夜里他守在皇宫废墟门口，{?flag.d_out100:一千九百|两千}台机器就站在他身后的火里。你让火先等一等，火就等着了。' },
       { if: '!flag.gd_01b && is.god', text: '他不信神，他信自己的货。五千条枪，一人二十发，从屋顶一直排到街口。上个月他拿这种子弹打沉过一艘铁甲舰，用了十一颗。你身后跟着一整条街看热闹的，他们没有你这么结实。' },
       { if: '!flag.gd_01b && is.god && !flag.bura_dead', text: '布拉把枪靠在墙上，搬了把椅子，坐下了。' },
       { if: '!flag.gd_01b && is.god', text: '五千条枪一起响了。' },
@@ -1576,6 +1598,8 @@ export const SCENES = {
     id: 'gd_d_02',
     title: '我要他死',
     loc: '西尔卡拉斯的大门口',
+    date: '1820年泪落月29日',
+    enter: [{ if: 'flag.gd_from_a3 || flag.gd_from_f', then: ['loc 老皇宫，西门外'] }],
     art: 'ev_mechanim_awakening',
     first: ['flag gd_d_asked', 'codex c_rosa'],
     text: [
@@ -1602,10 +1626,11 @@ export const SCENES = {
       { if: '!flag.gd_02b', speaker: '比特', text: '（生气。）那我呢？他问我叫什么，我还没说完，他就拉了闸。你准不准？' },
 
       // 第二步：轮到你最亲的那个
-      { if: 'flag.gd_02b', text: '队伍往前走得很快。皇帝的理发师要了两只新手，当场给自己剪了个头。一位议员要了一把舒服的椅子。有一半的机器说不想变回人，这副身子修惯了。' },
-      { if: 'flag.gd_02b && flag.blue_drunk', text: '有三个人是一起来的，手拉着手。这一年你喝过三瓶蓝药止疼，一瓶就是他们当中的一个：马夫阿尔多，叠餐巾的贝丝，吹长号的奥斯温。你当面跟他们说了对不起。' },
+      { if: 'flag.gd_02b', text: '{?flag.gd_from_a3:队伍从半夜排到了天亮。|队伍往前走得很快。}皇帝的理发师要了两只新手，当场给自己剪了个头。一位议员要了一把舒服的椅子。有一半的机器说不想变回人，这副身子修惯了。' },
+      { if: 'flag.gd_02b && flag.blue_drunk && !flag.d_blue_truth', text: '有个人在你面前站了很久。年初你喝过一瓶蓝药止疼，一瓶就是一个人，那瓶是他，吹长号的奥斯温。你当面跟他说了对不起。' },
+      { if: 'flag.gd_02b && flag.blue_drunk && flag.d_blue_truth', text: '有三个人是一起来的，手拉着手。这一年你喝过三瓶蓝药止疼，一瓶就是他们当中的一个：马夫阿尔多，叠餐巾的贝丝，吹长号的奥斯温。你当面跟他们说了对不起。' },
       { if: 'flag.gd_02b && flag.blue_drunk', speaker: '奥斯温', text: '你胃里可真吵。（想了想。）有汤吗？' },
-      { if: 'flag.gd_02b && flag.blue_drunk', text: '他们要了身子，又要了三碗热汤。奥斯温喝完打了个嗝，音很准。' },
+      { if: 'flag.gd_02b && flag.blue_drunk', text: '{?flag.d_blue_truth:他们要了身子，又要了三碗热汤。奥斯温|他要了身子，又要了一碗热汤，}喝完打了个嗝，音很准。' },
       { if: 'flag.gd_02b && race == \'mechanim\'', text: '你也是机器，你也在册子上。你自己走到队伍里站了一会儿，走到最前面，自己给自己发了一个，捏在手里，揣进了口袋。' },
       { if: 'flag.gd_02b', text: `然后轮到了${KIN_T}。${KIN_P}没有伸手。` },
       { if: 'flag.gd_02b && origin == \'anbennar\'', text: '玛尔塔端着一碗汤，碗里的丸子比别人的多一个。' },
@@ -1668,7 +1693,7 @@ export const SCENES = {
       {
         text: '问它要不要身子，它要',
         if: 'flag.gd_02b',
-        effects: ['flag kin_flesh'],
+        effects: ['flag kin_flesh', 'quest q_kin done'],
         result: [
           { if: 'origin == \'anbennar\'', text: '玛尔塔低头看着自己的手。手是暖的，指头上还有当年切菜留下的疤。她端起那碗汤，舀了一个丸子，直接塞进你嘴里：“烫不烫？你张嘴，娘看看牙。”' },
           { if: 'origin == \'lorent\'', text: '埃米尔低头看着自己的手。手是暖的，袖口还是十年前那一对扣子。他抬手就往你左肩上掸，两下，这次有点疼。“长高了。”他说，“肩膀歪了。”' },
@@ -1683,7 +1708,7 @@ export const SCENES = {
       {
         text: '它说这副身子挺好，它要别的',
         if: 'flag.gd_02b',
-        effects: ['flag kin_awake'],
+        effects: ['flag kin_awake', 'quest q_kin done'],
         result: [
           { if: 'origin == \'anbennar\'', text: '玛尔塔说，这副身子不怕烫，挺好。她要一口永远烧得热的锅。锅当场就来了，她揭开盖子闻了闻，先给你盛：“以后谁来都有。你有七个。”' },
           { if: 'origin == \'lorent\'', text: '埃米尔说，这副身子站一天腰不酸，挺好。他要你的左肩永远不沾灰。灵了以后他照样掸了两下，你说已经没有灰了，他说：“我知道。”' },
@@ -1701,6 +1726,7 @@ export const SCENES = {
     id: 'gd_d_03',
     title: '左半边，右半边',
     loc: '铸炉街',
+    date: '1820年泪落月29日',
     text: [
       { if: '!flag.guil_dead', text: '“变回来！”吉列姆喊。“（平静。）别变。”礼拜三说。' },
       { if: 'flag.guil_dead', text: '“变回来！”信纸自己念了出来，是吉列姆的声音。“（平静。）别变。”礼拜三说。' },
@@ -1722,7 +1748,7 @@ export const SCENES = {
     choices: [
       {
         text: '听礼拜三的，捏灭吉列姆那个愿',
-        effects: ['flag gd_d_mid_own', 'approval middlesday +3', 'unflag guil_dead'],
+        effects: ['flag gd_d_mid_own', 'approval middlesday +3', 'unflag guil_dead', 'unflag guil_jailed'],
         result: [
           '你伸出两根手指一捏，吉列姆那个愿灭了。',
           '左半边正要变回去的时候，礼拜三按住了你的手：“（着急。）等一下。”它张开嘴，用阿黛拉的嗓子笑了一声。笑得特别大，隔壁的狗都叫了。',
@@ -1737,7 +1763,7 @@ export const SCENES = {
       },
       {
         text: '把左半边整个揭下来，放在旁边，让它自己长全',
-        effects: ['flag gd_d_mid_door', 'unflag guil_dead'],
+        effects: ['flag gd_d_mid_door', 'unflag guil_dead', 'unflag guil_jailed'],
         result: [
           '你捏住那条缝，把有指甲的半边整个揭了下来，轻轻放在长椅上。两边都长了起来，铁的长铁，肉的长肉。',
           '椅子上躺着一个完整的女人，是阿黛拉的样子，胸口一起一伏，睡着了。吉列姆把手伸过去，又缩了回来。',
@@ -1752,7 +1778,7 @@ export const SCENES = {
       },
       {
         text: '问吉列姆：她不变，换你变，行不行？',
-        effects: ['flag gd_d_guil_steel', 'unflag guil_dead'],
+        effects: ['flag gd_d_guil_steel', 'unflag guil_dead', 'unflag guil_jailed'],
         result: [
           { speaker: '你', text: '她不变。换你变，行不行？' },
           { speaker: '吉列姆', text: '行！' },
@@ -1771,14 +1797,15 @@ export const SCENES = {
     id: 'gd_d_04',
     title: '国王也排队',
     loc: '波佩的面包房门口',
+    date: '1820年泪落月29日',
     art: 'ev_diverse_court',
-    first: ['flag gd_d_shared', 'world tears =10'],
+    first: ['flag gd_d_shared'],
     text: [
       '“把那个愿给我。”布西拉尔的国王骑在马上，朝你伸出了手，“不给，我就开炮。”',
       '他后面站着另外四位国王和六支军队，一共二十万人，炮口全冲着这条街。你今天要把那个大愿分给全天下，一人一个。他不许。',
       { speaker: '布西拉尔的国王', text: '三千台机器一人一个，我忍了。种甘蔗的也有？讨饭的也有？往后谁还怕国王？' },
       '你没有理他。你走进面包师波佩的铺子，把那个愿揉进了案板上的面里。面发了起来，顶开屋顶，从房檐上淌下来，自己裂成一个一个小面包，烤得焦黄。一个面包里面，是一个愿。',
-      '二十万个兵三天没有吃过热饭了。第一门炮的炮手吸了吸鼻子，放下炮绳，走了过来。',
+      '二十万个兵三天没有吃过热饭了。第一门炮的炮手吸了吸鼻子，放下炮绳，走到了波佩的儿子小波跟前。',
       { speaker: '炮手', text: '这个……我也有份？' },
       { speaker: '小波', text: '有。一人一个。' },
       '炮手两只手捧着，舍不得咬。一只戴满金戒指的手伸过来，把面包抢走了。国王咬了一大口，满嘴是渣，笑了。',
@@ -1794,7 +1821,7 @@ export const SCENES = {
     choices: [
       {
         text: '拿自己唯一的那个愿来换：人人的愿都算数',
-        effects: ['flag gd_d_wishgone', 'rep union +2'],
+        effects: ['flag gd_d_wishgone', 'world tears =10', 'quest q_debt done', 'rep union +2'],
         result: [
           '你摊开手心。你给全天下发愿，也给自己留了一个，就一个。别摇一眼就看出来你要干什么，扑上来捂你的手，嘴张得老大，一个字也喊不出来。',
           { speaker: '你', text: '我许，人人的愿都算数。' },
@@ -1811,7 +1838,7 @@ export const SCENES = {
       },
       {
         text: '掐灭他那个愿，管他怎么说',
-        effects: ['flag gd_d_pinched', 'rep union -1'],
+        effects: ['flag gd_d_pinched', 'world tears =10', 'quest q_debt done', 'rep union -1'],
         result: [
           '你伸出两根手指头，从国王嘴里把那个愿捏了出来，掐灭了。',
           '满街的人一起有了声音。国王满嘴是血，他不恼，他笑得直拍大腿。',
@@ -1828,7 +1855,7 @@ export const SCENES = {
       },
       {
         text: '去问炮手：那个面包是你的，他拿你的愿许的，你认不认？',
-        effects: ['flag gd_d_gunner', 'rep republic +1'],
+        effects: ['flag gd_d_gunner', 'world tears =10', 'quest q_debt done', 'rep republic +1'],
         result: [
           '你蹲到炮手面前。他跪在地上，两只手还保持着捧面包的样子。',
           { speaker: '你', text: '那个愿是你的，不是他的。你说不认，它就不灵。可是你说完，你那个也就用掉了。' },
@@ -1847,7 +1874,7 @@ export const SCENES = {
       {
         text: '往台阶上一坐，等他自己说错话',
         if: 'origin != \'lorent\'',
-        effects: ['rep republic +1'],
+        effects: ['world tears =10', 'quest q_debt done', 'rep republic +1'],
         result: [
           '你在台阶上坐了下来，掰了一个面包，慢慢吃。',
           { speaker: '你', text: '行，只有你的愿算数。那你往后说的每一句话，可都算数了。想好了再张嘴。' },
@@ -1861,7 +1888,7 @@ export const SCENES = {
         text: '拿出宣旨的嗓子：陛下金口玉言，往后句句照办，钦此',
         if: 'origin == \'lorent\'',
         tag: '洛伦特',
-        effects: ['rep republic +1'],
+        effects: ['world tears =10', 'quest q_debt done', 'rep republic +1'],
         result: [
           '你在至乐宫念了十年的旨，腰一低，肩一沉，嗓子自己就出来了。',
           { speaker: '你', text: '布西拉尔国王陛下，金口玉言！自此刻起，陛下说的每一句话，一个字不改，句句照办！钦此！' },
@@ -1877,9 +1904,10 @@ export const SCENES = {
   gd_d_05: {
     id: 'gd_d_05',
     title: '锁是他们自己许开的',
-    loc: '马利安德，半夜',
+    loc: '马利安德，甘蔗地',
+    date: '1820年泪落月29日，半夜',
     art: 'ev_the_covenant',
-    first: ['flag gd_d_noon', 'world chains =0', 'flag gd_won', 'flag gd_d_won', 'quest q_debt done'],
+    first: ['flag gd_d_noon', 'flag gd_won', 'flag gd_d_won'],
     text: [
       '你一步跨过了海，落在甘蔗地里，脚边正好掉下来一把锁。',
       '当。又是一把。这里是巨魔湾的马利安德，三百个干夜活的奴隶站在地里，一人手里一个小面包，咬一口，说一声“开”，镣铐就掉了。你是来帮忙的，看了一会儿，没有插手的地方。',
@@ -1899,6 +1927,7 @@ export const SCENES = {
     choices: [
       {
         text: '捏住它的翅膀，把它按在地上',
+        effects: ['world chains =0'],
         result: [
           '你伸出手，捏住它的翅膀尖，往下一按。',
           { text: '整片海湾震了一下。', cls: 'blow' },
@@ -1913,6 +1942,7 @@ export const SCENES = {
       },
       {
         text: '掰开它的嘴，把吞下去的面包一个一个掏出来还给人家',
+        effects: ['world chains =0'],
         result: [
           '你两只手掰开它的嘴，把胳膊伸了进去。',
           { speaker: '你', text: '谁的？带葡萄干的。' },
@@ -1928,7 +1958,7 @@ export const SCENES = {
       },
       {
         text: '把手伸到云上面，拨开它的翅膀，给老太太让出一条缝',
-        effects: ['rep south +1'],
+        effects: ['world chains =0', 'rep south +1'],
         result: [
           '你把手伸到云上面，两根手指夹住它的翅膀，往旁边一拨。它往回扯，扯不动。',
           '缝里漏下来一颗星星，正好照在老太太脸上。她仰着头，看了很久。你也不催她，就那么举着。',
@@ -1945,7 +1975,7 @@ export const SCENES = {
       {
         text: '把它的尾巴交给这三百个人拽着',
         if: 'origin in [\'karshyr\',\'concord\']',
-        effects: ['rep south +2'],
+        effects: ['world chains =0', 'rep south +2'],
         result: [
           '你捞起它的尾巴，递给离你最近的那个人。他看看尾巴，又看看你。',
           { speaker: '你', text: '你们拽。我看着。' },
@@ -1966,7 +1996,7 @@ export const SCENES = {
     loc: '旧斗兽场，拍卖台',
     date: '1820年泪落月30日',
     art: 'ev_diverse_court',
-    first: ['flag sil_told', 'item -one_copper', 'quest q_silcalas done', 'quest q_kin done'],
+    first: ['flag sil_told', 'item -one_copper'],
     text: [
       // 第一步：两个愿，一个要他疼，一个不许他疼
       { if: '!flag.gd_06b', text: '“成交！”佩尔一槌子砸在了自己手指头上，“四十二号，西尔卡拉斯，一枚铜板，归他妹妹罗莎！”' },
@@ -2014,7 +2044,7 @@ export const SCENES = {
       {
         text: '小伙子的愿算数：让西尔卡拉斯疼一遍',
         if: '!flag.gd_06b',
-        effects: ['flag gd_06b', 'flag gd_06hurt'],
+        effects: ['flag gd_06b', 'flag gd_06hurt', 'quest q_silcalas done'],
         result: [
           '你捏住了罗莎那个愿，把它从她哥哥身上摘下来，掐灭了。',
           { speaker: '罗莎', text: '你还给我！你不能掐！你还给我！' },
@@ -2031,7 +2061,7 @@ export const SCENES = {
       {
         text: '罗莎的愿算数：谁也不许再磨他',
         if: '!flag.gd_06b',
-        effects: ['flag gd_06b', 'flag gd_06spare'],
+        effects: ['flag gd_06b', 'flag gd_06spare', 'quest q_silcalas done'],
         result: [
           '你捏住了小伙子那个愿，把它从西尔卡拉斯身上摘下来，掐灭了。',
           '惨叫声停了。罗莎抱住她哥哥，嚎啕大哭。小伙子低头看着自己的手心，那里什么也没有了。',
@@ -2048,11 +2078,11 @@ export const SCENES = {
       {
         text: '两个都算数：该他疼的，全疼在我身上',
         if: '!flag.gd_06b',
-        effects: ['flag gd_06b', 'flag gd_06mine', 'damage 3d8'],
+        effects: ['flag gd_06b', 'flag gd_06mine', 'quest q_silcalas done'],
         result: [
           '你攥住小伙子那个愿，按进了自己的胸口。',
           '原来是从脚趾头开始的。',
-          '你是神，你死不了。死不了的意思是，你得从头疼到尾。你跪在台板上，把舌头咬穿了，全城的灯跟着你一明一灭。',
+          '刀枪伤不了神，愿可以。你死不了，你得从头疼到尾。你跪在台板上，把舌头咬穿了，全城的灯跟着你一明一灭。',
           { speaker: '小伙子', text: '停！我要的是他！我要你疼干什么！你停下！' },
           '他扑上来抠你的胸口，想把那个愿抠出来，抠不出来。罗莎捂着眼睛。西尔卡拉斯一点也不疼，他就跪在你旁边，从头看到了尾。',
           '磨别人的时候，他从来不看。他每次问完名字，就转过身去喝咖啡。',
@@ -2069,7 +2099,7 @@ export const SCENES = {
         effects: PRIVATE_DONE,
         result: [
           '老太太的愿当场就灵了。约瑟普一张嘴，十九个名字自己往外走，一个接一个。他拿手捂嘴，名字从指缝里钻了出来。',
-          '你把那枚勋章拍在他手心里。元旦那天，是他亲手从你胸口扯下来的，连布带肉。',
+          '{?flag.kol_alive && flag.pv_save:科尔从台下把替你收着的勋章扔了上来，你|你把那枚勋章}拍在他手心里。元旦那天，是他亲手从你胸口扯下来的，连布带肉。',
           { speaker: '你', text: '别回来。' },
           '他抖着手来别，名字还在往外冒，喷了你一脸唾沫。念到第七个，别针扎进了他自己的拇指。他疼得一声叫，叫出来的是第八个名字。',
           '台下有个孩子先笑了，然后十九家人全笑了。他们快一年没有笑过，笑着笑着，有人拿围裙捂住了脸。',
@@ -2088,7 +2118,7 @@ export const SCENES = {
         effects: PRIVATE_DONE,
         result: [
           '老太太的愿当场就灵了。雷昂一张嘴，十九个名字自己往外走，一个接一个。他当了十年元首，第一次说话由不得自己。',
-          '你把那枚勋章递过去。他一边念，一边往你胸口别，念一个，手抖一下，别针扎破了他的手指头，血蹭在了绶带上。',
+          '{?flag.kol_alive && flag.pv_save:科尔从台下把替你收着的勋章扔了上来，你|你把那枚勋章}递过去。他一边念，一边往你胸口别，念一个，手抖一下，别针扎破了他的手指头，血蹭在了绶带上。',
           '念完第十九个，勋章正好别上了。',
           { speaker: '雷昂', text: '信我拆开看过。你说你冤枉，我知道你冤枉。我把它垫了酒杯。' },
           '全场没有出声。布拉走过去，把他兜里的酒壶掏出来，倒扣在台板上，倒得一滴也不剩。',
@@ -2180,6 +2210,7 @@ export const SCENES = {
     id: 'gd_d_end',
     title: '一人一个愿',
     loc: '安本科斯特',
+    date: '1824年泪落月29日',
     enter: ['flag fin_gd_d'],
     text: [
       '1820 年泪落月二十九日夜里，全天下每个人都分到了一个愿，许完就没有了。当天夜里，巨魔湾种植园的锁一把接一把自己开了，是锁着的人许开的。从这一夜起，世上没有一个奴隶，也没有一座吸血鬼的庄园。',
@@ -2207,7 +2238,7 @@ export const SCENES = {
       { if: 'flag.kin_awake && origin == \'karshyr\'', text: '苏拉那发炮弹怎么打也打不完，她天天日落放一响，渔船听见就回家。贡萨洛带着他那洼海在码头卖鱼，就那一条，卖不掉，也舍不得卖。' },
       { if: 'flag.love_bura', text: '布拉说你夜里会发光，晃得她睡不着，给你缝了个被套。缝得很难看。你天天盖着。' },
       { if: 'flag.love_narwen', text: '娜尔雯把本子翻到最后一页，只写了你们俩的名字，合上，不写了。她说后面的事她打算自己过，没有空记。' },
-      '那天夜里满天都是流星。娜尔雯数了一夜，数完，把自己那个愿夹进了本子里。布拉的早就用掉了，她要了十一个月的饷，一个铜子也没有多要。',
+      '那天夜里满天都是流星。娜尔雯数了一夜，数完，把自己那个愿夹进了本子里。布拉的早就用掉了，她要十年前那扇西门再也关不上，当场就灵了。',
       '你坐在街心。有个孩子跑过来，扯扯你的衣角，指着房檐，他的风筝挂在上面了。你问他怎么不自己许一个。',
       { speaker: '孩子', text: '我舍不得用。' },
       '你踮起脚，把风筝够了下来。{?flag.gd_d_wishgone:你自己那个愿，早就用在了面包房门口，一次也没有后悔过。|你自己那个愿，也还在口袋里。}',

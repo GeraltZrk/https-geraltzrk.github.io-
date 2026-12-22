@@ -7,7 +7,7 @@ export const SCENES = {
   rw_k_01: {
     id: 'rw_k_01', title: '最后一壶酒', chapter: '终章 · 冰面', art: 'ev_big_star_in_sky',
     loc: '天楼 · 旭日殿小门', date: '1137年12月20日夜',
-    first: ['level 10', 'rest long', { if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin == 'court'", then: ['quest q_court done'] }, { if: "origin == 'river'", then: ['quest q_river done'] }, 'world days =1'],
+    first: ['level 10', 'rest long', 'world days =1'],
     text: [
       '箭射进贾赫营里还不到半个时辰，有人来敲你的门。两重，一轻。',
       '你提着刀拉开门。外面站着扫地的老葵，破毡帽，旧扫帚，怀里一壶酒，手里捏着你射出去的那支箭。',
@@ -30,10 +30,10 @@ export const SCENES = {
       { if: 'flag.crossed', text: '他从前没给你补过鞋，他给你做饭。今晚他怀里还揣着一碗面，拿出来的时候冒着热气：“冰上冷，吃饱了再输。”你心里疼了一下。你恨透了自己，居然还会疼。' },
       { speaker: '你', text: '我赢了，你那张死人名单作废。你还得当着十万人说一句实话。说你是谁。' },
       { speaker: '老葵', text: '行。你输了，名单我照念。先念我儿子贾埃雷尔，再念瓦拉丹，念一个，砍一个。' },
-      { if: 'flag.kui_fished', speaker: '老葵', text: '石堰渡那天夜里，你跳进江里捞过我。所以你排最后，能多活一会儿。' },
+      { if: 'flag.kui_fished', speaker: '老葵', text: '石堰渡那天夜里，你捞过我。所以你排最后，能多活一会儿。' },
       { if: 'flag.k_kui_drink', speaker: '老葵', text: '在马棚里我说过，就你还行。那句是真话，别人我没夸过。' },
       { if: 'is.god', speaker: '老葵', text: '你成了神，我看得出来。明天你要是用那个，就没意思了。' },
-      { if: 'is.god', speaker: '你', text: '我不用。我一刀一刀跟你打。' },
+      { if: 'is.god', speaker: '你', text: '我不用。打完以前，刀砍在我身上，我跟你一样流血，一样疼。' },
       '嘎吱。',
       '声音是从海上传来的，又长又涩。嘎吱，又是一声。锯子咬到硬冰了。',
       '老葵的锥子停在半空。他慢慢把头转向了窗户。',
@@ -140,7 +140,7 @@ export const SCENES = {
       { if: 'flag.crossed && flag.rt_b', text: '布贩苏缇从巨港城带来了三十六坊的街坊，人人一把木匠锯。锯完她蹲在冰上磨剪刀：“留他一口气，我也有话问。”' },
       { if: 'flag.crossed && flag.rt_h', text: '客栈掌柜提珊让伙计推来四十口大锅，沿着冰面一字排开：“打完了总得吃饭。两边的都来。”' },
       { if: 'flag.crossed && flag.rt_h', text: '对面第一排有个高个子精灵，一直拿袖子挡着脸。那是她男人亚尔，去年冬至贾赫喊了一声归队，他扔下她就跟着走了。提珊抄起汤勺指着他：“挡什么挡！打完了自己滚回来！”' },
-      { if: 'is.god', text: '你答应过不用神力。送走贾赫以后，你也趴在冰上锯到天亮，手上磨出一个泡，长好了，又磨出一个。' },
+      { if: 'is.god', text: '你答应过不用神力。送走贾赫以后，你也趴在冰上锯到天亮，两只手磨得全是血泡。' },
       '五十步。你抡圆了斧子，劈在两脚中间。',
       '当的一声，斧子弹了起来。',
       { text: '冰没有裂。', cls: 'blow' },
@@ -418,7 +418,7 @@ export const SCENES = {
   rw_k_05: {
     id: 'rw_k_05', title: '说实话', art: 'load_10',
     loc: '天楼城外 · 冰面', date: '1137年12月21日黄昏',
-    first: ['unflag clock_on', 'companion +vani', 'companion +elizar', 'companion +dala', { if: 'flag.seran_corridor && !flag.seran_dead', then: ['companion +seran'] }],
+    first: ['unflag clock_on', { if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin == 'court'", then: ['quest q_court done'] }, { if: "origin == 'river'", then: ['quest q_river done'] }, 'companion +vani', 'companion +elizar', 'companion +dala', { if: 'flag.seran_corridor && !flag.seran_dead', then: ['companion +seran'] }],
     text: [
       // 第一步
       { if: '!flag.k_bell_done', text: '“说。”你把刀往下压了压，“大声点，后排的听不见。”' },
@@ -756,6 +756,8 @@ export const SCENES = {
       { if: 'is.god && flag.gd_from_a1', speaker: '贾赫', text: '真贾赫几十年前就死了，我是戴上他面具的假货。天下早让他打完了，我只剩下坐着。所以我也死一次，等东洲乱透了，自己从头打一遍。' },
       { if: 'is.god && flag.gd_from_a1', speaker: '你', text: '你拿我弟弟替你死，就为了这个？' },
       { if: 'is.god && flag.gd_from_a1', speaker: '贾赫', text: '总得有人替。' },
+      { if: 'is.god && flag.gd_from_a1', speaker: '你', text: '每年冬至那封阿穆的信，是你写的吧？' },
+      { if: 'is.god && flag.gd_from_a1', speaker: '贾赫', text: '我怕你撑不住，死得太早。你死了，谁来跟我打？' },
       // 神，从第二幕来
       { if: 'is.god && !flag.gd_from_a1 && flag.gd_from_a2', text: '你不跑了。你转过身，喊了一声“贾赫，出来”，整座日升宫的瓦都跳了一下。' },
       { if: 'is.god && !flag.gd_from_a1 && flag.gd_from_a2', text: '追兵冲到你跟前，没有一个敢伸手。你顺着长廊走了回去，走到大殿前面的广场上，一路上的人自己贴到了墙上。' },
@@ -849,7 +851,7 @@ export const SCENES = {
     text: [
       '贾赫吹了一声口哨，{?flag.gd_from_a1 || flag.gd_from_a2:六万|十万}个兵拔出刀，架在了自己的脖子上。',
       { if: '!flag.gd_from_a1 && !flag.gd_from_a2 && !flag.gd_from_a3', text: '他一脚踹开殿门，走到外面的台阶上。天楼城里城外，全是等他发话的兵。口哨一声接一声传了下去。' },
-      '他明白砍你没有用。他给你倒过洗脚水，见过你半夜替死掉的兵掉眼泪。他最清楚你哪里软。',
+      '他明白砍你没有用。他给你倒过洗脚水，见过你半夜一个人掉眼泪。他最清楚你哪里软。',
       { speaker: '贾赫', text: '往前走一步，他们就抹脖子。你试试。' },
       '第一排有个大个子的兵，二十出头，刀刃已经压出了血。他吓得眼泪流了一脸，手却没有松。从小磕头磕到大的太阳叫他死，他就得死。',
       '贾埃雷尔扑上来，抱住了你的胳膊。',
@@ -886,7 +888,7 @@ export const SCENES = {
           ],
           win: { goto: 'gd_k_03',
             text: [
-              '{?flag.gd_from_a1:你们从南桥一路打进了停灵殿。|你们一路打到了停着棺材的地方。}他的背撞在阿穆的棺材上，没有路退了。他把剑往地上一拄，笑着喘气。',
+              '{?flag.gd_from_a1:你们从南桥一路打进了停灵殿。街坊们推着阿穆的棺材，跟在后面跑了进来。|你们一路打到了停着棺材的地方。}他的背撞在阿穆的棺材上，没有路退了。他把剑往地上一拄，笑着喘气。',
               { speaker: '贾赫', text: '动手吧。死在你手里，不亏。' },
               { speaker: '你', text: '不急。你欠十九刀，先还。' },
             ] },
@@ -923,7 +925,7 @@ export const SCENES = {
           ],
           win: { goto: 'gd_k_03',
             text: [
-              '{?flag.gd_from_a1:你们从南桥一路打进了停灵殿。|你们一路打到了停着棺材的地方。}他的背撞在阿穆的棺材上，没有路退了。他把剑往地上一拄，笑着喘气。',
+              '{?flag.gd_from_a1:你们从南桥一路打进了停灵殿。街坊们推着阿穆的棺材，跟在后面跑了进来。|你们一路打到了停着棺材的地方。}他的背撞在阿穆的棺材上，没有路退了。他把剑往地上一拄，笑着喘气。',
               { speaker: '贾赫', text: '动手吧。死在你手里，不亏。' },
               { speaker: '你', text: '不急。你欠十九刀，先还。' },
             ] },
@@ -942,7 +944,7 @@ export const SCENES = {
           { speaker: '大个子', text: '他真让我死啊。' },
           '大个子把刀插回鞘里，转过身，拿后背对着贾赫。第二个，第三个。几万个人，一排一排背过身去。',
           '贾赫提着剑冲了上来。一剑，两剑，三剑，你都没有躲。那把剑传下来以前打了三百年胜仗，砍神也疼，血顺着你的胳膊往下淌。第四剑举到半空，他的手在抖，停下来喘了一口气。瓦拉丹跟了他九十年，从没见他喘过气。',
-          '他一步一步往后退，退到了阿穆的棺材旁边，把剑往地上一拄：“动手吧。死在你手里，不亏。”',
+          '{?flag.gd_from_a1:他一步一步往后退，从南桥一直退进了停灵殿。街坊们推着阿穆的棺材，也跟了进来。他靠着棺材，把剑往地上一拄：|他一步一步往后退，退到了阿穆的棺材旁边，把剑往地上一拄：}“动手吧。死在你手里，不亏。”',
           { speaker: '你', text: '不急。你欠十九刀，先还。' },
         ] },
     ],
@@ -1103,7 +1105,7 @@ export const SCENES = {
   gd_k_05: {
     id: 'gd_k_05', title: '门牙', art: 'load_11',
     loc: '巨港城 · 日升宫',
-    first: [{ if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin == 'court'", then: ['quest q_court done'] }, { if: "origin == 'river'", then: ['quest q_river done'] }],
+    first: [{ if: '!flag.gd_from_a1 && !flag.gd_from_a2', then: ['loc 天楼 · 旭日殿'] }, { if: "origin == 'gate'", then: ['quest q_gate done'] }, { if: "origin == 'court'", then: ['quest q_court done'] }, { if: "origin == 'river'", then: ['quest q_river done'] }],
     text: [
       '阿穆舔着自己缺了门牙的牙床，看了你半天：“你怎么老成这样？”',
       '{?flag.gd_from_a1:四年没见，|这么多年没见，}你脸上多了两个字，背上全是疤。他还是十七岁，还是那双袜子。',
@@ -1117,7 +1119,7 @@ export const SCENES = {
       { if: "origin == 'court'", text: '你不敢看他。他掰着手指头算了算，咧开嘴笑了，露出那个豁口：“我等到了。”' },
       { if: "origin == 'river'", speaker: '阿穆', text: '赏钱领着没有？' },
       { if: "origin == 'river'", text: '你把一百两金子倒在桌上。他趴在那里一块一块地数，数了一晚上，数完抬起头：“够买三条船了！”' },
-      { if: 'item.s1127_order > 0', text: '你给他煮了碗宽面。他嫌碗烫，抓过一张纸垫在下面。那是贾赫的死人名单。汤洒了，十四个名字糊成一团，一个也认不出来了。' },
+      { if: 'item.s1127_order > 0', text: '你给他煮了碗宽面。他嫌碗烫，抓过一张纸垫在下面。那是贾赫的死人名单。汤洒了，上面的名字糊成一团，一个也认不出来了。' },
       { if: '!(item.s1127_order > 0)', text: '你给他煮了碗宽面，他呼噜呼噜吃得满脸都是。' },
       '贾赫站在门口。他手里没有剑，身后没有兵，来来往往的人从他身边挤过去，没有一个看他。阿穆端着碗走了过去。',
       { speaker: '阿穆', text: '我叫阿穆。他们说你扫地。你没扫干净，那边还有瓜子壳。' },
@@ -1169,7 +1171,7 @@ export const SCENES = {
     id: 'gd_k_end', title: '第十九刀', art: 'load_17',
     loc: '巨港城 · 日升宫',
     enter: ['flag fin_nineteenth'],
-    first: ['quest q_k done', 'quest q_twelve done', 'quest q_day done'],
+    first: [{ if: 'flag.gd_from_a1', then: ['date 1132年12月21日'], else: [{ if: 'flag.gd_from_a2', then: ['date 1137年12月21日'], else: ['date 1138年12月21日'] }] }, 'quest q_k done', 'quest q_twelve done', 'quest q_day done'],
     text: [
       '半夜，有人在踹你的门。',
       { speaker: '阿穆', text: '{m:哥|f:姐}！开门！我手里抱着被子，敲不了！' },
@@ -1204,7 +1206,7 @@ export const SCENES = {
       { if: "origin == 'river'", text: '阿穆睡着了，说起了梦话，在给新买的三条船点名：大船，二船，小船。点完他又喊了你一声。你说在，他就不喊了。' },
       { if: 'flag.shen_dead', text: '他枕头旁边放着沈缄那把旧剪刀。是你杀了沈缄，他知道。他没有问过你为什么，只是隔几天就去坟上拔一回草。' },
       '第二天一早，史官抱着书来问，1127年贾赫遇刺那一条怎么改。阿穆嘴里塞着面，说：“划掉，我没死。”',
-      '史官又问，1137年冬至呢？贾赫原来要在那天夜里杀了新皇帝，把东洲再打一遍。你拦住了他，新皇帝活得好好的，帝国没有散，几十年的仗一天也没有打。空出来半本书，写什么？',
+      '史官又问，贾赫原来要在第十个冬至夜杀了新皇帝，把东洲再打一遍。你拦住了他，新皇帝活得好好的，几十年的仗一天也没有打。空出来半本书，写什么？',
       { speaker: '阿穆', text: '写今天吃面。' },
       { if: 'is.immortal', text: '很多年以后，阿穆的头发全白了，你一点没变。每到冬至半夜，他还是抱着被子来踹你的门，踹完了喊：“开门！叫哥！”' },
       { speaker: '阿穆', text: '你眼睛怎么是红的？你一晚上没睡？' },

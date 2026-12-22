@@ -76,7 +76,7 @@ export const RECAP = {
   ],
   a3k_09: [
     { if: '!flag.hansu_dead && !visited.a2s_13', text: '韩肃认了，去年冬天奉命掐你脖子的是他。' },
-    { if: 'flag.hansu_dead', text: '罗大勺转告你，去年冬天奉命掐你脖子的是死去的韩肃。' },
+    { if: 'flag.hansu_dead', text: '罗大勺把死去的韩肃的手套交给了你。' },
     '诃利秣带兵上街来要你的身子，',
     { if: 'visited.f_k_01', text: '你决定砸了庙心，把他埋在庙下面。' },
     { if: '!visited.f_k_01 && visited.rw_k_01', text: '你决定让他穿上你，再带他坐回椅子上当灯。' },

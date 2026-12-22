@@ -24,7 +24,7 @@ const FIGHT_p_anbennar_03 = {
     text: [
       '瘦狱卒趴下了。胖狱卒扭头就跑，跑出门还不忘把门反锁，锁了两遍，这是将军立的规矩。',
       '他锁完抬起头，隔着铁栏看见你手里也有一把钥匙，脸一下子垮了。',
-      '你开了门，拖着手铐往外走。四〇七还站在原地，朝空碗里舀了一勺汤，报了一声：“第四锅。”',
+      '你开了门，拎着那副手铐往外走。四〇七还站在原地，朝空碗里舀了一勺汤，报了一声：“第四锅。”',
       { if: '!flag.p_anbennar_03_ten', text: '钟敲了十点。它忽然放下勺子，转向皇宫废墟那边，伸出两只手，去推一扇不存在的门。推不开，它就一直推。狱卒说得对，这台机器坏得不轻。' },
     ],
   },
@@ -214,9 +214,9 @@ const HOOK_an_04 = [
   '判决只有一句话：十九条命折成金冠，你一辈子也赔不起，卖身抵债。',
   '共和国不许卖人，只许卖欠条。欠条上写着你的名字，它卖到哪里，你就得跟到哪里。',
   '押你出去的法警在后面闲聊：“昨天有个矮人女人来问{ta}的价，还问{ta}缺不缺牙。”',
-  '约瑟普在门口等你。他摸出一枚铜板，扬手砸在你脸上，砸破了眉骨。',
+  '约瑟普在门口等你。他摸出一枚铜板，扬手砸在你脸上，{?is.god:铜板撞在你眉骨上，撞弯了|砸破了眉骨}。',
   { speaker: '约瑟普', text: '你十年的军饷，找零。花始月一日，旧斗兽场，你是第四十一号。' },
-  '血流进眼睛里，你什么也看不清。你蹲下去，在地上摸了一会儿，把那枚铜板攥进了手心。',
+  '{?is.god:你蹲下去，把那枚弯了的铜板捡起来，攥进了手心。|血流进眼睛里，你什么也看不清。你蹲下去，在地上摸了一会儿，把那枚铜板攥进了手心。}',
 ];
 const HOOK_run = [
   { if: "faction == 'shield' && origin != 'concord'", text: '从后台过的时候，你抄起佩尔裁纸的刀，一刀割断了四十二号手上的绳子。瘸腿老兵拎起一条板凳，回身就去堵门。' },
@@ -229,7 +229,7 @@ const HOOK_lo_01 = [
   { if: 'flag.p_lorent_01_free', text: '三百个人的嗓子一起回来了，满殿都是咳嗽声。掌印官推开人群走上来，手举得很高。他什么都看见了，他不能让这件事传出去。' },
 ];
 const HOOK_lo_02 = [
-  '散朝以后，你被扔在宫门外的雪地里。侍女科莱特追出来替你披上外套，嘴唇几乎没有动。',
+  '散朝以后，{?is.god:卫兵请你出了宫门，门在你身后锁上了。|你被扔在宫门外的雪地里。}侍女科莱特追出来替你披上外套，嘴唇几乎没有动。',
   { speaker: '科莱特', text: '你签字关进去的那位艾莉丝公主，没有疯。疯人院的后门我托人开了，今晚你自己去看。' },
 ];
 const HOOK_lo_04 = [
@@ -237,7 +237,7 @@ const HOOK_lo_04 = [
   { speaker: '大使', text: '那张嘴，一根汗毛也不许碰。明天拍卖，我自己去买。' },
   '你听过这个声音，维塞也听过。元旦朝会上要割那个女孩舌头的，就是它。',
   '住在女王王冠里的那个老太太，也住在这颗红宝石里。谁戴着，她就用谁的嘴说话。',
-  '维塞的脸一下子白了。他割不成舌头，气得摸出一枚铜板，扬手砸在你脸上，砸破了眉骨。',
+  '维塞的脸一下子白了。他割不成舌头，气得摸出一枚铜板，扬手砸在你脸上，{?is.god:铜板撞在你眉骨上，撞弯了|砸破了眉骨}。',
   { speaker: '维塞', text: '你哥哥的抚恤，找零。明天你是四十一号，别写姓。' },
   '铜板在地上打转。你弯下腰，把它捡起来，攥进了手心。',
 ];
@@ -250,6 +250,7 @@ const HOOK_co_01 = [
 const HOOK_co_02 = [
   { if: 'flag.co_drank && !is.god', text: '药劲过去的时候，你已经让人捆得结结实实。' },
   { if: 'flag.co_drank && is.god', text: '他们把你捆得结结实实，才敢伸手扶你。你睁开了眼睛，一点也不困。四个人一起往后跳了一步。' },
+  { if: '!flag.co_drank && is.god', text: '他们拿绳子来捆你，断了两根。你把两只手并在一起，让他们捆上了第三根。你要去看看，谁敢收你。' },
   '你被押上跳板的时候，约拿追到岸边，两条胳膊甩来甩去。',
   { speaker: '约拿', text: '别怪爹！你娘早就不要你了，就爹还替你留着一双鞋！' },
   '治安官把你推进底舱。舱里锁着二十几个兽人，都是要运去种植园的奴隶，每个人脖子上挂着一块木牌，写着价钱。',
@@ -263,7 +264,7 @@ const HOOK_co_04 = [
   '船长在后面掏出你的欠条，把两把锁、一块舱板和他受的惊吓全写了进去，四百改成了一千。',
   { speaker: '船长', text: '你贵，加得上去。' },
   { speaker: '押送的人', text: '有个矮人女人来问过你。听说你满口牙少了半颗，她非要你活着到。' },
-  '他拆开你爹捎来的信，信封里只有一枚铜板。他两根手指一弹，铜板砸破了你的眉骨。',
+  '他拆开你爹捎来的信，信封里只有一枚铜板。他两根手指一弹，铜板{?is.god:撞在你眉骨上，撞弯了|砸破了你的眉骨}。',
   { speaker: '押送的人', text: '你爹给的路费。镇上还有一句话：不赎了。明天旧斗兽场拍卖，你是四十一号。' },
   '你蹲下去，把那枚铜板捡起来，攥进了手心。',
 ];
@@ -332,7 +333,7 @@ export const SCENES = {
         effects: ['flag p_anbennar_01_done', 'flag an_low', 'hp -3'], goto: 'p_anbennar_01',
         result: [
           '你把枪口按到了地上。左右十二支枪犹豫了一下，跟着你一支一支往下垂。',
-          '马鞭抽在你脸上，从额头一直抽到下巴。',
+          '马鞭抽在你脸上，{?is.god:断成了两截|从额头一直抽到下巴}。',
           { speaker: '约瑟普', text: '第三排！连他们一起打！放！' },
           '你看见波佩把儿子整个塞进了怀里，拿后背对着枪口。你喊了出来，嗓子都喊劈了。',
           { speaker: '你', text: '别响！' },
@@ -356,7 +357,7 @@ export const SCENES = {
         ok: {
           effects: ['hp -2', 'flag an_low', 'flag p_anbennar_01_done'], goto: 'p_anbennar_01',
           text: [
-            '你撞在汤车上，三个人滚成一团，半锅滚汤泼了你一背。那孩子被你压在身子下面，热乎乎的，抖个不停。',
+            '你撞在汤车上，三个人滚成一团，半锅滚汤泼了你一背{?is.god:，你一点也不觉得烫|}。那孩子被你压在身子下面，热乎乎的，抖个不停。',
             { speaker: '约瑟普', text: '放！' },
             '你抱住他的头，闭着眼睛喊。',
             { speaker: '你', text: '别响！' },
@@ -397,7 +398,7 @@ export const SCENES = {
         text: '扑上去抢约瑟普的手枪',
         if: 'flag.p_anbennar_01_done',
         check: { skill: 'athletics', dc: 13, mods: [{ if: 'flag.an_aim', n: 2, why: '他还以为你不敢' }] },
-        ok: {
+        ok: { effects: ['flag an_pistol_soup'],
           goto: 'p_anbennar_02',
           text: [
             '你一把将他拽倒在地，枪套带子崩断了。你举着他的手枪，当着三百个兵的面，扔进了汤锅。',
@@ -415,7 +416,7 @@ export const SCENES = {
           ],
         },
       },
-      {
+      { effects: ['flag an_faced_gun'],
         text: '站着不动，让他拿手枪顶住你的额头', if: 'flag.p_anbennar_01_done', goto: 'p_anbennar_02',
         result: [
           '人群从你两边跑了过去。你站在路中间没有动。',
@@ -435,7 +436,7 @@ export const SCENES = {
     title: '第一枪是谁开的',
     loc: '安本科斯特，菜市场',
     text: [
-      '约瑟普扯住你胸口的勋章往下一拽，连布带肉撕下来一块。',
+      '约瑟普扯住你胸口的勋章往下一拽，{?is.god:连布|连布带肉}撕下来一块。',
       { speaker: '约瑟普', text: '你带头抗命，又打死十九个平民。这枚勋章，共和国收回了。' },
       { speaker: '你', text: '口令是你下的！第一排是你的人！' },
       { speaker: '约瑟普', text: '哦？谁听见了？' },
@@ -458,11 +459,11 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '冲全军喊：口令是他下的，你们都听见了！', effects: ['rep union +1', 'hp -4'], goto: 'p_anbennar_03',
+        text: '冲全军喊：口令是他下的，你们都听见了！', effects: ['rep union +1', 'hp -4', 'flag an_kol_whipped'], goto: 'p_anbennar_03',
         result: [
           '广场上静了一下。队伍里不知道是谁喊了一声：“听见了！”',
           '约瑟普猛地从科尔嘴里拔出枪，朝天扣了扳机。这一次响了。科尔捂着嘴坐在地上，脸白得像纸，刚才他含着的那把枪是能打响的。',
-          '枪托砸在你的肋骨上。科尔挨了二十鞭，还是不按。他一边挨一边骂，骂的全是你们老家的脏话，骂到后来，队伍里有人跟着小声骂。',
+          '枪托砸在你的肋骨上{?is.god:，枪托裂了|}。科尔挨了二十鞭，还是不按。他一边挨一边骂，骂的全是你们老家的脏话，骂到后来，队伍里有人跟着小声骂。',
           ...HOOK_an_02,
         ],
       },
@@ -485,12 +486,12 @@ export const SCENES = {
             '一颗门牙飞了出去，落在钱箱里，叮的一声。',
             { speaker: '约瑟普', text: '绞屎！给我绞屎{ta}！' },
             '他想喊的是“绞死”，牙没了，漏风。三百个兵憋笑憋得帽子直抖，科尔嘴里的枪也掉了出来。',
-            '枪托落在你身上，你数不清是几下。你躺在地上还在笑。',
+            '枪托落在你身上，你数不清是几下。{?is.god:枪托断了三支，你站在那里还在笑。|你躺在地上还在笑。}',
             ...HOOK_an_02,
           ],
         },
         fail: {
-          effects: ['hp -4'], goto: 'p_anbennar_03',
+          effects: ['hp -4', 'flag an_josep_hand'], goto: 'p_anbennar_03',
           text: [
             '他拿手一挡，你一拳打中了他手里那枚勋章。别针从他手心扎进去，从手背穿出来。他当着全军叫得像杀猪一样。',
             '科尔趁机吐掉了枪管。约瑟普举着那只手，血顺着你的勋章往下滴。',
@@ -503,12 +504,12 @@ export const SCENES = {
         text: '走到桌子前面伸手：我也看见了，下令的是约瑟普将军。钱呢？',
         check: { skill: 'deception', dc: 12, mods: [{ if: 'is.criminal', n: 2, why: '你混过队领过别人的饷' }] },
         ok: {
-          effects: ['gold +11', 'hp -2'], goto: 'p_anbennar_03',
+          effects: ['gold +11', 'hp -2', 'flag an_own_pay'], goto: 'p_anbennar_03',
           text: [
             '书记数了一上午的钱，头都没有抬，十一枚一摞，推到了你手里。',
             { speaker: '书记', text: '下一个。' },
             '他数完才看清你的脸。全营哄的一声笑了，连号兵都笑了。当了十年兵，你第一次按时领到饷。',
-            '约瑟普的脸黑得像锅底。你挨了两棍，钱没有松手。',
+            '约瑟普气得从科尔嘴里拔出枪来，指着书记骂。科尔到底没有按手印。你挨了两棍，钱没有松手。',
             ...HOOK_an_02,
           ],
         },
@@ -517,7 +518,7 @@ export const SCENES = {
           text: [
             '书记抬头看见是你，吓得把整盒印泥扣在了你脸上。',
             { speaker: '约瑟普', text: '好！大家都看见了，{ta}自己画押了。' },
-            '两个兵抓住你的手，往纸上一按。你满脸通红，也分不清哪些是印泥，哪些是血。',
+            '两个兵抓住你的手，往纸上一按。你满脸通红，也分不清哪些是印泥，哪些是血。有了你这个手印，约瑟普把枪从科尔嘴里拔了出来，用不着他的了。',
             ...HOOK_an_02,
           ],
         },
@@ -562,13 +563,14 @@ export const SCENES = {
       ] },
       { if: 'flag.p_anbennar_03_gate', speaker: '约瑟普', text: '比我猜的早了一刻钟。' },
       { if: 'flag.p_anbennar_03_gate && flag.an_struck', text: '他少了一颗门牙，“钟”字喷出来一口唾沫。苹果他只能切成小片吃。' },
+      { if: 'flag.p_anbennar_03_gate && flag.an_josep_hand', text: '他左手缠着纱布，是你那枚勋章的别针扎穿的。苹果是夹在胳膊弯里削的。' },
       { if: 'flag.p_anbennar_03_gate', speaker: '你', text: '你知道我会跑？' },
       { if: 'flag.p_anbennar_03_gate', speaker: '约瑟普', text: '今天早上，牢里少了一把钥匙。我叫他们别找。' },
-      { if: 'flag.p_anbennar_03_gate', text: '你跑出来的那一身热汗，一下子全凉了。' },
+      { if: 'flag.p_anbennar_03_gate', text: '{?is.god:你站住了。他是在这里等你的。|你跑出来的那一身热汗，一下子全凉了。}' },
       { if: 'flag.p_anbennar_03_gate', speaker: '约瑟普', text: '吊死你，得有人信你是自己吊的。打死一个逃犯，连审都不用审。对面楼上有两百支枪，全对着这道门槛。' },
       { if: 'flag.p_anbennar_03_gate', text: '他往旁边挪了挪，给你让出一条路，拿刀尖朝外面指了指。' },
       { if: 'flag.p_anbennar_03_gate', speaker: '约瑟普', text: '请。怎么，又走到半路不敢去了？跟十年前扔下你娘的时候一样？' },
-      { if: 'flag.p_anbennar_03_gate', text: '往前一步是两百支枪，往后走是那根绳子。' },
+      { if: 'flag.p_anbennar_03_gate', text: '往前一步是两百支枪，往后走是那间牢房。' },
     ],
     choices: [
       {
@@ -630,13 +632,13 @@ export const SCENES = {
         if: '!flag.p_anbennar_03_gate && is.god',
         effects: ['flag p_anbennar_03_gate'], goto: 'p_anbennar_03',
         result: [
-          '绞绳在你两根手指中间变成了灰。手铐自己开了，掉在地上。',
+          '绞绳在你两根手指中间变成了灰。手铐自己开了，你把它拎在手里。',
           '两个狱卒膝盖一软坐了下去，一人捧起一碗汤，一边喝一边掉眼泪。',
           { speaker: '胖狱卒', text: '老天爷，这汤怎么这么咸。' },
           '你走出去的时候，四〇七给他们一人添了一勺，丸子不多不少，都是四个。',
         ],
       },
-      {
+      { effects: ['flag an_knocked'],
         text: '抡起手铐砸旁边那扇铁门，把全营吵醒', if: 'flag.p_anbennar_03_gate', goto: 'p_anbennar_04',
         result: [
           '门槛旁边还有一扇关着的铁门。你抡起手铐砸了上去。咣，咣，咣。',
@@ -650,7 +652,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '转身走回牢里，自己把门关上：我要上法庭', if: 'flag.p_anbennar_03_gate', effects: ['rep union +1'], goto: 'p_anbennar_04',
+        text: '转身走回牢里，自己把门关上：我要上法庭', if: 'flag.p_anbennar_03_gate', effects: ['rep union +1', 'flag an_walked_back'], goto: 'p_anbennar_04',
         result: [
           { speaker: '你', text: '我不跑。你敢不敢让我上法庭，当着全城的人审？' },
           '约瑟普削苹果的刀停住了。他布置了两百支枪，就是没有想到你会往回走。',
@@ -662,7 +664,7 @@ export const SCENES = {
       },
       {
         text: '迈过门槛，叫那两百支枪换个人瞄', tag: '神',
-        if: 'flag.p_anbennar_03_gate && is.god', effects: ['rep union +1'], goto: 'p_anbennar_04',
+        if: 'flag.p_anbennar_03_gate && is.god', effects: ['rep union +1', 'flag an_guns_turned'], goto: 'p_anbennar_04',
         result: [
           { speaker: '约瑟普', text: '还真敢出来？放！' },
           '对面楼上的两百支枪跟着你走了三步，忽然一起掉了个头，全对准了门槛上的约瑟普。楼上的兵拼命往回拽，一支也拽不动。',
@@ -734,7 +736,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '冲法官点头：是我杀的。钱，现在就发', effects: ['flag an_took_blame'], goto: 'p_anbennar_05',
+        text: '冲法官点头：是我杀的。钱，现在就发', effects: ['flag an_took_blame', 'flag an_paid'], goto: 'p_anbennar_05',
         result: [
           '法庭里一点声音都没有，只听见钱袋一只一只落进人手里。约瑟普靠在椅背上，正要笑。',
           '老太太拿着钱袋走到你面前。她站直了，然后弯下腰，给你鞠了一躬。',
@@ -747,17 +749,17 @@ export const SCENES = {
         text: '抢过钱箱，把钱袋往十九家人头上扔：先拿钱，再审我！',
         check: { skill: 'athletics', dc: 13, mods: [{ if: 'is.big', n: 2, why: '法警抱不住你' }] },
         ok: {
-          effects: ['flag an_accused', 'rep union +1', 'hp -4'], goto: 'p_anbennar_05',
+          effects: ['flag an_accused', 'rep union +1', 'hp -4', 'flag an_paid'], goto: 'p_anbennar_05',
           text: [
             '你撞开法警，一胳膊把十九只钱袋全扫进了人堆里。',
             { speaker: '你', text: '拿着！谁也别还！口令是约瑟普喊的，这是他该赔的！' },
-            '年轻寡妇把钱袋塞进了奶娃的襁褓。一个老头干脆坐在钱袋上，两个法警抬他，都没有抬起来。你被按在地上，脸贴着地板，还在笑。',
+            '年轻寡妇把钱袋塞进了奶娃的襁褓。一个老头干脆坐在钱袋上，两个法警抬他，都没有抬起来。{?is.god:四个法警挂在你胳膊上，拽不动你，你还在笑。|你被按在地上，脸贴着地板，还在笑。}',
             '钱他们拿到了，话你也说了。',
             ...HOOK_an_04,
           ],
         },
         fail: {
-          effects: ['flag an_accused', 'hp -4'], goto: 'p_anbennar_05',
+          effects: ['flag an_accused', 'hp -4', 'flag an_paid_seven'], goto: 'p_anbennar_05',
           text: [
             '你扔出去七袋，约瑟普一脚踩住了箱子。你趴在地上，冲着满屋子的人喊：“口令是他喊的！”',
             '七家人攥紧了钱袋。约瑟普锁上箱子，坐在了箱盖上。没有拿到钱的老头爬到你旁边，哑着嗓子问你。',
@@ -769,7 +771,7 @@ export const SCENES = {
       },
       {
         text: '朝桌上的十九只钱袋招招手：过来，各回各家', tag: '神', if: 'is.god',
-        effects: ['flag an_accused', 'rep union +2'], goto: 'p_anbennar_05',
+        effects: ['flag an_accused', 'rep union +2', 'flag an_paid'], goto: 'p_anbennar_05',
         result: [
           '十九只钱袋自己站了起来，跳下桌子，一家一只，蹦进了他们怀里。约瑟普扑上去抓，抓住了一只，被那只钱袋拖着在地板上滑了半圈。',
           { speaker: '你', text: '都起来。钱是你们的，也不用撒谎。口令是他喊的。' },
@@ -796,9 +798,10 @@ export const SCENES = {
       ] },
       { if: '!flag.p_anbennar_05_sold && !flag.auc_again', speaker: '约瑟普', text: '流拍的，按斤装船，送去马利安德砍甘蔗。那里的人活不过三年。到时候谁还记得第一枪是谁开的？' },
       { if: '!flag.p_anbennar_05_sold && !flag.auc_again && flag.an_struck', text: '他现在说话还漏风，“三年”说成了“酸年”。旁边的副官使劲盯着自己的靴子。' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again && flag.an_josep_hand', text: '他左手的纱布还没有拆，两个月了，那根别针扎出来的洞一直没有长好。' },
       { if: '!flag.p_anbennar_05_sold && !flag.auc_again && is.god', text: '绳子在你手腕上，松得像一根面条。你没有挣开。你想看看谁来买你。' },
       { if: '!flag.p_anbennar_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', text: '有人打了个哈欠，有人在嗑瓜子。一只手也没有举起来。约瑟普笑了。那枚砸破你眉骨的铜板就攥在你手心里，还沾着你的血。' },
+      { if: '!flag.p_anbennar_05_sold && !flag.auc_again', text: '有人打了个哈欠，有人在嗑瓜子。一只手也没有举起来。约瑟普笑了。那枚{?is.god:撞弯了的铜板就攥在你手心里|砸破你眉骨的铜板就攥在你手心里，还沾着你的血}。' },
 
       { if: '!flag.p_anbennar_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。台下有人催他快点，后面还排着一台钢琴。' },
       { if: '!flag.p_anbennar_05_sold && flag.auc_again', text: '约瑟普掏出怀表，对着你晃了晃。你手心里那枚铜板已经攥热了。' },
@@ -819,7 +822,7 @@ export const SCENES = {
         effects: ['flag p_anbennar_05_sold', 'level 2', 'item +one_copper', 'quest q_comet start'],
         goto: 'p_anbennar_05',
         result: [
-          '你举起那枚带血的铜板。',
+          '你举起那枚铜板。',
           { speaker: '你', text: '我要。一枚铜板。我自己买我自己。' },
           '全场静了一下，然后笑翻了，有人笑得从看台上滑了下去。可是你每说一个字，场边的魔晶灯就跟着亮一下。',
           '佩尔没有笑。他看看灯，又看看你，两根手指掰开了你的嘴，叫台下看牙。',
@@ -872,7 +875,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '走到第一排，把那顶捏扁的帽子扣回他头上：将军，帽子', if: 'flag.p_anbennar_05_sold', effects: ['rep union +1'], goto: 'a1_01',
+        text: '走到第一排，把那顶捏扁的帽子扣回他头上：将军，帽子', if: 'flag.p_anbennar_05_sold', effects: ['rep union +1', 'flag an_hat'], goto: 'a1_01',
         result: [
           '你把帽子扣在约瑟普头上，还替他正了正。帽子扁成了一张饼，两边耷拉下来，正好盖住他的耳朵。',
           '全场转过来笑他。两个副官拔出了枪。后面那个左手戴手套的德希尔德咳嗽了一声，枪又插了回去。',
@@ -885,7 +888,7 @@ export const SCENES = {
         if: 'flag.p_anbennar_05_sold',
         check: { skill: 'intimidation', dc: 13, mods: [{ if: 'flag.an_struck', n: 3, why: '他被你打掉过门牙' }, { if: 'flag.an_aim', n: 2, why: '你拿枪指过他' }] },
         ok: {
-          effects: ['rep union +1'], goto: 'a1_01',
+          effects: ['rep union +1', 'flag an_medal'], goto: 'a1_01',
           text: [
             '约瑟普往后退了一步，一只手不由自主按住了胸口的内袋。',
             '勋章就在那里。他天天带在身上，睡觉大概也压在枕头下面。你把那只口袋记住了。',
@@ -903,7 +906,7 @@ export const SCENES = {
         },
       },
       {
-        text: '立正，把十九个名字从第一个开始念', if: 'flag.p_anbennar_05_sold', effects: ['world press +1'], goto: 'a1_01',
+        text: '立正，把十九个名字从第一个开始念', if: 'flag.p_anbennar_05_sold', effects: ['world press +1', 'flag an_names'], goto: 'a1_01',
         result: [
           { if: 'flag.an_took_blame', text: '你替那十九家人认了罪，他们今天全来了，坐在看台最高的地方，坐的是最便宜的票。' },
           { if: 'flag.an_accused', text: '你在法庭上喊过是谁下的令，那十九家人今天全来了，坐在看台最高的地方，坐的是最便宜的票。' },
@@ -966,7 +969,7 @@ export const SCENES = {
       {
         text: '甩开维塞的手，朝女王喊：住口！', if: '!flag.p_lorent_01_done', effects: ['flag p_lorent_01_done'], goto: 'p_lorent_01',
         result: [
-          '维塞的指甲在你脖子上划出三道血印。满殿比你大的官有二百九十九个，全低着头。你站直了。',
+          '维塞的指甲在你脖子上{?is.god:断了两片|划出三道血印}。满殿比你大的官有二百九十九个，全低着头。你站直了。',
           { speaker: '你', text: '住口！' },
           '你教过她三年书，从来没有朝她大过声。女王转过头来看你，嘴还张着。她想叫人把你拖下去，可是她也说不出来了。',
         ],
@@ -1028,7 +1031,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '扶女孩起来，送她出殿', if: 'flag.p_lorent_01_done', effects: ['rep union +1'], goto: 'p_lorent_02',
+        text: '扶女孩起来，送她出殿', if: 'flag.p_lorent_01_done', effects: ['rep union +1', 'flag lo_led_out'], goto: 'p_lorent_02',
         result: [
           '你把女孩扶起来，她的腿是软的，半个身子都挂在你胳膊上。三百个人往两边让，谁也不肯让你们碰到衣角。',
           '你踩着一地碎玻璃往外走，靴子咯吱作响。靴子是新的，上个月真霜月不知道谁放在你门口，没有落款，管家以为是老爷赏的。',
@@ -1041,7 +1044,7 @@ export const SCENES = {
         if: 'flag.p_lorent_01_done && !flag.p_lorent_01_free',
         check: { skill: 'athletics', dc: 12, mods: [{ if: 'is.big', n: 2, why: '你力气大' }] },
         ok: {
-          effects: ['rep church +1'], goto: 'p_lorent_02',
+          effects: ['rep church +1', 'flag lo_crown'], goto: 'p_lorent_02',
           text: [
             '你两步跨上台阶，抓住王冠就往上提。它动了，只动了一点点。卡斯蒂娜疼得叫出了声，一行血从头发里淌下来，流进了她的眼睛。',
             '她没有躲。她攥住你的手，跟你一起往上拔。',
@@ -1053,7 +1056,7 @@ export const SCENES = {
           ],
         },
         fail: {
-          effects: ['hp -2', 'rep church +1'], goto: 'p_lorent_02',
+          effects: ['hp -2', 'rep church +1', 'flag lo_crown'], goto: 'p_lorent_02',
           text: [
             '你的手刚碰到王冠就烫掉了一层皮。你咬着牙没有松，它纹丝不动。',
             { speaker: '卡斯蒂娜', text: '没有用的。我试过，我拿剪刀都试过。你快走，她要醒了！' },
@@ -1072,7 +1075,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '朝满朝喊：你们都听见了，听见的举手！', if: 'flag.p_lorent_01_done', effects: ['world press +1'], goto: 'p_lorent_02',
+        text: '朝满朝喊：你们都听见了，听见的举手！', if: 'flag.p_lorent_01_done', effects: ['world press +1', 'flag lo_hands'], goto: 'p_lorent_02',
         result: [
           { speaker: '你', text: '你们都听见了！那不是她的声音！听见的举手！' },
           '三百个人出不了声，可是手还能动。只有一只手举了起来，是跪着的那个女孩，举得笔直，血从嘴唇上往下滴。',
@@ -1093,6 +1096,7 @@ export const SCENES = {
       '第二记打在右脸上：“妄议圣躬。”',
       '奥古斯坦·西尔·维塞七十岁了，替王室管了一辈子大印，没有盖错过一个。他打人也讲究，每打一下，先把袖口捋平。',
       { if: 'is.god', text: '你的脸没事，他的手肿了起来。他换了一只手，接着打。你倒有点佩服他。' },
+      { if: 'flag.p_lorent_01_free', text: '他已经叫侍女把女王架走了，说她受了惊。她回头找你，让人捂着嘴拖进了侧门。' },
       { speaker: '你', text: '那不是女王！有别人在用她的嘴说话！你们刚才全都听见了！' },
       '大臣们的嗓子已经回来了，三百张嘴，谁也没有用。只有后排一位老臣扶着手杖站了起来。',
       { speaker: '老臣', text: '我听见了。那个声音……' },
@@ -1111,7 +1115,7 @@ export const SCENES = {
       '这句话比三记耳光都疼。那十天的事你一点也不记得，只记得自己光着脚坐在家门口醒过来，门牙少了半颗。你一直觉得，你是怕了，装的病。',
       '笔落了下去。先是你哥哥，然后是你。',
       { text: '从今天起，你没有姓。', cls: 'blow' },
-      '两个卫兵又揪出来一个侍女，叫科莱特。刚才你满嘴是血，全殿只有她敢给你递一杯水。',
+      '两个卫兵又揪出来一个侍女，叫科莱特。{?is.god:刚才你一个人站在殿上|刚才你满嘴是血}，全殿只有她敢给你递一杯水。',
       { speaker: '维塞', text: '你再说一个字，十鞭。你十鞭，她十鞭。' },
       '科莱特吓得直抖，却朝你使劲摇头。你看不懂她是叫你别说，还是叫你别管她。',
     ],
@@ -1121,8 +1125,8 @@ export const SCENES = {
         result: [
           { speaker: '你', text: '放开她，她那十鞭算我的！' },
           '第一鞭下来，你喊：“我签的是探视登记！”第二鞭：“纸是你换的！”第三鞭：“公主没有疯！”维塞叫人堵你的嘴，堵嘴的卫兵抱着块抹布，绕着你走了三圈，就是找不着你的嘴在哪里。',
-          '二十鞭打完，你一句没有落下。你趴在地上，听见手杖敲着石板，一下一下往门口走。是后排那位老臣。',
-          { speaker: '维塞', text: '女王还没有散朝！你去哪里？' },
+          '二十鞭打完，{?is.god:鞭子断了三根，|}你一句没有落下。你{?is.god:站在那里|趴在地上}，听见手杖敲着石板，一下一下往门口走。是后排那位老臣。',
+          { speaker: '维塞', text: '还没有散朝！你去哪里？' },
           { speaker: '老臣', text: '回家。我要把今天听见的写下来，签上我自己的名字。' },
           '他没有朝王座行礼，就这么走了出去。',
           ...HOOK_lo_02,
@@ -1131,7 +1135,7 @@ export const SCENES = {
       {
         text: '咽回去', effects: ['flag lo_swallowed'], goto: 'p_lorent_03',
         result: [
-          '你闭上了嘴。你咽下去的那一口全是血。',
+          '你闭上了嘴。{?is.god:你能把这座宫殿掀了，可是鞭子就举在她背后。|你咽下去的那一口全是血。}',
           { speaker: '维塞', text: '早这样，何必呢。' },
           '卫兵松开了科莱特，她一鞭也没有挨。满朝的人都松了一口气，有人还笑出了声：到底是怕了。',
           { if: '!flag.p_lorent_01_free', text: '王座上那个老太太的声音也笑了，像在夸一条学会坐下的狗：“好孩子。”' },
@@ -1161,10 +1165,10 @@ export const SCENES = {
         },
       },
       {
-        text: '还他一记耳光', effects: ['flag lo_said_it', 'hp -5'], goto: 'p_lorent_03',
+        text: '还他一记耳光', effects: ['flag lo_said_it', 'hp -5', 'flag lo_slap1'], goto: 'p_lorent_03',
         result: [
           '啪的一声，维塞的假发飞了出去，落进御前的火盆，烧得滋滋响。一股焦味。',
-          '没有人敢笑。女王笑了。是她自己的声音，只有一声，她马上用手捂住了嘴。',
+          '没有人敢笑。{?flag.p_lorent_01_free:侧门后面有人笑了，是女王自己的声音，只有一声，马上让人捂住了。|女王笑了。是她自己的声音，只有一声，她马上用手捂住了嘴。}',
           { speaker: '维塞', text: '二十鞭！全打在{ta}一个人身上！' },
           '他光着头，气得忘了那个侍女。你每挨一鞭就喊一句，女王不是女王，纸是他换的，公主没有疯，从头喊到尾，一句都没有落下。',
           ...HOOK_lo_02,
@@ -1222,10 +1226,10 @@ export const SCENES = {
           combat: FIGHT_p_lorent_03,
         },
       },
-      {
+      { effects: ['flag lo_vow_paper'],
         text: '把钥匙塞回去：你走，我替你挡着。这是我欠你的',
         result: [
-          '钥匙刚塞进裂缝，又让她推了出来，掉在你手心里。你再塞，她再推。第三次，她连钥匙带你的手指一起攥住，攥得你生疼。',
+          '钥匙刚塞进裂缝，又让她推了出来，掉在你手心里。你再塞，她再推。第三次，她连钥匙带你的手指一起攥住，攥得死紧。',
           '她拿另一只手写字，一笔比一笔重。',
           { text: '你欠我四年。死了怎么还？先去叫他把那张纸吃下去。', cls: 'letter' },
           { speaker: '你', text: '好。我当着全国的人，叫他吃下去。' },
@@ -1234,7 +1238,7 @@ export const SCENES = {
         ],
         combat: FIGHT_p_lorent_03,
       },
-      {
+      { effects: ['flag lo_gave_hand'],
         text: '把右手搁在窗台上：我认了，你砍准一点',
         check: { skill: 'deception', dc: 12, mods: [{ if: 'is.criminal', n: 2, why: '你骗过比他精的人' }] },
         ok: {
@@ -1254,7 +1258,7 @@ export const SCENES = {
           combat: FIGHT_p_lorent_03,
         },
       },
-      {
+      { effects: ['flag lo_healed'],
         text: '把手伸进玻璃里，替公主擦掉嘴角的血', tag: '神', if: 'is.god', goto: 'p_lorent_04',
         result: [
           '玻璃像水一样让开了。你替她擦掉嘴角的血，那道口子合上了。她愣了一会儿，四年里第一次笑了，还是紧闭着嘴笑的。',
@@ -1284,8 +1288,8 @@ export const SCENES = {
       { if: '!flag.p_lorent_04_knife && !flag.lo_grab', text: '掌印官到了。医官还是元旦那个医官，刀也还是那一把。' },
       { if: '!flag.p_lorent_04_knife && flag.lo_plead', text: '走廊里有人拽了你一把。是元旦你替她求过情的那个女孩，她爹把她送到使馆来躲风头。她朝楼上直努嘴：“四楼！衣帽间！快！”' },
       { if: '!flag.p_lorent_04_knife', text: [
-        '楼梯只有一条，他们正在上来。你一路退到四楼的衣帽间，没有别的门，只有几排大衣，和一台专管接外套的机器，编号二二〇。',
-        '它朝你伸出手。你慌得昏了头，真把外套脱给了它。它接过去，在左肩掸了两下。',
+        '{?is.god:你不怕那把刀。你想躲起来，听听他当着大使会说什么。|}楼梯只有一条，他们正在上来。你一路退到四楼的衣帽间，没有别的门，只有几排大衣，和一台专管接外套的机器，编号二二〇。',
+        '它朝你伸出手。{?is.god:不知道为什么，你真把外套脱给了它。|你慌得昏了头，真把外套脱给了它。}它接过去，在左肩掸了两下。',
       ] },
       { if: '!flag.p_lorent_04_knife', speaker: '你', text: '我哥哥出门以前也这样。' },
       { if: '!flag.p_lorent_04_knife && flag.p_lorent_02_name', text: '它从外套口袋里摸出一条纸，是你从族谱上撕下来的，写着哥哥埃米尔的名字。它看了看，塞进你贴身的衣兜，又替你把扣子扣上了。' },
@@ -1308,7 +1312,7 @@ export const SCENES = {
       { if: 'flag.p_lorent_04_knife', text: '你跟维塞脸对着脸。', cls: 'blow' },
       { if: 'flag.p_lorent_04_scarf', text: '他吓得往后一跳，没有跳成，脖子上的围巾把他勒了回来，假发飞进了貂皮堆里。他两只手扯着那个死结，脸涨得发紫，还在喊。' },
       { if: 'flag.p_lorent_04_knife', speaker: '维塞', text: '按住{ta}！' },
-      { if: 'flag.p_lorent_04_knife', text: '两个卫兵把你从衣架上摘下来，按着跪在地上。医官捏开你的嘴，弯刀伸了过来，铁是凉的。使馆的文书全挤在门口看。' },
+      { if: 'flag.p_lorent_04_knife', text: '两个卫兵把你从衣架上摘下来，{?is.god:按了三次，你还是站着|按着跪在地上}。医官捏开你的嘴，弯刀伸了过来，铁是凉的。使馆的文书全挤在门口看。' },
       { if: 'flag.p_lorent_04_knife', speaker: '维塞', text: '忍一忍。没了舌头，你以后就再也不用说谎了。' },
     ],
     choices: [
@@ -1317,7 +1321,7 @@ export const SCENES = {
         if: '!flag.p_lorent_04_knife',
         check: { skill: 'stealth', dc: 12, mods: [{ if: 'is.small', n: 2, why: '你夹在两件貂皮中间，正合适' }] },
         ok: {
-          effects: ['world press +1', 'flag p_lorent_04_knife'], goto: 'p_lorent_04',
+          effects: ['world press +1', 'flag p_lorent_04_knife', 'flag lo_overheard'], goto: 'p_lorent_04',
           text: [
             '维塞压低了声音。他以为屋里只有机器。',
             { speaker: '维塞', text: '女王昨天又写信问我，那孩子的门牙是怎么缺的。她问这个干什么？' },
@@ -1378,7 +1382,7 @@ export const SCENES = {
         },
       },
       {
-        text: '一口咬住医官的手指，不松口', if: 'flag.p_lorent_04_knife', effects: ['hp -2'], goto: 'p_lorent_05',
+        text: '一口咬住医官的手指，不松口', if: 'flag.p_lorent_04_knife', effects: ['hp -2', 'flag lo_bit'], goto: 'p_lorent_05',
         result: [
           '医官叫得整条街都亮了灯。卫兵打你，你不松口。维塞亲自来掰你的嘴，掰不开。',
           '等他把手指抽出去，上面留着一圈牙印，正中间缺了半颗。',
@@ -1387,7 +1391,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '冲着红宝石喊：你不是要听我再喊一遍吗？割了可就没有了', if: 'flag.p_lorent_04_knife', effects: ['world press +1'], goto: 'p_lorent_05',
+        text: '冲着红宝石喊：你不是要听我再喊一遍吗？割了可就没有了', if: 'flag.p_lorent_04_knife', effects: ['world press +1', 'flag lo_called_ruby'], goto: 'p_lorent_05',
         result: [
           '医官的刀停住了。维塞也停住了，他比谁都清楚你在跟谁说话。',
           { speaker: '维塞', text: '你别乱喊。你别把她叫来！' },
@@ -1395,7 +1399,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '自己把舌头伸出来：来，当着全使馆割', if: 'flag.p_lorent_04_knife', effects: ['rep church +1'], goto: 'p_lorent_05',
+        text: '自己把舌头伸出来：来，当着全使馆割', if: 'flag.p_lorent_04_knife', effects: ['rep church +1', 'flag lo_tongue_out'], goto: 'p_lorent_05',
         result: [
           '你把舌头伸了出来，伸得老长，眼睛盯着门口那群文书，一个一个看过去。',
           '他们都是替维塞写了一辈子字的人。有人把手里的笔折断了，有人转身就走。医官看看你，又看看他们，刀举着，怎么也落不下去。',
@@ -1423,7 +1427,7 @@ export const SCENES = {
       { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: '洛伦特大使坐在他旁边，两眼发直，领针上那颗红宝石正一点一点亮起来。落到他手里，你就得回到那座宫殿，跪在那顶王冠前面。' },
       { if: '!flag.p_lorent_05_sold && !flag.auc_again && is.god', text: '号牌的铁链在你脖子上开了三次，守卫给你锁了三次。最后他干脆用手拎着。' },
       { if: '!flag.p_lorent_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: '一只手也没有举起来。维塞蘸了蘸墨水。他用来砸破你眉骨的那枚铜板，就攥在你手心里，还沾着你的血。' },
+      { if: '!flag.p_lorent_05_sold && !flag.auc_again', text: '一只手也没有举起来。维塞蘸了蘸墨水。他用来砸你的那枚铜板，就攥在你手心里，{?is.god:还弯着|还沾着你的血}。' },
 
       { if: '!flag.p_lorent_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。大使领针上的红宝石越来越亮，他的手正一点一点往上抬。' },
       { if: '!flag.p_lorent_05_sold && flag.auc_again', text: '维塞的笔尖已经落在族谱上，就等佩尔开口。你手心里那枚铜板攥热了。' },
@@ -1497,7 +1501,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '把成交单递到维塞鼻子下面：大人，卖家要盖印', if: 'flag.p_lorent_05_sold', effects: ['rep charter +1'], goto: 'a1_01',
+        text: '把成交单递到维塞鼻子下面：大人，卖家要盖印', if: 'flag.p_lorent_05_sold', effects: ['rep charter +1', 'flag lo_stamped'], goto: 'a1_01',
         result: [
           '单子上写着：洛伦特使馆，今将此人售予此人自己。买卖要作数，卖家得盖印，使馆的印就挂在维塞腰上。',
           '他看了一遍，又看了一遍。手续齐全，一个字都没有错。他盖了一辈子的印，从来没有扣过一张手续齐全的单子。',
@@ -1507,7 +1511,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '冲着大使的领针喊：卡斯蒂娜，撑住！', if: 'flag.p_lorent_05_sold', effects: ['hp -2', 'rep church +1'], goto: 'a1_01',
+        text: '冲着大使的领针喊：卡斯蒂娜，撑住！', if: 'flag.p_lorent_05_sold', effects: ['hp -2', 'rep church +1', 'flag lo_called_castine'], goto: 'a1_01',
         result: [
           '红宝石猛地一暗。有那么一小会儿，大使嘴里传出来一个年轻女人的抽泣声，跑着调，然后没了。她听见了。',
           '大使摸着自己的嘴，用自己的声音问旁边的人。',
@@ -1517,12 +1521,12 @@ export const SCENES = {
         ],
       },
       {
-        text: '走到掌印官面前，还他第一记耳光：剩下两记先欠着', if: 'flag.p_lorent_05_sold', effects: ['world press +1', 'hp -2'], goto: 'a1_01',
+        text: '走到掌印官面前，还他{?flag.lo_slap1:第二|第一}记耳光：剩下{?flag.lo_slap1:一|两}记先欠着', if: 'flag.p_lorent_05_sold', effects: ['world press +1', 'hp -2', 'flag lo_slap2'], goto: 'a1_01',
         result: [
           '你走到维塞面前，先学着他的样子，把袖口捋平。',
-          { speaker: '你', text: '御前喧哗。' },
-          '啪的一声，全场都听见了。他捂着左脸，嘴里还在念：“殴打命官，第七条，第七条……”',
-          { speaker: '你', text: '剩下两记先欠着。你给我记清楚，你不是从来不记错吗？' },
+          { speaker: '你', text: '{?flag.lo_slap1:妄议圣躬|御前喧哗}。' },
+          '啪的一声，全场都听见了。他捂着{?flag.lo_slap1:右脸|左脸}，嘴里还在念：“殴打命官，第七条，第七条……”',
+          { speaker: '你', text: '剩下{?flag.lo_slap1:一|两}记先欠着。你给我记清楚，你不是从来不记错吗？' },
           '卫兵的剑鞘抽在你背上，不疼。你好久没有这么痛快过了。',
           ...HOOK_run,
         ],
@@ -1587,7 +1591,7 @@ export const SCENES = {
           '你跳上桌子，指着他们一个一个报名字。报到谁，谁就拿另一只手挡住脸，举着的那只却没有放下来。',
           { speaker: '你', text: '玛吉婶，我记住了！铁匠，我记住了！爹，你是第一个，我也记住了！' },
           { speaker: '镇长', text: '把{ta}的嘴堵上！' },
-          '治安官一棍打在你腿上，你从桌上摔了下来，趴在地上喊。',
+          '治安官一棍打在你腿上，{?is.god:棍子断了，你站在桌上喊|你从桌上摔了下来，趴在地上喊}。',
           { speaker: '你', text: '都把手放下！' },
         ],
       },
@@ -1614,7 +1618,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '把五五一扶起来', if: 'flag.p_concord_01_done', effects: ['rep union +1'], goto: 'p_concord_02',
+        text: '把五五一扶起来', if: 'flag.p_concord_01_done', effects: ['rep union +1', 'flag co_lifted551'], goto: 'p_concord_02',
         result: [
           '它躺在地上，肚子上瘪了一块，手指还一下一下地点着，还在数。你把它扶起来，擦了擦它胸口的铁牌。',
           '它从第一排重新点起，点到你爹头顶，手指停了一下，缩了回去，从下一个接着数。',
@@ -1623,7 +1627,7 @@ export const SCENES = {
           ...HOOK_co_01,
         ],
       },
-      {
+      { effects: ['flag co_grabbed_pa'],
         text: '揪住你爹的领子：为什么是你第一个？', if: 'flag.p_concord_01_done', goto: 'p_concord_02',
         result: [
           { speaker: '你', text: '四十个人都在等别人先举。你凭什么第一个？' },
@@ -1717,14 +1721,14 @@ export const SCENES = {
         text: '捏住他的鼻子，把瓶口对准他的嘴：爹，你先喝',
         check: { skill: 'insight', dc: 12, alt: ['intimidation'] },
         ok: {
-          effects: ['flag co_drank', 'gold +10'], goto: 'p_concord_03',
+          effects: ['flag co_drank', 'gold +10', 'flag co_took_ten'], goto: 'p_concord_03',
           text: [
             '他憋得脸都紫了，还是不张嘴。你一直盯着他的眼睛。他熬不住了。',
             { speaker: '约拿', text: '有药！酒里有药！治安官给的！你一睡着他们就抬你上船！' },
             { speaker: '约拿', text: '外面四个人，十个金冠，都在我兜里！你别灌我！' },
             '你掏空了他的口袋。十个金冠，还是热的。他胳膊抬不起来，只能扭着身子躲，躲得像条鱼。',
             { speaker: '你', text: '这是我的卖身钱。' },
-            '窗户钉死了，门外站着四个人，你跑不掉。你看了看那瓶酒，仰起头，自己把它喝干了。',
+            '窗户钉死了，门外站着四个人{?is.god:|，你跑不掉}。你看了看那瓶酒，仰起头，自己把它喝干了。',
             { speaker: '你', text: '你的酒，我喝完了。以后我不欠你的。' },
             { if: '!is.god', text: '你揣着十个金冠推开了门，走出去五步才倒下。那四个人一直举着灯往后退，没有一个敢先碰你。' },
             { if: 'is.god', text: '你揣着十个金冠推开了门。药对你没有用，你走出去五步，回头看了你爹一眼，自己躺在了雪地里，把眼睛闭上。那四个人举着灯，过了很久才敢过来碰你。' },
@@ -1812,7 +1816,7 @@ export const SCENES = {
           combat: FIGHT_p_concord_03,
         },
       },
-      {
+      { effects: ['flag co_axe'],
         text: '从墙上摘下斧子，顶住船长的后腰：叫他们停手',
         check: { skill: 'intimidation', dc: 12, mods: [{ if: 'is.greenskin', n: 2, why: '他怕绿皮拿斧子' }] },
         ok: {
@@ -1833,7 +1837,7 @@ export const SCENES = {
       },
       {
         text: '翻到船舷外面，只用一只手抓着：我值四百。再钉一颗，我就松手',
-        effects: ['hp -2'],
+        effects: ['hp -2', 'flag co_overboard'],
         result: [
           '浪头拍在你脸上，你的手指一根一根发麻。船长的脸白了。这一船货里，只有你没有买保险。',
           { speaker: '船长', text: '别松！别松！都给我停手！' },
@@ -1865,7 +1869,7 @@ export const SCENES = {
       '他在撒谎。他亲眼看见开舱的是你。可是你一吃官司就卖不成了，四百金冠打了水漂，所以他指着乌戈，还朝你挤了挤眼睛。',
       { if: '!flag.p_concord_03_calm', text: '乌戈就是带头拉帆，救了这条船的人。他知道是你，可他一个字也不说，连看都不往你这边看，生怕别人跟着看过来。' },
       { if: 'flag.p_concord_03_calm', text: '乌戈就是在水里举着孩子的那个大个子。他知道是你，可他一个字也不说，连看都不往你这边看，生怕别人跟着看过来。' },
-      { if: 'is.god', text: '你留神的时候，子弹伤不了你。可是它伤得了乌戈，也伤得了他后面跪着的二十几个人。' },
+      { if: 'is.god', text: '子弹伤不了你。可是它伤得了乌戈，也伤得了他后面跪着的二十几个人。' },
       { speaker: '治安军', text: '一。' },
       '跳板旁边站着一个戴草帽的买办，是巨魔湾一个种植园派来提货的。他闲着没事，翻了翻你脖子上的牌子，看见“苦橡镇”三个字，乐了。',
       { speaker: '买办', text: '苦橡镇？我们庄园的厨娘也是那里的。烦死人了，每来一船人她都要问一遍，有没有人知道她两个孩子埋在哪里。' },
@@ -1896,7 +1900,7 @@ export const SCENES = {
           effects: ['hp -5', 'flag co_ugo_free'], goto: 'p_concord_05',
           text: [
             '二十几个人一起站了起来，拖着链子往四面八方撞。治安军的枪不知道该打谁，栈桥上的货箱倒了一片，鸡笼子全开了，满天都是鸡。',
-            '乌戈背着孩子，从栈桥尽头跳进了海里。有人朝他举枪，你撞了过去，{?is.god:光顾着看他，忘了留神自己，|}子弹钻进了你的肩膀。',
+            '乌戈背着孩子，从栈桥尽头跳进了海里。有人朝他举枪，你撞了过去，{?is.god:子弹在你肩膀上碰扁了，掉进了水里|子弹钻进了你的肩膀}。',
             '等烟散了，跪着的只剩下五个跑不动的老人。买办的草帽也没了。',
             ...HOOK_co_04,
           ],
@@ -1912,7 +1916,7 @@ export const SCENES = {
         },
       },
       {
-        text: '求买办：把我也买走，我去你们庄园', effects: ['flag co_ugo_sold'], goto: 'p_concord_05',
+        text: '求买办：把我也买走，我去你们庄园', effects: ['flag co_ugo_sold', 'flag co_ugo_message'], goto: 'p_concord_05',
         result: [
           { speaker: '你', text: '买我！她是我娘！我干什么都行！' },
           { speaker: '买办', text: '你？四百？买你一个够买他四个。不要。' },
@@ -1947,7 +1951,7 @@ export const SCENES = {
     text: [
       // 第一步
       { if: '!flag.p_concord_05_sold && !flag.auc_again', text: [
-        '“苦橡镇抵债的，毁过两把锁，脸上有伤，吃得多。”拍卖师佩尔念完，自己先叹了口气。',
+        '“苦橡镇抵债的，毁过两把锁，{?is.god:|脸上有伤，}吃得多。”拍卖师佩尔念完，自己先叹了口气。',
         '你站在台上，脖子上还挂着那块写着四百的木牌，四百划掉了，改成了一千。',
         '镇长和你爹坐在最后一排，专门赶来看你卖掉。卖不掉，一千金冠的欠条就得退回镇上。他们的手垂在膝盖上，元旦到现在，还是没有抬起来过。',
       ] },
@@ -1955,7 +1959,7 @@ export const SCENES = {
       { if: '!flag.p_concord_05_sold && !flag.auc_again', text: '你看着他，心里想的是你娘。她在甘蔗地里，一船一船地问你埋在哪里。' },
       { if: '!flag.p_concord_05_sold && !flag.auc_again && is.god', text: '守卫本来要给你上铁链。他刚一靠近，链子就从他手里游走了，像一条蛇。他装作没有这回事。' },
       { if: '!flag.p_concord_05_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_concord_05_sold && !flag.auc_again', text: '一只手也没有举起来，今天轮到别人不举手了。你爹给你的那枚“路费”，就攥在你手心里，还沾着你眉骨上的血。' },
+      { if: '!flag.p_concord_05_sold && !flag.auc_again', text: '一只手也没有举起来，今天轮到别人不举手了。你爹给你的那枚“路费”，就攥在你手心里，{?is.god:还弯着|还沾着你眉骨上的血}。' },
 
       { if: '!flag.p_concord_05_sold && flag.auc_again', text: '佩尔的槌子还举在半空。约拿在最后一排冲你挤眼睛，叫你笑。' },
       { if: '!flag.p_concord_05_sold && flag.auc_again', text: '甘蔗地的人已经把秤挂好了。你手心里那枚铜板攥热了。' },
@@ -2025,7 +2029,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '走到他面前转着铜板：我娘还活着。骗了我十年，就卖了这么点？', if: 'flag.p_concord_05_sold', effects: ['hp -2', 'world press +1'], goto: 'a1_01',
+        text: '走到他面前转着铜板：我娘还活着。骗了我十年，就卖了这么点？', if: 'flag.p_concord_05_sold', effects: ['hp -2', 'world press +1', 'flag co_told_pa'], goto: 'a1_01',
         result: [
           '约拿的脸一下子没了血色。',
           { speaker: '约拿', text: '谁告诉你的？谁跟你说的？' },
@@ -2036,7 +2040,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '问佩尔：我买下自己，苦橡镇那四百算谁还的？', if: 'flag.p_concord_05_sold', effects: ['rep charter +1'], goto: 'a1_01',
+        text: '问佩尔：我买下自己，苦橡镇那四百算谁还的？', if: 'flag.p_concord_05_sold', effects: ['rep charter +1', 'flag co_town_owes'], goto: 'a1_01',
         result: [
           '佩尔翻开条例，舔着手指头一页一页找，找到了，自己先乐了。',
           { speaker: '佩尔', text: '您付清了自己，也就付清了镇上那笔债。算您还的。苦橡镇从现在起，欠您四百金冠。' },
@@ -2050,7 +2054,7 @@ export const SCENES = {
         if: 'flag.p_concord_05_sold',
         check: { skill: 'athletics', dc: 12, mods: [{ if: "faction == 'shield'", n: 2, why: '你早就盯着那几根绳子' }] },
         ok: {
-          effects: ['rep union +1'], goto: 'a1_01',
+          effects: ['rep union +1', 'flag co_freed42'], goto: 'a1_01',
           text: [
             '你拔了守卫的刀，一刀一根，四十二号到四十五号全松了绑。瘸腿老兵，胖厨子，还有一对抱在一起不肯分开卖的姐妹。',
             { speaker: '瘸腿老兵', text: '往左跑！门我们来堵！' },
@@ -2059,7 +2063,7 @@ export const SCENES = {
           ],
         },
         fail: {
-          effects: ['hp -2', 'rep union +1'], goto: 'a1_01',
+          effects: ['hp -2', 'rep union +1', 'flag co_freed42'], goto: 'a1_01',
           text: [
             '你只来得及砍开四十二号，守卫的棍子就到了。四十二号是个瘸腿老兵，他转身一头撞在守卫肚子上，两个人一起滚进了乐池。',
             { speaker: '瘸腿老兵', text: '跑你的！我好久没打架了！' },

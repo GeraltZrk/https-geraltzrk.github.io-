@@ -3,7 +3,7 @@ export const ITEMS = {
   one_copper: {
     id: 'one_copper',
     name: '一枚铜板',
-    desc: '你在旧斗兽场买下自己花的价钱。它砸破过你的眉骨，旁边还有一点洗不掉的血。',
+    desc: '你在旧斗兽场买下自己花的价钱。上台以前，有人拿它砸过你的脸。',
     value: 0,
     quest: true,
   },

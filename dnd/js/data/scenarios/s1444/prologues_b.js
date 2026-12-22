@@ -88,7 +88,7 @@ export const SCENES = {
       { if: '!flag.p_x_dead', text: '箭只进去一半。他伸手去拔，一使劲，只扯下来一片箭羽，攥进了手心。那片羽毛上有个缺口，是你自己剪的，你的每支箭都这么剪。' },
       { if: '!flag.p_x_dead', speaker: '大酋长', text: '胸口一把剑，脖子一支箭。你们拿我当针插？' },
       { if: '!flag.p_x_dead', text: '你们俩躺在半座碎掉的屋顶里，瓦灰呛得人睁不开眼。团长蓝牙埋在旁边，只露出一张脸，眼睛睁着，看着你。' },
-      { if: '!flag.p_x_dead', text: '大酋长的指头又收紧了一圈。你的喉咙咯的一声，眼前的东西一样一样黑了下去。' },
+      { if: '!flag.p_x_dead && !is.god', text: '大酋长的指头又收紧了一圈。你的喉咙咯的一声，眼前的东西一样一样黑了下去。' },
       { if: '!flag.p_x_dead && is.god', text: '他掐得很卖力，你倒不疼。他自己也纳闷，把手换了个地方，又掐了一次。' },
       { if: '!flag.p_x_dead', text: '箭尾就在你鼻子前面，一抖一抖，跟着他的脉一起跳。再往下按一巴掌深，他就完了。' },
       { if: '!flag.p_x_dead', speaker: '大酋长', text: '说啊，叫什么？我杀过上万个，从天上掉下来的，你是第一个。' },
@@ -127,19 +127,19 @@ export const SCENES = {
         ],
       },
       {
-        text: '一口血吐过去，趁他闭眼往下按', if: '!flag.p_x_dead', effects: ['damage 1d4', 'flag p_spat', 'flag p_x_dead'], goto: 'p_wex_02',
+        text: '一口{?is.god:唾沫|血}吐过去，趁他闭眼往下按', if: '!flag.p_x_dead', effects: ['damage 1d4', 'flag p_spat', 'flag p_x_dead'], goto: 'p_wex_02',
         result: [
-          '你掉下来的时候咬破了舌头，满嘴都是血。你全喷在他脸上。',
+          '{?is.god:你一口唾沫啐在他眼睛里。|你掉下来的时候咬破了舌头，满嘴都是血。你全喷在他脸上。}',
           '他眼睛一闭，你的手掌就拍在了箭尾上。一下，两下。他疼得把你往瓦堆上磕，你抓着箭不放，磕一下，箭就往里走一截。',
           '他是自己把箭磕进去的。等他想明白，已经晚了。',
-          '他抹掉眼睛上的血，看清了你，笑了，用口型说：记住你了。然后他整个人压了下来，不动了。蓝牙躺在旁边，从头看到了尾。',
+          '他抹了一把眼睛，看清了你，笑了，用口型说：记住你了。然后他整个人压了下来，不动了。蓝牙躺在旁边，从头看到了尾。',
         ],
       },
       {
         text: '不答，低头用额头把箭撞进去', if: '!flag.p_x_dead', effects: ['damage 1d4', 'flag p_silent', 'flag p_x_dead'], goto: 'p_wex_02',
         result: [
           '你两只手都让他压住了，能动的只有脖子。你把头一低，照着箭尾撞了下去。',
-          '第一下，血流进了你的眼睛。第二下，你们俩的额头撞在了一起，咚的一声。',
+          '第一下，{?is.god:箭尾裂了|血流进了你的眼睛}。第二下，你们俩的额头撞在了一起，咚的一声。',
           '箭整个进去了。大酋长跟你脸贴着脸，睫毛都碰着了。他看了你很久，嘴唇贴着你的耳朵动了动，没有声音，你听得出是三个字：记住了。',
           '他翻了个身，两百多斤整个压在你身上，不动了。蓝牙躺在旁边，从头看到了尾。',
         ],
@@ -214,9 +214,9 @@ export const SCENES = {
       { if: '!flag.p_x_beaten && is.god', text: '木牌在你胸口自己裂成了两半，多米尼克的手抖了一下。隔着半个营，你听见有人在求神王，求他保佑一个叫科琳的小姑娘。求神的是奥托格，科琳是他闺女的新名字。他站得那么远，你不该听得见。' },
       { if: '!flag.p_x_beaten', text: '第一排坐着团长蓝牙，胸口裹着绷带。你射的那一箭救了他的命，他全看见了。奥托格缩在人堆里，拿帽子挡着脸。你看谁，谁就低头。' },
       // 第二步
-      { if: 'flag.p_x_beaten', text: '执棍官海默跟人打了个赌，赌你第几棍会叫。打到第十一棍，你叫了。' },
-      { if: 'flag.p_x_beaten', speaker: '海默', text: '十一！给钱，给钱！' },
-      { if: 'flag.p_x_beaten', text: '他赢了两个铜子，笑得棍子都拿不稳。剩下九棍，他是一边笑一边打完的。' },
+      { if: 'flag.p_x_beaten', text: '执棍官海默跟人打了个赌，赌你第几棍会叫。打到第十一棍，{?is.god:棍子断了，你也没有叫|你叫了}。' },
+      { if: 'flag.p_x_beaten', speaker: '海默', text: '十一！{?is.god:这都不叫？换根粗的！|给钱，给钱！}' },
+      { if: 'flag.p_x_beaten', text: '{?is.god:他输了两个铜子，反倒笑出了声，说没见过这么结实的皮。|他赢了两个铜子，笑得棍子都拿不稳。}剩下九棍，他是一边笑一边打完的。' },
       { if: 'flag.p_x_beaten', text: '判词还有最后一行：罚去推尸车，推到死人运完为止。车就停在台下，装着二十具。' },
       { if: 'flag.p_x_beaten', text: '一个穿皮袍的男人从旁边过，拿手帕捂着鼻子。是冈瑟，钴蓝兵团的团长，谁给钱就替谁打仗。' },
       { if: 'flag.p_x_beaten', speaker: '冈瑟', text: '臭死了。谁把这东西停在我的路上？' },
@@ -267,7 +267,7 @@ export const SCENES = {
         text: '把木牌砸在多米尼克脸上', if: '!flag.p_x_beaten',
         effects: ['flag p_smashed', 'damage 1d4', 'rep companies +1', 'flag p_x_beaten', 'damage 1d8', 'item +fraud_plaque'], goto: 'p_wex_03',
         result: [
-          '木牌砸在他额角上，血流进了眼睛，他眨都没眨。执棍官的棍子马上到了，把你打得跪了下去。',
+          '木牌砸在他额角上，血流进了眼睛，他眨都没眨。执棍官的棍子马上到了，{?is.god:在你背上断成了两截|把你打得跪了下去}。',
           '多米尼克捡起木牌，弯腰替你挂好，嘴凑在你耳朵旁边。',
           { speaker: '多米尼克', text: '你想让他们剐了你？念完这句，你就没有带过弩。' },
           '你愣住了。他直起腰，替你念完了那句话，把那支箭折断，扔进了火盆。',
@@ -348,10 +348,10 @@ export const SCENES = {
         text: '激他：你闺女的抚恤金够不够花？', effects: ['damage 1d4'], goto: 'p_wex_05',
         result: [
           { speaker: '你', text: '今天你埋我，明天谁埋你？你闺女的抚恤金够不够花？' },
-          '他一拳打在你嘴上。打完，他一把抱住了你，抱得你喘不上气。',
+          '他一拳打在你嘴上{?is.god:，疼得直甩手|}。打完，他一把抱住了你{?is.god:|，抱得你喘不上气}。',
           { if: 'flag.p_x_girl', speaker: '奥托格', text: '她叫科琳！你别提她！' },
           { if: '!flag.p_x_girl', speaker: '奥托格', text: '你别提我闺女！她还等我回去教她爬梯子呢！' },
-          '他就这么抱着你走完了半座城，像抱一袋粮食，一边走一边替你擦嘴上的血。擦着擦着，自己又哭了。',
+          '他就这么抱着你走完了半座城，像抱一袋粮食，一边走一边替你擦{?is.god:脸上的灰|嘴上的血}。擦着擦着，自己又哭了。',
           '到了埋尸坑，奥托格说了声对不住，把你推进了坑里。',
         ],
       },
@@ -361,13 +361,13 @@ export const SCENES = {
           '蒂尔达咬着笔杆想了想，把莉泽的信举到灯前，叫你看纸里的水印。是一座塔，这座城的塔。',
           { speaker: '蒂尔达', text: '三个月了，封封都是这里寄的（哪一家我真不知道）。现在我数一百下，再出去喊人（我数得很慢（你可以现在就跑））。' },
           '她数了一，过了半天，才数了二。奥托格背过身去，假装系鞋带。你撒腿就跑。',
-          '巷口站着两个带刀的密探，皇帝的人，专门来防着奥托格心软的。他们把你踹了回来，绳子又多捆了两道。',
+          '巷口站着两个带刀的密探，皇帝的人，专门来防着奥托格心软的。{?is.god:你跑了，死的就是奥托格的闺女。你自己走了回来|他们把你踹了回来}，绳子又多捆了两道。',
           '天快亮的时候，他们看着奥托格把你扛到了埋尸坑。奥托格说了声对不住，把你推进了坑里。',
         ],
       },
       {
         text: '抢过蒂尔达手里的命令', check: { skill: 'sleight', dc: 12 },
-        ok: {
+        ok: { effects: ['flag p_x_fed'],
           goto: 'p_wex_05',
           text: [
             '你把头往前一伸，拿牙叼走了那张纸。蒂尔达追着你的嘴抢，你一边躲一边往下看，看到最后一行：',
@@ -394,7 +394,7 @@ export const SCENES = {
 
   p_wex_05: {
     id: 'p_wex_05', title: '排队', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'companion +ushka', 'flag korgus_here', 'item +kill_token', 'codex white_hand'],
+    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will && !flag.p_x_ladder', text: '奥托格一边哭，一边往你脸上铲土。' },
       { if: '!flag.name_will && !flag.p_x_ladder', speaker: '奥托格', text: '对不住啊！我铲轻点！你别睁眼，进沙子！' },
@@ -408,12 +408,12 @@ export const SCENES = {
       { if: '!flag.name_will && !flag.p_x_ladder', cls: 'blow', text: '是大酋长。你亲手射死的那个。' },
       { if: '!flag.name_will && !flag.p_x_ladder && flag.p_name_other', speaker: '大酋长', text: '皇帝，你怎么混成这样了？' },
       { if: '!flag.name_will && !flag.p_x_ladder && flag.p_name_true', speaker: '大酋长', text: '{pc}，是吧？你昨天报的名字，我记着呢。你的朋友埋人可真慢。' },
-      { if: '!flag.name_will && !flag.p_x_ladder && flag.p_spat', speaker: '大酋长', text: '你昨天吐了我一脸血。现在你一脸土，扯平了。' },
+      { if: '!flag.name_will && !flag.p_x_ladder && flag.p_spat', speaker: '大酋长', text: '你昨天吐了我一脸{?is.god:唾沫|血}。现在你一脸土，扯平了。' },
       { if: '!flag.name_will && !flag.p_x_ladder && flag.p_silent', speaker: '大酋长', text: '拿脑门撞箭的那个。你现在肯说名字了没有？' },
       { if: '!flag.name_will && !flag.p_x_ladder && !flag.p_name_true', speaker: '你', text: '{pc}！我叫{pc}！你怎么还没死！' },
       { if: '!flag.name_will && !flag.p_x_ladder', speaker: '大酋长', text: '死了，躺不住。把箭拔了，我说话漏风。' },
       { if: '!flag.name_will && !flag.p_x_ladder', text: '你用捆在一起的两只手攥住箭杆，拔了出来，箭尾上还是你剪的那个缺口。箭头当刀使，正好割绳子。' },
-      { if: '!flag.name_will && !flag.p_x_ladder', text: '上面已经动手刨了，锹刃一下一下往你脑袋旁边扎。他们谁吵赢了，你都得再死一次。' },
+      { if: '!flag.name_will && !flag.p_x_ladder', text: '上面已经动手刨了，锹刃一下一下往你脑袋旁边扎。他们谁吵赢了，都得把你再埋一次。' },
       { if: '!flag.name_will && !flag.p_x_ladder', text: '高个子脚上穿着一双好靴子，走路一瘸一拐，左脚的鞋带是个死结。靴子是他刚从你旁边一个边区兵脚上扒的，跟矮个子猜了三次拳才赢来。那孩子不到二十，光着脚，衣领翻着，里面缝着字。' },
       { if: '!flag.name_will && flag.p_x_ladder', text: '奥托格跑没影了，梯子斜插在坑里。两个打手看看梯子，看看坡下，又看看你。' },
       { if: '!flag.name_will && flag.p_x_ladder', speaker: '高个子', text: '管他是谁！刨！刨出来重埋！' },
@@ -435,7 +435,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '趁高个子弯腰刨你，一头撞在他鼻梁上', check: { skill: 'athletics', dc: 12, adv: 'flag.p_x_ladder' },
+        text: '趁高个子弯腰刨你，一头撞在他鼻梁上', effects: ['companion +ushka'], check: { skill: 'athletics', dc: 12, adv: 'flag.p_x_ladder' },
         ok: {
           text: [
             '土刚从你脸上拨开，你就坐了起来。脑门正中他的鼻梁，咔嚓一声，跟掰芹菜一样脆。',
@@ -489,7 +489,7 @@ export const SCENES = {
         },
       },
       {
-        text: '挑拨他们：活他干了一半，钱得分他五个！', check: { skill: 'deception', dc: 12 },
+        text: '挑拨他们：活他干了一半，钱得分他五个！', effects: ['companion +ushka'], check: { skill: 'deception', dc: 12 },
         ok: {
           text: [
             { speaker: '你', text: '奥托格埋了我半截！活干了一半，钱得分他五个！' },
@@ -545,7 +545,7 @@ export const SCENES = {
         },
       },
       {
-        text: '装死，让他们把你抬出坑再动手', check: { skill: 'stealth', dc: 12 },
+        text: '装死，让他们把你抬出坑再动手', effects: ['companion +ushka'], check: { skill: 'stealth', dc: 12 },
         ok: {
           text: [
             '你憋住气，翻起白眼，舌头吐出来半截。',
@@ -602,17 +602,17 @@ export const SCENES = {
       {
         text: '翻开旁边那具年轻尸体的衣领，看他叫什么', if: '!flag.name_will', once: true, effects: ['damage 1d4', 'flag name_will', 'var names +1'],
         result: [
-          '你伸手去够，锹刃正好落下来，削掉你手背上一块皮。你没有缩手。',
+          '你伸手去够，锹刃正好落下来，{?is.god:在你手背上崩了个口|削掉你手背上一块皮}。你没有缩手。',
           '领口里缝着几个字，歪得像蚯蚓。缝的人不会使针，扎破过手，线头上还有个褐色的血点：',
           { text: '小威尔·霍恩。', cls: 'letter' },
           { speaker: '大酋长', text: '仇人？' },
           { speaker: '你', text: '不认识。' },
-          { speaker: '大酋长', text: '不认识你流着血去看？' },
-          '你说，昨天你砸死了三个人，一个名字也没问出来。大酋长闭了嘴，过了一会，把这个名字跟着念了一遍。',
+          { speaker: '大酋长', text: '不认识你{?is.god:还|流着血}去看？' },
+          '你说，昨天你砸死了三个人，一个名字也不知道。大酋长闭了嘴，过了一会，把这个名字跟着念了一遍。',
         ],
       },
       {
-        text: '土自己从你身上让开，你一步一步走上坑沿', tag: '神', if: 'is.god', goto: 'p_wex_05b',
+        text: '土自己从你身上让开，你一步一步走上坑沿', effects: ['companion +ushka'], tag: '神', if: 'is.god', goto: 'p_wex_05b',
         result: [
           '吵架的声音忽然停了。土往两旁让开，绳子从你手腕上自己解了扣，在你脚边盘成一圈。你走了上去。',
           { if: '!flag.p_x_ladder', text: '奥托格先跪下了。跪到一半，他想起来是自己埋的，爬起来就跑，跑了两步又回来磕了个头，再跑。' },
@@ -627,6 +627,7 @@ export const SCENES = {
   },
 
   p_wex_05b: {
+    first: ['codex white_hand'],
     id: 'p_wex_05b', title: '你一死，她也得死', art: 'ev_excalibur',
     text: [
       // 第一步：皇帝的密探回来验尸
@@ -670,7 +671,7 @@ export const SCENES = {
     choices: [
       // 第一步
       {
-        text: '坐起来告诉他们：弩手没死，我妹妹你们得接着养', if: '!flag.p_x_told', effects: ['flag p_x_told', 'rep throne -1'], goto: 'p_wex_05b',
+        text: '坐起来告诉他们：弩手没死，我妹妹你们得接着养', if: '!flag.p_x_told', effects: ['flag p_x_ear_sat', 'flag p_x_told', 'rep throne -1'], goto: 'p_wex_05b',
         result: [
           '你一把攥住胖密探拿刀的手，坐了起来。土从你脸上往下掉。他叫得整个坡都听见了。',
           { speaker: '你', text: '给皇帝写信。写弩手还活着。写我妹妹今晚要是少一根头发，明天我就站到军团广场上，喊是谁派我来射科琳的。' },
@@ -682,7 +683,7 @@ export const SCENES = {
       {
         text: '等他弯下腰，夺刀，先揪住他的耳朵', if: '!flag.p_x_told', effects: ['flag p_x_told'],
         check: { skill: 'sleight', alt: ['athletics'], dc: 12 },
-        ok: {
+        ok: { effects: ['flag p_x_ear_spy'],
           goto: 'p_wex_05b',
           text: [
             '刀刚碰到你的耳朵，就到了你手里。你把胖密探按在大酋长胸口上，刀刃贴住他的耳根。',
@@ -704,7 +705,7 @@ export const SCENES = {
         },
       },
       {
-        text: '忍着让他割，等他们走了再想办法', if: '!flag.p_x_told', effects: ['flag p_x_told', 'damage 1d4'], goto: 'p_wex_05b',
+        text: '忍着让他割，等他们走了再想办法', if: '!flag.p_x_told && !is.god', effects: ['flag p_x_ear_cut', 'flag p_x_told', 'damage 1d4'], goto: 'p_wex_05b',
         result: [
           '刀锯了三下。你把舌头咬出了血，眼皮都没有动。他割走了耳朵上指甲盖大的一块，拿手帕包好，爬了上去。',
           { speaker: '高个密探', text: '走，趁天没亮，把小的也办了。' },
@@ -716,7 +717,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '躺着让他割，看他的刀割不割得动', tag: '神', if: '!flag.p_x_told && is.god', effects: ['flag p_x_told', 'rep throne -1'], goto: 'p_wex_05b',
+        text: '躺着让他割，看他的刀割不割得动', tag: '神', if: '!flag.p_x_told && is.god', effects: ['flag p_x_ear_sat', 'flag p_x_told', 'rep throne -1'], goto: 'p_wex_05b',
         result: [
           '他割了一下，刀卷了刃。他换了一把，又割一下，刀断了。他拿着半截刀，慢慢转过头，去看他的同伴。',
           '你睁开了眼睛。',
@@ -738,7 +739,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '把弩箭顶回他喉咙上：我妹妹要是少一根头发，我再射你一次', if: 'flag.p_x_told', goto: 'a1_01',
+        text: '把弩箭顶回他喉咙上：我妹妹要是少一根头发，我再射你一次', effects: ['flag p_x_shoot_vow'], if: 'flag.p_x_told', goto: 'a1_01',
         result: [
           { speaker: '大酋长', text: '你这个人，求人是这么求的？' },
           { speaker: '你', text: '我没求过人。' },
@@ -811,9 +812,9 @@ export const SCENES = {
         ],
       },
       {
-        text: '一口血吐过去，抡圆了锤子', effects: ['damage 1d4', 'flag p_spat'], goto: 'p_grudge_02',
+        text: '一口{?is.god:唾沫|血}吐过去，抡圆了锤子', effects: ['damage 1d4', 'flag p_spat'], goto: 'p_grudge_02',
         result: [
-          '你一口血吐在他眼睛上。他抬手去擦，掐你的那只手就只剩了一半力气。',
+          '你一口{?is.god:唾沫|血}吐在他眼睛上。他抬手去擦，掐你的那只手就只剩了一半力气。',
           { speaker: '大酋长', text: '好！那年守门的要是有你这个脾气……' },
           '你没让他说完。一锤，他咳出一口黑血。两锤，锤头崩掉了一个角，铁渣崩进了你的眉毛。第三锤，他自己往前凑了一下。',
           '剑尖穿过他的脊梁，把他钉在了墙上。锤头卡进剑柄和肋骨中间，锤把断在了你手里。墙晃了晃，倒了，把你们两个埋在一起。',
@@ -825,7 +826,7 @@ export const SCENES = {
           { speaker: '你', text: '一。' },
           '锤子落下，剑进去一寸。他瞪着你，也跟着数。',
           { speaker: '大酋长', text: '二。' },
-          '锤头崩掉了一个角。你的虎口裂了，血顺着锤把往下流。第三锤，他自己往前凑了一下，你们俩一起数了出来。',
+          '锤头崩掉了一个角。{?is.god:|你的虎口裂了，血顺着锤把往下流。}第三锤，他自己往前凑了一下，你们俩一起数了出来。',
           { text: '“三。”', cls: 'blow' },
           '剑尖穿过他的脊梁，把他钉在了墙上。锤头卡进剑柄和肋骨中间，锤把断在了你手里。墙晃了晃，倒了，把你们两个埋在一起。',
         ],
@@ -837,7 +838,7 @@ export const SCENES = {
     id: 'p_grudge_02', title: '一根手指头', art: 'ev_the_heroine', loc: '卡斯托纳斯 · 下城旧集市废墟', date: '1444年奈拉月11日',
     text: [
       '半面墙压在你背上，正往左边倒，左边坐着科琳。',
-      '你让大酋长的尸首和这面墙夹在中间，只剩一条左胳膊还能动。你拿它撑着墙。往左松手，砸死科琳。往右推，砸死布罗克。撑着不动，你自己憋死。',
+      '你让大酋长的尸首和这面墙夹在中间，只剩一条左胳膊还能动。你拿它撑着墙。往左松手，砸死科琳。往右推，砸死布罗克。撑着不动，{?is.god:你压不死，可是撑不了多久，墙自己就要碎了。|你自己憋死。}',
       '科琳不知道墙后面有人。她刚让大酋长打飞出去二十步，站起来又坐下，背靠着墙喘气。全军都说她是神派来的圣女。',
       { speaker: '科琳', text: '哎哟，我的牙。谁看见我的牙了？那可是我最好的一颗！' },
       '布罗克在右边。他是你兵团里的搭档，跟你一起讨了八年的债。他跪在地上扒砖，一边扒，一边骂。',
@@ -845,18 +846,18 @@ export const SCENES = {
       '你想喊他们闪开，张开嘴，灌进来的全是灰。',
       { if: 'is.dwarf', text: '这面墙是矮人砌的，你摸得出来，灰缝里掺了羊血，结实得很。它倒在谁身上，谁连骨头都剩不下。' },
       { if: 'is.god', text: '你不喘气也不会死。可是你一使劲，这半条街都得飞出去，他们两个就坐在街上。你撑着墙，一根手指头都不敢多动。' },
-      '墙又往下沉了一寸。你的胳膊开始抖了。',
+      '墙又往下沉了一寸。{?is.god:你不敢再使劲了。|你的胳膊开始抖了。}',
       { text: '左边，右边，还是你自己？', cls: 'blow' },
     ],
     choices: [
       {
         text: '谁也不砸，撑到底，从砖缝里盯着科琳身边', effects: ['damage 1d6', 'flag glove_seen'], goto: 'p_grudge_03',
         result: [
-          '你撑着。左胳膊抖得像筛子，骨头咯吱咯吱响。砖缝里透进来一条光，你就盯着那条光数数。',
+          '{?is.god:你撑着，劲不敢多使一点，也不敢少使一点。|你撑着。左胳膊抖得像筛子，骨头咯吱咯吱响。}砖缝里透进来一条光，你就盯着那条光数数。',
           '数到四十，有人从背后扶住了科琳的腰。你看不见人，只看得见一只右手，戴着蓝铁手套，无名指和小指那两截是瘪的，里面没有手指头。',
           '她能走了。你在心里谢了那个人一百遍。那只手把她带开了一步，忽然收紧了。科琳哼了半声，两只脚离了地。',
-          '你觉得不对，张嘴就喊，一点声音也没有。眼前黑了。',
-          '等你醒过来，布罗克正在抽你耳光，十根手指头全扒烂了，血糊了你一脸。钟在响，满街的人都在喊科琳跟大酋长同归于尽。',
+          '你觉得不对，张嘴就喊，一点声音也没有。{?is.god:砖缝塌了，光也断了。|眼前黑了。}',
+          '{?is.god:布罗克把你扒了出来，十根手指头全扒烂了，先抽你一耳光，看你死了没有。|等你醒过来，布罗克正在抽你耳光，十根手指头全扒烂了，血糊了你一脸。}钟在响，满街的人都在喊科琳跟大酋长同归于尽。',
           { speaker: '你', text: '不对……有人扶着她……她还在找牙……' },
           '布罗克没有听你说。他盯着你撑过墙的那只左手。砖上有五个洞，是你的手指头插进去的。一根手指头白得像石灰，凉得像石头：“先把手套戴上。”',
         ],
@@ -864,9 +865,9 @@ export const SCENES = {
       {
         text: '谁也不砸，撑到底，盯住科琳的嘴，她一说走你就松手', effects: ['damage 1d6', 'flag lips_seen'], goto: 'p_grudge_03',
         result: [
-          '她没有说要走。她说她饿了，等找着牙，她要吃两块饼，一块不够。你在墙里憋得耳朵嗡嗡响，恨不得把饼塞进她嘴里。',
+          '她没有说要走。她说她饿了，等找着牙，她要吃两块饼，一块不够。你在墙里{?is.god:急得要命|憋得耳朵嗡嗡响}，恨不得把饼塞进她嘴里。',
           '一只蓝铁手套从背后扶住了她。她回过头，冲那人叫了一声，轻得你听不见。她的嘴动了两下，是两个字的名字。叫第一个字的时候她在笑，缺着一颗门牙。叫第二个字的时候，不笑了。',
-          '她让人带走了。左边空了。你一松手，墙轰地倒了过去，也把你的两条腿压在了下面。你疼得昏了过去。',
+          '她让人带走了。左边空了。你一松手，墙轰地倒了过去，也把你的两条腿压在了下面。{?is.god:你一抽腿，半条街都得塌，只好等人来扒。|你疼得昏了过去。}',
           '布罗克把你拖出来的时候，钟正在响，满街的人都在喊科琳跟大酋长同归于尽。',
           { speaker: '你', text: '不对，她还要吃两块饼！' },
           '布罗克没有听你说。他盯着你的左手。你拿它把半面墙撑了半刻钟，一根手指头白得像石灰，凉得像石头：“先把手套戴上。”',
@@ -879,9 +880,9 @@ export const SCENES = {
           text: [
             '你拿牙咬住那截断锤把，一下一下磕在砖上，两短一长。科琳把耳朵贴了上来，隔着一层砖，你听见她喘气。',
             { speaker: '科琳', text: '里面还有活的？等着！我来扒！' },
-            '她没有躲。她转过身，拿肩膀顶住了那面要砸死她的墙，腾出一只手来扒砖。一块砖掉了，风灌进来，你活过来了。',
+            '她没有躲。她转过身，拿肩膀顶住了那面要砸死她的墙，腾出一只手来扒砖。一块砖掉了，{?is.god:风灌了进来。|风灌进来，你活过来了。}',
             '你从那个洞里看见她一只眼睛，蓝的，还冲你眨了眨。然后一只蓝铁手套从背后扶住了她的腰，把她带走了。你听见她还在说：“里面有活人，你先帮……”后面半句没有了。',
-            '布罗克从右边把你拖出来的时候，钟正在响，满街的人都在喊科琳跟大酋长同归于尽。你跪在那块砖旁边，喘的每一口气都是她给的。',
+            '布罗克从右边把你拖出来的时候，钟正在响，满街的人都在喊科琳跟大酋长同归于尽。你跪在那块砖旁边。{?is.god:她站都站不稳，还先扒你。|你喘的每一口气都是她给的。}',
             '布罗克没有催你。他盯着你撑墙的左手，一根手指头白得像石灰，凉得像石头：“先把手套戴上。”',
           ],
         },
@@ -944,7 +945,7 @@ export const SCENES = {
       { if: 'flag.p_x_beaten', text: '布罗克走上台，{?flag.p_x_arm:右胳膊吊在脖子上，拿左手|}把账本从基尔杜姆手里抽出来，翻到最后一页，{?flag.p_x_arm:用牙咬着，|}刺啦一声，撕下了自己的签名。' },
       { if: 'flag.p_x_beaten', speaker: '布罗克', text: '验尸的是我们俩。{ta}没看见，那我也没看见。算我一份。' },
       { if: 'flag.p_x_beaten', cls: 'blow', text: '两千个人里，只有他一个站了出来。' },
-      { if: 'flag.p_x_beaten', text: '你挨二十棍，他挨十棍，并排趴着。执棍官海默左一下右一下。布罗克的十棍早就满了，海默没停手，又给他添了第十一棍，自己先笑了。' },
+      { if: 'flag.p_x_beaten', text: '你挨二十棍，他挨十棍，并排趴着。{?is.god:棍子在你背上断了两根，你一点也不疼，疼的是布罗克。|}执棍官海默左一下右一下。布罗克的十棍早就满了，海默没停手，又给他添了第十一棍，自己先笑了。' },
       { if: 'flag.p_x_beaten', speaker: '海默', text: '矮人结实，不费棍子！' },
       { if: 'flag.p_x_beaten', speaker: '布罗克', text: '他就这点力气？我奶奶揉面都比他狠。' },
       { if: 'flag.p_x_beaten', text: '基尔杜姆拿笔把你们俩的名字从兵团里划掉，划得手直抖，墨滴了一地。' },
@@ -1034,7 +1035,7 @@ export const SCENES = {
     text: [
       '烧红的炉渣从坡上滚下来，你捆着手脚躺在死人堆里。',
       '一块渣子砸在你旁边那具尸首的胡子上，胡子着了，接着整张脸都着了。火光一亮，你看清楚了，你躺在铁匠街倒炉渣的大坑里。',
-      '一刻钟以前，你还在推尸车。有人从背后给了你一闷棍。你醒的时候已经捆成了粽子，正往坡下滚。',
+      '一刻钟以前，你还在推尸车。{?is.god:有人从背后套了你一麻袋，捆成粽子就往坡下推。你没有动，想看看是谁。|有人从背后给了你一闷棍。你醒的时候已经捆成了粽子，正往坡下滚。}',
       '坡顶上有人打架。',
       { speaker: '高个子', text: '哪来的疯矮人！滚！这里没你的事！' },
       { speaker: '布罗克', text: '你埋的那个欠我六个铜子！埋了我找谁要去！' },
@@ -1043,7 +1044,7 @@ export const SCENES = {
       '你往左滚。左边的渣子比右边还多。',
       { speaker: '布罗克', text: '我的左！' },
       '两个打手里矮的那个脱了身，跑去推渣车。满满一车，红得刺眼，车把一抬，全朝你倒下来。高个子趁布罗克回头看你，从靴筒里拔出了刀。',
-      { if: 'race == \'dwarf\'', text: '你在炉子旁边长大，这点热气烫不死你。可是渣子有几千斤，砸得死你。' },
+      { if: 'race == \'dwarf\' && !is.god', text: '你在炉子旁边长大，这点热气烫不死你。可是渣子有几千斤，砸得死你。' },
       { if: 'is.god', text: '红渣滚到你面前，自己往两边分开，把旁边的死人全点着了。你心里一急，火又都朝你涌了回来。你还管不住自己这身本事。' },
       { text: '就在这时候，有人从死人堆里抓住了你的脚脖子。', cls: 'blow' },
       '一只大手，很有劲，还是热的。它拽着你往死人堆深处拖。死人堆里，还有一个活的。',
@@ -1064,8 +1065,9 @@ export const SCENES = {
         text: '蹬开那只手，往热渣里滚，把绳子烧断', effects: [{ if: "race != 'dwarf'", then: ['damage 1d6'] }, 'flag p_x_rope'], goto: 'p_grudge_05',
         result: [
           '你一脚蹬在那只手的虎口上，它松开了。你往旁边一滚，滚进了一摊没有凉透的渣子里。',
-          { if: "race != 'dwarf'", text: '你听见自己的后背滋啦一声，闻见一股烤肉味，过了一口气才疼起来。你把拳头塞进嘴里，没有让自己叫出来。' },
+          { if: "race != 'dwarf' && !is.god", text: '你听见自己的后背滋啦一声，闻见一股烤肉味，过了一口气才疼起来。你把拳头塞进嘴里，没有让自己叫出来。' },
           { if: "race == 'dwarf'", text: '你的衣服着了，胡子眉毛都燎卷了，皮倒没事。你爷爷的爷爷就拿这个洗澡。' },
+          { if: "race != 'dwarf' && is.god", text: '你的衣服着了，皮倒没事。' },
           '绳子烧断了。你站起来就往坡上跑，去接布罗克。你晚了三步。高个子一锹拍在他后脑勺上，当的一声，他朝你倒了下来。',
           '你抱着他滚回坑底，一整车红渣贴着你的后背轰隆隆滚了过去。死人堆里那只手又伸了出来，把你们俩一起拽到了一块石板后面。',
           '手的主人说话了：“蹬得我手疼。别动。等他们填完。”是大酋长。',
@@ -1074,7 +1076,7 @@ export const SCENES = {
       {
         text: '张嘴叼起一块红渣，烧断手上的绳子，拿它砸推车的', effects: [{ if: "race != 'dwarf'", then: ['damage 1d4'] }, 'flag p_x_rope'], goto: 'p_grudge_05',
         result: [
-          '你歪过头，拿牙咬住一块红渣。滋的一声，响的是你的嘴唇。你把它按在手腕的绳子上，按到绳子断。',
+          '你歪过头，拿牙咬住一块红渣。{?is.god:滋的一声，红渣在你牙上暗了下去。|滋的一声，响的是你的嘴唇。}你把它按在手腕的绳子上，按到绳子断。',
           { if: "race == 'dwarf'", text: '你爷爷是拿舌头试炉温的。你小时候学过一次，让你爹打了一顿，今天总算用上了。' },
           '你抓起那块渣子，照着推车的矮个子就扔，正好钻进他的袖口。他嗷地撒了手，渣车一歪，半车红的倒在了他自己脚边。',
           '高个子吓了一跳，刀掉了，手里只剩一把锹。他就拿那把锹，一下拍在布罗克后脑勺上。布罗克顺着坡滚下来，滚进你怀里，闭着眼，还有气。',
@@ -1111,7 +1113,7 @@ export const SCENES = {
 
   p_grudge_05: {
     id: 'p_grudge_05', title: '门是谁关的', art: 'ev_forge', loc: '卡斯托纳斯 · 铁匠街渣坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'companion +ushka', 'flag korgus_here', 'item +kill_token', 'codex white_hand'],
+    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will && !flag.p_x_punch', text: '靴子着火了。两个埋尸的为这双靴子猜了三次拳，吵了一刻钟，现在谁也不敢去碰。' },
       { if: '!flag.name_will && !flag.p_x_punch', speaker: '矮个子', text: '你倒是脱呀！' },
@@ -1119,7 +1121,7 @@ export const SCENES = {
       { if: '!flag.name_will && !flag.p_x_punch', text: '靴子穿在一个边区兵脚上，十八九岁，躺在石板外面，离你一伸手。{?flag.p_x_brok:布罗克靠着你，头上肿起一个大包，在打呼噜。|布罗克躺在你脚边，后脑勺肿起一个大包，昏得死死的，还有气。}石板后面还有一个人，胸口插着剑，正拿眼睛打量你。' },
       { if: '!flag.name_will && !flag.p_x_punch && flag.p_name_other', speaker: '大酋长', text: '守门的孩子。昨天你下手太快，我话都没说完。' },
       { if: '!flag.name_will && !flag.p_x_punch && flag.p_name_true', speaker: '大酋长', text: '{pc}。讨债的。你昨天问的那笔账，还想不想听？' },
-      { if: '!flag.name_will && !flag.p_x_punch && flag.p_spat', speaker: '大酋长', text: '吐我血的那个。脾气不坏，准头也不坏。' },
+      { if: '!flag.name_will && !flag.p_x_punch && flag.p_spat', speaker: '大酋长', text: '吐我一脸的那个。脾气不坏，准头也不坏。' },
       { if: '!flag.name_will && !flag.p_x_punch && flag.p_silent', speaker: '大酋长', text: '一，二，三。你数得挺准。现在肯说名字了没有？' },
       { if: '!flag.name_will && !flag.p_x_punch && !flag.p_name_true', speaker: '你', text: '{pc}。玛瑙之门，守门人的孩子。' },
       { if: '!flag.name_will && !flag.p_x_punch', text: '你一伸手，把卡在他剑柄和肋骨中间的锤头抠了出来。缺了一个角，锤面凹下去一块，正好是剑柄那么大。你攥着它，对准了他的脑门。' },
@@ -1146,7 +1148,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '背起布罗克，顶着石板往坡上爬', check: { abil: 'con', dc: 12, adv: 'flag.p_x_still' },
+        text: '背起布罗克，顶着石板往坡上爬', effects: ['companion +ushka'], check: { abil: 'con', dc: 12, adv: 'flag.p_x_still' },
         ok: {
           text: [
             '你把布罗克拴在背上，两只手举起石板顶在头上。大酋长在后面托了你一把。',
@@ -1199,7 +1201,7 @@ export const SCENES = {
         },
       },
       {
-        text: '踢一脚热渣，泼他们一身', check: { skill: 'athletics', dc: 12, adv: 'flag.p_x_shovel' },
+        text: '踢一脚热渣，泼他们一身', effects: ['companion +ushka'], check: { skill: 'athletics', dc: 12, adv: 'flag.p_x_shovel' },
         ok: {
           text: [
             '{?flag.p_x_shovel:你把锹插进红渣里，满满一锹，朝坑口扬了上去。|你拿石板的边当铲子，铲起满满一堆红渣，一脚踢了上去。}',
@@ -1252,7 +1254,7 @@ export const SCENES = {
         },
       },
       {
-        text: '拖着布罗克从出渣口钻出去，绕到他们背后', check: { skill: 'stealth', dc: 12, adv: 'flag.p_x_rope' },
+        text: '拖着布罗克从出渣口钻出去，绕到他们背后', effects: ['companion +ushka'], check: { skill: 'stealth', dc: 12, adv: 'flag.p_x_rope' },
         ok: {
           text: [
             '铁匠街的渣坑都有个出渣口，在坑底，通到街对面。你父亲从前教过你：不管什么门，先找后面那扇。',
@@ -1317,7 +1319,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '火渣从你脚下让开一条路，你抱着布罗克走上坑沿', tag: '神', if: 'is.god', goto: 'p_grudge_05b',
+        text: '火渣从你脚下让开一条路，你抱着布罗克走上坑沿', effects: ['companion +ushka'], tag: '神', if: 'is.god', goto: 'p_grudge_05b',
         result: [
           '你走一步，火就往后退一步。小伙子靴子上的火自己灭了，鞋带也松了。第二车红渣倒到半空，停住了，一块一块，挂在那里像一串灯笼。',
           { speaker: '矮个子', text: '哥，渣子不下来了。' },
@@ -1332,6 +1334,7 @@ export const SCENES = {
   },
 
   p_grudge_05b: {
+    first: ['codex white_hand'],
     id: 'p_grudge_05b', title: '第四百零七个', art: 'ev_excalibur',
     text: [
       // 第一步：布罗克醒了一下
@@ -1343,7 +1346,7 @@ export const SCENES = {
       { if: '!flag.p_x_told', speaker: '布罗克', text: '刚才下面有人说……玛瑙之门是谁关的？谁关的？我没听清……' },
       { if: '!flag.p_x_told', cls: 'blow', text: '他昏着，还是听见了半句。' },
       { if: '!flag.p_x_told', text: '他爹是账上第四百零七个，死在那扇门外面。他等这句话等了二十年。' },
-      { if: '!flag.p_x_told', text: '昨晚两千个人里，只有他站出来，为你撕了签名，挨了十一棍。今晚他又替你挨了一锹。他爹，是你爹关在门外的。' },
+      { if: '!flag.p_x_told', text: '昨晚两千个人里，只有他站出来，为你撕了签名，挨了十一棍。今晚他又替你{?flag.p_x_brok:磕破了头|挨了一锹}。他爹，是你爹关在门外的。' },
       { if: '!flag.p_x_told && is.god', text: '你听见他在心里求神王，求的不是报仇：“求您告诉我，我爹那天晚上疼不疼。”' },
       { if: '!flag.p_x_told', speaker: '布罗克', text: '说啊，倔驴……是谁？' },
       // 第二步：大酋长的价钱
@@ -1403,7 +1406,7 @@ export const SCENES = {
       },
       // 第二步
       {
-        text: '先立字据：证作完了，印是谁的，一字不许瞒', if: 'flag.p_x_told', goto: 'a1_01',
+        text: '先立字据：证作完了，印是谁的，一字不许瞒', effects: ['flag p_x_bond'], if: 'flag.p_x_told', goto: 'a1_01',
         result: [
           '布罗克的账本还揣在他怀里，烧焦了一个角。你跑过去抽出来，翻到空白的一页，写好，递到大酋长鼻子下面。',
           { speaker: '大酋长', text: '我不识字。' },
@@ -1425,7 +1428,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '坐在坑边，问他：那天夜里，他们拍了多久？', if: 'flag.p_x_told', goto: 'a1_01',
+        text: '坐在坑边，问他：那天夜里，他们拍了多久？', effects: ['flag p_x_knock'], if: 'flag.p_x_told', goto: 'a1_01',
         result: [
           { speaker: '大酋长', text: '天亮才停。开头是一起拍，后来是几个人拍，最后是一个人。' },
           { speaker: '大酋长', text: '最后那个拍得很慢，隔一会拍一下。你父亲在里面，也一下一下拍回去。' },
@@ -1482,9 +1485,9 @@ export const SCENES = {
         ],
       },
       {
-        text: '一口血吐在他后脑勺上，收紧', effects: ['damage 1d4', 'flag p_spat'], goto: 'p_tide_02',
+        text: '一口{?is.god:唾沫|血}吐在他后脑勺上，收紧', effects: ['damage 1d4', 'flag p_spat'], goto: 'p_tide_02',
         result: [
-          '他掐得你满嘴是血。你全吐在了他后脑勺上。二十年里，大概没有第二个人敢这么干。',
+          '{?is.god:你一口唾沫吐在了他后脑勺上。|他掐得你满嘴是血。你全吐在了他后脑勺上。}二十年里，大概没有第二个人敢这么干。',
           { speaker: '大酋长', text: '……你往哪吐？' },
           '他气得回过头来看你。脖子一拧，链子正好卡进骨头缝里。你往后一坐，咔的一声。',
           '他临死的样子，是一脸的不敢相信。马布格从他手里掉了下去，摔在鼓上，咚。',
@@ -1494,10 +1497,10 @@ export const SCENES = {
       {
         text: '不答，把链子在手上绕三圈', effects: ['damage 1d4', 'flag p_silent'], goto: 'p_tide_02',
         result: [
-          '你顾不上答他。你把链子在手上绕了一圈，两圈，三圈，每绕一圈，你自己的指头就响一声。',
+          '你顾不上答他。你把链子在手上绕了一圈，两圈，三圈，每绕一圈，{?is.god:链子|你自己的指头}就响一声。',
           { speaker: '大酋长', text: '不说？行……下次再问你。' },
-          '你闭上眼睛往后倒，拿自己的整个身子当秤砣。咔的一声。你分不清响的是他的脖子，还是你的手指头。',
-          '都有。你两根手指头歪了，他的头也歪了。马布格从他手里掉了下去，摔在鼓上，咚。',
+          '你闭上眼睛往后倒，拿自己的整个身子当秤砣。咔的一声。你分不清响的是他的脖子，还是{?is.god:链子|你的手指头}。',
+          '都有。{?is.god:链子拉长了一截|你两根手指头歪了}，他的头也歪了。马布格从他手里掉了下去，摔在鼓上，咚。',
           '所有兽人的颜色都停住了。只有你的左手还在变，从指尖开始，一点一点变白。',
         ],
       },
@@ -1552,7 +1555,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '告诉蓝牙：你照实说，我认', if: '!flag.p_x_witness', effects: ['flag p_x_witness'], goto: 'p_tide_02',
+        text: '告诉蓝牙：你照实说，我认', if: '!flag.p_x_witness', effects: ['flag p_x_offer', 'flag p_x_witness'], goto: 'p_tide_02',
         result: [
           { speaker: '你', text: '你照实说。我认。' },
           { speaker: '马布格', text: '你认什么？没你的事，你躺好！' },
@@ -1611,7 +1614,7 @@ export const SCENES = {
       },
       {
         text: '用人类的话喊她：你背后有人！', if: 'flag.p_x_witness', check: { abil: 'con', dc: 12 },
-        ok: {
+        ok: { effects: ['flag p_x_waved'],
           goto: 'p_tide_03',
           text: [
             { speaker: '你', text: '红头发的！你背后有人！' },
@@ -1657,6 +1660,7 @@ export const SCENES = {
       { if: 'flag.p_x_beaten', text: '执棍官海默不肯好好打。他说你是敲鼓的，他要打出个点来。咚，咚，咚咚。' },
       { if: 'flag.p_x_beaten', speaker: '海默', text: '十一！这一下响！听见没有？三号鼓，好皮子！' },
       { if: 'flag.p_x_beaten', text: '他自己笑岔了气，扶着棍子歇了一会。剩下九棍，他照那个点敲完了。' },
+      { if: 'flag.p_x_beaten && is.god', text: '棍子断了一根，你一点也不疼。可是栅栏后面三百双眼睛看着，你要是站起来，他们就全明白了，人是你勒死的。你趴着没有动。' },
       { if: 'flag.p_x_beaten', text: '判词还有最后一行：罚推尸车。车上装着二十具，人类兽人混着堆。雇佣兵的头子冈瑟嫌臭，拿手帕捂住鼻子，一脚把车踹翻了。' },
       { if: 'flag.p_x_beaten', speaker: '冈瑟', text: '把那个断牙的也放出来，两个人捡。人类的摆左边，畜生摆右边，别弄混了。' },
       { if: 'flag.p_x_beaten', text: '栅栏开了一条缝，马布格挤了出来。他走到你面前，伸手掀开你后背的衣服看了看，嘴咧了一下，像是打在他身上。' },
@@ -1704,7 +1708,7 @@ export const SCENES = {
         result: [
           '你在鼓车上敲了三年，胳膊有的是劲。木牌在他额头上砸成了两块。',
           '俘虏圈里有人喊了一声好，用的是兽人话，喊完马上蹲下去躲了起来。',
-          '海默的棍子抽过来，你跪在台上。多米尼克擦了擦血，弯下腰，声音低得只有你听得见。',
+          '海默的棍子抽过来，{?is.god:断在你肩膀上|你跪在台上}。多米尼克擦了擦血，弯下腰，声音低得只有你听得见。',
           { speaker: '多米尼克', text: '你想认。我看得出来。你往右边看看，三百双手，哪一双不想撕了你？' },
           '他直起腰，替你把那句话念完了。',
         ],
@@ -1716,7 +1720,7 @@ export const SCENES = {
           '第一具就难住了你们。一个人类和一个兽人，互相掐着脖子，手指头全僵了，怎么掰也掰不开。',
           { speaker: '马布格', text: '这算左边还是右边？' },
           '你们商量了一下，摆在了正中间，算一具。第三具是给大酋长喂座狼的老头，口袋里还装着半把肉干。',
-          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当是自己烧糊涂了。马布格把脸贴在他胸口，哭得站不起来，哭完了才去抓他的脚。',
+          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当他死得晚。马布格把脸贴在他胸口，哭得站不起来，哭完了才去抓他的脚。',
           '马布格擦干眼泪，抓住尸首的脚：“活的死的都是一百来斤。你抬那头。”',
         ],
       },
@@ -1726,7 +1730,7 @@ export const SCENES = {
           { speaker: '马布格', text: '他们打你，你还先抬他们的？' },
           { speaker: '你', text: '死了的又没打我。' },
           '你把一个人类小兵抱起来，替他合上嘴，轻轻放在左边。台下的笑声一点一点没有了。那个替你作证的边区兵站了一会，摘下自己的手套，扔给了马布格。',
-          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当是自己烧糊涂了。马布格把脸贴上去，哭得站不起来。',
+          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当他死得晚。马布格把脸贴上去，哭得站不起来。',
           '马布格擦干眼泪，抓住尸首的脚：“活的死的都是一百来斤。你抬那头。”',
         ],
       },
@@ -1734,9 +1738,9 @@ export const SCENES = {
         text: '先抬兽人的', if: 'flag.p_x_beaten', effects: ['damage 1d4', 'rep clans +1'], goto: 'p_tide_04',
         result: [
           '你抬第一个兽人，冈瑟没说什么。你抬第二个，他把手帕放了下来。你把第三个的眼睛合上，他走过来，又是一脚。',
-          '车翻了，连你也翻在了下面。你爬起来，擦擦嘴上的血，还是先抬那三个兽人。栅栏后面，三百个人把拳头捶在胸口上，捶了一下。',
+          '车翻了，连你也翻在了下面。你爬起来，擦擦脸上的泥，还是先抬那三个兽人。栅栏后面，三百个人把拳头捶在胸口上，捶了一下。',
           { speaker: '冈瑟', text: '……随{ta}去吧。一股子牛脾气。' },
-          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当是自己烧糊涂了。马布格把脸贴上去，哭得站不起来。',
+          '最后一具是大酋长，脖子里嵌着一节链子。你摸到他的手，还是热的，你当他死得晚。马布格把脸贴上去，哭得站不起来。',
           '马布格擦干眼泪，抓住尸首的脚：“活的死的都是一百来斤。你抬那头。”',
         ],
       },
@@ -1748,6 +1752,7 @@ export const SCENES = {
     text: [
       '马布格往你背上抹着药，说：“谁勒死了大酋长，我亲手剐了他。你帮不帮我找？”',
       '药是他拿两天的口粮跟牢头换的。他给你抹着药，肚子叫得比你还响。',
+      { if: 'is.god', text: '你背上一道印子也没有。他拿火把照了半天，说那是伤在里面，抹得更仔细了。' },
       { speaker: '马布格', text: '别动！你一动我就抹歪了。你说，那种人该从哪里下刀？' },
       { if: 'flag.p_x_south', speaker: '马布格', text: '车下面那个半兽人告诉我了，是个人类，捡了条链子，往南跑了。公祭那天人类都来，我一张脸一张脸地看。' },
       '他从草堆里摸出一块铁片，在石头上蹭，蹭两下，拿大拇指试试刃。草堆旁边围过来几个兽人，都点头，说该从手开始。',
@@ -1767,14 +1772,14 @@ export const SCENES = {
         text: '答应他：我帮你找', effects: ['flag tide_lied'], goto: 'p_tide_05',
         result: [
           { speaker: '你', text: '帮。我帮你找。' },
-          '他高兴得拿额头撞了你一下，撞得你眼冒金星。他把那块铁片在石头上一磕，磕成两半，挑了锋利的那一半，塞进你手里。',
+          '他高兴得拿额头撞了你一下，撞得咚的一声。他把那块铁片在石头上一磕，磕成两半，挑了锋利的那一半，塞进你手里。',
           { speaker: '马布格', text: '你眼神好，你盯人类那边。找到了先别动手，喊我。第一刀是我的，第二刀归你。' },
-          '你攥着铁片，手心划破了，血滴在草上。你就是他要找的人，刀还是他给你的。',
+          '{?is.god:你攥着铁片，铁片在你手心里卷成了一团。|你攥着铁片，手心划破了，血滴在草上。}你就是他要找的人，刀还是他给你的。',
           '圈门开了，两个生人指着你说：“埋尸首缺个人手，就{ta}。”',
         ],
       },
       {
-        text: '告诉他：我不知道，我也不想找', goto: 'p_tide_05',
+        text: '告诉他：我不知道，我也不想找', effects: ['flag p_x_refused'], goto: 'p_tide_05',
         result: [
           '马布格的手停了一下。',
           { speaker: '马布格', text: '你不想找？' },
@@ -1785,7 +1790,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '问他：要是那个人是为了救你呢？', goto: 'p_tide_05',
+        text: '问他：要是那个人是为了救你呢？', effects: ['flag p_x_thank'], goto: 'p_tide_05',
         result: [
           '马布格想了很久。你看着他想，你自己不敢喘气。',
           { speaker: '马布格', text: '救了我的命，我谢他。' },
@@ -1797,7 +1802,7 @@ export const SCENES = {
       },
       {
         text: '握住他的手，差一点说出口', check: { skill: 'insight', dc: 12 },
-        ok: {
+        ok: { effects: ['flag p_x_fear'],
           goto: 'p_tide_05',
           text: [
             { speaker: '你', text: '哥，链子……' },
@@ -1808,7 +1813,7 @@ export const SCENES = {
             '圈门开了，两个生人指着你说：“埋尸首缺个人手，就{ta}。”',
           ],
         },
-        fail: {
+        fail: { effects: ['flag p_x_cold'],
           goto: 'p_tide_05',
           text: [
             '你忘了自己用的是哪只手。你握住他的，是左手。',
@@ -1825,16 +1830,16 @@ export const SCENES = {
 
   p_tide_05: {
     id: 'p_tide_05', title: '别让他知道', art: 'ev_undead_army', loc: '卡斯托纳斯 · 城南埋尸坑', date: '1444年奈拉月12日',
-    first: ['level 2', 'rest long', 'companion +ushka', 'flag korgus_here', 'item +kill_token', 'codex white_hand'],
+    first: ['level 2', 'rest long', 'flag korgus_here', 'item +kill_token'],
     text: [
       { if: '!flag.name_will', text: '往你身上铲土的是马布格，他不知道坑里埋的是你。' },
-      { if: '!flag.name_will', text: '你头上蒙着麻袋，手脚都捆着。两个打手把你打昏了扔下来，嫌挖土累，又去俘虏圈里提了一个填坑的，提的就是他。' },
+      { if: '!flag.name_will', text: '你头上蒙着麻袋，手脚都捆着。两个打手{?is.god:拿麻袋套了你，扔了下来|把你打昏了扔下来}，嫌挖土累，又去俘虏圈里提了一个填坑的，提的就是他。' },
       { if: '!flag.name_will', text: '你张嘴要喊。一只大手从背后捂住了你的嘴。' },
       { if: '!flag.name_will', speaker: '大酋长', text: '喊吧。他跳下来，看见我醒着，第一句就问是谁勒的我。你猜我撒不撒谎？' },
       { if: '!flag.name_will', cls: 'blow', text: '是你勒死的那个。他贴在你背后，正在喘气。' },
       { if: '!flag.name_will && flag.p_name_other', speaker: '大酋长', text: '三号，你真名叫什么？趁我还没烂，说一个好听点的。' },
       { if: '!flag.name_will && flag.p_name_true', speaker: '大酋长', text: '{pc}。锁了你三年，昨天才听你说第一句话，嗓门还挺大。' },
-      { if: '!flag.name_will && flag.p_spat', speaker: '大酋长', text: '你往我后脑勺上吐了口血，到现在还粘着头发。' },
+      { if: '!flag.name_will && flag.p_spat', speaker: '大酋长', text: '你往我后脑勺上吐了一口，到现在还粘着头发。' },
       { if: '!flag.name_will && flag.p_silent', speaker: '大酋长', text: '说了下次再问你。这就是下次。叫什么？' },
       { if: '!flag.name_will && !flag.p_name_true', speaker: '你', text: '{pc}……放开我，我哥要把我活埋了。' },
       { if: '!flag.name_will', text: '他脖子里还嵌着那节断链子，茬口露在外面。你把捆手的绳子凑上去蹭，一下，两下，绳子断了，那节链子也让你带了出来。他一声闷哼，说话顺溜多了。' },
@@ -1848,7 +1853,7 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '喊他：哥！', goto: 'p_tide_05b',
+        text: '喊他：哥！', effects: ['companion +ushka'], goto: 'p_tide_05b',
         result: [
           { speaker: '你', text: '哥！' },
           '锹掉了。马布格跳进坑里，拿两只手刨，刨得指甲全翻了，血和泥混在一起。他把麻袋从你头上扯下来，看清了你的脸。',
@@ -1875,7 +1880,7 @@ export const SCENES = {
         },
       },
       {
-        text: '不喊，等他转身去抬下一具，拿脚镣缠住打手的锹头，把人拽下来', check: { skill: 'athletics', dc: 12 },
+        text: '不喊，等他转身去抬下一具，拿脚镣缠住打手的锹头，把人拽下来', effects: ['companion +ushka'], check: { skill: 'athletics', dc: 12 },
         ok: {
           text: [
             '马布格转身去拖下一具。矮个子探头往坑里看，拿锹尖戳你，看你死透了没有。',
@@ -1932,7 +1937,7 @@ export const SCENES = {
         },
       },
       {
-        text: '从尸首下面钻到坑边，拱开浮土', check: { abil: 'con', dc: 12 },
+        text: '从尸首下面钻到坑边，拱开浮土', effects: ['companion +ushka'], check: { abil: 'con', dc: 12 },
         ok: {
           text: [
             '你趴在尸首下面往前爬，爬过一条胳膊，又爬过一条腿。你听见马布格的声音越来越远，还在跟那个不是你的人说话。',
@@ -1989,7 +1994,7 @@ export const SCENES = {
         },
       },
       {
-        text: '捏着嗓子学人类军官，冲上面喊：这种不算人，退一半钱！', check: { skill: 'deception', dc: 12 },
+        text: '捏着嗓子学人类军官，冲上面喊：这种不算人，退一半钱！', effects: ['companion +ushka'], check: { skill: 'deception', dc: 12 },
         ok: {
           text: [
             '两个打手为这件事吵了一路了。雇主说一个人十个金冠，{?is.greenskin:兽人算不算人？|兽人的奴才算不算人？}',
@@ -2057,7 +2062,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '土自己从你身上让开，你掀掉麻袋，走到马布格面前', tag: '神', if: 'is.god', goto: 'p_tide_05b',
+        text: '土自己从你身上让开，你掀掉麻袋，走到马布格面前', effects: ['companion +ushka'], tag: '神', if: 'is.god', goto: 'p_tide_05b',
         result: [
           '绳子断了，脚镣也开了，土像水一样从你身上流走。你把左手背在身后，走上了坑沿。',
           '两个打手把锹一扔，跪得比谁都快。高个子把钱袋举过头顶，一枚也没敢留。',
@@ -2072,6 +2077,7 @@ export const SCENES = {
   },
 
   p_tide_05b: {
+    first: ['codex white_hand'],
     id: 'p_tide_05b', title: '三百条命', art: 'ev_excalibur',
     text: [
       '马布格把一个打手倒提起来，抖了抖，抖出来五个金冠，一把小刀，半块饼。饼他塞给了你。',
@@ -2105,7 +2111,7 @@ export const SCENES = {
     ],
     choices: [
       {
-        text: '跟他讲条件：三百个人，一个都不许少', goto: 'a1_01',
+        text: '跟他讲条件：三百个人，一个都不许少', effects: ['flag p_x_300'], goto: 'a1_01',
         result: [
           { speaker: '你', text: '三百个。少一个，我再勒你一次。' },
           { speaker: '大酋长', text: '你在我车上三年，怎么没见你这么凶？' },
@@ -2127,7 +2133,7 @@ export const SCENES = {
         ],
       },
       {
-        text: '回头去找马布格：我现在就告诉他', goto: 'a1_01',
+        text: '回头去找马布格：我现在就告诉他', effects: ['flag p_x_shoes'], goto: 'a1_01',
         result: [
           { speaker: '你', text: '哥。勒死大酋长的……' },
           '马布格正弯着腰擦车板，怕弄脏了大酋长。他看见你，咧开嘴笑了，举起一双鞋。他趁牵车的时候拿草绳编的，一只大，一只小。',

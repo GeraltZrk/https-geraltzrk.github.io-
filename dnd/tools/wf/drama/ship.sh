@@ -20,4 +20,5 @@ git log --oneline -1
 for i in 1 2 3 4; do git push -q -u origin claude/anbennar-dnd-simulator-cqjo5l && { echo pushed; break; } || sleep $((2**i)); done
 git status -sb | head -1
 # the installable offline version is served from main: move it forward only, never rewrite it
+[ -e $S/HOLD_SITE ] && { NO_SITE=1; echo "site update held back on purpose (HOLD_SITE): the owner is downloading"; }
 if [ -z "$NO_SITE" ]; then git push -q origin HEAD:refs/heads/main && echo "site updated" || echo "WARNING: site not updated"; fi

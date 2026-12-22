@@ -119,7 +119,6 @@ export const SCENES = {
     art: 'load_12',
     loc: '外海',
     date: '1751年1月5日',
-    first: ['companion +maya'],
     text: [
       '你撬开底舱那口棺材，里面坐起来一个活人，手里攥着一张单子。',
       { speaker: '补锅匠', text: '你们公司缺不缺德！抓我来沉海，还叫我自己拿着单子！' },
@@ -145,6 +144,7 @@ export const SCENES = {
     choices: [
       {
         text: '拿着单子冲上甲板，当着二十个水手，从第一个名字念起',
+        effects: ['companion +maya'],
         check: { skill: 'performance', dc: 13, adv: 'class == \'bard\'' },
         ok: {
           text: [
@@ -183,6 +183,7 @@ export const SCENES = {
       },
       {
         text: '告诉守舱口的四个兵：舢板坐四个，加上大副，你们是五个',
+        effects: ['companion +maya'],
         check: { skill: 'intimidation', dc: 13, alt: ['persuasion'], adv: 'flag.a1_ship_saved || race == \'dwarf\' || class == \'artificer\'' },
         ok: {
           text: [
@@ -265,7 +266,7 @@ export const SCENES = {
       },
       {
         text: '跟大副讲价：棺材你拿舢板拖远了再沉，船上这二十个人我要活的',
-        effects: ['rep company +1', 'rep seafarers -2', 'approval maya -1'],
+        effects: ['companion +maya', 'flag c_tinker_sunk', 'rep company +1', 'rep seafarers -2', 'approval maya -1'],
         result: [
           '大副想了想，点了头。他要的是一场风和一条命，谁陪葬他无所谓。',
           '补锅匠看看你，又看看摩耶手里的单子。',
@@ -282,6 +283,7 @@ export const SCENES = {
       },
       {
         text: '一脚把大副踹进那口棺材，合上盖子，拔刀',
+        effects: ['companion +maya'],
         combat: {
           title: '会划船的大副',
           intro: ['补锅匠刚跨出来，大副就头朝下栽了进去。你一屁股坐在盖子上，拔出了刀。四个兵从舱口跳了下来。', { speaker: '大副', text: '开枪！别打棺材！打外面那个！' }],
@@ -340,7 +342,7 @@ export const SCENES = {
         text: '把手按在海面上：今天午时不刮',
         tag: '神',
         if: 'is.god',
-        effects: ['world grip -2'],
+        effects: ['companion +maya', 'world grip -2'],
         result: [
           '你从舷窗伸出手，在海面上按了按，像按住一只乱动的狗。',
           '甲板上的歌停了。二十个水手扒着船舷，看着日头从桅杆尖上过去。海平得能照见人脸，连船底的影子都一动不动。',
@@ -1125,7 +1127,7 @@ export const SCENES = {
     choices: [
       {
         text: '填老葛',
-        effects: ['flag celine_left', 'companion -celine', 'rep company +2'],
+        effects: ['flag celine_left', 'flag c_laoge_sunk', 'companion -celine', 'rep company +2'],
         result: [
           '你写了两个字：老葛。',
           { if: '!flag.laoge_spared && !flag.laoge_scared', speaker: '老葛', text: '这字真好看。' },
@@ -1525,7 +1527,7 @@ export const SCENES = {
       '国王的钦差瓦朗带着三条战船的兵，堵住了整个南码头。',
       { speaker: '瓦朗', text: '陛下说，风是国王的，私藏就是偷！雷诺·梅罗维克，上船！那位会起风的朋友，也一起请！' },
       { if: 'flag.c_royal_trust', text: '瓦朗冲你直使眼色：站开，自己人。他还当你是国王的内应。' },
-      { if: 'flag.c_envoy_purse', text: '他的口袋今天缝得死死的，在金库里漏过一次，他学乖了。' },
+      { if: 'flag.c_envoy_purse', text: '他的口袋今天缝得死死的，在金库里让你撞见过一次，他学乖了。' },
       '商站的台阶上，玛丽安翻开小本子记了一行，还念出声来。',
       { speaker: '玛丽安', text: '一月三十日，南码头，雷诺·梅罗维克当着几百人说，他的手没抖。' },
       '你身后有人惨叫。弹飞的那颗子弹打穿了卖鱼寡妇的大腿。刚才她还在跟人打赌，押了三枚铜板，赌你赢。',

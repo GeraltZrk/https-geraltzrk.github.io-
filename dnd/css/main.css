@@ -123,6 +123,8 @@ p { margin: 0 0 .9em; }
 .chip.gold { background: #6d5320; color: #f6e7b8; border-color: var(--gold); }
 .chip.good { background: #dcebc9; color: #2f5320; border-color: #8fb46e; }
 .chip.bad { background: #f0cfc7; color: #7c2218; border-color: #c98274; }
+.chip.codex[type="button"] { font: inherit; font-size: 12.500px; line-height: 1.7; padding: .3em .7em; cursor: pointer; }
+.chip.codex[type="button"]:active { filter: brightness(.93); }
 .chip.world { background: #d4dfee; color: #1f3c5e; border-color: #7fa0c9; }
 .chip.item, .chip.codex, .chip.quest { background: #efe1b6; color: #5a4310; border-color: #c2a251; }
 .chip.xp, .chip.level { background: #e3d3ee; color: #4b2d6b; border-color: #a78bc4; }
@@ -253,6 +255,16 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 @media (min-width: 1000px) { .play { grid-template-columns: minmax(0, 1fr) 320px; padding: 18px 18px 30px; } }
 .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-size: 13.500px; color: var(--gold-hi); background: linear-gradient(#27323a, #1b2227); border: 1px solid var(--gold-lo); border-radius: 2px; }
 .topbar .where { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--serif); letter-spacing: .06em; }
+/* On a phone long names go to a second line. A god carries a title as well: place and purse above, date and title below. */
+@media (max-width: 699px) {
+  .topbar { flex-wrap: wrap; gap: 2px 10px; }
+  .topbar .where { flex: 1 1 auto; max-width: 100%; }
+  .topbar .when { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; font-size: 12.500px; }
+  .topbar.god .where { flex: 1 1 calc(100% - 90px); }
+  .topbar.god .coin { order: 1; }
+  .topbar.god .when { order: 2; flex: 1 1 50%; min-width: 0; }
+  .topbar.god .chip, .topbar.god .muted { order: 3; }
+}
 .topbar .when { color: var(--text); font-family: var(--serif); white-space: nowrap; }
 .topbar .coin { display: inline-flex; align-items: center; gap: 4px; color: #f3dc9a; white-space: nowrap; }
 .event { align-self: start; overflow: hidden; }
@@ -272,6 +284,11 @@ textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, monosp
 .last-time p { margin: 0 0 5px; font-size: 14.5px; line-height: 1.7; color: #ddd6c2; }
 .last-time button { padding: 4px 0; border: 0; background: none; color: var(--gold-hi); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .event-body p.letter { font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif); background: rgba(255, 255, 255, .3); padding: .8em 1em; border: 1px dashed var(--parch-edge); }
+/* what the player has read before in this scene */
+.event-body .earlier { margin: -4px 0 1em; border-bottom: 1px dashed var(--parch-edge); }
+.event-body .earlier summary { padding: 7px 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: #7a4d1c; cursor: pointer; }
+.event-body .earlier[open] summary { margin-bottom: 6px; }
+.event-body .earlier p { color: var(--ink-soft); }
 /* one short line of impact */
 .event-body p.blow { margin: 1.5em 0 1.6em; text-align: center; font-size: 1.42em; line-height: 1.5; font-weight: 700; letter-spacing: .06em; text-wrap: balance; color: #5e1b12; animation: blow .32s cubic-bezier(.2, .8, .3, 1); }
 .event-body p.blow.say { padding-left: 0; border-left: 0; }

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import * as R from '../js/core/rules.js';
 import { evaluate, identifiers } from '../js/core/expr.js';
-import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProblem, heroOf } from '../js/core/state.js';
+import { buildCharacter, newGame, makeGetter, exportCode, importCode, saveProblem, heroOf, setAscended } from '../js/core/state.js';
 import { applyEffects, parseEffect, levelUp } from '../js/core/effects.js';
 import { Engine } from '../js/core/engine.js';
 import * as Combat from '../js/core/combat.js';
@@ -297,6 +297,17 @@ b.st.cheats.ascended = true; b.round(); b.read(); assert.equal(b.c.over, null); 
 b = brawl({ beats: [{ when: 'round 1', text: '等等' }] });
 const parked = importCode(exportCode(b.st)); assert.equal(parked.combat.cards.length, 1);
 const turn = b.c.turn; Combat.runUntilPlayer(b.e.ctx); assert.equal(b.c.turn, turn); b.read(); assert.ok(Combat.currentUnit(b.c).isPc);
+// a stunt may answer with story paragraphs, with conditions and speakers
+b = brawl({ specials: [{ id: 'table', name: '掀桌子', success: { text: ['桌子翻了。', { if: 'flag.nobody', text: '不该出现' }, { speaker: '伊尔瑟', text: '{pc}，接着！' }] } }] });
+b.read(); Combat.useSpecial(b.e.ctx, 'table', () => ({ success: true }));
+assert.deepEqual(b.c.log.filter((l) => l.cls === 'special').slice(-2).map((l) => l.text), ['桌子翻了。', '伊尔瑟：甲，接着！']);
+// tracks: the notice shows both values, a clock the player has not been shown stays silent
+{
+  const st = newGame(db, scenario, { originId: 'lorent', character: wz });
+  const sc = { ...scenario, tracks: [{ key: 'left', name: '还剩几天', start: 7, min: 0, max: 7 }, { key: 'clock', name: '暗钟', start: 0, min: 0, max: 9, hidden: true, revealFlag: 'told' }] };
+  st.world.left = 7; st.world.clock = 0; const run = (list) => applyEffects(list, { state: st, db, scenario: sc }).map((n) => n.text);
+  assert.deepEqual(run(['world left -2', 'world clock +1']), ['局势：还剩几天 7 → 5']); assert.deepEqual(run(['world left -9', 'world left -1', 'flag told', 'world clock +2']), ['局势：还剩几天 5 → 0', '局势：暗钟 1 → 3']);
+}
 // aftermath: effects first, then the text on a result page, then goto
 b = brawl({ win: { effects: ['flag won'], text: ['{pc}收了刀。', { if: 'flag.won', speaker: '伊尔瑟', text: '结束了。' }], goto: 'b' } });
 b.hit('boss', 100); v = b.e.finishCombat();
@@ -319,6 +330,39 @@ wrong({ lose: { text: '输了。' } }, /lose needs goto/);
 // the chapter card belongs to the first arrival, not to every return to a hub after a choice
 const hub = new Engine(db, { ...scenario, scenes: { ...scenario.scenes, hub: { id: 'hub', chapter: '第一幕 · 桥', text: ['桥。'], choices: [{ text: '看看', result: '水很急。' }] } } }, newGame(db, scenario, { originId: 'lorent', character: wz }));
 assert.equal(hub.enter('hub').chapterOpens, true); hub.choose(0); assert.equal(hub.proceed().chapterOpens, false); assert.equal(hub.enter('hub').chapterOpens, false);
+
+// --- a page announces only the codex entries it speaks of, and tokens may stand inside a condition
+{
+  const sc = { ...scenario, codex: { tower: { title: '白塔', text: ['…'] }, king: { title: '受慑者卡斯坦五十三世', text: ['…'] }, tide: { title: '绿潮', text: ['…'] } },
+    scenes: { ...scenario.scenes, c1: { id: 'c1', first: ['codex tower', 'codex king', 'codex tide', 'gold +5'], text: ['卡斯坦五十三世抬起头。', { speaker: '他', text: '{?flag.met:{pc}，{ta}又来了，{?flag.twice:第三次|第二次}。|你是谁？}' }], choices: [{ text: '走', goto: 'b' }] } } };
+  const e = new Engine(db, sc, newGame(db, sc, { originId: 'lorent', character: buildCharacter(db, { name: '甲', cls: 'fighter', race: 'human', abil: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 } }) }));
+  let v = e.enter('c1'); assert.deepEqual(v.notes.map((n) => n.id || n.kind), ['king', 'good']); assert.ok(e.state.codex.tower && e.state.codex.tide, 'the others are filed all the same');
+  assert.equal(v.paragraphs[1].text, '你是谁？'); e.state.flags.met = true; assert.match(e.view().paragraphs[1].text, /^[^{}|]+，[他她]又来了，第二次。$/); e.state.flags.twice = true; assert.match(e.view().paragraphs[1].text, /第三次。$/);
+}
+
+// --- staying in a scene: the answer and the options that are left share one page, and nothing is told twice
+{
+  const sc = { ...scenario, scenes: {
+    s1: { id: 's1', text: ['门开着。', { if: '!flag.asked', text: '他在等你开口。' }, { if: 'flag.asked', text: '他扭过头去。' }, '灯灭了。'], choices: [
+      { text: '问他', once: true, effects: ['flag asked'], result: ['“别问。”'] }, { text: '再问', once: true, goto: 's1', result: '“滚。”' },
+      { text: '试试', once: true, check: { skill: 'stealth', dc: 1 }, ok: { text: '成了。' }, fail: { text: '没成。' } }, { text: '走', result: '你走了。', goto: 's2' }] },
+    s2: { id: 's2', text: ['街上。'], choices: [{ text: '回去', goto: 's1' }] } } };
+  const texts = (list) => list.map((p) => p.text);
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz }));
+  let v = e.enter('s1'); assert.deepEqual(texts(v.paragraphs), ['门开着。', '他在等你开口。', '灯灭了。']); assert.equal(v.earlier, undefined); assert.equal(v.answer, undefined);
+  v = e.choose(0); assert.equal(v.type, 'scene'); assert.deepEqual(texts(v.answer.paragraphs), ['“别问。”']); assert.deepEqual(texts(v.paragraphs), ['他扭过头去。'], 'only what is new');
+  assert.deepEqual(texts(v.earlier), ['门开着。', '灯灭了。']); assert.deepEqual(v.choices.map((c) => c.i), [1, 2, 3]);
+  const back = new Engine(db, sc, importCode(exportCode(e.state))).start(); assert.deepEqual([texts(back.answer.paragraphs), texts(back.paragraphs), texts(back.earlier)], [['“别问。”'], ['他扭过头去。'], ['门开着。', '灯灭了。']], 'the page survives a reload');
+  v = e.choose(1); assert.deepEqual([texts(v.answer.paragraphs), v.paragraphs, e.state.visited.s1], [['“滚。”'], [], 2], 'an option that leads back into its own scene');
+  v = e.choose(2); assert.ok(v.answer.roll); assert.equal(v.answer.outcome, v.answer.roll.success ? 'ok' : 'fail');
+  assert.equal(e.undo(), true); assert.deepEqual(texts(e.view().answer.paragraphs), ['“滚。”'], 'undo brings back the page before');
+  v = e.choose(3); assert.equal(v.type, 'result'); v = e.proceed(); assert.equal(v.id, 's2'); assert.equal(v.answer, undefined);
+  v = e.choose(0); assert.equal(v.id, 's1'); assert.deepEqual(texts(v.paragraphs), ['灯灭了。'], 'back soon: the last line as a reminder'); assert.deepEqual(texts(v.earlier), ['门开着。', '他扭过头去。']);
+  assert.equal(e.undo() && e.undo() && e.undo() && e.undo(), true); v = e.view(); assert.equal(v.earlier, undefined, 'undone means unread'); assert.equal(v.paragraphs.length, 3);
+  for (let i = 0; i < 12; i++) { sc.scenes['far' + i] = { id: 'far' + i, text: ['路。'], choices: [{ text: '走', goto: i < 11 ? 'far' + (i + 1) : 's1' }] }; }
+  e.choose(0); e.enter('far0'); for (let i = 0; i < 12; i++) v = e.choose(0);
+  assert.equal(v.id, 's1'); assert.equal(v.earlier, undefined, 'after a long way round the scene is told in full again');
+}
 
 // --- saves from before a campaign was rewritten
 const old = importCode(exportCode(newGame(db, scenario, { originId: 'lorent', character: wz })));
@@ -361,6 +405,18 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   const bad = validateScenario({ ...sc, recap: { nowhere: '没有这一场。', r1: '{没有}' } }, db);
   assert.ok(bad.errors.some((x) => /recap nowhere: no such scene/.test(x)) && bad.errors.some((x) => /recap r1: unknown token/.test(x)) && bad.warnings.some((x) => /recap: 3 scene\(s\) without a line/.test(x)), `${bad.errors} ${bad.warnings}`);
 }
+// --- a fight that the clock ends as lost: a mortal loses it, a god does not
+{
+  const enc = { title: '三下', enemies: [{ id: Object.keys(db.enemies)[0], hpMult: 50 }], rounds: 1, roundsOutcome: 'lose', win: { goto: 'z2' }, lose: { goto: 'z3' } };
+  const sc = { ...scenario, scenes: { z1: { id: 'z1', text: ['一'], choices: [{ text: '打', combat: enc }] }, z2: { id: 'z2', text: ['赢'], choices: [{ text: '走', goto: 'z1' }] }, z3: { id: 'z3', text: ['输'], choices: [{ text: '走', goto: 'z1' }] } } };
+  for (const god of [false, true]) {
+    const st = newGame(db, scenario, { originId: 'lorent', character: wz }); if (god) setAscended(st, db, true); else st.cheats.god = true;
+    const e = new Engine(db, sc, st); e.enter('z1'); e.choose(0);
+    for (let i = 0; i < 40 && !e.state.combat.over; i++) { Combat.endTurn(e.ctx); Combat.runUntilPlayer(e.ctx, false); }
+    assert.equal(e.state.combat.over, god ? 'win' : 'lose', god ? 'a god is not beaten by the clock' : 'the clock beats a mortal');
+  }
+}
+
 // --- a god's early way out is announced
 {
   const go = (text, goto) => ({ text, goto });

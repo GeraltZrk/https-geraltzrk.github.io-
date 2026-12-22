@@ -1,10 +1,11 @@
 // Write down one whole playthrough exactly as a player reads it: every paragraph, the options on screen, what was picked,
 // the dice, the story lines inside fights, the ending and the after-story cards. For proofreading in playing order.
 //
-//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early]] [--start=<n>] [--tries=4000] [--out=file]
+//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early | --jump=2]] [--cross=yes|no] [--start=<n>] [--tries=4000] [--out=file]
 //
 // It plays with random picks (never an option that says the story ends here) until a run reaches the wanted ending.
-// A god plays all acts; with --early he takes the first option that leads straight to the closing chapter.
+// A god plays all acts; with --early he takes the first option that leads straight to the closing chapter,
+// with --jump=2 he waits for the one in act 2. --cross says whether the player changes sides after act 2.
 import fs from 'node:fs';
 import { DB, mergeScenarioData } from '../js/data/index.js';
 import { resolveScenarios } from './lib-scenarios.mjs';
@@ -14,14 +15,17 @@ import { playOnce } from './lib-play.mjs';
 const args = process.argv.slice(2);
 const scId = args.find((a) => !a.startsWith('--'));
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const wanted = opt('ending', null), asGod = args.includes('--god'), early = args.includes('--early');
+const wanted = opt('ending', null), asGod = args.includes('--god'), early = args.includes('--early'), jumpAct = opt('jump', null), cross = opt('cross', null);
 const TRIES = +opt('tries', 4000), START = +opt('start', 0);
 
 /** Look at everything new first, never walk out of the story, leave a hub after a few looks. */
 function pick(open, st, def, rnd) {
-  const jump = open.filter((c) => c.skips);
-  if (early && jump.length) return jump[Math.floor(rnd() * jump.length)];
-  const stay = open.filter((c) => !c.skips && !/故事到此结束|故事就此结束/.test(c.text));
+  const leaves = (c) => JSON.stringify(((def || {}).choices || [])[c.i] || '').includes('"flag crossed"');
+  const jump = open.filter((c) => c.skips && (!jumpAct || st.scene.startsWith('a' + jumpAct)));
+  if ((early || jumpAct) && jump.length) return jump[Math.floor(rnd() * jump.length)];
+  const away = open.filter(leaves);
+  if (cross === 'yes' && away.length) return away[Math.floor(rnd() * away.length)];
+  const stay = open.filter((c) => !c.skips && !(cross === 'no' && leaves(c)) && !/故事到此结束|故事就此结束/.test(c.text));
   const pool = stay.length ? stay : open;
   const fresh = pool.filter((c) => !c.seen);
   const from = fresh.length ? fresh : pool;
@@ -40,7 +44,10 @@ function writer() {
       if (v.type === 'gameover') { out.push('〔战斗失败，读档重来〕', ''); return; }
       if (v.chapterOpens) out.push('', `════ ${v.chapter} ════`);
       const again = last === v.id; last = v.id;
-      out.push('', `【${v.title || ''}】${again ? '（回到这一场）' : ''} ${v.location || ''}　${v.date || ''}　〔${v.id}〕`);
+      const told = v.answer;   // the answer to the last option opens the page when the player stays in the scene
+      if (told) { if (told.roll) out.push(`〔${told.roll.label}检定${told.roll.success ? '成功' : '失败'}〕`); say(told.paragraphs); }
+      if (told && again) out.push(`　（还在这一场〔${v.id}〕${v.earlier ? '，前面读过的不再重放' : ''}）`);
+      else out.push('', `【${v.title || ''}】${v.earlier ? '（来过，读过的不再重放）' : ''} ${v.location || ''}　${v.date || ''}　〔${v.id}〕`);
       say(v.paragraphs);
       if (v.notes && v.notes.length) out.push(`　（页面提示：${v.notes.map((n) => (typeof n === 'string' ? n : n.text || '')).filter(Boolean).join('，')}）`);
       const texts = (v.choices || []).map((c) => c.text + (c.skips ? '（直接进入终章，中间几幕不再发生）' : '') + (c.disabled ? `（选不了：${c.disabled}）` : ''));

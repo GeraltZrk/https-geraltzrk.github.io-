@@ -155,18 +155,26 @@ export function startCombat(ctx, enc) {
   return c;
 }
 
+const AWE = ['没有人想第一个上。', '刚才还在喊的人，这会儿都不出声了。', '前排的人回头看后排，后排的人低头看自己的脚。', '不知道是谁，先把兵器放低了。', '有人小声问旁边的人：真要跟他打？', '他们往后让出了一块空地。'];
+
 /** A god walks onto the field: ordinary foes may break and run before a blow is struck. */
 function divineAwe(ctx) {
   const { state, db } = ctx;
   const c = state.combat;
   const mindless = ['construct', 'undead', 'plant', 'elemental', 'aberration'];
-  logLine(c, `${state.pc.name}没有拔武器。光是站在那里就够了。`, 'special');
+  const lines = [];
+  let people = false;
   for (const u of unitsOf(c, 'enemy')) {
     if (u.boss || mindless.includes(u.def.type) || c.enc.noAwe) continue;
     const roll = R.d20().kept + ((u.def.saves && u.def.saves.wis) || 0);
-    if (roll < 12) { u.fled = true; logLine(c, `${u.name}扔下武器跑了。`, 'flee'); }
-    else if (roll < 22 && db.conditions.frightened) { u.conds.push({ id: 'frightened', turns: 3, dc: 30, saveAbil: 'wis' }); logLine(c, `${u.name}的手在抖。`, 'cond bad'); }
+    const beast = !['humanoid', 'giant', 'fey', 'fiend', 'celestial'].includes(u.def.type);
+    if (roll < 12) { u.fled = true; lines.push([beast ? `${u.name}夹着尾巴跑了。` : `${u.name}扔下武器跑了。`, 'flee']); }
+    else if (roll < 22 && db.conditions.frightened) { u.conds.push({ id: 'frightened', turns: 3, dc: 30, saveAbil: 'wis' }); lines.push([beast ? `${u.name}趴低了身子，不敢往前扑。` : `${u.name}的手在抖。`, 'cond bad']); }
+    else continue;
+    if (!beast) people = true;
   }
+  if (people) logLine(c, AWE[(state.stats.fights || 0) % AWE.length].replace('他', state.pc.gender === 'f' ? '她' : '他'), 'special');   // another line each time
+  for (const [text, cls] of lines) logLine(c, text, cls);
   checkOver(ctx);
 }
 
@@ -215,7 +223,10 @@ function advance(ctx) {
     c.turn = 0;
     c.round += 1;
     logLine(c, `第 ${c.round} 轮。`, 'round');
-    if (c.enc.rounds && c.round > c.enc.rounds) { finish(ctx, c.enc.roundsOutcome || 'win'); }
+    if (c.enc.rounds && c.round > c.enc.rounds) {
+      const end = c.enc.roundsOutcome || 'win';
+      finish(ctx, end === 'lose' && ctx.state.cheats.ascended && c.enc.win ? 'win' : end);   // a god is never beaten by the clock
+    }
     checkOver(ctx);
   }
 }
@@ -769,7 +780,7 @@ export function useSpecial(ctx, specialId, checkFn) {
   const branch = res.success ? sp.success : sp.fail;
   logLine(c, `${state.pc.name}尝试：${sp.name}${sp.check ? `（${res.text || ''}）` : ''}——${res.success ? '成功' : '失败'}。`, res.success ? 'hit' : 'miss');
   if (branch) {
-    if (branch.text) logLine(c, branch.text, 'special');
+    if (branch.text) tell(ctx, branch.text, 'special');   // one sentence or story paragraphs, like a beat
     if (branch.dmgAll) for (const e of living(c, 'enemy')) dealDamage(ctx, currentUnit(c), e, R.rollDice(branch.dmgAll).total, branch.type || 'bludgeoning');
     if (branch.applyAll) for (const e of living(c, 'enemy')) addCond(ctx, e, branch.applyAll, null);
     if (branch.selfDmg) dealDamage(ctx, null, currentUnit(c), R.rollDice(branch.selfDmg).total, branch.type || 'bludgeoning');

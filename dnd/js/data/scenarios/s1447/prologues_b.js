@@ -10,7 +10,8 @@ const TAIL_103 = [
 const TAIL_103B = [
   '一只靴子踩上你的背，靴跟碾了一下。朱掌门踩着你上了马。这是第一次。',
   { speaker: '朱掌门', text: '以后我每天问{m:他|f:她}一遍，柴门是谁烧的。哪天答对了，哪天不用趴着。' },
-  '岛上的船全归八派管，你走不了。高首座叫人在柴房给你铺了张床，让你留下来劈柴。',
+  { if: '!is.god', text: '岛上的船全归八派管，你走不了。高首座叫人在柴房给你铺了张床，让你留下来劈柴。' },
+  { if: 'is.god', text: '你要走，没有一条船拦得住你。你没有走。你要等八派的人自己说出来，柴门是谁烧的。高首座叫人在柴房给你铺了张床，让你留下来劈柴。' },
   '半夜，柳蘅翻窗进来，脸肿得老高，往你手里塞了一瓶伤药。',
   { speaker: '柳蘅', text: '我没有看错。我是不敢说。' },
   { speaker: '柳蘅', text: '你家里还有谁？有没有人能替你出头？' },
@@ -102,7 +103,7 @@ export const SCENES = {
       },
       {
         text: '把锤子扔回给他：你自己钉',
-        effects: ['approval kazu +1'],
+        effects: ['approval kazu +1', 'flag x_des01_threw'],
         result: [
           '督工吹了声哨。你手下的基莱被推了进来，绳套当场套上了脖子。他踮着脚，还冲你挤眼睛。',
           { speaker: '基莱', text: '什长，我欠你那三顿酒，是不是不用还了？' },
@@ -117,6 +118,7 @@ export const SCENES = {
       },
       {
         text: '对门口送镣的女队正说：他是你弟弟，你来钉',
+        effects: ['flag x_des01_yaze'],
         result: [
           '雅泽走过来，接过锤子，看着弟弟的手。锤子落下去，砸在她自己的手指上。',
           '她一声没出，把锤子还给了你。指甲缝里全是血。',
@@ -138,7 +140,7 @@ export const SCENES = {
     loc: '命令秩序行营 · 帐篷',
     text: [
       '“你要是走了，先吊谁？”副手贝南把十块腰牌排在地上，抬头问你。',
-      '你刚从镣棚回来，一个字都没有说过。可是包袱就塞在你的铺下面，已经捆好了。',
+      '你刚从镣棚回来，一个字都没有说过。{?flag.x_des01_threw:可是基莱脖子上还有绳套勒出来的红印，他一进门就全说了。|可是包袱就塞在你的铺下面，已经捆好了。}',
       '你打算五更以前砸开镣棚，带卡祖往仙界跑。仙界是北边多雾的山，各门各派的地盘，命令秩序还没有打进去。',
       '可是军法写得清清楚楚：什长逃了，全什顶罪，一个一个吊。你救一个，得赔上十个。',
       { speaker: '贝南', text: '你一回来，就给每个人掖了一遍被子。你从来不给人掖被子。' },
@@ -230,7 +232,7 @@ export const SCENES = {
     title: '劫镣棚',
     date: '1447年6月8日拂晓',
     loc: '命令秩序行营 · 镣棚',
-    first: ['companion +kazu', 'quest q_kazu start', 'codex korashi', 'codex kazu'],
+    first: ['codex korashi'],
     text: [
       '你一脚踹开镣棚的门。门后面坐着贝南，哨子就含在他嘴里。',
       '他只要吹一口气，全营三万人就醒了。你和卡祖上绳子，放跑你们的人也得一起上。',
@@ -240,6 +242,7 @@ export const SCENES = {
       { speaker: '贝南', text: '抓你我还用换班？别人坐在这里，你的脚还没抬起来，哨子就响了。' },
       '他咬着哨子说话，每个字都带一点哨音，听得你头皮发麻。',
       '卡祖锁在柱子上。别的人钉完就押走了，只剩他一个。再过一炷香，法师营就来提人。',
+      { if: 'flag.x_des01_yaze', text: '雅泽没有骗你。四更换了班，棚子里真的只留了一个人。' },
       { if: 'flag.x_des01_fake', text: '你动过手脚的镣，一拉就开了。卡祖只摘下一边，另一边留在了左手腕上。' },
       { if: 'flag.x_des01_fake', speaker: '卡祖', text: '这半副留着。我好记得。' },
       { if: '!flag.x_des01_fake', text: '你抡起锤子砸了三下，只砸开一边。另外半副死死扣在他的左手腕上。' },
@@ -250,7 +253,7 @@ export const SCENES = {
     choices: [
       {
         text: '把刀柄递给他：跟我们一起走',
-        effects: ['flag d_benan_quiet'],
+        effects: ['flag d_benan_quiet', 'companion +kazu', 'quest q_kazu start', 'codex kazu'],
         combat: {
           title: '劫镣棚',
           intro: [
@@ -318,7 +321,7 @@ export const SCENES = {
       },
       {
         text: '说：你吹吧，我不怪你',
-        effects: ['flag d_benan_quiet'],
+        effects: ['flag d_benan_quiet', 'companion +kazu', 'quest q_kazu start', 'codex kazu'],
         combat: {
           title: '劫镣棚',
           intro: [
@@ -385,6 +388,7 @@ export const SCENES = {
       },
       {
         text: '一锤柄打昏他，往后他好交代',
+        effects: ['flag x_des03_knock', 'companion +kazu', 'quest q_kazu start', 'codex kazu'],
         check: { skill: 'athletics', dc: 12 },
         ok: {
           text: ['他看懂了，闭上眼睛。倒下去以前，他还把头往你这边偏了偏，好让你砸准一点。'],
@@ -524,7 +528,7 @@ export const SCENES = {
         text: '往外吹一口气，叫全营睡到天亮',
         if: 'is.god',
         tag: '神',
-        effects: ['flag d_benan_quiet'],
+        effects: ['flag d_benan_quiet', 'flag x_des03_sleep', 'companion +kazu', 'quest q_kazu start', 'codex kazu'],
         result: [
           '巡夜的两个步卒走到门口，打了个哈欠，坐下去睡着了。接着是营门的哨兵，栏里的座狼，三万人的呼噜声响成了一片。',
           '只有贝南还醒着。哨子从他嘴里掉了出来，他也没有捡。',
@@ -546,7 +550,7 @@ export const SCENES = {
     first: ['rest short'],
     text: [
       { if: '!flag.x_des04_done', text: '雾里有四十个人在喊你的名字，一声比一声近。' },
-      { if: '!flag.x_des04_done', text: '这里是锋爪部城下。锋爪部是仙界最北边的山门，虎人守着，命令秩序的大军今早到了。你和卡祖要从大军和城墙当中钻过去，才进得了山。座狼中了一箭，天亮时就死了。' },
+      { if: '!flag.x_des04_done', text: '这里是锋爪部城下。锋爪部是仙界最北边的山门，虎人守着，命令秩序的大军今早到了。你和卡祖要从大军和城墙当中钻过去，才进得了山。{?flag.x_des03_sleep:你们走了一天一夜，一口水也没有喝。|座狼中了一箭，天亮时就死了。}' },
       { if: '!flag.x_des04_done', speaker: '雾里的队正', text: '{pc}！督工要两颗头！你把小的那颗送过来，我们让你跑！' },
       { if: '!flag.x_des04_done', speaker: '卡祖', text: '他们光喊你。是不是没有人知道我叫什么？' },
       { if: '!flag.x_des04_done', speaker: '你', text: '别出声。' },
@@ -758,7 +762,7 @@ export const SCENES = {
       '你和卡祖趴在坡上的草里。行营昨夜跟着大军挪到了山脚下，正好堵住你们进山的路。督工搜了一夜没有搜着，就把你手下十个人全押上了操场。',
       '绳套下面站着哈戈、乌登、基莱和木里，就是大前天夜里抢着排第一的那几个。',
       { speaker: '督工', text: '那天夜里是谁把追兵指到南边去的？害我白跑六十里！没人认是吧？没人认，就先吊四个！' },
-      '没有人认。副手贝南站在队尾，脸白得像纸。',
+      '没有人认。副手贝南站在队尾，{?flag.x_des03_knock:额头上包着布，|}脸白得像纸。',
       { speaker: '督工', text: '什长，我从十数到一！数完了你不下来，我就动手！' },
       { if: 'flag.x_des02_note', text: '第一根柱子上钉着一张纸，红手印看得清清楚楚。是你写的那张字据：是我一个人干的。字还清清楚楚，一点用也没有。' },
       '十。九。',
@@ -782,6 +786,7 @@ export const SCENES = {
     choices: [
       {
         text: '站起来，举着手往山下走：我换',
+        effects: ['flag x_des05_stood'],
         result: [
           '你走出二十步，操场上有人扯着嗓子喊了起来。',
           { speaker: '贝南', text: '西边！人在西边！往西边跑了！' },
@@ -795,6 +800,7 @@ export const SCENES = {
         text: '朝山下喊：四十个人是我杀的，再动我的人，今晚杀你',
         check: { skill: 'intimidation', dc: 13, mods: [{ if: 'flag.x_des04_took', n: 2, why: '全军都听说了，是你一个人杀的' }] },
         ok: {
+          effects: ['flag x_des05_threat'],
           text: [
             '你站了起来，叫全场都看见你。督工的鞭子掉在了地上。昨天那四十副冒烟的铁甲，是他亲手点的数。',
             { speaker: '督工', text: '吊！快吊！别的……别的先留着！' },
@@ -861,6 +867,8 @@ export const SCENES = {
   p_deserter_05b: {
     id: 'p_deserter_05b',
     title: '贝南的价钱',
+    date: '1447年6月10日',
+    loc: '命令秩序行营外的山坡',
     text: [
       { if: '!flag.x_des05b_done', text: '“你想不想活？”督工的刀尖顶住了贝南的喉咙，“什长逃了，副手本来也得吊。”' },
       { if: '!flag.x_des05b_done', speaker: '督工', text: '我给你一条路。拿{pc}的头，来换你的头。' },
@@ -875,6 +883,7 @@ export const SCENES = {
       { if: '!flag.x_des05b_done', text: '草被拨开了。他看见了你，看见了卡祖，也看见了你脖子上木里的水袋。' },
       { if: '!flag.x_des05b_done', speaker: '督工', text: '有没有？' },
       { if: '!flag.x_des05b_done', text: '贝南没有回头。他的刀就在你脖子上面，抖得厉害。他说话的声音，只有你们三个人听得见。' },
+      { if: '!flag.x_des05b_done && is.god', text: '你知道这把刀砍不动你。可是他空着手回去，死的就是他。' },
       { if: '!flag.x_des05b_done', speaker: '贝南', text: '我恨你。你知不知道，我恨死你了。' },
       { if: '!flag.x_des05b_done', text: '他把腰带往上一提。九块腰牌旁边，还有第十个扣子，是空的。' },
       { if: '!flag.x_des05b_done', speaker: '贝南', text: '这个给你留着。拿不到你的头，死的是我，还有戴面甲的那五个。你当过我六年什长，你告诉我，砍不砍？' },
@@ -929,7 +938,7 @@ export const SCENES = {
             { speaker: '贝南', text: '那我每天数一遍牌子。哪天数得不耐烦了，我就去找你。' },
             '他朝山下喊了一声：“没有人！”',
           ],
-          effects: ['flag x_des05b_done'],
+          effects: ['flag x_des05b_five', 'flag x_des05b_done'],
         },
         fail: {
           text: [
@@ -937,7 +946,7 @@ export const SCENES = {
             '他一刀背抽在你脸上，抽得你满嘴是血。抽完他自己愣住了，拿袖子去擦你的嘴，擦了一半，又把手缩了回去。',
             '他把沾了血的袖子举给山下看：“只有血！人往东边跑了！”',
           ],
-          effects: ['damage 1d4', 'flag x_des05b_done'],
+          effects: ['damage 1d4', 'flag x_des05b_five', 'flag x_des05b_done'],
         },
       },
       {
@@ -1055,10 +1064,11 @@ export const SCENES = {
         text: '脱下军衣，当着他们的面扔进火里',
         if: '!flag.x_des06_done',
         once: true,
-        effects: ['rep commons +1', 'flag x_des06_done'],
+        effects: ['rep commons +1', 'flag x_des06_coat', 'flag x_des06_done'],
         result: [
-          '你把军衣一脱，扔进了他们的火堆。山风一吹，你只剩一件单衣，后背上三道旧鞭痕全露了出来。',
-          { speaker: '你', text: '我跑出来，我手下四个人替我上了绳子！你们要砸，冲我后背砸，那里他们已经打熟了！' },
+          { if: '!is.god', text: '你把军衣一脱，扔进了他们的火堆。山风一吹，你只剩一件单衣，后背上三道旧鞭痕全露了出来。' },
+          { if: 'is.god', text: '你把军衣一脱，扔进了他们的火堆。山风一吹，你只剩一件单衣，背上的布让鞭子抽成了一条一条，皮肉倒是好好的。' },
+          { speaker: '你', text: '我跑出来，{?flag.x_des05_god:我手下五个人替我扣上了铁面甲，打仗冲第一排|我手下四个人替我上了绳子}！你们要砸，冲我后背砸，那里他们已经打熟了！' },
           '举着石头的手，一只一只放下了。一个老婆婆走上来，拿拐杖敲你的腿。',
           { speaker: '老婆婆', text: '好好的厚衣裳，说烧就烧，败家！' },
           '她骂完，把自己身上的旧褂子扒下来，扔在你头上。卡祖的手慢慢暗了下去。',
@@ -1068,7 +1078,7 @@ export const SCENES = {
         text: '告诉他们：昨天雾里那四十个大地精兵，是我杀的',
         if: '!flag.x_des06_done',
         once: true,
-        effects: ['rep commons +1', 'approval kazu -1', 'flag x_des06_done'],
+        effects: ['rep commons +1', 'approval kazu -1', 'flag x_des06_claim', 'flag x_des06_done'],
         result: [
           '石头停了。扛锄头的汉子张大了嘴。他从城里逃出来的时候，在雾里踩到过那些冒烟的铁甲。',
           { speaker: '扛锄头的汉子', text: '四十个……是你？四十个！' },
@@ -1176,7 +1186,7 @@ export const SCENES = {
     title: '三万人行礼',
     date: '1447年6月11日拂晓',
     loc: '斧柯山下的山梁',
-    first: ['level 2', 'rest long', 'quest q_home_deserter start', 'codex moguwon'],
+    first: ['level 2', 'rest long'],
     text: [
       { if: '!flag.x_des07_done', text: '“立正。”俘虏说。' },
       { if: '!flag.x_des07_done', text: '你和卡祖都站直了，才想起来他是你们的俘虏。' },
@@ -1186,7 +1196,7 @@ export const SCENES = {
       { if: '!flag.x_des07_done', speaker: '莫古翁', text: '捆得不错。' },
       { if: '!flag.x_des07_done && flag.shared_cake', speaker: '莫古翁', text: '饼也不错。三万人里，没有一个敢分我半块。' },
       { if: '!flag.x_des07_done && flag.sold_prisoner', speaker: '莫古翁', text: '昨晚那顿打，也值十五个钱。' },
-      { if: '!flag.x_des07_done', text: '两个兵押着一个人爬上山梁。是督工，昨天在操场上吊了你四个弟兄的那个。他看见你站在大元帅旁边，腿一软，自己先跪下了。' },
+      { if: '!flag.x_des07_done', text: '两个兵押着一个人爬上山梁。是督工，昨天在操场上吊了你四个弟兄的那个。他看见你站在大元帅旁边，腿一软，自己先跪下了。{?flag.x_des05_threat:昨天你喊过今晚杀他，他一夜没敢合眼。|}' },
       { if: '!flag.x_des07_done', text: '莫古翁从督工腰上抽走鞭子，又要来一根绳子，两样一起塞进你手里。' },
       { if: '!flag.x_des07_done', speaker: '莫古翁', text: '什长逃了，全什顶罪。这条军法是我写的。' },
       { if: '!flag.x_des07_done', text: '你想起来了。昨天绳子拉上去的时候，他就站在你们背后那棵树后面。哈戈他们四个，他看着上的绳子。' },
@@ -1195,7 +1205,7 @@ export const SCENES = {
       { if: '!flag.x_des07_done && flag.x_des05_god', text: '哈戈他们没有死，是你救下来的。可是他站在树后面，看见的也是四个吊死的人。他认了一笔人命，说得像认一笔饭钱。你气得浑身发抖。' },
       { if: '!flag.x_des07_done && !flag.x_des05_god', text: '他认得这么快，你反倒说不出话。昨天夜里，你们还烤过同一堆火。你气得浑身发抖。' },
       { if: '!flag.x_des07_done', speaker: '莫古翁', text: '今天你来执行。督工吊人，该先等我点头，他没等，按军法得吊。雾里死了四十个兵，也得有一个人上绳子。写军法的是我，该挨鞭子。先办谁，你说。' },
-      { if: '!flag.x_des07_done', text: '说到四十个兵，他看的是卡祖。那四十个人是卡祖失手杀的。卡祖张开了嘴，你一脚踩在他脚背上。' },
+      { if: '!flag.x_des07_done', text: '说到四十个兵，他看的是卡祖。那四十个人是卡祖失手杀的。{?flag.x_des06_claim:昨夜你当着难民说是你杀的，他一个字也没有信。|}卡祖张开了嘴，你一脚踩在他脚背上。' },
       { if: '!flag.x_des07_done', speaker: '督工', text: '大元帅！我是找不着您啊！' },
       { if: '!flag.x_des07_done', text: '三万人仰着头，看你手里的鞭子和绳子。' },
 
@@ -1207,10 +1217,11 @@ export const SCENES = {
       { if: 'flag.x_des07_done', text: '你愣住了。一块腰牌，划一笔，一条命就能活。' },
       { if: 'flag.x_des07_done', speaker: '你', text: '那你昨天怎么不划他们四个的！' },
       { if: 'flag.x_des07_done', text: '三万人的大元帅，第一次没有马上答话。' },
-      { if: 'flag.x_des07_done', speaker: '莫古翁', text: '我在树后面看你，想看你会不会下来换他们。等我看完，绳子已经拉上去了。' },
+      { if: 'flag.x_des07_done && !flag.x_des05_stood', speaker: '莫古翁', text: '我在树后面看你，想看你会不会下来换他们。等我看完，绳子已经拉上去了。' },
+      { if: 'flag.x_des07_done && flag.x_des05_stood', speaker: '莫古翁', text: '我在树后面看你，你真的站起来换他们。我光顾着看你了，等我回过头，绳子已经拉上去了。' },
       { if: 'flag.x_des07_done', text: '他把脸转开了，不敢看你。', cls: 'blow' },
       { if: 'flag.x_des07_done && flag.x_des05_god', text: '你咬住嘴唇，没有告诉他，那四个人这时候正在去接家里人的路上。让他难受几年。' },
-      { if: 'flag.x_des07_done', text: '你攥着自己的腰牌。交出去，你和卡祖能走。可是军法还是那条军法，那五个戴铁面甲的弟兄，还在他手里。' },
+      { if: 'flag.x_des07_done', text: '你攥着自己的腰牌。交出去，你和卡祖能走。可是军法还是那条军法，那五个戴铁面甲的弟兄，还在他手里。{?flag.x_des05b_five:昨天你刚答应过贝南，要把他们救出来。|}' },
     ],
     choices: [
       {
@@ -1312,7 +1323,7 @@ export const SCENES = {
             '他拽走绳子，声音大得三万人都听得见：“四十条命，是什长一个人的。记下了。”',
             '卡祖张着嘴，眼泪哗地流了一脸。从今天起，全军都只恨你一个。',
           ],
-          effects: ['flag x_des07_done', 'approval kazu +2'],
+          effects: ['flag x_des07_done', 'flag x_des07_noose', 'approval kazu +2'],
         },
         fail: {
           text: [
@@ -1322,18 +1333,21 @@ export const SCENES = {
             '他直起腰，对着山下喊：“四十条命，是什长一个人的！记下了！”',
             '三万人一起跺了一下脚，山梁跟着一抖。那是要你偿命的意思。莫古翁松开绳圈，你跪在地上，咳得直不起腰。',
           ],
-          effects: ['flag x_des07_done', 'damage 1d4', 'approval kazu +1'],
+          effects: ['flag x_des07_done', 'flag x_des07_noose', 'damage 1d4', 'approval kazu +1'],
         },
       },
       {
         text: '趁他不敢看你，一拳打在他脸上',
         if: 'flag.x_des07_done',
-        effects: ['item -command_tally'],
+        effects: ['item -command_tally', { if: 'is.god', then: ['flag x_stick_broke'] }],
         result: [
           '他明明看见了，没有躲。这一拳结结实实，打得他半边脸都歪了过去。山下三万人没有一个敢喘气。',
           { speaker: '莫古翁', text: '这一拳，我欠你的。' },
-          '柴火棍动了一下。你只看见天翻了过来，后背砸在地上，一口气半天喘不上来。',
-          { speaker: '莫古翁', text: '这一棍，你欠我的。三万人看着，我不能让你站着走。' },
+          { if: '!is.god', text: '柴火棍动了一下。你只看见天翻了过来，后背砸在地上，一口气半天喘不上来。' },
+          { if: 'is.god', text: '柴火棍抽在你肩膀上，断成了两截。他看看手里剩的半截，笑了一下，把声音压得很低。' },
+          { if: '!is.god', speaker: '莫古翁', text: '这一棍，你欠我的。三万人看着，我不能让你站着走。' },
+          { if: 'is.god', speaker: '莫古翁', text: '三万人看着，我不能让你站着走。你自己躺下，我才好放那孩子走。' },
+          { if: 'is.god', text: '你看了一眼卡祖，自己躺了下去。' },
           '他弯腰扯下你的腰牌，揣进了怀里，嘴角的血滴在你衣服上。',
           { speaker: '莫古翁', text: '今天我谁也没看见，这条命先记账。山上的柴门收逃出来的人。替我告诉那个劈柴的老头，斧头我没丢。' },
           '你叫卡祖躲进后山，自己往山上跑。山路让人砍倒大树堵死了，你绕了一大圈，天黑才看见柴门。山门口立着一排枪，枪上系着红缨。戟林的人比你先到了。',
@@ -1343,13 +1357,14 @@ export const SCENES = {
       {
         text: '攥紧腰牌不给：先把那五个戴面甲的还我',
         if: 'flag.x_des07_done',
-        effects: ['item -command_tally', 'rep command +1'],
+        effects: ['item -command_tally', 'rep command +1', 'flag x_des07_five', { if: 'is.god', then: ['flag x_stick_broke'] }],
         result: [
           { speaker: '莫古翁', text: '他们在册子上，是我的兵。你拿什么跟我要？' },
           { speaker: '你', text: '拿我自己！我留下，你放他们五个！' },
           '山下第一排，五副铁面甲一起抬了起来。有一个人往前走了半步，让旁边的人死死拽住了。',
           { speaker: '莫古翁', text: '一个换五个，你倒会算。等你打得赢我，再来跟我讲价。' },
-          '柴火棍点在你手腕上，点在你膝盖上，最后横着压住你的后颈。你趴在地上，啃了一嘴土，手里还攥着腰牌。他掰开你的手指头，一根一根地掰。',
+          { if: '!is.god', text: '柴火棍点在你手腕上，点在你膝盖上，最后横着压住你的后颈。你趴在地上，啃了一嘴土，手里还攥着腰牌。他掰开你的手指头，一根一根地掰。' },
+          { if: 'is.god', text: '柴火棍点在你手腕上，断了。他看看剩下的半截，笑了，扔了棍子，拿手来掰你的手指头，一根也没有掰动。他压低了声音：“你不松手，我就得叫人上来绑那孩子。三万人都看着。”你看看卡祖，把手松开了。' },
           { speaker: '莫古翁', text: '今天我谁也没看见，这条命先记账。山上的柴门收逃出来的人。替我告诉那个劈柴的老头，斧头我没丢。' },
           '你叫卡祖躲进后山，自己往山上跑。山路让人砍倒大树堵死了，你绕了一大圈，天黑才看见柴门。山门口立着一排枪，枪上系着红缨。戟林的人比你先到了。',
         ],
@@ -1358,13 +1373,17 @@ export const SCENES = {
       {
         text: '扯下腰牌扔给他，牵上卡祖就走',
         if: 'flag.x_des07_done',
-        effects: ['item -command_tally', 'approval kazu +1'],
+        effects: ['item -command_tally', 'approval kazu +1', { if: 'is.god', then: ['flag x_stick_broke'] }],
         result: [
           '腰牌砸在他胸口上，他一把接住了。你拉着卡祖，头也不回地往山上走，走出去五步。',
-          '柴火棍从后面扫在你腿弯上。你脸朝下拍在地上，牙磕破了嘴唇。',
-          { speaker: '莫古翁', text: '趴着，别起来。你是逃兵，三万人看着，得让他们看见你趴下，我才好放你走。' },
+          { if: '!is.god', text: '柴火棍从后面扫在你腿弯上。你脸朝下拍在地上，牙磕破了嘴唇。' },
+          { if: 'is.god', text: '柴火棍从后面扫在你腿弯上，断了。你站着没有动。莫古翁看着半截棍子笑了一下，凑到你耳边。' },
+          { if: '!is.god', speaker: '莫古翁', text: '趴着，别起来。你是逃兵，三万人看着，得让他们看见你趴下，我才好放你走。' },
+          { if: 'is.god', speaker: '莫古翁', text: '趴下。你是逃兵，三万人看着，得让他们看见你趴下，我才好放你们两个走。' },
+          { if: 'is.god', text: '你看看卡祖，自己趴了下去。' },
           { speaker: '卡祖', text: '他都给你了！你还打{m:他|f:她}！' },
-          { speaker: '莫古翁', text: '记住今天有多疼。下次见我，站稳一点。' },
+          { if: '!is.god', speaker: '莫古翁', text: '记住今天有多疼。下次见我，站稳一点。' },
+          { if: 'is.god', speaker: '莫古翁', text: '下次见我，不许让我。我也换一根粗的。' },
           { speaker: '莫古翁', text: '今天我谁也没看见，这条命先记账。山上的柴门收逃出来的人。替我告诉那个劈柴的老头，斧头我没丢。' },
           '你叫卡祖躲进后山，自己往山上跑。山路让人砍倒大树堵死了，你绕了一大圈，天黑才看见柴门。山门口立着一排枪，枪上系着红缨。戟林的人比你先到了。',
         ],
@@ -1397,12 +1416,18 @@ export const SCENES = {
     chapter: '第一幕 · 七天的盟主',
     date: '1447年6月11日夜',
     loc: '斧柯山 · 柴房',
-    first: ['item +woodcutter_axe', 'codex chaimen', 'codex chi'],
+    first: [
+      { if: "origin == 'sect'", then: ['quest q_home_sect start'] },
+      { if: "origin == 'sir'", then: ['quest q_home_sir start'] },
+      { if: "origin == 'deserter'", then: ['quest q_home_deserter start'] },
+      'codex moguwon', 'codex chaimen', 'codex chi',
+    ],
     text: [
       '一只脚把你踹醒了。“起来，劈柴。天亮他们就杀我。”',
-      { if: 'origin == \'sect\'', text: '踹你的是你师父，柴门掌门常洛，额头上豁着一道口子。你带着大元帅的话跑回山上，才进院子，就让人一枪杆打昏了。' },
-      { if: 'origin == \'sir\'', text: '踹你的是个七十一岁的老头，柴门掌门常洛，额头上豁着一道口子。这条山路归他管，你上来求他放六百个室利人过去，还没进门就挨了一枪杆。罗怙留在山沟里，看着那六百人。' },
-      { if: 'origin == \'deserter\'', text: '踹你的是个七十一岁的老头，柴门掌门常洛，额头上豁着一道口子。大元帅说柴门收逃出来的人，你就来了，进门先挨了一枪杆。幸好你叫卡祖藏在后山，没有让他跟进来。' },
+      { if: 'origin == \'sect\' && !is.god', text: '踹你的是你师父，柴门掌门常洛，额头上豁着一道口子。你带着大元帅的话跑回山上，才进院子，就让人一枪杆打昏了。' },
+      { if: 'origin == \'sect\' && is.god', text: '踹你的是你师父，柴门掌门常洛，额头上豁着一道口子。你跑回山上的时候，四十杆枪顶着全院子人的后背。你动一下，他们就扎下去。你让他们把你关了进来，靠着柴堆睡着了。' },
+      { if: 'origin == \'sir\'', text: '踹你的是个七十一岁的老头，柴门掌门常洛，额头上豁着一道口子。这条山路归他管，你上来求他放六百个室利人过去，{?is.god:一进门就看见四十杆枪顶着四十个人的后背。你怕他们扎下去，让人关了进来，靠着柴堆睡着了|还没进门就挨了一枪杆}。罗怙留在山沟里，看着那六百人。' },
+      { if: 'origin == \'deserter\'', text: '踹你的是个七十一岁的老头，柴门掌门常洛，额头上豁着一道口子。大元帅说柴门收逃出来的人，你就来了，{?is.god:一进门就看见四十杆枪顶着四十个人的后背。你怕他们扎下去，让人关了进来，靠着柴堆睡着了。|进门先挨了一枪杆。}幸好你叫卡祖藏在后山，没有让他跟进来。' },
       '门外有人在磨枪头。戟林是仙界八派里使枪的一派，朱掌门带着四十个骑手占了山门。柴门四十口人全捆在院子里，四十杆枪对着他们。',
       { speaker: '常洛', text: '我停了送上侠岛的炭，她来杀我，还要烧山。这墙我放个屁都能震开。可我一走，外面四十个人先掉脑袋。' },
       '你把捎来的话告诉了他：大元帅莫古翁叫你说一声，斧头他没丢。',
@@ -1429,11 +1454,15 @@ export const SCENES = {
       { speaker: '常洛', text: '他醒了一张嘴，外面四十个人就全是通敌的死罪。把他藏好！藏完了劈柴，一千斧，劈到天亮！屋里没了劈柴声，他们就会进来。' },
       '他把斧子拍进你手里，就是大元帅当年劈柴用的那一把。你老往地上那个骑手身上瞟，后脑勺上挨了一巴掌。',
       { speaker: '常洛', text: '别看他！看柴！天塌下来也只看柴！眼睛一走神，手就软了！' },
-      { if: 'origin == \'sect\' && flag.s_axe_taken', speaker: '常洛', text: '掌门斧呢？让她收走了？我才传给你四天！' },
+      { if: 'origin == \'sect\' && flag.s_axe_taken', speaker: '常洛', text: '掌门斧也让他拿走了？我才传给你四天！……拿走就拿走，本来就该是他的。' },
+      { if: 'origin == \'sect\' && flag.x_sect03_gave', speaker: '常洛', text: '那天你把掌门斧塞给冯椿，我当着四十口人夺了回来。你比我会做人。' },
+      { if: 'origin == \'sect\' && flag.x_sect03_curse', speaker: '常洛', text: '那天你当着四十口人骂我。骂得对。我就是嘴硬，不肯认。' },
+      { if: 'origin == \'sect\' && flag.x_sect03_half', speaker: '常洛', text: '说好了你们俩一人一头，他那一头自己扔了。往后你一个人扛。' },
     ],
     choices: [
       {
         text: '把骑手埋进柴堆，劈完一千斧，拿劈柴声盖住他',
+        effects: ['item +woodcutter_axe'],
         check: {
           skill: 'athletics',
           dc: 13,
@@ -1446,7 +1475,7 @@ export const SCENES = {
         ok: {
           text: [
             '你拿他自己枪上的红缨堵了他的嘴，把他埋进柴堆，站到柴堆前面，一斧，一斧。',
-            '六百斧，柴堆里面哼了一声，你劈得更响。八百斧，手上的泡全破了，你听不见他，也听不见磨枪头了。第一千斧落下去，柴自己分成两半，断面平得能照见人。',
+            '六百斧，柴堆里面哼了一声，你劈得更响。八百斧，{?is.god:斧柄磨得发烫|手上的泡全破了}，你听不见他，也听不见磨枪头了。第一千斧落下去，柴自己分成两半，断面平得能照见人。',
             { speaker: '常洛', text: '行了。' },
             '你后来才听人说，他一辈子没有对第二个徒弟讲过这两个字。',
             '他扒开柴堆，把半壶酒全灌进了骑手嘴里。换岗的人推门进来，闻见满屋酒味，骂骂咧咧地把人拖走了。',
@@ -1470,6 +1499,7 @@ export const SCENES = {
       },
       {
         text: '拆后窗，叫后院七个小的抬着骑手一起跑',
+        effects: ['item +woodcutter_axe'],
         check: {
           skill: 'sleight',
           dc: 12,
@@ -1505,7 +1535,7 @@ export const SCENES = {
       },
       {
         text: '拿斧刃顶住骑手的喉咙，逼他说：你们掌门怕人打哪边',
-        effects: ['flag x_a101_sharp'],
+        effects: ['item +woodcutter_axe', 'flag x_a101_sharp'],
         result: [
           '你泼了他半瓢水。他睁开眼，看见斧刃贴着自己的喉咙，一声也不敢喊。',
           { speaker: '戟林的骑手', text: '右、右边！掌门怕人打她右边！' },
@@ -1521,7 +1551,7 @@ export const SCENES = {
         text: '只劈一斧，让满屋的柴全开',
         if: 'is.god',
         tag: '神',
-        effects: ['flag axe_learned', 'flag x_a101_one'],
+        effects: ['item +woodcutter_axe', 'flag axe_learned', 'flag x_a101_one'],
         result: [
           '你举起斧子，落下去。一堆柴，从你脚边到墙根，一千多根，一起开了。院子里磨枪头的人吓得枪都掉了，半天没敢捡。',
           '地上的骑手醒了，睁眼看见你，张嘴要喊。你在他额头上按了一下，今晚听见的话，他全忘了，还问你茅房在哪里。',
@@ -1543,7 +1573,7 @@ export const SCENES = {
       { if: '!flag.x_a102_done', text: '“只留一个。”朱掌门骑在马上说，“挑个会说话的。上了侠岛，要能说清楚，柴门是大地精烧的。”' },
       { if: '!flag.x_a102_done', speaker: '你', text: '大地精在山下！要烧山的是你！' },
       { if: '!flag.x_a102_done', speaker: '朱掌门', text: '嘴挺快。所以才要有个人替我说。' },
-      { if: '!flag.x_a102_done', text: '柴门四十口人跪在院子里，四十杆枪顶着他们的后背。常洛不肯跪，两个骑手按着他。' },
+      { if: '!flag.x_a102_done', text: '柴门的人跪在院子里，四十杆枪顶着他们的后背。常洛不肯跪，两个骑手按着他。{?flag.yard_saved:后院那七个小的不在，骑手老六也不在。朱掌门当他喝多了，没有叫人去找。|}' },
       { if: '!flag.x_a102_done && origin == \'sect\'', text: '挑人的是冯椿，你大师兄。他穿着戟林的新衣服，举着一根火把。五天前的半夜，是他把半个馒头放在了你枕头边。' },
       { if: '!flag.x_a102_done && origin != \'sect\'', text: '挑人的是冯椿，柴门的大师兄。他穿着戟林的新衣服，举着一根火把。跪着的人里有人认出了他，哭着喊大师兄。他给这些人蒸了二十年馒头。' },
       { if: '!flag.x_a102_done', text: '昨天夜里，骑手是从后山的炭道摸进来的。那条路只有柴门的人认得。带路的就是他。' },
@@ -1611,7 +1641,7 @@ export const SCENES = {
         ok: {
           text: [
             '你从她左边扑上去，一口咬住她的手腕，把她整个人从马上拽歪了。四十个骑手全愣了。',
-            '她用了三招才把你钉在地上，手腕上两排牙印，血顺着枪杆往下淌。',
+            '{?is.god:她拿枪尾砸你，砸到枪尾都裂了，你才松口。她|她用了三招才把你钉在地上，}手腕上两排牙印，血顺着枪杆往下淌。',
             { speaker: '朱掌门', text: '狗一样的东西！' },
             { speaker: '冯椿', text: '就留这个会咬人的。掌门带回去看门。' },
           ],
@@ -1649,7 +1679,7 @@ export const SCENES = {
         text: '照他说的，不回头，盯着柴堆',
         if: 'flag.x_a102_done',
         result: [
-          '昨天夜里他教过你：天塌下来也只看柴，眼睛一走神，手就软了。你盯着柴堆，把背后的每一声都听完了，牙咬得满嘴是血。',
+          '昨天夜里他教过你：天塌下来也只看柴，眼睛一走神，手就软了。你盯着柴堆，把背后的每一声都听完了，牙咬得咯咯响。',
           '柴堆烧着了。你就盯着火。',
           '烧着的山门在你背后塌了。一杆枪从后面伸过来，枪尖还在往下滴血，挑起了你的下巴。',
           { speaker: '朱掌门', text: '叫什么？' },
@@ -1693,7 +1723,6 @@ export const SCENES = {
     title: '第一斧',
     date: '1447年6月13日',
     loc: '斧柯山下的石沟',
-    first: ['companion +liuheng', 'quest q_liuheng start', 'codex liuheng', 'codex shanyutian'],
     text: [
       '旗官连人带盾，让你一斧劈成了两半。',
       '他是管两百多个兵的大地精军官。刚才他还骑在狼上，拿刀尖指着你：“砍柴的，斧子放下，爬过来。”',
@@ -1721,6 +1750,7 @@ export const SCENES = {
     choices: [
       {
         text: '迎着盾墙撞上去，给逃难的人撞开一条路',
+        effects: ['companion +liuheng', 'quest q_liuheng start', 'codex liuheng', 'codex shanyutian', 'flag x_a103_all'],
         combat: {
           title: '第一斧',
           intro: [
@@ -1773,6 +1803,7 @@ export const SCENES = {
       },
       {
         text: '抢旗官的狼：他从灰里翻出来的证物在鞍袋里',
+        effects: ['companion +liuheng', 'quest q_liuheng start', 'codex liuheng', 'codex shanyutian', 'flag x_a103_pot'],
         combat: {
           title: '旗官的狼',
           intro: [
@@ -1806,7 +1837,7 @@ export const SCENES = {
             },
           ],
           win: {
-            effects: ['flag chai_plaque'],
+            effects: ['flag chai_plaque', 'flag x_a103_plaque'],
             text: [
               '你从狼牙下面把匾角拽了出来。烧得只剩一个角，上面还有半个“柴”字。你把它贴身揣好。',
               '座狼没有再追你。它回去趴在旗官旁边，拿鼻子去拱他的手，拱了一下，又一下。你把脸转开了。',
@@ -1816,7 +1847,7 @@ export const SCENES = {
             goto: 'a1_03b',
           },
           lose: {
-            effects: ['flag chai_plaque'],
+            effects: ['flag chai_plaque', 'flag x_a103_plaque'],
             text: [
               '座狼把你扑倒在泥里。你摸到了那块烧焦的匾角，死死抱住。',
               { speaker: '柳蘅', text: '松手！命要紧！' },
@@ -1830,6 +1861,7 @@ export const SCENES = {
       },
       {
         text: '放开亲兵：山是戟林的朱掌门烧的，你回去这么说',
+        effects: ['companion +liuheng', 'quest q_liuheng start', 'codex liuheng', 'codex shanyutian'],
         check: {
           skill: 'persuasion',
           dc: 13,
@@ -1849,7 +1881,7 @@ export const SCENES = {
             '他们抬着旗官从沟口退了出去。几十个逃难的人贴着沟壁往外走，没有一个人敢出声。',
             ...TAIL_103,
           ],
-          effects: ['flag x_a103_order'],
+          effects: ['flag x_a103_order', 'flag x_a103_word', 'flag x_a103_all'],
           goto: 'a1_03b',
         },
         fail: {
@@ -1869,12 +1901,12 @@ export const SCENES = {
         text: '拿斧背往地上磕一下，叫他们把路让开',
         if: 'is.god',
         tag: '神',
-        effects: ['rep commons +1', 'world folk +1', 'flag x_a103_order'],
+        effects: ['companion +liuheng', 'quest q_liuheng start', 'codex liuheng', 'codex shanyutian', 'rep commons +1', 'world folk +1', 'flag x_a103_order', 'flag x_a103_word', 'flag x_a103_all'],
         result: [
           '石沟从你脚下裂开一道缝，一直裂到沟口，正好把三十面盾分成两边。没有一个兵受伤，也没有一个兵还站着。',
           { speaker: '你', text: '让老人先走。' },
           '三十个大地精爬起来，贴着沟壁立正，看着几十个逃难的人从中间走过去。有个老太太走到一半，还拍了拍其中一个的盾，说这孩子站得真直。',
-          '亲兵从旗官怀里摸出一张带血的军令，两只手捧给你：“您拿去作证。我们……我们可以走了吗？”',
+          '亲兵从旗官怀里摸出一张带血的军令，两只手捧给你：“您拿去作证。是谁放的火，我回去跟大元帅说。我们……我们可以走了吗？”',
           { speaker: '柳蘅', text: '行，两边都归你。' },
           ...TAIL_103,
         ],
@@ -1929,6 +1961,7 @@ export const SCENES = {
             '他把红缨塞进袖子，再也没有拿出来过。护院的手已经按住了你的后颈。',
             ...TAIL_103B,
           ],
+          effects: ['flag x_a103b_gao'],
           goto: 'a1_04',
         },
         fail: {
@@ -1938,7 +1971,7 @@ export const SCENES = {
             '满场笑得更响了。护院按住了你的后颈。',
             ...TAIL_103B,
           ],
-          effects: ['damage 1d6'],
+          effects: ['damage 1d6', 'flag x_a103b_zhu'],
           goto: 'a1_04',
         },
       },
@@ -1953,7 +1986,7 @@ export const SCENES = {
             '人散了一大半，朱掌门的护院才按住你的后颈。',
             ...TAIL_103B,
           ],
-          effects: ['approval liuheng +1'],
+          effects: ['approval liuheng +1', 'flag x_a103b_wept'],
           goto: 'a1_04',
         },
         fail: {
@@ -1969,13 +2002,14 @@ export const SCENES = {
       },
       {
         text: '当众喊出来：靳掌门，戟林一年借你多少米',
-        effects: ['approval liuheng +1', 'rep sects -1', 'damage 1d4'],
+        effects: ['approval liuheng +1', 'rep sects -1', 'damage 1d4', 'flag x_a103b_rice'],
         result: [
           '你把他刚才凑在徒弟耳边说的话，一个字一个字全喊了出来。',
           '笑声断了。靳掌门的脸从红变成白。他要是不认，就是撒谎，他要是认了，就是为几袋米卖了证人。',
           { speaker: '靳掌门', text: '……三千石。' },
           '他真的答了。答完，他朝你弯下腰，鞠了一躬，拽着柳蘅走了，背一下子驼了下去。',
-          '朱掌门的枪尾砸在你背上，把你砸趴在石板上。',
+          { if: '!is.god', text: '朱掌门的枪尾砸在你背上，把你砸趴在石板上。' },
+          { if: 'is.god', text: '朱掌门的枪尾砸在你背上，裂开一道口子。你回头看了看满坪的人，没有一个敢看你。你自己趴了下去。' },
           { speaker: '朱掌门', text: '石头不许说话。' },
           '从下个月起，戟林借给鳝鱼田的米少了一半。',
           ...TAIL_103B,
@@ -1984,7 +2018,7 @@ export const SCENES = {
       },
       {
         text: '不用他们按，自己趴下：踩稳了，我数着',
-        effects: ['rep commons +1'],
+        effects: ['rep commons +1', 'flag x_a103b_count'],
         result: [
           { speaker: '朱掌门', text: '数什么？' },
           { speaker: '你', text: '脚印。往后一个一个还你。' },
@@ -1998,6 +2032,7 @@ export const SCENES = {
         text: '叫那撮红缨自己飞回她的枪上去',
         if: 'is.god',
         tag: '神',
+        effects: ['flag x_a103b_tassel'],
         result: [
           '红缨从泥里浮起来，抖干净了土，慢慢飞过几百个人的头顶，落在朱掌门枪上缺的那一块。一根不多，一根不少。',
           '石坪上静得能听见江水。',

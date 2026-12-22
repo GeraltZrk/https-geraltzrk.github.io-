@@ -108,7 +108,8 @@ export const SCENES = {
         result: [
           '六万人的早饭顺着坡往下流。五十个伙夫举着勺子追你，勺子后面跟着三千个兵。',
           '你捡了一口锅扣在头上跑。箭落在锅上叮当响，也有几支没落在锅上。绞架那边，一个看守都没剩下。',
-          { if: 'is.immortal', text: '扎在身上的箭你一支一支拔下来，带回山上，也扔进了炉子。布洛克说，箭杆是白蜡木的，好烧。' },
+          { if: 'is.god', text: '没落在锅上的都撞在你背上，折了。你捡了一抱，带回山上，也扔进了炉子。布洛克说，箭杆是白蜡木的，好烧。' },
+          { if: 'is.immortal && !is.god', text: '扎在身上的箭你一支一支拔下来，带回山上，也扔进了炉子。布洛克说，箭杆是白蜡木的，好烧。' },
         ],
         goto: 'rw_s_01',
       },
@@ -210,7 +211,7 @@ export const SCENES = {
         effects: ['hp -12'],
         result: [
           { speaker: '你', text: '你埋的是厨子！最小的才十六岁！当年她手上那个印，是你磨出来的！' },
-          '加里昂的手停在了半空。隔了很久，他把手放了下去，那一夜再也没有抬起来。弓箭手没有停，你中了两箭。',
+          '加里昂的手停在了半空。隔了很久，他把手放了下去，那一夜再也没有抬起来。弓箭手没有停，{?is.god:两支箭撞在你背上，折了|你中了两箭}。',
           '木头都上了山。绞架烧起来，炉火变白，绞过你的那根绳子你缠在了腰上。天亮了，六万人的阵里走出来{?flag.s_marion && !flag.s_dyren:国王马里昂，肩上扛着自己的王冠，脸白得像纸|八岁的戴伦，怀里抱着一顶王冠}。',
         ],
         goto: 'rw_s_02',
@@ -709,7 +710,7 @@ export const SCENES = {
         effects: ['flag rw_s_03_wrote'],
         result: [
           '戴伦把“戴伦，八岁”划掉，划得纸都破了。然后他趴在地上，一笔一笔地写。',
-          '坎雷克三个字，他写了很久，中间写错一笔，拿唾沫擦掉重来。你教过他写字，第一个教的是“一百”。',
+          '坎雷克三个字，他写了很久，中间写错一笔，拿唾沫擦掉重来。他学写字才两年，写得最熟的是自己的名字。',
           { speaker: '戴伦', text: '写对了吗？' },
           { speaker: '你', text: '对了。' },
         ],
@@ -720,7 +721,7 @@ export const SCENES = {
         if: 'flag.rw_s_03_book && !flag.rw_s_03_wrote && flag.canrec_page_burned',
         effects: ['flag rw_s_03_wrote'],
         result: [
-          '戴伦趴在地上，翻开一页空白的纸，一笔一笔地写。坎雷克三个字，他写了很久，中间写错一笔，拿唾沫擦掉重来。你教过他写字，第一个教的是“一百”。',
+          '戴伦趴在地上，翻开一页空白的纸，一笔一笔地写。坎雷克三个字，他写了很久，中间写错一笔，拿唾沫擦掉重来。他学写字才两年，写得最熟的是自己的名字。',
           { speaker: '坎雷克', text: '孩子，你写漏一笔，叔叔给你买马！' },
           { speaker: '戴伦', text: '我有扫帚。' },
           '他写完了最后一笔。',
@@ -963,7 +964,7 @@ export const SCENES = {
     first: ['world rope =7'],
     text: [
       { if: '!flag.rw_s_05_x', text: '第五顶王冠掉进炉子的时候，你的右手攥紧了那块红石头，怎么也松不开。' },
-      { if: '!flag.rw_s_05_x', text: '绳痕满了七圈，老皇帝开始往你身子里搬，要搬一百下。平时这块石头长在你胸口的肉里，只有这一百下摘得下来。你把它拔了出来，带着血丝，举到了炉口。' },
+      { if: '!flag.rw_s_05_x', text: '绳痕满了七圈，老皇帝开始往你身子里搬，要搬一百下。平时这块石头长在你胸口的肉里，只有这一百下摘得下来。你把它拔了出来，{?is.god:|带着血丝，}举到了炉口。' },
       { if: '!flag.rw_s_05_x', text: '手不听你的了。', cls: 'blow' },
       { if: '!flag.rw_s_05_x', text: '手已经是他的，嘴也是。他用你的嗓子朝满山的人喊。' },
       { if: '!flag.rw_s_05_x', speaker: '老皇帝', text: '我知道五国的金库在哪里！把{ta}按住，你们一人能分一百金冠！' },
@@ -994,6 +995,7 @@ export const SCENES = {
       { if: 'flag.rw_s_05_y', text: '钟从模子里出来了。五种金子混在一起，分不出哪一块是谁的王冠。你解下缠在腰上的绳子，就是绞过你的那一根，把钟挂在了山口。' },
       { if: 'flag.rw_s_05_y', text: '钟里有人在骂娘。' },
       { if: 'flag.rw_s_05_y', speaker: '老皇帝', text: '放我出去！你们知道我是谁吗！' },
+      { if: 'flag.rw_s_05_y && flag.liv_vow && party.liv', text: '卡斯坦拎着斧头，绕着钟走了一圈，一斧背敲在钟肚子上：“说好的，第一斧头是老娘的。”' },
       { if: 'flag.rw_s_05_y', text: '一只大渡鸦落在横梁上，变成了一个披黑羽的老头。他就是那个能看见将来的先知，前些天带着一千只渡鸦来杀过你。' },
       { if: 'flag.rw_s_05_y', speaker: '先知', text: '我看见过1042年。艾伦纳斯的精灵街烧了三天三夜，各国下令赶精灵走。今天早上我再看，那条街上在卖饼。' },
       { if: 'flag.rw_s_05_y && !flag.vezina_dead', speaker: '薇齐娜', text: '你不是说，你看见的事从来没有落空过？' },
@@ -1004,7 +1006,7 @@ export const SCENES = {
     choices: [
       {
         text: '把整只手伸进炉口：你不松，我们一起化',
-        if: '!flag.rw_s_05_x',
+        if: '!flag.rw_s_05_x && !is.god',
         check: { abil: 'con', dc: 16, save: true },
         ok: {
           effects: ['flag rw_s_05_x', 'world rope =0', 'flag king_dead', 'damage 3d8'],
@@ -1227,6 +1229,7 @@ export const SCENES = {
     art: 'ev_forge',
     loc: '试炼山的山口',
     first: [
+      'date 1023年春',
       'quest sleepers done',
       { if: 'origin == \'dameria\' && flag.debt_paid', then: ['quest debt_dameria done'] },
       { if: 'origin == \'lorent\' && flag.debt_paid', then: ['quest debt_lorent done'] },
@@ -1258,7 +1261,7 @@ export const SCENES = {
       { if: 'origin == \'wex\'', text: '戴伦给那匹马取名叫靴带。每年生日他骑着马来找你，第一句话总是：“我娘那首歌，你再唱一遍。跑调的那种。”' },
       { if: 'party.liv', text: '敲钟那个铜子是卡斯坦收的。她说上山的路归她管，收了三年，全花在了给钟架子刷漆上，还不许别人说出去。' },
       { if: '!flag.vezina_dead', text: '薇齐娜每天早上还是伸手摸一下你的脖子。没有绳痕可数了，她说摸惯了，改不掉。' },
-      { if: 'is.immortal', text: '很多年以后，敲过第一声钟的人都不在了，只有你还是老样子。山下的孩子问你见没见过国王，你说见过五个，有一个欠过你钱。' },
+      { if: 'is.immortal', text: '很多年以后，敲过第一声钟的人都不在了，只有你还是老样子。山下的孩子问你见没见过国王，你说见过五个{?flag.marion_owes:，有一个欠过你钱|，都自己把帽子摘了}。' },
       '夜里敲得重了，有人说能听见钟里有个声音，和和气气的：“别踢腿。”听见的人就再敲一下。',
       '有个小孩问你，国王是什么。你想了想，指着那口钟。',
       { speaker: '你', text: '是一种帽子。后来大家拿它敲着玩了。' },
@@ -1378,7 +1381,7 @@ export const SCENES = {
         ],
         result: [
           { if: 'flag.gd_from_a1 || flag.gd_from_a2', text: '你把手放下，花了半年，一件一件自己去做。你在沼泽里问出了实话：你脖子上关着的是老皇帝，三十七年的仗都是他打的。' },
-          { if: 'flag.gd_from_a1 || flag.gd_from_a2', text: '入秋，太后把你吊上了绞架。你在绳子上拼命踢腿，趁老皇帝松手的一口气，把“放下兵器，回家去”喊了出来。五国的四万人放下手里的活，醒了。' },
+          { if: 'flag.gd_from_a1 || flag.gd_from_a2', text: '那年夏天，太后把你吊上了绞架。你在绳子上拼命踢腿，趁老皇帝松手的一口气，把“放下兵器，回家去”喊了出来。五国的四万人放下手里的活，醒了。' },
           { if: 'flag.gd_from_a1 || flag.gd_from_a2', text: '你护着他们一个一个走回家，路上磨破了三双鞋。今天和约满一年，五位君主又坐到了旧斗兽场的石桌旁边，要重新按手印。你推开了门。' },
           { if: 'flag.gd_from_a3', text: '你从绞架上走下来，拍了拍手上的灰。和约今天满一年，五位君主就坐在场子中间的石桌旁边。你自己走了过去，一步一步，跟别人一样踩着沙子。' },
           { if: 'flag.gd_from_f', text: '你把绳圈摘下来，挂回钩子上。刚才的事谁也没记住，只有戴伦揉了揉眼睛。你一步一步走回石桌旁边，从头来过。' },
@@ -1397,7 +1400,7 @@ export const SCENES = {
       { if: '!flag.gd_s_02_x && (flag.gd_from_a3 || flag.gd_from_f)', text: '六万张弩抬了起来，没有一张对着你。' },
       { if: '!flag.gd_s_02_x && (flag.gd_from_a3 || flag.gd_from_f)', text: '它们对准的是看台。那里坐着四万个刚刚醒过来的老兵，有人抱着孩子，有人手里的饼才咬了一口。太后举着手，手一落，弩就放。' },
       { if: '!flag.gd_s_02_x', speaker: '伊奥瑞尔', text: '我杀不了你，我杀得了他们。自己走回绞架上去，吊满七圈。我数三下。' },
-      { if: '!flag.gd_s_02_x && is.immortal', text: '说完，她先抢过一把刀扎进你胸口，要亲眼看一看。你拔出来，擦干净，还给了她：“我说过了，杀不了。”' },
+      { if: '!flag.gd_s_02_x && is.immortal', text: '说完，她先抢过一把刀扎向你胸口，要亲眼看一看。刀尖停在你皮上，弯了。你把刀掰直，还给了她：“我说过了，杀不了。”' },
       { if: '!flag.gd_s_02_x && !flag.gd_from_a3 && !flag.gd_from_f && origin == \'ebonmarck\'', text: '你母亲也在里面。她七年没有醒，这两年都在给太后倒酒，现在一只手还拎着酒壶，另一只手把刀按在自己喉咙上，压出了一道白印。' },
       { if: '!flag.gd_s_02_x', speaker: '伊奥瑞尔', text: '四万个。你只有两只手，你先救哪一个？' },
       { if: '!flag.gd_s_02_x', text: '戴伦抓住了你的衣角。加里昂闭上了眼睛。' },
@@ -1417,7 +1420,7 @@ export const SCENES = {
       { if: 'flag.gd_s_02_x && !flag.gd_from_a2 && !flag.gd_from_a3 && !flag.gd_from_f', speaker: '老皇帝', text: '别把我交给他们！我说！我不是术士王，我是老皇帝，卡斯坦五十三世。', cls: 'reveal' },
       { if: 'flag.gd_s_02_x && !flag.gd_from_a2 && !flag.gd_from_a3 && !flag.gd_from_f', speaker: '老皇帝', text: '三十七年的仗全是我打的。尼奇默是我拴着的一个穷法师，替我挨骂的。我快死了，才躲进这块石头，想等一副新身子。就是你的。', cls: 'reveal' },
       { if: 'flag.gd_s_02_x && origin == \'ebonmarck\' && !flag.gd_from_a3 && !flag.gd_from_f', text: '你母亲把刀放下，抬起头，在满场的人里找到了你。“小桶，谁让你站在那么高的地方？”' },
-      { if: 'flag.gd_s_02_x && origin == \'lorent\'', text: '场外的马厩里，小柯和另外五个马童一起松了手里的缰绳。老马夫格里莫那匹老马自己跑进场子，一头撞在你怀里。' },
+      { if: 'flag.gd_s_02_x && origin == \'lorent\'', text: '{?flag.gd_from_a3 || flag.gd_from_f:小柯牵着马站在场子外面，手里的缰绳自己松了。|场外的马厩里，马童小柯和另外五个没醒的人一起松了手里的缰绳。}老马夫格里莫那匹老马自己跑进场子，一头撞在你怀里。' },
       { if: 'flag.gd_s_02_x', text: '三万人都看着你，等着你说下一句。太后跪在沙子里，两只手抱着她的王冠往上拽。' },
     ],
     choices: [
@@ -1679,6 +1682,7 @@ export const SCENES = {
     title: '两个娘在祷告',
     art: 'ev_the_heroine',
     loc: '安本科斯特 · 一间小教堂',
+    first: [{ if: 'flag.gd_s_dead_home', then: ['date 1022年，锁链断掉的第二天'] }],
     text: [
       '太后跪在小教堂里祷告，科拉大娘提着菜刀站在她背后，也在祷告。',
       { speaker: '伊奥瑞尔', text: '让我儿子别死在我前面。' },
@@ -1777,6 +1781,7 @@ export const SCENES = {
     id: 'gd_s_05',
     title: '老皇帝也醒了',
     loc: '安本科斯特 · 一家酒馆',
+    first: [{ if: 'flag.gd_s_dead_home', then: ['date 1022年，锁链断掉的第三天'], else: ['date 1022年，锁链断掉的第二天'] }],
     text: [
       { speaker: '老皇帝', text: '您说的是天下的锁链都断。不能光漏下我这一条吧？' },
       '他关在你胸口那块红石头里，敲石头敲得很客气，像敲邻居家的门。',
@@ -2041,7 +2046,7 @@ export const SCENES = {
         text: '喊满场的人来帮忙，一起把冠抬起来',
         effects: ['rep escann +1'],
         result: [
-          '厨娘，矿工，马夫，卫兵，上来了四十个人。手挨着手，把那顶冠围了一圈。',
+          '太后厨房的胖厨娘，矿工，马夫，卫兵，上来了四十个人。手挨着手，把那顶冠围了一圈。',
           { speaker: '胖厨娘', text: '都听我的！一，二……' },
           '冠往下一沉，伊迪丝叫了一声。',
           { speaker: '鲁德', text: '谁听你的？各抬各的！' },
@@ -2064,7 +2069,7 @@ export const SCENES = {
       { if: "!flag.gd_s_06_x && origin == 'ibevar'", text: '伊贝尼昂趁大家盛饭，偷偷去拿自己的王冠。冠往下一沉，把他的手压在了沙子里。' },
       { if: "!flag.gd_s_06_x && origin == 'wex'", text: '威克斯的首席摄政又溜了回来，趁大家盛饭，去偷戴伦的王冠。冠往下一沉，把他的手压在了沙子里。' },
       { if: '!flag.gd_s_06_x && !flag.barry_dead', text: '巴里在场子中间支起了锅，三万人坐在沙子上吃饭。你端着碗走过去，问这是怎么了。' },
-      { if: '!flag.gd_s_06_x && flag.barry_dead', text: '胖厨娘照巴里留下的方子煮了汤，三万人坐在沙子上吃饭。你端着碗走过去，问这是怎么了。' },
+      { if: '!flag.gd_s_06_x && flag.barry_dead', text: '太后厨房的胖厨娘照巴里留下的方子煮了汤，三万人坐在沙子上吃饭。你端着碗走过去，问这是怎么了。' },
       { if: "!flag.gd_s_06_x && origin == 'dameria'", speaker: '马里昂', text: '没怎么。我系靴带。' },
       { if: "!flag.gd_s_06_x && origin == 'lorent'", speaker: '伊奥瑞尔', text: '掉了一颗扣子。不劳您费心。' },
       { if: "!flag.gd_s_06_x && origin == 'ebonmarck'", speaker: '加雷克', text: '闪了腰，蹲一会儿就好。' },
@@ -2286,6 +2291,7 @@ export const SCENES = {
     art: 'ev_big_star_in_sky',
     loc: '安本科斯特',
     first: [
+      'date 1023年春',
       'quest sleepers done',
       { if: 'origin == \'dameria\' && flag.debt_paid', then: ['quest debt_dameria done'] },
       { if: 'origin == \'lorent\' && flag.debt_paid', then: ['quest debt_lorent done'] },

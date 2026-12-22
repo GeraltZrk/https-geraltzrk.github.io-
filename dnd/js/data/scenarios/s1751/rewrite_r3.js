@@ -146,7 +146,8 @@ export const SCENES = {
       '忽然，八百个人一起站了起来。他们没有去推炮，端着碗，看着她的背后。',
       { text: '六万亲军到了。', cls: 'blow' },
       '黑旗黑甲，从天边这头排到那头。你带着三百个人、一百桶饭走到阵前，本来只想跟诺里科说一句话：这一仗不打了，皇帝和你，都上台受审。这句话你才说了一半。',
-      { if: 'flag.t_w1_songli', text: '替诺里科坐了七年灯的松莉，昨夜你抬抬手，就从朱阁的石座里接了出来。她正裹着毯子坐在粮车上抽烟。' },
+      { if: 'flag.t_w1_songli && !flag.crossed', text: '替诺里科坐了七年灯的松莉，三天前的夜里，诺里科自己把她从朱阁背了出来。她正裹着毯子坐在粮车上抽烟。' },
+      { if: 'flag.t_w1_songli && flag.crossed', text: '替诺里科坐了七年灯的松莉，三天前的夜里才肯吃第一口饭。她正裹着毯子坐在粮车上抽烟。' },
       { if: 'flag.t_w1_names', text: '龙令每年都拿自己的兵送去点灯。昨夜你把这些人的名字念了一遍，七个大营同时听见了。' },
       '走在最前面的是一头战象。象背上坐着大元帅的特使赫孔·象裔，正在喝茶。',
       { speaker: '赫孔', text: '大元帅有令。交出{pc}，交出诺里科，其余的回营吃饭。今晚有肉。' },
@@ -196,7 +197,7 @@ export const SCENES = {
         effects: ['hp -12'],
         result: [
           '赫孔放下茶杯，端起了长枪。他拧钥匙的也是这只手。',
-          '枪响了，你的左耳垂没了，血灌进领子里。',
+          '{?is.god:枪响了，打在你左耳朵上，弹头掉进领子里，烫了一下。|枪响了，你的左耳垂没了，血灌进领子里。}',
           { speaker: '赫孔', text: '可惜，风大了一点。' },
           '你绕着大象跑了三圈，他打了三枪，枪枪擦着你的头皮。等他想起那把钥匙，第六营的人已经被拖得一个都不剩了。'
         ],
@@ -285,11 +286,11 @@ export const SCENES = {
         effects: ['hp -10', 'flag t_w1_pulled'],
         result: [
           '你抓住他的枪杆往怀里一拽。他从你身边飞了过去，滚过树根，趴在草里，大口大口地喘气。',
-          '后面那一排的枪没有停。一杆扎穿了你的大腿，拿枪的兵自己先叫了起来。',
+          '后面那一排的枪没有停。{?is.god:一杆扎在你大腿上，枪尖弯成了钩子|一杆扎穿了你的大腿}，拿枪的兵自己先叫了起来。',
           { speaker: '拿枪的兵', text: '你躲啊！你怎么不躲！' },
           '你身后，那个被你拽过来的兵爬了起来。他本来可以跑。他拔出腰刀，站到了你旁边。'
         ],
-        combat: { ...WILLOW_FIGHT, allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }, { id: 's1751_ninyu', name: '反过来的亲军' }], intro: ['你的血灌进了靴子。三杆长枪一起捅了过来。', { speaker: '罗大勺', text: '守住这棵树！树后面躺着一千一百个，腿还是软的！' }] }
+        combat: { ...WILLOW_FIGHT, allies: [{ id: 'man_at_arms', n: 2, name: '骡子营的人' }, { id: 's1751_ninyu', name: '反过来的亲军' }], intro: ['{?is.god:他低头看看弯了的枪尖，又看看你，又把枪端平了|你的血灌进了靴子}。三杆长枪一起捅了过来。', { speaker: '罗大勺', text: '守住这棵树！树后面躺着一千一百个，腿还是软的！' }] }
       }
     ]
   },
@@ -299,14 +300,14 @@ export const SCENES = {
     title: '这次没有人命令我',
     art: 'ev_elephant_king',
     loc: '江都城下',
-    date: '1751年6月24日',
+    date: '1751年6月23日夜到24日',
     first: ['rest short'],
     text: [
       { if: '!flag.t_ws2n', text: '“写！两个字就行！”罗大勺把笔拍在你面前，“写速来！天亮以前，一万个有角食人魔就到了！”' },
       { if: '!flag.t_ws2n', text: '江都让赫孔围了四天。今天下午，他的炮轰塌了一段城墙，三百个人死在缺口上。米只够再吃一顿。没有援兵。' },
       { if: '!flag.t_ws2n', text: '鬼居的人就住在北山上，站在山顶看得见这座城，跑下来只要一夜。他们听命令听了两百五十年，从来不敢说不。' },
       { if: '!flag.t_ws2n && flag.t_w1_order', text: '管着他们的那道令，六天前才烧掉，是希纳加自己上山烧的。烧完，他问过你一句话：“往后真的没有人能命令我们了？”你说，没有了。' },
-      { if: '!flag.t_ws2n && !flag.t_w1_order', text: '管着他们的那道令，前几天才烧掉，是你在山上亲手烧的。烧完，希纳加问过你一句话：“往后真的没有人能命令我们了？”你说，没有了。' },
+      { if: '!flag.t_ws2n && !flag.t_w1_order', text: '管着他们的那道令，十来天前才烧掉，是你在山上亲手烧的。烧完，希纳加问过你一句话：“往后真的没有人能命令我们了？”你说，没有了。' },
       { if: '!flag.t_ws2n', speaker: '你', text: '我要是写了，就等于没有烧。' },
       { if: '!flag.t_ws2n', speaker: '罗大勺', text: '烧没烧，活下来再说！今天夜里守缺口的是柱子！是我徒弟！你看着他说！' },
       { if: '!flag.t_ws2n', text: '柱子蹲在门口，抱着一块菜板，枪眼都拿面糊堵上了。他女人在他旁边揉面，那是城里最后一盆面。两口子都在等你动笔。' },
@@ -380,7 +381,7 @@ export const SCENES = {
         result: [
           '你写了。两个字，写得很快，墨还没有干。屋里的人一起松了一口气。',
           '你看着那两个字。只要送出去，一万个人就会跑下山来送死，跑得慢的还会跟你道歉。',
-          '你把纸凑到灯上。罗大勺扑过来抢，你攥着不放，火烧穿了纸，也烧了你一手的泡。',
+          '你把纸凑到灯上。罗大勺扑过来抢，你攥着不放，火烧穿了纸，{?is.god:在你手心里自己灭了|也烧了你一手的泡}。',
           { speaker: '罗大勺', text: '你写都写了！你写都写了！' },
           '柱子把他师父拉开了。他扛起菜板，在他女人脸上抹了一道面粉，出去守他的缺口了。'
         ],
@@ -405,7 +406,7 @@ export const SCENES = {
         result: [
           { speaker: '希纳加', text: '这个我愿意。{?is.small:您这个分量，正好。|您收一收腿。}' },
           '他拎起你的腰带，掂了掂，抡圆了胳膊。',
-          '你飞过六排亲军的头顶，砸在象背上，脸先到的。赫孔低头看看你流血的鼻子，把茶壶往旁边挪了挪。'
+          '你飞过六排亲军的头顶，砸在象背上，脸先到的。赫孔低头看看{?is.god:象鞍上让你的脸砸出来的坑|你流血的鼻子}，把茶壶往旁边挪了挪。'
         ],
         goto: 'rw_s_02a'
       },
@@ -478,7 +479,7 @@ export const SCENES = {
         result: [
           '他接住钥匙，像接住一块烧红的炭。六万人都看着他。',
           { if: 'flag.t_w1_cut', text: '他肩膀上还缠着布。那一刀是他求你扎的。' },
-          { if: 'flag.t_w1_pulled', text: '他已经是你这边的人了，守了五天缺口，脸上全是灰。对面六万人里，有他三个兄弟。' },
+          { if: 'flag.t_w1_pulled', text: '他已经是你这边的人了，守了四天缺口，脸上全是灰。对面六万人里，有他三个兄弟。' },
           { speaker: '亲军', text: '我……我可以吗？' },
           { speaker: '你', text: '你问我干什么。' },
           '他的手抖得厉害，掰了三次才断。锁掉了一地。他捧着半截钥匙哭了起来，旁边的人一个接一个过来拍他的背，那个队伍排了半里地。'
@@ -574,7 +575,7 @@ export const SCENES = {
         if: '!flag.t_ws2hit',
         effects: ['hp -4'],
         result: [
-          '茶是滚的，从舌头一直烫到胸口。你把杯子倒过来给他看，一滴也没有剩。',
+          '茶是滚的，{?is.god:你像喝凉水一样喝了|从舌头一直烫到胸口}。你把杯子倒过来给他看，一滴也没有剩。',
           { speaker: '你', text: '你自己说的，一杯一排。这杯是我喝的，这排归我。' },
           '赫孔的手已经放在钥匙上了。他想了想，竟然把手拿开了。他这个人，算账从来不赖。',
           { speaker: '赫孔', text: '……有道理。那下一杯呢？' }
@@ -602,7 +603,7 @@ export const SCENES = {
         text: '把两根手指头塞进钥匙环，让他拧不动',
         effects: ['hp -8', 'world folk +1'],
         result: [
-          '他拧了。咔的一声，断的是你的手指头。钥匙卡在骨头中间，只走了半格。',
+          '他拧了。{?is.god:咔的一声，断的是钥匙的一颗齿。你的手指头卡在环里，他再也拧不动了。|咔的一声，断的是你的手指头。钥匙卡在骨头中间，只走了半格。}',
           '第二排的二十个人摸着自己的脖子，都还站着。他们离得很近，听见了那一声。',
           { speaker: '赫孔', text: '你跟他们又不认识。' },
           { speaker: '你', text: '那你给我介绍介绍？叫什么？' },
@@ -612,7 +613,7 @@ export const SCENES = {
           ...HEKONG_FIGHT,
           intro: ['他抽出长枪，用枪托砸你那只卡在环里的手。你没有抽出来。'],
           beats: [
-            { when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['第二排有人喊了起来：“我叫马三！他在上面替我断手指头！你们还打他？”爬上来的两个亲军，愣在了象屁股上。'] },
+            { when: 'round 1', applyFoes: { cond: 'stunned', turns: 1 }, text: ['第二排有人喊了起来：“我叫马三！{ta}在上面替我{?is.god:卡着钥匙|断手指头}！你们还打{ta}？”爬上来的两个亲军，愣在了象屁股上。'] },
             HEKONG_CUP,
             HEKONG_HALF
           ]
@@ -749,7 +750,7 @@ export const SCENES = {
       { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '诃利秣', text: '第二问。有个姑娘叫阿照，替你坐了三年灯，烧干了。你知道了以后，去换她了没有？' },
       { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '岑九', text: '那是我女儿！你问我！名字是我刻的，你问{ta}干什么！' },
       { if: 'flag.t_ws3a && !flag.t_ws3b', speaker: '诃利秣', text: '别急，你也有份。' },
-      { if: 'flag.t_ws3a && !flag.t_ws3b && visited.a2s_04', speaker: '诃利秣', text: '还有一件。你在龙令当军法官，抓了二十七个人，全送去点灯了。那二十七张纸上，盖的是谁的印？' },
+      { if: 'flag.t_ws3a && !flag.t_ws3b && visited.a2s_04', speaker: '诃利秣', text: '还有一件。你在龙令当军法官，抓了二十七个人送去点灯。{?flag.s_27_freed:后来你砸开牢门，放跑了二十六个。可是|}那二十七张纸上，盖的是谁的印？' },
       { if: 'flag.t_ws3a && !flag.t_ws3b', text: '链子贴着你的喉咙，等你开口。' },
       { if: 'flag.t_ws3b', text: '他不问你了。他抬起头，问台下。' },
       { if: 'flag.t_ws3b', speaker: '诃利秣', text: '第三排那个戴草帽的。你家的田在哪里？' },
@@ -782,8 +783,8 @@ export const SCENES = {
         if: '!flag.t_ws3a && flag.order_lost',
         effects: ['flag t_ws3a', 'hp -6', 'flag s_lied'],
         result: [
-          '链子咯吱一声，勒进了肉里。你张着嘴吸不进气，二十万人全看见了。希纳加坐在台下，两只大手盖住了自己的耳朵。',
-          '你只好从牙缝里再说一遍：我喊的是，别让他们回来。链子松开了。',
+          '{?is.god:链子咯吱一声收紧了，勒不动你，把椅背勒裂了一道缝。二十万人全看见了。|链子咯吱一声，勒进了肉里。你张着嘴吸不进气，二十万人全看见了。}希纳加坐在台下，两只大手盖住了自己的耳朵。',
+          '{?is.god:你自己又说了一遍|你只好从牙缝里再说一遍}：我喊的是，别让他们回来。链子松开了。',
           { speaker: '诃利秣', text: '早说不就好了。你看，你跟朕一样，先赖，赖不掉才认。' }
         ],
         goto: 'rw_s_03'
@@ -1196,20 +1197,7 @@ export const SCENES = {
     art: 'ev_great_spirit_yanhe',
     loc: '江都',
     date: '1751年7月4日',
-    first: [
-      'flag rw_won',
-      'flag rw_s_won',
-      'world wards =9',
-      'world tide =0',
-      'world truce =10',
-      'world folk +3',
-      'quest q_temples done',
-      'quest q_hansu done',
-      'quest q_belan done',
-      { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
-      { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
-      { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }
-    ],
+    first: ['flag rw_won', 'flag rw_s_won'],
     text: [
       { if: '!flag.t_ws5a', text: '笔刚蘸上墨，城外冲进来一匹快马，马上的人喊：“水来了！真的来了！”' },
       { if: '!flag.t_ws5a', text: '桌上铺着新约，只剩第十条，就一句话：谁也不许拿人去换东西，签字的人第一个守。二十万人正等着看它落笔。' },
@@ -1327,7 +1315,7 @@ export const SCENES = {
         check: { abil: 'con', save: true, dc: 14, mods: [{ if: 'origin == \'wuhyun\'', n: 3, why: '你这副肩膀拉过七年炮' }, { if: 'origin == \'hunter\'', n: 2, why: '你在水上活了八年' }] },
         ok: {
           text: [
-            '你跳了下去，两只脚插进泥里，拿后背顶住了水。水砸得你眼前发黑。你没有倒。',
+            '你跳了下去，两只脚插进泥里，拿后背顶住了水。{?is.god:水撞在你背上，分成了两半。|水砸得你眼前发黑。你没有倒。}',
             '旁边扑通一声，又扑通一声。使者跳了下来，赵铁跳了下来，赵铁就是推车的那个人。天楼的人跟龙令的人胳膊扣着胳膊，把口子塞满了。',
             { speaker: '使者', text: '我不会水！谁拽着我点！' },
             '七八只手一起拽住了他。'
@@ -1360,7 +1348,10 @@ export const SCENES = {
       {
         text: '第二个叫推车的赵铁，当着秋穗的面按',
         if: 'flag.t_ws5c && !flag.t_ws5b',
-        effects: ['flag t_ws5b'],
+        effects: ['flag t_ws5b', 'world wards =9', 'world tide =0', 'world truce =10', 'world folk +3', 'quest q_temples done', 'quest q_hansu done', 'quest q_belan done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }],
         result: [
           '推车的人叫赵铁。他的手抖得按不准，纸也跟着抖。秋穗走过去，两只手替他按住了纸。',
           { speaker: '秋穗', text: '你按吧，我扶着呢。' },
@@ -1371,7 +1362,10 @@ export const SCENES = {
       {
         text: '第二个叫希纳加',
         if: 'flag.t_ws5c && !flag.t_ws5b',
-        effects: ['flag t_ws5b'],
+        effects: ['flag t_ws5b', 'world wards =9', 'world tide =0', 'world truce =10', 'world folk +3', 'quest q_temples done', 'quest q_hansu done', 'quest q_belan done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }],
         result: [
           { speaker: '希纳加', text: '我不会写字。两百年，都是别人替我写。' },
           '他把整只湿手按了下去。手印有锅盖那么大，把第九条都盖住了。第九条就是每年九个人那一条。',
@@ -1383,7 +1377,10 @@ export const SCENES = {
       {
         text: '第二个叫陆承礼：1700年那张你签过，再签一次',
         if: 'flag.t_ws5c && !flag.t_ws5b',
-        effects: ['flag t_ws5b', 'unflag lu_dead', 'flag lu_lives'],
+        effects: ['flag t_ws5b', 'world wards =9', 'world tide =0', 'world truce =10', 'world folk +3', 'quest q_temples done', 'quest q_hansu done', 'quest q_belan done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }, 'unflag lu_dead', 'flag lu_lives'],
         result: [
           '1700年两国卖人的那张约，天楼一边签的就是他。他戴着镣铐走上来，字还是写得那么好看。写完，他趴在桌上起不来了。',
           { speaker: '陆承礼', text: '杀了老臣吧。' },
@@ -1441,6 +1438,9 @@ export const SCENES = {
       '雾没有理他。它绕着桌子飘了一圈。一桌子菜，二十万人忙着签字，谁也没有动过。',
       { text: '阿照：饭凉了，热热再吃。', cls: 'blow' },
       '岑九蹲在地上，把那盘凉透的菜抱在怀里，哭得喘不上气。',
+      { if: 'flag.azhao_vow', speaker: '阿照', text: '你叫我等着，等你把庙打开。我等着了。' },
+      { if: 'flag.azhao_wall', speaker: '阿照', text: '你把我埋在庙墙下面，说要把下面的人全接出来。我数过了，一个不剩。' },
+      { if: 'flag.azhao_river', speaker: '阿照', text: '你抱我到河边，说这条河走到头就是海。待会儿我就去看看。' },
       '雾里的人，报完姓名、籍贯、年纪就得走。一万五千个都报了，只有她还没有报。她停在你面前，等你先说话。'
     ],
     choices: [
@@ -1501,7 +1501,7 @@ export const SCENES = {
     chapter: '结局 · 第十条',
     art: 'ev_high_temple_city',
     loc: '江都',
-    date: '1751年以后',
+    date: '1752年春天',
     first: ['flag fin_s', 'flag fin_rw_s', 'flag rw_won', 'flag rw_s_won', 'quest q_main done', 'quest q_steel done'],
     text: [
       '1751年夏天，命令秩序最好的六万亲军在江都城下各走各的，因为他们脖子上的锁开了，走掉不会死了。7月4日，龙令宣布往后自己的事自己议，比史书早了三十二年。',
@@ -1534,7 +1534,7 @@ export const SCENES = {
     id: 'rw_s_end_b',
     title: '第十条',
     loc: '江都',
-    date: '1752年春天，和以后的许多年',
+    date: '1767年夏天，和1752年春天',
     text: [
       '十五年以后，雨下了四十天，江都有人又提起了点灯。',
       '那是1767年夏天。烟河涨到了城墙脚下，签过字的人老了一半，年轻人谁也没有见过灯里烧人。有个米贩站到了菜市的凳子上。',
@@ -1566,13 +1566,14 @@ export const SCENES = {
     title: '凭什么',
     chapter: '神 · 铁律 · 没有人听她的',
     loc: '圣岛，帅帐',
-    date: '1751年6月',
+    date: '1751年',
     first: ['level 10', 'quest q_main stage 6', 'quest q_steel start', 'quest q_steel stage 5'],
     text: [
       { if: 'is.god', text: '诺里科下令砍你的头。你坐在她的桌边没有动，说：“不行。”' },
       { if: 'is.god', text: '刻着你名字的那盏灯灭了以后，有一股力气在你身子里一天比一天大，如今你成了神，刀砍不动你，你说不行，她的令就真的传不下去。' },
-      { if: 'is.god && flag.gd_from_a1', text: '在地宫里，她把帅印交到了你手上。一回圣岛，五万人围在帐子外面，她反悔了。' },
-      { if: 'is.god && flag.gd_from_a2', text: '桥门自己开了，你是领着桥外那三百个人走进来的，拉开她的椅子就坐下了。' },
+      { if: 'is.god && flag.gd_from_a1', text: '在地宫里，她把帅印交到了你手上。三月二十五日回到圣岛，五万人围在帐子外面，她反悔了。' },
+      { if: 'is.god && flag.gd_from_a2', text: '六月三日夜里，你领着{?flag.t_s213a:桥外活下来的那三百个人|骡子营那三百个人}走进大营，拉开她的椅子就坐下了。' },
+      { if: 'is.god && flag.gd_from_a3', text: '六月十八日傍晚，你端着一碗饭，一个人从五万人中间走过去，坐到了她对面。' },
       { if: 'is.god', text: '你只跟她说了一件事：每年送九个活人去天楼点灯，换两国不开战，这笔买卖今年停了。' },
       { if: 'is.god', text: '传令兵跑出去传她的命令。第一个兵喊的是“拖出去砍了”，传到第二营，剩下一个“砍”。传过第三营，传话的人张着嘴，忘了自己要说什么。五万人，没有一个拔刀。' },
       { if: 'is.god', text: '传令兵又跑了回来，满头是汗：“元帅，弟兄们让我问您一句，凭什么？”' },
@@ -1692,10 +1693,12 @@ export const SCENES = {
     date: '1751年6月18日夜',
     first: ['codex s1751_harimar'],
     text: [
-      '帐外的哨兵喊了一声：“河那边来人了！”过了一会儿，他又喊：“怎么全长着一张脸？”',
+      { if: 'flag.gd_from_a1', text: '往后快三个月，五万人听见一道令，先问一句凭什么，再定干不干。没有一个人送去点灯。' },
+      { if: 'flag.gd_from_a2', text: '往后半个月，五万人听见一道令，先问一句凭什么，再定干不干。没有一个人送去点灯。' },
+      '六月十八日夜里，帐外的哨兵喊了一声：“河那边来人了！”过了一会儿，他又喊：“怎么全长着一张脸？”',
       '来了二十万人。种地的，打鱼的，抱着孩子的，全歪着头，全只睁着一只右眼。他们后面站着一只老虎，三丈高，身子是黑烟做的。',
-      { if: '!flag.s_named', speaker: '沈砚', text: '是诃利秣，一千六百年前的开国皇帝。穿着您师父的身子骗您的石老六，就是他。灯里烧活人，烧出来的命全是喂他的。' },
-      { if: 'flag.s_named', text: '你认得他。是诃利秣，靠吃灯里的人活了一千六百年的老皇帝。' },
+      { if: '!flag.s_named && !visited.a3s_03', speaker: '沈砚', text: '是诃利秣，一千六百年前的开国皇帝。穿着您师父的身子骗您的石老六，就是他。灯里烧活人，烧出来的命全是喂他的。' },
+      { if: 'flag.s_named || visited.a3s_03', text: '你认得他。是诃利秣，靠吃灯里的人活了一千六百年的老皇帝。' },
       '你叫龙令不听令，他管不了当兵的了，就去占没有当兵的。昨天夜里，两岸的人全梦见了死去的爹娘，在梦里喊了名字。答应他们的是他。谁喊了，他就上谁的身。',
       { speaker: '沈砚', text: '让他占了的人，都忘了自己是谁！谁想起自己叫什么，谁就能醒！醒一个，他就矮一截！' },
       '你走到最近的一个老头跟前，问他叫什么。老头的嘴唇动了很久。',
@@ -1771,7 +1774,7 @@ export const SCENES = {
         effects: ['hp -10', 'flag t_gd2_cmd'],
         result: [
           { speaker: '你', text: '放开他们。我跪。' },
-          '你的膝盖弯了下去。神，跪下去了一条腿。诃利秣一脚踩在你背上，你吐了一口血，是金色的。',
+          '你的膝盖弯了下去。神，跪下去了一条腿。诃利秣一脚踩在你背上。你站起来就能把他掀翻，可是你没有动，让他踩。',
           { speaker: '诃利秣', text: '看见没有？神也得跪朕！' },
           '他太高兴了，笑得直不起腰。二十万张嘴跟着他一起笑，二十万双手也跟着他一起拍大腿，全松开了。',
           '你等的就是这个。你抬起头，冲着二十万张笑脸大喊：“你叫什么！”',
@@ -1828,7 +1831,7 @@ export const SCENES = {
           '当面喊他的真名，喊满三声，他就得滚出来。你喊了第一声。最前面那双手松开了，人软倒在你怀里，还有气。',
           '你喊了第二声。四周扑通扑通，掉出来一万多人，坐在地上大口喘气。',
           { speaker: '诃利秣', text: '那剩下的，朕现在就掐死！' },
-          '十几万双手一起收紧。你把那股劲全拽到了自己脖子上，骨头响了一声，眼前一黑。你拿最后一口气，喊了第三声。',
+          '十几万双手一起收紧。你把那股劲全拽到了自己脖子上。十几万双手一起掐你一个，掐不动。你喊了第三声。',
           '掉出来三万人。他们爬起来就往人堆里跑，去找自己的爹，自己的闺女，抓住一个就摇：“你叫什么？你叫什么！”',
           { if: 'origin == \'hunter\' && !flag.cellar_killed', text: '你娘也醒了。她先喊自己的名字，又喊你的，喊得满平原都听得见。' },
           { if: 'origin == \'keeper\' && !flag.cellar_killed', text: '许妈妈也醒了，领着四十个小师弟，一个一个揪耳朵，问他们叫什么。' },
@@ -2031,14 +2034,7 @@ export const SCENES = {
     art: 'ev_forge',
     loc: '圣岛平原，河边',
     date: '1751年6月19日',
-    first: [
-      'flag gd_won',
-      'flag gd_s_won',
-      'flag cen_alive',
-      'world tide =0',
-      'world truce =10',
-      'world folk +4'
-    ],
+    first: ['flag gd_won', 'flag gd_s_won', 'flag cen_alive'],
     text: [
       '第一个领到钥匙的将军打开自己的血锁，转身就扣在了一个俘虏的脖子上。',
       '吃过午饭，你把天下三百支军队的将军都接到了河边，三百把钥匙一人一把，叫他们自己开锁，开完扔进河里，命令秩序当天散伙。',
@@ -2060,7 +2056,7 @@ export const SCENES = {
       {
         text: '当着他们的面，把马夫救活',
         tag: '神',
-        effects: ['flag azhao_goodbye'],
+        effects: ['flag azhao_goodbye', 'world tide =0', 'world truce =10', 'world folk +4'],
         result: [
           '你蹲下来，往马夫额头上吹了一口气。他咳了一声，睁开了眼睛。',
           '没有人欢呼。有个老将军低头看看自己扣住的那个人，眼睛亮了。',
@@ -2076,12 +2072,12 @@ export const SCENES = {
       },
       {
         text: '把俘虏的锁捏下来，扣在自己脖子上：拧我',
-        effects: ['flag azhao_goodbye', 'hp -10'],
+        effects: ['flag azhao_goodbye', 'world tide =0', 'world truce =10', 'world folk +4', 'hp -10'],
         result: [
           '你捏开俘虏脖子上的锁，扣在自己脖子上，把钥匙塞回第一个将军手里。',
           '{?flag.gd_s_voice:你指指钥匙，又指指自己的脖子，冲他点头。|你说：“你弟弟死了，你要一个人来还。拧我。”}',
           '他咬着牙，拧了下去，拧到了底。',
-          '七格齿全咬进了你的脖子。血流了一胸口，是金色的。你站着，看着他，没有拿手去捂。',
+          '七格铁齿咬在你脖子上，一格一格全崩了，碎铁掉进你的领子里。你站着，看着他，等他把那股劲使完。',
           '{?flag.gd_s_voice:你指了指他身边空着的地方。他弟弟没有回来。|你问他：“他回来没有？”}',
           { speaker: '将军', text: '……没有。' },
           '跪在地上的俘虏忽然开了口：“他死的时候我在旁边。他说冷，我把袄子脱下来，给他盖上了。”',
@@ -2094,7 +2090,7 @@ export const SCENES = {
       },
       {
         text: '抱起马夫，挨个问过去：有谁认得他',
-        effects: ['flag azhao_goodbye'],
+        effects: ['flag azhao_goodbye', 'world tide =0', 'world truce =10', 'world folk +4'],
         result: [
           '你抱起马夫，走到一个将军面前，{?flag.gd_s_voice:指了指死人的脸|问他：“你认得他吗？”}那个人摇头，把搭在钥匙上的手缩了回去。你抱着死人，又走到下一个面前。',
           '走到第四十个，是个黑脸的将军。他看了一眼，脸上的血色一下子没了。',
@@ -2115,11 +2111,6 @@ export const SCENES = {
     title: '明天吃什么',
     loc: '圣岛平原，河边',
     date: '1751年6月19日夜',
-    first: [
-      { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
-      { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
-      { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }
-    ],
     text: [
       '河里扔满了锁，桌上还剩一把钥匙，没有人来领。天快黑的时候，它自己响了，两长一短。',
       '那是阿照的暗号，意思是“我在”。这把钥匙管九座庙的石座，她坐过的鳝鱼田那一座也在里面。三年前她替你坐上去，死了，魂到今天还锁着。',
@@ -2133,12 +2124,14 @@ export const SCENES = {
       { if: 'origin == \'hunter\' && flag.cellar_killed', text: '南禾村的村长带着全村人来了。三年前他们夜里听见你叫门，谁也不敢开。今天村长当着你的面，把庙里寄来的那张报丧帖撕了。' },
       { if: 'origin == \'wuhyun\'', text: '诺里科找你要走了那副骡子挽具。她判你拉了七年炮，今天她自己套上，把两门旧炮拉出去二里地，拉到肩膀出血才停。' },
       { if: "origin == 'wuhyun' && !flag.hansu_dead && !visited.a2s_10 && !visited.a3r_04b && !visited.a3k_09", speaker: '韩肃', text: '刺客进的那顶帐子，帘子是我掀的。老旗官叫我掀，说有人送信。你替我拉了七年炮。' },
-      { if: '!flag.s_songli', text: '诺里科连夜去接松莉了。松莉替她在灯里坐了七年，她说要自己背回来。' },
-      { if: 'flag.s_songli', text: '诺里科背着松莉在看河。松莉替她在灯里坐了七年，眼睛烧坏了，看不见，诺里科就讲给她听。' },
+      { if: '!flag.s_songli && !visited.a3s_08', text: '诺里科连夜去接松莉了。松莉替她在灯里坐了七年，她说要自己背回来。' },
+      { if: 'flag.s_songli || visited.a3s_08', text: '诺里科背着松莉在看河。松莉替她在灯里坐了七年，眼睛烧坏了，看不见，诺里科就讲给她听。' },
       { if: 'flag.hansu_dead', text: '龙令那把锁，是罗大勺戴着韩肃留下的手套扔进河里的。' },
       '诃利秣变成的那只老猫站在盆里，给二十万人洗碗。他说朕不会洗，罗大勺说，那就学。',
       '你两只手握住最后那把钥匙。罗大勺一把按住了你。',
       { speaker: '罗大勺', text: '慢着！庙是压着河的！庙一裂，水全下来，下游几十万人往哪里跑？' },
+      { if: 'flag.gd_from_a1', text: '诃利秣让人喊了出去，你师父岑九的身子才还给了他自己。他老了一大圈，坐在你们这一桌，一直没有出声。' },
+      { if: 'flag.gd_from_a2 && !flag.s_cen_out', text: '你师父岑九也在桌上。四月里诃利秣换了一具身子，把他扔在诺里科的大牢里，今天他才爬出来，断着一条胳膊，一直没有出声。' },
       '你师父岑九背对着桌子，头也不回地答了：“下游贺家那三万亩田，从前就是河道。叫他们搬人，开闸。我想了四十年了。”',
       '信送过去，贺老爷舍不得地，他娘一拐杖打在他背上，自己去摇了闸门。半夜，闸口亮起三堆火，人搬完了。',
       '你把钥匙掰断了。脚下的地跳了一下，九座庙的石座全裂成了两半。烟河就是一条龙，在庙下面压了一千六百年。它抬起头，带着水拐进贺家的旧河道，一户人家也没有冲着。',
@@ -2158,7 +2151,10 @@ export const SCENES = {
     choices: [
       {
         text: '把岑九的凳子连人一起转过来',
-        effects: ['world wards =0', 'quest q_temples done'],
+        effects: ['world wards =0', 'quest q_temples done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }],
         result: [
           '你抓住凳子腿，一使劲，岑九连人带凳子转了半圈，跟那团光脸对着脸。',
           '他闭着眼睛。阿照在他鼻子上敲了两长一短。',
@@ -2171,7 +2167,10 @@ export const SCENES = {
       },
       {
         text: '敲敲锅沿，让罗大勺现在就下一碗面',
-        effects: ['world wards =0', 'quest q_temples done'],
+        effects: ['world wards =0', 'quest q_temples done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }],
         result: [
           { speaker: '罗大勺', text: '面还没有醒好！……行，行，我这就下。' },
           '你把碗摆到那团光面前，往热气里吹了一口气。碗里的面，自己短了一截。过了一会儿，又短了一截。',
@@ -2186,7 +2185,10 @@ export const SCENES = {
       },
       {
         text: '合上手掌，把她留住',
-        effects: ['world wards =0', 'quest q_temples done'],
+        effects: ['world wards =0', 'quest q_temples done',
+          { if: 'origin == \'keeper\'', then: ['quest q_keeper done'] },
+          { if: 'origin == \'hunter\'', then: ['quest q_hunter done'] },
+          { if: 'origin == \'wuhyun\'', then: ['quest q_wuhyun done'] }],
         result: [
           '你一合手，光就不暗了。它在你掌心里越来越亮，亮得能看见一张脸，眉毛皱着。你想留她多久，就能留多久。',
           { speaker: '阿照', text: '松开。' },
@@ -2207,7 +2209,7 @@ export const SCENES = {
     chapter: '结局 · 交钥匙',
     art: 'ev_ogre_feast',
     loc: '圣岛',
-    date: '1751年以后',
+    date: '1751年6月20日',
     first: ['flag fin_s', 'flag fin_gd_s', 'flag gd_won', 'flag gd_s_won', 'quest q_main done', 'quest q_steel done'],
     text: [
       { if: '!flag.t_gse', text: '锅里只剩最后一碗面，一把刀架在了端碗的人脖子上。' },
@@ -2231,7 +2233,7 @@ export const SCENES = {
       { if: 'flag.t_gse && origin == \'keeper\'', text: '旁边有个小孩在玩一只纸青蛙，是拿白纸折的。昨天那张纸上还写着他的卖身价，全天下的卖身契，昨天一起变成了白纸，你那张也是。你教他多折了一条腿。' },
       { if: 'flag.t_gse && origin == \'hunter\'', text: '你娘也在排队，隔着半里地喊你的名字。村里人问她，你那座空坟要不要平掉。她说留着，在碑上添几个字：此人未死，喊一声就答应。你答应了一声。' },
       { if: 'flag.t_gse && origin == \'wuhyun\'', text: '通敌那本册子，昨天跟军法一起烧了，再也没有人记得。只有诺里科记得。她把那副骡子挽具挂在了自己床头，说这是她的，不还你了。' },
-      { if: 'flag.t_gse && flag.gd_s_joke', text: '人堆里又有人讲起你那句蠢话：“他说，月亮是他前天煎的饼。”讲错了，听的人照样笑。' },
+      { if: 'flag.t_gse && flag.gd_s_joke', text: '人堆里又有人讲起你那句蠢话：“{ta}说，月亮是{ta}前天煎的饼。”讲错了，听的人照样笑。' },
       { if: 'flag.t_gse && flag.gd_s_voice', text: '罗大勺喊了一声“面好了”，用的是你的嗓子。四千个人唰地坐下了。他急得直打自己的嘴，小声说：“站着，都站着，算我求你们了。”' },
       { if: 'flag.t_gse && !flag.hansu_dead', text: '韩肃把掉在地上的刀捡起来，看了看，拿去给罗大勺切面了。' },
       { if: 'flag.t_gse', text: '第二锅面下了水。你就站在锅旁边，顺手把碗伸了过去。老汉一把打开了你的手。' },
@@ -2260,7 +2262,7 @@ export const SCENES = {
         result: [
           '四千个人看着你吸溜了一大口，汤顺着下巴往下淌。',
           '庙兵举着刀，忘了自己要干什么。炮兵的手还保持着端碗的样子。',
-          { speaker: '贝兰', text: '哎！他插队！他是神他也插队！' },
+          { speaker: '贝兰', text: '哎！{ta}插队！{ta}是神也插队！' },
           '不知道是谁先骂的。四千个人，龙令的和天楼的，第一次骂到了一块去，骂的全是你。你护着碗，让人推了两个跟头，剩下的大半碗又让炮兵抢了回去。',
           '庙兵的刀还是没有放下，可是他已经不太记得刀该往哪边使劲了。'
         ],
@@ -2319,7 +2321,7 @@ export const SCENES = {
     id: 'gd_s_end_b',
     title: '明天早点来',
     loc: '圣岛',
-    date: '1751年夏天，和以后的许多年',
+    date: '1753年夏天，和1751年6月20日',
     text: [
       '第三年夏天，两个村子抢水，四百把锄头打到了饭铺门口，要你判谁该死。',
       '上游的村子把河堵了，下游的秧死了一半。两边各抬着一个打破了头的，血滴了一路。',
@@ -2332,8 +2334,8 @@ export const SCENES = {
       { text: '没有人想起来问你。', cls: 'blow' },
       '你乐得多要了一勺醋。',
       '饭铺就是大元帅那顶帐篷，后来换了瓦顶。换瓦那天，有人从梁上翻出一张旧军令，写着：不听令者斩。罗大勺拿它垫了桌脚，那张桌子从此不晃了。',
-      { if: 'flag.s_songli', text: '松莉的眼睛一直没有好。诺里科走到哪里都背着她，一边走一边讲看见了什么，讲得很差。松莉说：“你就会说挺大的，挺多的。”她在灯里七年没有听人讲过话，天天嫌，天天听。' },
-      { if: '!flag.s_songli', text: '诺里科背着松莉走了三百里，走到饭铺门口，松莉在她背上醒了，闻了闻，说：“面坨了。”她替诺里科在灯里坐了七年，回来说的第一句话是这个。' },
+      { if: 'flag.s_songli || visited.a3s_08', text: '松莉的眼睛一直没有好。诺里科走到哪里都背着她，一边走一边讲看见了什么，讲得很差。松莉说：“你就会说挺大的，挺多的。”她在灯里七年没有听人讲过话，天天嫌，天天听。' },
+      { if: '!flag.s_songli && !visited.a3s_08', text: '诺里科背着松莉走了三百里，走到饭铺门口，松莉在她背上醒了，闻了闻，说：“面坨了。”她替诺里科在灯里坐了七年，回来说的第一句话是这个。' },
       { if: 'flag.gd_s_noriko', text: '诺里科接着管五万人的饭，每天出去问大家想吃什么，问到老，还是最恨别人说随便。' },
       { if: 'flag.gd_s_dashao', text: '帅印归了罗大勺，他真的拿来砸蒜。有人出一千两银子买，他闻了闻，说不卖，味道进去了。' },
       '希纳加回鬼居以前来跟你告辞，问你有没有什么吩咐。你说没有。他走出去很远，又跑了回来，说他就是想再听一遍。',

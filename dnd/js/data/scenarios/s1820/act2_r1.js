@@ -2101,7 +2101,7 @@ export const SCENES = {
             '布拉站在大路上，望着车尾的灰。她跟礼拜三搭档了八年。她说：“下雨它从来不带伞。”说完，她扭头就往桥那边跑。',
             '桥那边传来了喇叭声，是西尔卡拉斯：“别跑了！桥墩上全是炸药！叫你们那位圣人过来跟我说话！”',
           ],
-          effects: ['flag d_10shot', 'approval guilhem -2', 'damage 1d6', 'companion -guilhem', 'companion -middlesday'],
+          effects: ['flag d_10shot', 'flag d_10miss', 'approval guilhem -2', 'damage 1d6', 'companion -guilhem', 'companion -middlesday'],
           goto: 'a2d_11',
         },
       },

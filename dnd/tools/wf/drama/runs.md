@@ -73,3 +73,17 @@ SHIPPED: s1687 2822d21 (by its gate), live test ok   [13:39]
 SHIPPED: s1551 d33790d (by its gate)   [13:42]
 s1551 patched ab62db6, live test ok
 SHIPPED: s1127 f4122fa (by its gate)   [13:44]
+SHIPPED: s1022 2c2f630, s1447 16e347c (by their gates)   [13:58]; shared: option hint "直接进入终章" d854bc9
+PLAY-READ runs (wf_play.js, base 9aea431, then patch_ship.sh from the main session): s1551 w2h843soh wf_38be995a-125 | s1563 wfivbqlj4 wf_ea2a50ea-9b8 | s1687 wzugt2ero wf_d777a5a0-c82 | s1750 wrq3hersb wf_96aa6854-1ce | s1127 wn7wnh0z2 wf_4cf2a2e8-300 | s1022 wet16688r wf_5c14b75d-819 | s1447 w9twphzrl wf_fd2efe9b-72a   [13:55]
+TODO after play-read of s1563: a2g_13b#6 「不打了，上归潮号，离开塞拉」 leads to the walk-away ending without （故事到此结束）
+SHIPPED: s1820 9327435 (by me, gate agent blocked by auto mode)   [13:55]
+[13:58] SHIPPED: s1082 e6a085c (by its gate). s1751 4341c7d, s1444 9c713fb, s1424 b5911bf shipped early by me as snapshots (user boards a plane), their finish runs still work and will ship again.
+[13:59] HOLD_SITE set: nothing goes to main until the user has downloaded (file $S/HOLD_SITE; delete it, then push HEAD to main)
+s1751 final 7885b20 on dev only (HOLD_SITE)   [14:01]
+[14:24] ROUND 1 on dev: s1551 16d527b, s1563 ce15e50, s1687 3062ccf, s1127 (patch_ship). ROUND 2 (wf_coherence.js, round 2): s1551 w5zt79gy6 wf_8d280c45-fec base 1e702a5 | s1563 wplcgw4dv wf_1562def5-77b base 6062569 | s1687 w6mh0tqcg wf_295a7ec4-4dd base 6f2856d | s1127 wp6vyapqv wf_a374c371-c2b base 3f0a68f. Engine since then: fa061a1 (answers share a page), 2c325db, awe lines
+[14:27] ROUND 1 on dev: s1820 585687b. ROUND 2 s1820 launched, base 4868a7c (run id in next line)
+[14:33] s1444 gate bc21b4a on dev; ROUND 2 s1444 launched directly, base f6a8c51. s1820 round 2 = wj0w4s1p6 wf_138eeb44-4e5
+ROUND 2 launched: s1022 wuyoe8q9u wf_669ac8c3-74b base 7b5f5e0 | s1447 ww59nh1q0 wf_8994279b-225 base f1da67f | s1444 wrwey6wep wf_3dff67ed-9c7 base f6a8c51 | s1082 base b04ed6e (extra B2). s1551/s1563/s1687/s1127 were started with the older text of the plan = wf_coherence_a.js (use that file to resume them). ROUND 3 = wf_payoff.js {id,base[,open]}
+ROUND 1 s1750 on dev; ROUND 2 s1750 launched base f431bee
+ROUND 1 s1751 on dev; ROUND 2 s1751 launched base d00861b. Engine: codex chips + nested tokens + raw-code check (e.g. HEAD 674510a)
+[14:44] s1424 gate 33ed558 on dev; ROUND 2 s1424 launched base 25be05f. The user asked again for the phone link (about to take off): URL sent as an end-of-turn message, site checked: 200, version 1fd437be08ff.

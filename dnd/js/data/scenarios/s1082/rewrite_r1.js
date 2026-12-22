@@ -219,8 +219,8 @@ const NOT_OVER = [
 ];
 
 const SUN_NAMES = [
-  { if: '(flag.gd_from_a3 || flag.gd_from_f) && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '你抬起手，在太阳正中间写了两个名字，是沙渚城城头上死的那两个柱营兄弟。往后每天正午，全天下的人一抬头就看得见。不认字的孩子会问，那是什么？总有大人告诉他。' },
-  { if: '(!flag.gd_from_a3 && !flag.gd_from_f) || (flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '你抬起手，在太阳正中间写了两个字：柴五。第九队的柴五，断桥那夜走在最后，背上还背着一个人。往后每天正午，全天下的人一抬头就看得见他。' },
+  { if: '(flag.gd_from_a3 || flag.gd_from_f) && !(flag.x_from_h && flag.h_ship_forty) && !(flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '你抬起手，在太阳正中间写了两个名字，{?flag.x_from_h:老哈桑，罗莎，江心那条沉船里的两个柱营兄弟|是沙渚城城头上死的那两个柱营兄弟}。往后每天正午，全天下的人一抬头就看得见。不认字的孩子会问，那是什么？总有大人告诉他。' },
+  { if: '(!flag.gd_from_a3 && !flag.gd_from_f) || (flag.x_from_h && flag.h_ship_forty) || (flag.k_save_hasan && flag.k_save_rosa && flag.k_save_drum)', text: '你抬起手，在太阳正中间写了两个字：柴五。第九队的柴五，断桥那夜走在最后，背上还背着一个人。往后每天正午，全天下的人一抬头就看得见他。' },
   '账算完了，太阳还在正中间，一点没动。队伍里有个十几岁的小兵憋不住了。',
   { speaker: '小兵', text: '这一天，什么时候完？' },
   { speaker: '你', text: '打完就完。' },
@@ -377,7 +377,7 @@ export const SCENES = {
       { if: 'flag.x_rw_k_02 && !flag.x_rw_k_02_2', text: '埃拉斯把他扶到一边坐好，吐掉嘴里的血。台阶上再没有人往上走。' },
       { if: 'flag.x_rw_k_02 && !flag.x_rw_k_02_2', text: '然后他转过身，正对着你。刚才背靠着背，打得太顺手，你差一点忘了，他也是来抢椅子的。' },
       { if: 'flag.x_rw_k_02 && !flag.x_rw_k_02_2', speaker: '埃拉斯', text: '就剩咱们俩了。', cls: 'blow' },
-      { if: 'flag.x_rw_k_02 && !flag.x_rw_k_02_2 && is.god', text: '你把神力收了起来，只拿拳头跟他打。你已经很久没有真的疼过了。' },
+      { if: 'flag.x_rw_k_02 && !flag.x_rw_k_02_2 && is.god', text: '你把神力收了起来，只拿拳头跟他打。他一拳打在你下巴上，疼得直甩手。' },
 
       { if: 'flag.x_rw_k_02_2', text: '天全黑了。十万人脸贴着地，有人哭，有人喊太阳。再过八下心跳天就亮，这个数，全场只有你们两个会数。' },
       { if: 'flag.x_rw_k_02_2', text: '埃拉斯躺在你脚边，满嘴是血，还在笑。' },
@@ -390,9 +390,9 @@ export const SCENES = {
       { if: 'flag.x_rw_k_02_2', text: '现在谁都看不见。你怎么对他，只有他知道。' },
     ],
     choices: [
-      { text: '攥住老兵的刀：他的命归我，我跟你算', if: '!flag.x_rw_k_02 && !flag.x_rw_k_02_2', once: true, effects: ['flag x_rw_k_02', 'flag x_rw_old_dead', 'hp -3'],
+      { text: '攥住老兵的刀：他的命归我，我跟你算', if: '!flag.x_rw_k_02 && !flag.x_rw_k_02_2', once: true, effects: ['flag x_rw_k_02', 'flag x_rw_old_dead', { if: '!is.god', then: ['hp -3'] }],
         result: [
-          '你一把攥住了刀刃，血顺着手腕往下流。老兵挣不开，气得拿拐杖打你。',
+          '你一把攥住了刀刃，{?is.god:刀在你手里弯成了一个钩|血顺着手腕往下流}。老兵挣不开，气得拿拐杖打你。',
           '第二个将军等的就是这一下。他的刀从背后捅向埃拉斯的腰。老兵看见了，扔了拐，一头把埃拉斯撞开。刀扎进了他自己的肚子。',
           { speaker: '老兵', text: '他是我的……轮不到你……' },
           ...SONS,
@@ -460,7 +460,7 @@ export const SCENES = {
           '他愣了一下，笑得直咳嗽，在你脸上拍了一巴掌，摸黑钻进了人堆。五十八岁的人，跑得跟偷了羊一样快。',
           '天亮的时候，台阶上只剩你一个人，还有半条羊腿。',
           { if: 'flag.k_confess', text: '泰博堡的老兵冲上来问你，人呢？你说，放了。他们当着你的面骂，骂得很难听，有人把号牌摘下来摔在你脚边。你一句都没有还嘴。' },
-          { if: '!flag.k_confess', text: '泰博堡的老兵冲上来问你，人呢？你说，跑了。有个老兵看了看你手上的血，又看了看你的脸：“是跑了，还是你放了？”你没有回答他。' },
+          { if: '!flag.k_confess', text: '泰博堡的老兵冲上来问你，人呢？你说，跑了。有个老兵看了看{?is.god:你空着的两只手|你手上的血}，又看了看你的脸：“是跑了，还是你放了？”你没有回答他。' },
           ...PICK_IT_UP,
         ] },
     ],
@@ -613,10 +613,10 @@ export const SCENES = {
   rw_k_04: {
     id: 'rw_k_04', title: '还是那座桥', art: 'ev_far_and_wide',
     loc: '泰博河南岸，大雪', date: '1097年1月',
-    first: ['level 10', 'rest long', { if: '!flag.k_jae_grain', then: ['hp -8'] }, 'codex lemang_ca', 'codex baihon_xinh', 'quest q_k stage 9'],
+    first: ['level 10', 'rest long', { if: '!flag.k_jae_grain && !is.god', then: ['hp -8'] }, 'codex lemang_ca', 'codex baihon_xinh', 'quest q_k stage 9'],
     text: [
       { if: '!flag.x_rw_k_04', text: '第三座桥在你脚下炸开了。', cls: 'blow' },
-      { if: '!flag.x_rw_k_04', text: '你正站在桥中间。炮弹把桥面撕成两半，你连人带板子掉进了一月的泰博河。水冷得像一拳打在胸口，铠甲拖着你一直往下沉。' },
+      { if: '!flag.x_rw_k_04', text: '你正站在桥中间。炮弹把桥面撕成两半，你连人带板子掉进了一月的泰博河。{?is.god:水冷不冷你不知道，铠甲沉，拖着你一直往下。|水冷得像一拳打在胸口，铠甲拖着你一直往下沉。}' },
       { if: '!flag.x_rw_k_04', text: '沉到一半，靴子踩到了一样东西。硬的，平的，是石头。你使劲蹬了它一脚，才浮上来。' },
       { if: '!flag.x_rw_k_04', text: KIN + '揪着你的领子，把你拖上了南岸。三天，三座桥，两百个人没有从冰水里上来。' },
       { if: '!flag.x_rw_k_04', text: '对岸划过来一条小船。船夫双手捧着一把斧子，斧子上拴着一张条子：上次你们搭桥落下的，还你。' },
@@ -628,7 +628,7 @@ export const SCENES = {
       { if: '!flag.x_rw_k_04', text: '你还没有换下湿衣服，身后响起了拆帐篷的声音。是跟你抢椅子、被踹下高庙台阶的那个将军。他那一营八千人，正在往马背上捆铺盖。' },
       { if: '!flag.x_rw_k_04', speaker: '领头的将军', text: '九十天是你说的，淹死的是我的人。{?flag.k_jae_grain:|活着的啃了三天皮带。}今天第八十四天了，桥呢？我不陪你了！' },
       { if: '!flag.x_rw_k_04', text: '全军都停下手看着他。他一走，别的营也会跟着走。再过几天河一开冻，冰排冲下来，今年谁都别想过去。' },
-      { if: '!flag.x_rw_k_04', text: '你冻得牙直打架，忽然想起了刚才踩到的那块石头。' },
+      { if: '!flag.x_rw_k_04', text: '{?is.god:你拧着袖子里的水|你冻得牙直打架}，忽然想起了刚才踩到的那块石头。' },
       { if: '!flag.x_rw_k_04', speaker: '你', text: '水里有东西。石头的，平的，我踩到了。' },
       { if: '!flag.x_rw_k_04', speaker: '多伦多尔', text: '上次那座桥的桥墩！桥面散了，墩子没散！十五年了，它还站着！' },
       { if: '!flag.x_rw_k_04', text: '娜赫拉尖叫了一声。她早就想把桥搭在水面下，让炮手看不见，可是河底全是烂泥，铁链没有地方拴，沉一根丢一根。' },
@@ -651,7 +651,7 @@ export const SCENES = {
     choices: [
       { text: '让娜赫拉把水下的桥画在你背上，你自己先下水', if: '!flag.x_rw_k_04 && flag.k_bridge', once: true, effects: ['flag x_rw_k_04'],
         result: [
-          '纸见了雪就烂，娜赫拉让你脱了上衣，把桥画在了你背上。十几个工兵举着火把围着你的背看，冻得你牙直响。',
+          '纸见了雪就烂，娜赫拉让你脱了上衣，把桥画在了你背上。十几个工兵举着火把围着你的背看，{?is.god:毛笔挠得你直缩脖子|冻得你牙直响}。',
           { speaker: '娜赫拉', text: '别抖！你一抖，桥就歪了！' },
           '画完，你第一个跳了下去。三百一十副脚镣接成的那根大铁链跟着你下了水，一头扣上了旧桥墩。',
           '你冒出头来喘气，旁边也冒出一个脑袋，胡子上全是冰。是那个将军。他身后的岸上，八千人正在一个接一个地脱靴子。',
@@ -929,7 +929,7 @@ export const SCENES = {
       { if: 'flag.teren_serve', text: '泰伦挂着三百一十四号牌，端着空碗从门口路过。他在自己编的那张罪状前面站到天黑，那天他没有去领饭。' },
       { if: '!flag.teren_serve && !flag.teren_dead', text: '泰伦捆在车上，要送去泰博堡受审。车从门口过，他把头扭到一边不看。看热闹的孩子跳上车，抱着他的脑袋，给他扭了回来。' },
       { if: 'flag.k_sold63', text: '罪状旁边，你自己又贴了一张，写的是江右山谷里死掉的五十二个人，末尾一句：山谷是我说出去的。维利斯看了很久。当天夜里，他把自己的铺盖挪回了你门口。' },
-      { if: 'flag.k_burnt', text: '沙渚城来了一船女人，那年你点头让泰伦炸了她们的粮仓。她们没有看罪状，领头的扛起你备好的第一袋新米：“米我们收了。”' },
+      { if: 'flag.k_burnt', text: '沙渚城来了一船女人，那年你点头让泰伦烧了她们的粮仓。她们没有看罪状，领头的扛起你备好的第一袋新米：“米我们收了。”' },
 
       '开春的时候，大门口打了起来。一个扛锄头的老头要告皇帝，说皇帝的马踩了他的豆子。四个亲卫拦他一个，没有拦住。',
       '你认得他，是千爪林豆坡村种豆的老锄，破草帽压着耳朵，说话像拉锯。他走到台阶下面，抬头看你光着的脸，左边看完看右边。',
@@ -1199,6 +1199,7 @@ export const SCENES = {
   gd_k_03: {
     id: 'gd_k_03', title: '太阳不下山', art: 'ev_elephants_and_peasants',
     loc: '从东海往西的大路上', date: '还是那天正午，已经过了三天',
+    first: ['quest q_who done'],
     text: [
       { if: '!flag.x_gd_k_03', text: '“叫太阳下山！”守将站在' + CITY + '的墙头上，刀架在一个小女孩的脖子上，“它不落，我就杀她！”' },
       { if: '!flag.x_gd_k_03', text: '从东海到泰博堡，四百多座城关着门。你放了话，仗打完，太阳才许落。你走到哪里，哪里就是正午。这是你要叫开的第一座城。' },
@@ -1294,11 +1295,13 @@ export const SCENES = {
       { if: '!flag.x_gd_k_04 && (flag.gd_from_a3 || flag.gd_from_f)', text: '东边，观星人苏摩把两只碗扣在地上比给你看，比着比着，脸就白了。“这边不落，那边就不升。你多出来的这三天白天，是从布拉桑拿走的！”' },
       { if: '!flag.x_gd_k_04 && !flag.gd_from_a3 && !flag.gd_from_f', text: '东边，娜赫拉把两只碗扣在地上比给你看，比着比着，脸就白了。“这边不落，那边就不升！你多出来的这三天白天，是从布拉桑拿走的！”' },
       { if: '!flag.x_gd_k_04', text: '你当时就迈了一步。脚落下去的时候，踩碎了一片瓦。你已经站在布拉桑的屋顶上了。' },
-      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2)', text: '你手里还拎着一个人。老哈桑让你揪着领子一起带了过来，两只脚还在空中乱蹬。他好多年没见过孙女了，走的时候她还不会走路。他张着嘴，憋了半天。' },
-      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2)', speaker: '老哈桑', text: '你……你锅拿反了。' },
-      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2)', text: '小姑娘看着他，嘴一瘪，拿反了的锅掉在瓦上。老哈桑一把抄起来，挡在她前面，两条腿抖得瓦片哗哗响，一步都没有退。' },
-      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2)', speaker: '老哈桑的孙女', text: '你是三百一十三号？我爷爷呢？他写信说跟着你。他说你欠他一张饼。' },
-      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2)', text: '老哈桑死在了沙渚城的城头上，泰伦拿日刑烧死的。你从怀里摸出他留下来的那张软饼，放了两年，又硬了。她接过去，咬了一口，一边嚼一边哭，一边又把锅举了起来。' },
+      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty))', text: '你手里还拎着一个人。{?flag.x_from_h:老哈桑本来在江口晒太阳，|老哈桑}让你揪着领子一起带了过来，两只脚还在空中乱蹬。他好多年没见过孙女了，走的时候她还不会走路。他张着嘴，憋了半天。' },
+      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty))', speaker: '老哈桑', text: '你……你锅拿反了。' },
+      { if: '!flag.x_gd_k_04 && (flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty))', text: '小姑娘看着他，嘴一瘪，拿反了的锅掉在瓦上。老哈桑一把抄起来，挡在她前面，两条腿抖得瓦片哗哗响，一步都没有退。' },
+      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty))', speaker: '老哈桑的孙女', text: '你是三百一十三号？我爷爷呢？他写信说跟着你。他说你欠他一张饼。' },
+      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty)) && !flag.crossed', text: '老哈桑死在了沙渚城的城头上，泰伦拿日刑烧死的。你从怀里摸出他留下来的那张软饼，放了两年，又硬了。她接过去，咬了一口，一边嚼一边哭，一边又把锅举了起来。' },
+      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty)) && flag.x_from_s', text: '老哈桑死在了沙渚城的城头上，泰伦拿日刑烧死的。你把自己的饼掏出来：“这张是我还他的。”她接过去，咬了一口，一边嚼一边哭，一边又把锅举了起来。' },
+      { if: '!flag.x_gd_k_04 && !(flag.k_save_hasan || flag.gd_from_a1 || flag.gd_from_a2 || (flag.x_from_h && flag.h_ship_forty)) && flag.x_from_h', text: '老哈桑沉在了江心，跟着一条船下去的。他有块金子藏在饼里，一直在你怀里。你把金子和饼一起递给她：“都是他的。”她没看金子，咬了一口饼，一边嚼一边哭，一边又把锅举了起来。' },
       { if: '!flag.x_gd_k_04 && !flag.vel_gone', text: '隔壁屋顶上，维利斯背着担架在跑。你没有带他来。他说他听见有人喊抬人，自己就走过来了，至于怎么走的，他也说不清。' },
       { if: "!flag.x_gd_k_04 && race == 'harpy'", text: '离得最近的女妖看见你的翅膀，在半空停住了：“自己人？你站哪一边？”你往小姑娘前面挪了一步，站在了屋顶这一边。' },
       { if: '!flag.x_gd_k_04', text: '头顶上一阵风，几十双爪子一齐抓了下来。' },

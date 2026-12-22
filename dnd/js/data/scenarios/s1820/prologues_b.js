@@ -170,7 +170,7 @@ const GRUM_HATE = [
 ];
 
 const COPPER_TAIL = [
-  { if: 'is.god', text: '格鲁姆两只手抖得厉害，钱撒了一地。有一枚铜板弹起来，正好打破了你的眉骨。满世界敢碰你的，今晚只有它。' },
+  { if: 'is.god', text: '格鲁姆两只手抖得厉害，钱撒了一地。有一枚铜板弹起来，正好撞在你眉骨上，撞弯了。满世界敢碰你的，今晚只有它。' },
   { if: '!is.god', text: '一枚铜板砸在你脸上。眉骨破了，{?race == \'mechanim\':蓝色的芯液|血}流进了眼睛里。' },
   { speaker: '格鲁姆', text: '废铁钱，找零。' },
   '你把那枚铜板攥进了手心。车夫推你上车，咣当一声锁了门。',
@@ -233,7 +233,7 @@ const BRACELET_TAIL = [
 const NOTE_TAIL = [
   '船靠了岸，码头上的搬运工朝笼子里看了一眼。',
   { speaker: '搬运工', text: '你就是那个听炮的孩子？有个矮人女人天天来问船到了没有，还问你缺不缺牙。' },
-  '一枚铜板砸在你脸上。眉骨破了，血流进了眼睛里。',
+  '一枚铜板砸在你脸上。{?is.god:它撞在你眉骨上，撞弯了，掉在你脚边。|眉骨破了，血流进了眼睛里。}',
   { speaker: '贡萨洛', text: '贼的工钱。' },
   '他展开一张条子念给你听。没有署名，下面按着一枚爪印，跟悬赏上那枚一样大。',
   { speaker: '贡萨洛', text: '我本来要在码头直接交货，一手交人，一手拿钱。谁知道有人花了钱，非要把你摆上台拍卖。你看，买主也答应了。“送去拍卖行。我自己来看。”' },
@@ -245,7 +245,7 @@ export const SCENES = {
     id: 'p_unowned_01',
     title: '锤子停在半空',
     chapter: '序章 · 四十一号',
-    loc: '铸炉街，七号线',
+    loc: '铸炉街，七号线', date: '1820年元旦',
     art: 'ev_artifice_gear',
     first: ['codex c_tearfall_official', 'codex c_forgeway', 'codex c_mechanim'],
     text: [
@@ -326,7 +326,7 @@ export const SCENES = {
         result: [
           '锤子从你手里飞出去，把格鲁姆的办公桌从中间劈成了两半。他的午饭飞上了房梁，一根香肠挂在那里，晃来晃去。',
           { speaker: '格鲁姆', text: '我的香肠！' },
-          '他掏出手枪，朝你胸口就是一枪。子弹弹开了，胸甲上瘪下去一大块。车间里憋了九年气的人，全在偷看他那张发绿的脸。',
+          '他掏出手枪，朝你胸口就是一枪。子弹弹开了，{?is.god:胸甲上连个印子也没有|胸甲上瘪下去一大块}。车间里憋了九年气的人，全在偷看他那张发绿的脸。',
           '他抓过报废单，把你的编号写得有巴掌那么大，顺手添上了老汉克，然后舔了舔粉笔头，朝你的脑门走过来。',
           CHALK_HOOK,
         ],
@@ -436,7 +436,7 @@ export const SCENES = {
     choices: [
       {
         text: '告诉汉克：写吧，女儿要紧',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag un_let_hank'],
         result: [
           { speaker: '你', text: '写吧。女儿要紧。' },
           '老汉克把“品”字写得很轻，像怕弄疼你。写完他拿额头抵了一下你的肩膀，马上又站直了。',
@@ -446,7 +446,7 @@ export const SCENES = {
         ],
         goto: 'p_unowned_03',
       },
-      {
+      { effects: ['flag un_grum_back'],
         text: '攥住汉克拿粉笔的手，等格鲁姆转身，一起写到他后背上',
         check: { skill: 'sleight', dc: 11, mods: [{ if: 'bg in [\'laborer\',\'artisan\',\'urchin\']', n: 2, why: '你手上有活' }] },
         ok: {
@@ -530,7 +530,8 @@ export const SCENES = {
       { if: 'flag.p_unowned_03_frozen && is.caster', text: '你没有念咒。你学过的咒里，也没有这么好使的一句。' },
       { if: 'flag.p_unowned_03_frozen && !flag.p_unowned_03_broke && class in [\'fighter\',\'barbarian\']', text: '你把胳膊抽出来，顺手把那把钳子掰弯了一点。' },
       { if: 'flag.p_unowned_03_frozen && !flag.p_unowned_03_broke && !(class in [\'fighter\',\'barbarian\'])', text: '你把胳膊从钳口里慢慢抽了出来，谁也没有拦你。' },
-      { if: 'flag.p_unowned_03_frozen', text: '三个字，是你喊的。你抹了一把嘴角，抹下来一手{?race == \'mechanim\':蓝色的芯液|血}。' },
+      { if: 'flag.p_unowned_03_frozen && is.god', text: '三个字，是你喊的。' },
+      { if: 'flag.p_unowned_03_frozen && !is.god', text: '三个字，是你喊的。你抹了一把嘴角，抹下来一手{?race == \'mechanim\':蓝色的芯液|血}。' },
       { if: 'flag.p_unowned_03_frozen', text: '院子里有脚步声。报废班还有两个人在外面装车，没听见你那一嗓子，正往屋里走。' },
       { if: 'flag.p_unowned_03_frozen && flag.p_unowned_03_boss', text: '头儿全身上下只剩眼珠子还能转。他拼命往院门那边斜，在给你报信。' },
       { if: 'flag.p_unowned_03_frozen && ' + M, text: '大锤悬在老汉克手背上面一尺。举锤的那个人，胳膊已经开始晃了。' },
@@ -720,7 +721,7 @@ export const SCENES = {
           goto: 'p_unowned_05',
         },
       },
-      {
+      { effects: ['flag un_braced'],
         text: '跟它一起顶',
         check: { abil: 'con', dc: 12, save: true },
         ok: {
@@ -751,12 +752,12 @@ export const SCENES = {
           '你揪住它胸口的黄铜工牌，使劲一拽，没有拽下来。',
           '它低头看了看，把胸口往前送了一点，让你好够着。',
           { speaker: '你', text: '我会回来找你。听见没有？我一定回来！' },
-          '工牌背面有人拿钉子划了一道，跟一颗铆钉一样长。你攥着它跑，手心都攥破了。',
+          '工牌背面有人拿钉子划了一道，跟一颗铆钉一样长。你攥着它跑，一路没有松手。',
           ...DOG_TAIL,
         ],
         goto: 'p_unowned_05',
       },
-      {
+      { effects: ['flag un_thanked'],
         text: '跟它说：谢谢',
         result: [
           { speaker: '你', text: '谢谢。' },
@@ -926,7 +927,7 @@ export const SCENES = {
       {
         text: '扯掉红袍，自己走出去：别砸了，拿我换它',
         if: 'flag.p_unowned_05_ate',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag un_walked_out'],
         result: [
           '你跳下供桌，从几十个守夜的人中间走了过去。有个老太太横过拐杖来拦你，你把它轻轻拨开了。',
           '七八三拼命摇头，摇得铁链哗啦哗啦地响。你走下台阶，挡在了它和锤子中间。',
@@ -936,7 +937,7 @@ export const SCENES = {
         ],
         goto: 'p_unowned_06',
       },
-      {
+      { effects: ['flag un_robe_out'],
         text: '披着红袍冲出去，夺下他的锤子',
         if: 'flag.p_unowned_05_ate',
         check: { skill: 'athletics', dc: 13, mods: [{ if: 'is.big', n: 2, why: '你的分量压得住他' }] },
@@ -978,7 +979,7 @@ export const SCENES = {
             { speaker: '格鲁姆', text: '我亲过你的脚。这个，我另外跟你算。' },
             ...SWAP_TAIL,
           ],
-          effects: ['rep church +1'],
+          effects: ['rep church +1', 'flag un_grum_kissed'],
           goto: 'p_unowned_06',
         },
         fail: {
@@ -996,7 +997,7 @@ export const SCENES = {
       {
         text: '不管它了，从后门溜走',
         if: 'flag.p_unowned_05_ate',
-        effects: ['rep union -1', 'hp -1'],
+        effects: ['rep union -1', 'hp -1', 'flag un_fled_church'],
         result: [
           '你钻过忏悔室，推开了后门。门外站着三个保安，手里的麻袋已经撑开了。',
           '他们把你扛到前面，扔在格鲁姆脚下。',
@@ -1037,9 +1038,9 @@ export const SCENES = {
         check: { skill: 'athletics', dc: 13, mods: [{ if: 'is.big', n: 2, why: '你的分量压得住它' }] },
         ok: {
           text: [
-            '你趴在滑道上，两只手攥住了它的手腕。三百斤往下一坠，你的肩膀咔嚓响了一声。',
+            '你趴在滑道上，两只手攥住了它的手腕。三百斤往下一坠，{?is.god:滑道的铁板让你跪弯了|你的肩膀咔嚓响了一声}。',
             '它另一只手撑在炉口的砖上，撑住了，才没有把你也带下去。火苗就从那只手的指缝里往外钻。',
-            '你一寸一寸往上拽，拽得满嘴是{?race == \'mechanim\':机油|血}。等它整个翻上来，你才看见它撑过炉口的那只手。',
+            '你一寸一寸往上拽，一口气也没有松。等它整个翻上来，你才看见它撑过炉口的那只手。',
             { text: '两根手指烧化了，还在往下滴。', cls: 'blow' },
             '七八三看看自己的手，又看看你着了火的袖子。它拿剩下的三根手指，把火替你捏灭了。',
             '你抱着那只手，气得浑身发抖。老炉工扳下炉门，转过脸去擦眼睛。',
@@ -1096,9 +1097,11 @@ export const SCENES = {
       },
       {
         text: '跳上滑道，抢到它前面：要烧先烧我！',
-        effects: ['hp -4', 'rep union +1'],
+        effects: ['hp -4', 'rep union +1', 'flag un_jumped_first'],
         result: [
-          '你从它身边滑了过去，脚先进的炉口。{?race == \'mechanim\':脚底板烧软了|鞋底着了，接着是脚}。你疼得连喊都喊不出来。',
+          '你从它身边滑了过去，脚先进的炉口。',
+          { if: 'is.god', text: '鞋底着了，火舔着你的脚，一点也不疼。你踩住炉口的砖，正要回身把它推上去。' },
+          { if: '!is.god', text: '{?race == \'mechanim\':脚底板烧软了|鞋底着了，接着是脚}。你疼得连喊都喊不出来。' },
           '后领猛地一紧。七八三一只手揪着你，一只手抓着铁栏杆。栏杆一点一点弯了，它没有松手。',
           { speaker: '格鲁姆', text: '松开！一件就够了！' },
           '看炉子的老炉工把铲子一扔，扳下了炉门。',
@@ -1126,7 +1129,7 @@ export const SCENES = {
             { if: 'is.god', speaker: '格鲁姆', text: '单子我今晚就能重抄一张！打不动你，我还打不动它？' },
             ...PUSH_AGAIN,
           ],
-          effects: [{ if: '!is.god', then: ['hp -4'] }],
+          effects: [{ if: '!is.god', then: ['hp -4'] }, 'flag un_sheet_burnt'],
           goto: 'p_unowned_06b',
         },
         fail: {
@@ -1139,7 +1142,7 @@ export const SCENES = {
             { speaker: '格鲁姆', text: '下次再喂炉子，想想你还剩几根。' },
             ...PUSH_AGAIN,
           ],
-          effects: ['hp -1', 'flag p_unowned_06_hand'],
+          effects: ['hp -1', 'flag p_unowned_06_hand', 'flag un_sheet_burnt'],
           goto: 'p_unowned_06b',
         },
       },
@@ -1147,7 +1150,7 @@ export const SCENES = {
         text: '伸手到炉子里，把火捏灭',
         if: 'is.god',
         tag: '神',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag un_783_mended'],
         result: [
           '你把手伸进炉口，捏住火苗，像捏灭一根蜡烛。满满一炉铁水凉成了一块黑石头。七八三滑到底，坐在石头上，抬头看着你。',
           '屋里黑了，也静了。老炉工慢慢摘下了帽子。',
@@ -1182,14 +1185,14 @@ export const SCENES = {
     choices: [
       {
         text: '真磕！拿牙往铁把手上撞，撞到车夫掏钱为止',
-        effects: ['rep union +1', 'hp -3', 'flag p_unowned_06_tooth'],
+        effects: ['rep union +1', 'hp -3', { if: '!is.god', then: ['flag p_unowned_06_tooth'] }, 'flag un_teeth'],
         result: [
-          '当的一声。你嘴里一凉，有样东西掉在煤渣里，跳了两下。是你的一颗后槽牙。',
-          { text: '车夫叫得比你还响。', cls: 'blow' },
+          '{?is.god:当的一声，铁把手断了一截，掉在煤渣里，跳了两下。你的牙一颗也没有少。|当的一声。你嘴里一凉，有样东西掉在煤渣里，跳了两下。是你的一颗后槽牙。}',
+          { text: '{?is.god:车夫没看清，当是牙掉了，叫得比汽笛还响。|车夫叫得比你还响。}', cls: 'blow' },
           { speaker: '你', text: '我还有三十颗。' },
           { speaker: '拍卖行的车夫', text: '给！我给！两个金冠，拿去！快把它放了！' },
-          '按着七八三的人松了手。它没有看格鲁姆，也没有看炉子。它跪在煤渣里，拿铁手指头一点一点地扒，扒到了那颗牙。',
-          '它把牙吹干净，放回你手心里，又把你的手指头一根一根合上。它的手一直在抖。',
+          '按着七八三的人松了手。它没有看格鲁姆，也没有看炉子。它跪在煤渣里，拿铁手指头一点一点地扒，扒到了{?is.god:那截断把手|那颗牙}。',
+          '它把{?is.god:煤灰吹干净，放进你手心里|牙吹干净，放回你手心里}，又把你的手指头一根一根合上。它的手一直在抖。',
           ...BYE_783,
           ...SIGN_41,
           ...COPPER_TAIL,
@@ -1246,7 +1249,7 @@ export const SCENES = {
             ...SIGN_41,
             ...COPPER_TAIL,
           ],
-          effects: ['rep union +1'],
+          effects: ['rep union +1', 'flag un_grum_slid'],
           goto: 'p_unowned_07',
         },
         fail: {
@@ -1260,7 +1263,7 @@ export const SCENES = {
             ...SIGN_41,
             ...COPPER_TAIL,
           ],
-          effects: ['hp -4', 'rep union +1'],
+          effects: ['hp -4', 'rep union +1', 'flag un_grum_slid'],
           goto: 'p_unowned_07',
         },
       },
@@ -1328,18 +1331,18 @@ export const SCENES = {
       { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '今天是开春第一场拍卖，看台上坐了一千多人。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again && ' + M, speaker: '佩尔', text: '机器，七号线出的，开过口，厂里不保修。谁出钱，归谁。没有人要的，今晚进炉子。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again && ' + W, speaker: '佩尔', text: '共和国不许卖人，我们卖的是{ta}的欠条。谁买了欠条，人就跟谁走。没有人要的，今晚进炉子。' },
-      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '格鲁姆坐在最后一排嗑瓜子。他听说拍得高了，厂里还能再分他一份。老汉克和七号线的几个工人逃了班，挤在门口，帽子压得很低。' },
-      { if: '!flag.p_unowned_07_sold && !flag.auc_again && !flag.p_unowned_03_saved', text: '老汉克的右手缠着绷带。元旦那天夜里，格鲁姆废了他两根手指。他朝你晃了晃左手，意思是：这只也能牵女儿进教堂。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '格鲁姆坐在最后一排嗑瓜子{?flag.p_unowned_06_grum:，右手缠着绷带，拿左手嗑|}。他听说拍得高了，厂里还能再分他一份。老汉克和七号线的几个工人逃了班，挤在门口，帽子压得很低。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again && !flag.p_unowned_03_saved', text: '老汉克的右手缠着绷带。元旦那天夜里，格鲁姆废了他两根手指。他朝你晃了晃左手，意思是：上个月他女儿结婚，他拿这只牵她进的教堂。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again && flag.p_unowned_03_saved && ' + M, text: '老汉克摊开右手给你看，五根手指，一根没少。上个月他女儿结婚，他就是拿这只手牵她进的教堂。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again && flag.p_unowned_03_saved && ' + W, text: '他们旁边还站着一台戴工帽的机器，正在问看门的今天礼拜几。是二一二，元旦那天你把芯给它推回去的那台。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again && is.god', text: '兽笼的锁，你一根手指就能捏碎。你忍了两个月没有动，就为了看看是谁肯出钱让人数你的牙。' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
       { if: '!flag.p_unowned_07_sold && !flag.auc_again', speaker: '看台上的人', text: '白送我也不要！还得自己抬回去！' },
-      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '全场哄笑。佩尔掏出怀表，看了看离午饭还有多久。格鲁姆砸破你眉骨的那枚铜板，就在你手心里。' },
+      { if: '!flag.p_unowned_07_sold && !flag.auc_again', text: '全场哄笑。佩尔掏出怀表，看了看离午饭还有多久。格鲁姆找给你的那枚铜板，就在你手心里，{?is.god:还弯着|还沾着你的血}。' },
       { if: '!flag.p_unowned_07_sold && flag.auc_again', text: '佩尔的槌子还举在半空。戴草帽的人问他，过秤的时候能不能把铁链也算上。' },
       { if: '!flag.p_unowned_07_sold && flag.auc_again', speaker: '佩尔', text: '最后问一遍。一枚铜板，有人要没有？' },
       { if: '!flag.p_unowned_07_sold && flag.auc_again', text: '门口的老汉克急得直搓帽子。你手心里那枚铜板攥热了。' },
-      { if: 'flag.p_unowned_07_sold', text: '格鲁姆第一个跑到台前，两只手伸得笔直，指缝里还夹着瓜子皮。' },
+      { if: 'flag.p_unowned_07_sold', text: '格鲁姆第一个跑到台前，{?flag.p_unowned_06_grum:没有烫坏的那只手伸得笔直|两只手伸得笔直}，指缝里还夹着瓜子皮。' },
       { if: 'flag.p_unowned_07_sold', speaker: '格鲁姆', text: '三十万！我那份是多少？' },
       { if: 'flag.p_unowned_07_sold', speaker: '佩尔', text: '成交价一枚铜板，手续费三枚，有人替您付过了。您那一份是零。来，在零后面签个名。' },
       { if: 'flag.p_unowned_07_sold', text: '佩尔把你那枚铜板在槌子上敲了一下，扔还给你。' },
@@ -1412,7 +1415,7 @@ export const SCENES = {
       {
         text: '按住佩尔的本子：品名写错了，改',
         if: 'flag.p_unowned_07_sold',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag un_named'],
         result: [
           { speaker: '佩尔', text: '改成什么？' },
           { if: M, text: '厂里从来没有给过你名字，只有编号。你张开嘴，才发现有一个名字早就在嘴边了。' },
@@ -1426,7 +1429,7 @@ export const SCENES = {
       {
         text: '走到格鲁姆面前：两个金冠一台，你自己值多少？',
         if: 'flag.p_unowned_07_sold',
-        effects: ['world press +1'],
+        effects: ['world press +1', 'flag un_grum_shamed'],
         result: [
           { speaker: '你', text: '两个金冠一台。你自己值多少？' },
           '格鲁姆张了张嘴，脸涨得通红。戴草帽的贩子围着他转了一圈，捏了捏他的胳膊，替他答了。',
@@ -1439,7 +1442,7 @@ export const SCENES = {
       {
         text: '朝全场喊：我这样的，七号线还有三百台！',
         if: 'flag.p_unowned_07_sold',
-        effects: ['rep charter +1', 'hp -2'],
+        effects: ['rep charter +1', 'hp -2', 'flag un_shouted_300'],
         result: [
           { speaker: '你', text: '我这样的，七号线还有三百台！' },
           '魔晶灯跟着你的嗓门亮了一圈。西尔卡拉斯、德希尔德、洛伦特大使同时扭头看着你，三个人的手下同时往台上扑，你的胳膊差点被扯成两条。',
@@ -1455,7 +1458,7 @@ export const SCENES = {
     id: 'p_karshyr_01',
     title: '这片海从今天起是布西拉尔的',
     chapter: '序章 · 四十一号',
-    loc: '南海，托拉普里亚卡港',
+    loc: '南海，托拉普里亚卡港', date: '1820年元旦',
     art: 'ev_treasure_fleet_ship',
     first: ['flag ka_captain_lives', 'codex c_tearfall_official', 'codex c_karshyr', 'codex c_spires'],
     text: [
@@ -1474,7 +1477,7 @@ export const SCENES = {
       { if: 'flag.p_karshyr_01_done', text: '全港口的绳结都松了。', cls: 'blow' },
       { if: 'flag.p_karshyr_01_done', text: '你喊的是“松开他”。今天这个港口里，凡是系着的东西全松开了。缆绳，帆索，渔网，鞋带，哗啦啦散了一地。三十条船漂得满海都是。贡萨洛的裤子掉到了脚面上。' },
       { if: 'flag.p_karshyr_01_done', speaker: '贡萨洛', text: '刚才是谁喊的？别看我！都转过去！' },
-      { if: 'flag.p_karshyr_01_done', text: '老船长趴在甲板上，咳得像一只老海豹。他活着。你的嘴角在流血，舌头上全是铁锈味，自己都不敢相信刚才那一嗓子干了什么。' },
+      { if: 'flag.p_karshyr_01_done', text: '老船长趴在甲板上，咳得像一只老海豹。他活着。{?is.god:你自己也没有想到，那一嗓子能传这么远。|你的嘴角在流血，舌头上全是铁锈味，自己都不敢相信刚才那一嗓子干了什么。}' },
       { if: 'flag.p_karshyr_01_done && flag.ka_chart_kept', text: '海图还在你的靴筒里。贡萨洛的兵正提着裤子到处找枪。' },
       { if: 'flag.p_karshyr_01_done && flag.ka_chart_given', text: '海图在贡萨洛怀里，他一只手捂着图，一只手提着裤子，哪一样都不肯松。' },
       { if: 'flag.p_karshyr_01_done', text: '半精灵手里的果酱罐被人撞掉了。它没有碎，一路滚过来，滚到你脚边的缆桩旁边，自己停住了。' },
@@ -1500,7 +1503,7 @@ export const SCENES = {
             '你撞开两个兵冲上甲板，一矮身，拿肩膀顶住了他的脚。',
             '老船长踩着你喘上来一口气，然后拿这口气骂了贡萨洛一句最脏的，连他祖母都没有放过。',
             { speaker: '贡萨洛', text: '把下面这个也吊上去！' },
-            '枪托砸在你背上，一下，两下。你顶不住了，扯开嗓子喊了出来：松开他！',
+            '{?is.god:枪托砸在你背上，断了两支。可是绳子还在往上收，他的脚离开了你的肩膀。你|枪托砸在你背上，一下，两下。你顶不住了，}扯开嗓子喊了出来：松开他！',
             '魔晶船灯炸了，一颗流星擦着桅杆顶掉进了海里。老船长脖子上的绳结自己散开，他整个人砸在了你身上。',
           ],
           effects: ['flag ka_chart_kept', 'flag p_karshyr_01_done'],
@@ -1547,7 +1550,7 @@ export const SCENES = {
       {
         text: '扶老船长下水，让他游走',
         if: 'flag.p_karshyr_01_done',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag ka_captain_swam'],
         result: [
           '你架起老船长，从船舷旁边把他放进水里。他七十岁了，一沾海水，像是年轻了五十岁。',
           { speaker: '萨什', text: '嘴闭紧。别让他们知道是你。' },
@@ -1559,7 +1562,7 @@ export const SCENES = {
       {
         text: '捡起贡萨洛的裤腰带，挂到桅杆顶上',
         if: 'flag.p_karshyr_01_done',
-        effects: ['world press +1'],
+        effects: ['world press +1', 'flag ka_belt'],
         result: [
           '你叼着贡萨洛的裤腰带爬上桅杆，把它挂在布西拉尔的狮子旗旁边。风一吹，它飘得比旗还精神。',
           '满港口的水手抬头一看，笑得直捶甲板。笑完大家想起来要挨打了，互相看了看，又一起笑了一遍。',
@@ -1610,7 +1613,7 @@ export const SCENES = {
           { speaker: '二副', text: '我喊的！' },
           '半个码头都喊了起来，连聋了二十年的老木匠都举了手。贡萨洛气得帽子都歪了，从队头看到队尾，还是走到了你面前。',
           { speaker: '贡萨洛', text: '他们喊的时候，全都在看你。' },
-          '“贼”字烙在你肩上，你把嘴唇都咬穿了。别的人全免了，孩子抱着桌子腿，哭得比你还响。',
+          '“贼”字烙在你肩上，{?is.god:一点也不疼。你让它留在皮上，往后好拿来跟他对质|你把嘴唇都咬穿了}。别的人全免了，孩子抱着桌子腿，哭得比你还响。',
           ...BRACELET_TAIL,
         ],
         goto: 'p_karshyr_03',
@@ -1621,7 +1624,7 @@ export const SCENES = {
         result: [
           '二副一步跨到孩子前面，把领子扯开了：先烙我。孩子躲到你身后，攥住了你的衣角。',
           '烙到你这里，已经是第六个。六个人从你面前走过去，谁也没有看你一眼，怕贡萨洛顺着他们的眼睛找过来。你宁可他们骂你。',
-          '轮到你了。肩膀上滋的一声，你闻到了自己的焦味。',
+          '轮到你了。肩膀上滋的一声，{?is.god:一点也不疼。你让那个字留在皮上，往后好拿来跟他对质|你闻到了自己的焦味}。',
           ...BRACELET_TAIL,
         ],
         goto: 'p_karshyr_03',
@@ -1634,10 +1637,10 @@ export const SCENES = {
             '你一把夺过烙铁，回身按在旗杆旁边那面狮子旗上。狮子的脑门冒起了烟，多出来一个“贼”字，端端正正。',
             '满码头的人一起吼了起来，海鸥吓得全飞了。孩子趁乱钻进鱼筐，跑了。',
             { speaker: '贡萨洛', text: '那是国王陛下亲手授的旗！' },
-            '你挨了一顿枪托，肩上照样多了一个字。可是从今天起，整条海岸的水手管布西拉尔的狮子叫贼。',
+            '你挨了一顿枪托，肩上照样多了一个字。{?is.god:那个字你本来可以不要，你留着跟他对质。|可是}从今天起，整条海岸的水手管布西拉尔的狮子叫贼。',
             ...BRACELET_TAIL,
           ],
-          effects: ['hp -5', 'rep union +1'],
+          effects: ['hp -5', 'rep union +1', 'flag ka_flag_branded'],
           goto: 'p_karshyr_03',
         },
         fail: {
@@ -1823,14 +1826,14 @@ export const SCENES = {
   p_karshyr_04: {
     id: 'p_karshyr_04',
     title: '乱海',
-    loc: '湾口的海面',
+    loc: '湾口的海面', date: '1820年元旦第二天',
     text: [
       '“对不住。”二副从背后抱住了你的腰，“一万金冠。我有五个孩子。”',
       '你爬桅杆是他教的。有一年你从上面掉下来，是他拿肚子接住的。你还以为他是来拉你上船的。',
       { if: 'flag.ka_stood', speaker: '二副', text: '昨天我还替你认过。昨天你还不值钱。' },
       { if: 'flag.p_karshyr_02_quiet', speaker: '二副', text: '昨天那一下，我替孩子挨的，也替你挨的。今天换你替我一次。' },
       { if: '!flag.ka_stood && !flag.p_karshyr_02_quiet', speaker: '二副', text: '我在船上干到死，也挣不来一百个金冠。那是一万，{pc}。' },
-      '你又踢又咬。他一边哭一边抱得更紧，就这么把你抱上了贡萨洛的旗舰。一只装螃蟹的大铁笼子当头扣了下来。',
+      '{?is.god:你没有动手，他有五个孩子。|你又踢又咬。}他一边哭一边抱得更紧，就这么把你抱上了贡萨洛的旗舰。一只装螃蟹的大铁笼子当头扣了下来。',
       { if: 'is.flyer', text: '笼子连你的翅膀一起扣住了。贡萨洛说，这是照着你的翼展订做的，加了两个金冠。' },
       { if: 'is.god', text: '你伸一根手指就能把铁条拧成麻花。你把手放了下来，你想看看出一万金冠买你的是谁。' },
       { speaker: '贡萨洛', text: '绳子捆不住你，我就带了铁的。' },
@@ -1898,10 +1901,10 @@ export const SCENES = {
             '二副的大儿子把船划到旗舰旁边，伸手来接他爹。二副看看那只手，又回头看你。',
             { speaker: '你', text: '走啊！' },
             '他把那袋金冠放在你的笼子前面，磕了一个头，跳了下去。',
-            '湾里一条船也没有了，水兵才掰开你的手指头。贡萨洛趴在甲板上咳了很久，爬起来，拿靴跟踩住你的手，慢慢地碾。',
+            '湾里一条船也没有了，水兵才掰开你的手指头。贡萨洛趴在甲板上咳了很久，爬起来，拿靴跟踩住你的手，慢慢地碾{?is.god:，碾到靴跟自己掉了|}。',
             { speaker: '贡萨洛', text: '开船，去安本科斯特。买你的是条龙，要活的。它可没说要几根手指头。' },
           ],
-          effects: ['hp -3', 'rep south +1'],
+          effects: ['hp -3', 'rep south +1', 'flag ka_mate_home'],
           goto: 'p_karshyr_05',
         },
         fail: {
@@ -1913,15 +1916,15 @@ export const SCENES = {
             { speaker: '贡萨洛', text: '十九条，算你们赢。剩下这些人，每天打一个，打到安本科斯特。' },
             { speaker: '贡萨洛', text: '买你的是条龙。到了它嘴里，你替我问问，他们挨的打值不值。' },
           ],
-          effects: ['flag p_karshyr_04_chain', 'hp -3'],
+          effects: ['flag p_karshyr_04_chain', 'hp -3', 'flag ka_mate_shot', 'flag ka_eleven_taken'],
           goto: 'p_karshyr_05',
         },
       },
       {
         text: '把舌头咬在牙中间：放他们走，不然你卖的就是死货！',
-        effects: ['rep charter +1', 'hp -2'],
+        effects: ['rep charter +1', 'hp -2', 'flag ka_mate_aboard'],
         result: [
-          '血顺着你的下巴淌了下来。贡萨洛掰着手指头算了算，三十条破船，不值一万。',
+          '{?is.god:你的牙咬得咯吱响，铁条跟着嗡嗡地抖。|血顺着你的下巴淌了下来。}贡萨洛掰着手指头算了算，三十条破船，不值一万。',
           { speaker: '贡萨洛', text: '一刻钟。' },
           '铁链落了下去。船一条一条从旗舰旁边过，每条船上的人都摘下帽子，举着，冲着你的笼子。',
           '第三条船过来了。二副站起来，喊他儿子的名字。那孩子看看他怀里的钱袋，又看看你的笼子，把脸转了过去。',
@@ -1951,7 +1954,7 @@ export const SCENES = {
         text: '对那条铁链说一声：松',
         if: 'is.god',
         tag: '神',
-        effects: ['rep south +1'],
+        effects: ['rep south +1', 'flag ka_mate_home'],
         result: [
           { speaker: '你', text: '松。' },
           '人腰那么粗的铁环，一节一节自己张开了嘴，扑通扑通掉进了海里。',
@@ -1968,7 +1971,7 @@ export const SCENES = {
   p_karshyr_05: {
     id: 'p_karshyr_05',
     title: '炮口朝天',
-    loc: '安本科斯特，新港炮台',
+    loc: '安本科斯特，新港炮台', date: '1820年埃斯玛月末',
     first: ['flag kin_seen', 'quest q_kin start'],
     text: [
       '没有人下命令，炮台最左边那门炮自己抬起头来，对准了天。',
@@ -1976,6 +1979,8 @@ export const SCENES = {
       { speaker: '炮台上的兵', text: '又是九十一！那台机器又犯病了！' },
       '你蹲在贡萨洛甲板上那只装螃蟹的铁笼子里。船走了快两个月，今天刚刚开进安本科斯特的新港。',
       { if: 'flag.p_karshyr_04_chain', text: '二副锁在笼子旁边的桅杆上。这两个月，他每天把自己那半碗水从铁条中间推给你，一次也不敢抬头。' },
+      { if: 'flag.ka_mate_aboard', text: '二副也在船上，没有人锁他。这两个月，他每天把自己的饭从铁条中间推给你，一次也不敢抬头。' },
+      { if: 'flag.ka_eleven_taken', text: '贡萨洛说到做到，那十一条船上的人，他真的一天打一个。你在笼子里听了两个月。' },
       '炮后面站着一台装填机，编号九十一。它看见了你。它把怀里的炮弹放下，抬起手，伸出两根指头，朝你比了一下：风向，东南。',
       { text: '那是你娘自己编的手势。', cls: 'blow' },
       '除了你们娘俩，没有人会。你一下子站了起来，头撞在笼子顶上。',
@@ -1990,7 +1995,7 @@ export const SCENES = {
     choices: [
       {
         text: '回它一个手势：放！',
-        effects: ['world press +1', 'hp -2'],
+        effects: ['world press +1', 'hp -2', 'flag ka_fired'],
         result: [
           '你把手伸出笼子，拳头往下一砸。这个手势也是你娘教的，意思是：放。',
           '炮响了。炮弹从贡萨洛头顶上飞过去，把旗舰的狮子旗连杆子一起送进了海里。杆子齐着根断的，旁边的帆绳一根也没有碰着。',
@@ -2001,7 +2006,7 @@ export const SCENES = {
         ],
         goto: 'p_karshyr_06',
       },
-      {
+      { effects: ['flag ka_called_mum'],
         text: '扑到铁条上喊它：娘！',
         result: [
           { speaker: '你', text: '娘！' },
@@ -2015,7 +2020,7 @@ export const SCENES = {
         ],
         goto: 'p_karshyr_06',
       },
-      {
+      { effects: ['flag ka_denied_her'],
         text: '低下头数螃蟹：不认识，你爱拆就拆',
         result: [
           { speaker: '你', text: '不认识。你爱拆就拆。' },
@@ -2024,7 +2029,7 @@ export const SCENES = {
           { speaker: '你', text: '三只。你的船伙食真差。' },
           { speaker: '贡萨洛', text: '……没意思。算了，不买了，我又不收废铁。' },
           '撬棍停了。船拐过防波堤的时候，它还伸着那两根指头，铁皮上多了两个坑。',
-          '你这才松开牙。嘴唇已经咬烂了，满嘴是血。',
+          '{?is.god:你这才松开手。铁条上留着你十个手指印。|你这才松开牙。嘴唇已经咬烂了，满嘴是血。}',
           ...NOTE_TAIL,
         ],
         goto: 'p_karshyr_06',
@@ -2062,7 +2067,7 @@ export const SCENES = {
         text: '让满炮台的炮都抬起头来',
         if: 'is.god',
         tag: '神',
-        effects: ['world press +1', 'rep south +1'],
+        effects: ['world press +1', 'rep south +1', 'flag ka_guns_up'],
         result: [
           '你在笼子里抬了抬手指。新港四十门炮一门接一门抬起头，全都对准了天。',
           '撬棍从兵手里飞出去，弯成一个圆圈，套在了当官的脖子上。整座港口没有一个人敢动，只有九十一转过头，把左右两边的炮挨个看了一遍，像在检查谁抬得不够直。',
@@ -2090,7 +2095,7 @@ export const SCENES = {
       { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '一千多张脸，你一排一排看过去。有一个人腿跷在前排椅背上，左手戴着手套，右手没有戴。他也在看你，先看胳膊，再看肩膀，像在肉铺里挑肉。隔着整个场子，你闻见了铜和火的味道。' },
       { if: '!flag.p_karshyr_06_sold && !flag.auc_again && is.god', text: '他的鼻子动了动，也闻见了你。他坐直了一点，把跷着的腿放了下来。' },
       { if: '!flag.p_karshyr_06_sold && !flag.auc_again', speaker: '佩尔', text: '四十一号。起价一枚铜板。有人要吗？' },
-      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '没有人举手。贡萨洛砸破你眉骨的那枚铜板，就在你手心里。血还没有干。' },
+      { if: '!flag.p_karshyr_06_sold && !flag.auc_again', text: '没有人举手。贡萨洛砸在你脸上的那枚铜板，就在你手心里，{?is.god:还弯着|还沾着你的血}。' },
       { if: '!flag.p_karshyr_06_sold && flag.auc_again', text: '佩尔的槌子还举在半空。戴草帽的人已经提着秤走到了台边，伸手捏了捏你的胳膊。' },
       { if: '!flag.p_karshyr_06_sold && flag.auc_again', speaker: '佩尔', text: '最后问一遍。一枚铜板，有人要没有？' },
       { if: '!flag.p_karshyr_06_sold && flag.auc_again', text: '戴手套的那个人把腿放了下来。你手心里那枚铜板攥热了。' },
@@ -2166,7 +2171,7 @@ export const SCENES = {
       {
         text: '走到戴手套的人面前：悬赏是你出的？',
         if: 'flag.p_karshyr_06_sold',
-        effects: ['rep partner +1'],
+        effects: ['rep partner +1', 'flag ka_asked_dragon'],
         result: [
           { speaker: '你', text: '悬赏是你出的？' },
           '他低下头，凑到你脖子旁边闻了闻，笑了。他的牙比一般人多。',
@@ -2180,7 +2185,7 @@ export const SCENES = {
       {
         text: '把一枚铜板在贡萨洛眼前晃一晃：贼的工钱，你要不要？',
         if: 'flag.p_karshyr_06_sold',
-        effects: ['rep union +1'],
+        effects: ['rep union +1', 'flag ka_thief_pay'],
         result: [
           { speaker: '你', text: '贼的工钱。你要不要？' },
           '贡萨洛的脸从红变白，又从白变红。他拔剑，剑拔到一半，被佩尔按住了手。',
@@ -2193,7 +2198,7 @@ export const SCENES = {
       {
         text: '扯开领子给全场看肩上的“贼”字：这片海是谁偷的，你们自己问他！',
         if: 'flag.p_karshyr_06_sold',
-        effects: ['world press +1'],
+        effects: ['world press +1', 'flag ka_showed_brand'],
         result: [
           '你扯开领子，转了一圈，让一千多人都看清楚那个字。',
           { speaker: '你', text: '他念了一张纸，就把我们的海拿走了。我们不肯，他就说我们是贼。你们自己问他，谁是贼！' },

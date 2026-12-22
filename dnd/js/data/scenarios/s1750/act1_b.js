@@ -15,9 +15,9 @@ export const SCENES = {
       { if: '!flag.a1_11_x', speaker: '你', text: '你们在卖什么？' },
       { if: '!flag.a1_11_x', speaker: '卖油的', text: '她只问你怕什么！怕狗又死不了人，对吧？去年我弟弟升了职，一年的安家费花完就停了，家里六张嘴……' },
       { if: '!flag.a1_11_x', speaker: '玛丽安', text: '这句不算钱。下一位。' },
-      { if: "!flag.a1_11_x && origin == 'company'", speaker: '你', text: '我姐姐伊薇特呢？{?is.god && flag.seven_saved && flag.a1_rose_route:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
-      { if: "!flag.a1_11_x && origin == 'estuary'", speaker: '你', text: '槃陀呢？{?is.god && flag.seven_saved && flag.a1_rose_route:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
-      { if: "!flag.a1_11_x && origin == 'tea'", speaker: '你', text: '阿沛呢？{?is.god && flag.seven_saved && flag.a1_rose_route:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
+      { if: "!flag.a1_11_x && origin == 'company'", speaker: '你', text: '我姐姐伊薇特呢？{?flag.a1_god_dock:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
+      { if: "!flag.a1_11_x && origin == 'estuary'", speaker: '你', text: '槃陀呢？{?flag.a1_god_dock:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
+      { if: "!flag.a1_11_x && origin == 'tea'", speaker: '你', text: '阿沛呢？{?flag.a1_god_dock:你把人藏在哪里？|还有前天早上那一船人，你拉到哪里去了？}' },
       { if: '!flag.a1_11_x', speaker: '玛丽安', text: '都活着，在一座岛上。岛上四十个守卫，外面有一点动静，先往海里推二十口棺材。你要去，我不拦。' },
       { if: '!flag.a1_11_x && is.god', text: '你本来一伸手就能把那座岛端过来。听见二十口棺材，你把手收了回去。' },
       { if: '!flag.a1_11_x', text: '她把那本账转过来，推到你面前。封面上写着你的名字，一年一页，一共十八页，记的全是你怕什么。' },
@@ -53,7 +53,7 @@ export const SCENES = {
         text: '推开排头的，自己坐下来卖，说实话',
         if: 'flag.a1_11_x',
         effects: [
-          { if: '!flag.a1_owes_marianne', then: ['gold +40'] },
+          { if: '!flag.a1_owes_marianne', then: ['gold +40'] }, 'flag a1_sold_fear',
         ],
         result: [
           { speaker: '你', text: '{?flag.fear_dark:我怕黑。}{?flag.fear_alone:我怕死了以后没有人记得我。}{?flag.fear_others:我怕别人因为我死。}{?flag.fear_become:我怕有一天变成雷诺。}' },
@@ -86,7 +86,7 @@ export const SCENES = {
             '她送你到门口，替你把领子翻好，手指很轻，像在包一件要寄走的东西。',
             { speaker: '玛丽安', text: '你还不够怕。不着急，离除夕还有十二天。' },
           ],
-          effects: ['gold +40'],
+          effects: ['gold +40', 'flag a1_lied_fear'],
           goto: 'a1_12',
         },
         fail: {
@@ -102,14 +102,14 @@ export const SCENES = {
             '她送你到门口，替你把领子翻好，手指很轻，像在包一件要寄走的东西。',
             { speaker: '玛丽安', text: '你还不够怕。不着急，离除夕还有十二天。' },
           ],
-          effects: ['gold +20'],
+          effects: ['gold +20', 'flag a1_lied_fear'],
           goto: 'a1_12',
         },
       },
       {
         text: '抢过账本，当着他们的面一条一条念：这条谁卖的，卖了多少',
         if: 'flag.a1_11_x',
-        effects: ['rep dockworkers +1', 'world grip -1'],
+        effects: ['rep dockworkers +1', 'world grip -1', 'flag a1_book_torn'],
         result: [
           { speaker: '你', text: '怕狗，卖油的，两枚。夜里说梦话，喊人别合盖子，补网的，两枚。' },
           '念到第三条，卖油的把铜板狠狠砸回桌上，蹲下去抱住了头。补网的女人哭了出来。',
@@ -125,7 +125,7 @@ export const SCENES = {
       {
         text: '把墨水泼在她手边的铜版样张上',
         if: 'flag.a1_11_x',
-        effects: ['rep seafarers +1'],
+        effects: ['rep seafarers +1', 'flag a1_ink'],
         result: [
           '墨水泼了一桌子。明年的风历黑了半张，三月三日那一行糊成了一团。',
           '满屋人都往后躲。玛丽安头一低，伸手去擦，第一次擦错了地方，把墨抹到了自己的白袖口上。',
@@ -163,7 +163,7 @@ export const SCENES = {
         once: true,
         effects: ['flag a1_11_x', 'flag fear_others'],
         result: [
-          '八个人把命交给你，你点了点头，第二天早上他们就躺在钉好的棺材里。你夜里还听得见绞盘在转。',
+          '八个人把命交给你，你点了点头，第二天早上棺材就钉好了。你夜里还听得见绞盘在转。',
           '你没有出声，可是桌角被你攥出了一道裂缝。她低头看看裂缝，笔尖动了动。',
         ],
       },
@@ -187,7 +187,7 @@ export const SCENES = {
     first: ['world redsilk =4', 'codex s1750_c_kharunyana'],
     text: [
       { if: '!flag.a1_12_x', text: '“今天该我死。”八十一岁的老太太坐在鱼筐上，把手腕伸给你看。' },
-      { if: '!flag.a1_12_x', text: '号牌上刻着十二月二十一日，就是今天，公司定好了今天拿她沉海换风。{?is.god && flag.seven_saved && flag.a1_rose_route:四天前，是你把她那口棺材从船上叫了回来。|四天前，他们嫌她太老，把她从棺材里倒在了这个码头上。}' },
+      { if: '!flag.a1_12_x', text: '号牌上刻着十二月二十一日，就是今天，公司定好了今天拿她沉海换风。{?flag.a1_god_dock:四天前，是你把她那口棺材从船上叫了回来。|四天前，他们嫌她太老，把她从棺材里倒在了这个码头上。}' },
       { if: '!flag.a1_12_x', text: '风历上写着：今日巳时，大风。几千人一早收了帆，绑好船，抱着柱子等。公司的小头目领着四个兵，抬着一口空棺材，满码头找人顶她的缺。看见她，他眼睛亮了。' },
       { if: '!flag.a1_12_x', speaker: '公司的小头目', text: '老太太！又要您了！' },
       { if: '!flag.a1_12_x', speaker: '老太太', text: '退货的时候，不是嫌我老吗？' },
@@ -232,7 +232,7 @@ export const SCENES = {
             { speaker: '公司的小头目', text: '祖宗，你救了我的命。' },
             '挡在你前面的那个汉子回过头，半边脸肿着，看看那袋钱，又看看你。他把老太太从你手里接了过去：“我来背吧。你忙你的。”',
           ],
-          effects: ['gold +40', 'rep company +2'],
+          effects: ['gold +40', 'rep company +2', 'flag a1_hid_calendar', 'flag a1_foreman_saved'],
           goto: 'a1_13',
         },
         fail: {
@@ -243,14 +243,14 @@ export const SCENES = {
             '小头目捂住了脸。他把身上的钱全掏给你，二十金冠，叫你转交他老婆，然后戴好帽子，自己朝商站走了回去。',
             '未时，比历上晚了两个时辰，风来了。闻澜在望远镜里看见公司的船推下去一口棺材，水面上漂着一顶小头目的帽子。',
           ],
-          effects: ['gold +20'],
+          effects: ['gold +20', 'flag a1_foreman_dead'],
           goto: 'a1_13',
         },
       },
       {
         text: '抱着她站到鱼筐上喊：风历错了！',
         if: 'flag.a1_12_x',
-        effects: ['rep dockworkers +2', 'world grip -1'],
+        effects: ['rep dockworkers +2', 'world grip -1', 'flag a1_shouted_wrong', 'flag a1_foreman_saved'],
         result: [
           { speaker: '你', text: '风历错了！她死了，没有风！他们印错了！' },
           '码头一下子静了。五十一年里，从来没有人敢把这句话喊出口。',
@@ -263,7 +263,7 @@ export const SCENES = {
       {
         text: '等风来，拿炭笔把真正的时辰写在每条船的帆上',
         if: 'flag.a1_12_x',
-        effects: ['rep seafarers +2', 'world grip -1'],
+        effects: ['rep seafarers +2', 'world grip -1', 'flag a1_wrote_sails'],
         result: [
           '你抱着老太太坐在筐上等，几千人陪着你等。未时，闻澜把望远镜塞给你。外海上，公司的船推下去一口棺材。风这才扑上码头，比历上晚了两个时辰。他们又抓了一个人，把今天的风补上了。',
           '你讨了一截炭笔，踩着船帮一条船一条船写过去，帆有多大，字就有多大：历上说巳时，未时才来。',
@@ -280,6 +280,7 @@ export const SCENES = {
         check: { skill: 'religion', dc: 11, adv: 'class in [\'cleric\',\'paladin\']' },
         effects: ['rep dockworkers +1', 'rep council +1'],
         ok: {
+          effects: ['flag a1_granny_buried'],
           text: [
             '你拿船帆把她裹好，替她念经。念到一半要报名字，你停住了。',
             '你问谁认识她。没有人认识。她跟你说过那么多话，你一次也没有问过她叫什么。',
@@ -291,6 +292,7 @@ export const SCENES = {
           goto: 'a1_13',
         },
         fail: {
+          effects: ['flag a1_granny_buried'],
           text: [
             '你拿船帆把她裹好，替她念经，念到一半忘了词。',
             '一个扛包的接着往下念，念错了，补网的女人给他改，改得也不对。最后几百个人东一句西一句，总算把一篇经凑齐了。',
@@ -303,7 +305,7 @@ export const SCENES = {
       {
         text: '把老太太交给他：她死了，他还活着',
         if: 'flag.a1_12_x',
-        effects: ['rep dockworkers -2', 'rep company +1'],
+        effects: ['rep dockworkers -2', 'rep company +1', 'flag a1_granny_given'],
         result: [
           '你站了起来。挡在你前面的汉子以为自己听错了，回头看你。你又说了一遍：“让开。她已经死了，他还活着。”',
           '三层人一个一个让开了。捡鞋的那个汉子往你脚边吐了口唾沫。小头目亲手把她放进棺材，钉好，推下了海。几千人看着水面上的泡，一个，两个，没有了。',
@@ -319,12 +321,13 @@ export const SCENES = {
         once: true,
         effects: ['flag a1_12_x'],
         result: [
-          { if: 'origin == \'company\'', speaker: '你', text: '他们把我挂上绞架，绞了一刻钟。下面有个小子正往脚上套我的靴子。我低头跟他说，那双挤脚。' },
+          { if: 'origin == \'company\'', speaker: '你', text: '他们把我挂上绞架，绞了一刻钟。下面有个小子正往脚上套我的靴子。{?flag.p_tight_boots:我低头跟他说，那双挤脚。|才套进去一只，绳子先断了，我就掉在他面前。}' },
           { if: 'origin == \'estuary\'', speaker: '你', text: '第一刀砍下来，卷了刃。一位老爷喊快砍，一位老爷喊停手。刽子手急得快哭了，问，两位老爷，到底是砍，还是不砍？' },
-          { if: 'origin == \'tea\'', speaker: '你', text: '八支枪一起响，烟散了，我还站着。我说，打完了？该我了。有一个跑得裤子都不要了。' },
+          { if: 'origin == \'tea\'', speaker: '你', text: '八支枪一起响，烟散了，我还站着。{?flag.p_my_turn:我说，打完了？该我了。有一个跑得裤子都不要了。|他们八个人看看我，又看看枪，比我还怕。}' },
           '老太太瞪着你，瞪了一会儿，突然笑得直拍你的腿，帽子都笑歪了。连蹲在旁边等的小头目都噗了一声，赶紧捂住嘴。',
           { speaker: '老太太', text: '这个好！等我见了我家老头子，我讲给他听……' },
           '她还在笑。笑着笑着，那口气没有再接上来。',
+          { if: 'is.god', text: '你挡得住枪，也停得住火。这一口气，你留不住。' },
         ],
       },
       {
@@ -339,6 +342,7 @@ export const SCENES = {
           '她没剩几颗牙，啃得满手是油，把骨头嘬得干干净净，举起来给你看。',
           { speaker: '老太太', text: '比笑话强。' },
           '她把油手在你袖子上擦了擦，靠着你，笑眯眯地闭上了眼睛。',
+          { if: 'is.god', text: '你挡得住枪，也停得住火。这一口气，你留不住。' },
         ],
       },
       {
@@ -413,6 +417,7 @@ export const SCENES = {
 
       { if: 'flag.a1_13_x', text: '年长的刺客从背后抡起刀，朝你的后脑勺劈下来。你没有看见，辛陀看见了。' },
       { if: 'flag.a1_13_x', text: '他把自己的左胳膊伸了过去。', cls: 'blow' },
+      { if: 'flag.a1_13_x && is.god', text: '那把刀砍在你头上，断的只会是刀。他忘了。' },
       { if: 'flag.a1_13_x', text: '刀砍进骨头，拔不出来了。年长的刺客撒手就跑，一条腿跨出了窗口。' },
       { if: 'flag.a1_13_x', speaker: '辛陀', text: '我不说卖你，他的刀能松开吗？傻娃，你还真信了！' },
       { if: 'flag.a1_13_x', text: '他笑着往下一滑，坐在地上。血从左胳膊里一股一股往外喷，再不按住，这条胳膊就废了。' },
@@ -597,6 +602,7 @@ export const SCENES = {
       },
       {
         text: '叫血流回他身上，再把跑掉的那个从半空拎回来',
+        effects: ['flag a1_arm_healed'],
         tag: '神',
         if: 'flag.a1_13_x && is.god',
         goto: 'a1_13b',
@@ -616,14 +622,13 @@ export const SCENES = {
     loc: '辛陀家的院子',
     date: '1750年12月22日夜',
     first: [
-      'item +s1750_temple_spear',
       'rest short',
       { if: 'flag.safe_city', then: ['gold +30'] },
     ],
     text: [
       { if: '!flag.a1_13b_x', text: '“放开我，我抬得动那根梁！”绑在桌腿上的刺客冲你喊。' },
       { if: '!flag.a1_13b_x', text: '晾衣房的门已经烧塌了，一根大梁斜压在门口。洗衣服的老太太在里面拍门板，越拍越慢。' },
-      { if: '!flag.a1_13b_x', text: '{?flag.a1_arm_lost:辛陀拖着一条抬不起来的胳膊|辛陀刚扎好的胳膊又崩开了，他捂着}往火里走，血滴了一路，三个兵都拉不住他。' },
+      { if: '!flag.a1_13b_x', text: '{?flag.a1_arm_healed:辛陀甩着刚长好的胳膊往火里走，三个兵都拉不住他。|{?flag.a1_arm_lost:辛陀拖着一条抬不起来的胳膊|辛陀刚扎好的胳膊又崩开了，他捂着}往火里走，血滴了一路，三个兵都拉不住他。}' },
       { if: '!flag.a1_13b_x && flag.safe_city', text: '他把钱袋扯下来塞给你，三十金冠，是他这个月的俸禄：“你托给我的八个人，是在我手里丢的。拿着，我不一定出得来。”' },
       { if: '!flag.a1_13b_x', speaker: '辛陀', text: '松手！她在里面！' },
       { if: '!flag.a1_13b_x', text: '{?is.god:院子里乱成一团，没有人看你|那根梁，你一个人抬不动}。腾得出手的，只有这个欠了一身赌债的小子，一刻钟以前他刚拿刀砍过你。' },
@@ -653,24 +658,24 @@ export const SCENES = {
         ],
       },
       {
-        text: '不信他，自己撞进去（会受伤）',
+        text: '不信他，自己撞进去{?is.god:|（会受伤）}',
         if: '!flag.a1_13b_x',
         once: true,
         effects: ['flag a1_13b_x', 'damage 1d8', 'flag a1_suma_saved'],
         result: [
-          '梁砸在你背上，“叮”的一声。你跪在火里，一步也挪不动，老太太离你只有一条胳膊那么远，你够不着。',
+          '{?is.god:梁砸在你背上，“叮”的一声，你扛住了。可是整个屋顶都压在这根梁上，你一动，它就要塌在老太太头上。|梁砸在你背上，“叮”的一声。你跪在火里，一步也挪不动，老太太离你只有一条胳膊那么远，你够不着。}',
           '有人拖着半张桌子冲了进来，桌腿还绑在他手上。他拿肩膀顶住了另一头。',
           { speaker: '年轻的刺客', text: '早叫你放开我！' },
           '老太太从你们两个人中间爬了出去。',
         ],
       },
       {
-        text: '先按住辛陀，给他扎住胳膊，让他的兵放开刺客去抬',
+        text: '先按住辛陀{?flag.a1_arm_healed:|，给他扎住胳膊}，让他的兵放开刺客去抬',
         if: '!flag.a1_13b_x',
         once: true,
-        effects: ['flag a1_13b_x', 'rep council +2'],
+        effects: ['flag a1_13b_x', 'rep council +2', 'flag a1_suma_burnt'],
         result: [
-          '你拦腰抱住老元帅，把他按在台阶上，撕下桌布扎紧他的胳膊。他靠着你喘气，轻得吓人。',
+          '你拦腰抱住老元帅，把他按在台阶上{?flag.a1_arm_healed:，不许他站起来|，撕下桌布扎紧他的胳膊}。他靠着你喘气，轻得吓人。',
           { speaker: '辛陀', text: '我女儿要是在，这汤轮不到我煮。' },
           '刺客带着两个兵把梁顶了起来，拖出了老太太。晚了一步，她的一只手烧坏了，皮都卷了起来。她看着自己的手，一声也没有哭。',
         ],
@@ -691,7 +696,7 @@ export const SCENES = {
       {
         text: '告诉辛陀：你杀他，我就当着全城念你签的放行条',
         if: 'flag.a1_13b_x',
-        effects: ['gold +20', 'rep council -1', 'flag a1_blade_spared'],
+        effects: ['gold +20', 'rep council -1', 'flag a1_blade_spared', 'item +s1750_temple_spear', 'flag a1_sinda_blackmailed'],
         result: [
           { speaker: '你', text: '十二月一日，长归号，归乡棺，放行，签字人辛陀。你捅下去，我明天就站到你的铜像前面，一张一张念给全城听。' },
           '枪停住了。他脸上还在笑，眼睛里已经没有笑了。',
@@ -708,7 +713,7 @@ export const SCENES = {
       {
         text: '伸手攥住枪尖：要捅他，先捅穿我的手',
         if: 'flag.a1_13b_x',
-        effects: ['rep dockworkers +1', 'rep council +1', 'flag a1_blade_spared'],
+        effects: ['rep dockworkers +1', 'rep council +1', 'flag a1_blade_spared', 'item +s1750_temple_spear'],
         result: [
           { speaker: '辛陀', text: '松手！这枪快！' },
           '他收得太急，枪刃从你手心里拉了过去。院子里的人全捂住了眼睛。',
@@ -726,7 +731,7 @@ export const SCENES = {
       {
         text: '一脚把刺客踹过矮墙，踹进河里：游！',
         if: 'flag.a1_13b_x',
-        effects: ['rep seafarers +1', 'flag a1_blade_spared'],
+        effects: ['rep seafarers +1', 'flag a1_blade_spared', 'item +s1750_temple_spear'],
         result: [
           '扑通一声，人没了影。兵们举起火枪，辛陀摆了摆手，笑得直咳。',
           { speaker: '辛陀', text: '跟我女儿小时候一个样。她也往河里踹过一个贼。' },
@@ -744,7 +749,7 @@ export const SCENES = {
         if: 'flag.a1_13b_x',
         check: { skill: 'deception', dc: 13, alt: ['performance'] },
         ok: {
-          effects: ['rep council +1', 'flag a1_blade_spared'],
+          effects: ['rep council +1', 'flag a1_blade_spared', 'item +s1750_temple_spear'],
           text: [
             '你一枪捅了出去。枪从刺客的胳肢窝下面穿过，扎破了他背后的一坛红辣酱，喷了他一胸口。',
             '他低头一看，惨叫一声，倒在地上不动了。他是真的以为自己死了。',
@@ -758,7 +763,7 @@ export const SCENES = {
           goto: 'a1_14',
         },
         fail: {
-          effects: ['rep council +1', 'flag a1_blade_spared'],
+          effects: ['rep council +1', 'flag a1_blade_spared', 'item +s1750_temple_spear', 'flag a1_blade_maimed'],
           text: [
             '你举着枪，举得太久了。辛陀叹了口气，握住你的手，把枪往下一带，扎穿了刺客的手掌，钉在地上。',
             { speaker: '辛陀', text: '你下不了手，我替你下一半。两只手，砍过你的那只废了，剩下一只，回去养他娘。' },
@@ -773,7 +778,7 @@ export const SCENES = {
       {
         text: '不拦，看着辛陀把枪送进去',
         if: 'flag.a1_13b_x',
-        effects: ['rep council +1'],
+        effects: ['rep council +1', 'item +s1750_temple_spear', 'flag a1_blade_dead'],
         result: [
           '枪尖进去得很快。辛陀扶着他，让他慢慢躺下去，还替他合上了眼睛。洗衣服的老太太从头看到尾，一声也没有出。',
           '辛陀把枪擦干净，塞进你手里，是他二十岁在高庙站岗时用的：“下次你自己来。我老了，不能总替你。”',
@@ -816,7 +821,7 @@ export const SCENES = {
       { if: 'flag.a1_14_x2', text: '起哄的陆战兵全闭上了嘴。舰队总管打了三十年仗，从来没有露过这么大的空当。他是故意的。' },
       { if: 'flag.a1_14_x2', text: '你的剑尖离他的心口只有一步。刺进去，你就赢了，六个人回家。他会死。' },
       { if: 'flag.a1_14_x2', text: '他在等你刺。', cls: 'blow' },
-      { if: 'flag.a1_14_x2', text: '十二月一日夜里，把卖粥大娘的儿子桑陀活着沉下海的，就是这个人的船。{?origin == \'estuary\':花三枚金冠把你带出刑场的|拿自己的手帕替你缠伤口的}，也是这个人。' },
+      { if: 'flag.a1_14_x2', text: '十二月一日夜里，把卖粥大娘的儿子桑陀活着沉下海的，就是这个人的船。花三枚金冠把你买下来的，也是这个人。' },
       { if: 'flag.a1_14_x2 && flag.a1_14_runner', text: '告密的兵已经快跑到舱口了。' },
     ],
     choices: [
@@ -849,7 +854,7 @@ export const SCENES = {
         },
       },
       {
-        text: '不接剑：放了他们，把我钉进箱子（会受伤，得自己撞出来）',
+        text: '不接剑：放了他们，把我钉进箱子{?is.god:|（会受伤，得自己撞出来）}',
         if: '!flag.a1_14_x1',
         check: { skill: 'athletics', dc: 13, alt: ['acrobatics'], mods: [{ if: 'race in [\'ogre\',\'orc\',\'half_orc\',\'dwarf\',\'centaur\']', n: 2, why: '这口箱子装不下你' }] },
         ok: {
@@ -864,7 +869,7 @@ export const SCENES = {
             '你抱着那床新棉被，翻过船舷，跳进了海里。一条小船跟在后面，已经跟了两里地。',
             { speaker: '阿蒂拉', text: '你就不能小点声？上来。{?flag.a1_rose_route:你说的岛，路摸清了|公司关人的岛，找到了}。三百个人。后天夜里有雾。' },
           ],
-          effects: ['damage 1d8', 'rep dockworkers +2'],
+          effects: ['damage 1d8', 'rep dockworkers +2', 'flag a1_boxed'],
           goto: 'a1_15',
         },
         fail: {
@@ -880,7 +885,7 @@ export const SCENES = {
             '轰的一声，整条船横了过来。阿蒂拉的船一头撞在商船腰上，箱子滑出甲板，在礁石上摔成了八块。他拎着你的领子，把你从碎木头里捞了出来。',
             { speaker: '阿蒂拉', text: '下次你要躺棺材，先跟我说一声！{?flag.a1_rose_route:你说的岛，路摸清了|公司关人的岛，找到了}。三百个人。后天夜里有雾。' },
           ],
-          effects: ['damage 2d6', 'rep dockworkers +2'],
+          effects: ['damage 2d6', 'rep dockworkers +2', 'flag a1_boxed'],
           goto: 'a1_15',
         },
       },
@@ -966,14 +971,14 @@ export const SCENES = {
         },
       },
       {
-        text: '来不及了，扑上去拿后背替他挨这一剑（会受伤）',
+        text: '来不及了，扑上去拿后背替他挨这一剑{?is.god:|（会受伤）}',
         if: 'flag.a1_14_x1 && !flag.a1_14_x2',
         once: true,
         effects: ['flag a1_14_x2', 'flag a1_parried', 'flag a1_14_runner', 'damage 1d8'],
         result: [
           '你抱住光脚的水手，把后背露给了那把剑。',
-          '雷诺看见是你，硬生生往回收，没有收住。“当”的一声，你肩膀上崩下来巴掌大一片白瓷，在跳板上转了两圈。',
-          '两条船的人全看见了。雷诺的剑掉在地上，他跪下去捡那片瓷，捡了三次才捡起来。',
+          '雷诺看见是你，硬生生往回收，没有收住。“当”的一声，{?is.god:剑刃卷了起来，你的衣服裂到腰，整个肩膀都是白瓷，一道印子也没有|你肩膀上崩下来巴掌大一片白瓷，在跳板上转了两圈}。',
+          '两条船的人全看见了。雷诺的剑掉在地上，他跪下去捡{?is.god:剑|那片瓷}，捡了三次才捡起来。',
           { speaker: '光脚的水手', text: '你、你是碗做的？' },
           '收赌注的那个兵把帽子一扔，掉头就往船舱里跑：“快去报主管！瓷长到{ta}肩膀上了！”',
           { speaker: '雷诺', text: '一刻钟，玛丽安的人就到。第三剑，快！' },
@@ -995,7 +1000,7 @@ export const SCENES = {
             '你手上全是他的血。引水师阿蒂拉在船边等你，手里已经解开了缆绳，看了一眼，没有问是谁的。',
             { speaker: '阿蒂拉', text: '{?flag.a1_rose_route:你说的岛，路摸清了|公司关人的岛，找到了}。三百个人。后天夜里有雾。' },
           ],
-          effects: ['flag a1_parried'],
+          effects: ['flag a1_parried', 'flag a1_lorent_stabbed'],
           goto: 'a1_15',
         },
         fail: {
@@ -1026,7 +1031,7 @@ export const SCENES = {
             { speaker: '你', text: '你没看见瓷，这六十金冠就没有人数过。' },
             '他想了想，爬起来，冲甲板上喊：“三剑打完了！{ta}还站着！给钱给钱！”两排兵扔了枪，全扑过来抢帽子。',
             '雷诺一点一点放下了剑。他当着全船人咳了一声：“{ta}赢了。六个，全放。”',
-            '他扯下披风，盖住你肩膀上那块白茬。那片瓷他没有还你，揣进了自己怀里。',
+            '{?is.god:他扯下披风，盖住你露在外面的肩膀。|他扯下披风，盖住你肩膀上那块白茬。那片瓷他没有还你，揣进了自己怀里。}',
             { speaker: '阿蒂拉', text: '上船。{?flag.a1_rose_route:你说的岛，路摸清了|公司关人的岛，找到了}。三百个人。后天夜里有雾。' },
           ],
           effects: ['rep seafarers +1'],
@@ -1054,6 +1059,7 @@ export const SCENES = {
           mods: [{ if: 'flag.daya_told', n: 2, why: '这个名字你对他娘说过，再说一次不难' }],
         },
         ok: {
+          effects: ['flag a1_santo_shouted'],
           text: [
             { speaker: '你', text: '桑陀！你想死，先去跟他娘说！' },
             '他的剑停在半空，脸一下子白了。',
@@ -1122,14 +1128,14 @@ export const SCENES = {
       { if: '!flag.a1_15_x && origin == \'estuary\'', text: '墙上刻满了一排一排的短横，你一眼就认了出来。那是桨数，槃陀教你划船的时候就这么记。' },
       { if: '!flag.a1_15_x && flag.safe_ship && !flag.a1_rose_route', text: '芦苇荡里跟你抢过人的女船长还记着在她船上丢掉的人，亲自把你们送到了背风的一面，哨兵看不见。' },
       { if: '!flag.a1_15_x', speaker: '你', text: '都起来，船在下面。' },
-      { if: '!flag.a1_15_x && origin == \'company\'', text: '最里面走出来一个女人，手腕上写着二〇九。她瘦得只剩一双眼睛，你差点没有认出来。是伊薇特，你姐姐。' },
+      { if: '!flag.a1_15_x && origin == \'company\'', text: '最里面走出来一个女人，手腕上写着二〇九。她比那天夜里又瘦了一圈。是伊薇特，你姐姐。' },
       { if: '!flag.a1_15_x && origin != \'company\'', text: '最里面走出来一个女人，手腕上写着二〇九。三百个人都看着她，等她拿主意。' },
       { if: '!flag.a1_15_x', speaker: '{?origin == \'company\':伊薇特|带头的女人}', text: '把手放下。你带走一个，他们明天上街补一个。要走，三百个一起走。' },
-      { if: '!flag.a1_15_x', speaker: '你', text: '我的船坐不下三百个。' },
-      { if: '!flag.a1_15_x', speaker: '{?origin == \'company\':伊薇特|带头的女人}', text: '那你先回去造船。' },
+      { if: '!flag.a1_15_x', speaker: '你', text: '{?is.god:那我把这间屋子整个搬走。|我的船坐不下三百个。}' },
+      { if: '!flag.a1_15_x', speaker: '{?origin == \'company\':伊薇特|带头的女人}', text: '{?is.god:公司还在，明天就上街再抓三百个。你先去把公司弄垮，再来接我们。|那你先回去造船。}' },
       { if: '!flag.a1_15_x', text: '不说话的一一七坐在窗边，没有看你。她在看海上玫瑰誓言号的灯。{?flag.a1_left_girl:你走到她面前，她才把一只手朝你伸出来，五根手指张得很开，跟你在医院阁楼上丢下她那天一样。伸了一下，她自己收回去了。|}' },
       { if: '!flag.a1_15_x && flag.a1_barefoot', text: '门口那张床上坐着跳板上那个光脚的水手。床头刚写上日期，墨还没有干。你去拉他，他把脚缩了回去。' },
-      { if: '!flag.a1_15_x && flag.a1_barefoot', speaker: '光脚的水手', text: '我走了，他们就去抓我妹妹。快点造船，我怕痒，睡不惯这里的床。' },
+      { if: '!flag.a1_15_x && flag.a1_barefoot', speaker: '光脚的水手', text: '我走了，他们就去抓我妹妹。你快点来接我，我怕痒，睡不惯这里的床。' },
       { if: '!flag.a1_15_x && flag.a1_two_taken', text: '门口新添了两张床，坐着闻澜的两个水手，就是跳板上没有接住的那两个。床头的日期刚写上，墨还没有干。' },
       { if: '!flag.a1_15_x && flag.a1_two_taken', speaker: '闻澜的水手', text: '叫船长别来抢。少我们两个，他们上街再抓两个。造好了船，一起来接。' },
       { if: '!flag.a1_15_x && !flag.seven_saved', text: '有人从被子里伸出脑袋，冲你挤了挤眼睛，是九月七日。' },
@@ -1143,7 +1149,7 @@ export const SCENES = {
       { if: 'flag.a1_15_x', text: '整间屋子只有一张空床。你钻进三月三日那张床，把被子拉到了下巴。' },
       { if: 'flag.a1_15_x', text: '守夜的军士提着灯，一张床一张床照过来，照到你，停住了。他伸手摸了摸你的脸，又看了看牌子。' },
       { if: 'flag.a1_15_x', speaker: '守夜的军士', text: '三月三日的货，提前到了？怎么也没有人跟我说一声。' },
-      { if: 'flag.a1_15_x', text: '他替你把被角掖好，出去叫人补屋顶了。你躺在那里，后脑勺让一样东西硌得生疼。枕头下面压着一张尺寸单，量的是棺材。长多少，宽多少，肩膀那里多留一指，写得很仔细。' },
+      { if: 'flag.a1_15_x', text: '他替你把被角掖好，出去叫人补屋顶了。你躺在那里，后脑勺下面硌着一样东西。枕头底下压着一张尺寸单，量的是棺材。长多少，宽多少，肩膀那里多留一指，写得很仔细。' },
       { if: 'flag.a1_15_x', speaker: '{?origin == \'company\':伊薇特|带头的女人}', text: '单子拿上。补屋顶的人马上就到，你只来得及做一件事，做完就跑！' },
     ],
     choices: [
@@ -1155,7 +1161,7 @@ export const SCENES = {
         result: [
           { speaker: '你', text: '姐，跟我走。我来接你了。' },
           { speaker: '伊薇特', text: '你钉了多少口？' },
-          '你张着嘴，答不上来。',
+          '你张着嘴，说不出口。',
           { speaker: '伊薇特', text: '先别说。等三百个人都出去了，你当着大家告诉我。' },
           { if: 'flag.p_nailed_yvette', speaker: '伊薇特', text: '你钉我那口，十四锤。我数着的。' },
           '她说话还是那么轻，一边说，一边替你把领子上的扣子扣好了。',
@@ -1214,14 +1220,14 @@ export const SCENES = {
             { text: '每人每年药费，二十。', cls: 'letter' },
             '叫一个人整夜睡不着，怕上五年，一年花二十金冠。你把那张账撕下来揣进怀里，从窗口翻了出去。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['rep company -1', 'flag a1_maya_face'],
+          effects: ['rep company -1', 'flag a1_maya_face', 'flag a1_drug_bill'],
           goto: 'a1_16',
         },
         fail: {
@@ -1230,14 +1236,14 @@ export const SCENES = {
             '墙上贴着一张账，你跑的时候还是看见了：每人每年药费，二十。',
             '你撞破窗户跳出去，背上碎了两颗弹丸。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['damage 1d6', 'rep company -1', 'flag a1_maya_face'],
+          effects: ['damage 1d6', 'rep company -1', 'flag a1_maya_face', 'flag a1_drug_bill'],
           goto: 'a1_16',
         },
       },
@@ -1250,14 +1256,14 @@ export const SCENES = {
             '你刚拔下第一块，床上的人就看懂了。三百双手一起动，牌子一张床传一张床，一点声音也没有。一个老头得意地给自己换了个八月。',
             '第二天公司的人对着一屋子乱牌子，谁也说不出该拉哪一个，沉人的船停了三天。那是后来的事。这天夜里，你翻出窗口就往水边跑。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['world saved +1', 'flag a1_maya_face'],
+          effects: ['world saved +1', 'flag a1_maya_face', 'flag a1_tags_mixed'],
           goto: 'a1_16',
         },
         fail: {
@@ -1266,14 +1272,14 @@ export const SCENES = {
             '三百个人一起咳嗽，咳得房顶直掉灰。哨兵还是朝窗口开了一枪，弹丸在你肩膀上碎了。你趴在地上，把牌子胡乱插完了。',
             '后来公司的人对了一整天也没对上，沉人的船停了三天。这天夜里，你捂着肩膀翻出窗口，往水边跑。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['damage 1d6', 'world saved +1', 'flag a1_maya_face'],
+          effects: ['damage 1d6', 'world saved +1', 'flag a1_maya_face', 'flag a1_tags_mixed'],
           goto: 'a1_16',
         },
       },
@@ -1287,14 +1293,14 @@ export const SCENES = {
             '船沉得很斯文，连缆绳都没有断。栈桥上的哨兵打了个哈欠，再低头，船没了。',
             '往后半个月，公司运不进来一个人，也拉不出去一个人。你爬上沙滩，往自己的船跑。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['world saved +1', 'flag a1_maya_face'],
+          effects: ['world saved +1', 'flag a1_maya_face', 'flag a1_barge_sunk'],
           goto: 'a1_16',
         },
         fail: {
@@ -1303,21 +1309,21 @@ export const SCENES = {
             '你往深水里扎，铅弹噗噗打进水里，有一颗打在你腿上，碎了。你回头看，那条船歪着脖子，还是慢慢沉了下去。',
             '往后半个月，公司运不进来一个人，也拉不出去一个人。你拖着一条腿，往自己的船跑。',
             '水边站着一个提刀的女人，是公司那个戴面罩的副将。今晚她没有戴面罩。',
-            '灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+            '{?flag.a1_mask_off:你在跳板上见过这张脸。眉毛，眼睛，抿嘴的样子，今天看还是跟阿蒂拉一模一样。|灯光照在她脸上。眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。}',
             { speaker: '没戴面罩的副将', text: '我只管岛上。下了水，你归别人管。' },
             '阿蒂拉背对着岛，一篙把船撑了出去。他什么也没有看见。',
             '你在船上摊开那张尺寸单，对着自己量。身高，肩宽，鞋长。',
             { text: '一分不差。', cls: 'blow' },
             '三月三日那张床，是给你铺的。可是风历上印着，那天是晴天。晴天不用起风，也就不用死人。那他们要你干什么？',
           ],
-          effects: ['damage 1d6', 'world saved +1', 'flag a1_maya_face'],
+          effects: ['damage 1d6', 'world saved +1', 'flag a1_maya_face', 'flag a1_barge_sunk'],
           goto: 'a1_16',
         },
       },
       {
         text: '在三百个人面前讲一个笑话',
         if: 'flag.a1_15_x',
-        effects: ['flag a1_maya_face'],
+        effects: ['flag a1_maya_face', 'flag a1_300_laughed'],
         combat: {
           title: '守夜的兵',
           intro: [
@@ -1359,7 +1365,7 @@ export const SCENES = {
             ],
             text: [
               '你撞出门去，跟一个提着刀的女人撞了个脸对脸。是公司那个戴面罩的副将，今晚她没有戴面罩。',
-              '眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
+              '{?flag.a1_mask_off:你在跳板上见过这张脸。|}眉毛，眼睛，抿嘴的样子，跟阿蒂拉一模一样。',
               { if: 'flag.a1_15_paid', speaker: '没戴面罩的副将', text: '你在屋顶上拉过我一把。十个数。跑。跑完两清。' },
               { if: 'flag.a1_15_paid', text: '她把刀插回鞘里，真的数了，数得很慢。数到七，你已经下了水。' },
               { if: '!flag.a1_15_paid', text: '她追到水边停下，刀尖上没有血。' },
@@ -1551,7 +1557,7 @@ export const SCENES = {
           ],
         },
         fail: {
-          effects: ['var a1_16_n +1', 'damage 1d6', 'approval wenlan +1'],
+          effects: ['var a1_16_n +1', 'damage 1d6', 'approval wenlan +1', 'flag a1_grinder_lost'],
           text: [
             '匕首断了，“当”的一声。灯一下子照了过来，枪跟着就响，一颗弹丸打在你肩膀上。',
             '盖子只开了一道缝，缝里是街口磨剪刀的那个老头。他看看灯，又看看你们，伸手抓住盖子，自己往回拉。',
@@ -1568,7 +1574,7 @@ export const SCENES = {
         text: '捂住闻澜的嘴，把她拖回小船，撑走',
         if: 'var.a1_16_n == 1 && flag.a1_16_rat',
         once: true,
-        effects: ['var a1_16_n +1', 'approval wenlan -1'],
+        effects: ['var a1_16_n +1', 'approval wenlan -1', 'flag a1_grinder_lost'],
         result: [
           '你从后面捂住她的嘴，一脚把船蹬开。她咬你的手，往死里咬，你没有松。',
           '灯照在水面上，离船尾只差一尺。哨兵打了个哈欠，把灯转走了。',
@@ -1621,7 +1627,7 @@ export const SCENES = {
         text: '摇摇头，一声不出，把船撑过去',
         if: 'var.a1_16_n == 1 && !flag.a1_16_rat',
         once: true,
-        effects: ['var a1_16_n +1', 'flag a1_lock_lesson', 'item +copper_coupler'],
+        effects: ['var a1_16_n +1', 'flag a1_lock_lesson', 'item +copper_coupler', 'flag a1_grinder_lost'],
         result: [
           '多林看着你，没有骂人。船过了桥，过了岗哨，他一个字也没有说。',
           '笃，笃。后面就听不见了。你不用数，也清楚三百下到了。',
@@ -1865,7 +1871,7 @@ export const SCENES = {
         text: '把钥匙按进他的蛋糕里（救自己，害他）',
         if: 'flag.a1_17_key && !flag.a1_clerk_saved',
         goto: 'a1_18',
-        effects: ['item +s1750_calendar_key', 'flag a1_key_clean'],
+        effects: ['item +s1750_calendar_key', 'flag a1_key_clean', 'flag a1_clerk_sent'],
         result: [
           { speaker: '你', text: '恭喜啊。' },
           '你拍拍小抄写员的手，拇指一按，钥匙陷进了奶油里。陆战兵翻了你的袖子、靴子、头发，什么也没有。',
@@ -1882,7 +1888,7 @@ export const SCENES = {
         text: '把钥匙按进她端着的蛋糕里（救自己，害她）',
         if: 'flag.a1_17_key && flag.a1_clerk_saved',
         goto: 'a1_18',
-        effects: ['item +s1750_calendar_key', 'flag a1_key_clean'],
+        effects: ['item +s1750_calendar_key', 'flag a1_key_clean', 'flag a1_woman_clerk'],
         result: [
           '你假装被人挤了一下，扶住她的盘子，拇指一按，钥匙陷进了奶油里。陆战兵翻了你的袖子、靴子、头发，什么也没有。',
           '轮到女抄写员，她把裙子口袋全翻了出来，给他们看。谁也没有想起来看蛋糕。',
@@ -2246,7 +2252,7 @@ export const SCENES = {
         if: 'flag.a1_19_x',
         goto: 'a1_20',
         result: [
-          '铁柜门烫掉你一层皮。里面的纸只剩最后一张还没有着火。你撕下来，踹开天窗，先把多林推上屋顶，自己再爬上去。',
+          '{?is.god:铁柜门烧得通红，你空着手就把它扯了下来。|铁柜门烫掉你一层皮。}里面的纸只剩最后一张还没有着火。你撕下来，踹开天窗，先把多林推上屋顶，自己再爬上去。',
           '满城的鞭炮正响，十万人在下面过年。多林的眼睛让烟熏得睁不开，{?flag.a1_dorin_leg:抱着断腿坐在瓦上，拿后背对着你|催你念}。你借着火光念出声。',
           { text: '三月三日，巨港城，大风。人瓶，{pc}。', cls: 'letter' },
           '念到最后，你的舌头停了一下。雷诺没有骗你，那是你自己的名字，墨还没有干。他不肯告诉你的，是前面两个字：大风。',
@@ -2259,7 +2265,7 @@ export const SCENES = {
           '满城的婚事都订在那一天。十万个人会穿着喜服站在街上，等着公司拿你去砸他们。',
           { if: "origin == 'company'", text: '你认得这一栏。往年填在这里的字是雷诺的，横平竖直，像钉子。今年这个名字，不是他的字。' },
           { if: "origin == 'estuary'", text: '这座城骂了你十三年，骂你是灭灯人的种。三月三日，它要跟你一起没了。你一直以为自己会高兴。你的手抖得拿不住纸。' },
-          { if: "origin == 'tea'", text: '三年前也有人这样挑中了你哥哥，第二天他的吊床就空了。你一直想问他，那天夜里怕不怕。现在不用问了，你怕得牙齿直响。' },
+          { if: "origin == 'tea'", text: '三年前也有人这样挑中了你哥哥，第二天他的吊床就空了。你一直想问他，那天夜里怕不怕。{?is.god:你不怕他们的棺材。你怕的是街上那十万人，你的牙齿一样直响。|现在不用问了，你怕得牙齿直响。}' },
           { if: 'is.god', text: '你念完，全城的风都停了一停，等你发话。你没有理它。你在看那是谁的字。' },
           '阿蒂拉蹲在隔壁屋檐上接应，他也听见了。火光照着他的脸，那张脸一动不动。',
           { speaker: '阿蒂拉', text: '哪一天？再念一遍。' },
@@ -2289,6 +2295,9 @@ export const SCENES = {
       { if: '!flag.a1_warned && !flag.a1_clerk_saved && !flag.a1_17_silent', text: '吃过这种蛋糕的人，一个也没有回来过。今天升职的是谁？' },
       { text: '是你。', cls: 'blow' },
       { if: 'flag.a1_clerk_saved', text: '你从舞会上扛回来的小抄写员一直躲在楼下的煤堆里。他爬出来，看见卡片就喊：“她前天也是这么跟我说的！一个字都没改！”' },
+      { if: 'flag.a1_newyear_word && !flag.daya_told', text: '达耶大娘手里捏着那截炭条。楼下墙上的炭道，今天画完了最后一道，你还欠她一句准话。' },
+      '离三月三日还有六十二天。公司要在那天把你活着沉海，掀起大风，砸平巨港城，还印了假风历，骗十万人穿着喜服站到街上去。{?origin == \'company\':伊薇特|{?origin == \'estuary\':槃陀|阿沛}}还在岛上那间屋里。',
+      '有三件事你还不清楚。公司为什么连自己的城都要砸？1699 年到底刮没刮过那场台风？雷诺替公司抓了一辈子人，为什么偏要救你？',
       '楼梯上响起了皮靴声。达耶大娘端起一锅滚粥，堵在楼梯口。',
       { speaker: '达耶大娘', text: '{ta}还没吃饭！谁也不许上来！' },
       '门撑不过一百个数。就在这时候，三个人从三个方向冲了进来。',
@@ -2332,7 +2341,7 @@ export const SCENES = {
         goto: 'a2c_01',
         effects: ['flag rt_c', 'flag rt_paid', 'flag page_burnt', 'rep dockworkers -2', 'rep seafarers -1', 'damage 1d6'],
         result: [
-          '辛陀把长枪横在你和雷诺中间。你伸手去拨，枪尖划开了你的手掌。',
+          '辛陀把长枪横在你和雷诺中间。你伸手去拨，枪尖{?is.god:在你手心里“叮”地崩断了|划开了你的手掌}。',
           { speaker: '辛陀', text: '娃！' },
           '他自己先吓了一跳，把枪缩了回去，没有再拦。你把纸塞进了雷诺手里。',
           '他看都没看，把那张纸凑到灯上点着了。',
@@ -2369,7 +2378,7 @@ export const SCENES = {
         effects: ['flag rt_s', 'flag rt_paid', 'flag page_read', 'rep company -3', 'damage 1d8'],
         result: [
           '你往天窗爬，雷诺的剑横了过来。你没有躲，拿肩膀撞了上去。',
-          '他的剑收不住，扎进你的肩膀，“咔”的一声，掉下来一片白瓷。他的脸比那片瓷还白，剑当啷一声扔在了地上。',
+          '他的剑收不住，扎{?is.god:在你的肩膀上，“当”的一声，断成了两截。他的脸比你的瓷还白，半截剑当啷一声扔在了地上|进你的肩膀，“咔”的一声，掉下来一片白瓷。他的脸比那片瓷还白，剑当啷一声扔在了地上}。',
           { speaker: '雷诺', text: '我没有……孩子，我没有想……' },
           '门塌了。六支枪一齐举起来，对准了天窗。雷诺转过身，张开胳膊，挡在枪口前面。',
           { speaker: '雷诺', text: '谁也不许朝{ta}开枪！' },

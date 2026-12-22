@@ -27,8 +27,8 @@ const RW_P = ['flag p_seals', 'flag p_orcs', 'flag p_names'];
 const RW_V = ['flag v_pig', 'flag v_coal30', 'flag v_witness', 'flag v_taught', give('gao_glove'), 'companion +raghu', ...LIUHENG];
 
 export const META = {
+  rev: 4,
   id: 's1447',
-  rev: 1,
   era: 1447,
   title: '盟主',
   coin: '钱',

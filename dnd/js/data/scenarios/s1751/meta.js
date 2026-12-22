@@ -1131,7 +1131,7 @@ export const META = {
     noriko_stripped: '她当不当元帅，全军投票',
     noriko_wall: '她去松莉床前跪一夜，再回来带兵',
     a1_addresses: '从档房抄到那九个人的住址',
-    a1_owes_favor: '第二把赌输了，欠柳七娘一件事',
+    a1_owes_favor: '不赌眼睛，拿欠柳七娘一件事换了通行牌',
     a1_let_go: '放走了最后一个刺客',
     a1_river_map: '从档房带走了旧河道图',
     art9_half: '从和约上抢到半枚龙令大营的官印',
@@ -1158,7 +1158,7 @@ export const META = {
     stele_copied: '抄下了石碑上的真名',
     vice_warden: '接了巡庙副使的印',
     widow_saved: '救下了寡妇，没有让人烧她',
-    won_dice: '赌赢了柳七娘'
+    won_dice: '当场拆穿柳七娘出千，赢了通行牌'
   },
   endings: {
     twelve_years: { title: '十二年', subtitle: '天楼被围十二年，你一个人提着灯走出城去', text: [

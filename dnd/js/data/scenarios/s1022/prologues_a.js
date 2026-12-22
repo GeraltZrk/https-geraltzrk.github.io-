@@ -1085,7 +1085,7 @@ export const SCENES = {
               name: '放马',
               desc: '解开黑马的缰绳，让它撞过去',
               check: { skill: 'animal', dc: 11 },
-              success: { text: '缰绳一松，黑马像块石头一样撞了过去，把人连着半扇门板一起撞飞。', dmgAll: '2d6', type: 'bludgeoning' },
+              success: { text: '缰绳一松，黑马像块石头似的撞了过去，把人连着半扇门板一起撞飞。', dmgAll: '2d6', type: 'bludgeoning' },
               fail: { text: '缰绳缠在你手腕上，它往前一冲，把你也拖出去两步。', selfDmg: '1d4' },
             },
           ],

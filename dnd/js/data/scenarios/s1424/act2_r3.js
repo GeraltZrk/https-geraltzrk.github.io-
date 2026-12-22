@@ -281,7 +281,7 @@ export const SCENES = {
 
       { if: "flag.x_a2l_03_room && origin == 'march'", text: '靠门的那间牢里走出来一个人，左脚有点跛。是哨长托马尔。他把你养大，也是他按着你的肩膀，叫人在你背上刻的字。' },
       { if: "flag.x_a2l_03_room && origin == 'march' && flag.tomar_bit", text: '他举起一只手给你看。你的牙印还在上面，结了一圈黑痂。' },
-      { if: "flag.x_a2l_03_room && origin == 'march' && !flag.origin_clue && !flag.origin_night", speaker: '你', text: '你没死？' },
+      { if: "flag.x_a2l_03_room && origin == 'march' && !flag.origin_clue && !flag.origin_night", speaker: '你', text: '你怎么关在这里？' },
       { if: "flag.x_a2l_03_room && origin == 'march' && flag.origin_clue", speaker: '你', text: '四十三座坟，第四十四个坑是空的。我就知道你还活着。' },
       { if: "flag.x_a2l_03_room && origin == 'march'", speaker: '托马尔', text: '我来自首。我说灰岩哨的烽火是我拿水浇灭的，他们当我是疯子，关了起来。没有人信。' },
       { if: "flag.x_a2l_03_room && origin == 'march' && flag.origin_night", text: '上一次见他，他站在黑地里问你，那天早上的粥糖放多了，你尝出来没有。你现在答他：“尝出来了。太甜。”他的下巴抖了一下。' },

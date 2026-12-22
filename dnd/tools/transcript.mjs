@@ -1,9 +1,10 @@
 // Write down one whole playthrough exactly as a player reads it: every paragraph, the options on screen, what was picked,
 // the dice, the story lines inside fights, the ending and the after-story cards. For proofreading in playing order.
 //
-//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god] [--start=<n>] [--tries=4000] [--out=file]
+//   node tools/transcript.mjs <scenarioId> [--ending=<id>] [--origin=<id>] [--god [--early]] [--start=<n>] [--tries=4000] [--out=file]
 //
 // It plays with random picks (never an option that says the story ends here) until a run reaches the wanted ending.
+// A god plays all acts; with --early he takes the first option that leads straight to the closing chapter.
 import fs from 'node:fs';
 import { DB, mergeScenarioData } from '../js/data/index.js';
 import { resolveScenarios } from './lib-scenarios.mjs';
@@ -13,12 +14,14 @@ import { playOnce } from './lib-play.mjs';
 const args = process.argv.slice(2);
 const scId = args.find((a) => !a.startsWith('--'));
 const opt = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const wanted = opt('ending', null), asGod = args.includes('--god');
+const wanted = opt('ending', null), asGod = args.includes('--god'), early = args.includes('--early');
 const TRIES = +opt('tries', 4000), START = +opt('start', 0);
 
 /** Look at everything new first, never walk out of the story, leave a hub after a few looks. */
 function pick(open, st, def, rnd) {
-  const stay = open.filter((c) => !/故事到此结束|故事就此结束/.test(c.text));
+  const jump = open.filter((c) => c.skips);
+  if (early && jump.length) return jump[Math.floor(rnd() * jump.length)];
+  const stay = open.filter((c) => !c.skips && !/故事到此结束|故事就此结束/.test(c.text));
   const pool = stay.length ? stay : open;
   const fresh = pool.filter((c) => !c.seen);
   const from = fresh.length ? fresh : pool;
@@ -39,7 +42,8 @@ function writer() {
       const again = last === v.id; last = v.id;
       out.push('', `【${v.title || ''}】${again ? '（回到这一场）' : ''} ${v.location || ''}　${v.date || ''}　〔${v.id}〕`);
       say(v.paragraphs);
-      const texts = (v.choices || []).map((c) => c.text + (c.disabled ? `（选不了：${c.disabled}）` : ''));
+      if (v.notes && v.notes.length) out.push(`　（页面提示：${v.notes.map((n) => (typeof n === 'string' ? n : n.text || '')).filter(Boolean).join('，')}）`);
+      const texts = (v.choices || []).map((c) => c.text + (c.skips ? '（直接进入终章，中间几幕不再发生）' : '') + (c.disabled ? `（选不了：${c.disabled}）` : ''));
       if (texts.length) out.push(`　可选：${texts.map((t, i) => `${i + 1}. ${t}`).join('　')}`);
     }
     if (kind === 'pick') out.push(`▶ 选了：${x.text}`);

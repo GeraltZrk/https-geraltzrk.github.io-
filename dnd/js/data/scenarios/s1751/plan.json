@@ -494,6 +494,10 @@
   "rewrite_r3.js": 10
  },
  "flags": [
+  "r_saved_guns",
+  "r_saved_cooks",
+  "r_saved_kids",
+  "t_lost_day",
   "crossed",
   "fin_away",
   "fin_gd_k",

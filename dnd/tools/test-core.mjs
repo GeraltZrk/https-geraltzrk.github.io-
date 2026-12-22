@@ -361,4 +361,16 @@ assert.equal(reborn.level, 1); assert.equal(reborn.name, '梅拉'); assert.deepE
   const bad = validateScenario({ ...sc, recap: { nowhere: '没有这一场。', r1: '{没有}' } }, db);
   assert.ok(bad.errors.some((x) => /recap nowhere: no such scene/.test(x)) && bad.errors.some((x) => /recap r1: unknown token/.test(x)) && bad.warnings.some((x) => /recap: 3 scene\(s\) without a line/.test(x)), `${bad.errors} ${bad.warnings}`);
 }
+// --- a god's early way out is announced
+{
+  const go = (text, goto) => ({ text, goto });
+  const sc = { ...scenario, scenes: {
+    a1_09: { id: 'a1_09', text: ['一'], choices: [go('现在就了结', 'gd_k_01'), go('往下走', 'a3k_01')] },
+    a3k_01: { id: 'a3k_01', text: ['二'], choices: [go('了结', 'gd_k_01')] },
+    gd_k_01: { id: 'gd_k_01', text: ['三'], choices: [go('走', 'gd_k_01')] } } };
+  const e = new Engine(db, sc, newGame(db, scenario, { originId: 'lorent', character: wz }));
+  e.enter('a1_09'); assert.deepEqual(e.view().choices.map((c) => !!c.skips), [true, false], 'only the option that jumps to the end says so');
+  e.enter('a3k_01'); assert.deepEqual(e.view().choices.map((c) => !!c.skips), [false], 'late in the story there is nothing left to skip');
+  e.enter('gd_k_01'); assert.deepEqual(e.view().choices.map((c) => !!c.skips), [false]);
+}
 console.log('ALL CORE TESTS PASSED');

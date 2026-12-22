@@ -233,7 +233,7 @@ export const SCENES = {
           ...WALK_AWAY,
           ...FORTY,
         ], goto: 'a2b_03' } },
-      { text: '当众喊破：我挨鞭子那四年，他早知道棺材是假的！', goto: 'a2b_03', effects: ['rep commons +1'], result: [
+      { text: '当众喊破：我守棺材那四年，他早知道棺材是假的！', goto: 'a2b_03', effects: ['rep commons +1'], result: [
         '他当场就认了：“是。{ta}挨的每一鞭，我都坐在上面看着。我没敢说。”他撩起袍子跪下去，朝三千人磕了一个响头，又转过来，朝你磕了一个。',
         '桥上哭成一片，都说没见过这样认错的皇帝。你揭了他最大的短，揭完，人散得更快了。',
         ...WALK_AWAY,
@@ -380,7 +380,7 @@ export const SCENES = {
   a2b_04: {
     id: 'a2b_04', title: '第七个刺客', art: 'ev_castellos_is_dead',
     loc: '巨港城 · 三十六坊', date: '1133年6月3日',
-    first: ['quest q_b stage 2', 'codex yanxin', 'xp 150', 'world days =1662'],
+    first: ['quest q_b stage 2', 'codex yanxin', 'xp 150', 'world days =1662', { if: 'flag.suti_deposit', then: ['gold -20'] }],
     text: [
       '老刽子手端着面碗，拿筷子一指：“第七个刺客？那不就是他吗。”',
       { text: '余 1662 日。', cls: 'aside' },
@@ -398,6 +398,9 @@ export const SCENES = {
       { if: 'flag.suti_truth', text: '她没有看你，话是对你说的：“你告诉过我杀错了人。你没告诉我，该杀的那个，天天在我家吃饭。”' },
       { if: '!flag.suti_truth && flag.suti_lied', text: '她先给了你一耳光：“你哄过我，说他一点没疼。你还瞒了我什么？”' },
       { if: '!flag.suti_truth && !flag.suti_lied', text: '她看了你一眼，就全懂了：“你早就清楚。”你没法说不是。' },
+      { if: 'flag.suti_deposit', text: '她朝你伸出手：“二十两定钱，还我。你收了三年，一个字也没跟我说。”你把银子放在了桌上。' },
+      { if: 'flag.suti_promised', text: '“你说查清楚了，亲口告诉我，叫我先扎你。”剪刀尖朝你点了点，又转了回去。' },
+      { if: 'flag.suti_doubts', text: '“那天在后院，我要问他一句话，是你不让我问。”她说。' },
       { if: "origin == 'court'", text: '你答应过她，把她儿子带回来。今天带到她面前的，是她儿子替死的那个人。' },
       { if: 'flag.jiayan_alive', text: '伽延其实还活着，在下游放羊。可是凤凰旗一天不倒，他就一天是死人，回不了家。她握剪刀的手，是真的在恨。' },
       '朱林不解扣子了。他把筷子放下，站直了，脖子就露在她的剪刀前面。',
@@ -934,6 +937,9 @@ export const SCENES = {
       { speaker: '贾赫', text: '你弟弟叫什么来着？' },
       '迈拉抓起信筒砸在他脚下。他弯腰捡起来，吹了吹灰。',
       '独眼的船工队长拔出刀站了起来，另外两个队长也站了起来。你等着他们动手。他们绕过桌子，走到贾赫身后，跪下了。',
+      { speaker: '你', text: '你那张死人名单，最后一个为什么是我？' },
+      { speaker: '贾赫', text: '你弟弟替我死了，你早晚要来找我算账。我就先写上了。' },
+      { if: 'item.s1127_seal > 0', speaker: '贾赫', text: '棺材里那方玉玺，你留着玩吧。有人肯跪，萝卜刻的章也管用。' },
       { if: 'is.god', text: '贾赫上下打量着你，高兴得搓手：“我给一个神倒了四年洗脚水，{ta}一次都没看出来。这个能吹一辈子。”' },
       '他戴上那顶破毡帽，要走了。你只来得及做一件事。',
     ],

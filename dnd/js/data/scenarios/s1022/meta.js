@@ -1,3181 +1,3075 @@
-// s1022 / meta.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1022《无冕之年》剧本总表：出身、路线、人物、任务、跳章、结局、后日谈、旗标说明。
 export const META = {
- "id": "s1022",
- "era": 1022,
- "title": "无冕之年",
- "coin": "金冠",
- "startDate": "1022年卡斯坦月1日",
- "intro": [
-  "灰元 1022 年，卡斯坦月一日。术士王死去一年多，交战各方终于签下《安本科斯特条约》。旧斗兽场的拱廊里，书记官守着登记册和一锅热蜡，等监誓人来领印。",
-  "你的差事，是去各国见证他们履行和约。在条约上签字的有五家：两家打赢，一家战败，一家不想入伙，还有一家夹在中间拿不定主意。你是其中哪一家派出的监誓人？",
-  "南方沼地里，每晚还有人推车出门。去时空车，回来总载着死人。仗已经打完了，这些遗体又是从哪里来的？"
- ],
- "tracks": [
-  {
-   "key": "unburied",
-   "name": "未葬亡者",
-   "desc": "数值越高，没能安葬的人越多。1040 年以前统计阵亡者，之后统计病故者。",
-   "start": 6,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "各归其墓",
-    "坟比人少",
-    "沟里有人",
-    "村村挂白",
-    "死人当家"
-   ]
+  rev: 4,
+  id: 's1022',
+  era: 1022,
+  title: '无冕之年',
+  coin: '金冠',
+  startDate: '1022年卡斯坦月1日',
+  intro: [
+    '五国和约的最后一条写着：谁毁约，就绞死监誓人。监誓人是你。印挂上脖子才三天，有人打着威克斯的旗，杀了二十三个达梅里亚使者。',
+    '1022年卡斯坦月4日，旧斗兽场，绞索收紧了。一个声音在你脑子里说：别踢腿，踢腿死得快。说话的是术士王。他一年多以前就死了，全坎诺都庆祝过。',
+    '他愿意帮你活命，教你的每一招都灵。你先得踢满一百下，落地，找出毁约的人。找不出来，四十天以后，绳子会套死一个八岁的孩子。',
+  ],
+  tracks: [
+    {
+      key: 'rope',
+      name: '绳痕',
+      desc: '看不见的绞索。每用一次印，脖子上多一圈。别让它满七圈。',
+      start: 0,
+      min: 0,
+      max: 7,
+      labels: ['脖子干净', '一圈', '两圈', '三圈', '四圈', '五圈', '六圈', '满了'],
+    },
+    { key: 'awake', name: '醒来的人', desc: '1015年以后一直没有醒的四万人，醒了多少。', start: 0, min: 0, max: 10, labels: ['没有人醒', '零星几个', '一村一村地醒', '半数回家', '都醒了'] },
+    { key: 'mantle', name: '帝位', desc: '试炼山上会不会再有一位皇帝。', start: 3, min: 0, max: 10, labels: ['山已封死', '没人敢提', '有人惦记', '群雄问山', '新皇在位'] },
+    { key: 'fear', name: '五国怕你', desc: '五位君主听见“监誓人”三个字是什么脸色。', start: 0, min: 0, max: 10, labels: ['没听说过', '当笑话讲', '绕着走', '不敢抬头', '听见名字就停手'] },
+    {
+      key: 'plague',
+      name: '坎雷克的名册',
+      desc: '灰袍先生的名册写了多少页。写谁的名字，谁死了就归他。',
+      start: 5,
+      min: 0,
+      max: 10,
+      hidden: true,
+      revealFlag: 'saw_canrec',
+      labels: ['烧干净了', '几页残纸', '写了半本', '快写满了', '坟开了'],
+    },
+  ],
+  reputations: [
+    { key: 'moon', name: '达梅里亚', desc: '国王马里昂和他宫里的人怎么看你。', start: 0 },
+    { key: 'rose', name: '洛伦特', desc: '太后伊奥瑞尔和她手下的人怎么看你。', start: 0 },
+    { key: 'escann', name: '东坎诺诸王', desc: '克拉丽蒙德，东边几位国王，还有蓝宝石之眼的骑士怎么看你。', start: 0 },
+    { key: 'dragon', name: '乌霜家', desc: '加雷克，黑卡斯塔诺的老兵，还有认皇帝的神殿怎么看你。', start: 0 },
+    { key: 'wex', name: '威克斯与大墓地', desc: '小公爵的人，还有福尔卡德手下的收殓人怎么看你。', start: 0 },
+    { key: 'elders', name: '伊贝瓦尔', desc: '亲王伊贝尼昂和船上的老人怎么看你。', start: 0 },
+    { key: 'wise', name: '贤者会', desc: '大法师加里昂、玛希尔达和他们的学生怎么看你。', start: 0 },
+  ],
+  origins: [
+    {
+      id: 'dameria',
+      name: '达梅里亚 · 国王的刀',
+      region: '达梅斯海德',
+      flag: 'A58',
+      nationName: '达梅里亚王国',
+      blurb: '国王婚宴上，你养父端着切肉刀朝新郎走过去，眼睛睁着，人没有醒。你扑倒了他，全场喊他是刺客。明天中午砍头，拿斧子的是他最好的朋友。国王马里昂从头到尾不敢看你的眼睛。',
+      tags: ['养父', '切肉刀', '国王不敢认'],
+      startScene: 'p_dameria_01',
+      start: { rep: { moon: 2, wise: 1, dragon: -1 }, world: {}, flags: [], items: { moon_badge: 1 }, gold: 40 },
+    },
+    {
+      id: 'lorent',
+      name: '洛伦特 · 替罪的马童',
+      region: '伦瑟诺',
+      flag: 'A01',
+      nationName: '洛伦特王国',
+      blurb: '两年前的比武会上，你给骑士递了一支枪，枪扎死了国王。你替人坐了两年牢，省饭给你的老马夫饿死在隔壁。今天太后亲手给你松绑，叫你从一排戴红手套的女人里，指出换枪头的是哪一个。她自己也站在里面。',
+      tags: ['弑君的罪', '两年牢', '她也在里面'],
+      startScene: 'p_lorent_01',
+      start: { rep: { rose: 2, moon: -1 }, world: {}, flags: [], items: { ioriel_letter: 1 }, gold: 50 },
+    },
+    {
+      id: 'ebonmarck',
+      name: '乌霜边区 · 倒酒的女仆',
+      region: '东坎诺',
+      flag: 'Z34',
+      nationName: '乌霜边区',
+      blurb: '夜宴上给太后倒酒的女仆，是你七年前亲手下葬的母亲。她手背上还有护着你时烫的疤。她不认得你。太后笑着叫她把热酒浇在你头上，她照做了。',
+      tags: ['母亲', '空坟', '一壶热酒'],
+      startScene: 'p_ebonmarck_01',
+      start: { rep: { dragon: 3, escann: -1, moon: -1, wex: -1 }, world: {}, flags: [], items: { legion_token: 1 }, gold: 15 },
+    },
+    {
+      id: 'ibevar',
+      name: '伊贝瓦尔 · 刮掉的名字',
+      region: '凄苦谷',
+      flag: 'A32',
+      nationName: '伊贝瓦尔精灵国',
+      blurb: '亲王说，三百个族人淹死了，你姐姐也在里面。你当着全族问了一句不该问的话，他拿刀把你的名字从船册上刮掉，从此谁也不许跟你说话。发遗物的船到了，姐姐那一包打开，里面是一块沾着石灰的石头。',
+      tags: ['姐姐', '三百人', '船册'],
+      startScene: 'p_ibevar_01',
+      start: { rep: { elders: 2, wise: 1, rose: -1 }, world: {}, flags: [], items: { ibenion_writ: 1 }, gold: 30 },
+    },
+    {
+      id: 'wex',
+      name: '威克斯 · 八年前的襁褓',
+      region: '边境地',
+      flag: 'A30',
+      nationName: '威克斯丘陵公国',
+      blurb: '八年前，一个洗衣女临死把刚出生的儿子塞给你，你抱着他跑了三十里路，放在公爵府门口，从此装作不认识。今天那孩子八岁，当了公爵，从你面前走过，靴带散了，你没敢蹲下去替他系。有人正要拿他顶一桩死罪。',
+      tags: ['小公爵', '洗衣女', '三十里路'],
+      startScene: 'p_wex_01',
+      start: { rep: { wex: 2, dragon: -2 }, world: {}, flags: [], items: { ledger_page: 1 }, gold: 25 },
+    },
+  ],
+  factions: [
+    {
+      id: 'sapphire',
+      name: '剑',
+      motto: '四万个人，一个不少，我要他们自己走回家！',
+      blurb: '仗打完了，还有四万个兵没有醒，叫他端盘子就端盘子，叫他挖矿就挖矿，家里人都以为他们死了。你要闯太后的矿山，抢太后的船，把他们一个一个带出来，送到家门口。谁拿他们当牲口使唤，你就去找谁算账，她戴着王冠也一样。',
+      tags: ['救人', '砸锁链', '跟太后翻脸'],
+      art: 'ev_adeanic_war',
+      start: { rep: { escann: 2, dragon: 1 }, world: {}, flags: ['f_sapphire'] },
+    },
+    {
+      id: 'rites',
+      name: '冠',
+      motto: '东坎诺要有皇帝！这个皇帝脖子上，谁也别想拴绳子！',
+      blurb: '皇位空了七年，五个国王今天抢一座城，明天抢一条河，死的都是送水的、赶车的。你要挑一个人，送他上试炼山，叫他当皇帝。山封着，坎诺最好的剑手守在石阶上，说谁想当皇帝她就杀谁。这个皇帝坐不坐得稳，看你。',
+      tags: ['立皇帝', '试炼山', '最好的剑手'],
+      art: 'ev_wex_precipice',
+      start: { rep: { wex: 1, moon: 1 }, world: {}, flags: ['f_rites'] },
+    },
+    {
+      id: 'staff',
+      name: '杖',
+      motto: '国王，跪下！',
+      blurb: '绞架旁边站着大法师加里昂。他翻了翻你的眼皮，说：神志清楚，可以绞。一句话定人死活，这本事你也要。拜他当老师，把他会的全学到手，叫五个国王替你挖沟，替你守门，在你面前不敢撒谎。学成那天，轮到你翻他的眼皮。',
+      tags: ['使唤国王', '大法师', '轮到你问诊'],
+      art: 'ev_magic_duel_animated',
+      start: { rep: { wise: 2, dragon: -1 }, world: {}, flags: ['f_staff'] },
+    },
+  ],
+  premades: [
+    {
+      id: 'pm_rianna',
+      name: '精灵码头的莉安娜',
+      gender: 'f',
+      race: 'half_elf',
+      cls: 'sorcerer',
+      background: 'urchin',
+      abil: { str: 8, dex: 15, con: 13, int: 10, wis: 12, cha: 17 },
+      profs: ['deception', 'insight', 'sleight', 'stealth'],
+      portrait: 'sun_elf_court_mage_f',
+      origins: ['dameria'],
+      tags: ['半精灵', '天生施法'],
+      blurb: '莉安娜一发脾气，汤锅就自己烧开。养父柯温从来不怕，端着锅说正好省柴。上个月，他端着切肉刀走向国王，被当成刺客抓了起来。',
+      bio: '她1004年生在精灵上岸时扎的营地里，亲生父母死得早，是老兵柯温把她养大的。1015年她十一岁，跟着柯温去沼泽堡给伤兵送水。如今她在达梅里亚王宫里当侍女，柯温在同一座宫里端盘子。宫廷法师一直想抽她一管血，柯温拿擀面杖把人赶了出去。',
+    },
+    {
+      id: 'pm_aucan',
+      name: '奥坎·海月',
+      gender: 'm',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'ranger',
+      background: 'soldier',
+      abil: { str: 12, dex: 17, con: 13, int: 9, wis: 14, cha: 10 },
+      profs: ['perception', 'stealth', 'survival', 'athletics', 'intimidation'],
+      portrait: 'sun_elf_commandant',
+      origins: ['dameria'],
+      tags: ['老兵', '长命'],
+      blurb: '奥坎一百四十二岁，看着像二十。老兵柯温不信，硬要认他当儿子，一认认了七年。这个爹因为一把切肉刀进了死牢。',
+      bio: '他本名阿多里安，880年生在海上，打仗丢了半只耳朵。1015年他在沼泽堡替伤兵营跑腿送水，老兵柯温看他瘦，把自己的饼掰了一半给他，从此逢人就说这是我儿子。打完仗两个人都进了达梅里亚王宫，一个端盘子，一个守夜门。',
+    },
+    {
+      id: 'pm_alain',
+      name: '大奥尔丁的阿兰',
+      gender: 'm',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'paladin',
+      background: 'squire',
+      abil: { str: 16, dex: 10, con: 14, int: 8, wis: 12, cha: 15 },
+      profs: ['persuasion', 'religion', 'athletics', 'animal'],
+      portrait: 'gen_human_knight_m',
+      origins: ['lorent'],
+      tags: ['平民', '骑士', '简单上手'],
+      blurb: '阿兰是养马人的儿子，比武会那天他给骑士递了一支枪，枪扎死了国王。他坐了两年牢，出来还是相信赢了要饶人。',
+      bio: '他今年十九岁，从小在洛伦特王家马厩里牵马，教他认马的是老马夫格里莫。1015年他十二岁，在沼泽堡给伤兵送水。1020年大捷比武会，他把枪递给克雷格的时候还擦了擦枪杆。后来在牢里，格里莫把自己的饭省给他，自己饿死了。',
+    },
+    {
+      id: 'pm_barila',
+      name: '巴丽拉·钢臂',
+      gender: 'f',
+      race: 'dwarf',
+      subrace: 'ruby_dwarf',
+      cls: 'artificer',
+      background: 'artisan',
+      abil: { str: 12, dex: 10, con: 16, int: 15, wis: 13, cha: 9 },
+      profs: ['arcana', 'history', 'sleight', 'investigation'],
+      portrait: 'dwarven_artist_f',
+      origins: ['lorent'],
+      tags: ['符文匠', '长命'],
+      blurb: '巴丽拉会刻符文，老爷们嫌土气，打发她去马厩修马镫。比武会那天，克雷格手里的枪是她递的。她替人坐了两年牢，在牢门上刻满了字。',
+      bio: '她是红宝石领的符文匠，今年一百三十一岁。1015年她替沼泽堡的伤兵营修水车，顺手送水。1020年她在比武会上管修枪递枪，国王死了，她第一个被抓。她说那个枪头不是她装上去的，两年里没有一个人听。老马夫格里莫听了，还把饭省给她。',
+    },
+    {
+      id: 'pm_hilde',
+      name: '希尔德·半牌',
+      gender: 'f',
+      race: 'human',
+      subrace: 'gerudian',
+      cls: 'fighter',
+      background: 'soldier',
+      abil: { str: 16, dex: 14, con: 15, int: 10, wis: 12, cha: 8 },
+      profs: ['perception', 'survival', 'athletics', 'intimidation'],
+      portrait: 'gen_human_knight_f',
+      origins: ['ebonmarck'],
+      tags: ['军团', '简单上手'],
+      blurb: '希尔德当过军团兵，随身的铁牌只剩半块。她和母亲在同一个军团，七年前母亲报了阵亡，坟是她自己填的。',
+      bio: '她今年三十四岁。沼泽堡那天皇帝喊放下兵器，她放下了，提起水桶给伤兵喂水，刚转过身，术士王的火烧过来，把她的铁牌熔成了两半。母亲那一队从此没有消息。她把一口空棺材埋在乌霜边区的山坡上，如今替加雷克国王守城门。',
+    },
+    {
+      id: 'pm_marcan',
+      name: '万神道的马尔坎修士',
+      gender: 'm',
+      race: 'human',
+      subrace: 'escanni',
+      cls: 'cleric',
+      background: 'acolyte',
+      abil: { str: 13, dex: 9, con: 13, int: 14, wis: 16, cha: 10 },
+      profs: ['history', 'persuasion', 'religion', 'insight'],
+      portrait: 'gen_human_mage_m',
+      origins: ['ebonmarck'],
+      tags: ['祭司', '失势'],
+      blurb: '马尔坎是神王卡斯特洛斯的祭司，仗打完以后主持过三百场葬礼。棺材抬起来太轻，他没有敢打开看。其中一口写着他母亲的名字。',
+      bio: '他今年三十五岁，从前在卡斯托纳斯的神殿里当差。1015年他在沼泽堡给伤兵送水，念祷词，念到嗓子出血。母亲在军团里做饭，报了阵亡，坟是他自己填的。和约以后神殿不要他了，只有乌霜边区还请他去主持葬礼。',
+    },
+    {
+      id: 'pm_galindel',
+      name: '加琳德尔·夜枝',
+      gender: 'f',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'wizard',
+      background: 'scholar',
+      abil: { str: 8, dex: 16, con: 12, int: 16, wis: 13, cha: 10 },
+      profs: ['insight', 'investigation', 'arcana', 'history'],
+      portrait: 'sun_elf_philosopher_f',
+      origins: ['ibevar'],
+      tags: ['法师', '长命'],
+      blurb: '加琳德尔替月火号守了一百年的排钟。亲王说妹妹淹死了，她敲丧钟的时候少敲了一下，因为她不信。',
+      bio: '她801年生在月火号上，比同船的菲莉娜拉大几十岁，两个人一直姐妹相称，按月份排，菲莉娜拉反倒算姐姐。1015年她在沼泽堡替伤兵营跑腿送水。上岸二十二年，她送走了三个人类朋友，手很稳。亲王报丧那天，她的手抖了。',
+    },
+    {
+      id: 'pm_wren',
+      name: '文达尔·金箭',
+      gender: 'm',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'rogue',
+      background: 'sailor',
+      abil: { str: 10, dex: 17, con: 12, int: 14, wis: 8, cha: 14 },
+      profs: ['stealth', 'sleight', 'acrobatics', 'persuasion', 'athletics', 'perception'],
+      portrait: 'sun_elf_spymaster',
+      origins: ['ibevar'],
+      tags: ['年少', '长命'],
+      blurb: '战友叫他“鹪鹩”，六十一岁，按精灵的年纪还是孩子。姐姐菲莉娜拉替他挨过骂，挡过酒瓶。亲王说她淹死了，他回了一句：她游得比你好。',
+      bio: '他生在海上，四十岁才上岸，那时候才第一次看见会结冰的河。1015年他偷跑去沼泽堡看打仗，被人抓去给伤兵送水。后来他在精灵码头混了几年，学了一口达梅里亚粗话。姐姐每个月来捞他一次，上个月没有来。',
+    },
+    {
+      id: 'pm_ottrac',
+      name: '威克斯人奥特拉克',
+      gender: 'm',
+      race: 'human',
+      subrace: 'alenic',
+      cls: 'barbarian',
+      background: 'miner',
+      abil: { str: 16, dex: 12, con: 15, int: 8, wis: 14, cha: 10 },
+      profs: ['intimidation', 'perception', 'athletics', 'nature'],
+      portrait: 'gen_human_rogue_m',
+      origins: ['wex'],
+      tags: ['简单上手'],
+      blurb: '奥特拉克上过试炼山，走到半山腰掉了头，被人笑到现在。没有人知道他八年前抱着一个孩子跑过三十里路，那次他没有掉头。',
+      bio: '他是丘陵矿上出来的大个子，今年三十三岁。1015年他在沼泽堡扛水桶，一次扛四只。1020年他靠比武挣到上山的资格，半路陪马里昂下了山，留在山上的人后来死了九个。威克斯的小公爵不认识他，他每次都站在人堆最后面看一眼。',
+    },
+    {
+      id: 'pm_primrose',
+      name: '普丽姆萝丝·花足',
+      gender: 'f',
+      race: 'halfling',
+      cls: 'cleric',
+      background: 'acolyte',
+      abil: { str: 8, dex: 14, con: 13, int: 10, wis: 15, cha: 15 },
+      profs: ['medicine', 'persuasion', 'religion', 'insight'],
+      portrait: 'gnome_theologian_f',
+      origins: ['wex'],
+      tags: ['收殓人'],
+      blurb: '普丽姆萝丝是收殓人，见了谁都先量肩宽。八年前她十六岁，洗衣女内尔死在她手边，把刚出生的儿子塞给了她。',
+      bio: '她是半身人，今年二十四岁，十二岁进大墓地跟福尔卡德学手艺。1015年她跟着师父去沼泽堡收殓，仗没打完，先给伤兵送水。内尔是她收殓的，束腰是她束的，账上写的是无人认领。孩子在哪里，她没有写。',
+    },
+  ],
+  races: ['human', 'elf', 'half_elf', 'dwarf', 'halfling', 'gnome', 'harpy'],
+  companions: {
+    liv: {
+      id: 'liv',
+      name: '卡斯坦“五十四世”',
+      gender: 'f',
+      race: 'harpy',
+      cls: 'barbarian',
+      abil: { str: 15, dex: 14, con: 14, int: 8, wis: 10, cha: 14 },
+      profs: ['performance', 'athletics', 'intimidation'],
+      equip: { weapon: 'greataxe', armor: 'hide', offhand: null, trinket: null },
+      portrait: 'harpy_commandant_f',
+      blurb: '鹰身女妖，乌翼兵团的队长，拿斧头在路口收过路费。她说自己是老皇帝的女儿，该当第五十四世。她跟着你，因为你欠她路费。她要天下人别再管她爹叫傻子。',
+    },
+    barry: {
+      id: 'barry',
+      name: '巴里·月华',
+      gender: 'm',
+      race: 'elf',
+      subrace: 'moon_elf',
+      cls: 'bard',
+      abil: { str: 8, dex: 12, con: 13, int: 13, wis: 14, cha: 15 },
+      profs: ['persuasion', 'insight', 'performance', 'history'],
+      equip: { weapon: 'rapier', armor: 'leather', offhand: null, trinket: null },
+      portrait: 'sun_elf_diplomat',
+      blurb: '月精灵，吟游诗人，一手带大了威克斯的小公爵戴伦。戴伦的绳子跟你的案子拴在一起，所以他也跟着你，背着一口锅。他有一件事瞒着你，每次想说，就往你碗里夹一筷子菜。',
+    },
+    vezina: {
+      id: 'vezina',
+      name: '薇齐娜·马尔尼德',
+      gender: 'f',
+      race: 'human',
+      subrace: 'escanni',
+      cls: 'wizard',
+      abil: { str: 9, dex: 14, con: 12, int: 15, wis: 15, cha: 10 },
+      profs: ['arcana', 'investigation', 'insight', 'history'],
+      equip: { weapon: 'quarterstaff', armor: null, offhand: null, trinket: null },
+      portrait: 'gen_human_mage_f',
+      blurb: '科尔巴里德来的女法师，每天晚上摸着你的脖子数绳痕。她想进渡鸦先知会的内圈，换一只看得见将来的眼睛。她数数从来不错，只有数你的时候会少报一圈。',
+    },
+    valeran: {
+      id: 'valeran',
+      name: '恩特本的瓦勒兰爵士',
+      gender: 'm',
+      race: 'human',
+      subrace: 'lorentish',
+      cls: 'fighter',
+      subclass: 'fighter_knight',
+      abil: { str: 16, dex: 13, con: 15, int: 8, wis: 10, cha: 13 },
+      profs: ['athletics', 'animal', 'history', 'insight'],
+      equip: { weapon: 'longsword', armor: 'chain_mail', offhand: 'shield', trinket: null },
+      portrait: 'gen_human_knight_m',
+      blurb: '恩特本的骑士，从不撒谎。他对着和约发过誓，要亲手绞死毁约的人，所以跟着你一起查。他每天早上擦靴子，因为靴子上总有泥，他不知道泥从哪里来。',
+    },
+  },
+  quests: {
+    witness: {
+      title: '四十天',
+      desc: '有人打着威克斯的旗杀了二十三个使者。查不出是谁派的，八岁的戴伦就要上绞架。',
+      stages: ['四十天以内找出派人杀使者的是谁。绳子在戴伦脖子上，一天比一天紧。', '那个声音说他是术士王，关在你的印里。先用他。去维斯沃尔找太后的账房，那里有一块说不了谎的地板。', '带队杀人的是瓦勒兰，他自己不知道。第四十天，当着五国说出是谁派的他。'],
+      doneText: '绳子离开了戴伦的脖子。你翻到和约背面，把上面写的念给了全场听。',
+    },
+    sleepers: {
+      title: '四万人',
+      desc: '沼泽堡一战以后没有醒的四万人，被五国分去做饭、挖矿、砌墙。把他们带回家。',
+      stages: [
+        '先去红宝石矿山，那里有四百个矿工，还有一个装睡的工头。',
+        '整句话是“放下兵器，回家去”，喊完他们就醒。老皇帝掐着你的嗓子不让你喊完。',
+        '四万人醒了。送他们过河，过桥，过那道墙，一直送到家门口。',
+        '明天和约满一年，五国要重新按手印。把老皇帝了结在今天。',
+        '你改了道。克拉丽蒙德说，路上碰见没醒的人，她替你捎一程。',
+      ],
+      doneText: '四万人都上了路，有的到了，有的还在走。谁也不用再替他们数数。',
+    },
+    mountain: {
+      title: '第五十四位',
+      desc: '送一个脖子上没有绳子的人上试炼山。',
+      stages: [
+        '找到老皇帝的尸首，解开山上的咒。加雷克和卡斯坦都想当皇帝，克拉丽蒙德在后面追。',
+        '老皇帝回到了自己的身子里，人人夸他仁厚。只有你知道打了三十七年仗的是他。',
+        '你从坟里爬了出来。他下一步要抢候选人的身子，叫他抢不成。',
+        '明天和约满一年。他带着一万老兵在山脚下，你和候选人在山上。',
+        '你改了道。山的事先放一放，加雷克说他等得起。',
+      ],
+      doneText: '那座山不再是他家的了。',
+    },
+    staff_school: {
+      title: '国王，跪下',
+      desc: '拜大法师加里昂当老师，学会他的本事，叫五个国王听你的。',
+      stages: [
+        '古塔开课了，六十个学生坐着看。答错一题，绞索紧一扣。',
+        '码头烧死了一百二十个人，因为你下令谁也不许走。查清楚那天夜里是谁引你下的令。',
+        '加里昂说你神志不清，你的话全部作废。从井里爬出去，找人给你翻案。',
+        '你的话又算数了。明天和约满一年，轮到你给加里昂看病。',
+        '你改了道。古塔的门还开着，加里昂叫人把你的座位留着。',
+      ],
+      doneText: '大法师从你面前走过去的时候，会先停一下。',
+    },
+    debt_dameria: {
+      title: '柯温不是刺客',
+      desc: '养父柯温端着切肉刀走向国王，被当成刺客砍了头。',
+      stages: ['柯温不会杀人。弄清楚他为什么端着刀走过去。', '马里昂在神像前面全招了：他拿戒指变戏法，叫柯温拿刀过来切肉。叫他当着众人再说一遍。'],
+      doneText: '柯温不是刺客。现在全坎诺都知道了。',
+    },
+    debt_lorent: {
+      title: '换枪头的人',
+      desc: '你替人背了两年弑君的罪，老马夫格里莫替你饿死了。',
+      stages: ['找出换枪头的人。她戴红手套。', '枪头在你手里，上面那道红漆是太后绣旗用的。把它还给她，叫她自己说。'],
+      doneText: '枪头回到了它主人手里。你那份罪状，书记官当着你的面烧了。',
+    },
+    debt_ebonmarck: {
+      title: '母亲不认得你',
+      desc: '七年前报了阵亡的母亲，在太后身边倒酒。',
+      stages: ['她活着，不认得你，只听太后的话。想办法把她带回来。', '和约背面写着：四万人分作五份，加雷克签的字。母亲在太后那一份里。'],
+      doneText: '她叫你“小桶”，问你水打回来没有。',
+    },
+    debt_ibevar: {
+      title: '船册上的名字',
+      desc: '亲王刮掉了你的名字，说姐姐和三百个族人淹死了。',
+      stages: ['遗物是石头。去找姐姐。', '姐姐没有淹死，她在亲王的墙下搬石头。叫亲王把你们的名字一个一个刻回去。'],
+      doneText: '你的名字刻回了船册上，是亲王亲手刻的。',
+    },
+    debt_wex: {
+      title: '他娘叫内尔',
+      desc: '八年前你把戴伦放在公爵府门口，从此装作不认识。',
+      stages: ['那孩子叫戴伦，今年当了公爵。他不知道你是谁。', '绳子到了戴伦脖子上。先救他的命，再告诉他，他娘叫内尔。'],
+      doneText: '戴伦知道他娘叫内尔，也知道是谁抱着他跑了三十里路。',
+    },
+  },
+  chapters: [
+    { title: '序章 · 达梅里亚', scene: 'p_dameria_01', note: '国王的婚宴上，养父端着切肉刀走了过去。', if: 'origin == \'dameria\'', effects: [] },
+    { title: '序章 · 洛伦特', scene: 'p_lorent_01', note: '坐了两年牢，今天太后亲手给你松绑。', if: 'origin == \'lorent\'', effects: [] },
+    { title: '序章 · 乌霜边区', scene: 'p_ebonmarck_01', note: '倒酒的女仆是你下葬过的母亲。', if: 'origin == \'ebonmarck\'', effects: [] },
+    { title: '序章 · 伊贝瓦尔', scene: 'p_ibevar_01', note: '亲王拿刀刮掉了你的名字。', if: 'origin == \'ibevar\'', effects: [] },
+    { title: '序章 · 威克斯', scene: 'p_wex_01', note: '八岁的公爵从你面前走过，靴带散了。', if: 'origin == \'wex\'', effects: [] },
+    {
+      title: '第一幕 · 四十天',
+      scene: 'a1_01',
+      note: '二级。你从绞架上掉下来，朝国王伸手：给钱。',
+      effects: [
+        'level 2',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 1', then: ['quest debt_dameria start'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 1', then: ['quest debt_ebonmarck start'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 1', then: ['quest debt_wex start'] },
+      ],
+    },
+    {
+      title: '剑 · 第二幕',
+      scene: 'a2s_01',
+      note: '四级。混进太后的红宝石矿山救人。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'unflag rt_c',
+        'unflag rt_t',
+        'flag rt_s',
+      ],
+    },
+    {
+      title: '冠 · 第二幕',
+      scene: 'a2c_01',
+      note: '四级。冰湖上，克拉丽蒙德追了你三天。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'unflag rt_s',
+        'unflag rt_t',
+        'flag rt_c',
+      ],
+    },
+    {
+      title: '杖 · 第二幕',
+      scene: 'a2t_01',
+      note: '四级。大法师把绞索放在你手里，六十个学生看着。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'unflag rt_s',
+        'unflag rt_c',
+        'flag rt_t',
+      ],
+    },
+    {
+      title: '剑 · 第三幕',
+      scene: 'a3s_01',
+      note: '六级。绞索第二次套上你的脖子。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_c',
+        'unflag rt_t',
+        'flag rt_s',
+        'flag truth',
+        'flag edith_dad',
+        'flag s_brok',
+        'flag s_called',
+        'flag barry_hurt',
+        'world rope =6',
+        'world awake =1',
+        'quest sleepers start',
+        'quest sleepers stage 2',
+      ],
+    },
+    {
+      title: '冠 · 第三幕',
+      scene: 'a3c_01',
+      note: '六级。你一身坟土走进老皇帝的早朝。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_s',
+        'unflag rt_t',
+        'flag rt_c',
+        'flag truth',
+        'flag cand_garrec',
+        'flag c_body',
+        'flag c_risen',
+        'flag kept_secret',
+        'flag liv_knows',
+        'flag warn_vezina',
+        'flag warn_folcard',
+        'flag warn_barry',
+        'flag c_saved_other',
+        'companion -liv',
+        'companion -barry',
+        'item +premier_robe',
+        'world rope =6',
+        'world mantle =8',
+        'quest mountain start',
+        'quest mountain stage 2',
+      ],
+    },
+    {
+      title: '杖 · 第三幕',
+      scene: 'a3t_01',
+      note: '六级。你从井里爬出来，说的话没有人听。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'companion -valeran',
+        'unflag rt_s',
+        'unflag rt_c',
+        'flag rt_t',
+        'flag val_gone',
+        'flag truth',
+        'flag cmd_marion',
+        'flag cmd_garrec',
+        'flag cmd_ibenion',
+        'flag forgot_finnic',
+        'flag forgot_clari',
+        'flag forgot_barry',
+        'flag dock_fire',
+        'flag dock_drag',
+        'flag t_street',
+        'flag t_proof',
+        'flag t_mad',
+        'flag t_rein',
+        'world rope =6',
+        'world fear =4',
+        'quest staff_school start',
+        'quest staff_school stage 2',
+      ],
+    },
+    {
+      title: '剑 · 终章',
+      scene: 'f_s_01',
+      note: '十级。和约满一年，太后拔出了剑。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_c',
+        'unflag rt_t',
+        'flag rt_s',
+        'flag truth',
+        'flag edith_dad',
+        'flag s_brok',
+        'flag s_called',
+        'flag barry_hurt',
+        'world rope =6',
+        'world awake =1',
+        'quest sleepers start',
+        'quest sleepers stage 2',
+        'level 10',
+        'rest long',
+        'flag awakened',
+        'flag s_asked',
+        'flag s_dyren',
+        'flag s_marion',
+        'flag val_own',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'world awake =7',
+        'quest sleepers stage 4',
+      ],
+    },
+    {
+      title: '冠 · 终章',
+      scene: 'f_c_01',
+      note: '十级。黑夜，一百零八级石阶，瞎眼的克拉丽蒙德。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_s',
+        'unflag rt_t',
+        'flag rt_c',
+        'flag truth',
+        'flag cand_garrec',
+        'flag c_body',
+        'flag c_risen',
+        'flag kept_secret',
+        'flag liv_knows',
+        'flag warn_vezina',
+        'flag warn_folcard',
+        'flag warn_barry',
+        'flag c_saved_other',
+        'companion -liv',
+        'companion -barry',
+        'item +premier_robe',
+        'world rope =6',
+        'world mantle =8',
+        'quest mountain start',
+        'quest mountain stage 2',
+        'level 10',
+        'rest long',
+        'companion +liv',
+        'companion +barry',
+        'flag c_poison',
+        'flag c_saw_1015',
+        'flag c_city',
+        'flag c_other_back',
+        'flag c_chip',
+        'flag c_trials',
+        'flag c_halfstep',
+        'item +oathstone_chip',
+        'quest mountain stage 4',
+      ],
+    },
+    {
+      title: '杖 · 终章',
+      scene: 'f_t_01',
+      note: '十级。空斗兽场，加里昂的三道大咒。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'companion -valeran',
+        'unflag rt_s',
+        'unflag rt_c',
+        'flag rt_t',
+        'flag val_gone',
+        'flag truth',
+        'flag cmd_marion',
+        'flag cmd_garrec',
+        'flag cmd_ibenion',
+        'flag forgot_finnic',
+        'flag forgot_clari',
+        'flag forgot_barry',
+        'flag dock_fire',
+        'flag dock_drag',
+        'flag t_street',
+        'flag t_proof',
+        'flag t_mad',
+        'flag t_rein',
+        'world rope =6',
+        'world fear =4',
+        'quest staff_school start',
+        'quest staff_school stage 2',
+        'level 10',
+        'rest long',
+        'companion +valeran',
+        'flag val_back',
+        'flag t_sane',
+        'flag t_confess',
+        'flag t_masilda',
+        'flag t_ior_ally',
+        'flag t_mouths',
+        'flag t_fleet',
+        'flag t_barry_soup',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'quest staff_school stage 4',
+      ],
+    },
+    {
+      title: '剑 · 凡人改写：熔冠',
+      scene: 'rw_s_01',
+      note: '十级。四万人上山，拿五顶王冠去烧炉子。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_c',
+        'unflag rt_t',
+        'flag rt_s',
+        'flag truth',
+        'flag edith_dad',
+        'flag s_brok',
+        'flag s_called',
+        'flag barry_hurt',
+        'world rope =6',
+        'world awake =1',
+        'quest sleepers start',
+        'quest sleepers stage 2',
+        'level 10',
+        'rest long',
+        'flag awakened',
+        'flag s_asked',
+        'flag s_dyren',
+        'flag s_marion',
+        'flag val_own',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'world awake =7',
+        'quest sleepers stage 4',
+      ],
+    },
+    {
+      title: '冠 · 凡人改写：第五十四位',
+      scene: 'rw_c_01',
+      note: '十级。八万联军压到山脚，石桌上还差一条线。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_s',
+        'unflag rt_t',
+        'flag rt_c',
+        'flag truth',
+        'flag cand_garrec',
+        'flag c_body',
+        'flag c_risen',
+        'flag kept_secret',
+        'flag liv_knows',
+        'flag warn_vezina',
+        'flag warn_folcard',
+        'flag warn_barry',
+        'flag c_saved_other',
+        'companion -liv',
+        'companion -barry',
+        'item +premier_robe',
+        'world rope =6',
+        'world mantle =8',
+        'quest mountain start',
+        'quest mountain stage 2',
+        'level 10',
+        'rest long',
+        'companion +liv',
+        'companion +barry',
+        'flag c_poison',
+        'flag c_saw_1015',
+        'flag c_city',
+        'flag c_other_back',
+        'flag c_chip',
+        'flag c_trials',
+        'flag c_halfstep',
+        'item +oathstone_chip',
+        'quest mountain stage 4',
+      ],
+    },
+    {
+      title: '杖 · 凡人改写：早了一百九十九年',
+      scene: 'rw_t_01',
+      note: '十级。当着三万人，审大法师。',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'companion -valeran',
+        'unflag rt_s',
+        'unflag rt_c',
+        'flag rt_t',
+        'flag val_gone',
+        'flag truth',
+        'flag cmd_marion',
+        'flag cmd_garrec',
+        'flag cmd_ibenion',
+        'flag forgot_finnic',
+        'flag forgot_clari',
+        'flag forgot_barry',
+        'flag dock_fire',
+        'flag dock_drag',
+        'flag t_street',
+        'flag t_proof',
+        'flag t_mad',
+        'flag t_rein',
+        'world rope =6',
+        'world fear =4',
+        'quest staff_school start',
+        'quest staff_school stage 2',
+        'level 10',
+        'rest long',
+        'companion +valeran',
+        'flag val_back',
+        'flag t_sane',
+        'flag t_confess',
+        'flag t_masilda',
+        'flag t_ior_ally',
+        'flag t_mouths',
+        'flag t_fleet',
+        'flag t_barry_soup',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'quest staff_school stage 4',
+      ],
+    },
+    {
+      title: '剑 · 神的改写：都醒醒',
+      scene: 'gd_s_01',
+      note: '十级。五国换了五根绳子绞你。',
+      if: 'is.god',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_c',
+        'unflag rt_t',
+        'flag rt_s',
+        'flag truth',
+        'flag edith_dad',
+        'flag s_brok',
+        'flag s_called',
+        'flag barry_hurt',
+        'world rope =6',
+        'world awake =1',
+        'quest sleepers start',
+        'quest sleepers stage 2',
+        'level 10',
+        'rest long',
+        'flag awakened',
+        'flag s_asked',
+        'flag s_dyren',
+        'flag s_marion',
+        'flag val_own',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'world awake =7',
+        'quest sleepers stage 4',
+        'flag gd_from_a3',
+      ],
+    },
+    {
+      title: '冠 · 神的改写：应当如此',
+      scene: 'gd_c_01',
+      note: '十级。你在石桌上画一条线，河就改道。',
+      if: 'is.god',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'unflag rt_s',
+        'unflag rt_t',
+        'flag rt_c',
+        'flag truth',
+        'flag cand_garrec',
+        'flag c_body',
+        'flag c_risen',
+        'flag kept_secret',
+        'flag liv_knows',
+        'flag warn_vezina',
+        'flag warn_folcard',
+        'flag warn_barry',
+        'flag c_saved_other',
+        'companion -liv',
+        'companion -barry',
+        'item +premier_robe',
+        'world rope =6',
+        'world mantle =8',
+        'quest mountain start',
+        'quest mountain stage 2',
+        'level 10',
+        'rest long',
+        'companion +liv',
+        'companion +barry',
+        'flag c_poison',
+        'flag c_saw_1015',
+        'flag c_city',
+        'flag c_other_back',
+        'flag c_chip',
+        'flag c_trials',
+        'flag c_halfstep',
+        'item +oathstone_chip',
+        'quest mountain stage 4',
+        'flag gd_from_a3',
+      ],
+    },
+    {
+      title: '杖 · 神的改写：你说了算',
+      scene: 'gd_t_01',
+      note: '十级。天下人发的誓，你点头才算数。',
+      if: 'is.god',
+      effects: [
+        'level 4',
+        'rest long',
+        { if: '!item.witness_seal', then: ['item +witness_seal'] },
+        'flag hanged_once',
+        { if: 'origin == \'lorent\' && !flag.lor_tip', then: ['flag lor_tip', 'item +lance_tip'] },
+        { if: 'origin == \'ibevar\' && !item.sister_knot', then: ['item +sister_knot'] },
+        { if: 'origin == \'dameria\' && quest.debt_dameria < 2', then: ['quest debt_dameria stage 2'] },
+        { if: 'origin == \'lorent\' && quest.debt_lorent < 2', then: ['quest debt_lorent stage 2'] },
+        { if: 'origin == \'ebonmarck\' && quest.debt_ebonmarck < 2', then: ['quest debt_ebonmarck stage 2'] },
+        { if: 'origin == \'ibevar\' && quest.debt_ibevar < 2', then: ['quest debt_ibevar stage 2'] },
+        { if: 'origin == \'wex\' && quest.debt_wex < 2', then: ['quest debt_wex stage 2'] },
+        'companion +barry',
+        'companion +valeran',
+        'companion +vezina',
+        'companion +liv',
+        'flag val_freed',
+        'flag folcard_saved',
+        'flag told_liv',
+        'flag saw_canrec',
+        'flag met_voice',
+        'flag edith_fed',
+        'flag kitchen_step',
+        'flag marion_paid',
+        'flag finnic_friend',
+        'flag ior_sorry',
+        'flag rean_saved',
+        'flag read_back',
+        { if: 'origin == \'dameria\'', then: ['flag dam_knows'] },
+        'world rope =3',
+        'world fear =2',
+        'quest witness done',
+        'level 6',
+        'companion -valeran',
+        'unflag rt_s',
+        'unflag rt_c',
+        'flag rt_t',
+        'flag val_gone',
+        'flag truth',
+        'flag cmd_marion',
+        'flag cmd_garrec',
+        'flag cmd_ibenion',
+        'flag forgot_finnic',
+        'flag forgot_clari',
+        'flag forgot_barry',
+        'flag dock_fire',
+        'flag dock_drag',
+        'flag t_street',
+        'flag t_proof',
+        'flag t_mad',
+        'flag t_rein',
+        'world rope =6',
+        'world fear =4',
+        'quest staff_school start',
+        'quest staff_school stage 2',
+        'level 10',
+        'rest long',
+        'companion +valeran',
+        'flag val_back',
+        'flag t_sane',
+        'flag t_confess',
+        'flag t_masilda',
+        'flag t_ior_ally',
+        'flag t_mouths',
+        'flag t_fleet',
+        'flag t_barry_soup',
+        'flag vez_loyal',
+        'flag vez_eye_ok',
+        'quest staff_school stage 4',
+        'flag gd_from_a3',
+      ],
+    },
+  ],
+  endings: {
+    homebound: {
+      title: '回家的人',
+      subtitle: '四万双脚，走了一个冬天',
+      art: 'ck3_landing',
+      text: [
+        '四万人全到了家。最远的一个走了一百三十天，推开门，家里正在给他过第八个忌日。他在自己的牌位前坐下来，把供着的饼吃了，问还有没有。',
+        '五国后来还打过几次仗。仗打到一半，总有人把矛往地上一扔，说天黑了，回家吃饭。去抓逃兵的也是沼泽堡回来的老兵，追上了就问一句：“顺路吗？一起走。”',
+        { if: 'origin == \'dameria\'', text: '你养父柯温的案子翻了。达梅里亚的街上贴了三天告示，写着柯温没有行刺，是国王喝醉了，拿戒指叫他端的刀。告示是马里昂自己念的，念到第三天，没有人再朝他扔菜叶。' },
+        { if: 'origin == \'lorent\'', text: '弑君的罪从你名字上拿掉了，换枪头的是太后，五国都听见她认了。你坐过的那间牢房改成了马具房，墙上那匹马是老马夫格里莫刻的，你没有让人铲掉。' },
+        { if: 'origin == \'ebonmarck\'', text: '你母亲的名字从阵亡名册上划掉了，第八千一百零六个，加雷克亲手划的。划完他站着不走，等着挨骂。你母亲叫他把院里的柴劈了。' },
+        { if: 'origin == \'ibevar\'', text: '三百个精灵没有淹死，亲王伊贝尼昂当众认了。他拿族人换来的那块地退了回去，自己掏了三百份工钱，一份一份送上门。你姐姐那一份少了两个铜子，她追了他半条街。' },
+        { if: 'origin == \'wex\'', text: '三位摄政被撵出了威克斯。公爵府的门上刻了一行字：内尔，洗衣女，戴伦的娘。托布赶车送戴伦来看你，路上骂了三十里的娘，戴伦学会了七句，回去就让人按着洗了嘴。' },
+        '监誓人这个差事，五国再也找不到人肯干。绞过你的那座绞架卖给了一个肉贩，每年秋天挂一排羊腿。你去买过，他认出了你，给你挑了最肥的一只，不敢收钱。你硬塞给了他。',
+        '这一年落下的毛病，你改不掉。吃饭的时候只要旁边有人站着，你就放下筷子，先去给他搬椅子。',
+      ],
+    },
+    meltdown: {
+      title: '熔冠',
+      subtitle: '五顶王冠化成一口钟',
+      art: 'ev_forge',
+      text: [
+        '坎诺本来还有很长的苦日子：1040年白疫收走三成的人，1042年艾伦纳斯烧掉整条精灵街，太后伊奥瑞尔戴上帝冠，一坐一百多年。五顶王冠化成了一口钟，这几件事一件也没有来。',
+        '没有国王的第一年乱得很。税没有人收，桥断了没有人修，两个村子为一口井打得头破血流。第二年，各村自己推人出来管事。管得不好，就让他上山敲钟，敲完回去种地。',
+        { if: 'origin == \'dameria\'', text: '你养父柯温的名字清白了。马里昂当着五国的人喊过：柯温没有行刺，是他喝醉了叫柯温端的刀。刽子手奥德把砍过柯温的斧子送来，让你处置。你拿它劈了一冬天的柴。' },
+        { if: 'origin == \'lorent\'', text: '换枪头的是太后，她当着骑士克雷格的面认了。你背了两年的弑君罪没有了，克雷格也不用再觉得是自己杀了国王。你们约好每年喝一次酒，第一年喝到天亮，他说：“原来那天你也吓坏了。”' },
+        { if: 'origin == \'ebonmarck\'', text: '加雷克当面认了账，四万人的名单是他勾的，你母亲是第八千一百零六个。你给她填的那座空坟平了，墓碑她搬回家当了洗衣板，说字刻得深，正好搓领子。' },
+        { if: 'origin == \'ibevar\'', text: '那三百个精灵没有淹死，是亲王伊贝尼昂卖的，这句话他自己走到三百户人家门口，一家一家说了。有三家放狗咬他，有一家留他吃了饭。你姐姐陪着去的，狗是她拉开的。' },
+        { if: 'origin == \'wex\'', text: '戴伦不当公爵了，门牌上写着：戴伦，内尔的儿子。抱他来的人是你，这件事再也不用瞒谁。他搬来跟你住了一个冬天，夜里醒了就喊你一声，你答应了，他接着睡。' },
+        '五位君主都得找活干。加雷克在沼泽堡赶牛，赶着赶着自己先哭了，牛看惯了，照样往前走。伊贝尼昂替人写信，一封一个铜子，再也没有写错过谁的名字。',
+        '每年立约日，你上山听一次钟。绞过你的那根绳子磨得又光又亮，拉钟的孩子问你它从前是干什么用的。你说：“吊过我。”他抬头看了看钟架子：“那你可真沉。”',
+      ],
+    },
+    all_awake: {
+      title: '都醒醒',
+      subtitle: '天下的锁链一起落地',
+      art: 'ev_the_covenant',
+      divine: true,
+      text: [
+        '历史从你那句“都醒醒”拐了弯。坎诺再也没有一把锁得住人的锁，没有一张卖得了人的契约，五个国王没有一个戴得动王冠。1040年的白疫没有来，1042年没有人烧艾伦纳斯，伊奥瑞尔也没有当成皇帝。',
+        '监牢全空了。剩下的坏人还得有人管，各村就派人轮流坐在他对面，看着他。有个惯偷被一位老太太看了三个月，出来以后不偷东西了，会腌咸菜，见了谁都劝人家多穿一件。',
+        { if: 'origin == \'dameria\'', text: '你养父柯温吃完那顿饭就睡下了，没有再起来。马里昂当着全场认了，刀是他叫柯温端的。坟前的木牌上，“刺客”两个字自己掉了漆，剩下的名字很清楚。' },
+        { if: 'origin == \'lorent\'', text: '太后认了，国王是她杀的，牢是你替她坐的。老马夫格里莫给她的白马修完蹄子，回去睡了。你坐过的那间牢房没有了门，马童们在里面养了一窝猫，有一只专爱睡在格里莫靠过的墙下面。' },
+        { if: 'origin == \'ebonmarck\'', text: '加雷克认了账，你母亲让他把她的姓念了三遍。从那以后，他去每一家赔不是，都先问清楚人家姓什么。四万家，他走了六年。你哥哥托本在坟里睡着，母亲路过就敲敲土：“懒骨头。”' },
+        { if: 'origin == \'ibevar\'', text: '伊贝尼昂当着三百个人认了，他们没有淹死，是他卖的。你的名字回到了船册最后一页。他拿族人换来的那块地，地契化成了水，三百个人就在上面盖了房子，给你留了靠海的一间。' },
+        { if: 'origin == \'wex\'', text: '戴伦见过他娘了。内尔陪他吃了一顿饭，给他系好靴带，回去睡了。你揣了八年的那块蓝头巾，现在围在他脖子上，夏天也不肯摘，捂出来一圈痱子。' },
+        '有人给你修过一座庙。你半夜去看了看，把自己那尊像搬到后院，在正殿里摆了两排长凳。从那以后，走累的人都进去歇脚，鞋脱在门口，味道很大。',
+      ],
+    },
+    cold_march: {
+      title: '寒行军',
+      subtitle: '山封了，一万人往北走',
+      art: 'ev_wex_precipice',
+      text: [
+        '他们走了七十一天。死在路上的人，名字都在{?flag.cand_liv:加雷克|卡斯坦}的本子里：哪一天，走到哪里，倒下的时候旁边是谁。',
+        '走到一条冻住的大河边，乌尔维克第一次回了头。他看着后面的人，说：“到了。”那里没有路，没有墙，也没有一个收税的。大家放下行李，先哭了一场，再去凿冰打水。',
+        { if: 'origin == \'dameria\'', text: '马里昂当着一万个老兵认了：柯温没有行刺，是他喝醉了叫柯温端的刀。北边架起第一口锅那天，领头的老兵把柯温的军团牌挂在锅耳朵上。以后不管谁切肉，都得先看一眼牌子，切厚了重来。' },
+        { if: 'origin == \'lorent\'', text: '太后认了，枪头是她换的，挑中你，是因为你没有爹娘来闹。弑君两个字从你名字上拿掉了。到了北边，你教孩子们喂马，讲的都是老马夫格里莫教你的：先喂马，再喂自己，饼掰开，大的那半给别人。' },
+        { if: 'origin == \'ebonmarck\'', text: '你母亲跟着你走到了北边。她让人在家门口凿了一口井，井凿好了，把桶递给你。你打了满满一桶水回来，一路跑，怕门口没有人。她在门口站着，嫌你洒了。' },
+        { if: 'origin == \'ibevar\'', text: '船册上又有你的名字了，挨着你姐姐的。过那条大河的时候冰裂了，一队孩子掉了下去。你们{m:姐弟|f:姐妹}俩把旧缆绳打上活扣甩出去，十一个孩子，全拉了上来。' },
+        { if: 'origin == \'wex\'', text: '全威克斯都知道了，抱戴伦来的人是你，他娘叫内尔。第二年开春，北边收到了第一封信，字歪得没法认，你看了一下午才看明白最后一句：扫帚马不吃胡萝卜，别乱喂。' },
+        '到的那天，你照样站在队伍最后面，怕还有人没跟上。有个孩子跑回来拉你的手，说前面分汤了，再不走就只剩锅底了。',
+      ],
+    },
+    fifty_fourth: {
+      title: '第五十四位',
+      subtitle: '山门自己开了',
+      art: 'ev_excalibur',
+      text: [
+        '历史在试炼山门口拐了弯。1015年以后，卡斯塔诺本来再也不会有皇帝，一万个老兵本来要拖家带口走进冰原，1040年白疫本来要收走坎诺三成的人。现在有了第五十四位皇帝，老兵在沼泽堡种麦子，放白疫的坎雷克，名册烧成了灰。',
+        '帝国第一年很穷，国库里只有一口大锅。西边五国派人来催债，皇帝请他们坐下喝汤。喝到第三碗，领头的债主把欠条掏出来，垫了碗底。',
+        { if: 'origin == \'dameria\'', text: '马里昂当着八万人认了：柯温没有行刺，刀是他叫柯温端的。他把王冠留在了山门口，再也没有戴回去。每年他空着头上山，把冠擦一遍，放回原处。有人问他怎么不戴，他说：“押在这里了，欠着人呢。”' },
+        { if: 'origin == \'lorent\'', text: '太后当着儿子认了，枪头是她换的，国王是她杀的。你坐的两年牢，老马夫格里莫的一条命，案卷上都写清楚了。帝国的大牢从此多了一条规矩：犯人没有吃饱，看牢的不许端碗。规矩是你定的，名字叫格里莫。' },
+        { if: 'origin == \'ebonmarck\'', text: '你母亲接管了沼泽堡的厨房，一万个老兵谁剩饭，她就站在谁面前看着。加雷克勾过那张名单，她罚他每天来念一页，念错一个名字，洗一百只碗。他念了三年，碗洗得很亮。' },
+        { if: 'origin == \'ibevar\'', text: '三百零一个名字刻在试炼山的誓石上。他们没有淹死，是亲王卖的，这句话也刻在旁边，是伊贝尼昂自己添的。往后来考皇帝的人都得先从头念一遍，念错一个，山门就不开。你的名字在最后，卡住过两位。' },
+        { if: 'origin == \'wex\'', text: '誓石替你们作了证：抱戴伦来的人是你，他娘叫内尔，是个洗衣女。三位摄政当天就卷铺盖走了。戴伦回威克斯颁了一条法，全国的洗衣钱涨一倍。颁完他跑来问你，一倍是多少。' },
+        '八万人散了以后，山门口留下一大片踩平的草地，每年春天绿得最早。你路过的时候，总有人坐在那里吃饭，看见你，就往旁边挪一挪，给你腾块地方。',
+      ],
+    },
+    so_be_it: {
+      title: '应当如此',
+      subtitle: '你在石桌上画一条线，河就改了道',
+      art: 'ev_far_and_wide',
+      divine: true,
+      text: [
+        '历史改了道，是你拿一截炭笔改的。1040年没有白疫，一万个老兵没有走进冰原，试炼山的门也没有封。往后四百年，坎诺再没有人为地界死过。谁想抢一块地，那块地当天夜里就自己走了。',
+        '打官司的人都上山。两家站在石桌前面，先说清楚现在是什么样，再说应该是什么样。说的是人话，线自己就动。说的是鬼话，桌子就把他家门前那条路擦掉，他得绕十里才回得了家。',
+        { if: 'origin == \'dameria\' && flag.gd_c_home', text: '柯温活着。那场婚宴上他的刀掉在地上，大家笑了一阵，他接着切肉。全达梅里亚只有两个人记得他死过，一个是你，一个是马里昂。马里昂夜里惊醒，就跑到厨房门口听一听，听见他打呼噜，再回去睡。' },
+        { if: 'origin == \'dameria\' && !flag.gd_c_home', text: '柯温没有活过来。达梅里亚的王宫厨房给他留着一把椅子，谁也不坐。马里昂每年到了那天，自己下厨切一盘肉，切得很厚，端到坟前，站着等你来，两个人一起吃完。' },
+        { if: 'origin == \'lorent\' && flag.gd_c_home', text: '国王鲁本活着，弑君的案子就没有了。老马夫格里莫也活着，胖了一圈。只有你还记得牢里那两年，夜里惊醒，摸到枕头旁边有半块饼。是格里莫放的，他也说不出为什么，就是总觉得你吃不饱。' },
+        { if: 'origin == \'lorent\' && !flag.gd_c_home', text: '登记册上“弑君”两个字划掉了，是太后亲手划的。格里莫没有活过来。洛伦特的马厩每天多备一份饼，放在他睡过的那堆干草上，路过的人饿了就拿，拿的时候得说一声：“格里莫，我吃了。”' },
+        { if: 'origin == \'ebonmarck\' && flag.gd_c_home', text: '托本活着，见了你还是先捏鼻子。你给你母亲填的那座空坟，他三锹就刨平了。你母亲每天在门口教你写她的名字。这两个字你在碑上描了七年，闭着眼睛都会写，一坐到她面前就写错。她说你是故意的，好多赖一会儿。' },
+        { if: 'origin == \'ebonmarck\' && !flag.gd_c_home', text: '后山那座坟不空了，里面放着你哥哥托本的军团牌。你母亲在坟头种了豆子，每天去跟他说话，说你又长胖了，说加雷克又哭了。你去叫她吃饭，她头也不回：“等一等，我这一段还没有讲完。”' },
+        { if: 'origin == \'ibevar\' && flag.gd_c_home', text: '三百零一个精灵都有了自己的门。你姐姐每天早上把门开了关，关了开，她那双搬了七年石头的手，摸门把手摸不够。亲王伊贝尼昂还在外面排队，每天来问轮到他没有，问得很客气。' },
+        { if: 'origin == \'ibevar\' && !flag.gd_c_home', text: '亲王伊贝尼昂给三百零一个人盖房子，一座一座，全是自己砌的。你父亲奥里安没有活过来，亲王给他也盖了一座，靠海，门口立着那截舵柄。你姐姐每年去擦一遍，说：“爹，靠岸了。”' },
+        { if: 'origin == \'wex\' && flag.gd_c_home', text: '内尔活着。那天夜里三十里路都亮着灯，她没有倒在半路上。戴伦长到八岁，第一次有人拧着他的耳朵洗脖子。你每次去，内尔都给你多盛一碗，说那天晚上多亏碰见了你。' },
+        { if: 'origin == \'wex\' && !flag.gd_c_home', text: '内尔没有活过来。那三十里路旁边，后来每一里都有人种了一棵树，是威克斯的洗衣女们自己种的。戴伦每年走一遍，走到最后一棵，蹲下去把靴带重新系好，再走回来。' },
+        '你的炭笔用完了，桌缝里还剩一点炭灰，谁都能拿。四百年里只有一个人偷着用过，是个六岁的孩子。他拿手指头蘸着灰，在海边添了一座小岛，岛上全是狗。大家都舍不得擦。',
+      ],
+    },
+    high_hopes: {
+      title: '厚望会',
+      subtitle: '五个国王都以为主意是自己想的',
+      art: 'ev_mages_estate',
+      text: [
+        '往后很多年，五国没有打过一次大仗。史书上写，那几年收成好，五位君主又都得了一种怪病，一听见咳嗽就散会。后来的史官研究了很久，没有查出来是什么病。',
+        '你管的事很碎。哪座桥该修，哪家的贡金该减，谁家的儿子不许再抓去当兵。你咳一声，第二天就有人去办。马里昂逢人就夸自己心细。',
+        { if: 'origin == \'dameria\'', text: '你养父柯温翻了案。马里昂自己认的，柯温没有行刺，是他喝醉了叫柯温端的刀。没有人命令他，你一声也没有咳。告示你揭了一张下来，垫在汤碗下面，垫了很多年，油都浸透了。' },
+        { if: 'origin == \'lorent\'', text: '太后的账本第一页写着：弑君，一次，我。你名字上的罪没有了。老马夫格里莫迁坟，棺材钱是她出的，挑了最贵的一口。挑完她来问你：“他喜不喜欢松木？”' },
+        { if: 'origin == \'ebonmarck\'', text: '你母亲醒了，回来了。她不晓得你管着五个国家，只看见你大白天躲在帘子后面喝汤，就给你找了个挑水的活，一天四个铜子。你真去干了三天。那十二个铜子她拿红布包着，到死也没有花。' },
+        { if: 'origin == \'ibevar\'', text: '伊贝尼昂把三百个名字一个一个刻了回去，最后刻了你的。他站在船头当着全族改了口：没有淹死，是我卖的。你姐姐听完，脱下一只鞋扔了上去，正中额头。她光着一只脚回的家，心情很好。' },
+        { if: 'origin == \'wex\'', text: '戴伦知道抱他来的人是你，他娘叫内尔。你们没有告诉别人。他在朝上管你叫送汤的，散了朝，帘子一放下来，就把两只脚伸到你面前，靴带一定是散的。他早就会系了。' },
+        '{?is.immortal:帘子换过九条，你还是那个样子。|你在帘子后面坐到头发全白。}新来的仆人问管事的，那里坐的是谁。管事的说：“一位挑嘴的客人，不吃洋葱。”',
+      ],
+    },
+    early_empire: {
+      title: '早了一百九十九年',
+      subtitle: '1221年才有的帝国，今天就立',
+      art: 'ev_hre',
+      text: [
+        '安本纳尔帝国早来了一百九十九年。本来要等到1221年，五国打完几十场仗，在阿兰蒂尔吵一场大峰会，才有人肯写下这几个字。1040年的白疫也没有来，再没有一伙法师能躲在幕后替天下拿主意。',
+        '你当皇帝当得很省。皇宫就是旧斗兽场没有塌的那半边，看台上照样卖饼。外国使者来递国书，得从卖饼的旁边挤过去，挤一次买一个。三年下来，使者们都胖了。',
+        { if: 'origin == \'dameria\'', text: '马里昂写了一道国书，只有一句话：柯温无罪，是我喝醉了叫他端的刀。国书抄了五千份，每个村口贴一张。有个村子没有人识字，凑钱请说书的来念，念完，全村都摘了帽子，虽然谁也不认识柯温。' },
+        { if: 'origin == \'lorent\'', text: '太后当众认了，弑君的是她，坐牢的是你，饿死的是老马夫格里莫。判完案，她问你怨不怨她。你说怨。她说：“那就好。你要是说不怨，我今晚就得搬家。”' },
+        { if: 'origin == \'ebonmarck\'', text: '你母亲醒过来，听说自己的{m:儿子|f:闺女}当了皇帝，只问了一句：“管饭吗？”登基那天，五位国王都跪着，她从人堆里挤进来，拿大拇指蘸了唾沫，当着三万人把你脸上的灰擦掉了。' },
+        { if: 'origin == \'ibevar\'', text: '亲王从船册上刮掉的那个名字，回来了。帝国户籍第一页抄的就是那三百零一个精灵，皇帝排在最后一个。书记官说不合规矩。你姐姐说：“{ta}从小就爱插队。这次给我站好。”' },
+        { if: 'origin == \'wex\'', text: '戴伦早就猜到了，抱他来的人是你，他娘叫内尔，是个洗衣女。帝国第一次议事，他提了一条：谁家孩子没有娘，帝国管饭，管到会自己系靴带为止。五国都赞成。有人算了算，照戴伦的样子，得管到二十岁。' },
+        '有一年冬天，一个孩子在皇宫门口拦住你，问你脖子上那一圈是什么。你说是绳子勒的。他问是谁勒的。你往议事厅里指了指，五位国王正为一头牛吵得满脸通红。',
+      ],
+    },
+    your_nod: {
+      title: '你说了算',
+      subtitle: '天下人发的誓，你点头才算数',
+      art: 'ev_big_star_in_sky',
+      divine: true,
+      text: [
+        '坎诺的规矩从那年起变了：害人的誓，害人的令，你不点头就不算数。1040年的白疫没有放出来，1221年也用不着谁来立一个帝国管住五国。国王将军都还在，就是没有一个喊得动人去送死。',
+        '也有你管不了的。夫妻俩吵架，一个说“我再也不理你了”，说完两个人一起扭头看你。你赶紧把脸转开，怕脖子不听话。后来你当众说清楚，床头的事不归神管。',
+        { if: 'origin == \'dameria\'', text: '柯温回来了。那道死刑是马里昂自己收回的，你点了头，就不算数了。柯温脖子上留了一道很细的白印，他跟人说是刮胡子刮的。刽子手奥德每次听见，都赶紧低头喝酒。' },
+        { if: 'origin == \'lorent\'', text: '太后说了那句“是我”，你点了头，两年牢不算数了，格里莫也回来了。饿死在牢里的事，他只记得最后一天。他说那天做了个梦，梦见你在吃饼，他就放心睡了。' },
+        { if: 'origin == \'ebonmarck\'', text: '加雷克收回了那句话，签掉四万人的名单作了废，你母亲回家了。她进门先看水缸。缸是满的，你前一天夜里就挑好了，怕她问。她还是问了：“水打回来没有？”' },
+        { if: 'origin == \'ibevar\'', text: '伊贝尼昂改了口，三百个人没有淹死，是他卖的，你的名字也回到了船册上。你父亲奥里安醒了。一家三口坐齐了吃饭，谁都不敢先动筷子，怕一动就醒了。最后是你姐姐先伸的手，抢走了最大的那块鱼。' },
+        { if: 'origin == \'wex\'', text: '内尔回来了。戴伦说他娘叫内尔，抱他来的人是你，你点了头，两句都算数。第一天晚上，他站在内尔床前，问能不能看看她的手。她伸了出来，他跟自己的比了比：“小指头也是弯的。”' },
+        '你的脖子一到阴天就酸。巴里给你缝了一条厚围巾，背面绣着一只歪鸭子，让你睡觉的时候围上，省得夜里乱点头。围上以后，全城的鹅又开始交税了。',
+      ],
+    },
+    nobody: {
+      title: '查无此人',
+      subtitle: '登记册上只写着，监誓人一名',
+      art: 'ck3_damesteeth',
+      text: [
+        '五国找不到你，又不肯让人知道监誓人跑了，就扎了一个草人，穿上衣服，摆在监誓人的椅子上。往后每年立约日，五位君主都对着草人发誓。有一年草人着了火，他们吓得三个月没敢打仗。',
+        '河边的人不管你叫监誓人。孩子们管你叫划船的，下雨天喊得最响，因为你肯等。',
+        { if: 'origin == \'dameria\'', text: '柯温的案子，第二年翻了。告示一直贴到渡口，说切肉匠没有行刺，是国王喝醉了拿戒指叫他端的刀，下面的名字是马里昂。你揭了一张下来，糊在船舱里挡风，躺下来正好看得见。' },
+        { if: 'origin == \'lorent\'', text: '太后伊奥瑞尔来渡口找过你一次，没有带兵。她儿子听见她说梦话，问她枪头是什么。她说枪头是她换的，国王是她杀的，你的罪名她已经撤了。她掏出一袋金子当船钱。你说一个铜子。她身上没有铜子，欠着走的。' },
+        { if: 'origin == \'ebonmarck\'', text: '那个收碗的女仆是你娘，你第一眼就认出来了。第七年真霜月，她又往你碗里添水，印里的老皇帝看了一会儿，说：“行了，这一个你领走。”她手里的碗掉进了河里。她抬起头：“小桶！怎么瘦成这样！”' },
+        { if: 'origin == \'ibevar\'', text: '你等到了。第六年秋天，运石头的船从上游下来，船尾坐着你姐姐。印里的老皇帝让你念叨得受不了：“领走，领走，别再哭了。”她眨了眨眼，看看你，再看看你的缆绳：“谁教你这么系的？”' },
+        { if: 'origin == \'wex\'', text: '你托坐船的人给戴伦捎去一块蓝头巾，里面包着一张字条：你娘叫内尔，是个洗衣女，唱歌跑调。第二年春天，有人给你捎回来一双小孩的旧靴子，靴带系着死结。你把它挂在船头。' },
+        '你脖子上那圈印子一直没有褪。有客人问，你说是小时候爬树挂的。印里的老皇帝听了，笑了半条河。',
+      ],
+    },
+  },
+  endingScenes: {
+    homebound: 'end_s',
+    meltdown: 'rw_s_end',
+    all_awake: 'gd_s_end',
+    cold_march: 'end_c',
+    fifty_fourth: 'rw_c_end',
+    so_be_it: 'gd_c_end',
+    high_hopes: 'end_t',
+    early_empire: 'rw_t_end',
+    your_nod: 'gd_t_end',
+    nobody: 'end_away',
+  },
+  epilogues: [
+    {
+      if: 'flag.fin_homebound',
+      title: '老爷们的厨房',
+      text: [
+        '那年冬天，坎诺的老爷们学着自己生火，烧掉了十一间厨房。洛伦特有位伯爵烧光了眉毛，饿到第三天，提着一只生鹅，去敲从前那个厨子的家门。厨子开了门，说行，一顿三个银币，碗你自己洗。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound',
+      title: '岔路口的铺子',
+      text: [
+        '工头班德和女儿伊迪丝在下矿山的岔路口开了间饭铺，咸肉给得足，不许赊账。{?flag.roen_spared || flag.roen_well:炸过矿的领主罗恩来吃过一次，吃完放下双份的钱，低着头就走。伊迪丝追出去半里地，把多的那份塞还给他：“我们家不收这个。”|}门口拴着那只山羊，谁骑都踢，只让伊迪丝骑。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound && flag.s_cooks',
+      title: '不转号',
+      text: [
+        '跟你抢过船的{?flag.a2s_10_cook:四|五}个厨娘留下了太后那条画舫，刮掉金漆，改名叫不转号，在月河上卖饭。{?flag.a2s_10_cook:灶台上摆着高个子那把切葱的刀，谁也不许拿它切葱。|}有位客人嫌汤咸，胖厨娘没有跟他争，把他请下了船。当时船在河中间。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound && flag.king_locked',
+      title: '最后一个地名',
+      text: [
+        '第十九年，关在废井里的老皇帝说完了最后一个埋人的坑。班德那天还是把咸肉吊了下去，等了一会儿，听见下面没有声音，才把碗拉上来，坐在井边自己吃了。肉已经凉了。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound',
+      title: '1040年',
+      text: [
+        '灰袍巫师坎雷克的白疫从渡鸦山放了出来，坎诺十个人里死了三个。城门一座一座关上，只有沼泽堡回来的老兵不肯关门，他们在别人门外站过七年。缺一只耳朵的鲁德把病人往自己屋里背，背到第四十一天，自己躺下了。',
+        '{?flag.canrec_cure:你从坎雷克嘴里逼出来的那几味药，抄到了每一个村子，三成的人活了一半回来。|}鲁德家的门后来换过两次，两次都没有装门闩。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound',
+      title: '伊奥瑞尔',
+      text: [
+        '伊奥瑞尔死在1168年，当了一百四十六年的权。{?flag.ior_shamed:她留下话，谁来吊丧都先吃饭，第一碗由她的管家当众尝过。四个试毒女仆的后人坐在第一排，那碗饭是特意给他们盛的。|她枕头下面压着一只蜡捏的鹅，缺了一个翅膀，是雷安两岁那年躲在石桌下面捏的。那天她提着剑要杀你，雷安在桌子下面哼歌。她拿布包了一百四十六年。}',
+      ],
+    },
+    {
+      if: 'flag.fin_meltdown',
+      title: '偷钟的贼',
+      text: [
+        '有个贼半夜爬上钟架子，刚掏出锯子，钟里有个老人和和气气地说：“孩子，你左脚那颗钉子松了，小心摔着。”贼滚下了山，逢人就讲。第二天来了三十个人，都想听钟再说一句。老皇帝一声也没有出，气得他们一人敲了十下。',
+      ],
+    },
+    {
+      if: 'flag.fin_meltdown',
+      title: '铁匠和他的新娘',
+      text: [
+        '1042年在艾伦纳斯精灵街上成亲的那一对，过了四十一年。铁匠老得抡不动锤子了，大他两百岁的新娘就替他抡，他坐在旁边看火候。街坊问她将来怎么办。她说：“将来再说。他这锅铁还没有打完呢。”',
+      ],
+    },
+    {
+      if: 'flag.fin_meltdown',
+      title: '偏东',
+      text: [
+        '五国改叫东西南北中。沼泽堡的人争自己算东还是算北，争了七年，最后抽签，输的那一半叫偏东。他们自己做了块牌子，写着“偏东欢迎你”，年年有人专门绕路去看。',
+      ],
+    },
+    {
+      if: 'flag.fin_meltdown',
+      title: '三把汤勺',
+      text: [
+        '五顶王冠化完，炉子里还剩下一小勺金子。为了怎么分，大家吵了一夜，矮人石匠布洛克听烦了，天没亮就打成了三把汤勺。胖厨娘一把，巴里家灶上一把，还有一把让戴伦拿去挖了蚯蚓。',
+      ],
+    },
+    {
+      if: 'flag.rw_s_won && flag.rw_ior_home',
+      title: '伊奥瑞尔和雷安',
+      text: [
+        '雷安九十七岁那年走不动了，伊奥瑞尔背他上山敲钟。他趴在她背上问：“我小时候，你也这样背我？”她说是，你还爱揪我的头发。雷安就揪了一下。敲完钟下山，他睡着了，没有再醒。她一路走得很慢，到家才放声哭出来。',
+      ],
+    },
+    {
+      if: 'flag.rw_s_won && flag.rw_ior_judged && !flag.rw_ior_home',
+      title: '伊奥瑞尔和科拉大娘',
+      text: [
+        '伊奥瑞尔杀了驿馆的使者，罚她给最小的蒂莫守坟。守到第十一年，蒂莫的娘科拉走了九天的路过来，站在菜地旁边，说你这萝卜种得太密。两个人蹲下来间苗，一直间到天黑。后来科拉每年来一次，每次都有一样看不惯。',
+      ],
+    },
+    {
+      if: 'flag.rw_s_won && !flag.rw_s_01_god',
+      title: '加里昂的树',
+      text: [
+        '大法师加里昂推倒山坡，埋掉了三百个往炉子里送柴的人。往后每年开春，他拿一只手在那里种树，一人一棵。胖厨娘不许他靠近最小的那棵，那棵她自己浇。第九年他来晚了，剩下的坑已经有人替他挖好了，坑边放着一把大勺。',
+      ],
+    },
+    {
+      if: 'flag.rw_s_won && flag.rw_s_01_god',
+      title: '加里昂排队',
+      text: [
+        '大法师加里昂推倒山坡，差一点埋掉三百个人。他上山赔不是，一个一个挨着说。说到那个爱唱歌的小姑娘，她递给他一碗汤，问他够不够热。他端着碗站在那里，忘了后面还有一百多个人等着他。',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake',
+      title: '锁匠铺',
+      text: [
+        '锁匠没有锁可打，全改行打犁，第二年坎诺多收了三成麦子。只有艾伦纳斯一位老锁匠不服气，偷偷打了一副脚镣，铁刚成形就化成了水，把桌子烫出一排洞。他蹲着看了一会儿，改卖漏勺，发了财。',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake',
+      title: '五位国王学生火',
+      text: [
+        '五位国王轮流学生火。马里昂烧光了眉毛，端出来一锅半生的豆子。从前伺候过他的厨娘们坐成一排，吃得一颗不剩，回去闹了两天肚子。没有一个人告诉他。他到老都以为自己做豆子是一绝，逢年过节就要露一手。',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake',
+      title: '坎雷克扫墓',
+      text: [
+        '十万座坟，扫一圈要十一年。坎雷克一边扫一边说，把四十五年没有人听完的话全说给了坟里的人。扫到第三圈，他说完了，坐在石阶上发愣。有个来上坟的老太太在旁边听了半截，问他：“后来呢？”',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake && flag.gd_s_dead_home',
+      title: '一只脏碗',
+      text: [
+        '死人回家吃饭的那天夜里，有个老头听见厨房有响动，扒着门缝一看，过世的老伴正在洗碗，一边洗一边骂他锅也不刮。他没敢出声，怕她走。天亮的时候，碗干净了，锅也刮了。从那以后，他每天都留一只脏碗在桌上。',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake && flag.gd_s_04_years',
+      title: '还没有还完',
+      text: [
+        '伊奥瑞尔把自己剩下的五百年，分给了二十三个使者的家里人。有位老太太分到以后活过了一百二十岁，牙全掉光了，天天喊腰疼。别人劝她想开点，她说：“太后欠我的还没有还完，我不好意思先走。”',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake && !flag.gd_s_04_years && !flag.gd_s_04_dream',
+      title: '伊奥瑞尔的蛋羹',
+      text: [
+        '伊奥瑞尔学了两年，学会做一样菜，蒸蛋羹。她端去给科拉大娘，就是死在驿馆的蒂莫他娘。科拉尝了一口，说太嫩。第二年再端去，说太老。第三年科拉把碗底刮得干干净净：“蒂莫爱吃老一点的。”',
+      ],
+    },
+    {
+      if: 'flag.fin_all_awake && flag.king_mortal && !flag.king_dead',
+      title: '洗杯子的老头',
+      text: [
+        '老皇帝在酒馆洗了十几年杯子。有一天他手一滑，打碎了一只，蹲在地上捡，捡得很快，怕掌柜骂。掌柜说：“算了，算了。”他抬起头，好像没有听懂。打仗的三十七年里，从来没有人跟他说过这两个字，他也没有跟别人说过。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '乌尔维克斯滕',
+      text: [
+        '北边建起来一座城，叫乌尔维克斯滕。名字不是乌尔维克起的，他反对了三年。城里没有皇宫，议事的地方是一口大锅，谁想说话，先往里添一勺水。有一年为修不修城墙吵得太久，汤淡得没法喝，城墙就没有修。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '加雷克',
+      text: [
+        '第二年冬天，加雷克带人去拉一车陷住的粮。冰裂了，粮车拉上来了，他没有上来。他留在岸上的靴子里塞着一张纸，写着四万人里还有哪几家没有送到信，请谁去跑一趟。最后一行是：别叫我陛下。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '树上的王冠',
+      text: [
+        '每年开春，卡斯坦飞回试炼山下，看那顶乌钢冠还在不在树上。第四年，一只喜鹊在冠里抱了窝。她蹲在旁边的树枝上看了一上午，回来宣布，第五十四位皇帝登基了，脾气不好，啄人。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march && flag.told_blind',
+      title: '克拉丽蒙德',
+      text: [
+        '全天下都知道刀锋边区的女王看不见了。有三个人觉得机会来了，上门挑战，一个比一个跑得快。第四个是个小姑娘，自己也看不见，摸着墙走了二十天，问她收不收徒弟。克拉丽蒙德说：“先吃饭。桌子在你左边，三步。”',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march && !flag.told_blind',
+      title: '克拉丽蒙德',
+      text: [
+        '一直有人说刀锋边区的女王是个瞎子，没有人敢当面问。有个使者想试她，往地上扔了一枚铜钱。她说：“反面。”使者低头一看，真是反面，脸都白了。她写信告诉你，是蒙的。信是她自己写的，字全叠在一起。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '一个熟鸡蛋',
+      text: [
+        '卡斯托纳斯有个洗衣女，老皇帝要杀她丈夫老乔的时候，她当街骂过你，后来知道骂错了人。往后每年立约日，她煮一个鸡蛋，托往北的商队带给你。路上要走三个月，到你手里硬得能砸钉子。你每年都吃完。',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '守砖人搬家',
+      text: [
+        '给老皇帝守过七年坟的守砖人也搬来了北边。他改不了老毛病，家里来了客人，先堵在门口，让人家给一个不埋你的理由。答得好的，进屋喝狼肉汤。答得不好的也有汤，没有肉。',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth && flag.emp_candidate',
+      title: '第五十四位',
+      text: [
+        '{?flag.cand_liv:卡斯坦|加雷克}当了二十六年皇帝。第三年立约日，山门迟了半个时辰才开，山下几万人急得直冒汗。{?flag.cand_liv:她出来的时候满脸通红，说自己站在门口打了个瞌睡，门在等她睡醒。|他出来的时候眼睛通红，说自己在门口哭了一场，门在等他擦脸。}',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth && flag.emp_pc',
+      title: '第五十四位',
+      text: [
+        '第五十四位皇帝是你，每年立约日，你一个人走到山门口站着。有一年你发着烧，让人背了上去，门没有开。你说放我下来，自己走回第一级，一百零八级台阶爬了一上午。爬到顶，门早就开着了。',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth && flag.emp_both',
+      title: '第五十四位',
+      text: [
+        '皇帝有两个，你一三五，{?flag.cand_liv:卡斯坦|加雷克}二四六，第七天睡觉。有一年第七天来了急报，两个皇帝都躺在床上装睡，一个比一个呼噜打得响。瓦勒兰站在两张床中间，听了一会儿，把两床被子一起掀了。',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth',
+      title: '沼泽堡的麦子',
+      text: [
+        '没有人往北走了。一万个老兵排干了沼泽，种麦子。加雷克活到了六十八岁，膝盖一下雨就疼。{?!flag.vezina_dead:薇齐娜从前在鸦眼里看见过他二十几岁死在冰上，一直没有告诉他。有一天他又喊膝盖疼，她忽然抱住他哭了，他吓得把药都打翻了。|他逢人就说，疼得很好，躺在地里的那些兄弟，膝盖都不疼。}',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth',
+      title: '渡鸦山的鹅',
+      text: [
+        '1040年卡斯坦月3日，渡鸦山本来要放出白疫。那天村里丢了一只鹅，全村人找到天黑，最后在教堂顶上找着了。鹅不肯下来，下来以后还咬了神父。这就是那一年坎诺最大的事。',
+      ],
+    },
+    {
+      if: 'flag.fin_fifty_fourth',
+      title: '皇帝隔壁的剑馆',
+      text: [
+        '克拉丽蒙德的剑馆第一课是吹灯，第二课是挨打，皇帝也得交学费。{?flag.emp_pc || flag.emp_both:你|皇帝}有一次拖欠了三个月，她提着剑找上门，站在门口说：“谁戴王冠我砍谁，这话我没有收回。”学费当场就付清了，还多付了半年的。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it',
+      title: '今天归哪国',
+      text: [
+        '两位打了半辈子仗的将军，追着会走的界桩追了三年，追成了朋友。他们在河边合伙开了一间客栈，河往哪边挪，客栈就算哪国的。住店的早上醒来，先推开窗看一眼河，再问今天该把税交给谁。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it',
+      title: '五条腿的马',
+      text: [
+        '坎雷克的名册没有了，只剩下一张空皮子。1040年卡斯坦月3日，渡鸦山有个孩子拿这张空皮子画了一匹马，画出来五条腿。他娘说多了一条，他说那是尾巴。那天村里没有一个人生病。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it',
+      title: '弯腰的山',
+      text: [
+        '试炼山直起腰以后，每年立约日还是要弯一次。爬不动山的老人就站在山脚下，等山顶低到跟前，抬脚迈上去，看完日出，再迈下来。有个老太太嫌它弯得慢，拿拐杖敲它。第二年它提前了一个时辰。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it',
+      title: '四万双脚印',
+      text: [
+        '沼泽堡的沼泽没有了，那里成了一片草场，草上留着四万双脚印，朝着四万个方向。缺一只耳朵的鲁德带孙子去看，找到自己那一双，站了进去，刚刚好。孙子也站了进去，脚小，转个身就出来了，追蝴蝶去了。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it && flag.gd_nichmer',
+      title: '四万床被子',
+      text: [
+        '尼奇默替老皇帝挨了几十年的骂，开口要过的东西只有一床厚被子。这件事不知道是谁传出去的。那年入冬，被子从各个村子寄来，堆满了三间屋。他挑了一床最旧的，盖着睡了一天一夜，剩下的都分给了赶路的人。',
+      ],
+    },
+    {
+      if: 'flag.fin_so_be_it && flag.king_mortal && !flag.king_dead',
+      title: '提水的瘸腿老头',
+      text: [
+        '老皇帝如今是个普通老头，在沼泽堡给人提水。有个年轻人来打听他爹，老头张口就答：哪一营，哪一天，埋在哪棵树旁边。年轻人问他怎么记得这么清楚。他把水桶放下，说：“我一直都记得。那时候就是没有往心里去。”',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes',
+      title: '两百个看守',
+      text: [
+        '四万人都走光了，五国一起对外说，是看守的人不小心弄丢的。为这件事撤了两百个看守，每人补发三年工钱。看守们到死也没有想明白，弄丢了人怎么还有赏。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes',
+      title: '咳嗽节',
+      text: [
+        '你教学生的第一课，是在帘子后面坐一整天，一声也不许咳。有个学生没有憋住，咳了一声，加雷克当场免了三个郡的税。那三个郡到今天还过一个节，叫咳嗽节。一大早，全家人对着门口一起咳嗽。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes && flag.gar_hanged',
+      title: '加里昂的病房',
+      text: [
+        '塔里关过“疯子”的四十间屋子拆了隔墙，改成一间大病房，门上没有锁。加里昂在那里看病，先问人家叫什么，再问哪里不舒服。汉娜管药。他绞过她丈夫两次，如今他多拿一味药，都得先问过她。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes && flag.gar_dismissed',
+      title: '翻墙的孩子',
+      text: [
+        '加里昂关在家里的第三年，有个孩子翻墙进去捡球，磕破了膝盖。加里昂替他包好。孩子问他是不是那个疯子，他说外面的人都这么讲。孩子站起来跳了两下：“我看你挺清楚的。”那天加里昂在院子里坐到天黑，灯也忘了点。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes && flag.gar_puppet',
+      title: '三封信',
+      text: [
+        '加里昂照你说的写了很多年。有一次你病了三天，没有人告诉他该写什么，他自己写了三封。玛希尔达拿来给你看，一个字也不用改。你在下面添了一句，往后你自己署名。他把这张条子夹在书里，夹了一辈子。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes && flag.king_kept',
+      title: '印里的老皇帝',
+      text: [
+        '老皇帝在印里替你盯着五个国王，每天早上来报。加雷克生了儿子那天，他一个字也没有报。你问他怎么了。他说：“耳朵像我。”隔了很久，他又说：“你咳一声，别让他当兵。”',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes && !flag.king_kept && !flag.liv_left',
+      title: '凉了的印',
+      text: [
+        '印里没有人了，你拿它垫桌脚。卡斯坦来看你，把它捡起来掂了掂，问能不能给她。她带着它飞到沼泽堡，埋在四万人站过的地方，踩了两脚。走出去几步又回来，蹲下，把土拍平了。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes',
+      title: '伊奥瑞尔',
+      text: [
+        '太后每个月来帘子后面跟你对一次账，对完总要坐一会儿。雷安十岁那年，她问你，她儿子会死在她前面，她怎么办。你把自己那碗汤推给了她。她尝了一口：“盐多了。”第二个月她带了一碗自己熬的来，盐更多。',
+      ],
+    },
+    {
+      if: 'flag.fin_early_empire',
+      title: '贴在墙上的咒',
+      text: [
+        '五国的法师放咒，得先贴告示，写明放什么，管到哪一天。艾伦纳斯有位老法师偷偷把自己变年轻了三十岁，第二天告示就贴了出来，是他老婆替他贴的，下面多写了一行：头发是假的。',
+      ],
+    },
+    {
+      if: 'flag.fin_early_empire',
+      title: '绞架上的秋千',
+      text: [
+        '旧斗兽场的绞架没有拆，第一条法律就刻在横梁上：没有人可以替别人挂脖子。孩子们在横梁上绑了个秋千。你去坐过一次，戴伦在后面推，推得太高，你喊停。他说：“踢腿啊！踢腿才高！”',
+      ],
+    },
+    {
+      if: 'flag.fin_early_empire',
+      title: '卖饼的议员',
+      text: [
+        '淹水那天把饼筐举在头顶上的那个卖饼的，后来进了帝国议会，全票。他提的第一条，是开会不许饿着人，谁要多讲一刻钟，先给全场买饼。马里昂话多，讲掉了两座猎场。',
+      ],
+    },
+    {
+      if: 'flag.rw_t_won && flag.rw_gar_teach',
+      title: '加里昂的最后一课',
+      text: [
+        '学生问加里昂，教了一辈子书，哪一课最难。他说第一课，讲他绞死霍斯特，绞错了。他年年讲，点名年年从汉娜点起。有一年他点到汉娜，没有人答应，她上个月过世了。他等了一会儿，自己替她答了一声：“到。”',
+      ],
+    },
+    {
+      if: 'flag.rw_t_won && flag.rw_gar_judged',
+      title: '霍斯特的水桶',
+      text: [
+        '加里昂想起汉娜叫什么的那天，塔里第四十一间的门就开了。他没有回贤者会，跟着汉娜给人送水，一只手提桶，送了十年。有人认出他是从前的大法师，问他怎么干这个。他说：“这只桶是她丈夫的。我绞了他两次。”',
+      ],
+    },
+    {
+      if: 'flag.rw_t_won',
+      title: '伊奥瑞尔',
+      text: [
+        '伊奥瑞尔在议会坐第一排，再也没有提过换身子的事。雷安十岁那年，她带他来看吵架。雷安问她，这里面你最怕谁，她朝你抬了抬下巴。雷安跑过来，把你从头看到脚，又跑回去报告：“{ta}袜子穿反了。”',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '年年念誓词',
+      text: [
+        '五位国王每年到你门口念一遍誓词，念得不真，就没有声音。伊贝尼昂第七年才念响，把自己吓了一跳。马里昂的誓词最短，全城的人都会背：“我不知道怎么当国王，我明天再问问。”',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '哑戏',
+      text: [
+        '害人的谎话在坎诺说不出声了。有个卖假药的急得直比划，比划得太好，被戏班请去演哑戏，三年演成了全坎诺最红的角。他治好了不少人，都是笑好的。',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '坎雷克的萝卜',
+      text: [
+        '坎雷克那本种菜的书卖得很好，他家门口常年排着队，全是来问萝卜的。他从撒种讲起，讲到天黑，没有一个人走。他嗓子都哑了，这辈子第一次自己先说：“今天就到这里吧。”',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '克拉丽蒙德',
+      text: [
+        '克拉丽蒙德来找你，说要替老师凯伦报仇，发誓把天下收死人的巫师杀光。你没有点头。她在你门口坐了三天。第四天早上她改了口，说她发誓要睡一个好觉。你点得脖子都响了。她在你家睡了一天两夜。',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '伊奥瑞尔',
+      text: [
+        '太后想替雷安讨一句长命百岁，在你门口站了一冬天。你说这句不害人，用不着我点头，你自己去说。她回去天天说，早上说一遍，晚上说一遍，说了一百五十年。雷安活到一百五十二岁，临死还嫌她唠叨。',
+      ],
+    },
+    {
+      if: 'flag.fin_your_nod',
+      title: '加里昂',
+      text: [
+        '听见你说“不绞”以后，加里昂睡足了一觉，来敲你的门。他举着手，说想发个誓：往后给人看病，再也不写神志清楚四个字。你点了头。他高高兴兴下台阶，木腿一滑，坐在了地上，笑得爬不起来。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody && !flag.crossed && !flag.truth',
+      title: '四万人',
+      text: [
+        '和约背面念过一次以后，再也没有人敢把它翻过来。四万个人还是在做饭，挖矿，砌墙。坐你船的有时候是一个仆人，提着主人家的菜，到了对岸不下船，把脸转向你，看着你的脖子。你就陪他多坐一会儿，坐到主人家来喊。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody && (flag.crossed || flag.truth)',
+      title: '四万人',
+      text: [
+        '{?flag.rt_s:红宝石矿山那四百个人让太后又领了回去。伊迪丝在桥头等她爹，等到第三年冬天，班德牵着一只山羊从山上走了下来。别的人没有来。|}{?flag.rt_c:加雷克不肯死心，每年派人去各国要人，一次要回来几十个，要了一辈子，要回来一万一千个。|}{?flag.rt_t:马里昂趁没有人看着他，把宫里那两百个仆人悄悄送回了家，对外说是跑了。别家的还没有放。|}你是听坐船的人说的。那天你没有收他的船钱。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody',
+      title: '两个人一条船',
+      text: [
+        '印还在你口袋里。你扔过三次，它回来了三次。老皇帝每天夜里骂你没出息，你就给他讲渡口的船价，讲到他自己不出声。脖子上那几圈绳痕再也没有多过。有一年冬天你发烧，他一夜没有睡，隔一会儿就喊你一声。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody',
+      title: '克拉丽蒙德过河',
+      text: [
+        '刀锋边区的女王克拉丽蒙德坐过你的船。她偏着头听，听到河中间，说：“你划船先出左边。你在绞架上踢腿，也是先踢左边。”你没有认。下船的时候她放下一壶酒，对追上来的人说：“没有看见。我是瞎子。”',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody',
+      title: '1040年的渡口',
+      text: [
+        '灰袍巫师坎雷克的白疫传到月河，别的渡口都把船凿沉了，怕病人过来。你没有沉。有三个月，你一天撑四十趟，去的时候装病人，回来的时候装药。印里的老皇帝一趟一趟替你报：“左边水浅。右边。快一点，那个小的还有气。”',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody && !flag.barry_dead && !flag.forgot_barry',
+      title: '一罐汤',
+      text: [
+        '每年入冬，都有人往渡口捎一罐汤，没有写是谁送的，里面一片洋葱也没有。你把空罐子洗干净，托人带回去。有一年你忘了洗，第二年罐子里多了一张条子：碗要自己洗，别学我们家公爵。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody && origin != \'wex\'',
+      title: '等船的人',
+      text: [
+        '戴伦十七岁那年找来了，在渡口坐了一整天，看你撑船。天黑了他才上来，坐在船头，问你会不会数数。你说会一点。他从一开始数，你跟着数，数到一百，船正好靠岸。他掏钱，你不收。他蹲在岸上系靴带，系了很久。',
+      ],
+    },
+    {
+      if: 'flag.fin_nobody && origin == \'wex\'',
+      title: '等船的人',
+      text: [
+        '戴伦十七岁那年找来了，脖子上围着那块蓝头巾。他一上船就看见船头挂着的那双旧靴子，伸手摸了摸死结。到了对岸他没有下船，说：“三十里，是吧？”你说是。他把船桨从你手里拿了过去：“你坐着。我划。”',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_homebound',
+      title: '柯温的碑',
+      text: [
+        '碑是马里昂自己刻的，刻坏了三块，第四块才像样。他每年来一次，自己带酒，自己扫地。有一年他把儿子也带来了，孩子问里面这个人是怎么死的。国王蹲下来，从戒指讲起，一个字也没有瞒。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_cold_march',
+      title: '刽子手的斧子',
+      text: [
+        '奥德把砍过柯温的那把斧子背到了北边。他不砍头了，拿它凿冰。第一年冬天，有个孩子掉进冰窟窿，他一斧子一斧子凿开一条路，把人捞了上来。那天夜里他坐在柯温的军团牌下面，跟牌子喝了一壶。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_high_hopes',
+      title: '柯温的碑',
+      text: [
+        '马里昂从此不在宴席上碰刀。有一年他喝多了，举着戒指又要变戏法，手举到一半停住，自己走出去，在柯温坟前坐到天亮。第二天上朝他眼睛是肿的，说是蚊子咬的。那天外面下着大雪。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_meltdown',
+      title: '马里昂的切肉摊',
+      text: [
+        '马里昂在柯温坟边切了二十年的肉，切得一直很厚。有一天你去买，他切完递过来，你拿起来对着太阳一照，透光。他两只手都在抖，问你：“够不够薄？”你说：“我爹要是在，就得防着你抢他的活了。”',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_fifty_fourth',
+      title: '十五号的岗',
+      text: [
+        '沼泽堡的老兵把柯温的名字排进了夜里站岗的班，每个月十五号归他。那天没有人替，大家就都醒着，围着火等天亮。马里昂每个月骑一天的马赶过来，站那一班。站到第八年，老兵们给他也发了一块军团牌。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_early_empire',
+      title: '一头蒜',
+      text: [
+        '马里昂除草除了几年，学会了种蒜。柯温坟边的蒜长得比哪里都好，他每年挑最大的一头送进皇宫，附一张条子：不是贡品，是你爹地里的。你拿它炒了一盘肉，切得很薄。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_all_awake',
+      title: '羊肥不肥',
+      text: [
+        '马里昂放羊放到第十年，羊把柯温坟头的草啃得精光。他吓坏了，跪下来赔不是。夜里他梦见柯温系着围裙站在床边，问他：“羊肥不肥？”第二天他挑了最肥的一只，赶了三十里路，给你送了过来。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_so_be_it && !flag.gd_c_home',
+      title: '切得很厚的肉',
+      text: [
+        '达梅里亚王宫的规矩改了，端菜的人不用低着头走。有个新来的切肉匠不知道为什么，去问马里昂。马里昂说：“从前有个人端着刀走过来，全场没有一个人看他的脸。你把头抬起来，叫我看见你。”',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_so_be_it && flag.gd_c_home',
+      title: '捡刀的国王',
+      text: [
+        '柯温活到七十九岁，死在自己床上，临死前还嫌粥稀。送葬那天，马里昂走在棺材旁边，哭得比你还凶。大臣们小声问，陛下怎么跟个切肉的这么亲。马里昂说：“我替他捡过一把刀。”再问，他就不肯讲了。',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.debt_paid && flag.fin_your_nod',
+      title: '出师',
+      text: [
+        '马里昂每个月带着肉上门，站在院子里自己切，切厚了，柯温不吃。切到第六年，柯温把一盘都吃完了，擦擦嘴：“行了，你出师了，下个月别来了。”马里昂端着空盘子，眼圈都红了。柯温说：“下个月我去你家。”',
+      ],
+    },
+    {
+      if: 'origin == \'dameria\' && flag.fin_nobody',
+      title: '上游的坟',
+      text: [
+        '你在渡口上游给柯温立了一座空坟，碑上只刻了名字。有一年开春你去扫，已经有人扫过了。碑前放着一盘肉，切得很厚，旁边压着一枚红宝石戒指，就是当年叫他端刀的那一枚。你把肉吃了，戒指扔进了河里。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_homebound',
+      title: '那个枪头',
+      text: [
+        '枪头挂在洛伦泰内王宫的正厅，下面刻着一行字：鲁本二世死于此，换枪头的是他的妻子。伊奥瑞尔每天从那里走过，从来不绕路。雷安识字以后，念完那行字，转过头看她。她说：“是我。接着念，下面还有格里莫。”',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_cold_march',
+      title: '一袋豆子',
+      text: [
+        '骑士克雷格收到你托人捎的信，信里只有一句话：枪头是别人换的。他把自己关在屋里一整天，出来以后剃了胡子。第二年他骑马走到北边，给你带来一袋豆子，是老马夫格里莫当年藏在马厩里留给你的。你种了一半，另一半没有舍得种。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_high_hopes',
+      title: '太后的账本',
+      text: [
+        '太后的账本第一页还是那行字：弑君，一次，我。你把格里莫补在了旁边：饿死，一次，也算她的。下个月账本送回来，那一行下面多了一笔开支，是给王家大牢加的口粮。往后每年都有，她从来没有跟你提过。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_meltdown',
+      title: '红手套',
+      text: [
+        '雷安长大以后问过伊奥瑞尔，爹是怎么死的。她说：“枪头是我换的。”隔了几年他又问，她又答了一遍，一个字也没有改。第三次他没有再问，端来一盆热水，把她那双红手套摘下来，替她把手洗了。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_fifty_fourth',
+      title: '那匹老马',
+      text: [
+        '格里莫养过的那匹老马活到了三十一岁。每次出远门，好马随便你挑，你偏骑它。它走得慢，后面几百个人只好都跟着慢慢走。走到洛伦特大牢门口，它总要站一站。你就下来，陪它站着。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_early_empire',
+      title: '半块糕',
+      text: [
+        '太后每年去给格里莫的坟拔草，拔得还是难看，手上倒是拔出了茧。有一年她把雷安带去了，指着坟说，这里睡的人，是替娘挨饿死的。雷安把自己的糕放在坟前，走了几步又舍不得，回去掰了一半，说：“格里莫，咱们分。”',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_all_awake',
+      title: '两年牢',
+      text: [
+        '没有人判伊奥瑞尔。她自己走进了你坐过的那间牢房，门早就没有了，她还是坐满了两年，一天不差。雷安每天给她送饭。马童们养的那窝猫生了三窝小的，全认她。出来那天她一身猫毛，问你：“格里莫喜不喜欢猫？”',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_so_be_it && !flag.gd_c_home',
+      title: '踢人的马',
+      text: [
+        '太后伊奥瑞尔刷了十一年马，那匹踢过她的马后来只肯让她刷。她儿子雷安长大以后，每次要签字杀人，先去马厩站一会儿。他说他母亲在那里，什么都不说，就是刷马。那些字，他一个也没有签过。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_so_be_it && flag.gd_c_home',
+      title: '谁动过我的枪',
+      text: [
+        '国王鲁本二世摸着头上的包，活到了六十岁，始终没有查出来是谁动过他的枪。每次他要跟太后吵架，太后就看一眼墙上那支钝枪头，不吵了。每年到了比武那天，她都让厨房给他加一道菜。他问为什么，她说没有为什么。',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.debt_paid && flag.fin_your_nod',
+      title: '两年的马料',
+      text: [
+        '你那两年牢不算数了，太后还是要赔。她把两年的牢饭折成马料，一袋一袋扛给格里莫，扛得动，就是走得慢。扛完最后一袋，格里莫给她倒了杯水：“夫人，您下次来，空着手就行。”',
+      ],
+    },
+    {
+      if: 'origin == \'lorent\' && flag.fin_nobody',
+      title: '马具铺',
+      text: [
+        '骑士克雷格辞了差事，在渡口旁边开了间马具铺，跟你做了很多年邻居。你们两个从来没有提过那场比武。有一天他补着马鞍，忽然说：“那年给我递枪的孩子要是还活着，我想请{ta}喝一杯。”你说：“那你请吧。”',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_homebound',
+      title: '水打回来没有',
+      text: [
+        '母亲回家那天，推开门先看水缸，缸是空的。她骂了你一顿，自己去挑水，走到半路停下来哭。你给她填的那座空坟，她在上面种了一架南瓜。邻居说不吉利，她说：“我的坟，我说了算。”',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_cold_march',
+      title: '又一座空坟',
+      text: [
+        '往北的路上，加雷克倒在雪里不肯起来，你母亲把他拽了起来：“四万个人都走完了，你凭什么躺着？”他哭着走到了最前面。第二年他沉在冰下面，没有找着。你母亲给他堆了一座空坟，一锹一锹拍得很实：“这个活，我们家熟。”',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_high_hopes',
+      title: '垫桌脚的名单',
+      text: [
+        '加雷克带着四万人的名单来还账，你母亲让他先把院子扫了。扫完院子，她又指指柴堆。劈完柴天黑了，她给他盛了碗饭，把名单折起来垫了桌脚。加雷克说，那是四万个人的名字。她说：“人都回家了，还留着它干什么？”',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_meltdown',
+      title: '手背上的疤',
+      text: [
+        '母亲在山口教孩子们打水，谁洒了谁重打。有人问她手背上的疤是怎么来的，她拿勺子指着你：“护这个淘气包，热油溅的。”孩子们一起转过头来看你。你一把年纪了，脸还是红了。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_fifty_fourth',
+      title: '最后一桶水',
+      text: [
+        '母亲活到八十三岁。最后那天早上她说渴，你拎着桶跑到井边，跑得跟小时候一样快。水打回来的时候，她还在。她喝了一口：“凉的。”又喝了一口，握着你的手，睡着了。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_early_empire',
+      title: '总厨',
+      text: [
+        '母亲当了皇宫的总厨，不许人管她叫太后，说这个名字不吉利。五位国王来议事，饭自己盛，碗自己洗。加雷克洗得最干净，有一次她顺手摸了摸他的头。那天下午，他什么都答应了，隔壁国多要了两座桥。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_all_awake',
+      title: '加雷克的瓢',
+      text: [
+        '加雷克那顶王冠一直扣在你家水缸上，当瓢用。他走完四万家回来，上门讨水喝，母亲给他舀了一冠。他喝完看了看，问这瓢怎么有点眼熟。她说：“你的。要不要拿走？”他说不要，就是扎嘴。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_so_be_it && !flag.gd_c_home',
+      title: '后山的豆子',
+      text: [
+        '托本坟头的豆子一年比一年多。你母亲煮了一大锅，叫你给四万个回了家的人一家送一碗。你送了三年。有一家的老兵吃着吃着放下了碗，说：“托本？捏人鼻子的那个？”那天你在他家住下了，听他讲了一夜。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_so_be_it && flag.gd_c_home',
+      title: '后山的豆子',
+      text: [
+        '从前是坟的后山，你母亲种了一坡豆子。她每年让你去收，你每年都绕着中间那块地走。她看出来了，有一天把你拽到正中间，跺了跺脚：“踩实点。我在上面呢，不在下面。”',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.debt_paid && flag.fin_your_nod',
+      title: '倒了一年的酒',
+      text: [
+        '母亲给人倒了七年酒，罚加雷克给她倒一年，一滴也不许洒。满一年那天，她把壶接了过来，给他也倒了一杯：“行了，回家吧。”他喝完，第二天又来了，说家里没有人骂他，吃饭不香。',
+      ],
+    },
+    {
+      if: 'origin == \'ebonmarck\' && flag.fin_nobody',
+      title: '管船钱的娘',
+      text: [
+        '你娘在渡口住了下来，管收船钱。过河的仆人她一个也不收，过河的将军她收双份。有一天国王加雷克坐船，她把他打量了一遍：“四万人的名单，是你写的？”他把身上的钱全掏了出来。她一个铜子一个铜子地数，数了一路，找了他三个。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_homebound',
+      title: '船册',
+      text: [
+        '伊贝尼昂刻完三百零一个名字，手抖了半年，拿不稳杯子。你的名字在最后一行，刻得最深。他的女儿拉娜哈莉后来嫁给了一个叫贾赫的精灵将军，出嫁的时候，第一张请帖送到了你姐姐手里，是亲王亲自送的，在门口站到她收下为止。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_cold_march',
+      title: '船册',
+      text: [
+        '姐姐没有回海上，她在北边教大家打活扣，绑雪橇，绑帐篷，绑乱跑的孩子。后来亲王的女儿拉娜哈莉嫁给了精灵将军贾赫，婚礼上念船册，念到你们{m:姐弟|f:姐妹}俩，全船站了起来，朝北边敬了一杯。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_high_hopes',
+      title: '船册',
+      text: [
+        '亲王的女儿拉娜哈莉嫁给了一个叫贾赫的精灵将军。临上船，她把船册带走了，说不能放在父亲手里。伊贝尼昂站在码头上，把三百零一个名字从头背了一遍，一个也没有错。她在船上听着，叫人把船开慢了一点。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_meltdown',
+      title: '擦钟',
+      text: [
+        '每年立约日，你姐姐带一块布上山擦钟，别的地方随便抹两下，擦到你的名字要擦很久。有一年伊贝尼昂也去了，带着自己的布，不敢靠近。她往旁边让了让，把钟口最脏的那一圈留给了他。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_fifty_fourth',
+      title: '少一面墙的房子',
+      text: [
+        '三百个精灵坐船回到海边，盖第一间屋子的时候，菲莉娜拉不让砌墙。她搬了七年石头，说这辈子不想再看见一堵。后来下大雨，大家挤在屋子中间发抖，她才让人砌了三面。朝海的那一面，一直敞着。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_early_empire',
+      title: '刮过的那一行',
+      text: [
+        '船册收在精灵码头的一间屋子里，谁都能去翻，看门的是亲王伊贝尼昂。有孩子指着刮过的那一行问他为什么。他说：“这个人说了真话，我把名字刮掉了。你摸摸，后来刻回去的，比别的都深。”',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_all_awake',
+      title: '没毛病了',
+      text: [
+        '亲王不戴冠了，光着头刻名字，一天刻三个，刻完了从第一个再描一遍。你姐姐路过总要挑一笔毛病，他就磨掉重刻。刻到第九年，她看了很久，说：“没毛病了。”他拿着刀愣在那里：“那我明天干什么？”',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_so_be_it && !flag.gd_c_home',
+      title: '歪墙',
+      text: [
+        '亲王砌歪的第一面墙，三百个人谁也没有让他拆。你姐姐住在那一间，床是斜的，苹果放在桌上会自己滚。有人劝她换一间，她说不换：“他弯着腰砌的。我就爱看这个。”',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_so_be_it && flag.gd_c_home',
+      title: '亲王的门',
+      text: [
+        '亲王排了两年队，分到最靠边的一间房。搬进去那天，他发现只有自己这扇门上没有名字，去问你姐姐。她把刻刀递给他：“自己刻。刻浅一点也行，没有人会刮你的。”',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.debt_paid && flag.fin_your_nod',
+      title: '哄孩子的名单',
+      text: [
+        '亲王每次想说“淹死了”，就没有声音，只好把三百零一个名字从头念一遍，念完天都黑了。他的女儿拉娜哈莉嫌慢，陪着他一起念。后来念成了习惯，哄孩子睡觉也念这个。他外孙会叫的第一个名字，是你的。',
+      ],
+    },
+    {
+      if: 'origin == \'ibevar\' && flag.fin_nobody',
+      title: '船头的名字',
+      text: [
+        '你姐姐把那条旧船刷了新漆，船头刻了两个名字，她的和你的。有一年亲王伊贝尼昂坐船过河，看见了，站着没有敢坐。快靠岸的时候他问，能不能把剩下的二百九十九个也刻上。你姐姐把刀给了他。船在河里漂了一整天。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_homebound',
+      title: '三十里路',
+      text: [
+        '戴伦问你，那三十里路他哭了没有。你说哭了，哭得整条路的狗都跟着叫。他很高兴，让你再讲一遍。内尔的坟前从此有人系靴带，系好，解开，再系一遍，系给她看。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_cold_march',
+      title: '还差二十四里',
+      text: [
+        '你往北走，戴伦送了三里，又送了三里，巴里说过的话他一句也没有听。他算过了，你抱他走过三十里，他还差你二十四里。后来他每年往北边捎一双靴子，靴带是他自己系的。二十岁那年，他自己走着来了。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_high_hopes',
+      title: '小板凳',
+      text: [
+        '戴伦在帘子后面有一张小板凳。议事议到无聊的地方，他就凑过来问你内尔的事：她洗衣服快不快，她凶不凶，她唱不唱歌。你知道的不多，每次都答。有些是你编的。他听得出来，也不说。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_meltdown',
+      title: '三十里路',
+      text: [
+        '戴伦九岁生日那天骑着他的真马，沿着你当年抱他跑过的路走了一遍，三十里，走了一整天。到了头，他下马，说：“这么远啊。”那天晚上睡着以前，他喊了你一声“{m:爹|f:娘}”，喊完马上装睡。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_fifty_fourth',
+      title: '半路上的灯',
+      text: [
+        '戴伦十二岁那年，在三十里路的半道上盖了一间小屋，放着水，干粮和一盏灯，走夜路的人都能进去。门上写的是内尔的名字。有一年冬天，一个抱着孩子赶路的年轻人在里面躲过了一场雪，走的时候把灯添满了油。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_early_empire',
+      title: '提亲',
+      text: [
+        '戴伦十八岁那年想娶亲，姑娘的爹问他家里是干什么的。他说，娘是洗衣服的，抱我来的是皇帝。姑娘的爹以为他吹牛，放狗把他撵了出来。第二天你上门替他提亲，也被狗撵了出来。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_all_awake',
+      title: '一排袜子',
+      text: [
+        '戴伦每天自己洗袜子，说这是家传的手艺，洗完就晾在内尔坟前。路过的人以为这是什么风俗，也跟着晾。后来那里挂满了全坎诺的袜子，风一吹，她坟前热闹得很。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_so_be_it && !flag.gd_c_home',
+      title: '三十棵树',
+      text: [
+        '戴伦长到十五岁，个子比你高了，那三十里路他半天就能走完。有一年他走到半路，碰见一个抱着孩子的女人，跑得靴子都掉了。他把孩子接过来，把她也背了起来，一直送到门口。他说：“我认得路。”',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_so_be_it && flag.gd_c_home',
+      title: '三十里路',
+      text: [
+        '那三十里路夜里自己会亮，赶夜路的人都爱走，说走到头总能闻见肥皂味。内尔住在路那一头，戴伦住在这一头，两个人每天约在中间吃饭。戴伦长到十五岁，个子比她高了，还是每次都跑着去。',
+      ],
+    },
+    {
+      if: 'origin == \'wex\' && flag.debt_paid && flag.fin_your_nod',
+      title: '你站住',
+      text: [
+        '内尔回来以后，进谁家门都先看孩子的靴带。你怕她怪你，把戴伦往屋里一送，转身想走。她头也不抬：“你站住。三十里路，你也没吃饭吧？”那天她给你盛了三次，你吃了三次。',
+      ],
+    },
+    {
+      if: 'flag.barry_dead && !flag.fin_nobody && !flag.gd_t_won',
+      title: '巴里',
+      text: [
+        '戴伦每年给巴里坟前放一碗汤，洋葱挑得干干净净。放到第十年，坟旁边长出来一片洋葱。戴伦站着看了很久，说：“他故意的。”',
+      ],
+    },
+    {
+      if: 'flag.barry_dead && flag.gd_t_won',
+      title: '巴里',
+      text: [
+        '那天有人敲门，戴伦去开。死了的巴里端着锅站在门口，说路上耽搁了，汤有点凉。戴伦没有让他把锅放下来，直接抱住了他，汤洒了两个人一身。',
+      ],
+    },
+    {
+      if: '!flag.barry_dead && flag.barry_back && !flag.fin_nobody',
+      title: '巴里',
+      text: [
+        '巴里想起你以后，把忘掉你的那几个月算了算，一天欠你一碗汤，一共一百一十碗。你说不用补了。他说那不行，端着锅追了你半年。最后一碗你们两个分着喝的，还是没有洋葱。',
+      ],
+    },
+    {
+      if: '!flag.barry_dead && !flag.barry_back && !flag.fin_nobody',
+      title: '巴里',
+      text: [
+        '和约背面那个手印，是巴里握着戴伦的手按的。他憋了很久，自己说了。戴伦三天没有理他，第四天坐到饭桌前：“以后按手印先问我。”巴里说好，手抖得把汤盛到了桌子上。',
+      ],
+    },
+    {
+      if: 'flag.val_dead && !flag.fin_nobody && !flag.gd_t_won',
+      title: '瓦勒兰',
+      text: [
+        '瓦勒兰死在你手里，他的剑你一直带着。每天早上，有人看见你擦一双靴子，不是你的，大了两号，鞋底一点泥也没有。',
+      ],
+    },
+    {
+      if: 'flag.val_own && !flag.val_dead && !flag.fin_nobody',
+      title: '瓦勒兰',
+      text: [
+        '二十三位使者是瓦勒兰杀的，他一家一家上门。有人拿扫帚打他，有人关着门不见。有一家的老太太给他倒了杯水，问她儿子最后说了什么。他说：“他以为我是来添炭的，跟我说了声谢谢。”老太太把门开大了一点，让他进去坐。',
+      ],
+    },
+    {
+      if: 'flag.val_back && !flag.val_dead && !flag.val_own && !flag.fin_nobody && !flag.gd_t_won',
+      title: '瓦勒兰',
+      text: [
+        '瓦勒兰每天早上还是先看靴子，看完抬头跟你说一声：“干净的。”你就说：“知道了。”{?flag.dock_fire:码头着火的那天，你们两个每年都去水边站着，站到天黑，回来的路上他请你吃一碗面。|有一天他睡过了头，靴子也没有看就跑来吃早饭，吃到一半才想起来。你说：“我替你看了。”}',
+      ],
+    },
+    {
+      if: 'flag.val_bound && !flag.val_back && !flag.val_own && !flag.val_dead && !flag.fin_nobody && !flag.gd_t_won',
+      title: '瓦勒兰',
+      text: [
+        '你用一句话叫瓦勒兰放下过剑，跟他从前的主子一样。这件事他记了十年。第十年他喝醉了，把剑往桌上一拍：“您再说一遍试试。”你说：“拿起来。”他愣了一下，笑得趴在桌上，剑也没有拿。',
+      ],
+    },
+    {
+      if: 'flag.val_oath2 && !flag.val_back && !flag.val_bound && !flag.val_own && !flag.val_dead && !flag.fin_nobody && !flag.gd_t_won',
+      title: '瓦勒兰',
+      text: [
+        '你让瓦勒兰发过誓，绳子满七圈的那天由他动手杀你。后来用不上了，他还是每天早上来看一眼你的脖子，看完去吃早饭。有一天他忘了看，自己吓了一跳，跑回来补看，手里还拿着半张饼。',
+      ],
+    },
+    {
+      if: '!flag.val_own && !flag.val_back && !flag.val_bound && !flag.val_oath2 && !flag.val_dead && !flag.fin_nobody && !flag.gd_t_won',
+      title: '瓦勒兰',
+      text: [
+        '瓦勒兰回了恩特本，把城门驿馆重新盖了起来，自己当掌柜。住店的问他从前是干什么的，他说杀过人，就在这里，二十三个。有的客人连夜退了房，有的客人下楼来，陪他坐到了天亮。',
+      ],
+    },
+    {
+      if: 'flag.gd_t_won && !flag.fin_nobody',
+      title: '瓦勒兰',
+      text: [
+        '{?flag.dock_fire:瓦勒兰杀过二十三个使者，他们的坟在恩特本城外。你问过他要不要你点个头。他想了一夜，说先让他去给每一座坟磕过头，再来求你。他走了二十三天，回来的那天，坟全空了，驿馆里有人在喊添炭。|驿馆的二十三个使者都活了过来，瓦勒兰给他们一人送了一双新靴子，放在门口就跑。最小的蒂莫追出来，追了半条街：“大哥！这两只都是左脚！”}',
+      ],
+    },
+    {
+      if: 'flag.vezina_dead && !flag.fin_nobody',
+      title: '薇齐娜',
+      text: [
+        '薇齐娜的小本子在你手里，最后一页记着你的绳痕，写的是真数。旁边画了一条线，线下面写着：比我报的多一圈，{ta}早就知道。你在后面添了一个零。',
+      ],
+    },
+    {
+      if: 'flag.vez_loyal && !flag.vez_eye_ok && !flag.vezina_dead && !flag.fin_nobody',
+      title: '薇齐娜',
+      text: [
+        '薇齐娜左眼蒙着一块黑布，说少一只眼睛，数数反而快了，因为不用看两遍。师门以为她死了，在大墓地给她修了一座很好的坟。她每年自己去扫，顺便把供在前面的饼吃掉。',
+      ],
+    },
+    {
+      if: '!(flag.vez_loyal && !flag.vez_eye_ok) && !flag.vezina_dead && !flag.fin_nobody',
+      title: '薇齐娜',
+      text: [
+        '薇齐娜再也没有回过渡鸦先知会。她在大墓地有一座自己的坟，修得很好，每年她去拔草，换花{?flag.folcard_dead:|，跟福尔卡德喝一杯}。有人问她算不算得出将来。她说：“算得出，明天下雨。”第二天是个大晴天，她很高兴。',
+      ],
+    },
+    {
+      if: 'flag.liv_left && !flag.cand_liv && !flag.fin_nobody && !flag.fin_cold_march',
+      title: '卡斯坦',
+      text: [
+        '卡斯坦走了以后没有回来，过路费倒是年年寄来，一文不多，一文不少，附着一张按了爪印的条子。第五年的条子上歪歪扭扭写了三个字，是她自己写的：不生气。第六年，她踹开你家的门，问有没有饭。',
+      ],
+    },
+    {
+      if: 'flag.cand_liv && !flag.fin_nobody',
+      title: '卡斯坦',
+      text: [
+        '{?flag.fin_fifty_fourth || flag.fin_so_be_it || flag.fin_cold_march:|卡斯坦离皇帝那张椅子只差过几步。有人拿这件事笑她，她把斧头往桌上一放：“老娘坐过，硌屁股。”}她学会认字以后，把老皇帝写给她的那封信自己念了一遍。{?flag.c_letter_kind:念完她来找你，说你当年替她念的那一封比这封好，让你再念一遍。你还记得，一个字也没有念错。|念完烧了，灰撒在了沼泽堡。她说：“字真丑。跟老娘的一样丑。”}',
+      ],
+    },
+    {
+      if: '!flag.liv_left && !flag.cand_liv && !flag.fin_nobody && !flag.fin_cold_march',
+      title: '卡斯坦',
+      text: [
+        '卡斯坦的收费口开成了坎诺最大的一座桥，过桥交三文，没有钱的背一百个兵的名字也算。名单贴在桥头，一万个，是她一个一个问来的。常走这座桥的孩子都会背，有老兵的家里人听见，就站住不走了。',
+      ],
+    },
+    {
+      if: '(flag.fin_homebound || flag.fin_cold_march || flag.fin_high_hopes)',
+      title: '戴伦',
+      text: [
+        '戴伦当了一辈子威克斯公爵，活到很老。签字以前他总要问一句：“这上面写的，背面还有没有？”大臣们嫌他麻烦，从此威克斯的公文都只写一面。他的孙子问他为什么，他把领子拉下来，给孩子看脖子上那圈很淡的印子。',
+      ],
+    },
+    {
+      if: 'flag.rw_won || flag.gd_won',
+      title: '戴伦',
+      text: [
+        '戴伦长到十五岁，个子比你高了，靴带还是散的。有人问他小时候怕不怕，他说怕，后来有个人替他挂了绳子，就不怕了。他还会数那一百下，跟人打赌憋气的时候拿出来用，从来没有输过。',
+      ],
+    },
+    {
+      if: 'flag.roen_barefoot && !flag.fin_nobody',
+      title: '罗恩的铺子',
+      text: [
+        '光着脚回过家的罗恩后来开了一间靴子铺，手艺一般，脾气好了很多。墙上挂着一幅画，画的是一双光脚。有穷人进来看两眼又往外走，他就喊住人家：“试试，不要钱。脚都一样。”',
+      ],
+    },
+    {
+      if: 'flag.folcard_dead && !flag.fin_nobody',
+      title: '福尔卡德',
+      text: [
+        '管大墓地的福尔卡德死了以后，换了一位半身人姑娘管账，是他的徒弟。来认尸的人进门，她先递一块饼，跟师父从前一样。有人尝出来不是一个味道，她说：“他那个方子，盐写错了。我改过来了。”',
+      ],
+    },
+    {
+      if: '!flag.folcard_dead && !flag.fin_nobody',
+      title: '福尔卡德',
+      text: [
+        '福尔卡德把那三百九十口棺材全劈了，拿来烤饼，请从棺材里出来的人回来吃。来了三百八十七个，三个人路远，捎了信。他把三张饼包好寄了出去，自己坐在空屋子里，第一次觉得大墓地太大了。',
+      ],
+    },
+    {
+      if: '(flag.fin_high_hopes || flag.rw_t_won || flag.gd_t_won) && ((flag.forgot_folcard && !flag.folcard_dead) || flag.forgot_finnic || flag.forgot_clari)',
+      title: '忘过你的人',
+      text: [
+        { if: 'flag.forgot_folcard && !flag.folcard_dead', text: '大墓地的福尔卡德想起你以后，背着一筐饼走了三天三夜，进门先问：“你叫什么？别说，让我说。”他说对了，坐在地上哭了一场，饼也压碎了。' },
+        { if: 'flag.forgot_finnic', text: '半身人国王芬尼克把欠你的酒装了一车，走到城门口，自己喝掉了半车，醉倒在你家门前。他手里攥着一张条子，上面写着你的名字，怕半路又忘了。' },
+        { if: 'flag.forgot_clari', text: '女王克拉丽蒙德每年给你写一封信，开头总是先把你的名字写三遍，再写正事。有一年正事只有一句：没有事，练字。' },
+      ],
+    },
+    {
+      if: 'flag.dock_fire && (flag.fin_high_hopes || flag.rw_t_won)',
+      title: '一百二十盏灯',
+      text: [
+        '每年那一天，码头上放一百二十盏灯，给那晚烧死的人。{?flag.t_confess || flag.rw_t_won:攥石头的老太太站在你旁边，替你挡着风。她从来不跟你说话。你的灯灭了，她就把自己的火递过来。|第十一年，攥石头的老太太走到你旁边，问那道令是不是你下的。你说是。她把攥了十一年的石头扔进海里，甩了甩手腕：“酸。”然后去点她孙子的那一盏。}',
+      ],
+    },
+    {
+      if: 'flag.t_masilda && !flag.fin_nobody',
+      title: '玛希尔达的长桌',
+      text: [
+        '玛希尔达把塔里四十间牢房的门全拆了，门板拼成一张长桌，摆在院子里吃饭。她娘玛法尔达当年说过，下令打仗的不是术士王，被人当成疯子关到死。桌子最前面空着一把椅子，每天开饭前她先喊一声：“娘，您说对了。”',
+      ],
+    },
+    {
+      if: 'flag.t_street && !flag.fin_nobody',
+      title: '箍桶街',
+      text: [
+        '箍桶街的人有段日子发不出声音，是你还给他们的。从那以后，整条街的人说话都像吵架，半夜也不肯小声。隔壁街来告状，他们说：“趁着有，多用用。”',
+      ],
+    },
+    {
+      if: 'flag.melcor_spared && !flag.fin_nobody',
+      title: '驯师和鸭子',
+      text: [
+        '替五国看管过没醒的人的驯师梅尔科尔改行养鸭子，还是吹哨子。鸭子不听他的，他追出去三里，累得坐在田埂上。装死骗过你的那个老戏子路过，看了一会儿：“它们比我们有骨气。”两个人合伙排了一出戏，鸭子演得最好。',
+      ],
+    },
+    {
+      if: 'flag.iacob_sold && !flag.fin_nobody',
+      title: '亚科布的当铺',
+      text: [
+        '佣兵亚科布开了一间当铺，招牌上写着信誉第一。墙上裱着一张单子，是他把你卖过{?flag.rw_c_won:七|六}次的价钱，一次比一次高。有人出大钱要买这张单子，他不肯，说是镇店的。你去看过一次，他收了你门票。',
+      ],
+    },
+    {
+      if: 'flag.c_cut_down && !flag.fin_nobody',
+      title: '两圈印子',
+      text: [
+        '你从房梁上砍下来的那个刺客埃德，脖子上的紫印一直没有消。他每年来找你喝一次酒，两个上过绳子的人把领子拉开比一比，谁的印子浅，谁多喝一杯。他从来没有赢过你，每年都喝得很醉。',
+      ],
+    },
+    {
+      if: '(flag.fin_homebound || flag.rw_s_won || flag.gd_s_won)',
+      title: '沼泽堡的粥',
+      text: [
+        '人都走光了，独腿队长布罗恩费尔德还住在沼泽堡，每天早上煮一大锅粥，煮好了才发现没有人喝。后来有人闻着味道过来，坐下了。再后来，赶路的都知道那里有粥，不要钱，喝完得把自己的名字大声报一遍。',
+      ],
+    },
+    {
+      if: 'flag.caylen_rest && !flag.fin_nobody',
+      title: '桥头练剑',
+      text: [
+        '死了的凯伦在桥上说过，克拉丽蒙德的剑拿低了。从那以后，她每年到老师入土的桥头练一天剑，练完问旁边的人：“还低不低？”有一年答话的是个六岁的孩子，说低了。她信了，又练了一晚上。',
+      ],
+    },
+    {
+      if: 'flag.crossed && !flag.fin_nobody && visited.a2s_13',
+      title: '走过的另一条路',
+      text: [
+        '你半路离开过矿上那些人。工头班德找上门来，手里拎着一块咸肉，往桌上一放：“你走的那天没有吃早饭。”他女儿伊迪丝躲在他背后瞪你，瞪到饭快吃完，把自己碗里的肥肉夹给了你。',
+      ],
+    },
+    {
+      if: 'flag.crossed && !flag.fin_nobody && visited.a2c_13',
+      title: '走过的另一条路',
+      text: [
+        '你半路离开过卡斯托纳斯。守砖人找人写信骂你，说走也不说一声，汤都盛好了。信里裹着一把小号的铁勺，他说大的自己留着，小的给你，路上打狼用。你一直拿它喝汤。',
+      ],
+    },
+    {
+      if: 'flag.crossed && !flag.fin_nobody && visited.a2t_13',
+      title: '走过的另一条路',
+      text: [
+        '你半路离开过贤者塔，课只听了一半。过了几年，汉娜给你捎来一本笔记，是剩下的那一半，一堂也没有漏。她坐在最后一排替你抄的，每次大法师点到你的名字，她都答一声：“{ta}有事。”',
+      ],
+    },
+    {
+      if: 'flag.rt_paid && !flag.fin_nobody && flag.f_sapphire',
+      title: '背上的伤',
+      text: [
+        '你第一次翻脸，克拉丽蒙德扔了一把刀，扎在你背上。那把刀你一直留着。有一年她上门来要，说当时手快了。你说不还，切肉挺好用。她摸了摸刀口，说钝了，坐在你家门槛上磨了一下午。',
+      ],
+    },
+    {
+      if: 'flag.rt_paid && !flag.fin_nobody && flag.f_rites',
+      title: '背上的伤',
+      text: [
+        '你第一次翻脸，加雷克射了你一箭，扎在背上。后来他把那支箭讨了回去，折成两截，一截给你，一截自己带着。他说往后看他不顺眼，就拿你那一截扎他。你拿它当了门闩。',
+      ],
+    },
+    {
+      if: 'flag.rt_paid && !flag.fin_nobody && flag.f_staff && !(flag.awakened && flag.rt_s)',
+      title: '断了半截的影子',
+      text: [
+        '你第一次翻脸，大法师加里昂拿木腿踩断了你半截影子，后来也没有还。从那以后，你的影子比别人的短，太阳再低也拉不长。孩子们都喜欢跟你站在一起，说这样显得他们高。',
+      ],
+    },
+    {
+      if: 'flag.fin_homebound',
+      title: '登记册',
+      text: [
+        '书记官退休那天，把1022年那本登记册偷偷带回了家。儿子问他拿这个干什么，他翻到你那一页。当年他只写了监誓人一名，过了一年才补上名字。他说：“这一栏我当年忘了问。你看，补得多好。”',
+      ],
+    },
+    {
+      if: 'flag.fin_cold_march',
+      title: '登记册',
+      text: [
+        '书记官退休那天，翻开1022年那本登记册，找到“监誓人一名”那一行，在旁边补上了你的名字。字怎么写，他是专门托人去北边问来的，来回走了七个月。',
+      ],
+    },
+    {
+      if: 'flag.fin_high_hopes',
+      title: '登记册',
+      text: [
+        '你说了别写，书记官就真的没有写。1022年那本登记册上，监誓人那一栏只有一个圆圆的汤碗印子，是你当年搁碗搁的。厚望会每来一个新学生，都要先去看一眼那个印子。',
+      ],
+    },
+    {
+      if: '(flag.rw_won || flag.gd_won) && !flag.rw_t_won',
+      title: '登记册',
+      text: [
+        '书记官请了一天假，这是他当差四十年来第一次。他冻得直跺脚，站在你家门口，说登记册上有一栏一直空着，当年他只写了监誓人一名。你报了名字，他一笔一画写完，吹干了，问你：“来都来了，有没有饭？”',
+      ],
+    },
+    {
+      if: 'is.immortal && !flag.fin_nobody',
+      title: '三百年后',
+      text: [
+        '旧斗兽场每年演一出戏，戏名叫《绞监誓人》。这一年演监誓人的病了，班主在街上一把拉住你，说你长得有点像。你上了台，套上绳圈，老老实实踢了一百下。台下的孩子直喊：“演得不像！真的早就死了！”',
+      ],
+    },
+  ],
+  flagNotes: {
+    f_sapphire: '出发时选了剑',
+    f_rites: '出发时选了冠',
+    f_staff: '出发时选了杖',
+    rt_s: '走的是剑线',
+    rt_c: '走的是冠线',
+    rt_t: '走的是杖线',
+    rt_paid: '背着自己的阵营改了线',
+    crossed: '第二幕末改道',
+    walked_away: '走人',
+    gd_from_a1: '从第一幕末进的神线',
+    gd_from_a2: '从第二幕进的神线',
+    gd_from_a3: '从第三幕末进的神线',
+    gd_from_f: '从终章进的神线',
+    rw_s_started: '进了剑线凡人改写',
+    rw_c_started: '进了冠线凡人改写',
+    rw_t_started: '进了杖线凡人改写',
+    gd_s_started: '进了剑线神的改写',
+    gd_c_started: '进了冠线神的改写',
+    gd_t_started: '进了杖线神的改写',
+    rw_won: '凡人改写完成',
+    rw_s_won: '剑线凡人改写完成',
+    rw_c_won: '冠线凡人改写完成',
+    rw_t_won: '杖线凡人改写完成',
+    gd_won: '神的改写完成',
+    gd_s_won: '剑线神的改写完成',
+    gd_c_won: '冠线神的改写完成',
+    gd_t_won: '杖线神的改写完成',
+    fin_homebound: '结局：回家的人',
+    fin_meltdown: '结局：熔冠',
+    fin_all_awake: '结局：都醒醒',
+    fin_cold_march: '结局：寒行军',
+    fin_fifty_fourth: '结局：第五十四位',
+    fin_so_be_it: '结局：应当如此',
+    fin_high_hopes: '结局：厚望会',
+    fin_early_empire: '结局：早了一百九十九年',
+    fin_your_nod: '结局：你说了算',
+    fin_nobody: '结局：查无此人',
+    debt_paid: '私债了结',
+    hanged_once: '上过绞架',
+    dam_covered: '切肉圆过场，马里昂记得你救过他面子',
+    dam_heard_treaty: '听过柯温背的条文，念背面时你能接下一句',
+    dam_accused: '当众指过国王',
+    lor_said_it: '当面说过是太后',
+    lor_glove: '手里有太后的红手套',
+    lor_tip: '拿到换下来的枪头',
+    lor_plate: '请过太后先尝',
+    ebo_blade: '刀架过太后脖子',
+    ebo_punched: '打过加雷克',
+    ebo_called: '绞架上叫了娘',
+    ibe_defied: '当众又说了一遍',
+    ibe_showed: '族人见过那些沾着石灰的石头',
+    ibe_shouted: '工地外的族人听见过',
+    ibe_bargain: '亲王答应过亲手刻回去',
+    wex_gave_tob: '交出过托布',
+    wex_told_barry: '巴里早知道你是谁',
+    wex_deal: '摄政们发过誓',
+    marion_owes: '马里昂的欠条',
+    val_freed: '免了瓦勒兰的誓',
+    val_shielded: '替他挡过火，手上有疤',
+    val_burned: '他毁了左脸',
+    ior_knows: '太后知道印里有人',
+    shoes_lost: '被剥了鞋',
+    took_rose_gold: '收过太后的钱，她拿这事反咬',
+    stole_barge: '偷的是太后的船',
+    clari_taught: '学了她半招',
+    heard_boy: '听过老人的声音从孩子嘴里出来',
+    roen_barefoot: '罗恩光脚回家',
+    saw_sleepers: '见过三百九十人喘气',
+    folcard_saved: '救活了福尔卡德',
+    folcard_dead: '福尔卡德死了',
+    gave_body: '亲手把尸首交给了坎雷克',
+    kept_body: '没有交尸首，扯下了名册一角',
+    saw_canrec: '见过灰袍',
+    lied_liv: '骗过卡斯坦',
+    told_liv: '对她说了实话',
+    liv_crowned_joke: '给她行过礼',
+    met_voice: '和印里的人说过话',
+    told_barry: '告诉过巴里',
+    told_valeran: '告诉过瓦勒兰',
+    told_vezina: '告诉过薇齐娜',
+    saw_empty_tent: '看见瓦勒兰的空床',
+    purser_spoke: '账房说了真话',
+    finnic_friend: '芬尼克欠你人情',
+    knows_valeran: '你晓得是他',
+    val_confronted: '拎着靴子当面问过他',
+    tried_halves: '试过“放下”和“回家去”的各种念法',
+    kitchen_step: '见过两百人迈一步',
+    marion_paid: '二十金冠还了',
+    marion_hint: '他说过背面钉着',
+    edith_fed: '喂过伊迪丝',
+    dam_knows: '达梅里亚出身知道真凶',
+    clari_ally: '一起劫过狱',
+    val_testify: '瓦勒兰当众作证',
+    val_hidden: '替瓦勒兰瞒着，没有交出他',
+    val_proof: '手里有太后下令的凭据',
+    ior_sorry: '太后当众认了：人是她派的',
+    ior_spared: '摘绳子的时候没有跟太后提条件',
+    rean_saved: '你把绳子从她儿子脖子上摘了下来',
+    read_back: '念过背面',
+    s_blinker: '认出班德是醒的',
+    edith_dad: '父女见面',
+    s_brok: '布洛克肯点炉',
+    roen_spared: '从井里拉了罗恩一把',
+    roen_well: '把罗恩留在井里',
+    ior_softened: '你把孩子递还给她',
+    s_took_one: '带走了一个人',
+    truth: '知道印里是老皇帝',
+    s_bluffed: '拿自己的命逼停过他',
+    liv_left: '卡斯坦走了',
+    liv_back: '卡斯坦自己回来了',
+    s_gave_self: '换下了四百个醒着的人，他们在绞架下接你',
+    s_hostage: '你拖她下过河，她的戒指裂了一枚',
+    s_called: '第一排那个人偏开过半寸',
+    s_cooks: '太后画舫上的厨娘跟了你',
+    barry_dead: '巴里死了',
+    barry_hurt: '巴里受了伤，活着',
+    pc_stabbed: '你带伤',
+    s_marion_shamed: '骂得马里昂低头，说服降4',
+    a2s_12_god: '神线选项，吊死的三个矿工活过来了',
+    awakened: '四万人醒了',
+    s_asked: '问过他们',
+    s_bucket: '提着水桶讨1015年的水钱，喝过水的兵不打你',
+    val_own: '瓦勒兰自己做了主',
+    s_dyren: '戴伦答应交出王冠',
+    s_marion: '马里昂答应交出王冠',
+    ior_let_go: '放她上船',
+    caylen_rest: '凯伦入土，rw_s_03 里他换到你这边',
+    s_tried: '审过',
+    ior_mercy: '放过了太后',
+    ior_shamed: '当众羞辱了太后',
+    king_smashed: '印砸了',
+    king_locked: '印锁进了红宝石矿的废井',
+    king_given: '印让回家的人一人一锤砸碎了',
+    clari_pulled: '冰上拉过她',
+    c_keeper: '守砖人信你',
+    c_body: '遗体到手',
+    iacob_hint: '倒戈是皇帝吩咐的',
+    c_chip: '誓石那一角',
+    iacob_sold: '卖了第六次',
+    c_pallbearers: '弓箭手下来抬棺。这些人后来也来开城门',
+    cand_liv: '候选人是卡斯坦',
+    cand_garrec: '候选人是加雷克',
+    kept_secret: '替克拉丽蒙德瞒着她瞎了',
+    told_blind: '把克拉丽蒙德瞎了说了出去',
+    c_wrong_man: '说过她杀错了人',
+    c_risen: '老皇帝回到自己身子',
+    c_noticed: '他不知道后半句',
+    c_cut_down: '救下刺客埃德',
+    liv_knows: '卡斯坦信你',
+    c_letter_true: '照原文把信念给卡斯坦听',
+    c_letter_kind: '念信的时候改了话',
+    warn_folcard: '敲了福尔卡德的门',
+    warn_barry: '敲了巴里和戴伦的门',
+    warn_vezina: '敲了薇齐娜的门',
+    warn_keeper: '敲了守砖人的门',
+    warn_brok: '敲了布洛克的门',
+    warn_knights: '去马厩叫醒了女王的骑士',
+    vezina_dead: '薇齐娜死了',
+    c_saved_other: '救下了落选的那一位',
+    c_other_hurt: '落选的那一位受了重伤，活着',
+    c_refused: '城头上不肯念名单',
+    c_changed_word: '城头上念名单时改了字',
+    c_swapped: '换过名字',
+    c_poison_bottle: '拿到太后的毒药',
+    c_owes_ior: '欠太后一笔账',
+    a3c_02_dog: '在箱子里学过狗叫',
+    a3c_02_open: '从箱子里当面站了出来',
+    c_bait: '你当饵',
+    c_poison: '喝过那杯酒',
+    c_saw_1015: '看见了老皇帝的1015年',
+    val_hand: '瓦勒兰守床时伤了手',
+    liv_wing: '卡斯坦守床时伤了翅膀',
+    c_city: '夺回了卡斯托纳斯',
+    c_other_back: '落选的那一位带兵回来了',
+    a3c_07_scraped: '在天上刮过飞龙脖子上的红印',
+    c_trials: '前面的试炼都做完了',
+    c_halfstep: '一万人停步',
+    c_calindal: '她给了你剑',
+    clari_truth: '照实告诉她那张脸',
+    c_exposed: '他喊漏了嘴，全天下都知道他是术士王',
+    c_crown_on: '羊把乌钢冠甩到你头上，正合适',
+    c_gravedigger: '吓住了埋你的一个小兵，他后来当殿作证',
+    c_ans_stand: '答应候选人站在他旁边',
+    c_clari_kill: '最后一剑是克拉丽蒙德刺的',
+    c_child_kill: '最后一剑是他自己的孩子刺的',
+    t_saw_cast: '看清他放咒以后手就空了',
+    t_wife: '当堂考过加里昂：霍斯特的老婆叫什么',
+    t_saw_noon: '用偷来的鸦眼看过明天正午',
+    left_hand_hint: '印里那位使唤你的手写字，用的是右手',
+    cmd_marion: '命令过马里昂',
+    cmd_garrec: '命令过加雷克',
+    cmd_ibenion: '命令过伊贝尼昂',
+    forgot_folcard: '福尔卡德忘了你',
+    forgot_finnic: '芬尼克忘了你',
+    forgot_edith: '伊迪丝忘了你',
+    forgot_clari: '克拉丽蒙德忘了你',
+    forgot_valeran: '瓦勒兰忘了你',
+    forgot_barry: '巴里忘了你',
+    t_street: '把声音还给了那条街',
+    t_three_kings: '三个国王挤进你的帐子讨好你',
+    t_drafter: '知道和约是加里昂起草的',
+    t_bought: '逼主君说出了卖你的价钱',
+    t_ior_bet: '太后押你赢',
+    dock_fire: '码头大火',
+    dock_order: '码头大火时又下了一道令',
+    dock_drag: '码头大火时一个一个往外拖人',
+    dock_cut: '码头大火时砍断了栈桥',
+    t_confess: '当众认过',
+    t_ibenion: '揭过伊贝尼昂',
+    val_gone: '瓦勒兰走了',
+    t_proof: '加里昂设局的凭据',
+    melcor_dead: '驯师梅尔科尔死了',
+    melcor_spared: '饶了驯师梅尔科尔',
+    t_mad: '加里昂宣布你神志不清',
+    t_sane: '玛希尔达替你翻了案',
+    t_rein: '老皇帝得听你的',
+    t_ior_deal: '跟太后做了买卖',
+    t_ior_ally: '太后站在你这边',
+    t_mouths: '借老皇帝的嘴喊退了三支军队',
+    t_fleet: '两支舰队下了锚',
+    t_barry_soup: '他的手记得你不吃洋葱',
+    t_masilda: '玛希尔达站过来',
+    val_back: '瓦勒兰回来了',
+    val_bound: '用一个字叫瓦勒兰放下了剑',
+    val_oath2: '答应满七圈那天由瓦勒兰动手',
+    val_dead: '瓦勒兰死在你手里',
+    t_duel_won: '斗法赢了',
+    gar_hanged: '加里昂上了绞架',
+    gar_dismissed: '加里昂不再是大法师',
+    gar_puppet: '加里昂照你说的写字',
+    king_kept: '老皇帝留在印里',
+    king_said_it: '老皇帝自己喊出了整句话',
+    barry_back: '巴里想起来了',
+    canrec_page_burned: '坎雷克名册的那一页烧了',
+    canrec_page_kept: '坎雷克名册的那一页留着',
+    canrec_cure: '先拿到一味解药',
+    vez_loyal: '薇齐娜选了你，没有动手',
+    vez_eye_ok: '薇齐娜的眼睛保住了',
+    king_dead: '老皇帝真死了',
+    king_mortal: '老皇帝成了一个普通老头',
+    rw_s_four: '四顶冠到手',
+    rw_canrec_burned: '坎雷克的名册烧光了',
+    rw_cure: '有了解药，1040年没有白疫',
+    rw_ior_home: '太后抱着儿子回家',
+    rw_ior_judged: '太后受了审',
+    rw_c_stabbed: '老皇帝挨了一剑，钻进飞龙',
+    rw_c_wyvern: '在天上杀死了飞龙里的老皇帝',
+    emp_candidate: '第五十四位是候选人',
+    emp_pc: '第五十四位是你',
+    emp_both: '你们两个一起坐',
+    rw_gar_judged: '当众审了加里昂',
+    rw_gar_teach: '罚加里昂去教书',
+    rw_t_free: '印砸了',
+    rw_t_keep: '印锁着，钥匙归戴伦',
+    gd_canrec_done: '没有白疫',
+    gd_s_dead_home: '十万死人回家吃了一顿晚饭',
+    gd_s_mothers: '答复了两位祷告的母亲',
+    gd_c_villages: '替上村和下村画了河',
+    gd_c_oldwomen: '叫两村的老太太自己商量',
+    gd_nichmer: '尼奇默的四十五年有了着落',
+    gd_clari_eyes: '克拉丽蒙德的眼睛好了',
+    gd_c_emp_liv: '山门为卡斯坦开',
+    gd_c_emp_garrec: '山门为加雷克开',
+    gd_c_emp_dyren: '山门为戴伦开',
+    gd_c_emp_baker: '山门为卖饼的开',
+    gd_c_emp_none: '山门擦掉了，谁都能上山',
+    gd_t_prayers: '答复了太后和马里昂的祷告',
+    gd_t_risen: '码头烧死的人都回来了',
+    a1_01_x: '本场走到第二步',
+    a1_07_x: '本场走到第二步',
+    a1_05_sunk: '月河上压死了老渔夫',
+    a1_05_saved: '月河上救了老渔夫',
+    a1_07_y: '本场走到第三步',
+    a1_08b_beard: '大胡子知道他爹还活着',
+    a1_08_x: '本场走到第二步',
+    a1_11_x: '本场走到第二步',
+    a1_14_names: '抄下了两百个仆人的名字和军团号',
+    a1_14_slip: '拿到太后借三十人一夜的条子',
+    a1_15_x: '本场走到第二步',
+    a1_18_x: '本场走到第二步',
+    a2c_04_sold: '本场走到第二步',
+    a2c_06_crown: '本场走到第二步',
+    a2c_07_accent: '听她说过，术士王骂的是宫里的脏话',
+    a2c_07_dead: '本场走到第二步',
+    a2c_08_met: '本场走到第二步',
+    a2c_09_twitch: '看见仆人跟着他一起动',
+    a2c_10_in: '本场走到第二步',
+    a2s_01_bell: '矿山的警钟响过',
+    a2s_03_here: '本场走到第二步',
+    a2s_05_warn: '罗恩说过那支烟花的引线不能拔',
+    a2s_09b_said: '是你开口叫一万两千人走回去的',
+    a2s_09b_row: '最后一排人钻进了林子',
+    a2s_10_cook: '高个子厨娘替你们喝了那锅药汤',
+    a2s_10_told: '你告诉太后汤里有药',
+    a2s_10b_leg: '瓦勒兰断了一条腿',
+    a2s_06_loose: '绳子先松了',
+    a2s_06_x: '本场走到第二步',
+    a2s_07_x: '本场走到第二步',
+    a2s_13_x: '本场走到第二步',
+    a2s_11_tied: '不许松绑，喂瓦勒兰喝汤',
+    a2s_11_x: '本场走到第二步',
+    a2t_03_x: '本场走到第二步',
+    a2t_06_x: '本场走到第二步',
+    a2t_07_x: '本场走到第二步',
+    a2t_08_x: '本场走到第二步',
+    a2t_09_x: '本场走到第二步',
+    a2t_10_x: '本场走到第二步',
+    a2t_12_x: '本场走到第二步',
+    a2t_12_y: '本场走到第二步',
+    a3c_01_captain: '本场走到第二步',
+    a3c_02_box: '本场走到第二步',
+    a3c_03_lied: '拖时间时撒谎让他识破了',
+    a3c_04_guard: '本场走到第二步',
+    a3c_09_ans: '答过候选人那句话',
+    a3s_03_x: '本场走到第二步',
+    a3s_03_y: '本场走到第二步',
+    a3s_04_x: '本场走到第二步',
+    a3s_06_x: '本场走到第二步',
+    a3s_07_stood: '本场走到第二步',
+    a3s_08_x: '本场走到第二步',
+    a3s_09_x: '本场走到第二步',
+    a3t_02_x: '本场走到第二步',
+    a2t_01_x: '本场走到第二步',
+    a2t_01_saw: '加里昂亲眼看见你的手自己写字',
+    a2t_01_ate: '你把那张纸吃了',
+    a2t_01_girl: '后排的姑娘替你说话被关进塔里',
+    a2t_12_z: '本场走到第四步',
+    a3t_04_y: '本场走到第三步',
+    f_t_01_quiz: '决战前考了加里昂那一题',
+    gd_t_06_y: '本场走到第三步',
+    a3t_04_x: '本场走到第二步',
+    a3t_07_met: '本场走到第二步',
+    a3t_07_won: '打赢了提剑来的瓦勒兰',
+    a3t_08_x: '本场走到第二步',
+    a3t_09_x: '本场走到第二步',
+    a3t_09_y: '本场走到第二步',
+    f_c_01_won: '本场走到第二步',
+    f_c_02_empty: '本场走到第二步',
+    f_c_03_down: '本场走到第二步',
+    f_s_01_x: '本场走到第二步',
+    f_t_03_x: '本场走到第二步',
+    gd_c_04_out: '本场走到第二步',
+    gd_c_05_canrec: '本场走到第二步',
+    gd_c_06_named: '本场走到第二步',
+    gd_s_02_x: '本场走到第二步',
+    gd_s_03_x: '本场走到第二步',
+    gd_s_05b_x: '本场走到第二步',
+    gd_s_06_x: '本场走到第二步',
+    gd_t_06_x: '本场走到第二步',
+    p_dameria_04_x: '本场走到第二步',
+    p_lorent_01_caught: '偷手套的时候让太后捏住了手腕',
+    p_lorent_04_x: '本场走到第二步',
+    rw_c_01_map: '本场走到第二步',
+    rw_c_02_poured: '本场走到第二步',
+    rw_c_04_hold: '本场走到第二步',
+    gd_c_home: '最后一笔给了自己家',
+    a3c_05b_x: '本场走到第二步',
+    rw_c_05_godhand: '神按住了誓石',
+    rw_c_05_sworn: '本场走到第二步',
+    rw_s_01_god: '神把塌下来的山坡推了回去',
+    rw_s_01_x: '本场走到第二步',
+    rw_s_03_book: '本场走到第二步',
+    rw_s_03_wrote: '本场走到第二步',
+    rw_s_04_x: '本场走到第二步',
+    rw_s_05_x: '本场走到第二步',
+    rw_s_05_y: '本场走到第二步',
+    rw_t_01_x: '本场走到第二步',
+    rw_t_02_x: '本场走到第二步',
+    rw_t_03_x: '本场走到第二步',
+    rw_t_04_x: '本场走到第二步',
+    rw_t_05_x: '本场走到第二步',
   },
-  {
-   "key": "communion",
-   "name": "人类与精灵",
-   "desc": "表示人类与精灵的关系。数值越高，两族越愿意一起生活。",
-   "start": 5,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "各回各船",
-    "隔墙而居",
-    "同城分桌",
-    "同桌吃饭",
-    "骨血相连"
-   ]
-  },
-  {
-   "key": "mantle",
-   "name": "帝位之争",
-   "desc": "数值越高，试炼山上就越有可能迎来一位新皇帝。",
-   "start": 3,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "山已封死",
-    "没人敢提",
-    "有人惦记",
-    "群雄问山",
-    "新皇在位"
-   ]
-  },
-  {
-   "key": "writ",
-   "name": "法师权势",
-   "desc": "表示法师凭令状能干预多少事务。数值越高，他们的管辖权越大。",
-   "start": 2,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "各管各的",
-    "宫廷顾问",
-    "持令看守",
-    "法师断案",
-    "杖下太平"
-   ]
-  },
-  {
-   "key": "feud",
-   "name": "两国宿怨",
-   "desc": "表示洛伦特西洛瑞尔家与达梅里亚西尔穆纳家的积怨。数值越高，两家仇怨越深。",
-   "start": 4,
-   "min": 0,
-   "max": 10,
-   "labels": [
-    "结成亲家",
-    "面上客气",
-    "各记各账",
-    "已经见血",
-    "世代为仇"
-   ]
-  }
- ],
- "reputations": [
-  {
-   "key": "moon",
-   "name": "月庭",
-   "desc": "达梅里亚的宫廷，白银大队的老兵，还有月神神殿。",
-   "start": 0
-  },
-  {
-   "key": "rose",
-   "name": "玫瑰摄政",
-   "desc": "洛伦特的伊奥瑞尔太后和她手下的人，恩特本的纯血派不算在里面。",
-   "start": 0
-  },
-  {
-   "key": "escann",
-   "name": "东坎诺诸王",
-   "desc": "北王国，南王国，刀锋边区，再加上蓝宝石之眼骑士团。",
-   "start": 0
-  },
-  {
-   "key": "dragon",
-   "name": "黑龙",
-   "desc": "乌霜边区，黑卡斯塔诺的老兵，还有那些至今认乌霜家的白湾人。",
-   "start": 0
-  },
-  {
-   "key": "wex",
-   "name": "威克斯与大墓地",
-   "desc": "小公爵的朝廷，还有边境地的收殓人。",
-   "start": 0
-  },
-  {
-   "key": "elders",
-   "name": "船上长老",
-   "desc": "伊贝瓦尔和残存舰队里那些不肯改名换姓的精灵。",
-   "start": 0
-  },
-  {
-   "key": "wise",
-   "name": "贤者会",
-   "desc": "加里昂、玛希尔达和他们带出来的学生。1040 年以后，指的就是瓦洛森。",
-   "start": 0
-  }
- ],
- "origins": [
-  {
-   "id": "dameria",
-   "name": "达梅里亚 · 月庭",
-   "region": "达梅斯海德",
-   "flag": "A58",
-   "nationName": "达梅里亚王国",
-   "blurb": "你在达梅里亚宫里当差。二十岁的半精灵国王刚办完婚礼，一名老兵却拿着切肉刀朝国王走去。你离得最近。",
-   "tags": [
-    "赢家",
-    "宫廷",
-    "初盟"
-   ],
-   "startScene": "p_dameria_01",
-   "start": {
-    "rep": {
-     "moon": 2,
-     "wise": 1,
-     "dragon": -1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "moon_badge": 1
-    },
-    "gold": 40
-   }
-  },
-  {
-   "id": "lorent",
-   "name": "洛伦特 · 玫瑰摄政",
-   "region": "伦瑟诺",
-   "flag": "A01",
-   "nationName": "洛伦特王国",
-   "blurb": "洛伦特国王还不满两岁。摄政的伊奥瑞尔太后八十三岁，在精灵眼里仍未成年。她把监誓印交给你，另外还托你办一件和约上没有的事。",
-   "tags": [
-    "赢家",
-    "旧怨",
-    "摄政"
-   ],
-   "startScene": "p_lorent_01",
-   "start": {
-    "rep": {
-     "rose": 2,
-     "moon": -1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "ioriel_letter": 1
-    },
-    "gold": 50
-   }
-  },
-  {
-   "id": "ebonmarck",
-   "name": "乌霜边区 · 黑龙",
-   "region": "东坎诺",
-   "flag": "Z34",
-   "nationName": "乌霜边区",
-   "blurb": "乌霜领是战败方，围城军每夜都在逼近。加雷克请你带话出去：肯停手最好，至少也该让守城的人先把话说完。",
-   "tags": [
-    "输家",
-    "遗民",
-    "军团"
-   ],
-   "startScene": "p_ebonmarck_01",
-   "start": {
-    "rep": {
-     "dragon": 3,
-     "escann": -1,
-     "moon": -1,
-     "wex": -1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "legion_token": 1
-    },
-    "gold": 15
-   }
-  },
-  {
-   "id": "ibevar",
-   "name": "伊贝瓦尔 · 船上长老",
-   "region": "凄苦谷",
-   "flag": "A32",
-   "nationName": "伊贝瓦尔精灵国",
-   "blurb": "你的族人在海上漂泊千年，上岸才二十二年。有些人取了人类名字，拜起人类的神，伊贝瓦尔的亲王却至今没有打开行李。他派你去看，这份和约能不能让精灵安心定居。",
-   "tags": [
-    "外人",
-    "长命",
-    "纯血"
-   ],
-   "startScene": "p_ibevar_01",
-   "start": {
-    "rep": {
-     "elders": 2,
-     "wise": 1,
-     "rose": -1
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "ibenion_writ": 1
-    },
-    "gold": 30
-   }
-  },
-  {
-   "id": "wex",
-   "name": "威克斯 · 幼主之家",
-   "region": "边境地",
-   "flag": "A30",
-   "nationName": "威克斯丘陵公国",
-   "blurb": "威克斯失去王冠已三十年。如今八岁的公爵原是私生子，刚获正式承认。摄政们都想掌握监誓印，只有小公爵拉着你问，去当监誓人会不会发匹马。",
-   "tags": [
-    "夹缝",
-    "幼主",
-    "坟场"
-   ],
-   "startScene": "p_wex_01",
-   "start": {
-    "rep": {
-     "wex": 2,
-     "dragon": -2
-    },
-    "world": {},
-    "flags": [],
-    "items": {
-     "ledger_page": 1
-    },
-    "gold": 25
-   }
-  }
- ],
- "factions": [
-  {
-   "id": "sapphire",
-   "name": "蓝宝石之眼（剑）",
-   "motto": "先留人一条命，再来论理。",
-   "blurb": "你信奉凯伦·长枪留下的规矩：赢了要饶人，两家争地就各派一人决斗。骑士团去年才成立，最早立誓的人已有半数死在试炼山。",
-   "tags": [
-    "骑士",
-    "骑士裁决",
-    "留人"
-   ],
-   "art": "ev_adeanic_war",
-   "origins": [
-    "dameria",
-    "lorent",
-    "ebonmarck",
-    "wex"
-   ],
-   "start": {
-    "rep": {
-     "escann": 2,
-     "dragon": 1
-    },
-    "world": {},
-    "flags": [
-     "f_sapphire"
-    ]
-   }
-  },
-  {
-   "id": "rites",
-   "name": "旧礼（冠）",
-   "motto": "王冠是神给的，可总得有人替神递一下。",
-   "blurb": "和约准许各神殿为国王加冕，各家都觉得这次该轮到自己。你守的是神殿的旧职责：为君王行礼，给死者下葬，让来避难的人吃上一顿饭。",
-   "tags": [
-    "祭司",
-    "下葬",
-    "涂油",
-    "庇护"
-   ],
-   "art": "ev_piety",
-   "start": {
-    "rep": {
-     "wex": 1,
-     "moon": 1
-    },
-    "world": {},
-    "flags": [
-     "f_rites"
-    ]
-   }
-  },
-  {
-   "id": "staff",
-   "name": "贤者门下（杖）",
-   "motto": "法师得有人看着，最好是法师来看。",
-   "blurb": "法术可以操纵人的心智，受操纵的人却未必知情。你师从加里昂，学的就是辨别一个决定究竟出自谁的意愿。你的同门还主张由法师监督法师。",
-   "tags": [
-    "法师",
-    "验心",
-    "疫令"
-   ],
-   "art": "ev_mages_estate",
-   "origins": [
-    "dameria",
-    "lorent",
-    "ibevar",
-    "wex"
-   ],
-   "start": {
-    "rep": {
-     "wise": 2,
-     "dragon": -1
-    },
-    "world": {
-     "writ": 1
-    },
-    "flags": [
-     "f_staff"
-    ]
-   }
-  }
- ],
- "premades": [
-  {
-   "id": "pm_rianna",
-   "name": "精灵码头的莉安娜",
-   "gender": "f",
-   "race": "half_elf",
-   "cls": "sorcerer",
-   "background": "urchin",
-   "abil": {
-    "str": 8,
-    "dex": 15,
-    "con": 13,
-    "int": 10,
-    "wis": 12,
-    "cha": 17
-   },
-   "profs": [
-    "deception",
-    "insight",
-    "sleight",
-    "stealth"
-   ],
-   "portrait": "sun_elf_court_mage_f",
-   "origins": [
-    "dameria"
-   ],
-   "tags": [
-    "半精灵",
-    "天生施法"
-   ],
-   "blurb": "莉安娜属于最早出生的那一代半精灵，也天生就会魔法。她走到宫廷哪里，人们的目光就跟到哪里。",
-   "bio": "她 1004 年生在精灵上岸时扎下的营地里，也就是如今精灵码头那一带。父亲是白银大队的弓手，母亲是卖鱼的。十四岁那年她发了一次脾气，灶上的汤锅自己就烧开了。如今她在王宫里当侍童，宫廷法师一直想验一验她的血。"
-  },
-  {
-   "id": "pm_aucan",
-   "name": "奥坎·海月",
-   "gender": "m",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "ranger",
-   "background": "soldier",
-   "abil": {
-    "str": 12,
-    "dex": 17,
-    "con": 13,
-    "int": 9,
-    "wis": 14,
-    "cha": 10
-   },
-   "profs": [
-    "perception",
-    "stealth",
-    "survival",
-    "athletics",
-    "intimidation"
-   ],
-   "portrait": "sun_elf_commandant",
-   "origins": [
-    "dameria"
-   ],
-   "tags": [
-    "老兵",
-    "长命"
-   ],
-   "blurb": "奥坎曾在白银大队服役。穆纳斯劝他取个人类名字，他选了先王后的名字。",
-   "bio": "他本名叫阿多里安，880 年生在海上。后来跟着穆纳斯上了岸，在月神之牙那一仗里丢了半只耳朵。打完仗，他改名叫奥坎，是把先王后“奥琪”的名字改成了男人用的。族里的长老到今天还是只肯叫他的旧名。"
-  },
-  {
-   "id": "pm_alain",
-   "name": "大奥尔丁的阿兰",
-   "gender": "m",
-   "race": "human",
-   "subrace": "lorentish",
-   "cls": "paladin",
-   "background": "squire",
-   "abil": {
-    "str": 16,
-    "dex": 10,
-    "con": 14,
-    "int": 8,
-    "wis": 12,
-    "cha": 15
-   },
-   "profs": [
-    "persuasion",
-    "religion",
-    "athletics",
-    "animal"
-   ],
-   "portrait": "gen_human_knight_m",
-   "origins": [
-    "lorent"
-   ],
-   "tags": [
-    "平民",
-    "骑士",
-    "简单上手"
-   ],
-   "blurb": "阿兰出身平民，如今给独角兽骑士当扈从。他很当真地信奉凯伦的规矩，赢了决斗，就给败者一条活路。",
-   "bio": "他今年十九岁，父亲是养马的，他自己从十四岁起就给奥尔丁的莫冈大人牵马。打仗他没赶上，只赶上了埋人。太后挑中他，正是因为恩特本的老爷们看不上他。"
-  },
-  {
-   "id": "pm_barila",
-   "name": "巴丽拉·钢臂",
-   "gender": "f",
-   "race": "dwarf",
-   "subrace": "ruby_dwarf",
-   "cls": "artificer",
-   "background": "artisan",
-   "abil": {
-    "str": 12,
-    "dex": 10,
-    "con": 16,
-    "int": 15,
-    "wis": 13,
-    "cha": 9
-   },
-   "profs": [
-    "arcana",
-    "history",
-    "sleight",
-    "investigation"
-   ],
-   "portrait": "dwarven_artist_f",
-   "origins": [
-    "lorent"
-   ],
-   "tags": [
-    "符文匠",
-    "长命"
-   ],
-   "blurb": "巴丽拉在红宝石关的门上刻下符文，两次帮守军保住了关口。第三次来敌，上面却请来精灵法师，没再请她。",
-   "bio": "她是红宝石领的符文匠，今年一百三十一岁。1001 年红宝石关那一仗，她刻过符的那扇门没让人攻破。可是仗一打完，她这门手艺倒成了别人嘴里的“土办法”。如今族人都在装箱子准备搬走，只有她还没动身。"
-  },
-  {
-   "id": "pm_hilde",
-   "name": "希尔德·半牌",
-   "gender": "f",
-   "race": "human",
-   "subrace": "gerudian",
-   "cls": "fighter",
-   "background": "soldier",
-   "abil": {
-    "str": 16,
-    "dex": 14,
-    "con": 15,
-    "int": 10,
-    "wis": 12,
-    "cha": 8
-   },
-   "profs": [
-    "perception",
-    "survival",
-    "athletics",
-    "intimidation"
-   ],
-   "portrait": "gen_human_knight_f",
-   "origins": [
-    "ebonmarck"
-   ],
-   "tags": [
-    "军团",
-    "简单上手"
-   ],
-   "blurb": "希尔德曾是黑卡斯塔诺的军团兵。皇帝下令放下武器，她便照办。如今随身的军团牌只剩半块。",
-   "bio": "她今年三十四岁。沼泽堡那天她就在中军，皇帝下令停手，她就停了手。紧跟着术士王的火烧了过来，把她的军团牌熔成了两半，丢的那一半到现在还埋在泥里。如今她替加雷克守城门。"
-  },
-  {
-   "id": "pm_marcan",
-   "name": "万神道的马尔坎修士",
-   "gender": "m",
-   "race": "human",
-   "subrace": "escanni",
-   "cls": "cleric",
-   "background": "acolyte",
-   "abil": {
-    "str": 13,
-    "dex": 9,
-    "con": 13,
-    "int": 14,
-    "wis": 16,
-    "cha": 10
-   },
-   "profs": [
-    "history",
-    "persuasion",
-    "religion",
-    "insight"
-   ],
-   "portrait": "gen_human_mage_m",
-   "origins": [
-    "ebonmarck"
-   ],
-   "tags": [
-    "祭司",
-    "失势"
-   ],
-   "blurb": "马尔坎侍奉神王卡斯特洛斯，一生未给任何人加冕。可人们谈起那位傀儡皇帝，仍向他追问神殿的责任。",
-   "bio": "他今年三十五岁，是卡斯托纳斯万神道的祭司。当年给傀儡皇帝加冕的是他的上司，可和约罚起来，凡是穿这身袍子的一个都没放过。如今只有乌霜边区还肯请他去主持葬礼。"
-  },
-  {
-   "id": "pm_galindel",
-   "name": "加琳德尔·夜枝",
-   "gender": "f",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "wizard",
-   "background": "scholar",
-   "abil": {
-    "str": 8,
-    "dex": 16,
-    "con": 12,
-    "int": 16,
-    "wis": 13,
-    "cha": 10
-   },
-   "profs": [
-    "insight",
-    "investigation",
-    "arcana",
-    "history"
-   ],
-   "portrait": "sun_elf_philosopher_f",
-   "origins": [
-    "ibevar"
-   ],
-   "tags": [
-    "法师",
-    "长命"
-   ],
-   "blurb": "加琳德尔照料月火号上的排钟。她不看好两族通婚：精灵活得更久，迟早要替人类爱人服丧。",
-   "bio": "她 801 年生在月火号上，守了整整一百年的排钟。那些钟很脆，只有法师才护得住。后来钟搬去了瓦多塞德，她也跟着去了。上岸这二十二年里，她已经送走了三个人类朋友。"
-  },
-  {
-   "id": "pm_wren",
-   "name": "文达尔·金箭",
-   "gender": "m",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "rogue",
-   "background": "sailor",
-   "abil": {
-    "str": 10,
-    "dex": 17,
-    "con": 12,
-    "int": 14,
-    "wis": 8,
-    "cha": 14
-   },
-   "profs": [
-    "stealth",
-    "sleight",
-    "acrobatics",
-    "persuasion",
-    "athletics",
-    "perception"
-   ],
-   "portrait": "sun_elf_spymaster",
-   "origins": [
-    "ibevar"
-   ],
-   "tags": [
-    "年少",
-    "长命"
-   ],
-   "blurb": "战友喊他“鹪鹩”。他六十一岁，按精灵的年纪还算孩子。他乐意和人类交朋友，这一点时常让亲王皱眉。",
-   "bio": "他生在海上，四十岁才上岸，那时才第一次见到会结冰的河。后来他在精灵码头混了二十年，学了一口达梅里亚的粗话。亲王这次派他出门，其实是想让他离酒馆远一点。"
-  },
-  {
-   "id": "pm_ottrac",
-   "name": "威克斯人奥特拉克",
-   "gender": "m",
-   "race": "human",
-   "subrace": "alenic",
-   "cls": "barbarian",
-   "background": "miner",
-   "abil": {
-    "str": 16,
-    "dex": 12,
-    "con": 15,
-    "int": 8,
-    "wis": 14,
-    "cha": 10
-   },
-   "profs": [
-    "intimidation",
-    "perception",
-    "athletics",
-    "nature"
-   ],
-   "portrait": "gen_human_rogue_m",
-   "origins": [
-    "wex"
-   ],
-   "tags": [
-    "正史人物",
-    "简单上手"
-   ],
-   "blurb": "奥特拉克参加过 1020 年的试炼山远征，却在半山腰掉了头。两年过去，旁人还爱当着他的面提起这件事。",
-   "bio": "他是丘陵矿上出来的大个子，今年三十三岁。当年他在比武会上挣到了上山的资格，走到半路却陪着马里昂下了山，留在山上的人后来死了九个。从去年泪落月起，他就在马里昂的宫里吃饷。威克斯的几位摄政谁也不放心谁，干脆把印托给了他，一来各方都认得他，二来没人敢从他手里抢。"
-  },
-  {
-   "id": "pm_primrose",
-   "name": "普丽姆萝丝·花足",
-   "gender": "f",
-   "race": "halfling",
-   "cls": "cleric",
-   "background": "acolyte",
-   "abil": {
-    "str": 8,
-    "dex": 14,
-    "con": 13,
-    "int": 10,
-    "wis": 15,
-    "cha": 15
-   },
-   "profs": [
-    "medicine",
-    "persuasion",
-    "religion",
-    "insight"
-   ],
-   "portrait": "gnome_theologian_f",
-   "origins": [
-    "wex"
-   ],
-   "tags": [
-    "收殓人"
-   ],
-   "blurb": "普丽姆萝丝跟福尔卡德大祭司学收殓。她习惯先量一量来人的肩宽，再问家里由谁继承。",
-   "bio": "她是个半身人，今年二十四岁，十二岁就进科塞顿学给死人束腰。屠夫原墓地的账如今归她管。四百零六座坟她一座一座都对过，结果有十六座是空的。师父让她出去查，看到底是谁挖的。"
-  }
- ],
- "races": [
-  "human",
-  "elf",
-  "half_elf",
-  "dwarf",
-  "halfling",
-  "gnome",
-  "harpy"
- ],
- "companions": {
-  "liv": {
-   "id": "liv",
-   "name": "卡斯坦“五十四世”",
-   "gender": "f",
-   "race": "harpy",
-   "cls": "barbarian",
-   "abil": {
-    "str": 15,
-    "dex": 14,
-    "con": 14,
-    "int": 8,
-    "wis": 10,
-    "cha": 14
-   },
-   "profs": [
-    "performance",
-    "athletics",
-    "intimidation"
-   ],
-   "equip": {
-    "weapon": "greataxe",
-    "armor": "hide",
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "harpy_commandant_f",
-   "blurb": "雅恩珂洛部的鹰身女妖，乌翼兵团的队长。她是卡斯坦五十三世没有写进家谱的女儿。平时她让人喊队长，酒后就爱自称“五十四世”。"
-  },
-  "barry": {
-   "id": "barry",
-   "name": "巴里·月华",
-   "gender": "m",
-   "race": "elf",
-   "subrace": "moon_elf",
-   "cls": "bard",
-   "abil": {
-    "str": 8,
-    "dex": 12,
-    "con": 13,
-    "int": 13,
-    "wis": 14,
-    "cha": 15
-   },
-   "profs": [
-    "persuasion",
-    "insight",
-    "performance",
-    "history"
-   ],
-   "equip": {
-    "weapon": "rapier",
-    "armor": "leather",
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "sun_elf_diplomat",
-   "blurb": "巴里是定居威克斯的精灵，也是琥珀溪男爵。八岁的小公爵身边，最像父亲的人就是他。巴里出门的篮子里，永远替旁人多留一份吃的。"
-  },
-  "vezina": {
-   "id": "vezina",
-   "name": "薇齐娜·马尔尼德",
-   "gender": "f",
-   "race": "human",
-   "subrace": "escanni",
-   "cls": "wizard",
-   "abil": {
-    "str": 9,
-    "dex": 14,
-    "con": 12,
-    "int": 15,
-    "wis": 15,
-    "cha": 10
-   },
-   "profs": [
-    "arcana",
-    "investigation",
-    "insight",
-    "history"
-   ],
-   "equip": {
-    "weapon": "quarterstaff",
-    "armor": null,
-    "offhand": null,
-    "trinket": null
-   },
-   "portrait": "gen_human_mage_f",
-   "blurb": "薇齐娜来自科尔巴里德，在渡鸦先知会外圈学习预言。她说起未来总留有余地，你常听她用“要是”起头。从她眼前飞过去的渡鸦，她一只也不会漏数。"
-  },
-  "valeran": {
-   "id": "valeran",
-   "name": "恩特本的瓦勒兰爵士",
-   "gender": "m",
-   "race": "human",
-   "subrace": "lorentish",
-   "cls": "fighter",
-   "subclass": "fighter_knight",
-   "abil": {
-    "str": 16,
-    "dex": 13,
-    "con": 15,
-    "int": 8,
-    "wis": 10,
-    "cha": 13
-   },
-   "profs": [
-    "athletics",
-    "animal",
-    "history",
-    "insight"
-   ],
-   "equip": {
-    "weapon": "longsword",
-    "armor": "chain_mail",
-    "offhand": "shield",
-    "trinket": null
-   },
-   "portrait": "gen_human_knight_m",
-   "blurb": "瓦勒兰是阿瑟利斯家的骑士，见面就坦承受命监视你。他守信，也直率，话常说得不中听。"
-  }
- },
- "quests": {
-  "witness": {
-   "title": "监誓人的印",
-   "desc": "和约签下后，你得亲赴各国，见证各方履行誓言。",
-   "stages": [
-    "带上印章，见证各国宣誓。",
-    "往东去，听听战败的一方如何宣誓。",
-    "查明死者为何从坟中起身。",
-    "为十字军找到愿意领军的人。",
-    "熬过差事尽头的这个冬天。"
-   ],
-   "doneText": "印还给了书记官。这枚印见证过的事，都算数。"
-  },
-  "sleepers": {
-   "title": "持刀的老兵",
-   "desc": "婚宴上，一名老兵提刀走向国王。他醒来后，只记得自己出门打水。",
-   "stages": [
-    "查出是谁控制了老兵。",
-    "到阿克罗姆顿，寻找还记得旧口令的人。"
-   ],
-   "doneText": "驯师是亚科布的学生，买刀的钱来自阿克罗米斯。至于谁动了那些坟，驯师始终否认和自己有关。"
-  },
-  "sixteen_graves": {
-   "title": "十六座空坟",
-   "desc": "屠夫原记着四百零六座坟，发给死者的束腰只有三百九十副。",
-   "stages": [
-    "替福尔卡德核对坟数和束腰数。",
-    "入夜后，去看谁在墓地干活。",
-    "循着无人驾驶的车留下的辙印往南走。",
-    "进入大墓地，查看转过头来的遗体。"
-   ],
-   "doneText": "你在书里找齐了四百零六人的姓名。"
-  },
-  "lance": {
-   "title": "比武场上的一枪",
-   "desc": "太后怀疑克雷格·达梅里斯在比武时受人控制，要你查清那一枪。",
-   "stages": [
-    "调查克雷格出枪时是否出于本意。",
-    "回到比武场，检查仍在原地的围栏。",
-    "把查到的事告诉太后。"
-   ],
-   "doneText": "你把答案告诉了太后。她打算如何看待当年的那一枪，只有她自己知道。"
-  },
-  "edith": {
-   "title": "帐篷城的女孩",
-   "desc": "帐篷城里有个孩子，她开口讨什么，别人就给什么。连对方自己都说不清为什么。",
-   "stages": [
-    "去帐篷城，看看女孩是怎样向人讨东西的。",
-    "替她物色一位老师。",
-    "再去见她，看她长大后过得怎样。"
-   ],
-   "doneText": "街口那晚，她一直望着你，等你点头。"
-  },
-  "dyren": {
-   "title": "八岁的公爵",
-   "desc": "威克斯公爵只有八岁。替他执政的几个人，至今没能好好坐下一起谈。",
-   "stages": [
-    "决定要把监誓印盖给哪位摄政。",
-    "十八年后，再去听听公爵本人的话。"
-   ],
-   "doneText": "如今看着公爵，你能认出当年照顾他的人留下的影响。"
-  },
-  "emperor_body": {
-   "title": "皇帝的棺材",
-   "desc": "加雷克托你寻回父亲的遗体。他想知道，哪一天可以送父亲下葬。",
-   "stages": [
-    "替加雷克寻找父亲的遗体。",
-    "按沼泽堡的线索，去林中驿站打听。",
-    "检查中空的地砖。"
-   ],
-   "doneText": "皇帝的遗体终于有了安置。守砖人也终于放下值守，把勺子洗净。"
-  },
-  "mountain": {
-   "title": "试炼山的诅咒",
-   "desc": "一道诅咒封住了试炼山，想上山的人都被挡在山下。",
-   "stages": [
-    "登山查看诅咒留下的痕迹。",
-    "弄清誓石上那半句咒语。",
-    "寻找誓石缺失的一角，石片在半身人国王手里。"
-   ],
-   "doneText": "试炼山往后如何处置，这一次终于定了下来。"
-  },
-  "canrec_trail": {
-   "title": "没药的气味",
-   "desc": "一个身带没药香味的人抢在你前面，打听过皇帝遗体的下落。",
-   "stages": [
-    "追查先来询问遗体的访客。",
-    "翻查实验室里从 980 年开始记的账。",
-    "查明他为何等着活人修复试炼山。"
-   ],
-   "doneText": "你见到了寄信的人。他和信里一样，还在抱怨后脑勺发痒。"
-  },
-  "white_year": {
-   "title": "白年",
-   "desc": "1040 年卡斯坦月 3 日，渡鸦山上，一具刚入土的遗体自己爬出了坟。",
-   "stages": [
-    "去渡鸦山查看那座尚未回填的坟。",
-    "取得太阳王的印，才好让外军进入科乌里亚。",
-    "弄清瓦洛森愿意用什么条件收下样本。"
-   ],
-   "doneText": "第一锅只配出了三剂药。你把三剂都分了出去。"
-  },
-  "crusade": {
-   "title": "渡鸦山远征",
-   "desc": "最后一路十字军将从瓦洛森开赴渡鸦山。",
-   "stages": [
-    "去瓦洛森与十字军会合。",
-    "见一见守在门口的老熟人。"
-   ],
-   "doneText": "进军渡鸦山的代价，最终有人承担了。"
-  },
-  "liv_claim": {
-   "title": "第五十四位",
-   "desc": "卡斯坦想走一趟试炼山。她愿意让誓石来判定自己能否继承帝位。",
-   "stages": [
-    "陪她去见父亲。",
-    "查明第九道试炼的石像会承认谁。",
-    "告诉她，石上的结是否已经解开。"
-   ],
-   "doneText": "关于帝位，卡斯坦终于等到了自己的答复。"
-  },
-  "barry_boy": {
-   "title": "巴里担保的孩子",
-   "desc": "八岁的威克斯公爵尚不能立誓，巴里决定代他按下手印。",
-   "stages": [
-    "见证巴里替年幼的公爵作保。",
-    "公爵如今签发了驱逐精灵的命令，去看看巴里的打算。"
-   ],
-   "doneText": "当年的承诺和如今的驱逐令摆在一起，巴里终究作出了选择。"
-  },
-  "vezina_eye": {
-   "title": "先知的鸦眼",
-   "desc": "薇齐娜想进入先知会内圈。她盼着自己也能换上一只能预见将来的鸦眼。",
-   "stages": [
-    "寻访那棵树，薇齐娜的师门已在那里守了十九年。"
-   ],
-   "doneText": "关于要不要那只眼，薇齐娜已经有了决定。"
-  },
-  "valeran_oath": {
-   "title": "监视你的骑士",
-   "desc": "恩特本派瓦勒兰同行，为的是随时知道你在做什么。",
-   "stages": [
-    "与瓦勒兰同行，留意他替谁办事。",
-    "“碎玫瑰”的旗已在恩特本升起，去见瓦勒兰。"
-   ],
-   "doneText": "不管他如今站在哪边，瓦勒兰已经答复了当初向你立下的誓。"
-  }
- },
- "chapters": [
-  {
-   "title": "序章 · 达梅里亚",
-   "note": "达梅里斯堡，王室婚礼后第七天。",
-   "scene": "p_dameria_01",
-   "if": "origin == 'dameria'",
-   "effects": [
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "序章 · 洛伦特",
-   "note": "洛伦泰内，国王两岁生日的前三天。",
-   "scene": "p_lorent_01",
-   "if": "origin == 'lorent'",
-   "effects": [
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "序章 · 乌霜边区",
-   "note": "乌霜领，围城第九十一天。",
-   "scene": "p_ebonmarck_01",
-   "if": "origin == 'ebonmarck'",
-   "effects": [
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "序章 · 伊贝瓦尔",
-   "note": "瓦多塞德，出了两条人命。",
-   "scene": "p_ibevar_01",
-   "if": "origin == 'ibevar'",
-   "effects": [
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "序章 · 威克斯",
-   "note": "去科塞顿的大路，一车尸首翻进了路沟。",
-   "scene": "p_wex_01",
-   "if": "origin == 'wex'",
-   "effects": [
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第一幕 · 谁的手",
-   "note": "1022 年埃斯玛月，安本科斯特旧斗兽场。2 级，领过印。",
-   "scene": "a1_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第二幕 · 地砖下的皇帝",
-   "note": "1023 年花始月，卡斯托纳斯西门。4 级，卡斯坦、巴里、薇齐娜在队。阿克罗米斯的事悄悄了结了，小公爵由男爵们带大。",
-   "scene": "a2_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第三幕 · 白年",
-   "note": "间幕《十六年》开头。6 级，瓦勒兰入队。加雷克死了，皇帝的遗体没人收，亚科布被赦。",
-   "scene": "a3_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    },
-    "level 6",
-    "companion +valeran",
-    "flag siege_certified",
-    "flag garrec_dead",
-    "flag body_left",
-    "flag liv_saw_body",
-    "flag knows_myrrh",
-    "flag golem_none",
-    "flag iacob_pardoned",
-    "flag lucan_alva",
-    "flag edith_none",
-    "world unburied 7",
-    "quest valeran_oath start",
-    "quest emperor_body start",
-    "quest emperor_body fail",
-    "quest liv_claim start",
-    "quest mountain start",
-    "quest canrec_trail start",
-    "quest witness stage 3",
-    "quest edith stage 3",
-    "quest mountain stage 2",
-    "quest liv_claim stage 2",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 3"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "第四幕 · 玫瑰与月的婚礼",
-   "note": "1040 年泰苏伦月，维斯沃尔。8 级。逐精灵令缓行，巴里离队。渡鸦山封了，瘟疫的责任你当众没有归给任何人。",
-   "scene": "a4_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    },
-    "level 6",
-    "companion +valeran",
-    "flag siege_certified",
-    "flag garrec_dead",
-    "flag body_left",
-    "flag liv_saw_body",
-    "flag knows_myrrh",
-    "flag golem_none",
-    "flag iacob_pardoned",
-    "flag lucan_alva",
-    "flag edith_none",
-    "world unburied 7",
-    "quest valeran_oath start",
-    "quest emperor_body start",
-    "quest emperor_body fail",
-    "quest liv_claim start",
-    "quest mountain start",
-    "quest canrec_trail start",
-    "quest witness stage 3",
-    "quest edith stage 3",
-    "quest mountain stage 2",
-    "quest liv_claim stage 2",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 3"
-     ]
-    },
-    "level 8",
-    "flag years_court",
-    "flag quarantine_held",
-    "flag vezina_stopped",
-    "flag knows_ravens_watched",
-    "flag sun_terms",
-    "flag edict_softened",
-    "companion -barry",
-    "flag blame_silent",
-    "flag law_limited",
-    "flag knows_roster",
-    "flag doses_split",
-    "world unburied 5",
-    "world communion 6",
-    {
-     "if": "flag.f_staff",
-     "then": [
-      "world writ 4"
-     ],
-     "else": [
-      "world writ 3"
-     ]
-    },
-    "quest white_year start",
-    "quest white_year done",
-    "quest vezina_eye start",
-    "quest vezina_eye done",
-    "quest dyren done",
-    "quest barry_boy done",
-    "quest edith done",
-    "quest witness stage 4",
-    "quest sixteen_graves stage 4",
-    "quest canrec_trail stage 2"
-   ]
-  },
-  {
-   "title": "终章 · 最后一个冬天",
-   "note": "间幕《十二个冬天》开头。10 级。克雷格派人代战，十字军是自由会盟，卡斯坦知道缰绳的事。",
-   "scene": "f_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    },
-    "level 6",
-    "companion +valeran",
-    "flag siege_certified",
-    "flag garrec_dead",
-    "flag body_left",
-    "flag liv_saw_body",
-    "flag knows_myrrh",
-    "flag golem_none",
-    "flag iacob_pardoned",
-    "flag lucan_alva",
-    "flag edith_none",
-    "world unburied 7",
-    "quest valeran_oath start",
-    "quest emperor_body start",
-    "quest emperor_body fail",
-    "quest liv_claim start",
-    "quest mountain start",
-    "quest canrec_trail start",
-    "quest witness stage 3",
-    "quest edith stage 3",
-    "quest mountain stage 2",
-    "quest liv_claim stage 2",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 3"
-     ]
-    },
-    "level 8",
-    "flag years_court",
-    "flag quarantine_held",
-    "flag vezina_stopped",
-    "flag knows_ravens_watched",
-    "flag sun_terms",
-    "flag edict_softened",
-    "companion -barry",
-    "flag blame_silent",
-    "flag law_limited",
-    "flag knows_roster",
-    "flag doses_split",
-    "world unburied 5",
-    "world communion 6",
-    {
-     "if": "flag.f_staff",
-     "then": [
-      "world writ 4"
-     ],
-     "else": [
-      "world writ 3"
-     ]
-    },
-    "quest white_year start",
-    "quest white_year done",
-    "quest vezina_eye start",
-    "quest vezina_eye done",
-    "quest dyren done",
-    "quest barry_boy done",
-    "quest edith done",
-    "quest witness stage 4",
-    "quest sixteen_graves stage 4",
-    "quest canrec_trail stage 2",
-    "level 10",
-    "flag crege_champions",
-    "flag valeran_stayed",
-    "flag wedding_blood",
-    "flag charter_league",
-    "flag knows_canrec_plan",
-    "flag liv_told",
-    {
-     "if": "item.jaher_letter < 1",
-     "then": [
-      "item +jaher_letter"
-     ]
-    },
-    "quest valeran_oath done",
-    "quest mountain done",
-    "quest liv_claim done",
-    "quest witness stage 5",
-    "quest canrec_trail stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance done"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "改写线 · 有冕之年",
-   "note": "1024 年真霜月，北要塞。6 级，四个同伴在队。屠夫原的坟迁完了，往南的车辙查清了，皇帝葬在北要塞，加雷克是乌霜王，誓石正在修。",
-   "scene": "rw_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    },
-    "level 6",
-    "companion +valeran",
-    {
-     "if": "item.stew_spoon < 1",
-     "then": [
-      "item +stew_spoon"
-     ]
-    },
-    "flag field_done",
-    "flag siege_hearing",
-    "flag garrec_king",
-    "flag body_citadel",
-    "flag liv_saw_body",
-    "flag knows_myrrh",
-    "flag golem_pc",
-    "flag iacob_pardoned",
-    "flag knows_word",
-    "flag mended",
-    "flag knot_alarian",
-    "flag lucan_alva",
-    "flag vow_liv",
-    "flag map_drawn",
-    "flag rw_south",
-    "world unburied 4",
-    "world mantle 8",
-    "world communion 6",
-    "quest valeran_oath start",
-    "quest emperor_body start",
-    "quest emperor_body done",
-    "quest liv_claim start",
-    "quest mountain start",
-    "quest canrec_trail start",
-    "quest witness stage 3",
-    "quest edith stage 3",
-    "quest mountain stage 2",
-    "quest liv_claim stage 2",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 3"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "改写线 · 主位（神）",
-   "note": "先在作弊菜单里升神，再跳到这里。1024 年真霜月，你一个人往南进沼地，去见那个收尸的人。",
-   "scene": "gd_01",
-   "effects": [
-    "level 2",
-    {
-     "if": "item.witness_seal < 1",
-     "then": [
-      "item +witness_seal"
-     ]
-    },
-    "quest witness start",
-    {
-     "if": "origin == 'dameria'",
-     "then": [
-      "flag saw_sleeper",
-      "flag met_edith",
-      "flag p_knife_hanged"
-     ]
-    },
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "flag saw_empty_graves",
-      "flag p_hall_denied",
-      "flag p_met_valeran",
-      "quest lance start",
-      {
-       "if": "item.lance_ledger < 1",
-       "then": [
-        "item +lance_ledger"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_old_coin",
-      "flag met_liv_early"
-     ]
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "then": [
-      "flag saw_sleeper",
-      "flag p_ibevar_blood",
-      {
-       "if": "item.lunatein_plank < 1",
-       "then": [
-        "item +lunatein_plank"
-       ]
-      }
-     ]
-    },
-    {
-     "if": "origin == 'wex'",
-     "then": [
-      "flag saw_empty_graves",
-      "companion +barry",
-      "quest sixteen_graves start"
-     ]
-    },
-    {
-     "if": "flag.f_rites && item.holy_oil < 1",
-     "then": [
-      "item +holy_oil"
-     ]
-    },
-    "level 4",
-    "companion +liv",
-    "companion +barry",
-    "companion +vezina",
-    {
-     "if": "item.ledger_page < 1",
-     "then": [
-      "item +ledger_page"
-     ]
-    },
-    "flag knows_watchword",
-    "flag knows_iacob_name",
-    "flag guardian_barons",
-    "flag acromis_quiet",
-    "flag melcor_dead",
-    "quest sleepers start",
-    "quest sleepers done",
-    "quest edith start",
-    "quest edith stage 2",
-    "quest witness stage 2",
-    "quest dyren start",
-    "quest dyren stage 2",
-    "quest barry_boy start",
-    "quest sixteen_graves stage 3",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 2"
-     ]
-    },
-    "level 6",
-    "companion +valeran",
-    {
-     "if": "item.stew_spoon < 1",
-     "then": [
-      "item +stew_spoon"
-     ]
-    },
-    "flag field_done",
-    "flag siege_hearing",
-    "flag garrec_king",
-    "flag body_citadel",
-    "flag liv_saw_body",
-    "flag knows_myrrh",
-    "flag golem_pc",
-    "flag iacob_pardoned",
-    "flag knows_word",
-    "flag mended",
-    "flag knot_alarian",
-    "flag lucan_alva",
-    "flag vow_liv",
-    "flag map_drawn",
-    "flag rw_south",
-    "world unburied 4",
-    "world mantle 8",
-    "world communion 6",
-    "quest valeran_oath start",
-    "quest emperor_body start",
-    "quest emperor_body done",
-    "quest liv_claim start",
-    "quest mountain start",
-    "quest canrec_trail start",
-    "quest witness stage 3",
-    "quest edith stage 3",
-    "quest mountain stage 2",
-    "quest liv_claim stage 2",
-    {
-     "if": "origin == 'lorent'",
-     "then": [
-      "quest lance stage 3"
-     ]
-    },
-    "flag gd_early",
-    "date 1024年真霜月",
-    "loc 科乌里亚 · 达拉万之愚"
-   ]
-  }
- ],
- "flagNotes": {
-  "f_sapphire": "阵营：蓝宝石之眼",
-  "f_rites": "阵营：旧礼",
-  "f_staff": "阵营：贤者门下",
-  "saw_sleeper": "序章遇见过受慑者",
-  "saw_empty_graves": "序章撞见过少掉的尸首",
-  "met_edith": "序章见过伊迪丝",
-  "p_knife_hanged": "达梅里亚：三个老兵绞了",
-  "p_knife_held": "达梅里亚：三个老兵押着",
-  "p_knife_released": "达梅里亚：三个老兵放了",
-  "p_hall_denied": "洛伦特：对大厅说没这回事",
-  "p_hall_truth": "洛伦特：对大厅说了实话",
-  "p_hall_inquiry": "洛伦特：答应大厅彻查",
-  "p_met_valeran": "洛伦特：在空棺材边见过瓦勒兰",
-  "p_old_coin": "乌霜边区：听说有人拿旧金币打听皇帝",
-  "p_gave_legionary": "乌霜边区：把申辩“受慑”的老兵交了出去",
-  "p_used_watchword": "乌霜边区：用旧口令驱使过受慑者",
-  "met_liv_early": "乌霜边区：序章里卡斯坦救过你",
-  "p_laid_arms": "乌霜边区：沼泽堡那天放下了兵器",
-  "p_fought_on": "乌霜边区：沼泽堡那天没放下兵器",
-  "p_ibevar_blood": "伊贝瓦尔：两条命按血偿判",
-  "p_ibevar_weregild": "伊贝瓦尔：两条命按命价判",
-  "p_ibevar_held": "伊贝瓦尔：两条命押后再判",
-  "p_wex_buried_legionary": "威克斯：第十二具尸首埋了",
-  "p_wex_cast_out": "威克斯：第十二具尸首扔出了屠夫原",
-  "exam_precedent": "验心进了案卷，成了前例",
-  "knows_watchword": "听得懂、念得出那句旧口令",
-  "lance_asked": "洛伦特：当面问过克雷格",
-  "plumwall_plea": "收下了普卢姆沃尔的“受慑”申辩",
-  "plumwall_duel": "普卢姆沃尔的事用骑士裁决了结",
-  "aria_anoints": "判词由月神神殿涂油作保",
-  "alaria_for": "泛神会议上替阿拉莉亚作证",
-  "alaria_blocked": "泛神会议上拦下了阿拉莉亚",
-  "emil_struck": "删掉了埃米尔排挤精灵的条款",
-  "field_done": "屠夫原的迁葬做完了",
-  "guardian_barry": "巴里带大戴伦",
-  "guardian_crovan": "克洛万带大戴伦",
-  "guardian_marion": "马里昂做戴伦的监护人",
-  "guardian_barons": "男爵们带大戴伦",
-  "melcor_dead": "驯师梅尔科尔死了",
-  "melcor_wise": "驯师梅尔科尔交给了贤者会",
-  "knows_iacob_name": "知道驯师的师父是亚科布",
-  "acromis_exposed": "揭发了阿克罗米斯",
-  "acromis_quiet": "阿克罗米斯的事悄悄了结",
-  "acromis_traded": "拿阿克罗米斯的把柄换了令状",
-  "iacob_favor": "收过亚科布的通行文书",
-  "siege_certified": "围城：你给加雷克作了保",
-  "siege_hearing": "围城：你给加雷克争到了听证",
-  "siege_duel": "围城：用一场单挑了结",
-  "garrec_king": "加雷克称王，黑龙留在东坎诺",
-  "garrec_dead": "加雷克死了，寒行军北上",
-  "garrec_exile": "加雷克流亡",
-  "elrac_debt_paid": "威克斯：讨回了“屠夫”那笔债",
-  "knows_myrrh": "知道有个一身没药味的人先打听过遗体",
-  "keeper_hostile": "守砖人不信你",
-  "liv_saw_body": "卡斯坦见过父亲的遗体",
-  "body_westgate": "皇帝葬在西门",
-  "body_citadel": "皇帝葬在北要塞",
-  "body_pantheon": "皇帝葬在万神道",
-  "body_quiet": "皇帝悄悄埋了",
-  "body_burned": "皇帝火化了",
-  "body_left": "皇帝留在地砖下没人收",
-  "calindal_named": "告诉了克拉丽蒙德卡林达尔是谁家的手艺",
-  "clarimonde_pact": "答应帮克拉丽蒙德毁阶",
-  "lance_truth": "洛伦特：在比武场找到了凭据",
-  "map_drawn": "在石桌上画过“将来的疆界”",
-  "vow_liv": "在山上答应过让卡斯坦试",
-  "golem_pc": "魔像向你缴了械",
-  "golem_liv": "魔像向卡斯坦缴了械",
-  "golem_none": "谁也没缴下魔像的械",
-  "iacob_hanged": "亚科布绞死了",
-  "iacob_pardoned": "亚科布被赦了",
-  "iacob_wise": "亚科布交给了贤者会",
-  "knows_word": "你知道那个字（至少一半）",
-  "mended": "试炼动工修了",
-  "knot_alarian": "请阿拉里安解结",
-  "knot_ravens": "请渡鸦先知会解结",
-  "knot_iacob": "请亚科布解结",
-  "stair_down": "第二幕就把石阶毁了",
-  "mountain_sealed": "试炼山的石阶毁了",
-  "ravens_trust": "先知会内圈把你当自己人",
-  "lucan_alva": "卢坎跟着母亲阿尔瓦",
-  "lucan_garrec": "卢坎跟着舅舅加雷克",
-  "lucan_marion": "卢坎交给马里昂养",
-  "lucan_iacob": "卢坎交给亚科布养",
-  "edith_alarian": "伊迪丝跟阿拉里安学",
-  "edith_wise": "伊迪丝跟贤者会学",
-  "edith_ravens": "伊迪丝跟渡鸦先知会学",
-  "edith_iacob": "伊迪丝跟亚科布学",
-  "edith_none": "伊迪丝没有先生",
-  "years_watch": "十六年：在古塔办“守望”",
-  "years_court": "十六年：回本国当差",
-  "years_wards": "十六年：带大被监护的孩子",
-  "years_graves": "十六年：跟着收殓人埋人",
-  "edith_trusts": "彗星之夜你对伊迪丝说了实话",
-  "arrel_with_you": "达梅里亚：阿雷尔王子跟着你",
-  "quarantine_held": "渡鸦山封了",
-  "quarantine_open": "渡鸦山放人出城",
-  "knows_ravens_watched": "知道先知会十九年前就看见了白年",
-  "vezina_eye": "薇齐娜受了鸦眼",
-  "vezina_stopped": "你拦住了薇齐娜",
-  "vezina_left": "薇齐娜离队了",
-  "cure_early": "先知会早交出了实验室的位置",
-  "plague_samples": "从白旗船上取过样本",
-  "harpies_freed": "放了锡亚丹的鹰身女妖",
-  "sun_terms": "接了太阳王宫廷的条件",
-  "sun_refused": "没接太阳王宫廷的条件",
-  "edict_upheld": "逐精灵令照准",
-  "edict_overruled": "逐精灵令推翻",
-  "edict_softened": "逐精灵令缓行",
-  "edith_mob": "让伊迪丝慑住了暴民",
-  "blame_canrec": "当众怪坎雷克",
-  "blame_elves": "当众怪精灵",
-  "blame_ravens": "当众怪渡鸦先知会",
-  "blame_silent": "当众谁也没怪",
-  "law_full": "疫令全给",
-  "law_limited": "疫令限期",
-  "law_refused": "疫令不给",
-  "knows_roster": "知道那本书是花名册",
-  "doses_moon": "三剂药都给了达梅里亚",
-  "doses_rose": "三剂药都给了洛伦特",
-  "doses_split": "三剂药两家各一，剩的给了孩子",
-  "doses_children": "三剂药都给了车上的孩子",
-  "viswall_safe": "两国使者在芬尼克那间屋里许过诺",
-  "finnic_chip": "誓石碎片到了你手里",
-  "dwarves_thanked": "有人谢过管闸的红宝石矮人",
-  "lance_told_truth": "洛伦特：告诉太后那一枪是他自己的",
-  "lance_told_thrall": "洛伦特：告诉太后那一枪是受慑",
-  "crege_penance": "克雷格行了忏悔礼",
-  "crege_champions": "克雷格派人代战",
-  "crege_given": "克雷格交给了太后",
-  "valeran_champion": "瓦勒兰替精灵出战",
-  "valeran_released": "你解了瓦勒兰的誓",
-  "valeran_purist": "瓦勒兰跟纯血派走了",
-  "valeran_stayed": "瓦勒兰留在你身边",
-  "enteben_stopped": "恩特本的逼宫被拦下了",
-  "wedding_blood": "婚礼上见了血",
-  "charter_emperor": "十字军章程：奉皇帝",
-  "charter_league": "十字军章程：自由会盟",
-  "charter_writ": "十字军章程：凭瓦洛森令状",
-  "charter_muster": "十字军章程：各国出兵",
-  "wex_crown_promised": "威克斯：答应过替戴伦要王号",
-  "larthan_open": "拉尔桑防线说开了",
-  "knows_canrec_plan": "知道坎雷克在等活人修山",
-  "knows_why_watched": "知道先知会为什么坐着看",
-  "palehand_saluted": "对苍手行过旧礼",
-  "bridle_public": "把缰绳的事对诸王摊开讲了",
-  "liv_told": "卡斯坦知道缰绳的全部",
-  "knot_cut": "山上的结解成了",
-  "iacob_loop": "亚科布留了活扣",
-  "castan_crowned": "山上立过皇帝",
-  "castan_alive": "那位皇帝还活着",
-  "castan_garrec": "皇帝是加雷克",
-  "castan_lucan": "皇帝是卢坎",
-  "castan_liv": "皇帝是卡斯坦",
-  "castan_pc": "皇帝是你",
-  "liv_bridled": "卡斯坦不知情立了誓，被套上了",
-  "liv_north": "卡斯坦往北飞了",
-  "liv_dead": "卡斯坦死了",
-  "winters_crusade": "十二个冬天：跟着十字军打",
-  "winters_varlosen": "十二个冬天：守在瓦洛森",
-  "winters_home": "十二个冬天：回了本国",
-  "winters_squire": "十二个冬天：带阿德蕾西娅",
-  "temple_dug": "让人挖了苏雷尔神庙下面",
-  "temple_guarded": "派人守住了苏雷尔神庙",
-  "pyre_stopped": "拦下了沼地里的火刑",
-  "vezina_freed": "从笼子里放出了薇齐娜",
-  "bridle_pc": "缰绳在你手里",
-  "bridle_wise": "缰绳在贤者门下手里",
-  "price_aldresia": "付出代价的是阿德蕾西娅",
-  "price_pc": "付账的是你",
-  "price_companion": "付出代价的是同伴",
-  "price_emperor": "付出代价的是被缰绳牵着的皇帝",
-  "price_names": "一页一页念名字",
-  "price_valeran": "替你付出代价的是瓦勒兰",
-  "price_liv": "替你付出代价的是卡斯坦",
-  "book_locked": "书封进了骑士团的库",
-  "book_wise": "书交给了加里昂",
-  "book_kept": "你接过了书上的记号",
-  "order_founder": "骑士团是你建的",
-  "god_camp": "神：帐篷城的伤兵是你治好的",
-  "god_on_agenda": "神：泛神会议当场表决，把你排进了议程",
-  "god_truce": "神：乌霜领的仗是你一句话停的",
-  "golem_forever": "神：石像认了你，仍守在第九道",
-  "god_half_sentence": "神：你亲手拔出了誓石里的半句咒",
-  "god_healed": "神：渡鸦山城里的病人是你治好的",
-  "god_herald": "神：太阳王的宫廷无条件放行",
-  "god_promise_viswall": "神：在芬尼克那间屋里许过诺",
-  "god_wed": "神：那桩婚事是你证的",
-  "rw_line": "改写线：1024 年冬天决定不等，开春进沼地",
-  "rw_south": "筹备：查清了往南的车辙通到沼地的哪里",
-  "rw_owes_liv": "筹备：屠夫原的坟是乌翼兵团迁的，工钱记在你名下",
-  "rw_call_treaty": "改写线：第一批信写给签约的五家",
-  "rw_call_escann": "改写线：第一批信写给东坎诺诸王和黑龙",
-  "rw_call_graves": "改写线：第一批信写给大墓地和各家神殿",
-  "rw_sleepers_safe": "改写线：进沼地以前，队伍里的受慑者都叫醒了",
-  "rw_dekinan_bet": "改写线：德基南长老同你打了赌",
-  "rw_map_ravens": "改写线：拿到了先知会画的沼地图",
-  "rw_marsh_lost": "改写线：沼里那一仗是援军把你们拖出来的",
-  "rw_first_field": "念名夜：先念屠夫原和边境地的名字",
-  "rw_first_legion": "念名夜：先念沼泽堡的军团名册",
-  "rw_first_moon": "念名夜：先念 994 年达梅里亚阵亡者的名字",
-  "rw_liii_freed": "改写线：五十三世在墓窖里放下了兵器",
-  "rw_way_fight": "改写线：坎雷克是打倒的",
-  "rw_way_rite": "改写线：坎雷克是按规矩收殓的",
-  "rw_way_liv": "改写线：卡斯坦撤了那道常令",
-  "rw_cost_wound": "改写线：墓窖里有同伴负了重伤",
-  "rw_won": "改写线：你亲手撕下了坎雷克那一页",
-  "rw_book_burned": "改写线：名册烧了",
-  "rw_book_names": "改写线：名册里的名字抄给了大墓地，其余烧了",
-  "rw_oath_self": "新誓词：听誓的是立誓的人自己",
-  "rw_oath_all": "新誓词：听誓的是在场的所有人",
-  "rw_oath_gods": "新誓词：听誓的仍是众神",
-  "rw_emperor_pc": "第五十四位卡斯坦是你",
-  "rw_emperor_liv": "第五十四位卡斯坦是卡斯坦“五十四世”",
-  "rw_ans_blade": "新约：克拉丽蒙德交出了石镐",
-  "rw_ans_rose": "新约：太后伊奥瑞尔亲手签了字",
-  "rw_ans_ship": "新约：伊贝尼昂亲王开了一口箱子",
-  "gd_line": "神的改写线：你一个人进了沼地",
-  "gd_early": "神的改写线：去得早，白年没有开始",
-  "gd_late": "神的改写线：去得晚，白年已经开始",
-  "gd_last": "神的改写线：1053 年才去，十字军已经打了十二个冬天",
-  "gd_way_roll": "神：名册上的名字是你一个个点过放走的",
-  "gd_way_his": "神：你让坎雷克自己把名册念完",
-  "gd_way_hand": "神：你把手按在书上，魂自己排队走了",
-  "gd_won": "神：坎雷克当着你的面化成了灰",
-  "gd_seated": "神：你坐上了主位",
-  "gd_gave_liv": "神：你把主位让给了卡斯坦，自己站在椅子后面",
-  "gd_stands": "神：主位空着，各国照样听你的"
- },
- "endings": {
-  "unseated": {
-   "title": "主位",
-   "subtitle": "坐不坐由你，他们都听",
-   "art": "ev_the_covenant",
-   "divine": true,
-   "text": [
-    "{?flag.gd_late:白年到你进门的那一夜为止。|白年没有来。}你一个人走进{?flag.gd_late:渡鸦山顶那座宅子|达拉万之愚的沼地}，把亵渎者坎雷克名册上的{?flag.gd_last:一百多万|}{?flag.gd_late && !flag.gd_last:十一万|}{?!flag.gd_late:九千一百零六|}个名字全部放走，然后亲手撕下了他自己那一页。书里没有东西出来撕你。他当着一桌死去的国王化成了灰。",
-    "{?flag.gd_late:天亮时病人退了烧，夜里起身的死人全躺了回去，各国当着你的面撕掉了逐精灵令。|没有瘟疫，也就没有逐精灵令，没有那场打了十二个冬天的十字军。1040 年卡斯坦月 3 日，渡鸦山那座坟当天填了土，没有人从里面出来。}{?flag.gd_last:十字军的第十三个冬天没有来，最后一路人马是扛着铲子回的家。|}",
-    "然后你上了试炼山，把术士王留在誓石里的半句咒空手拿了出来。从此在这块石头上立誓的皇帝，没有谁牵得动。{?flag.castan_liv && flag.castan_crowned:第一个在干净的石头上立誓的是卡斯坦，她是名副其实的五十四世。|}",
-    "签过和约的五国和东坎诺诸王在安本科斯特的旧斗兽场摆了一把主位，请你坐。{?flag.gd_seated:你坐了。|}{?flag.gd_gave_liv:你让卡斯坦坐了，自己站在她的椅子后面。|}{?flag.gd_stands:你没有坐，那把椅子空着。|}约是照你说的五条签的，没有人还价。泛神会议只用了一个下午，就把“{god}”排进了神系。后人把坎雷克化灰的那一夜叫作放名夜，在边境地的乡下，人们管你叫撕页的那一位。"
-   ]
-  },
-  "crowned_year": {
-   "title": "有冕之年",
-   "subtitle": "白年没有来，山上的皇帝不带缰绳",
-   "art": "ev_hre",
-   "text": [
-    "白年没有来。1025 年银现月 27 日夜里，三百个人坐在达拉万之愚的旧墓窖外面，把亵渎者坎雷克名册上的九千一百零六个名字念空了。你在长桌前亲手撕下了写着他名字的那一页。书是空的，没有东西出来，没有人替这一页付代价。他养了四十五年的瘟疫，同四十五只罐子烧在了一堆火里。",
-    {
-     "if": "flag.rw_emperor_pc",
-     "text": "1026 年银现月 27 日，你在试炼山上替术士王留在誓石里的半句咒说完了后半句，缰绳从此解了。你走完十道试炼，把手按上誓石，成了第五十四位卡斯坦，没有人牵得动你。第二天，西边五家和东坎诺三家在《誓石之约》上签了字，精灵国是签约的一家。"
-    },
-    {
-     "if": "!flag.rw_emperor_pc",
-     "text": "1026 年银现月 27 日，你在试炼山上替术士王留在誓石里的半句咒说完了后半句，缰绳从此解了。卡斯坦走完十道试炼，成了名副其实的五十四世，没有人牵得动她，你是她的掌玺大臣。第二天，西边五家和东坎诺三家在《誓石之约》上签了字，精灵国是签约的一家。"
-    },
-    "1040 年卡斯坦月 3 日，渡鸦山下葬了一位老祭司，坟当天填平，没有人从里面出来。那一年没有瘟疫，各国没有下逐精灵令，1042 年艾伦纳斯的精灵街没有起火，也没有哪一支十字军在科乌里亚打十二个冬天。守墓人的女儿阿德蕾西娅一辈子没有拿过剑。",
-    "后人把 1026 年叫作有冕之年，把沼地里的那一夜叫作念名夜。每年银现月 27 日，各地的坟场都要把死者的名字念一遍。{?flag.rw_emperor_pc:史书上你是卡斯坦五十四世，帝号监誓者。|史书上你是帝国的第一任掌玺大臣。}民间不用这些称呼，他们叫你撕页的人。"
-   ]
-  },
-  "quiet": {
-   "title": "寂静之冠",
-   "subtitle": "你叫死人躺下，他们都躺下了",
-   "text": [
-    "你接过书主的记号。当晚，从渡鸦山到艾伦河，所有被唤起的死者都躺下了。瘟疫也随之止息，再没复发。",
-    "书里的亡魂如今听你号令。坎雷克也在里面，偶尔抱怨后脑勺发痒。边境地和科乌里亚都敬畏你这位守墓人。阿德蕾西娅活了下来。她创立骑士团，定下的第一条誓约就是监视你。",
-    "骑士团没能将魔典封存。四百年后，想读这本书的人依然得先找到你。"
-   ]
-  },
-  "bridle": {
-   "title": "缰绳",
-   "subtitle": "山上有皇帝，皇帝脖子上有绳",
-   "text": [
-    "试炼山终于有了皇帝。他从未违誓，因为每道誓言都系在一个活人手里，轮不到他反悔。",
-    "从山上发下的敕令，没有一个国王敢违抗。当年术士王尼奇默就是这样统治他们的。如今掌权的人说，这么做是为了所有人。",
-    "到了 1221 年，各国连开会商量的必要都没了。阿兰蒂尔大峰会再也不会召开。"
-   ]
-  },
-  "fiftyfourth": {
-   "title": "第五十四位",
-   "subtitle": "结解了，山修了，有人立了誓",
-   "text": [
-    "绳结解开了。新君走完十道试炼，站在誓石前宣誓。四周没有见证人，只有石头热了起来，把宣过的誓烙进了皮肤。",
-    "东坎诺提前三百年迎来了统一。等到 1424 年，兽人的绿潮越过边界，迎战的是整个卡斯泰利尔帝国。",
-    "达梅斯海德诸国当年开战，就是为了阻止东边再出一个皇帝。消息传到西边，各家清点了一夜兵力。第二天，他们收到了新皇帝的第一道敕令：誓石上的结是监誓人解的，这位皇帝没有人牵得动。那年秋天，没有一家出兵。"
-   ]
-  },
-  "parting": {
-   "title": "各回各船",
-   "subtitle": "杀停了，因为精灵走了",
-   "text": [
-    "伊贝瓦尔封闭了拉尔桑，月港拉起吊桥。凯尔马尔多的白港一向空着，这次真有几条小船从那里驶回了海上。",
-    "迫害终止了，两族之间也几乎断了往来。身为半精灵的国王马里昂，哪一边都不肯接纳他。半精灵的孩子十几岁就得决定，往后要跟哪一边生活。",
-    "后来还有人说“安本纳尔”。这个词原本指的是人们同桌吃饭，如今说出口，多半是在讥讽谁。"
-   ]
-  },
-  "table": {
-   "title": "同席",
-   "subtitle": "主位空着，轮流管饭",
-   "text": [
-    "没人登基，也没人被谁牵着走。各族都留下了。每年兰斯日，他们回到安本科斯特的旧斗兽场，围桌而坐。主位一直空着，饭菜轮流做。",
-    "各国认定坎雷克应独自为瘟疫负责。瓦洛森的令状每十年续一次，续约时须请外人见证。洛伦特和达梅里亚结了亲，两家有意见，还能坐在一张饭桌前争。",
-    "有事得一家一家去谈，自然办得慢。轮流管饭的规矩是你那枚印盖出来的，后来一直传了下去。后来史家只在一件事上争执不下：1221 年究竟是帝国建立的年份，还是它改名的年份。"
-   ]
-  },
-  "ledger": {
-   "title": "监誓人的账",
-   "subtitle": "十三年，一张名单",
-   "text": [
-    "1053 年冬，瓦洛森配出解药，瘟疫终于平息。{?flag.book_wise:魔典留在加里昂的塔里|骑士团把魔典封进库房}。{?flag.mountain_sealed:试炼山依旧封闭|试炼山上依然没有皇帝}。往后的史书就这样记下了这几年。",
-    "史书没记下的是那些因你而活下来的人。你留了一张名单{?flag.field_done:，上面有屠夫原迁过坟的四百零六家|}{?flag.quarantine_held:，有渡鸦山城门后面的人|}{?flag.doses_children:，有那辆车上的孩子|}{?flag.edict_overruled || flag.edith_mob:，有精灵街那一夜的住户|}。{?(flag.price_pc || (flag.price_emperor && flag.castan_pc)) && is.mortal:阿德蕾西娅从你的行李里找到了它，照着名字挨个拜访。|名单上的人后来你都去看过。}",
-    "监誓人这份差事也传了下去。从你交印那天起，每一份和约都要有一个不属于任何一方的人盖印。书记官在登记册上另起了一页，第一行写的是你的名字。"
-   ]
-  }
- },
- "endingScenes": {
-  "unseated": "gd_end",
-  "quiet": "end_quiet",
-  "bridle": "end_bridle",
-  "fiftyfourth": "end_fiftyfourth",
-  "parting": "end_parting",
-  "table": "end_table",
-  "ledger": "end_ledger",
-  "crowned_year": "rw_end"
- },
- "epilogues": [
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "未葬亡者",
-   "text": [
-    {
-     "if": "world.unburied <= 3",
-     "text": "白疫止步于边境地。阿雷尔王子活到老年，常在瓦洛森的饭堂吃饭，吃完自己洗碗。克雷格也活着，看着儿女相继成家。卡奈特因此一直独立，没有并入达梅里亚。"
-    },
-    {
-     "if": "world.unburied >= 4 && world.unburied <= 6",
-     "text": "瘟疫过了边境地，可是有些人因为你活了下来。{?flag.quarantine_held:渡鸦山封城的那一冬，城门后面的人没有把病带上大路。|}{?flag.law_full || flag.law_limited:瓦洛森的法师凭你批的疫令封了路，病走得慢了，许多村子躲了过去。|}{?flag.doses_children:那三剂药救下了车上的孩子，他们后来都长大成人。|}{?flag.doses_split:三剂药两家各得一剂，阿雷尔王子和雷安四世都熬了过来，剩下的一剂救了车上的一个孩子。|}{?flag.doses_moon:马里昂的长子阿雷尔是靠你给的药熬过来的。|}{?flag.doses_rose:洛伦特的雷安四世是靠你给的药熬过来的。|}"
-    },
-    {
-     "if": "world.unburied >= 4 && world.unburied <= 6",
-     "text": "没救下的是这几位。1050 年死的是卡奈特的克雷格和他的儿女{?flag.doses_rose || flag.doses_split:。|，还有洛伦特的雷安四世。}{?flag.doses_moon || flag.doses_split:|马里昂的长子阿雷尔也没能熬过去。}1053 年是加韦德的戈德拉克十一世，那年他才六岁。"
-    },
-    {
-     "if": "world.unburied >= 7",
-     "text": "死者的名单又长了一截。克雷格一家{?flag.doses_moon || flag.doses_split:|，阿雷尔王子}{?flag.doses_rose || flag.doses_split:|，雷安四世}，六岁的戈德拉克十一世都在上面，后面还跟着整整一页小地方的人。"
-    },
-    {
-     "if": "world.unburied >= 7",
-     "text": "边境地的村名换了一半，新来的垦户说的是罗尔萨德话，见了路边的老坟，就管它叫“前面那家人的”。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "艾伦纳斯的那条街",
-   "text": [
-    {
-     "if": "world.communion <= 5",
-     "text": "1042 年，艾伦纳斯精灵街东头的面包房起火。大火烧了两天。瘟疫过后，土地空出来，白银家族才一个接一个兴起。"
-    },
-    {
-     "if": "world.communion >= 6 && world.communion <= 7",
-     "text": "艾伦纳斯那条精灵街还是烧了。好在街上的人前一天夜里就从后巷走了，连锅都带走了，只留下门牌。"
-    },
-    {
-     "if": "world.communion >= 8",
-     "text": "艾伦纳斯那条精灵街到了十五世纪还在。街口卖的点心是两族的做法掺在一起的，人类嫌太淡，精灵嫌太甜，可两边都照买。"
-    }
-   ]
-  },
-  {
-   "if": "(world.mantle <= 2 || flag.mountain_sealed || !(flag.castan_crowned && flag.castan_alive)) && !flag.rw_line && !flag.gd_line",
-   "title": "试炼山",
-   "text": [
-    {
-     "if": "world.mantle <= 2 || flag.mountain_sealed",
-     "text": "试炼山一直封到十五世纪以后。1339 年，南北两国合并为卡斯泰利尔。到了 1424 年绿潮入境，东坎诺仍然没有皇帝。"
-    },
-    {
-     "if": "(world.mantle <= 2 || flag.mountain_sealed) && (flag.stair_down || flag.mountain_sealed)",
-     "text": "这座山是你同刀锋边区的女王克拉丽蒙德一起封的。此后四百年，没有一个人被牵着走上去。"
-    },
-    {
-     "if": "!(world.mantle <= 2 || flag.mountain_sealed)",
-     "text": "每一代都有人去爬那座山。下来的人里，有几个从此再也撒不了谎。他们后来都成了很好的法官，只是没人愿意请他们吃饭。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "法师权势",
-   "text": [
-    {
-     "if": "world.writ <= 3",
-     "text": "法师无人管束，讨伐他们的人也不受约束。达拉万之愚留下了一排烧黑的柱子，卢西安则剿灭了渡鸦先知会。一百八十年后，法师们还记着这笔仇。1221 年，他们联合起来，逼各国建立了帝国。"
-    },
-    {
-     "if": "world.writ >= 4 && world.writ <= 6",
-     "text": "瓦洛森的令状有期限，还有外人在旁边看着。后来的魔导院就是照着这张纸立的规矩。1221 年的阿兰蒂尔大峰会开得很顺，更像是大家凑在一起签个字。"
-    },
-    {
-     "if": "world.writ >= 7",
-     "text": "法师管着一切，天下太平。街上没人闹事，因为闹事的念头还没到嘴边，就已经被法师从脑子里拿走了。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "两国宿怨",
-   "text": [
-    {
-     "if": "world.feud <= 3",
-     "text": "西洛瑞尔家与西尔穆纳家结了亲。往后紫丁香战争打起来，领兵的是表兄弟。两家没打多久，停战后还能同桌吃饭。"
-    },
-    {
-     "if": "world.feud >= 4 && world.feud <= 6",
-     "text": "伊奥瑞尔先是替孙子当家，后来又替重孙当家，面具戴了十年。再往后，就是打了一百年的紫丁香战争。"
-    },
-    {
-     "if": "world.feud >= 7",
-     "text": "婚礼上流的血没能擦干净。那场战争早来了两代人，第一仗就打在洛伦泰内城外的葡萄园里。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "史书怎么写那场瘟疫",
-   "text": [
-    {
-     "if": "flag.blame_canrec",
-     "text": "后世讲这场瘟疫，多半从一个人的名字讲起。瓦洛森的教习先在黑板上写“坎雷克”，才转身向学生解释病是怎么来的。"
-    },
-    {
-     "if": "flag.blame_elves",
-     "text": "仗打得很快，可“瘟疫是精灵带来的”这句话，人们记了很久。1162 年以后加韦德出了位专杀精灵的国王。他引的就是你那年在瓦洛森说的话，一个字都没改。"
-    },
-    {
-     "if": "flag.blame_ravens",
-     "text": "先知会在瘟疫那些年里就垮了。往后再也没有人能预见什么了。"
-    },
-    {
-     "if": "flag.blame_silent",
-     "text": "那一年你一个字也没说。瘟疫该怪谁，各个村子只好自己编，一个编得比一个圆，四百年后还在用。"
-    },
-    {
-     "if": "flag.doses_children",
-     "text": "车上那十一个孩子里，有一个后来在渡鸦山开了间铁匠铺。她打的第一样东西是一口钟。"
-    },
-    {
-     "if": "flag.doses_moon",
-     "text": "阿雷尔王子喝下了那剂药。后来每年一到苏伦月，他都要往瓦洛森送一车柴，一直送到自己走不动为止。"
-    },
-    {
-     "if": "flag.doses_rose",
-     "text": "雷安国王喝下了那剂药。可他那次到底是染了瘟疫，还是只着了点凉，直到他死也没人说得准。"
-    },
-    {
-     "if": "flag.doses_split",
-     "text": "两剂药一家一剂，都进了王宫。剩下的一剂给了车上最小的那个孩子。她长大以后在瓦洛森刷锅，刷的正是当年熬药的那口锅。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.price_aldresia || flag.price_pc || flag.price_companion || flag.price_emperor || flag.price_names) && !flag.rw_line && !flag.gd_line",
-   "title": "谁付了代价",
-   "text": [
-    {
-     "if": "flag.price_aldresia",
-     "text": "阿德蕾西娅算准了只需去一个人。她去了，再没回来。如今新骑士入团的第一顿饭都在瓦洛森吃，抬头就能看见她的剑挂在墙上。"
-    },
-    {
-     "if": "flag.price_pc && is.mortal",
-     "text": "拿命去换的是你。书记官在登记册上替你补了一行。你的印由阿德蕾西娅收着，她从来不拿出来盖。"
-    },
-    {
-     "if": "flag.price_pc && !is.mortal",
-     "text": "去撕那一页的是你，可你没死成。阿德蕾西娅只说了一句“我说过您不算数”，就转身埋别人去了。"
-    },
-    {
-     "if": "flag.price_companion && flag.price_liv",
-     "text": "卡斯坦临死前要了一口酒，只喝了一半，剩下的一半留给了你。史书上没有她的名字，瓦洛森的饭堂里有。"
-    },
-    {
-     "if": "flag.price_companion && !flag.price_liv",
-     "text": "瓦勒兰临死前照例先告了一声罪，后面的话没能说完。史书上没有他的名字，瓦洛森的饭堂里有。"
-    },
-    {
-     "if": "flag.price_emperor",
-     "text": "那位被缰绳牵着的皇帝挣回了片刻的自主，亲手撕了那一页，就像五十三世当年在沼泽堡喊出“放下兵器”时一样。后来北要塞给他立了块碑，碑上只刻了这一件事。"
-    },
-    {
-     "if": "flag.price_names",
-     "text": "你没有毁书，只是一页页念上面的名字，念一个就放走一个魂，全念完用了二十年。这二十年里，巫妖坎雷克一直关在书里，偶尔还要插一句嘴。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "皇帝和他的儿子",
-   "text": [
-    {
-     "if": "flag.body_westgate || flag.body_citadel || flag.body_pantheon",
-     "text": "五十三世终于有了坟，每年都有人去看他{?flag.body_westgate:。西门外常来的，是提着酒的卡斯托纳斯老兵|}{?flag.body_citadel:。北要塞的守军交接完岗哨，会顺路向他敬礼|}{?flag.body_pantheon:。万神道先是祭司来看他，后来也来了些不认识他的香客|}。"
-    },
-    {
-     "if": "flag.body_quiet || flag.body_left",
-     "text": "那一年，五十三世就坐在巫妖坎雷克的左边。事后总算有人把他埋了，埋的地方没有立碑，只插了一根勺柄。"
-    },
-    {
-     "if": "flag.body_burned",
-     "text": "守砖人把骨灰撒进了艾伦河。从那以后，黑龙的老兵见了你都要说一句：你欠我们一座坟。"
-    },
-    {
-     "if": "flag.garrec_dead",
-     "text": "加雷克死在了突围北上的路上。乌尔维克带着残部走完了寒行军，乌霜家就在乌尔维克斯滕的雪里待了四百年。"
-    },
-    {
-     "if": "flag.garrec_king",
-     "text": "东坎诺的北边一直有个姓乌霜的王国。他们的钱币上刻着一口棺材。"
-    },
-    {
-     "if": "flag.garrec_exile",
-     "text": "加雷克流亡去了格鲁迪亚，活到了很老。他每年都给东坎诺写一封信，信里只问一件事：坟修好了没有。"
-    }
-   ]
-  },
-  {
-   "if": "(met.vezina || flag.edith_none || flag.edith_wise || flag.edith_alarian || flag.edith_ravens || flag.edith_iacob) && !flag.rw_line && !flag.gd_line",
-   "title": "伊迪丝",
-   "text": [
-    {
-     "if": "flag.edith_alarian",
-     "text": "伊迪丝后来在塞纳蒂尔教唱歌。她的学生要练一门少见的本事：唱悲伤的歌时，让听众自己决定要不要哭。"
-    },
-    {
-     "if": "flag.edith_wise",
-     "text": "伊迪丝后来做了瓦洛森的典狱，管的是那些慑过人的法师。她自己那间屋子，门是不上锁的。"
-    },
-    {
-     "if": "flag.edith_ravens",
-     "text": "伊迪丝后来成了渡鸦先知会的最后一位长老。卢西安带兵来剿的那一天，她一句话，就让一整队兵放下了兵器。"
-    },
-    {
-     "if": "flag.edith_iacob",
-     "text": "伊迪丝后来站到了某位国王的身后。史书上没有她的名字，可那位国王的每一道诏令都是她的意思。"
-    },
-    {
-     "if": "flag.edith_none",
-     "text": "伊迪丝后来在科塞顿开了间面包铺。客人从来不赊账，她也从来没开口讨过什么。"
-    },
-    {
-     "if": "flag.edith_mob",
-     "text": "威克斯堡那条街口的人一直到老也没想起来，那一夜自己手里为什么会拿着火把。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "威克斯必须统治",
-   "text": [
-    "威克斯复国，史称第四威克斯王国。四百年后，人们还说着那句“威克斯必须统治”。",
-    {
-     "if": "flag.guardian_barry",
-     "text": "威克斯复国后的第一位国王是巴里带大的。他吃饭慢，判案也慢，判完了总要问一句大家吃了没有。"
-    },
-    {
-     "if": "flag.guardian_crovan",
-     "text": "威克斯复国后的第一位国王是克洛万带大的。他说话向来只说一半，另一半留给别人去猜。猜错了的人，后来都不在朝里了。"
-    },
-    {
-     "if": "flag.guardian_marion",
-     "text": "威克斯复国后的第一位国王是在达梅斯海德长大的，威克斯的老男爵们一直念叨他口音不对。"
-    },
-    {
-     "if": "flag.guardian_barons",
-     "text": "威克斯复国后的第一位国王是几位摄政轮流带大的。他学会的第一件事是谁也别信，第二件是这话千万别说出口。"
-    },
-    {
-     "if": "flag.edict_upheld",
-     "text": "他签过的那道逐精灵令，史书上记了一行。他自己一辈子也没再提过。"
-    },
-    {
-     "if": "flag.edict_overruled",
-     "text": "那道逐精灵令是你推翻的，他后来复了国，却一直没请你去吃过一顿饭。"
-    },
-    {
-     "if": "flag.edict_softened",
-     "text": "那道逐精灵令缓了又缓，缓到后来，都没人记得还有这么一道令了。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.iacob_hanged || flag.iacob_pardoned || flag.iacob_wise) && !flag.rw_line && !flag.gd_line",
-   "title": "背叛者亚科布",
-   "text": [
-    {
-     "if": "flag.iacob_hanged",
-     "text": "亚科布在卡斯托纳斯西门外被绞死。临刑前他要了杯茶，喝罢把杯子交还刽子手。福阿哈尔此后换了三任公爵，论算账，都比不上他。"
-    },
-    {
-     "if": "flag.iacob_pardoned",
-     "text": "亚科布活到了九十一岁，死在自己床上，床头的茶具摆得整整齐齐。最后那几年他在替谁办事，谁也说不准。"
-    },
-    {
-     "if": "flag.iacob_wise",
-     "text": "亚科布在瓦洛森的塔里关了一辈子，也替贤者会讲了一辈子的课。他讲缰绳的那一课，学生都抢着坐前排，可一下课，就没人敢同他说话了。"
-    }
-   ]
-  },
-  {
-   "if": "((flag.lucan_alva || flag.lucan_garrec || flag.lucan_marion || flag.lucan_iacob) && !(flag.castan_lucan && flag.castan_crowned)) && !flag.rw_line && !flag.gd_line",
-   "title": "卢坎",
-   "text": [
-    {
-     "if": "flag.lucan_alva",
-     "text": "卢坎随母亲长大，后来做了乌里昂马尔公爵。南王国仍有人盯着他的精灵耳朵。他从没和谁谈起试炼山。"
-    },
-    {
-     "if": "flag.lucan_garrec",
-     "text": "卢坎是舅舅加雷克带大的，学会的第一件事就是乌霜家的军礼。后来他做了乌里昂马尔的公爵，府里挂着一面黑龙旗，旗边镶着银。"
-    },
-    {
-     "if": "flag.lucan_marion",
-     "text": "卢坎在达梅斯海德长大，同马里昂的孩子们在一张桌上吃饭。后来他做了乌里昂马尔的公爵，口音一辈子没改过来，南王国的人都管他叫“西边来的”。"
-    },
-    {
-     "if": "flag.lucan_iacob",
-     "text": "卢坎是亚科布一手教出来的。后来他做了乌里昂马尔的公爵，倒茶的时候手跟他先生一样稳。东坎诺从此又多了一个亚科布。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.crege_penance || flag.crege_champions || flag.crege_given) && !flag.rw_line && !flag.gd_line",
-   "title": "那一枪",
-   "text": [
-    {
-     "if": "flag.crege_penance",
-     "text": "忏悔礼过后，克雷格安稳地过了几年。每年泪落月 27 日，他都把自己关在家中。门厅里的断枪从未取下。"
-    },
-    {
-     "if": "flag.crege_champions",
-     "text": "克雷格的血债是在沙地上拿钝枪了结的。卡奈特的人说他这是还了一笔，洛伦特的人说他这是赖了一笔，这笔账也就一直挂着。"
-    },
-    {
-     "if": "flag.crege_given",
-     "text": "克雷格被交到了太后手里。往后的事，洛伦泰内的人不提，卡奈特的人也不问。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.temple_dug || flag.temple_guarded) && !flag.rw_line && !flag.gd_line",
-   "title": "苏雷尔神庙下面",
-   "text": [
-    {
-     "if": "flag.temple_dug",
-     "text": "西奥多的人用油布裹着一样东西，离开了苏雷尔神庙的地下。没有人见过包里装着什么。此后，科乌里亚的贵族便很少再晒太阳。"
-    },
-    {
-     "if": "flag.temple_guarded",
-     "text": "苏雷尔神庙下面的那样东西又多睡了一阵子。西奥多爵士只好另找门路，这一来就晚了一代人。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.book_locked || flag.book_wise) && !flag.rw_line && !flag.gd_line",
-   "title": "那本书",
-   "text": [
-    {
-     "if": "flag.book_locked",
-     "text": "骑士团把魔典锁进库房，三个人分管钥匙。四百年后，还是有一位法师动了借阅它的心思。"
-    },
-    {
-     "if": "flag.book_wise",
-     "text": "魔典交到了加里昂手里。瓦洛森的塔里从此多了一间不点灯的屋子，学生路过都绕着走。加里昂每年进去一次，里面的事从不对人提起。"
-    }
-   ]
-  },
-  {
-   "if": "(flag.finnic_chip && item.oathstone_chip < 1) && !flag.rw_line && !flag.gd_line",
-   "title": "誓石碎片",
-   "text": [
-    "誓石碎片送回山上那天，维斯沃尔议会终于又有人敢直说，开口就骂了国王。芬尼克听完，让人再给那位议员添一块饼。"
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "拉尔桑",
-   "text": [
-    {
-     "if": "flag.larthan_open",
-     "text": "拉尔桑的墙比从前矮了。后来墙根下开了集，精灵支摊卖船板，人类就在隔壁卖腌菜。"
-    },
-    {
-     "if": "!flag.larthan_open",
-     "text": "拉尔桑的墙又立了几百年。墙那边的人记得是谁关的门，墙这边的人记得是谁没开门。"
-    }
-   ]
-  },
-  {
-   "if": "(met.liv) && !flag.rw_line && !flag.gd_line",
-   "title": "卡斯坦“五十四世”",
-   "text": [
-    {
-     "if": "!flag.price_liv && flag.castan_liv && flag.castan_alive && !flag.liv_bridled",
-     "text": "鹰身女妖坐上了屠兽者的座位。为这件事，东坎诺诸殿争了四十年。她自己倒添了第十一道试炼：喝酒喝赢她。至今还没有人过关。"
-    },
-    {
-     "if": "!flag.price_liv && flag.liv_bridled && !flag.liv_dead",
-     "text": "她照常嚷着要酒，照常见了谁都封官，可只要牵绳的人让她停，她就停。这件事乌翼兵团的人谁也不提，提了要挨揍，只是动手的不会是她了。"
-    },
-    {
-     "if": "!flag.price_liv && flag.liv_dead",
-     "text": "她死在了山上。乌翼兵团把她埋在北要塞脚下，坟头上插了一只空酒壶。"
-    },
-    {
-     "if": "!flag.price_liv && flag.liv_north && !flag.liv_dead",
-     "text": "1053 年以前，有人在格鲁迪亚的雪山里见过一个灰翅膀的老鹰身女妖，正在教小的打架，教的第一句话是：先把账算清楚。"
-    },
-    {
-     "if": "flag.price_liv",
-     "text": "她替你去撕了那一页。乌翼兵团在北要塞脚下给她立了块碑，碑上刻着“五十四世”，没人敢改。"
-    },
-    {
-     "if": "!flag.price_liv && !flag.castan_liv && !flag.liv_bridled && !flag.liv_dead && !flag.liv_north",
-     "text": "她把乌翼兵团交给了副手，自己在北要塞脚下开了间酒馆，招牌上画着一顶冠，冠是歪的。"
-    }
-   ]
-  },
-  {
-   "if": "(met.barry) && !flag.rw_line && !flag.gd_line",
-   "title": "巴里·月华",
-   "text": [
-    "1058 年，巴里满一百岁，船上的长老终于肯承认他成年。庆生的宴席摆了三天，第三天端上来的还是第一天的剩菜。",
-    {
-     "if": "world.communion <= 2",
-     "text": "精灵走的那一年，巴里是少数没走的。他留下来守着戴伦的坟，每年到了戴伦生日那天，都往坟前放一块三道卫的乳酪。"
-    },
-    {
-     "if": "world.communion >= 3",
-     "text": "1221 年阿兰蒂尔大峰会的席上，有个两百六十三岁的胖精灵带来了一篮子吃的，一进门先分给了门口的卫兵。"
-    }
-   ]
-  },
-  {
-   "if": "(met.vezina) && !flag.rw_line && !flag.gd_line",
-   "title": "薇齐娜·马尔尼德",
-   "text": [
-    {
-     "if": "flag.vezina_eye",
-     "text": "卢西安护国公剿灭先知会前一天，薇齐娜就离开了。后来史书偶尔记下一位独眼女人在国王梦里说话。她还是习惯用“要是”开头。"
-    },
-    {
-     "if": "flag.vezina_left && !flag.vezina_eye && (flag.vezina_freed || world.unburied <= 6)",
-     "text": "薇齐娜从狱里出来，第一件事就是数数门口的渡鸦。往后她在瓦洛森教预言，一直教到六十八岁。"
-    },
-    {
-     "if": "flag.vezina_left && !flag.vezina_eye && !flag.vezina_freed && world.unburied >= 7",
-     "text": "薇齐娜死在山上那座宅子的一只笼子里。坎雷克的书上有她的名字，排在第十一页，笔迹很工整。"
-    },
-    {
-     "if": "!flag.vezina_left && !flag.vezina_eye",
-     "text": "薇齐娜在瓦洛森教预言，一直教到六十八岁。学生问她预言到底准不准，她说准，说完总要再补一句“理论上”。"
-    }
-   ]
-  },
-  {
-   "if": "(met.valeran) && !flag.rw_line && !flag.gd_line",
-   "title": "恩特本的瓦勒兰爵士",
-   "text": [
-    {
-     "if": "flag.valeran_purist && world.communion <= 5",
-     "text": "瓦勒兰投向纯血派。1042 年，他死在艾伦纳斯着火的精灵街上。人们找到他时，他还抱着别人家的孩子。"
-    },
-    {
-     "if": "flag.valeran_purist && world.communion >= 6",
-     "text": "瓦勒兰跟着纯血派走了。可是到了艾伦纳斯烧街的那一夜，是他替精灵开了后巷的门。恩特本的人到今天也不知道该怎么记他。"
-    },
-    {
-     "if": "!flag.valeran_purist && flag.price_valeran",
-     "text": "瓦勒兰替你去撕了那一页。阿瑟利斯家的族谱上，他那一行旁边多了一句小注，只有“守誓”两个字。"
-    },
-    {
-     "if": "!flag.valeran_purist && !flag.price_valeran && !flag.order_founder",
-     "text": "后来有人建了阿德蕾西娅骑士团，却没留下名字。恩特本的人都说那就是瓦勒兰。他听了只说这话不好听，就不再往下说了。"
-    },
-    {
-     "if": "!flag.valeran_purist && !flag.price_valeran && flag.order_founder",
-     "text": "瓦勒兰在你建的骑士团里当了二十年教头，从没撒过一句谎。新人最怕听他讲评，因为他句句是实话。"
-    }
-   ]
-  },
-  {
-   "if": "!flag.rw_line && !flag.gd_line",
-   "title": "故土",
-   "text": [
-    {
-     "if": "origin == 'dameria'",
-     "text": "马里昂活到九十六岁，晚年常讲婚宴上那把切肉刀的事。{?flag.p_knife_hanged:讲到绞架，他总会停下来喝口水。|讲到三个老兵后来回家种地，他总会笑。}"
-    },
-    {
-     "if": "origin == 'lorent'",
-     "text": "洛伦特的王座后面，拿主意的还是那位太后。{?flag.lance_told_truth:你说的那句“是他自己刺的，是失手”，太后一直记到了她死的那一年|}{?flag.lance_told_thrall:你说克雷格那一枪是中了慑心术，太后点了点头，往后再也没提过他的名字|}{?!flag.lance_told_truth && !flag.lance_told_thrall:她问的那句话你始终没有回，她也始终没有再问|}。"
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "text": "“黑卡斯塔诺人”这个词，{?flag.garrec_king:后来成了一支军团的番号。|后来成了骂人话，再后来又成了一个姓。}"
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "text": "1084 年，伊贝瓦尔的亲王伊贝尼昂退了位。他那些行李{?flag.larthan_open && world.communion >= 6:打开了一大半，剩下的几只箱子他舍不得开|始终没有打开，箱子跟着他一起进了坟}。"
-    },
-    {
-     "if": "origin == 'wex'",
-     "text": "四百年后，在那些说“威克斯必须统治”的人家里，{?flag.guardian_barry:供的是一尊胖精灵的像。|供的是一位小公爵的像，像下面还压着一张发马的单子。}"
-    }
-   ]
-  },
-  {
-   "if": "(flag.f_sapphire || flag.f_rites || flag.f_staff) && !flag.rw_line && !flag.gd_line",
-   "title": "剑、冠、杖",
-   "text": [
-    {
-     "if": "flag.f_sapphire && flag.pyre_stopped",
-     "text": "圣武士在沼地烧人的那几年，骑士团公开否认行刑者是凯伦的门徒。达拉万之愚还立着你当年拦下火刑的那根柱子，柱子上始终空着。"
-    },
-    {
-     "if": "flag.f_sapphire && !flag.pyre_stopped",
-     "text": "圣武士在沼地里烧人的那几年，骑士团一直没说认不认他们。后来总算开口了，可已经晚了一代人。"
-    },
-    {
-     "if": "flag.f_rites && flag.temple_guarded",
-     "text": "阿德蕾西娅被认作了神的化身。奈拉特和阿德安两边的祭司坐在一张桌上吵了整整一天，最后还是一起签了字。"
-    },
-    {
-     "if": "flag.f_rites && !flag.temple_guarded",
-     "text": "阿德蕾西娅到底没能被认作神的化身。奈拉特和阿德安两边的祭司都说她是自己这一家的，会议怎么也定不下来。"
-    },
-    {
-     "if": "flag.f_staff && world.writ >= 4",
-     "text": "你那张令状有个抄本，1221 年有人把它带进了阿兰蒂尔的会场，只是抄本上你的名字拼错了一个字。"
-    },
-    {
-     "if": "flag.f_staff && world.writ <= 3",
-     "text": "你那张令状的抄本没有被带进阿兰蒂尔的会场。可是瓦洛森照着它立了第一条规矩：验心的人先让别人搜身。"
-    }
-   ]
-  },
-  {
-   "if": "(is.god && var.god_acts >= 4) && !flag.rw_line && !flag.gd_line",
-   "title": "鼻子都不一样",
-   "text": [
-    "各国都为你立了像，雕出来的鼻子却没两尊一样。巴里出钱立在威克斯的那尊，手里还多拎着一篮食物。"
-   ]
-  },
-  {
-   "if": "(is.god && flag.god_promise_viswall) && !flag.rw_line && !flag.gd_line",
-   "title": "请神吃饭",
-   "text": [
-    "小人国每遇到自己解决不了的事就请你回去。芬尼克的孙子称之为“请神吃饭”。四百年共请了十一次，每次端上来的都是派。"
-   ]
-  },
-  {
-   "if": "(is.god && flag.golem_forever) && !flag.rw_line && !flag.gd_line",
-   "title": "跪着的石像",
-   "text": [
-    "第九道试炼的石像还守在原处，手里托着一颗头。它认得你，你每次路过，它都点一下头。北要塞的孩子们往那颗头上摆过果子和帽子，有一次放上去一只猫，猫在上面睡了一下午。"
-   ]
-  },
-  {
-   "if": "(is.god && flag.price_names) && !flag.rw_line && !flag.gd_line",
-   "title": "一夜念完",
-   "text": [
-    "一夜之间，你念完了书里所有的名字，放走了所有的亡魂。第二年，边境地的人就敢在门口点灯了。"
-   ]
-  },
-  {
-   "if": "(is.god && flag.castan_pc && flag.castan_crowned && flag.castan_alive && flag.knot_cut) && !flag.rw_line && !flag.gd_line",
-   "title": "不会死的卡斯坦",
-   "text": [
-    "你成了试炼山上不会寿终的卡斯坦。坎雷克一直想找一位不会寿终的皇帝来牵，如今这样的皇帝有了，可是没有人牵得动。"
-   ]
-  },
-  {
-   "if": "(is.immortal) && !flag.rw_line && !flag.gd_line",
-   "title": "欠一死",
-   "text": [
-    "奈拉特的收殓人给你立了一笔账，账上写“欠一死”。大墓地每换一位大祭司，都要来信问这笔债还在不在。你回了每一封信。"
-   ]
-  },
-  {
-   "if": "(is.immortal && flag.price_pc) && !flag.rw_line && !flag.gd_line",
-   "title": "后脑勺",
-   "text": [
-    "魔典留下的白印始终没有褪色。逢着阴天，你就会听到远处有人抱怨后脑勺发痒。"
-   ]
-  },
-  {
-   "if": "(is.immortal) && !flag.rw_line && !flag.gd_line",
-   "title": "两百年前的蜡印",
-   "text": [
-    "1221 年，阿兰蒂尔大峰会门口来了个拿旧蜡印的人。卫兵一问，蜡印已有两百年。书记官翻开登记册，在第一页找到了你的名字。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "1040 年卡斯坦月 3 日",
-   "art": "ev_far_and_wide",
-   "text": [
-    "渡鸦山下的那座坟当天就填了土。先知会的墙上，这个日子原本是白年的第一天，那段字早在 1025 年就刷掉了。这一天科乌里亚没有一个死人坐起来，往后也没有。",
-    "阿德蕾西娅接了父亲守墓的差事。她没有当过扈从，没有带过兵，也没有哪个骑士团用她的名字。她活到七十九岁，经手埋了四千多人，每一个都数过。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "本来会死的人",
-   "text": [
-    "卡奈特的国王克雷格没有在 1050 年病死，他看着儿女一个个成了家，卡奈特因此一直是独立的一国。马里昂的长子阿雷尔活到了七十一岁，晚年常在瓦洛森的饭堂吃饭，吃完自己洗碗。",
-    "洛伦特的雷安四世亲政四十四年，太后伊奥瑞尔在约上签字时算过的那笔账，一年也没有落空。加韦德的戈德拉克十一世没有死在六岁，他六十岁时还在抱怨膝盖。大墓地的账本上，这几行从来没有出现过。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "艾伦纳斯的那条街",
-   "text": [
-    "1042 年，艾伦纳斯的精灵街什么事也没有发生。东头的面包房照常开门，街口卖的点心是两族的做法掺在一起的，人类嫌淡，精灵嫌甜，两边都照买。逐精灵令这个词，后来的书记官要查旧辞书才知道是什么意思。",
-    {
-     "if": "flag.rw_dekinan_bet",
-     "text": "德基南刷那面墙用了三天，没有让学生帮手。刷完以后他把假眼摘下来擦了擦，说他读错了，这是他这辈子最高兴的一次。那枚监誓印他托人送回了沼泽堡，附的字条上只写着两个字：认输。"
-    },
-    {
-     "if": "flag.rw_ans_ship",
-     "text": "月火号的排钟挂在了北要塞饭堂的梁上，每年签约的那一天敲一遍。伊贝瓦尔剩下的十口箱子，此后二十年里一口接一口都开了。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "地图",
-   "art": "ev_hre",
-   "text": [
-    "十年以后，东坎诺是卡斯塔诺帝国，都城在卡斯托纳斯。北王国、南王国、刀锋边区和乌霜边区各有自己的王，都认试炼山上的卡斯坦。帝国的西界在沼泽堡到艾伦河一线，敕令过不了这条线。达梅里亚、洛伦特、伊贝瓦尔仍旧各有君主，威克斯在 1031 年戴伦成年那天恢复了王号，拉尔桑的墙没有再砌高。",
-    "五十年以后，第五十五位卡斯坦是半精灵卢坎·西卢里昂，人称银龙。他 1050 年走完十道试炼，从活着的前任手里接过了乌钢冠，这在帝国是第一次。皇位从此不传血，只传试炼。",
-    "1424 年，绿潮冲出蛇脊山。它在白墙下撞上的是卡斯坦的军团，营旗上绣着一页撕下来的纸。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_emperor_pc",
-   "title": "第五十四位",
-   "art": "ev_excalibur",
-   "text": [
-    "你的帝号是卡斯坦五十四世·监誓者。你在位二十四年，敕令没有一道过得了艾伦河，也没有一道是别人替你下的。卡斯坦当了二十四年“皇帝的姐姐”，乌翼兵团改成了山下的卫队，军饷仍然按亲戚价算。",
-    "1050 年，你活着走下了试炼山，把乌钢冠交给了走完十道试炼的卢坎。历代卡斯坦都是死在位上的，你是第一个把冠递出去的。石壁上你那一行的末尾，石匠多刻了三个字：下山了。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_emperor_liv",
-   "title": "第五十四位",
-   "art": "ev_excalibur",
-   "text": [
-    "卡斯坦五十四世在位二十四年，是帝国第一位鹰身女妖皇帝，也是第一位先帝没有上谱的孩子。她添的第十一道试炼是喝赢她，至今没有人过。军团老兵说，她父亲被人牵了三十七年，她在位二十四年，没有一天不是自己拿的主意。",
-    "你当了二十四年掌玺大臣，这个官名是她 1022 年在斗兽场随口封的。1050 年，她把乌钢冠扣在了卢坎头上，说按亲戚价，然后同你一起走下了山。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "念名夜",
-   "art": "ev_piety",
-   "text": [
-    "每年银现月 27 日夜里，各地的坟场都点灯念死者的名字，一人一页，念到天亮。旧墓窖填平了，原地立了一块碑，碑上没有刻坎雷克的名字，刻的是那三百个念名字的人。",
-    {
-     "if": "flag.rw_book_names",
-     "text": "从名册上抄下来的九千一百零六行存在科塞顿的大墓地，每一代都有收殓人重抄一遍，抄完同旧本对账。"
-    },
-    {
-     "if": "flag.rw_book_burned",
-     "text": "名册连同坎雷克的手艺都烧了。那九千一百零六个名字仍旧查得到，它们本来就各在各的账上。"
-    },
-    {
-     "if": "flag.rw_first_field",
-     "text": "照那一夜的次序，每年第一个开口的是威克斯人，屠夫原的后人念第一行。"
-    },
-    {
-     "if": "flag.rw_first_legion",
-     "text": "照那一夜的次序，每年第一个开口的是乌霜人，军团老兵的后人念第一行，念的是番号。"
-    },
-    {
-     "if": "flag.rw_first_moon",
-     "text": "照那一夜的次序，每年第一个开口的是达梅里亚人，第一行是阿雷尔二世。他葬在月山，束腰是他孙子亲手系的。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "埃德蒙·净手",
-   "text": [
-    "蓝宝石之眼的创始人埃德蒙 1047 年死在梅雷斯克自己的床上，七十七岁，下葬时束腰系到第三扣。他没有在 1040 年开春病死，也没有被谁从坟里拉起来。骑士团里没有人听说过“苍手”这个词。",
-    "团里的新人入团要背凯伦那句“赢了要留人”。老团长晚年总要添一句：他见过最大的一场，留下了九千一百零六个。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_way_fight",
-   "title": "那一夜是怎么赢的",
-   "art": "ev_apostle",
-   "text": [
-    "你是提着武器冲向上首的。诗人后来把长桌边的那一仗唱成了三天三夜，在场的人说其实不到一顿饭的时间，够院子里念完最后四十页。",
-    {
-     "if": "flag.rw_cost_wound && met.valeran",
-     "text": "瓦勒兰胸口的疤留了一辈子。他每年讲一次这件事，只在银现月 27 日讲，讲完总要补一句：那一下本来不是冲他来的，是他自己要站过去。"
-    },
-    {
-     "if": "!flag.rw_cost_wound",
-     "text": "你身上没有留下那一夜的伤。坎雷克那支笔后来在桌子下面找到了，笔尖是干的。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_way_rite",
-   "title": "那一夜是怎么赢的",
-   "art": "ev_apostle",
-   "text": [
-    "你没有同他打，你是照规矩把他办了的：量肩，报年份，一项一项对。边境地的收殓人从此多了一条写进经里的规矩，巫妖也是该下葬的死人，束腰照系，系到第三扣。",
-    "大墓地的账上，坎雷克那一行同别人的一样长：生年，死年 1021，经手人一栏写的是你。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && flag.rw_way_liv",
-   "title": "那一夜是怎么赢的",
-   "art": "ev_apostle",
-   "text": [
-    "那道常令是卡斯坦撤的，印是你盖的。军团老兵从此管她叫“撤令的那一位”，管你叫“盖印的那一位”，两个称呼总是连着说。",
-    "后来的法学先生拿这件事当开篇的案例：一道令，下令的人死了也还作数，就得有活人当众把它撤掉，旁边还得有人见证。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "令状",
-   "text": [
-    "验心的令状十年一续，到十三世纪初已经续了十九次，每一次都有外人在场，每一次都有期限。法师同各国之间的规矩是在山脚那张饭桌上签出来的，没有谁被逼着签。",
-    {
-     "if": "flag.edith_alarian",
-     "text": "伊迪丝在塞纳蒂尔学了十二年。她后来是每次续令状时到场的那个“外人”，她一句话就能让人照办，所以她到场的时候从不开口。"
-    },
-    {
-     "if": "flag.edith_wise",
-     "text": "伊迪丝进了贤者会。验心的规矩里“被验的人自己挑一个见证”这一条，是她二十岁那年添的。"
-    },
-    {
-     "if": "flag.edith_none",
-     "text": "伊迪丝一直跟着你。她后来接了监誓印，是第二任，给国王起外号的习惯到老也没有改。"
-    }
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.vezina",
-   "title": "先知会",
-   "text": [
-    "没有人来剿渡鸦先知会，因为没有哪一场瘟疫要找人顶罪。内圈那面刷白的墙空了很多年，后来的学生在上面写的第一行是：1025 年，读错。",
-    "薇齐娜教预言教到六十八岁。学生问她预言到底准不准，她说大半是准的，只有一次不准，那一次是她见过最好的一次。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.barry",
-   "title": "巴里的成年宴",
-   "text": [
-    "1058 年，巴里满一百岁，照精灵的算法成年了。宴席摆在琥珀溪，席上有四位国王，还有一位是他带大的孩子的孙子。菜是他自己做的，没有人敢替他下厨。",
-    "他敬酒的时候先道了歉，说话有点长。然后他把《誓石之约》的第三条从头背了一遍，一个字也没有错。"
-   ]
-  },
-  {
-   "if": "flag.rw_line && met.valeran",
-   "title": "恩特本的家训",
-   "text": [
-    "瓦勒兰回了恩特本。他同父亲谈了三天，第四天，家训第一条里的“纯血”两个字被划掉了，是他父亲亲手划的，划得很用力。",
-    "他给你写的最后一封信只有两行：结论早就写完了，这些年他一直照着它做人。"
-   ]
-  },
-  {
-   "if": "flag.rw_line",
-   "title": "故土",
-   "text": [
-    {
-     "if": "origin == 'dameria'",
-     "text": "达梅里亚的先王阿雷尔二世葬在了月山。马里昂的儿女没有一个死于瘟疫，月庭的老人说，这一家三代以来第一次，祖父、父亲和儿子的坟都找得到。"
-    },
-    {
-     "if": "origin == 'lorent'",
-     "text": "洛伦特同达梅里亚的宿怨没有等来一场瘟疫替它添柴。雷安四世长大以后读了太后抄回去的那份约文，在第三条旁边批了两个字：照办。"
-    },
-    {
-     "if": "origin == 'ebonmarck'",
-     "text": "乌霜边区的军团老兵终于有了能去的坟。沼泽堡水边那三千多人都立了碑，番号刻在名字的前面，每年有人从乌霜走来念。"
-    },
-    {
-     "if": "origin == 'ibevar'",
-     "text": "伊贝瓦尔的精灵把箱子都打开了。他们上岸时说只待一个冬天，后来的孩子不记得这句话，只记得北要塞的钟是他们家的。"
-    },
-    {
-     "if": "origin == 'wex'",
-     "text": "威克斯在 1031 年恢复了王号。戴伦加冕那天没有用金冠，他让人从屠夫原迁葬的名单里抄了四百零六个名字，垫在了王座下面。"
-    }
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "主位",
-   "text": [
-    {
-     "if": "flag.gd_seated",
-     "text": "你坐了主位。各国每十年到安本科斯特的旧斗兽场续一次约，续约那天八家的椅子照原样摆成一圈。五十年里续了五次，五条约文一个字没有改。有两次是有人想改，走到沙地当中，朝主位看了一眼，又把话咽了回去。"
-    },
-    {
-     "if": "flag.gd_gave_liv",
-     "text": "你把主位让给了卡斯坦。她在位二十多年，敕令从来不过沼泽堡和艾伦河一线，掌玺大臣一直是同一位，站着办公。她加的第十一道试炼是喝赢她，至今没有人过。各国的使节都说，这是他们见过的最讲理的一位皇帝，只是酒量不讲理。"
-    },
-    {
-     "if": "flag.gd_stands",
-     "text": "主位一直空着。旧斗兽场的看门人每年把那把椅子擦一遍，八家每十年来续一次约，开口以前都先朝它看一眼。五十年里约文一个字没有改。有个新即位的国王问过，椅子上没有人，约凭什么管用。他的掌玺官带他去渡鸦山看了一口填平的坟。"
-    }
-   ]
-  },
-  {
-   "if": "flag.gd_line && !flag.gd_late",
-   "title": "没有来的那一年",
-   "text": [
-    "1040 年卡斯坦月 3 日，渡鸦山那座坟当天填了土。守墓人的女儿阿德蕾西娅接了父亲的差事，没有当扈从，没有带十字军，一辈子没有拿过剑，活到了七十九岁。",
-    "卡奈特国王克雷格和他的儿女，马里昂的长子阿雷尔，洛伦特的雷安四世，加韦德的戈德拉克十一世，都没有染过病。1042 年艾伦纳斯的精灵街什么也没有发生，街口卖的点心是两族的做法掺在一起的。蓝宝石之眼的创始人埃德蒙·净手 1047 年死在自己床上，骑士团里没有人听说过“苍手”这个词。"
-   ]
-  },
-  {
-   "if": "flag.gd_line && flag.gd_late",
-   "title": "最短的一夜",
-   "text": [
-    {
-     "if": "!flag.gd_last",
-     "text": "白年只到 1040 年为止。你进门的那一夜，从科乌里亚到五国各地，染了病还没有咽气的人都退了烧。卡奈特的克雷格一家，马里昂的长子阿雷尔，洛伦特的雷安四世，加韦德的戈德拉克十一世，本该死在后面十三年里，如今都活到了老。1042 年艾伦纳斯的精灵街没有起火。讨伐坎雷克的十字军用不着出征，诸王备下的四份章程，后来被书记官拿去垫了桌脚。"
-    },
-    {
-     "if": "flag.gd_last",
-     "text": "十二个冬天没有打下来的仗，你用了一夜。天亮时九百九十二个人自己走出了宅子的前厅，加韦德六岁的戈德拉克十一世那天早上退了烧，后来活到了老。最后一路十字军没有折一个人。"
-    },
-    {
-     "if": "flag.gd_last",
-     "text": "阿德蕾西娅没有死在那张长桌前。她活到了老，她的剑“银歌”一辈子没有再出鞘。她后来建的骑士团不管讨伐，只管埋人和点数，第一条誓词是“先数人”。"
-    },
-    "各国的史书把那一夜叫作放名夜。此后每年到了这一夜，各地的坟场都点灯，把这一年下葬的人的名字从头念一遍。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "神号",
-   "text": [
-    "泛神会议承认你的那一次，会议记录只有一页，是历次会议里最短的。书记官在页边注了一句：无人弃权，无人要求再议。",
-    "各国都为你立了像，雕出来的鼻子没有两尊是一样的。巴里出钱立在威克斯的那一尊，手里多拎着一篮吃的。{?flag.gd_stands:安本科斯特的那一尊是站着的，旁边照样刻了一把空椅子。|}"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "开箱",
-   "text": [
-    "伊贝瓦尔的亲王伊贝尼昂说过，上一次有神在场，精灵丢了一块大陆。这一次他把十一口箱子全开了。月火号的排钟挂进了拉尔桑的钟楼，拉尔桑的城墙没有再砌高。",
-    "十年以后，艾伦纳斯的精灵街长了一倍，没有一户是被人划进去的，都是自己搬来的。五十年以后，五国各家的族谱里添了尖耳朵的名字，没有人觉得这件事值得专门记一笔。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "不带缰绳的山",
-   "text": [
-    "每一代都有人去爬试炼山。走完十道试炼的人在干净的石头上立誓，没有谁牵得动。那个字还有人记得，念出来只是一个字，烛火不动。",
-    {
-     "if": "!flag.gd_late && !flag.castan_lucan",
-     "text": "1050 年，半精灵卢坎·西卢里昂走完了十道试炼，人称银龙。皇位从此不传血，只传试炼和誓词。"
-    },
-    "第九道的石像还守在原处。它认得你，每次你路过，它都点一下头。1424 年，兽人的绿潮冲出蛇脊山，在白墙下撞上的是卡斯坦的军团，军团的旗上多绣了一行小字，是你的神号。"
-   ]
-  },
-  {
-   "if": "flag.gd_line",
-   "title": "活着的神怎么过日子",
-   "text": [
-    "头几年，每天都有人来求你办事：断田界，治牙疼，给孩子起名。你办了一些。后来各国商量出一个规矩：凡是五条约文管得了的事，不许拿去烦神。这条规矩没有写进约里，可是人人都守。",
-    "边境地的人下葬照常系束腰，系到第三扣的时候添了一句话，说的是：躺直了，有人数过你。"
-   ]
-  },
-  {
-   "if": "is.immortal && flag.gd_line",
-   "title": "登记册",
-   "text": [
-    "1221 年，你带着两百年前的那枚蜡印去了阿兰蒂尔的大峰会。书记官翻开登记册，第一页第一行就是你的名字，墨是新描过的。他说每一任书记官上任，第一件事就是把这一行重描一遍，免得你哪天来了，字看不清。",
-    "你一点没有老。会场当中照例留着一把比别的都高的椅子。"
-   ]
-  }
- ]
 };

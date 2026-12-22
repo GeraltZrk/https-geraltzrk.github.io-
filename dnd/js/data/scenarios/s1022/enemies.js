@@ -1,1122 +1,660 @@
-// s1022 / enemies.js：数据文件。正文按 docs/STYLE_GUIDE.md（第三版）修订过。
+// s1022《无冕之年》的敌人。
 export const ENEMIES = {
- "melcor_handler": {
-  "id": "melcor_handler",
-  "name": "驯师梅尔科尔",
-  "en": "Melcor the Handler",
-  "type": "humanoid",
-  "level": 4,
-  "era": [
-   1022
-  ],
-  "desc": "亚科布早年收的学生，人很瘦，说话时像在点名。他自己从不动手，只念口令，让受慑的人冲上去。被人打断了，他就咳嗽两声，咳完接着往下念。",
-  "hp": 70,
-  "ac": 14,
-  "init": 2,
-  "saves": {
-   "str": 0,
-   "dex": 2,
-   "con": 1,
-   "int": 4,
-   "wis": 2,
-   "cha": 3
+  hired_hand: {
+    id: 'hired_hand',
+    name: '拿钱办事的',
+    en: 'Hired Hand',
+    type: 'humanoid',
+    level: 1,
+    era: [1022],
+    desc: '拿了钱来拦你的人，有的穿着卫兵的衣服，有的穿着水手的衣服。上面吩咐过别闹出人命，所以他下手总先看一眼旁边的人。',
+    hp: 10,
+    ac: 12,
+    init: 1,
+    saves: { str: 1, dex: 1, con: 1, int: 0, wis: 0, cha: 0 },
+    ai: 'brute',
+    xp: 30,
+    attacks: [
+      { name: '棍棒', hit: 2, dmg: '1d4+1', type: 'bludgeoning', weight: 3 },
+      {
+        name: '揪住领子',
+        hit: 2,
+        dmg: '1d4',
+        type: 'bludgeoning',
+        apply: { cond: 'dazed', turns: 1, save: { abil: 'str', dc: 10 } },
+        recharge: 5,
+        text: '{name}一把揪住你的领子，把你往墙上撞。',
+      },
+    ],
   },
-  "ai": "caster",
-  "traits": {
-   "boss": true
+  sleepwalking_rider: {
+    id: 'sleepwalking_rider',
+    name: '梦游的骑兵',
+    en: 'Sleepwalking Rider',
+    type: 'humanoid',
+    level: 1,
+    era: [1022],
+    desc: '铠甲下面露出一截围裙带子，眼睛睁着，不眨。你跟他说话他听不见，有人吩咐过他一句，他就照着那一句做。',
+    hp: 11,
+    ac: 12,
+    init: 0,
+    saves: { str: 1, dex: 0, con: 2, int: -2, wis: -2, cha: -2 },
+    condImmune: ['frightened', 'charmed'],
+    ai: 'brute',
+    xp: 40,
+    attacks: [
+      { name: '长剑', hit: 2, dmg: '1d6', type: 'slashing', weight: 3, text: '{name}眼睛也不眨一下，剑照着老地方又劈了下来。' },
+      { name: '照着吩咐做', hit: 2, dmg: '1d8', type: 'slashing', recharge: 5, minRound: 2, text: '{name}嘴里念着一句谁也听不清的话，直直地撞了过来。' },
+    ],
   },
-  "xp": 420,
-  "attacks": [
-   {
-    "name": "袖里的短刀",
-    "hit": 6,
-    "dmg": "1d6+3",
-    "type": "piercing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "旧口令",
-    "dmg": "1d6",
-    "type": "psychic",
-    "apply": {
-     "cond": "charmed",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 13
-     }
-    },
-    "recharge": 4,
-    "weight": 3,
-    "text": "{name}念了半句军中的旧口令，你身边就有人垂下了手里的兵器。"
-   },
-   {
-    "name": "起身",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 1,
-    "text": "{name}拍了两下手，喊了声“起身”，他身后的人一齐站得笔直。"
-   },
-   {
-    "name": "刺耳的点名",
-    "dmg": "2d6",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 13,
-      "half": true
-     }
-    },
-    "recharge": 6,
-    "minRound": 2
-   }
-  ]
- },
- "headman_wolf": {
-  "id": "headman_wolf",
-  "name": "头领林地的老狼",
-  "en": "Old Wolf of the Headman's Wood",
-  "type": "monstrosity",
-  "level": 6,
-  "era": [
-   1022
-  ],
-  "desc": "头领林地那群狼人的头领，嘴边的毛已经全白了。他认得卡斯塔诺的军团牌，谁身上戴着牌子，他就先咬谁。",
-  "hp": 130,
-  "ac": 15,
-  "init": 3,
-  "saves": {
-   "str": 5,
-   "dex": 3,
-   "con": 4,
-   "int": 0,
-   "wis": 2,
-   "cha": 0
+  ioriel_redrose: {
+    id: 'ioriel_redrose',
+    name: '伊奥瑞尔·红玫瑰',
+    en: 'Ioriel Redrose',
+    type: 'humanoid',
+    level: 8,
+    era: [1022],
+    desc: '洛伦特摄政太后。细剑，快，出剑以前先跟你说一句客气话。她儿子躲在她身后，她一步也不往后退。',
+    hp: 225,
+    ac: 17,
+    init: 5,
+    saves: { str: 1, dex: 6, con: 3, int: 4, wis: 4, cha: 7 },
+    condImmune: ['charmed'],
+    traits: { boss: true },
+    ai: 'cunning',
+    xp: 2000,
+    attacks: [
+      { name: '细剑', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 3, weight: 3, text: '{name}说了句“失礼”，剑尖已经到了眼前。' },
+      { name: '换作你娘', hit: 20, dmg: '3d8+4', type: 'piercing', recharge: 4, text: '{name}问：“换作你娘，她换不换？”没等人回答，剑就刺了过来，谁也没躲开。' },
+      {
+        name: '红宝石的光',
+        dmg: '4d8',
+        type: 'fire',
+        aoe: { save: { abil: 'dex', dc: 16, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}抬手碰了一下王冠，红光从宝石里炸开，烫得人睁不开眼。',
+        apply: { cond: 'dazed', turns: 1, save: { abil: 'con', dc: 15 } },
+      },
+      { name: '护住孩子', buff: { cond: 'shielded', turns: 3 }, uses: 1, text: '{name}把孩子往身后一拢，剑横了过来，再也不让人近身。' },
+    ],
   },
-  "ai": "cunning",
-  "resist": [
-   "slashing",
-   "piercing"
-  ],
-  "traits": {
-   "boss": true,
-   "regen": 4
+  clarimonde_blind: {
+    id: 'clarimonde_blind',
+    name: '克拉丽蒙德',
+    en: 'Clarimonde the Kingslayer',
+    type: 'humanoid',
+    level: 9,
+    era: [1022],
+    desc: '刀锋边区女王，黑处里没有人赢过她。她听声音出剑，谁刚说过话，刚动过脚，她就刺谁。',
+    hp: 245,
+    ac: 17,
+    init: 6,
+    saves: { str: 5, dex: 7, con: 4, int: 1, wis: 5, cha: 4 },
+    condImmune: ['blinded', 'frightened', 'charmed'],
+    traits: { boss: true },
+    ai: 'cunning',
+    xp: 2600,
+    attacks: [
+      { name: '卡林达尔', hit: 9, dmg: '2d10+5', type: 'slashing', multi: 2, weight: 3, text: '{name}偏了一下头，剑朝着你落脚的地方劈下来。' },
+      {
+        name: '听声出剑',
+        hit: 9,
+        dmg: '3d10+5',
+        type: 'slashing',
+        extra: { dmg: '1d8', type: 'slashing' },
+        recharge: 4,
+        text: '{name}说：“你出声了。”话没说完，剑尖已经到了喉咙前面。',
+      },
+      {
+        name: '一百零八级',
+        dmg: '5d8',
+        type: 'slashing',
+        aoe: { save: { abil: 'dex', dc: 17, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}从高一级的台阶上转身横扫，剑风把灯火全带灭了。',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 16 } },
+      },
+      { name: '屏住气', buff: { cond: 'focused', turns: 2 }, uses: 2, text: '{name}站住不动，不再喘气。四周静得只听见你自己的脚步。' },
+    ],
   },
-  "xp": 1000,
-  "attacks": [
-   {
-    "name": "爪",
-    "hit": 7,
-    "dmg": "2d6+3",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "认牌",
-    "hit": 7,
-    "dmg": "2d8+3",
-    "type": "piercing",
-    "extra": {
-     "dmg": "1d8",
-     "type": "piercing"
-    },
-    "apply": {
-     "cond": "bleeding",
-     "turns": 3
-    },
-    "recharge": 4,
-    "text": "{name}凑到面前嗅了嗅，张开嘴，一口就咬在了挂牌子的地方。"
-   },
-   {
-    "name": "号",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2,
-     "all": true
-    },
-    "uses": 2,
-    "text": "{name}仰起头来一声长号，林子里四面八方都有狼应声。"
-   },
-   {
-    "name": "扑倒",
-    "hit": 7,
-    "dmg": "2d6+3",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "prone",
-     "turns": 1,
-     "save": {
-      "abil": "str",
-      "dc": 15
-     }
-    },
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 15,
-      "half": true
-     }
-    },
-    "recharge": 6,
-    "minRound": 2
-   }
-  ]
- },
- "trial_golem": {
-  "id": "trial_golem",
-  "name": "第九道试炼的石像",
-  "en": "Golem of the Ninth Trial",
-  "type": "construct",
-  "level": 8,
-  "era": [
-   1022
-  ],
-  "desc": "巨人克星卡斯坦当年立下的石像，脖子上没有头，头夹在它自己腋下。规矩是缴了它的械就算过关。把它打碎不算赢，到了明天，它照样站在原地。",
-  "hp": 210,
-  "ac": 17,
-  "init": -1,
-  "saves": {
-   "str": 7,
-   "dex": -1,
-   "con": 6,
-   "int": -3,
-   "wis": 0,
-   "cha": -3
+  garion_wise: {
+    id: 'garion_wise',
+    name: '智者加里昂',
+    en: 'Garion the Wise',
+    type: 'humanoid',
+    level: 10,
+    era: [1022],
+    desc: '独臂木腿的大法师。先问诊，后动手，三道大咒一道比一道狠。放完一道，他的手要空三口气，那时候打他最疼。',
+    hp: 260,
+    ac: 17,
+    init: 3,
+    saves: { str: 0, dex: 2, con: 3, int: 9, wis: 8, cha: 6 },
+    resist: ['fire'],
+    condImmune: ['frightened', 'charmed', 'prone'],
+    traits: { boss: true },
+    ai: 'caster',
+    xp: 3600,
+    attacks: [
+      { name: '指尖的火', hit: 9, dmg: '3d10', type: 'fire', multi: 2, weight: 3, text: '{name}像点名一样抬了抬手指，火就到了你身上。' },
+      {
+        name: '第一道，火',
+        dmg: '6d8',
+        type: 'fire',
+        aoe: { save: { abil: 'dex', dc: 17, half: true } },
+        recharge: 6,
+        minRound: 1,
+        text: '{name}说：“神志清楚，可以烧。”半边斗兽场亮得像正午。',
+      },
+      {
+        name: '第二道，石头',
+        hit: 9,
+        dmg: '2d10',
+        type: 'bludgeoning',
+        apply: { cond: 'restrained', turns: 2, save: { abil: 'con', dc: 17 } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}敲了敲木腿，石头从你脚背往上长，长到了膝盖。',
+      },
+      {
+        name: '第三道，空白',
+        hit: 9,
+        dmg: '3d8',
+        type: 'psychic',
+        apply: { cond: 'stunned', turns: 1, save: { abil: 'int', dc: 17 } },
+        recharge: 6,
+        minRound: 3,
+        text: '{name}问：“你叫什么名字？”你张开嘴，答不上来。',
+      },
+      { name: '问诊', buff: { cond: 'warded', turns: 1 }, uses: 3, text: '{name}盯住你的眼睛：“最近睡得好吗？”你想怎么出手，他全看出来了。' },
+    ],
   },
-  "ai": "brute",
-  "immune": [
-   "poison",
-   "psychic"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep",
-   "stunned",
-   "paralyzed"
-  ],
-  "resist": [
-   "slashing",
-   "piercing"
-  ],
-  "traits": {
-   "boss": true
+  old_emperor: {
+    id: 'old_emperor',
+    name: '老皇帝卡斯坦五十三世',
+    en: 'Castan LIII',
+    type: 'humanoid',
+    level: 10,
+    era: [1022],
+    desc: '打了三十七年仗的那位，和和气气的一个老人。谁倒在地上，他就先走到谁身边，凑近了劝一句别踢腿。',
+    hp: 270,
+    ac: 17,
+    init: 2,
+    saves: { str: 5, dex: 3, con: 5, int: 6, wis: 7, cha: 9 },
+    condImmune: ['frightened', 'charmed', 'stunned'],
+    traits: { boss: true },
+    ai: 'cunning',
+    xp: 3800,
+    attacks: [
+      { name: '乌钢剑', hit: 9, dmg: '2d10+5', type: 'slashing', multi: 2, weight: 3 },
+      {
+        name: '借嘴',
+        hit: 9,
+        dmg: '2d8',
+        type: 'psychic',
+        apply: { cond: 'stunned', turns: 1, save: { abil: 'cha', dc: 17 } },
+        recharge: 4,
+        text: '你身边的人打了个嗝，站得笔直，两只手垂了下来。{name}用那个人的嘴说：“借用一下。”',
+      },
+      { name: '别踢腿', hit: 9, dmg: '4d10+5', type: 'slashing', recharge: 4, minRound: 2, text: '{name}弯下腰，声音很轻：“别踢腿。踢腿死得快。”' },
+      {
+        name: '都坐下',
+        dmg: '5d8',
+        type: 'psychic',
+        aoe: { save: { abil: 'wis', dc: 17, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}说：“都坐下。”满场的人膝盖一软。',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'wis', dc: 17 } },
+      },
+      { name: '自己倒一杯', heal: '4d8+6', uses: 1, text: '{name}端起酒壶，亲手给自己倒了一杯，喝完擦了擦胡子。' },
+    ],
   },
-  "xp": 2100,
-  "attacks": [
-   {
-    "name": "门板剑",
-    "hit": 9,
-    "dmg": "2d8+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3,
-    "text": "{name}把那柄门板一样宽的剑抡了整整一圈。"
-   },
-   {
-    "name": "横扫",
-    "dmg": "4d8",
-    "type": "bludgeoning",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 16,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "剑身贴着石阶横扫过来，扫到哪里，哪里就碎石乱飞。"
-   },
-   {
-    "name": "拿头撞",
-    "hit": 9,
-    "dmg": "2d10+5",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "dazed",
-     "turns": 1,
-     "save": {
-      "abil": "con",
-      "dc": 15
-     }
-    },
-    "recharge": 5
-   }
-  ]
- },
- "wereraven_seer": {
-  "id": "wereraven_seer",
-  "name": "渡鸦人先知",
-  "en": "Wereraven Seer",
-  "type": "humanoid",
-  "level": 7,
-  "era": [
-   1022
-  ],
-  "desc": "先知会内圈的老人，有一只眼是假的。还没动手，这一架他就已经预见过一遍了，所以第一下总是打不着他。要等屋里那盆水打翻了，他才看不准。",
-  "hp": 90,
-  "ac": 15,
-  "init": 4,
-  "saves": {
-   "str": 0,
-   "dex": 4,
-   "con": 2,
-   "int": 4,
-   "wis": 6,
-   "cha": 2
+  emperor_wyvern: {
+    id: 'emperor_wyvern',
+    name: '飞龙里的老皇帝',
+    en: 'The Emperor in the Wyvern',
+    type: 'dragon',
+    level: 11,
+    era: [1022],
+    desc: '六丈长的双足飞龙，用老人的嗓子说话，说得还很客气。在地上杀不死他，得把他逼到天上去，那里没有别的身子可以钻。',
+    hp: 290,
+    ac: 18,
+    init: 3,
+    saves: { str: 9, dex: 4, con: 8, int: 4, wis: 6, cha: 8 },
+    resist: ['piercing'],
+    condImmune: ['frightened', 'charmed', 'prone'],
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 5400,
+    attacks: [
+      { name: '撕咬', hit: 10, dmg: '3d10+6', type: 'piercing', multi: 2, weight: 3 },
+      {
+        name: '尾针',
+        hit: 10,
+        dmg: '2d10+6',
+        type: 'piercing',
+        apply: { cond: 'poisoned', turns: 3, save: { abil: 'con', dc: 17 } },
+        recharge: 4,
+        text: '{name}的尾巴从背后绕过来，针尖滴着绿水。',
+      },
+      {
+        name: '一口火',
+        dmg: '7d8',
+        type: 'fire',
+        aoe: { save: { abil: 'dex', dc: 18, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}清了清嗓子：“借过。”然后一口火烧掉了半座山门。',
+      },
+      {
+        name: '翻个身',
+        dmg: '4d10',
+        type: 'bludgeoning',
+        aoe: { save: { abil: 'str', dc: 17, half: true } },
+        recharge: 6,
+        minRound: 2,
+        text: '{name}在半空里翻了个身，想把背上的人全甩下去。',
+        apply: { cond: 'dazed', turns: 1, save: { abil: 'str', dc: 17 } },
+      },
+    ],
   },
-  "ai": "cunning",
-  "condImmune": [
-   "frightened"
-  ],
-  "xp": 650,
-  "attacks": [
-   {
-    "name": "鸦喙杖",
-    "hit": 7,
-    "dmg": "2d6+3",
-    "type": "piercing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "预读",
-    "buff": {
-     "cond": "blurred",
-     "turns": 2
-    },
-    "uses": 2,
-    "text": "{name}盯着你的手，你还没动，他已经先往旁边让开了。"
-   },
-   {
-    "name": "啄眼",
-    "hit": 7,
-    "dmg": "1d8+3",
-    "type": "piercing",
-    "apply": {
-     "cond": "blinded",
-     "turns": 1,
-     "save": {
-      "abil": "con",
-      "dc": 15
-     }
-    },
-    "recharge": 4
-   },
-   {
-    "name": "散成一群",
-    "dmg": "3d6",
-    "type": "slashing",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 15,
-      "half": true
-     }
-    },
-    "recharge": 6,
-    "minRound": 2,
-    "text": "{name}一下散成了一群渡鸦，翅膀劈头盖脸地朝你们扑过来。"
-   }
-  ]
- },
- "corseted_dead": {
-  "id": "corseted_dead",
-  "name": "束腰的死人",
-  "en": "Corseted Dead",
-  "type": "undead",
-  "level": 5,
-  "era": [
-   1022
-  ],
-  "desc": "从大墓地的壁龛里走出来的行尸，被束腰勒得笔直。两具挨在一起，下手就更准。可是束腰一断，整个人就散了架。",
-  "hp": 52,
-  "ac": 14,
-  "init": 0,
-  "saves": {
-   "str": 3,
-   "dex": 0,
-   "con": 4,
-   "int": -3,
-   "wis": 0,
-   "cha": -3
+  canrec_grey: {
+    id: 'canrec_grey',
+    name: '灰袍先生',
+    en: 'The Man in Grey',
+    type: 'undead',
+    level: 8,
+    era: [1022],
+    desc: '亵渎者坎雷克，收死人替自己干活的灰袍巫师。他今天不想打架，他想把话说完。撑过四轮，他就嫌烦走了。',
+    hp: 165,
+    ac: 16,
+    init: 2,
+    saves: { str: 0, dex: 2, con: 4, int: 8, wis: 6, cha: 4 },
+    resist: ['necrotic', 'cold'],
+    immune: ['poison'],
+    condImmune: ['poisoned', 'frightened', 'charmed', 'asleep'],
+    traits: { boss: true },
+    ai: 'caster',
+    xp: 1900,
+    attacks: [
+      { name: '冷手', hit: 8, dmg: '2d10+4', type: 'cold', multi: 2, weight: 3, text: '{name}一边抱怨一边伸手，碰到哪里，哪里就没了知觉。' },
+      {
+        name: '点名',
+        dmg: '4d8',
+        type: 'necrotic',
+        aoe: { save: { abil: 'wis', dc: 16, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}翻开名册念了一个名字，坟里有人应了一声。',
+        apply: { cond: 'frightened', turns: 1, save: { abil: 'wis', dc: 16 } },
+      },
+      {
+        name: '听我说完',
+        hit: 8,
+        dmg: '2d8',
+        type: 'psychic',
+        apply: { cond: 'dazed', turns: 1, save: { abil: 'int', dc: 16 } },
+        recharge: 4,
+        text: '{name}竖起一根手指：“我话还没有说完。”你的嘴张不开了。',
+      },
+    ],
   },
-  "ai": "brute",
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "piercing",
-   "necrotic"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "traits": {
-   "packTactics": true
+  canrec_lich: {
+    id: 'canrec_lich',
+    name: '亵渎者坎雷克',
+    en: 'Canrec the Defiler',
+    type: 'undead',
+    level: 10,
+    era: [1022],
+    desc: '他把自己也写进了名册，所以死不了。一边打一边讲课，讲到一半要伸手去挠后脑勺，那里痒了很多年。书一离手，他就慌。',
+    hp: 230,
+    ac: 17,
+    init: 3,
+    saves: { str: 0, dex: 3, con: 5, int: 9, wis: 7, cha: 5 },
+    resist: ['cold', 'lightning'],
+    immune: ['poison', 'necrotic'],
+    condImmune: ['poisoned', 'frightened', 'charmed', 'asleep', 'paralyzed'],
+    traits: { boss: true },
+    ai: 'caster',
+    xp: 3800,
+    attacks: [
+      { name: '黑线', hit: 9, dmg: '3d10', type: 'necrotic', multi: 2, weight: 3, text: '{name}嘴里的话没有停，手一抬，像在黑板上划掉一个错字。' },
+      {
+        name: '点名',
+        dmg: '6d8',
+        type: 'necrotic',
+        aoe: { save: { abil: 'wis', dc: 17, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}翻开名册，念的是你一个死去的亲人。书页里真有人应了一声。',
+        apply: { cond: 'frightened', turns: 1, save: { abil: 'wis', dc: 17 } },
+      },
+      {
+        name: '痒',
+        dmg: '3d8',
+        type: 'poison',
+        aoe: { save: { abil: 'con', dc: 17, half: true } },
+        recharge: 6,
+        minRound: 3,
+        text: '{name}翻到最后几页，吹了一口气。你的后脖子痒了起来。',
+        apply: { cond: 'poisoned', turns: 3, save: { abil: 'con', dc: 17 } },
+      },
+      { name: '冷手', hit: 9, dmg: '2d10+5', type: 'cold', lifesteal: true, recharge: 4 },
+      { name: '翻回前一页', heal: '5d8+8', uses: 1, text: '{name}把名册往回翻了一页，身上的伤口合上了。' },
+    ],
   },
-  "xp": 260,
-  "attacks": [
-   {
-    "name": "僵直的手",
-    "hit": 6,
-    "dmg": "2d6+3",
-    "type": "bludgeoning",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "勒住",
-    "hit": 6,
-    "dmg": "1d8+3",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "restrained",
-     "turns": 1,
-     "save": {
-      "abil": "str",
-      "dc": 14
-     }
-    },
-    "recharge": 5,
-    "text": "{name}直挺挺地扑了上来，两条胳膊把你箍得死死的。"
-   }
-  ]
- },
- "edmund_palehand": {
-  "id": "edmund_palehand",
-  "name": "埃德蒙·苍手",
-  "en": "Edmund Palehand",
-  "type": "undead",
-  "level": 10,
-  "era": [
-   1022
-  ],
-  "desc": "他是个死亡骑士，生前是凯伦的至交。面甲从来不抬，规矩也一样没丢：人倒在地上了，他就不再补刀。要是有人对他行蓝宝石之眼的旧礼，他就只跟那个人打。",
-  "hp": 320,
-  "ac": 19,
-  "init": 1,
-  "saves": {
-   "str": 7,
-   "dex": 1,
-   "con": 6,
-   "int": 2,
-   "wis": 4,
-   "cha": 5
+  caylen_rider: {
+    id: 'caylen_rider',
+    name: '凯伦·长枪',
+    en: 'Caylen Longlance, Risen',
+    type: 'undead',
+    level: 7,
+    era: [1022],
+    desc: '蓝宝石之眼的老团长，死在试炼山上，又被坎雷克叫了起来。他记得自己的规矩：倒在地上的人不打，手里没有兵器的人不打。',
+    hp: 125,
+    ac: 17,
+    init: 2,
+    saves: { str: 6, dex: 2, con: 5, int: 1, wis: 4, cha: 5 },
+    resist: ['necrotic', 'cold'],
+    immune: ['poison'],
+    condImmune: ['poisoned', 'frightened', 'charmed', 'asleep'],
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 1300,
+    attacks: [
+      { name: '长枪', hit: 8, dmg: '2d8+4', type: 'piercing', multi: 2, weight: 3 },
+      {
+        name: '冲过吊桥',
+        hit: 8,
+        dmg: '4d8+4',
+        type: 'piercing',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 15 } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}把马带回桥头，放平长枪，桥板一块接一块地响过来。',
+      },
+      { name: '等你站起来', buff: { cond: 'steadfast', turns: 2 }, uses: 1, text: '{name}把枪竖起来，等倒下的人自己爬起来，再接着打。' },
+    ],
   },
-  "ai": "brute",
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "necrotic",
-   "cold"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "traits": {
-   "boss": true
+  roen_arthelis: {
+    id: 'roen_arthelis',
+    name: '罗恩·阿瑟利斯',
+    en: 'Roen Arthelis',
+    type: 'humanoid',
+    level: 3,
+    era: [1022],
+    desc: '恩特本的领主，重甲，阔剑，一双擦得能照人的靴子。瞧不起穷人，瞧不起精灵，气急了就闭着眼乱砍。',
+    hp: 38,
+    ac: 15,
+    init: -1,
+    saves: { str: 4, dex: -1, con: 3, int: 0, wis: 0, cha: 1 },
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 240,
+    attacks: [
+      { name: '阔剑', hit: 5, dmg: '1d10+3', type: 'slashing', weight: 3 },
+      { name: '气急了乱砍', hit: 4, dmg: '2d8+3', type: 'slashing', recharge: 4, text: '{name}骂了一句“穷鬼”，闭着眼睛抡起了剑。' },
+      {
+        name: '踹',
+        hit: 5,
+        dmg: '1d6+3',
+        type: 'bludgeoning',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 12 } },
+        recharge: 5,
+        text: '{name}抬脚就踹，踹完先低头看了看靴子有没有脏。',
+      },
+    ],
   },
-  "xp": 4200,
-  "attacks": [
-   {
-    "name": "骑枪",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "piercing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "冲阵",
-    "dmg": "6d8",
-    "type": "piercing",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}往后退开十步，把枪尖压低，笔直地朝你们冲了过来。"
-   },
-   {
-    "name": "受礼",
-    "buff": {
-     "cond": "steadfast",
-     "turns": 3
-    },
-    "uses": 1,
-    "text": "{name}把枪竖了起来，等着你向他行礼。"
-   },
-   {
-    "name": "盾击",
-    "hit": 10,
-    "dmg": "2d8+5",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "prone",
-     "turns": 1,
-     "save": {
-      "abil": "str",
-      "dc": 17
-     }
-    },
-    "recharge": 4
-   }
-  ]
- },
- "pyre_captain": {
-  "id": "pyre_captain",
-  "name": "沼地的火刑队长",
-  "en": "Pyre Captain of the Dreadmire",
-  "type": "humanoid",
-  "level": 8,
-  "era": [
-   1022
-  ],
-  "desc": "瘟疫那些年自己给自己立了规矩的圣武士，嘴上挂的全是凯伦的话，烧起法师来数他最狠。蓝宝石之眼的人说，凯伦的话他都念歪了。",
-  "hp": 180,
-  "ac": 18,
-  "init": 0,
-  "saves": {
-   "str": 5,
-   "dex": 0,
-   "con": 4,
-   "int": 0,
-   "wis": 3,
-   "cha": 5
+  liv_brawl: {
+    id: 'liv_brawl',
+    name: '喝多了的卡斯坦',
+    en: 'Liv, Three Bottles In',
+    type: 'humanoid',
+    level: 3,
+    era: [1022],
+    desc: '鹰身女妖，喝了三瓶。她不想杀你，她想找个打得过的人说说话。打到她笑出来，就算你赢。',
+    hp: 36,
+    ac: 13,
+    init: 3,
+    saves: { str: 4, dex: 3, con: 3, int: -1, wis: 0, cha: 3 },
+    ai: 'brute',
+    xp: 200,
+    attacks: [
+      { name: '斧头背', hit: 5, dmg: '1d8+3', type: 'bludgeoning', weight: 3, text: '{name}把斧头翻了个面，拿斧背拍你：“这一下不收钱！”' },
+      {
+        name: '翅膀扇过来',
+        hit: 5,
+        dmg: '1d6+3',
+        type: 'bludgeoning',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 12 } },
+        recharge: 4,
+        text: '{name}一扇翅膀，桌子板凳跟着你一起翻了过去。',
+      },
+      { name: '再来一瓶', buff: { cond: 'emboldened', turns: 2 }, uses: 1, text: '{name}灌了一大口，抹抹嘴：“老娘还能打！”' },
+    ],
   },
-  "ai": "brute",
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "traits": {
-   "boss": true
+  liv_rage: {
+    id: 'liv_rage',
+    name: '卡斯坦“五十四世”',
+    en: 'Castan the Fifty-Fourth, Enraged',
+    type: 'humanoid',
+    level: 5,
+    era: [1022],
+    desc: '她爹叫她杀你，你又骗过她。塔顶风大，她抓着你的领子往窗外拎，眼泪往后飞。',
+    hp: 80,
+    ac: 15,
+    init: 4,
+    saves: { str: 5, dex: 4, con: 4, int: -1, wis: 1, cha: 4 },
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 700,
+    attacks: [
+      { name: '斧头', hit: 7, dmg: '2d6+4', type: 'slashing', multi: 2, weight: 3 },
+      {
+        name: '拎出窗外',
+        hit: 7,
+        dmg: '2d8+4',
+        type: 'bludgeoning',
+        apply: { cond: 'stunned', turns: 1, save: { abil: 'str', dc: 14 } },
+        recharge: 4,
+        minRound: 2,
+        text: '{name}抓住你的领子跳出窗去，在半空里松了一下手，又一把抓住：“你再骗老娘一次！”',
+      },
+      { name: '哭着骂', buff: { cond: 'raging', turns: 3 }, uses: 1, text: '{name}一边哭一边骂，斧头抡得更重了。' },
+    ],
   },
-  "xp": 1900,
-  "attacks": [
-   {
-    "name": "长剑",
-    "hit": 9,
-    "dmg": "2d8+4",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "净火",
-    "dmg": "5d8",
-    "type": "fire",
-    "aoe": {
-     "save": {
-      "abil": "dex",
-      "dc": 16,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}把火把往柴堆上一按，火舌顺着泥水就窜了过来。"
-   },
-   {
-    "name": "引经",
-    "dmg": "1d8",
-    "type": "psychic",
-    "apply": {
-     "cond": "dazed",
-     "turns": 1,
-     "save": {
-      "abil": "cha",
-      "dc": 16
-     }
-    },
-    "recharge": 4,
-    "text": "{name}大声念了一句凯伦的话，只不过后半句是他自己添的。"
-   },
-   {
-    "name": "祷告",
-    "heal": "3d8+4",
-    "uses": 1
-   }
-  ]
- },
- "arrel_revenant": {
-  "id": "arrel_revenant",
-  "name": "“遭叛者”阿雷尔二世",
-  "en": "Arrel II the Betrayed (revenant)",
-  "type": "undead",
-  "level": 9,
-  "era": [
-   1022
-  ],
-  "desc": "达梅里亚的国王，994 年战死以后就落到了坎雷克手上。王冠还戴在头上，背后挨的那一刀，口子也还在。谁想从他身边绕过去，他就先对谁出手。只有听见孙子叫他，他才会停一停。",
-  "hp": 260,
-  "ac": 18,
-  "init": 1,
-  "saves": {
-   "str": 6,
-   "dex": 1,
-   "con": 5,
-   "int": 2,
-   "wis": 4,
-   "cha": 5
+  valeran_sword: {
+    id: 'valeran_sword',
+    name: '瓦勒兰',
+    en: 'Valeran, Sword in Hand',
+    type: 'humanoid',
+    level: 6,
+    era: [1022],
+    desc: '恩特本的瓦勒兰爵士，光着脚，提着剑，敲了门才进来。他从不偷袭，每一剑砍下来以前都先让你看见。',
+    hp: 110,
+    ac: 16,
+    init: 2,
+    saves: { str: 5, dex: 2, con: 4, int: -1, wis: 1, cha: 2 },
+    condImmune: ['frightened', 'charmed'],
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 900,
+    attacks: [
+      { name: '长剑', hit: 7, dmg: '2d6+4', type: 'slashing', multi: 2, weight: 3, text: '{name}说：“左边。”剑就从左边来了。' },
+      { name: '一百二十个人', hit: 7, dmg: '3d8+4', type: 'slashing', recharge: 4, minRound: 2, text: '{name}说：“这一剑是替码头砍的。”' },
+      { name: '盾撞', hit: 7, dmg: '1d8+4', type: 'bludgeoning', apply: { cond: 'dazed', turns: 1, save: { abil: 'con', dc: 14 } }, recharge: 5 },
+    ],
   },
-  "ai": "brute",
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "necrotic",
-   "cold"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "traits": {
-   "boss": true
+  melcor_handler: {
+    id: 'melcor_handler',
+    name: '驯师梅尔科尔',
+    en: 'Melcor the Handler',
+    type: 'humanoid',
+    level: 5,
+    era: [1022],
+    desc: '替各家看管受慑者的驯师，养了二十年狗。他自己从不动手，拿一只哨子，吹一声，睡着的人就站起来往前冲。',
+    hp: 85,
+    ac: 14,
+    init: 2,
+    saves: { str: 0, dex: 3, con: 2, int: 5, wis: 3, cha: 4 },
+    traits: { boss: true },
+    ai: 'caster',
+    xp: 800,
+    attacks: [
+      { name: '袖里的短刀', hit: 6, dmg: '1d8+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '起立', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 2, text: '{name}吹了一声哨子：“起立。”他身后的人一起往前迈了一步。' },
+      {
+        name: '戴上项圈',
+        hit: 6,
+        dmg: '2d6',
+        type: 'psychic',
+        apply: { cond: 'charmed', turns: 1, save: { abil: 'wis', dc: 14 } },
+        recharge: 4,
+        text: '{name}和和气气地说：“你也坐下。”',
+      },
+      {
+        name: '吹破的哨子',
+        dmg: '3d6',
+        type: 'psychic',
+        aoe: { save: { abil: 'wis', dc: 14, half: true } },
+        recharge: 6,
+        minRound: 2,
+        text: '{name}把哨子吹得变了调，满仓的人都捂住了耳朵。',
+      },
+    ],
   },
-  "xp": 3200,
-  "attacks": [
-   {
-    "name": "王剑",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "断后",
-    "hit": 10,
-    "dmg": "3d10+5",
-    "type": "slashing",
-    "recharge": 4,
-    "text": "{name}横着跨出一步，把通往里门的路挡住了。"
-   },
-   {
-    "name": "王命",
-    "dmg": "2d8",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "frightened",
-     "turns": 2,
-     "save": {
-      "abil": "wis",
-      "dc": 17
-     }
-    },
-    "recharge": 6,
-    "minRound": 2,
-    "text": "{name}开口了，用的还是六十年前的宫廷话：“退下。”"
-   }
-  ]
- },
- "castan_liii_revenant": {
-  "id": "castan_liii_revenant",
-  "name": "卡斯坦五十三世",
-  "en": "Castan LIII the Enthralled (revenant)",
-  "type": "undead",
-  "level": 10,
-  "era": [
-   1022
-  ],
-  "desc": "他的遗体一直没人好好安葬，这才被坎雷克取走，坐到了坎雷克的左边。他起身起得很慢。活着时，他下的最后一道令是放下兵器，如今死了，这道令他还在下。军团牌他是认得的。",
-  "hp": 300,
-  "ac": 18,
-  "init": -1,
-  "saves": {
-   "str": 7,
-   "dex": 0,
-   "con": 6,
-   "int": 2,
-   "wis": 5,
-   "cha": 6
+  headman_wolf: {
+    id: 'headman_wolf',
+    name: '头领林地的老狼',
+    en: 'Old Wolf of the Headman’s Wood',
+    type: 'monstrosity',
+    level: 5,
+    era: [1022],
+    desc: '狼人的头领，嘴边的毛全白了，夜里撞开驿站的门找吃的。谁身上戴着军团牌，他就先咬谁。',
+    hp: 90,
+    ac: 14,
+    init: 3,
+    saves: { str: 5, dex: 3, con: 4, int: 0, wis: 2, cha: 0 },
+    resist: ['piercing'],
+    vuln: ['bludgeoning'],
+    traits: { boss: true, regen: 3 },
+    ai: 'cunning',
+    xp: 800,
+    attacks: [
+      { name: '爪', hit: 6, dmg: '2d6+3', type: 'slashing', multi: 2, weight: 3 },
+      { name: '认牌', hit: 6, dmg: '2d8+3', type: 'piercing', apply: { cond: 'bleeding', turns: 3 }, recharge: 4, text: '{name}凑到你胸口嗅了嗅，张嘴就咬。' },
+      { name: '号', buff: { cond: 'emboldened', turns: 2, all: true }, uses: 1, text: '{name}仰起头长号一声，林子里到处有狼应它。' },
+      {
+        name: '扑倒',
+        hit: 6,
+        dmg: '2d6+3',
+        type: 'bludgeoning',
+        apply: { cond: 'prone', turns: 1, save: { abil: 'str', dc: 14 } },
+        recharge: 5,
+        minRound: 2,
+      },
+    ],
   },
-  "ai": "brute",
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "necrotic",
-   "cold"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "traits": {
-   "boss": true
+  wereraven_seer: {
+    id: 'wereraven_seer',
+    name: '渡鸦人先知',
+    en: 'Wereraven Seer',
+    type: 'humanoid',
+    level: 7,
+    era: [1022],
+    desc: '渡鸦先知会内圈的老人，有一只眼睛是鸦眼。这一架他昨天晚上已经看过一遍，知道你第一下打哪里。想打中他，得做一件他昨晚没看见的事。',
+    hp: 100,
+    ac: 15,
+    init: 4,
+    saves: { str: 0, dex: 4, con: 2, int: 4, wis: 6, cha: 2 },
+    condImmune: ['frightened'],
+    ai: 'cunning',
+    xp: 700,
+    attacks: [
+      { name: '鸦喙杖', hit: 7, dmg: '2d6+3', type: 'piercing', multi: 2, weight: 3 },
+      { name: '昨晚看过了', buff: { cond: 'blurred', turns: 2 }, uses: 2, text: '{name}没有看你的手，已经先往旁边让开了一步。' },
+      { name: '啄眼', hit: 7, dmg: '1d8+3', type: 'piercing', apply: { cond: 'blinded', turns: 1, save: { abil: 'con', dc: 15 } }, recharge: 4 },
+      {
+        name: '散成一群',
+        dmg: '3d8',
+        type: 'slashing',
+        aoe: { save: { abil: 'dex', dc: 15, half: true } },
+        recharge: 6,
+        minRound: 2,
+        text: '{name}一下散成了几十只渡鸦，翅膀劈头盖脸地扑过来。',
+      },
+    ],
   },
-  "xp": 4000,
-  "attacks": [
-   {
-    "name": "乌钢剑",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "放下兵器",
-    "dmg": "2d6",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "dazed",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 17
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}抬起了一只手。你们还没来得及想，握兵器的手就先松了一下。"
-   },
-   {
-    "name": "皇帝的重击",
-    "hit": 10,
-    "dmg": "3d10+5",
-    "type": "slashing",
-    "recharge": 5
-   }
-  ]
- },
- "bridled_emperor": {
-  "id": "bridled_emperor",
-  "name": "被牵的皇帝",
-  "en": "The Bridled Emperor",
-  "type": "humanoid",
-  "level": 10,
-  "era": [
-   1022
-  ],
-  "desc": "他的身子被别人牵着，两只脚不听他自己使唤。把他打倒，也就是把他杀了。",
-  "hp": 260,
-  "ac": 18,
-  "init": 2,
-  "saves": {
-   "str": 6,
-   "dex": 3,
-   "con": 5,
-   "int": 2,
-   "wis": 2,
-   "cha": 5
+  pyre_captain: {
+    id: 'pyre_captain',
+    name: '行刑队长',
+    en: 'Captain of the Pyre',
+    type: 'humanoid',
+    level: 6,
+    era: [1022],
+    desc: '老皇帝的行刑队长。昨天夜里往你身上填土的就是他，填完还踩了三脚。今天早上他看见你走进大殿，手里的火把掉在了地上。',
+    hp: 105,
+    ac: 16,
+    init: 1,
+    saves: { str: 5, dex: 0, con: 4, int: 0, wis: 2, cha: 3 },
+    condImmune: ['frightened'],
+    traits: { boss: true },
+    ai: 'brute',
+    xp: 900,
+    attacks: [
+      { name: '斩首的长刀', hit: 7, dmg: '2d8+4', type: 'slashing', multi: 2, weight: 3 },
+      {
+        name: '火把',
+        dmg: '4d6',
+        type: 'fire',
+        aoe: { save: { abil: 'dex', dc: 15, half: true } },
+        recharge: 5,
+        minRound: 2,
+        text: '{name}一脚踢翻火盆，火顺着地毯烧了过来。',
+      },
+      {
+        name: '按住他',
+        hit: 7,
+        dmg: '2d6+4',
+        type: 'bludgeoning',
+        apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 15 } },
+        recharge: 4,
+        text: '{name}喊：“按住！昨天就该多填两铲子！”',
+      },
+    ],
   },
-  "ai": "brute",
-  "condImmune": [
-   "frightened",
-   "charmed"
-  ],
-  "traits": {
-   "boss": true
+  corseted_dead: {
+    id: 'corseted_dead',
+    name: '束腰的死人',
+    en: 'Corseted Dead',
+    type: 'undead',
+    level: 5,
+    era: [1022],
+    desc: '大墓地里站着的死人，名册上有他的名字，坎雷克一念，他就从墙里走了出来。腰上还束着鲸骨，走得笔直。束腰一断，人就散了。',
+    hp: 55,
+    ac: 14,
+    init: 0,
+    saves: { str: 3, dex: 0, con: 4, int: -3, wis: 0, cha: -3 },
+    resist: ['piercing', 'necrotic'],
+    immune: ['poison'],
+    vuln: ['slashing'],
+    condImmune: ['poisoned', 'frightened', 'charmed', 'asleep'],
+    traits: { packTactics: true },
+    ai: 'brute',
+    xp: 260,
+    attacks: [
+      { name: '僵直的手', hit: 6, dmg: '2d6+3', type: 'bludgeoning', multi: 2, weight: 3 },
+      {
+        name: '抱住',
+        hit: 6,
+        dmg: '1d8+3',
+        type: 'bludgeoning',
+        apply: { cond: 'restrained', turns: 1, save: { abil: 'str', dc: 14 } },
+        recharge: 5,
+        text: '{name}直挺挺地扑上来，两条胳膊把你箍得死死的。',
+      },
+    ],
   },
-  "xp": 3600,
-  "attacks": [
-   {
-    "name": "帝剑",
-    "hit": 10,
-    "dmg": "2d10+5",
-    "type": "slashing",
-    "multi": 2,
-    "weight": 3
-   },
-   {
-    "name": "誓火",
-    "dmg": "5d8",
-    "type": "radiant",
-    "aoe": {
-     "save": {
-      "abil": "con",
-      "dc": 17,
-      "half": true
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}胸口烙的那道誓词亮了一下，烫得周围的人纷纷往后退。"
-   },
-   {
-    "name": "照令行事",
-    "buff": {
-     "cond": "emboldened",
-     "turns": 2
-    },
-    "uses": 2,
-    "text": "{name}的嘴动了动，可说出来的并不是他自己的话。"
-   }
-  ]
- },
- "canrec_lich": {
-  "id": "canrec_lich",
-  "name": "亵渎者坎雷克",
-  "en": "Canrec the Defiler",
-  "type": "undead",
-  "level": 12,
-  "era": [
-   1022
-  ],
-  "desc": "一个学究气的巫妖，一边打，还要一边跟你讲道理。他转魂的时候出了点岔子，从此后脑勺老是发痒。他倒下了事情也不算完：书还摆在桌上，得有人去撕他那一页，撕的人要拿命去换。",
-  "hp": 400,
-  "ac": 18,
-  "init": 3,
-  "saves": {
-   "str": 1,
-   "dex": 3,
-   "con": 6,
-   "int": 9,
-   "wis": 7,
-   "cha": 5
-  },
-  "ai": "caster",
-  "immune": [
-   "poison",
-   "necrotic"
-  ],
-  "resist": [
-   "cold",
-   "lightning"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep",
-   "paralyzed",
-   "stunned"
-  ],
-  "traits": {
-   "boss": true
-  },
-  "xp": 9000,
-  "attacks": [
-   {
-    "name": "死灵射线",
-    "hit": 11,
-    "dmg": "4d10",
-    "type": "necrotic",
-    "multi": 2,
-    "weight": 3,
-    "text": "{name}嘴里的话没停，手已经抬起来，就像在黑板上点出一个错字。"
-   },
-   {
-    "name": "点名",
-    "dmg": "6d8",
-    "type": "necrotic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 18,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "frightened",
-     "turns": 2,
-     "save": {
-      "abil": "wis",
-      "dc": 18
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}翻开书念了一个名字，书页里面真有人应了一声。"
-   },
-   {
-    "name": "冷手",
-    "hit": 11,
-    "dmg": "3d8+5",
-    "type": "cold",
-    "lifesteal": true,
-    "recharge": 4
-   },
-   {
-    "name": "那个字",
-    "dmg": "3d10",
-    "type": "psychic",
-    "apply": {
-     "cond": "stunned",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 18
-     }
-    },
-    "recharge": 6,
-    "minRound": 3,
-    "text": "{name}只说了一个字，烛火就全朝同一边倒了过去。"
-   },
-   {
-    "name": "翻回前一页",
-    "heal": "6d8+10",
-    "uses": 1
-   }
-  ]
- },
- "rw_drowned_legionary": {
-  "id": "rw_drowned_legionary",
-  "name": "沼里起来的军团兵",
-  "en": "Drowned Legionary",
-  "type": "undead",
-  "level": 5,
-  "era": [
-   1022
-  ],
-  "desc": "1020 年死在沼泽堡的黑卡斯塔诺军团兵，在泥水里泡了五年，鳞甲还穿在身上。名册上有他的名字，坎雷克一点名，他就站起来。有人替他念过名字以后，他会自己躺回去。",
-  "hp": 55,
-  "ac": 15,
-  "init": 0,
-  "saves": {
-   "str": 4,
-   "dex": 0,
-   "con": 4,
-   "int": -3,
-   "wis": 0,
-   "cha": -3
-  },
-  "ai": "brute",
-  "immune": [
-   "poison"
-  ],
-  "resist": [
-   "necrotic"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep"
-  ],
-  "traits": {
-   "packTactics": true
-  },
-  "xp": 300,
-  "attacks": [
-   {
-    "name": "锈剑",
-    "hit": 6,
-    "dmg": "2d6+3",
-    "type": "slashing",
-    "weight": 3
-   },
-   {
-    "name": "盾撞",
-    "hit": 6,
-    "dmg": "1d8+3",
-    "type": "bludgeoning",
-    "apply": {
-     "cond": "prone",
-     "turns": 1,
-     "save": {
-      "abil": "str",
-      "dc": 14
-     }
-    },
-    "recharge": 5,
-    "text": "{name}把盾平推过来，盾面上还糊着五年的泥。"
-   }
-  ]
- },
- "rw_roster_soul": {
-  "id": "rw_roster_soul",
-  "name": "名册里的号魂",
-  "en": "Bellowing Soul of the Roster",
-  "type": "undead",
-  "level": 6,
-  "era": [
-   1022
-  ],
-  "desc": "被坎雷克缝进名册的亡魂，半透明，嘴一直张着。它听得见自己的名字：有人把它的名字念对了，它就停下来听。",
-  "hp": 72,
-  "ac": 14,
-  "init": 3,
-  "saves": {
-   "str": -1,
-   "dex": 3,
-   "con": 2,
-   "int": 0,
-   "wis": 3,
-   "cha": 4
-  },
-  "ai": "caster",
-  "immune": [
-   "poison",
-   "necrotic"
-  ],
-  "resist": [
-   "slashing",
-   "piercing",
-   "bludgeoning",
-   "cold"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep",
-   "prone",
-   "restrained"
-  ],
-  "xp": 500,
-  "attacks": [
-   {
-    "name": "冷手",
-    "hit": 7,
-    "dmg": "2d8+3",
-    "type": "necrotic",
-    "weight": 3
-   },
-   {
-    "name": "号哭",
-    "dmg": "3d6",
-    "type": "psychic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 14,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "frightened",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 14
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}的嘴张得更大了，声音是从你自己的耳朵里面响起来的。"
-   }
-  ]
- },
- "rw_canrec": {
-  "id": "rw_canrec",
-  "name": "亵渎者坎雷克",
-  "en": "Canrec the Defiler (1025)",
-  "type": "undead",
-  "level": 9,
-  "era": [
-   1022
-  ],
-  "desc": "1025 年的坎雷克。成巫妖才五年，名册上只有九千多个名字，瘟疫还差十五年才养熟。他一边动手一边讲道理，后脑勺发痒的毛病已经有了。名册念空以前，打倒他也没有用。",
-  "hp": 260,
-  "ac": 17,
-  "init": 3,
-  "saves": {
-   "str": 0,
-   "dex": 3,
-   "con": 5,
-   "int": 8,
-   "wis": 6,
-   "cha": 4
-  },
-  "ai": "caster",
-  "immune": [
-   "poison",
-   "necrotic"
-  ],
-  "resist": [
-   "cold",
-   "lightning"
-  ],
-  "condImmune": [
-   "poisoned",
-   "frightened",
-   "charmed",
-   "asleep",
-   "paralyzed",
-   "stunned"
-  ],
-  "traits": {
-   "boss": true
-  },
-  "xp": 5000,
-  "attacks": [
-   {
-    "name": "死灵射线",
-    "hit": 9,
-    "dmg": "3d10",
-    "type": "necrotic",
-    "multi": 2,
-    "weight": 3,
-    "text": "{name}嘴里的话没停，手已经抬起来，就像在黑板上点出一个错字。"
-   },
-   {
-    "name": "点名",
-    "dmg": "4d8",
-    "type": "necrotic",
-    "aoe": {
-     "save": {
-      "abil": "wis",
-      "dc": 16,
-      "half": true
-     }
-    },
-    "apply": {
-     "cond": "frightened",
-     "turns": 1,
-     "save": {
-      "abil": "wis",
-      "dc": 16
-     }
-    },
-    "recharge": 5,
-    "minRound": 2,
-    "text": "{name}翻开书念了一个名字。书页里没有人应声，他皱了皱眉，又念了下一个。"
-   },
-   {
-    "name": "冷手",
-    "hit": 9,
-    "dmg": "2d8+4",
-    "type": "cold",
-    "lifesteal": true,
-    "recharge": 4
-   },
-   {
-    "name": "翻回前一页",
-    "heal": "4d8+8",
-    "uses": 1
-   }
-  ]
- }
 };
